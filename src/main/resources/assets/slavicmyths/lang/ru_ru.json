@@ -9530,5 +9530,13 @@
   "block.slavicmyths.carved_blackwood_planks_border": "Резные доски (чернодрев) — Резная кайма",
   "block.slavicmyths.carved_grove_planks_border": "Резные доски (рощевое дерево) — Резная кайма",
   "block.slavicmyths.carved_deadbog_rotten_planks_border": "Резные доски (гнилая древесина) — Резная кайма",
-  "block.slavicmyths.carved_deadbog_vined_planks_border": "Резные доски (древесина с лозами) — Резная кайма"
+  "block.slavicmyths.carved_deadbog_vined_planks_border": "Резные доски (древесина с лозами) — Резная кайма",
+  "entity.slavicmyths.chernorizets": "Черноризец",
+  "item.slavicmyths.chernorizets_spawn_egg": "Яйцо призыва Черноризца",
+  "entity.slavicmyths.ritual_idol": "Идол Велеса",
+  "entity.slavicmyths.ritual_spirit": "Дух Нави",
+  "boss.slavicmyths.chernorizets.ritual": "Великий обряд",
+  "effect.slavicmyths.ritual_silence": "Безмолвие",
+  "effect.slavicmyths.ritual_mark": "Ритуальная метка",
+  "effect.slavicmyths.nav_call": "Зов Нави"
 }

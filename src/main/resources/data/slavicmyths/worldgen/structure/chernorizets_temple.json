@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:chernorizets_temple",
+  "biomes": "slavicmyths:obsidian_ridges",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

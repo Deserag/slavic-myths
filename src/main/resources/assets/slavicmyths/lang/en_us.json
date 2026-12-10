@@ -9514,5 +9514,13 @@
   "block.slavicmyths.carved_blackwood_planks_border": "Blackwood Carved Planks — Carved Border",
   "block.slavicmyths.carved_grove_planks_border": "Grove Carved Planks — Carved Border",
   "block.slavicmyths.carved_deadbog_rotten_planks_border": "Rotten Wood Carved Planks — Carved Border",
-  "block.slavicmyths.carved_deadbog_vined_planks_border": "Vine-covered Wood Carved Planks — Carved Border"
+  "block.slavicmyths.carved_deadbog_vined_planks_border": "Vine-covered Wood Carved Planks — Carved Border",
+  "entity.slavicmyths.chernorizets": "Chernorizets",
+  "item.slavicmyths.chernorizets_spawn_egg": "Chernorizets Spawn Egg",
+  "entity.slavicmyths.ritual_idol": "Idol of Veles",
+  "entity.slavicmyths.ritual_spirit": "Spirit of Nav",
+  "boss.slavicmyths.chernorizets.ritual": "Great Rite",
+  "effect.slavicmyths.ritual_silence": "Ritual Silence",
+  "effect.slavicmyths.ritual_mark": "Ritual Mark",
+  "effect.slavicmyths.nav_call": "Call of Nav"
 }

@@ -33,6 +33,11 @@ public final class BossAuditVisual {
   for(int x=36;x<=164;x++)for(int z=36;z<=164;z++)w.setBlock(new BlockPos(x,69,z),Blocks.STONE.defaultBlockState(),2);
   target=AuditPlayers.create(w,"VisualPoseTarget");target.setGameMode(GameType.SURVIVAL);target.getAbilities().invulnerable=true;target.setNoGravity(true);target.setPos(100,72,106);w.addNewPlayer(target);
   for(String id:System.getProperty("bossaudit.ids").split(",")){
+   if(id.equals("chernorizets")){
+    for(int phase=1;phase<=3;phase++)for(String view:new String[]{"front","right","back","threequarter"})SHOTS.add(new Shot(id,view,8,"chernorizets_"+phase+"_IDLE"));
+    for(String mode:new String[]{"chernorizets_1_AXE","chernorizets_2_RIFT","chernorizets_3_PRAYER","chernorizets_3_MANIFEST"})for(String view:new String[]{"front","right"})SHOTS.add(new Shot(id,view,mode.endsWith("MANIFEST")?16:8,mode));
+    continue;
+   }
    if(id.equals("mother_of_dragons")){
     for(String mode:new String[]{"mother_1_IDLE","mother_1_AXE","mother_1_HAMMER","mother_1_COMBO"})for(String view:new String[]{"front","right"})SHOTS.add(new Shot(id,view,7,mode));
     for(int phase=2;phase<=4;phase++)for(String view:new String[]{"front","right","back","top","bottom","threequarter"})SHOTS.add(new Shot(id,view,phase==4?36:33,"mother_"+phase+"_FLY"));
@@ -125,7 +130,17 @@ public final class BossAuditVisual {
       mother.getEntityData().set(accessor,pose.equals("COMBO")?40:pose.equals("HAMMER")?25:20);
     }
   }
+  if(actor instanceof org.slavicmyths.entity.boss.end.chernorizets.Chernorizets boss&&shot.mode.startsWith("chernorizets_")){
+    var bits=shot.mode.split("_");int phase=Integer.parseInt(bits[1]);var skill=org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsRules.Skill.valueOf(bits[2]);
+    var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putFloat("Health",phase==1?3200:phase==2?2000:900);
+    boss.load(tag);boss.setNoAi(true);boss.setNoGravity(true);boss.moveTo(100,70,100,0,0);
+    var action=boss.getClass().getDeclaredMethod("action",skill.getClass());action.setAccessible(true);action.invoke(boss,skill);
+    var field=boss.getClass().getDeclaredField("AGE");field.setAccessible(true);
+    @SuppressWarnings("unchecked") var accessor=(net.minecraft.network.syncher.EntityDataAccessor<Integer>)field.get(null);
+    boss.getEntityData().set(accessor,skill.name().equals("MANIFEST")?65:skill.name().equals("IDLE")?0:24);
+  }
   double radius=actor.getBbWidth()/2.,h=actor.getBbHeight(),x=100,z=100,y=actor.getY()+h*.5,d=radius+shot.distance,tx=x,ty=y,tz=z;
+  if(shot.mode.equals("chernorizets_3_MANIFEST")){y+=4;ty=y;}
   switch(shot.view){case "back"->z-=d;case "left"->x-=d;case "right"->x+=d;case "top"->y=actor.getY()+h+shot.distance;case "bottom"->y=actor.getY()-10;case "threequarter"->{x+=d*.72;z+=d*.72;y+=d*.22;}case "head"->{z+=radius+3;y=70+h*.88;ty=y;}case "body"->{z+=radius+3;y=70+h*.45;ty=y;}default->z+=d;}
   var p=s.getPlayerList().getPlayers().getFirst();double dx=tx-x,dz=tz-z,dy=ty-y;p.teleportTo(w,x,y-p.getEyeHeight(),z,(float)Math.toDegrees(Math.atan2(-dx,dz)),(float)-Math.toDegrees(Math.atan2(dy,Math.hypot(dx,dz))));prepared=true;
  }

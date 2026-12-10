@@ -337,6 +337,115 @@ public final class LighthouseQaTests {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void chernorizetsCombat(GameTestHelper t){
+        var world=t.getLevel();var boss=org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.TYPE.get().create(world);
+        check(boss!=null,"registered Chernorizets");
+        var at=t.absolutePos(new BlockPos(2,2,2));boss.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);boss.bind(at);
+        try{
+            check(boss.getMaxHealth()==3200&&boss.getHealth()==3200,"3200 uncapped HP");
+            boss.setHealth(2080);boss.aiStep();check(boss.phase()==2,"phase II");
+            boss.setHealth(960);boss.aiStep();check(boss.phase()==3,"phase III");
+            var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());var restored=org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.TYPE.get().create(world);
+            check(restored!=null,"reload boss");
+            try{restored.load(tag);check(restored.phase()==3&&restored.getHealth()==960&&restored.home().equals(at),"saved phase and home");}finally{restored.discard();}
+            var attacker=net.neoforged.neoforge.common.util.FakePlayerFactory.get(world,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"ChernorizetsQA"));
+            attacker.moveTo(at.getX()+.5,at.getY(),at.getZ()+3,0,0);attacker.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            check(boss.hurt(world.damageSources().playerAttack(attacker),20),"creative can hit boss");
+            check(!boss.eligible(attacker),"creative not a target");
+        }finally{boss.discard();}
+        System.out.println("CHERNORIZETS_BOSS_NATIVE_PASS 3200 HP, phases, NBT and creative damage");t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void manualChernorizetsOverworld(GameTestHelper t){
+        var world=t.getLevel();
+        check(world.dimension().equals(Level.OVERWORLD),"manual fixture is Overworld");
+        // A fixed clear superflat site from the previously successful seed-20261024 test.
+        var test=new BlockPos(5271650,0,11739691);
+        world.getChunk(test.getX()>>4,test.getZ()>>4);
+        int y=world.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,test.getX(),test.getZ())-1;
+        var origin=test.atY(y);
+        var source=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2)
+            .withPosition(net.minecraft.world.phys.Vec3.atBottomCenterOf(origin.above()));
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.templeOrigin(source).equals(origin),"surface-based manual origin");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.startTemple(source,origin,false)==1,"start Overworld temple");
+        t.succeedWhen(()->{
+            check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.busy(world),"manual temple still constructing");
+            var structure=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chernorizets_temple"));
+            var start=world.getChunk(origin.getX()>>4,origin.getZ()>>4).getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"completed manual start in Overworld");
+            var bench=origin.offset(14,1,3);world.getChunk(bench.getX()>>4,bench.getZ()>>4);
+            check(world.getBlockState(bench).is(Blocks.DARK_OAK_STAIRS),"manual seating");
+            var altar=origin.offset(0,4,-18);world.getChunk(altar.getX()>>4,altar.getZ()>>4);
+            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get())&&world.getBlockState(altar).canSurvive(world,altar),"manual altar");
+            check(world.getBlockState(origin.atY(world.getMinBuildHeight())).is(Blocks.BEDROCK),"bedrock preserved");
+            check(org.slavicmyths.worldgen.ManualStructureRecords.get(world).entries().stream().anyMatch(e->
+                e.family().equals("site/chernorizets_temple")&&e.arrival().equals(origin.offset(0,1,35))),"manual structure saved record");
+            System.out.println("CHERNORIZETS_TEMPLE_OVERWORLD_PASS origin="+origin);
+        });
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeChernorizetsTemple(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var registered=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chernorizets_temple"));
+        check(registered instanceof ChernorizetsTempleStructure,"temple registry");
+        var source=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2);
+        var dispatcher=world.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate chernorizets_temple",
+            "slavicmyths dev generate chernorizets_temple 5000 95 5000",
+            "slavicmyths dev generate chernorizets_temple force 5000 95 5000"}){
+            var parsed=dispatcher.parse(command,source);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"temple command "+command);
+        }
+        var overworld=world.getServer().getLevel(Level.OVERWORLD);
+        check(overworld!=null,"missing Overworld");
+        var overworldSource=source.withLevel(overworld);
+        var parsedOverworld=dispatcher.parse("slavicmyths dev generate chernorizets_temple",overworldSource);
+        check(!parsedOverworld.getReader().canRead()&&parsedOverworld.getContext().getCommand()!=null,"overworld temple command");
+        var low=new ChernorizetsTemplePiece(new BlockPos(0,overworld.getMinBuildHeight()+4,0),576,overworld.getMinBuildHeight()+1);
+        check(low.getBoundingBox().minY()==overworld.getMinBuildHeight()+1,"flat world foundation clips above bedrock");
+        var structure=(ChernorizetsTempleStructure)registered;
+        var placement=StructureCandidates.placement(world,structure);check(placement!=null,"temple random spread");
+        var generator=world.getChunkSource().getGenerator();
+        int sampled=0;
+        for(int ring=0;ring<=32;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
+            if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
+            var cp=placement.getPotentialStructureChunk(world.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+            if(!placement.applyAdditionalChunkRestrictions(cp.x,cp.z,world.getSeed()))continue;
+            sampled++;
+            var ctx=new Structure.GenerationContext(world.registryAccess(),generator,generator.getBiomeSource(),
+                world.getChunkSource().randomState(),world.getStructureManager(),world.getSeed(),cp,world,structure.biomes()::contains);
+            if(structure.findGenerationPoint(ctx).isEmpty())continue;
+            var chunk=world.getChunk(cp.x,cp.z);var start=chunk.getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"accepted temple start");
+            var piece=(ChernorizetsTemplePiece)start.getPieces().getFirst();var at=piece.origin();
+            for(var p:new BlockPos[]{at,at.offset(0,0,35),at.offset(40,0,0),at.offset(-29,0,12)}){
+                world.getChunk(p.getX()>>4,p.getZ()>>4);
+                check(!world.isEmptyBlock(p),"temple floor "+p);
+            }
+            for(var p:new BlockPos[]{at.above(8),at.offset(0,4,22),at.offset(0,4,42),at.offset(0,4,35)}){
+                world.getChunk(p.getX()>>4,p.getZ()>>4);
+                check(world.isEmptyBlock(p),"temple clear entry "+p);
+            }
+            var roof=at.above(32);check(!world.isEmptyBlock(roof),"central roof");
+            var crystal=at.offset(17,2,0);world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
+            var state=world.getBlockState(crystal);
+            check(state.is(LighthouseBlocks.CRYSTALS.get())&&state.canSurvive(world,crystal)&&state.getLightEmission()>0,"existing lit crystal");
+            var bench=at.offset(14,1,3);world.getChunk(bench.getX()>>4,bench.getZ()>>4);
+            check(world.getBlockState(bench).is(Blocks.DARK_OAK_STAIRS),"native seating");
+            var altar=at.offset(0,4,-18);world.getChunk(altar.getX()>>4,altar.getZ()>>4);
+            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get())&&world.getBlockState(altar).canSurvive(world,altar),"native altar");
+            System.out.println("CHERNORIZETS_TEMPLE_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+at);
+            t.succeed();return;
+        }
+        throw new GameTestAssertException("No accepted temple in bounded candidate search seed="+world.getSeed()+" sampled="+sampled);
+    }
+
     @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeDragonMotherIsland(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
