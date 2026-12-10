@@ -46,6 +46,7 @@ public final class ChernorizetsTemplePiece extends StructurePiece {
         case OAK->Blocks.OAK_PLANKS.defaultBlockState();case STRIPPED_DARK->Blocks.STRIPPED_DARK_OAK_LOG.defaultBlockState();
         case STRIPPED_OAK->Blocks.STRIPPED_OAK_LOG.defaultBlockState();case SANDSTONE->Blocks.SMOOTH_SANDSTONE.defaultBlockState();
         case AMETHYST->Blocks.AMETHYST_BLOCK.defaultBlockState();
+        case CRYSTAL->LighthouseBlocks.CRYSTALS.get().defaultBlockState();
         case LIGHT->ObsidianRidgeBlocks.CRYSTAL_STONE.get().defaultBlockState();
         case ROOF_N->stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,Direction.NORTH);
         case ROOF_S->stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS,Direction.SOUTH);

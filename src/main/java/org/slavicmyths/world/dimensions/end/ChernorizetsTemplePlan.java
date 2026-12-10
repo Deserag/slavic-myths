@@ -5,7 +5,7 @@ public final class ChernorizetsTemplePlan {
     public static final int VERSION=1,RADIUS=50,BOTTOM=-18,TOP=42;
     public enum Material { AIR, RIDGE, OBSIDIAN, STONE, COBBLE, MOSSY_COBBLE, ANDESITE, STONE_BRICK,
         CRACKED_BRICK, MOSSY_BRICK, CHISELED_BRICK, CLAY_BRICK, BLACKSTONE, BLACK_BRICK,
-        DARK_LOG, SPRUCE, OAK, STRIPPED_DARK, STRIPPED_OAK, SANDSTONE, AMETHYST, LIGHT,
+        DARK_LOG, SPRUCE, OAK, STRIPPED_DARK, STRIPPED_OAK, SANDSTONE, AMETHYST, LIGHT, CRYSTAL,
         ROOF_N, ROOF_S, ROOF_E, ROOF_W, STEP_N }
     private final long seed;
     public ChernorizetsTemplePlan(long seed){this(seed,VERSION);}
@@ -26,7 +26,9 @@ public final class ChernorizetsTemplePlan {
         return new Column(x,z,Math.hypot(x,z),oct(x,z),post,ix,iz,entry,path);
     }
     private Material masonry(int x,int y,int z,boolean formal){
-        int h=hash(x,y,z);
+        // Mix larger stone patches with occasional individual worn bricks, not a pure checkerboard.
+        int patch=hash(Math.floorDiv(x,3),Math.floorDiv(y,2),Math.floorDiv(z,3));
+        int h=hash(x,y,z)<22?hash(x,y,z):patch;
         if(formal)return h<52?Material.STONE_BRICK:h<65?Material.CRACKED_BRICK:h<73?Material.MOSSY_BRICK:h<82?Material.ANDESITE:h<89?Material.STONE:h<96?Material.COBBLE:Material.CLAY_BRICK;
         return h<30?Material.COBBLE:h<52?Material.STONE:h<70?Material.ANDESITE:h<80?Material.MOSSY_COBBLE:h<92?Material.RIDGE:Material.OBSIDIAN;
     }
@@ -82,7 +84,7 @@ public final class ChernorizetsTemplePlan {
                     if(u%7==3&&y==7)return Material.LIGHT;
                 }
             }
-            if(o<=18&&y==1&&((Math.abs(x)==17&&Math.abs(z)<=1)||(Math.abs(z)==17&&Math.abs(x)<=1)))return Material.LIGHT;
+            if(o<=18&&((Math.abs(x)==17&&Math.abs(z)<=1)||(Math.abs(z)==17&&Math.abs(x)<=1))){if(y==1)return Material.LIGHT;if(y==2&&Math.abs(x+z)==17)return Material.CRYSTAL;}
             if(o>=20&&y==13&&hash(x,0,z)<13)return Material.LIGHT;
             if(door&&o>=20&&y==11)return Material.STRIPPED_OAK;
             return Material.AIR;
@@ -109,7 +111,7 @@ public final class ChernorizetsTemplePlan {
             if(c.post==1&&!c.entrance&&y>=2&&y<roof-1)return y==3||y==roof-2?Material.STRIPPED_OAK:Material.DARK_LOG;
             if(!c.entrance&&(r>=45||r<=37)&&y<=2)return masonry(x,y,z,true);
             if(!c.entrance&&(r>=45||r<=37)&&y==3&&((x+z)&3)==0)return Material.STRIPPED_OAK;
-            if(y==7&&r>=39&&r<=44)return Material.SPRUCE;
+            if(y==7&&r>=39&&r<=44&&((Math.abs(x)%6==0)||(Math.abs(z)%6==0)))return Material.SPRUCE;
             if(y==6&&c.post==1&&!c.entrance)return Material.LIGHT;
         }
         // Gate, paired timber posts and stepped lintel.
@@ -118,10 +120,10 @@ public final class ChernorizetsTemplePlan {
             if(y==9||y==10&&Math.abs(x)<=5||y==11&&Math.abs(x)<=2)return Material.STRIPPED_OAK;
         }
         // Low crystal plinths in the courtyard and around the exterior wall.
-        if(y<=2&&r>=26&&r<=35&&!c.path&&((Math.abs(x)%11==0&&Math.abs(z)%11==0))){
-            return y==1?Material.RIDGE:Material.AMETHYST;
+        if(y<=3&&r>=26&&r<=35&&!c.path&&((Math.abs(x)%11==0&&Math.abs(z)%11==0))){
+            return y==1?Material.RIDGE:y==2?Material.AMETHYST:Material.CRYSTAL;
         }
-        if(y==1&&r>=47&&r<=49&&hash(x,0,z)<9)return Material.RIDGE;
+        if(r>=47&&r<=49&&hash(x,0,z)<9){if(y==1)return Material.RIDGE;if(y==2)return Material.CRYSTAL;}
         return Material.AIR;
     }
 }

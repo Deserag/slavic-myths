@@ -44,6 +44,8 @@ public final class ChernorizetsTempleStructure extends Structure {
             if(!ChernorizetsTemplePlan.footprint(dx,dz))continue;
             var col=ridge.columnAt(x+dx,z+dz).orElse(null);
             if(col==null||col.topY()<y-11||col.topY()>y+22)return Optional.empty();
+            double r=Math.hypot(dx,dz);
+            if(r>48&&col.topY()<y-4||r>46&&col.topY()<y-9)return Optional.empty();
             if(col.solid(y-18)||col.solid(y-12))support++;
             area++;
         }

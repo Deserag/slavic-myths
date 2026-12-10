@@ -338,6 +338,54 @@ public final class LighthouseQaTests {
     }
 
     @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeChernorizetsTemple(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var registered=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+            .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chernorizets_temple"));
+        check(registered instanceof ChernorizetsTempleStructure,"temple registry");
+        var source=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2);
+        var dispatcher=world.getServer().getCommands().getDispatcher();
+        for(String command:new String[]{"slavicmyths dev generate chernorizets_temple",
+            "slavicmyths dev generate chernorizets_temple 5000 95 5000",
+            "slavicmyths dev generate chernorizets_temple force 5000 95 5000"}){
+            var parsed=dispatcher.parse(command,source);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"temple command "+command);
+        }
+        var structure=(ChernorizetsTempleStructure)registered;
+        var placement=StructureCandidates.placement(world,structure);check(placement!=null,"temple random spread");
+        var generator=world.getChunkSource().getGenerator();
+        int sampled=0;
+        for(int ring=0;ring<=32;ring++)for(int gx=-ring;gx<=ring;gx++)for(int gz=-ring;gz<=ring;gz++){
+            if(Math.max(Math.abs(gx),Math.abs(gz))!=ring)continue;
+            var cp=placement.getPotentialStructureChunk(world.getSeed(),gx*placement.spacing(),gz*placement.spacing());
+            if(!placement.applyAdditionalChunkRestrictions(cp.x,cp.z,world.getSeed()))continue;
+            sampled++;
+            var ctx=new Structure.GenerationContext(world.registryAccess(),generator,generator.getBiomeSource(),
+                world.getChunkSource().randomState(),world.getStructureManager(),world.getSeed(),cp,world,structure.biomes()::contains);
+            if(structure.findGenerationPoint(ctx).isEmpty())continue;
+            var chunk=world.getChunk(cp.x,cp.z);var start=chunk.getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"accepted temple start");
+            var piece=(ChernorizetsTemplePiece)start.getPieces().getFirst();var at=piece.origin();
+            for(var p:new BlockPos[]{at,at.offset(0,0,35),at.offset(40,0,0),at.offset(-29,0,12)}){
+                world.getChunk(p.getX()>>4,p.getZ()>>4);
+                check(!world.isEmptyBlock(p),"temple floor "+p);
+            }
+            for(var p:new BlockPos[]{at.above(8),at.offset(0,4,22),at.offset(0,4,42),at.offset(0,4,35)}){
+                world.getChunk(p.getX()>>4,p.getZ()>>4);
+                check(world.isEmptyBlock(p),"temple clear entry "+p);
+            }
+            var roof=at.above(32);check(!world.isEmptyBlock(roof),"central roof");
+            var crystal=at.offset(17,2,0);world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
+            var state=world.getBlockState(crystal);
+            check(state.is(LighthouseBlocks.CRYSTALS.get())&&state.canSurvive(world,crystal)&&state.getLightEmission()>0,"existing lit crystal");
+            System.out.println("CHERNORIZETS_TEMPLE_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+at);
+            t.succeed();return;
+        }
+        throw new GameTestAssertException("No accepted temple in bounded candidate search seed="+world.getSeed()+" sampled="+sampled);
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeDragonMotherIsland(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
         check(world!=null,"missing End dimension");
