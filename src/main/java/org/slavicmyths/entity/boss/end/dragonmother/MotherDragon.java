@@ -193,10 +193,16 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private void hit(ServerPlayer p,float damage,boolean bone,boolean crush){
         if(!valid(p))return;
         float scaled=damage*MotherDragonRules.pressure(phase());
-        boolean magic=switch(skill()){case LIGHT,DARK,CROSS_VOID,HEART,BONE_SPIKES,BONE_RAIN,BONE_HANDS,CAGE,STOMP->true;default->false;};
-        if(p.hurt(magic?damageSources().indirectMagic(this,this):damageSources().mobAttack(this),bone?MotherDragonEffects.boneDamage(p,scaled,crush):scaled)){
-            if(bone)MotherDragonEffects.onBoneHit(p,crush);
-            if(crush){FractureHooks.apply(p);MotherDragonEffects.ossify(p);}
+        boolean magic=MotherDragonRules.magic(skill());
+        float raw=bone?MotherDragonEffects.boneDamage(p,scaled,crush):scaled;
+        if(magic)raw=MotherDragonRules.magicDamage(raw,phase());
+        float before=p.getHealth(),absorption=p.getAbsorptionAmount();
+        if(p.hurt(magic?damageSources().indirectMagic(this,this):damageSources().mobAttack(this),raw)){
+            if(bone&&p.isAlive())MotherDragonEffects.onBoneHit(p,crush);
+            if(crush&&p.isAlive()){FractureHooks.apply(p);MotherDragonEffects.ossify(p);}
+            if(!p.isAlive())com.mojang.logging.LogUtils.getLogger().info(
+                "MotherDragon fatal hit: phase={} skill={} magic={} raw={} hpBefore={} absorptionBefore={} armor={}",
+                phase(),skill(),magic,raw,before,absorption,p.getArmorValue());
         }
     }
     private void area(ServerLevel w,Vec3 at,double r,float damage,boolean bone,boolean crush){
@@ -318,7 +324,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     }
     private void cast(ServerLevel w){
         int t=age();Skill s=skill();trackWindup(w,s,t);
-        if((s==Skill.BONE_SPIKES||s==Skill.BONE_RAIN)&&(t==32||t==42)){
+        if((s==Skill.BONE_SPIKES||s==Skill.BONE_RAIN)&&(t==30||s==Skill.BONE_RAIN&&t==50)){
             var p=castPlayer(w);if(p!=null){aim=p.position().add(p.getDeltaMovement().scale(3));ring(w,aim,5,bones());}
         }
         if(t<18&&t%4==0){ring(w,aim,s==Skill.BONE_HANDS||s==Skill.CAGE?3:5,s==Skill.LIGHT?ParticleTypes.END_ROD:s==Skill.DARK?ParticleTypes.PORTAL:bones());}
@@ -327,7 +333,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             case AXE->{if(t==18){arc(w,7,-.25F,42,true,false);for(var p:targets(w))if(p.distanceToSqr(this)<36&&hasLineOfSight(p))p.addEffect(new MobEffectInstance(ModEffects.CUT,100));}}
             case HAMMER->{if(t==25){area(w,position(),7,52,true,true);fx(w,bones(),castOrigin,45,2);}}
             case COMBO->{if(t==18)arc(w,7,-.1F,34,true,false);if(t==40)area(w,position(),7,58,true,true);}
-            case BONE_SPIKES,BONE_RAIN->{if(t>=22&&t<=52&&t%10==2){ring(w,aim,5,bones());fx(w,bones(),aim.add(0,1,0),55,2);
+            case BONE_SPIKES,BONE_RAIN->{if(MotherDragonRules.boneWave(s==Skill.BONE_RAIN?phase():1,t)){ring(w,aim,5,bones());fx(w,bones(),aim.add(0,1,0),55,2);
                 for(int i=0;i<4;i++){double a=i*Math.PI/2+t*.12;construct(w,aim.add(Math.cos(a)*2.5,0,Math.sin(a)*2.5),MotherBoneConstruct.SPIKE,20);}
                 area(w,aim,5,phase()>=3?38:30,true,false);}}
             case BONE_HANDS,CAGE->{if(t==20){var bone=construct(w,aim,s==Skill.CAGE?MotherBoneConstruct.CAGE:MotherBoneConstruct.HANDS,45);
@@ -335,8 +341,9 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
                 if(t>=20&&t%5==0)ring(w,aim,3,bones());
                 if(t==40&&grabbed!=null){var p=w.getServer().getPlayerList().getPlayer(grabbed);if(valid(p))hit(p,28,true,true);}}
             case LIGHT->{if(t>=12&&t<=20&&t%4==0)lightBeam(w,false);if(t==24)lightBeam(w,true);
-                if(phase()>=3&&t==32){var p=castPlayer(w);if(p!=null)aim=p.position();lightBeam(w,false);}
-                if(phase()>=3&&t==42)lightBeam(w,true);}
+                if(phase()>=3&&t==32){var p=castPlayer(w);if(p!=null)aim=p.position();}
+                if(phase()>=3&&(t==32||t==36||t==40))lightBeam(w,false);
+                if(phase()>=3&&t==44)lightBeam(w,true);}
             case DARK->{if(t>=20&&t<=48){pull(w,aim,14);if(t%4==0)fx(w,ParticleTypes.PORTAL,aim,30,2);}if(t==48)area(w,aim,7,36,false,false);}
             case PACK->{if(t==25)spawnPack(w);}
             case BITE->{if(t==19)mouthStrike(w,54,false);}

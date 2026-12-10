@@ -10,6 +10,17 @@ public final class MotherDragonRules {
     public static int recovery(int phase){return switch(phase){case 1->13;case 2->11;case 3->9;default->7;};}
     public static long cooldown(Skill skill,int phase){return Math.max(skill.duration+8,(long)(skill.cooldown*(phase>=3?.88:.98)));}
     public static float pressure(int phase){return 1F+.12F*Math.max(0,phase-1);}
+    /** Raw damage after pressure and resonance, before vanilla resistance/enchantments. */
+    public static float magicDamage(float raw,int phase){
+        float cap=switch(phase){case 1->14;case 2->16;case 3->18;default->20;};
+        return Math.min(raw*.52F,cap);
+    }
+    public static boolean magic(Skill skill){return switch(skill){
+        case LIGHT,DARK,CROSS_VOID,HEART,BONE_SPIKES,BONE_RAIN,BONE_HANDS,CAGE->true;
+        default->false;
+    };}
+    public static boolean boneWave(int phase,int tick){return tick==22||tick==42||phase>=3&&tick==62;}
+
     public enum Skill {
         IDLE(0,0,0,0), AXE(30,55,1,1), HAMMER(40,85,1,1), COMBO(58,125,1,1),
         BONE_SPIKES(55,110,1,4), BONE_HANDS(65,180,1,4), CAGE(65,210,1,4), LIGHT(48,100,1,4),

@@ -28,6 +28,14 @@ public final class MotherDragonAttackCheck {
         check(MotherDragonAttackAI.weight(Skill.STOMP,s(3,1,10,0,true,true,true,Skill.IDLE))==0,"no ground stomp against high flyer");
         check(MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.LIGHT,3)>MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.PACK,3),"void combo priority");
         check(MotherDragonAttackAI.chainBonus(Skill.AXE,Skill.HAMMER,1)>0,"weapon combo priority");
+        for(int phase=1;phase<=4;phase++){
+            float cap=12+phase*2;
+            check(MotherDragonRules.magicDamage(1000,phase)==cap,"magic burst cap");
+            check(Math.abs(MotherDragonRules.magicDamage(10,phase)-5.2F)<.001F,"low magic damage scaled");
+        }
+        check(!MotherDragonRules.magic(Skill.STOMP)&&MotherDragonRules.magic(Skill.LIGHT),"physical stomp and magical beam");
+        check(MotherDragonRules.boneWave(1,22)&&!MotherDragonRules.boneWave(1,32)&&MotherDragonRules.boneWave(1,42),"bone wave spacing");
+        check(!MotherDragonRules.boneWave(1,62)&&MotherDragonRules.boneWave(3,62),"advanced third wave");
         System.out.println("MOTHER_DRAGON_ATTACK_AI_PASS contextual melee, rear, ranged, flight, LOS, repeat and recovery");
     }
 }

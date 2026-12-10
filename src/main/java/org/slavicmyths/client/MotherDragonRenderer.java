@@ -141,13 +141,34 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 }
                 if(i==4)box(hSkirt,GOLD,-w+.12F,y+3.1F,-d-.18F,2*w-.24F,.64F,.2F);
             }
-            axe=part(arms[0],0,18,0);box(axe,DARK,-.85F,-23,-.85F,1.7F,43,1.7F);
-            box(axe,BONE,-9,-26,-2.5F,18,9,5);box(axe,IVORY,-12,-28,-1.5F,5,13,3);
-            box(axe,IVORY,7,-28,-1.5F,5,13,3);box(axe,CRYSTAL,-2,-24,-3,4,5,6);
-            hammer=part(arms[1],0,18,0);box(hammer,DARK,-1,-22,-1,2,42,2);
-            box(hammer,BONE,-9.6F,-29,-4.8F,19.2F,10,9.6F);box(hammer,SCALE,-6.8F,-30.2F,-5.6F,13.6F,12.4F,11.2F);
-            box(hammer,IVORY,-11,-30,-6,4,12,12);box(hammer,IVORY,7,-30,-6,4,12,12);
-            box(hammer,CRYSTAL,-2.5F,-27,-6.5F,5,5,2);
+            // Distinct sculpted weapons, open silhouette and bright ivory edges against dark cores.
+            axe=part(arms[0],0,18,0);axe.xScale=axe.yScale=axe.zScale=.83F;
+            box(axe,DARK,-.82F,-23,-.82F,1.64F,40,1.64F);
+            for(int y:new int[]{-21,-4,12})box(axe,GOLD,-1.05F,y,-1.05F,2.1F,1.6F,2.1F);
+            box(axe,SCALE,-3.1F,-25,-2.25F,6.2F,8,4.5F);
+            box(axe,GOLD,-2.7F,-26.2F,-2.5F,5.4F,1.15F,5);
+            for(int s:new int[]{-1,1}){
+                var blade=part(axe,s*3,-22,0);blade.zRot=s*.12F;
+                box(blade,BONE,s<0?-5.1F:0,-3.1F,-1.65F,5.1F,6.2F,3.3F);
+                box(blade,IVORY,s<0?-7:4.7F,-4.8F,-1.3F,2.3F,9.6F,2.6F);
+                box(blade,IVORY,s<0?-8:7,-3.35F,-.85F,1.0F,6.7F,1.7F);
+                box(blade,GOLD,s<0?-4.6F:2.6F,-.5F,-1.87F,2.0F,1, .32F);
+            }
+            box(axe,EYE,-1.5F,-23.9F,-2.6F,3,3.8F,.65F);
+            box(axe,CRYSTAL,-.8F,-23.2F,2.3F,1.6F,2.4F,.7F);
+            hammer=part(arms[1],0,18,0);hammer.xScale=hammer.yScale=hammer.zScale=.83F;
+            box(hammer,DARK,-.9F,-22,-.9F,1.8F,38,1.8F);
+            for(int y:new int[]{-20,-4,11})box(hammer,GOLD,-1.15F,y,-1.15F,2.3F,1.5F,2.3F);
+            box(hammer,SCALE,-5.4F,-27,-3.7F,10.8F,9,7.4F);
+            for(int s:new int[]{-1,1}){
+                float x=s<0?-8:5.6F;
+                box(hammer,BONE,x,-27.8F,-4.4F,2.4F,10.6F,8.8F);
+                box(hammer,IVORY,s<0?-9.2F:8,-26.8F,-3.8F,1.2F,8.6F,7.6F);
+                box(hammer,GOLD,s<0?-7.7F:6.1F,-25,-4.65F,1.6F,4.8F,.36F);
+            }
+            box(hammer,GOLD,-4.5F,-27.5F,-3.0F,9, .45F,6);
+            box(hammer,EYE,-1.65F,-25.1F,-4.0F,3.3F,4.4F,.75F);
+            box(hammer,CRYSTAL,-1.2F,-25,3.75F,2.4F,3.4F,.65F);
             int start=cubes;
             dragon=part(null,0,24,0);body=part(dragon,0,-16,0);
             loft(body,SCALE,new float[]{-19,0,5.6F,5.5F,.35F},new float[]{-14,-.2F,8.8F,8.2F,.34F},
@@ -321,9 +342,9 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 boolean weaponAttack=e.skill()==Skill.AXE||e.skill()==Skill.HAMMER||e.skill()==Skill.COMBO;
                 if(!e.passed()){
                     // Both weapons remain in separate hands, with an independent ready pose.
-                    arms[0].xRot=-.62F;arms[0].yRot=.18F;arms[0].zRot=.22F;
-                    arms[1].xRot=-.48F;arms[1].yRot=-.18F;arms[1].zRot=-.28F;
-                    axe.xRot=.88F;hammer.xRot=1.1F;
+                    arms[0].xRot=-.28F;arms[0].yRot=.05F;arms[0].zRot=.32F;
+                    arms[1].xRot=-.22F;arms[1].yRot=-.05F;arms[1].zRot=-.32F;
+                    axe.xRot=1.58F;hammer.xRot=1.58F;axe.zRot=-.32F;hammer.zRot=.32F;
                     if(weaponAttack){
                         int active=wieldHammer?1:0;int other=1-active;
                         float swing=e.skill()==Skill.COMBO&&t>=30?strike(t,40,15):pulse;
@@ -331,7 +352,7 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                         arms[active].yRot=active==0?.32F:-.32F;
                         arms[active].zRot=active==0?.26F:-.26F;
                         arms[other].xRot=-.4F;
-                        if(active==0)axe.xRot=.70F;else hammer.xRot=.70F;
+                        if(active==0){axe.xRot=.70F;axe.zRot=0;}else{hammer.xRot=.70F;hammer.zRot=0;}
                     }else if(e.skill()!=Skill.IDLE){arms[1].xRot=-1.05F;arms[1].zRot=-.38F;}
                 }else hHead.xRot=.12F;
                 return;
