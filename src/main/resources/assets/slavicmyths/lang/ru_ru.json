@@ -9539,4 +9539,9 @@
   "effect.slavicmyths.ritual_silence": "Безмолвие",
   "effect.slavicmyths.ritual_mark": "Ритуальная метка",
   "effect.slavicmyths.nav_call": "Зов Нави"
+,
+  "entity.slavicmyths.mor_drowned": "Моровой утопленник",
+  "entity.slavicmyths.mor_drowned_skeleton": "Моровой скелет-утопленник",
+  "item.slavicmyths.mor_drowned_spawn_egg": "Яйцо призыва морового утопленника",
+  "item.slavicmyths.mor_drowned_skeleton_spawn_egg": "Яйцо призыва морового скелета-утопленника"
 }

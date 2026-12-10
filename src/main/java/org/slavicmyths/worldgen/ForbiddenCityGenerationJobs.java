@@ -162,7 +162,8 @@ public final class ForbiddenCityGenerationJobs {
                 center.setStartForStructure(structure,new StructureStart(structure,owner,0,new PiecesContainer(List.of(piece))));center.setUnsaved(true);
                 for(var cp:footprint){var c=w.getChunkSource().getChunkNow(cp.x,cp.z);if(c!=null){c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}}
                 ManualStructureRecords.get(w).replace(token,"site/forbidden_city",0,arrival,box);
-                finish(true,"Город создан. Вход: "+arrival.toShortString()+". Цитадель: "+origin.offset(0,1,-96).toShortString()+". Изменено блоков: "+changed+".");
+                int guards=org.slavicmyths.marine.forbiddencity.MorCityGuards.populate(w,origin,box);
+                finish(true,"Стражей размещено: "+guards+". Город создан. Вход: "+arrival.toShortString()+". Цитадель: "+origin.offset(0,1,-96).toShortString()+". Изменено блоков: "+changed+".");
             }catch(RuntimeException ex){finish(false,ex.getMessage());}
         }
         void nextColumn(){states=null;y=minY;if(++column==256){column=0;chunk++;}}

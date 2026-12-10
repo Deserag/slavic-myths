@@ -97,5 +97,6 @@ public final class ForbiddenCityPiece extends StructurePiece {
                     if(m==ForbiddenCityPlan.Material.WATER)world.getChunk(p).markPosForPostprocessing(p.immutable());
                 }
             }
+        org.slavicmyths.marine.forbiddencity.MorCityGuards.populate(world,origin,clip);
     }
 }

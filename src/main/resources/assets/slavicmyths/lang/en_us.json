@@ -9523,4 +9523,9 @@
   "effect.slavicmyths.ritual_silence": "Ritual Silence",
   "effect.slavicmyths.ritual_mark": "Ritual Mark",
   "effect.slavicmyths.nav_call": "Call of Nav"
+,
+  "entity.slavicmyths.mor_drowned": "Mor Drowned",
+  "entity.slavicmyths.mor_drowned_skeleton": "Mor Drowned Skeleton",
+  "item.slavicmyths.mor_drowned_spawn_egg": "Mor Drowned Spawn Egg",
+  "item.slavicmyths.mor_drowned_skeleton_spawn_egg": "Mor Drowned Skeleton Spawn Egg"
 }
