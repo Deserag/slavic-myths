@@ -224,6 +224,10 @@ public final class KoscheiCastlePlan {
         m=bridge(c,y,true);if(m!=null)return m;
         m=gallery(c,y,LOWER_PALACE);if(m!=null)return m;
         m=gallery(c,y,UPPER_PALACE);if(m!=null)return m;
+        if(Math.abs(c.tx)<=3&&c.tz*Integer.signum(c.z)==17){
+            if(y==0)return c.z>0?Material.STEP_NORTH:Material.STEP_SOUTH;
+            if(y<=3)return Material.AIR;
+        }
         m=tower(c,y);if(m!=null)return m;
         m=spire(c,y);if(m!=null)return m;
         return palace(c,y);

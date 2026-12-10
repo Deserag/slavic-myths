@@ -48,6 +48,18 @@ public final class KoscheiCastleCheck {
         for(int x=-30;x<=30;x++)for(int z=-30;z<=30;z++)
             require(at(x,0,z)==null,"central ground support");
         walk(0,ARENA_Y,0);
+        require(KoscheiFoundationPlan.distance(0,0)>KoscheiFoundationPlan.MARGIN,"foundation under center");
+        for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
+            require(KoscheiFoundationPlan.distance(sx*TOWER_CENTER,sz*TOWER_CENTER)==0,"missing tower foundation");
+            walk(sx*TOWER_CENTER,0,sz*(TOWER_CENTER+17));
+        }
+        require(KoscheiFoundationPlan.target(60,68,0)==68,"fill target");
+        require(KoscheiFoundationPlan.target(76,68,0)==68,"cut target");
+        require(KoscheiFoundationPlan.target(60,68,4)==64,"fill transition");
+        require(KoscheiFoundationPlan.target(76,68,4)==72,"cut transition");
+        require(KoscheiFoundationPlan.target(60,68,8)==60,"outer terrain modified");
+        try { KoscheiFoundationPlan.target(30,68,0);throw new AssertionError("excessive terrain accepted"); }
+        catch(IllegalArgumentException expected) { }
         internalFlight(0,0,44,15,-11,19,6);
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
