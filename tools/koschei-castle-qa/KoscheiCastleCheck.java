@@ -71,6 +71,28 @@ public final class KoscheiCastleCheck {
         require(at(0,ARENA_Y+8,-26)==Material.RED,"throne back missing");
         require(at(13,60,15)==Material.BLACK,"room partitions missing");
         require(at(12,44,12)==Material.CRIMSON,"floor lighting missing");
+        // Every wall at a narrowing/widening joint has a solid cap over it.
+        for(int level:new int[]{59,74,89,104,119,134,145}){
+            for(int x=-42;x<=42;x++)for(int z=-42;z<=42;z++){
+                if(Math.abs(x)>17&&Math.abs(z)>17&&Math.abs(Math.abs(x)-Math.abs(z))<=4)continue; // explicit wing doors
+                if(Math.abs(x)<=12&&Math.abs(z)>=37)continue; // royal balcony and portals
+                Material below=at(x,level-1,z);
+                if(below==Material.DARK||below==Material.BLACK||below==Material.BONE||below==Material.GLOW_GLASS)
+                    require(solid(at(x,level,z)),"unsealed ceiling joint "+x+","+level+","+z);
+            }
+        }
+        for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
+            for(int floor:new int[]{44,59,74,89,104,119,134}){
+                for(int u=20;u<=32;u++)walk(sx*u,floor,sz*u);
+                require(solid(at(sx*32,floor,sz*32)),"wing floor missing");
+            }
+            require(solid(at(sx*32,43,sz*32)),"wing unsupported at base");
+        }
+        // The partitions extend all the way to the ceiling, not just 11 of 15 blocks.
+        for(int floor:new int[]{44,59,74,89,119,134}){
+            int ceiling=floor==134?145:floor+15;
+            for(int y=floor+1;y<ceiling;y++)require(solid(at(13,y,-16)),"open partition top "+y);
+        }
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
             Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;

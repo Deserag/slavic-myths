@@ -2,7 +2,7 @@ package org.slavicmyths.world.structures.koschei;
 
 /** Versioned, dimension-independent, block-scale blueprint. No world access. */
 public final class KoscheiCastlePlan {
-    public static final int VERSION=2, RADIUS=117, TOP=168;
+    public static final int VERSION=3, RADIUS=118, TOP=168;
     public static final int TOWER_CENTER=100, TOWER_FLOORS=8, TOWER_FLOOR_HEIGHT=10;
     public static final int LOWER_TOWER=20, UPPER_TOWER=50, LOWER_PALACE=44, UPPER_PALACE=74;
     public static final int ARENA_Y=104;
@@ -21,7 +21,7 @@ public final class KoscheiCastlePlan {
             u>=35&&u<=95&&d<=5,shape(a,b,42,74),shape(a,b,47,83));
     }
     public static boolean active(Column c) {
-        return c.tower||c.bridge||c.gallery||skullColumn(c)||spireColumn(c)||royalBalconyColumn(c);
+        return c.tower||c.bridge||c.gallery||skullColumn(c)||spireColumn(c)||royalBalconyColumn(c)||facadeColumn(c)||wingPassageColumn(c);
     }
     public static int bridgeY(int u,boolean upper) {
         return LOWER_PALACE-(Math.clamp(u,39,87)-39)/2+(upper?30:0);
@@ -152,18 +152,63 @@ public final class KoscheiCastlePlan {
         if(y>=106&&y<=108&&a<=1&&b<=1)return Material.CRIMSON;
         return null;
     }
+    private static final int WING_CENTER=32,WING_RADIUS=7;
     private static boolean spireColumn(Column c) {
-        return Math.abs(c.ax-26)<=5&&Math.abs(c.az-26)<=5;
+        return circle(c.ax-WING_CENTER,c.az-WING_CENTER,WING_RADIUS+1);
     }
+    private static boolean wingPassageColumn(Column c){
+        return c.u>=19&&c.u<=32&&c.diff<=3;
+    }
+    private static boolean wingDoor(Column c){
+        return c.ax<=WING_CENTER&&c.az<=WING_CENTER&&c.diff<=3;
+    }
+    /** Each of the four corner turrets is a continuous wing from the suspended
+     * lower palace, with seven occupied landings and inward-facing doors.
+     * Its upper levels are connected to the main stair hall at every floor. */
     private static Material spire(Column c,int y) {
-        if(!spireColumn(c)||y<105||y>153)return null;
-        int a=Math.abs(c.ax-26),b=Math.abs(c.az-26),r=y<137?5:Math.max(1,5-(y-137)/3);
-        if(!shape(a,b,r,r*2-1))return null;
-        if(y==105||y==116||y==126||y==136)return Material.IVORY;
-        if(y>=150&&a==0&&b==0)return Material.CRIMSON;
-        if(y>=137)return Material.RED;
-        if(a==r||b==r)return (a==0||b==0)&&y%10>=3&&y%10<=7?Material.GLOW_GLASS:Material.DARK;
-        return Material.AIR;
+        if(!spireColumn(c)||y<36||y>160)return null;
+        int a=Math.abs(c.ax-WING_CENTER),b=Math.abs(c.az-WING_CENTER),rr=a*a+b*b;
+        if(y<44){
+            int r= Math.min(WING_RADIUS,Math.max(1,y-36));
+            if(rr<=r*r)return y==43?Material.BONE:Material.DARK;
+            return null;
+        }
+        if(y<=144){
+            if(rr>WING_RADIUS*WING_RADIUS)return null;
+            int floor=44+(y-44)/15*15,f=y-floor;
+            if(f==0)return rr>=36?Material.BONE:Material.TILE;
+            if(wingDoor(c)&&f<=6)return Material.AIR;
+            if(rr>25){
+                if(f==14)return Material.BLACK;
+                if((a<=1||b<=1)&&f>=3&&f<=10)return f==10?Material.BONE:Material.GLOW_GLASS;
+                if(a==b||a==0||b==0)return f==1||f==12?Material.BONE:Material.BLACK;
+                return Material.DARK;
+            }
+            if(f==1&&a<=1&&b<=1)return Material.CARPET;
+            if(f<=3&&b>=3&&a<=2&&!wingDoor(c))return floor%30==14?Material.BOOKS:Material.WOOD;
+            if(f==1&&a==3&&b==0)return Material.CRIMSON;
+            if(f==8&&a==0&&b==0)return Material.CRIMSON;
+            if(f>=9&&f<=14&&a==0&&b==0)return Material.BONE;
+            return Material.AIR;
+        }
+        if(y==145&&rr<=64)return Material.BLACK;
+        if(y>=146&&y<=157){
+            int r=Math.max(1,8-(y-146)*2/3);
+            // Solid stepped roof joins every layer; no holes between successive radii.
+            if(rr<=r*r)return a<=1||b<=1||a==b?Material.BONE:Material.RED;
+        }
+        if(y>=158&&rr<=1)return Material.CRIMSON;
+        return null;
+    }
+    private static Material wingPassage(Column c,int y){
+        if(!wingPassageColumn(c)||y<44||y>140)return null;
+        int f=(y-44)%15;
+        if(f==0)return c.diff==3?Material.BONE:Material.TILE;
+        if(f>=1&&f<=6&&c.diff<=2)return Material.AIR;
+        if(f>=1&&f<=5&&c.diff==3)return f==3?Material.GLOW_GLASS:Material.BLACK;
+        if(f==7)return Material.DARK;
+        if(f==8&&c.diff==3&&c.u%5==0)return Material.CRIMSON;
+        return null;
     }
     private static boolean skullColumn(Column c){return c.z>=-48&&c.z<=-42&&c.ax<=18;}
     // Sculpture is individual building blocks, with contrasting sockets, teeth, brows and horns.
@@ -198,15 +243,15 @@ public final class KoscheiCastlePlan {
         }
         return null;
     }
-    private static int palaceRadius(int y){
-        if(y<=48)return 42;
-        if(y<=58)return 39;
-        if(y<=73)return 40;
-        if(y<=79)return 42;
-        if(y<=88)return 39;
-        if(y<=103)return 40;
-        if(y<=118)return 38;
-        if(y<=134)return 32;
+    // Radius is constant between two floors. The horizontal slab at the
+    // change of profile covers both adjacent stories, including their walls.
+    public static int palaceRadius(int y){
+        if(y<59)return 42;
+        if(y<74)return 40;
+        if(y<89)return 42;
+        if(y<104)return 39;
+        if(y<119)return 38;
+        if(y<134)return 33;
         return 30;
     }
     private static boolean palaceShape(Column c,int radius,int inset){
@@ -224,7 +269,7 @@ public final class KoscheiCastlePlan {
         if(y>=ARENA_Y-3&&y<ARENA_Y&&c.az<=46-(ARENA_Y-y))return Material.DARK;
         if(y==ARENA_Y+1&&(c.az==49||c.ax==12))return Material.RAIL;
         if(y==ARENA_Y+2&&(c.az==49||c.ax==12)&&c.ax%6==0)return Material.CRIMSON;
-        if(y>ARENA_Y&&y<=ARENA_Y+4)return Material.AIR;
+        if(y>ARENA_Y&&y<=ARENA_Y+4&&(!palaceShape(c,palaceRadius(y),0)||c.ax<=5))return Material.AIR;
         return null;
     }
     private static boolean stairZone(Column c){
@@ -248,10 +293,11 @@ public final class KoscheiCastlePlan {
             return Material.AIR;
         }
         // Real partitions: four side chambers around a broad cross-shaped circulation hall.
-        if(f<=11&&(a==13&&b>=10&&b<=radius-5||b==13&&a>=10&&a<=radius-5)){
+        if((a==13&&b>=13&&palaceShape(c,radius,3)||b==13&&a>=13&&palaceShape(c,radius,3))){
             int q=a==13?b:a;
             if(q>=18&&q<=22&&f<=6)return Material.AIR;
             if(q>=18&&q<=22&&f==7)return Material.BONE;
+            if(f==14||floor==134&&f==10)return Material.BLACK;
             if(f==10&&q%6==0)return Material.CRIMSON;
             return f==1?Material.BLACK:Material.DARK;
         }
@@ -275,6 +321,33 @@ public final class KoscheiCastlePlan {
         if(f==1&&a==18&&b==18)return Material.STEP_EAST;
         return Material.AIR;
     }
+    private static boolean facadeColumn(Column c){
+        return c.ax<=16&&c.az>=38&&c.az<=47;
+    }
+    /** Projecting central portal composition, continuous from the upper
+     * entrance to a stepped gable. No disconnected facade pieces. */
+    private static Material facade(Column c,int y){
+        if(!facadeColumn(c)||y<80||y>125)return null;
+        int a=c.ax,b=c.az;
+        int width=y<=106?13:Math.max(1,13-(y-106)/2);
+        if(a>width||b>45)return null;
+        // The royal balcony door remains traversable on both facades.
+        if(y>ARENA_Y&&y<=ARENA_Y+5&&a<=5)return Material.AIR;
+        if(b<40)return null;
+        if(y==80)return Material.BLACK;
+        if(y>=107&&a>=width-1)return y%3==0?Material.BONE:Material.BLACK;
+        if(a>=width-1)return a==width?Material.BONE:Material.DARK;
+        if(a==width-3&&(y%6==0||y==81))return Material.CRIMSON;
+        if(y<=103&&a<=8&&b>=42){
+            int half=y>=96?Math.max(1,8-(y-96)):8;
+            if(a>half)return a==half+1?Material.BONE:Material.DARK;
+            if(a<=1||a==half)return Material.BONE;
+            return Material.GLOW_GLASS;
+        }
+        if(y>=110&&a<=2&&b>=43)return Material.CRIMSON;
+        if(y<=103&&a>=10&&b>=43)return Material.RED;
+        return Material.DARK;
+    }
     private static Material palace(Column c,int y) {
         if(!c.core||y<22)return null;
         int a=c.ax,b=c.az;
@@ -288,13 +361,21 @@ public final class KoscheiCastlePlan {
         }
         int radius=palaceRadius(y);
         boolean shape=palaceShape(c,radius,0),inside=palaceShape(c,radius,3);
-        if(y<=144&&shape){
+        if(y<=144){
             int floor=44+(y-44)/15*15;
             int f=y-floor;
+            boolean previous=palaceShape(c,palaceRadius(Math.max(44,floor-1)),0);
             if(f==0){
+                if(!shape&&!previous)return null;
                 if(stairHole(c.x,c.z,y,44,15,-11,19,6))return Material.AIR;
                 if(inside&&a%6==0&&b%6==0)return Material.CRIMSON;
                 return inside?Material.TILE:Material.BLACK;
+            }
+            if(!shape){
+                // Walkable terrace on the exposed portion of the previous story.
+                if(previous&&f==1&&(!palaceShape(c,palaceRadius(floor-1),1)))return Material.RAIL;
+                if(previous&&f==2&&!palaceShape(c,palaceRadius(floor-1),1)&&(a+b)%7==0)return Material.CRIMSON;
+                return null;
             }
             boolean gate=(atEntrance(y,44)||atEntrance(y,74))&&((c.diff<=4&&c.u>=32)||a<=5&&b>=36);
             if(atEntrance(y,ARENA_Y)&&a<=5&&b>=34)gate=true;
@@ -313,20 +394,25 @@ public final class KoscheiCastlePlan {
                 if(pointed(Math.max(0,window-1),f,3,height+1)&&window>=3)return Material.BONE;
                 if(cross==0||cross==13||cross==27||a==b)
                     return f==1||f>=12?Material.BONE:Material.BLACK;
-                if(f==14&&cross%4==0)return Material.CRIMSON;
+                if(f==14||floor==134&&f==10)return cross%7==0?Material.CRIMSON:Material.BLACK;
                 return (a+b+y)%11==0?Material.BLACK:Material.DARK;
             }
             Material stairs=stair(c.x,c.z,y,44,15,-11,19,6);
             if(stairs!=null)return stairs;
             if(stairZone(c))return Material.AIR;
-            if(a%7==0&&b%7==0&&(f==13||f==14))return f==13?Material.CRIMSON:Material.BONE;
+            // Recessed floor lights already illuminate circulation. Use fewer attached ceiling fixtures.
+            if(a%14==7&&b%14==7&&floor!=134&&(f==13||f==14))return f==13?Material.CRIMSON:Material.BONE;
+            if(f==14||floor==134&&f==10){
+                if(a==13||b==13||a==0||b==0)return Material.BLACK;
+            }
             return furnishing(c,y,floor,radius);
         }
         // Multi-tiered steep royal roof: folded ridges and crown-like points.
-        if(y>=145&&y<=163){
-            int t=y-145,r=Math.max(3,30-t*3/2);
+        if(y==145&&palaceShape(c,palaceRadius(144),0))return Material.BLACK;
+        if(y>=146&&y<=163){
+            int t=y-146,r=Math.max(3,30-t*3/2);
             if(shape(a,b,r,r*7/4)){
-                if(t==0||!shape(a,b,r-2,r*7/4-3))
+                if(t==0||!shape(a,b,Math.max(0,r-3),Math.max(0,r*7/4-5)))
                     return a<=1||b<=1||a==b||t%7==0?Material.BONE:t%4==0?Material.CRIMSON:Material.RED;
                 return Material.AIR;
             }
@@ -348,7 +434,9 @@ public final class KoscheiCastlePlan {
             if(y<=3)return Material.AIR;
         }
         m=tower(c,y);if(m!=null)return m;
+        m=wingPassage(c,y);if(m!=null)return m;
         m=spire(c,y);if(m!=null)return m;
+        m=facade(c,y);if(m!=null)return m;
         return palace(c,y);
     }
     private KoscheiCastlePlan(){}
