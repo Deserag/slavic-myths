@@ -24,6 +24,26 @@ public final class KoscheiCastleCheck {
             walk(end,base+(f+1)*height,z);
         }
     }
+    private static boolean walkable(int x,int y,int z){
+        return solid(at(x,y,z))&&!solid(at(x,y+1,z))&&!solid(at(x,y+2,z));
+    }
+    private static int cell(int x,int z){return (x+RADIUS)*512+z+RADIUS;}
+    private static java.util.Set<Integer> reachable(int startX,int floor,int startZ,int minX,int maxX,int minZ,int maxZ){
+        var reached=new java.util.HashSet<Integer>();
+        var queue=new java.util.ArrayDeque<int[]>();
+        require(walkable(startX,floor,startZ),"blocked room navigation start "+startX+","+floor+","+startZ);
+        queue.add(new int[]{startX,startZ});reached.add(cell(startX,startZ));
+        int[][] directions={{1,0},{-1,0},{0,1},{0,-1}};
+        while(!queue.isEmpty()){
+            int[] p=queue.remove();
+            for(int[] d:directions){
+                int x=p[0]+d[0],z=p[1]+d[1];
+                if(x<minX||x>maxX||z<minZ||z>maxZ||reached.contains(cell(x,z))||!walkable(x,floor,z))continue;
+                reached.add(cell(x,z));queue.add(new int[]{x,z});
+            }
+        }
+        return reached;
+    }
     public static void main(String[] args){
         for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
             int x=sx*TOWER_CENTER,z=sz*TOWER_CENTER;
@@ -98,6 +118,7 @@ public final class KoscheiCastleCheck {
         require(solid(at(16,145,16)),"unsupported crown");
         int caches=0;
         var cacheKinds=java.util.EnumSet.noneOf(Material.class);
+        var reachCache=new java.util.HashMap<String,java.util.Set<Integer>>();
         // Full placement plan: every loot chest has a floor, clear lid and accessible neighbor.
         for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
             Column c=column(x,z);
@@ -108,14 +129,22 @@ public final class KoscheiCastleCheck {
                 caches++;cacheKinds.add(m);
                 require(solid(at(x,y-1,z)),"unsupported chest "+x+","+y+","+z);
                 require(!solid(at(x,y+1,z)),"blocked chest lid "+x+","+y+","+z);
-                boolean access=false;
+                boolean access=false,connected=false;
+                int floor=y-1;
+                int cx=c.tower()?(x<0?-TOWER_CENTER:TOWER_CENTER):0;
+                int cz=c.tower()?(z<0?-TOWER_CENTER:TOWER_CENTER):0;
+                int extent=c.tower()?18:49;
+                String cacheKey=cx+":"+floor+":"+cz;
+                var reached=reachCache.computeIfAbsent(cacheKey,k->reachable(cx+(c.tower()?4:0),floor,cz,cx-extent,cx+extent,cz-extent,cz+extent));
                 for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1}}){
                     int nx=x+d[0],nz=z+d[1];
-                    if(solid(at(nx,y-1,nz))&&!solid(at(nx,y,nz))&&!solid(at(nx,y+1,nz)))access=true;
+                    if(walkable(nx,floor,nz))access=true;
+                    if(reached.contains(cell(nx,nz)))connected=true;
                     Material neighbor=at(nx,y,nz);
                     require(neighbor==null||!neighbor.name().startsWith("CHEST_"),"adjacent chest");
                 }
                 require(access,"inaccessible chest "+x+","+y+","+z);
+                require(connected,"isolated chest "+x+","+y+","+z);
             }
         }
         require(caches>=20&&cacheKinds.size()==4,"too few themed loot caches: "+caches+" "+cacheKinds);
