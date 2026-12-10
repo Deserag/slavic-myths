@@ -1,4 +1,7 @@
 {
+  "entity.slavicmyths.great_sky_whale": "Великий небесный кит",
+  "item.slavicmyths.great_sky_whale_spawn_egg": "Яйцо призыва Великого небесного кита",
+  "effect.slavicmyths.whale_stun": "Оглушение",
   "item.slavicmyths.folk_gusli": "Гусли",
   "subtitles.slavicmyths.folk_gusli": "Гусли: звучание",
   "item.slavicmyths.folk_balalaika": "Балалайка",
