@@ -24,7 +24,7 @@ public final class CursedShipEncounter {
     /** Called only on the server thread; no world scan for ordinary item movement. */
     public static boolean hasActiveNear(ServerLevel world,AABB region) {
         for(var ship:ACTIVE)if(!ship.isRemoved() && ship.level()==world
-                && ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,18,ship.modularConfiguration().physicalRadius()+3D).intersects(region))return true;
+                && ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,24,ship.modularConfiguration().physicalRadius()+3D).intersects(region))return true;
         return false;
     }
     private CursedShipEncounter() {}
