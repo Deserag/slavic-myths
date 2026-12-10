@@ -17,7 +17,7 @@ public final class HelmsmenEncounter {
     }
     public static boolean populate(ServerLevel w,FirstShipEntity ship){
         if(ACTIVE.containsKey(ship))return false;
-        BlockPos a=HelmsmanDeck.find(ship,2,0,12,false),b=HelmsmanDeck.find(ship,2,0,-16,true);
+        BlockPos a=HelmsmanDeck.find(ship,2,0,15,false),b=HelmsmanDeck.find(ship,3,0,-24,true);
         if(a==null||b==null||a.equals(b))return false;
         var captain=HelmsmenContent.CAPTAIN.get().create(w);var navigator=HelmsmenContent.NAVIGATOR.get().create(w);
         if(captain==null||navigator==null)return false;
@@ -28,7 +28,7 @@ public final class HelmsmenEncounter {
     }
     public static void abort(ServerLevel w,FirstShipEntity ship){
         var state=ACTIVE.remove(ship);if(state!=null)for(var id:List.of(state.captain,state.navigator))if(w.getEntity(id) instanceof Helmsman h)h.discard();
-        for(var mob:w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,18,ship.modularConfiguration().physicalRadius()+3D),m->m instanceof org.slavicmyths.marine.cursedship.crew.CrewMember c&&c.crew().belongs(ship)))mob.discard();
+        for(var mob:w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,24,ship.modularConfiguration().physicalRadius()+3D),m->m instanceof org.slavicmyths.marine.cursedship.crew.CrewMember c&&c.crew().belongs(ship)))mob.discard();
     }
     public static boolean victorious(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.captainDead&&state.navigatorDead;}
     public static boolean engaged(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.engaged&&!victorious(s);}
