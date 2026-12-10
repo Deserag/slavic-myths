@@ -163,6 +163,19 @@ public final class KoscheiCastleJobs {
                         pos.set(x,origin.getY()+y,z);
                         var old=w.getBlockState(pos);
                         var desired=palette.get(m);
+                        if(y==0&&!desired.isAir()){
+                            BlockPos support=pos.below();
+                            BlockState ground=w.getBlockState(support);
+                            if(phase==Phase.PREFLIGHT){
+                                var c=terrainByPos.get(support.asLong());
+                                if(c!=null){
+                                    if(!ground.equals(c.before()))throw new IllegalStateException("Грунт изменился после обследования: "+support.toShortString());
+                                    ground=c.after();
+                                }
+                            }
+                            if(!ground.getFluidState().isEmpty()||!ground.isFaceSturdy(w,support,Direction.UP))
+                                throw new IllegalStateException("Нет устойчивой опоры под блоком основания: "+support.toShortString());
+                        }
                         if(phase==Phase.PREFLIGHT){
                             var c=terrainByPos.get(pos.asLong());
                             if(c!=null){

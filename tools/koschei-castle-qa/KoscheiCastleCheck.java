@@ -51,6 +51,7 @@ public final class KoscheiCastleCheck {
         require(KoscheiFoundationPlan.distance(0,0)>KoscheiFoundationPlan.MARGIN,"foundation under center");
         for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
             require(KoscheiFoundationPlan.distance(sx*TOWER_CENTER,sz*TOWER_CENTER)==0,"missing tower foundation");
+            require(KoscheiFoundationPlan.distance(sx*TOWER_CENTER,sz*(TOWER_CENTER+17))==0,"missing entrance footing");
             walk(sx*TOWER_CENTER,0,sz*(TOWER_CENTER+17));
         }
         require(KoscheiFoundationPlan.target(60,68,0)==68,"fill target");
