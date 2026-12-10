@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install asset generator dependencies
-        run: python3 -m pip install numpy pillow soundfile
+        run: python3 -m pip install -r tools/sand_king/requirements.txt pillow
       - name: Build Minecraft 1.21.1 NeoForge with Java21
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Store unverified test JAR

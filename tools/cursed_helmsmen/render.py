@@ -9,7 +9,7 @@ def render(name,angle=0,w=720,h=1080):
  rig=json.loads((P/(name+'.json')).read_text()); rgba=np.zeros((h,w,4),np.uint8);depth=np.full((h,w),-np.inf,np.float32);a=math.radians(angle);cam=np.array([math.sin(a)*.985,.17,-math.cos(a)*.985]);cam/=np.linalg.norm(cam);right=np.cross(cam,[0,1,0]);right/=np.linalg.norm(right);up=np.cross(right,cam); M=np.array([right,up,cam]); meshes=[]
  poses=rig['metadata'].get('preview_pose',{});transforms={}
  for n,b in rig['bones'].items():
-  R=rot(poses.get(n,[0,0,0]));p=np.array(b['pivot']);t=p-R@p
+  R=rot(np.array(b['rotation'])+np.array(poses.get(n,[0,0,0])));p=np.array(b['pivot']);t=p-R@p
   if b['parent'] is not None:
    pr,pt=transforms[b['parent']];t=pr@t+pt;R=pr@R
   transforms[n]=(R,t)
