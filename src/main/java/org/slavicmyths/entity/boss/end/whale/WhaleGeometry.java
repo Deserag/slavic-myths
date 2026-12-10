@@ -119,7 +119,7 @@ public final class WhaleGeometry {
     /** A local surface contact, with no snapping to a remote or invisible plane. */
     public record Contact(int node,Vec3 local){}
     public static Contact contact(Vec3 feet,Pose p){
-        Contact best=null;double error=.32;
+        Contact best=null;double error=Double.POSITIVE_INFINITY;
         for(Box b:BOXES){
             Vec3 v=local(feet,b.node,p);
             if(v.x<b.x-.10||v.x>b.x+b.w+.10||v.z<b.z-.10||v.z>b.z+b.d+.10)continue;
@@ -127,7 +127,8 @@ public final class WhaleGeometry {
             Vec3 up=world(new Vec3(v.x,b.y-1,v.z),b.node,p).subtract(surface);
             if(up.y<1.4)continue; // do not glue walkers to steep surfaces
             double e=Math.abs(surface.y-feet.y);
-            if(e<=error){error=e;best=new Contact(b.node,new Vec3(v.x,b.y,v.z));}
+            double tolerance=.24+.8*Math.sqrt(Math.max(0,1-up.y*up.y/4));
+            if(e<=tolerance&&e<=error){error=e;best=new Contact(b.node,new Vec3(v.x,b.y,v.z));}
         }
         return best;
     }
