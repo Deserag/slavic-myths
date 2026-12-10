@@ -45,7 +45,7 @@ public final class CursedCrewSpawner {
             ((CrewMember)mob).crew().sync(mob,ship);
     }
     public static int count(ServerLevel world,FirstShipEntity ship){
-        return world.getEntitiesOfClass(Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,18,ship.modularConfiguration().physicalRadius()+3D),
+        return world.getEntitiesOfClass(Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,24,ship.modularConfiguration().physicalRadius()+3D),
             m->m.isAlive()&&m instanceof CrewMember c&&c.crew().belongs(ship)).size();
     }
     private CursedCrewSpawner(){}
