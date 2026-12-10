@@ -36,7 +36,7 @@ public final class CursedShipPilot {
             else farTicks=0;
         }
         if(farTicks>=GRACE_TICKS)return false;
-        if(ship.tickCount==40 && farTicks==0) org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.populate(world,ship);
+        org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.tick(world,ship);
         if(farTicks==0 && ship.tickCount%10==0) {
             double spread=Math.min(8,ship.modularConfiguration().width()/2D);
             world.sendParticles(ParticleTypes.SOUL,ship.getX(),ship.getY()+3,ship.getZ(),8,spread,2,spread,.015D);
@@ -45,7 +45,7 @@ public final class CursedShipPilot {
     }
 
     public ShipRigidMotion.Control control(ServerLevel world,FirstShipEntity ship) {
-        if(stopped || farTicks>0 || ship.tickCount<40) return ShipRigidMotion.Control.IDLE;
+        if(stopped || farTicks>0 || ship.tickCount<40 || org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.victorious(ship)) return ShipRigidMotion.Control.IDLE;
         if(Double.isNaN(desiredYaw))desiredYaw=ship.getYRot();
         if(turnTicks>0) {
             turnTicks--;
@@ -62,7 +62,7 @@ public final class CursedShipPilot {
         }
         double delta=ShipRigidMotion.wrapDegrees(desiredYaw-ship.getYRot());
         double rudder=Math.max(-.30D,Math.min(.30D,delta/60D));
-        return new ShipRigidMotion.Control(Math.abs(delta)>30D?.12D:.48D,rudder);
+        return new ShipRigidMotion.Control((Math.abs(delta)>30D?.12D:.48D)*(org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.engaged(ship)?.5D:1D),rudder);
     }
 
     public void blocked(){ if(turnTicks==0){turnTicks=90;escapeSign=-escapeSign;desiredYaw=Double.NaN;} }

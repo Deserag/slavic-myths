@@ -8710,5 +8710,12 @@
   "buyan.gate.inventory_full": "Освободите место в инвентаре и снова сдайте заказы.",
   "buyan.gate.reward": "Получена награда: Камень возвращения на Буян.",
   "entity.slavicmyths.cursed_drowned": "Проклятый утопленник",
-  "entity.slavicmyths.drowned_skeleton": "Скелет-утопленник"
+  "entity.slavicmyths.drowned_skeleton": "Скелет-утопленник",
+  "entity.slavicmyths.cursed_captain": "Проклятый капитан",
+  "entity.slavicmyths.cursed_navigator": "Проклятая кормчая",
+  "item.slavicmyths.cursed_captain_spawn_egg": "Яйцо призыва проклятого капитана",
+  "item.slavicmyths.cursed_navigator_spawn_egg": "Яйцо призыва проклятой кормчей",
+  "item.slavicmyths.cursed_drowned_spawn_egg": "Яйцо призыва проклятого утопленника",
+  "item.slavicmyths.drowned_skeleton_spawn_egg": "Яйцо призыва скелета-утопленника",
+  "entity.slavicmyths.helmsmen.rage": "Потеря родственной души"
 }

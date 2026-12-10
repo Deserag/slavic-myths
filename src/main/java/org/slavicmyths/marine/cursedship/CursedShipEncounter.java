@@ -69,7 +69,14 @@ public final class CursedShipEncounter {
             var ship=RaftContent.FIRST_SHIP.get().create(world);
             if(ship==null)return null;
             if(!ship.initializeCursedShip(world,anchor,world.random.nextInt(4)))continue;
-            if(world.addFreshEntity(ship)){ACTIVE.add(ship);return ship;}
+            if(world.addFreshEntity(ship)){
+                ACTIVE.add(ship);
+                if(!org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.populate(world,ship)){
+                    ship.discard();ACTIVE.remove(ship);continue;
+                }
+                org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.populate(world,ship);
+                return ship;
+            }
         }
         return null;
     }

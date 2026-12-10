@@ -8694,5 +8694,12 @@
   "buyan.gate.inventory_full": "Free an inventory slot and submit your orders again.",
   "buyan.gate.reward": "Reward received: Buyan Return Stone.",
   "entity.slavicmyths.cursed_drowned": "Cursed Drowned",
-  "entity.slavicmyths.drowned_skeleton": "Drowned Skeleton"
+  "entity.slavicmyths.drowned_skeleton": "Drowned Skeleton",
+  "entity.slavicmyths.cursed_captain": "Cursed Captain",
+  "entity.slavicmyths.cursed_navigator": "Cursed Navigator",
+  "item.slavicmyths.cursed_captain_spawn_egg": "Cursed Captain Spawn Egg",
+  "item.slavicmyths.cursed_navigator_spawn_egg": "Cursed Navigator Spawn Egg",
+  "item.slavicmyths.cursed_drowned_spawn_egg": "Cursed Drowned Spawn Egg",
+  "item.slavicmyths.drowned_skeleton_spawn_egg": "Drowned Skeleton Spawn Egg",
+  "entity.slavicmyths.helmsmen.rage": "Loss of a Kindred Soul"
 }

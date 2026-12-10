@@ -44,7 +44,7 @@ public final class DeckCrewBrain {
         return true;
     }
     private static BlockPos cell(double x,double z){return new BlockPos((int)Math.round(x),0,(int)Math.round(z));}
-    private static boolean visible(FirstShipEntity ship,Vec3 a,Vec3 b){
+    public static boolean visible(FirstShipEntity ship,Vec3 a,Vec3 b){
         var palette=ship.serverMovingPalette();
         if(palette==null)return false;
         // Sample in the detached hull's actual local block space, not empty world chunks.

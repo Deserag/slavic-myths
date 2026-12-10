@@ -192,11 +192,14 @@ def build(female):
    x=-4.5+rng.random()*8.9;y=35.9+rng.random()*.8;box('head',(x,y,-4.92),(.42,.38,.13),rng.choice(['moss','coat2','goldshadow']))
  # Scale BODY + headwear to chosen full height; weapons are independent but scale with rig.
  refine(female,B,C,bone,box,line)
+ # Weapons are gripped across the palm; blade/handle axis perpendicular to forearm.
+ if not female:
+  for n in ('sabre','dirk'):B[n]['rotation']=[90,0,0]
  scale=(31.2 if female else 36.8)/(36.0 if female else 40.1)
  for b in B.values():b['pivot']=[round(v*scale,4) for v in b['pivot']]
  for c in C:
   for k in ('center','size','pivot'):c[k]=[round(v*scale,4) for v in c[k]]
- return dict(format_version=1,units_per_block=16,colors=COL,bones=B,cubes=C,metadata={'height_blocks':1.95 if female else 2.3,'front':'-Z','prototype':True,'weapon_bones':['harpoon','lantern'] if female else ['sabre','dirk'],'preview_pose':({'R_arm':[18,0,-22],'R_forearm':[20,0,0],'harpoon':[-38,0,42],'L_arm':[-9,0,9],'L_forearm':[-15,0,0]} if female else {'R_arm':[-9,0,-11],'L_arm':[-12,0,10],'L_forearm':[-18,0,0],'sabre':[0,0,-7]}),'parry_design':None if female else {'guard_ticks':24,'cooldown_ticks':180,'frontal_only':True,'telegraph_ticks':8,'counterattack_optional':True}})
+ return dict(format_version=1,units_per_block=16,colors=COL,bones=B,cubes=C,metadata={'height_blocks':1.95 if female else 2.3,'front':'-Z','prototype':False,'weapon_bones':['harpoon','lantern'] if female else ['sabre','dirk'],'preview_pose':({'R_arm':[18,0,-22],'R_forearm':[20,0,0],'harpoon':[-38,0,42],'L_arm':[-9,0,9],'L_forearm':[-15,0,0]} if female else {'R_arm':[-9,0,-11],'L_arm':[-12,0,10],'L_forearm':[-18,0,0],'sabre':[0,0,-7]}),'parry_design':None if female else {'guard_ticks':24,'cooldown_ticks':180,'frontal_only':True,'telegraph_ticks':8,'counterattack_optional':True}})
 
 if __name__=='__main__':
  for female,name in [(False,'captain'),(True,'navigator')]:

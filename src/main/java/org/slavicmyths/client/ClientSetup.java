@@ -322,6 +322,7 @@ public final class ClientSetup {
 
     @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers event){
 
+        org.slavicmyths.client.HelmsmanRenderer.register(event);
         event.registerEntityRenderer(org.slavicmyths.marine.cursedship.crew.CursedCrewContent.DROWNED.get(), net.minecraft.client.renderer.entity.DrownedRenderer::new);
         event.registerEntityRenderer(org.slavicmyths.marine.cursedship.crew.CursedCrewContent.SKELETON.get(), DrownedSkeletonRenderer::new);
         event.registerEntityRenderer(ModEntities.POSAD_RESIDENT.get(), PosadResidentRenderer::new);

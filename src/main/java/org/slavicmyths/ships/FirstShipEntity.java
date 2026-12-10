@@ -1630,6 +1630,7 @@ public final class FirstShipEntity extends Boat {
                 if (isCursedShip()) {
                     org.slavicmyths.marine.cursedship.CursedShipPilot.carryItems(this, oldX, oldY, oldZ, oldYaw);
                     org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.carry(server,this,oldX,oldY,oldZ);
+                    org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.carry(server,this);
                 }
             }
             FirstShipNetwork.sendMotionPose(this);
