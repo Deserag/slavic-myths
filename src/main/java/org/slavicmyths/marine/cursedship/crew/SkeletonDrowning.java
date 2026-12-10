@@ -21,8 +21,9 @@ public final class SkeletonDrowning {
         if(data.contains(CONVERT)){
             int left=data.getInt(CONVERT)-1;
             if(left>0){data.putInt(CONVERT,left);if(left%20==0)world.sendParticles(ParticleTypes.BUBBLE,skeleton.getX(),skeleton.getY(0.7),skeleton.getZ(),3,.2,.3,.2,.01);return;}
+            float health=skeleton.getHealth();
             var drowned=skeleton.convertTo(CursedCrewContent.SKELETON.get(),true);
-            if(drowned!=null){drowned.setHealth(Math.min(skeleton.getHealth(),drowned.getMaxHealth()));drowned.playSound(SoundEvents.ZOMBIE_CONVERTED_TO_DROWNED,1F,1F);}
+            if(drowned!=null){drowned.setHealth(Math.min(health,drowned.getMaxHealth()));drowned.playSound(SoundEvents.ZOMBIE_CONVERTED_TO_DROWNED,1F,1F);}
             else data.remove(CONVERT);
             return;
         }

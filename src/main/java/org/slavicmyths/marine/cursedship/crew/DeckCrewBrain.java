@@ -18,6 +18,7 @@ public final class DeckCrewBrain {
     private UUID owner;
     private CrewRole role;
     private int floor, cooldown, retarget;
+    private int aimTicks;
     private double x,z;
     private LivingEntity target;
     private BlockPos patrol;
@@ -26,7 +27,7 @@ public final class DeckCrewBrain {
     public boolean belongs(FirstShipEntity ship){return owner!=null&&owner.equals(ship.getUUID());}
     public void bind(Mob mob,FirstShipEntity ship,CrewRole role,int floor,int x,int z){
         owner=ship.getUUID();this.role=role;this.floor=floor;this.x=x;this.z=z;
-        mob.setNoAi(true);mob.setNoGravity(true);mob.setCanPickUpLoot(false);
+        mob.setNoAi(true);mob.setNoGravity(true);mob.setCanPickUpLoot(false);mob.setPersistenceRequired();
         sync(mob,ship);
     }
     public void sync(Mob mob,FirstShipEntity ship){
@@ -77,13 +78,20 @@ public final class DeckCrewBrain {
         }
         if(target!=null&&target.isAlive()){
             double distance=mob.distanceTo(target);
-            boolean line=mob.hasLineOfSight(target)&&visible(ship,mob.getEyePosition(),target.getEyePosition());
-            if(line&&distance<=role.reach){
-                mob.lookAt(target,30F,30F);
-                if(cooldown==0){attack(mob,target);cooldown=role.cooldown;}
+            if(distance<=role.reach && mob.hasLineOfSight(target)&&visible(ship,mob.getEyePosition(),target.getEyePosition())){
+                mob.lookAt(target,30F,30F);mob.setAggressive(true);
+                if(role.ranged && cooldown<=20){
+                    if(!mob.isUsingItem())mob.startUsingItem(InteractionHand.MAIN_HAND);
+                    aimTicks++;
+                }
+                if(role==CrewRole.GUARD && cooldown>5 && !mob.isUsingItem())mob.startUsingItem(InteractionHand.OFF_HAND);
+                if(cooldown==0 && (!role.ranged||aimTicks>=20)){
+                    mob.stopUsingItem();attack(mob,target);cooldown=role.cooldown;aimTicks=0;
+                }
                 sync(mob,ship);return;
             }
         }
+        mob.setAggressive(false);if(mob.isUsingItem())mob.stopUsingItem();aimTicks=0;
         if(!route.isEmpty()){
             BlockPos next=route.peek();
             double dx=next.getX()-x,dz=next.getZ()-z,d=Math.hypot(dx,dz);
