@@ -93,7 +93,7 @@ public final class KoscheiCastlePlan {
         if(y==20||y==50||y==80){
             int outer=y==20?17:y==50?15:13;
             if(rr<=outer*outer){
-                if(stairHole(c.tx,c.tz,y,0,10,-7,0,7))return Material.AIR;
+                if(stairHole(c.tx,c.tz,y,0,10,-7,-3,7))return Material.AIR;
                 return rr>(outer-1)*(outer-1)?Material.BONE:(a+b)%7==0?Material.CRIMSON:Material.TILE;
             }
         }
@@ -111,7 +111,7 @@ public final class KoscheiCastlePlan {
         if(y<=80&&rr<=radius*radius){
             boolean inside=rr<=(radius-2)*(radius-2);
             if(f==0){
-                if(stairHole(c.tx,c.tz,y,0,10,-7,0,7))return Material.AIR;
+                if(stairHole(c.tx,c.tz,y,0,10,-7,-3,7))return Material.AIR;
                 return inside&&a%5==0&&b%5==0?Material.CRIMSON:inside?Material.TILE:Material.BLACK;
             }
             boolean outward=c.tz*Integer.signum(c.z)>=radius-3;
@@ -129,10 +129,10 @@ public final class KoscheiCastlePlan {
                 return (a+b+y)%11==0?Material.BLACK:Material.DARK;
             }
             if(floor==0&&a<=3&&c.tz*Integer.signum(c.z)>=8&&f<=6)return Material.AIR;
-            Material stairs=stair(c.tx,c.tz,y,0,10,-7,0,7);
+            Material stairs=stair(c.tx,c.tz,y,0,10,-7,-3,7);
             if(stairs!=null)return stairs;
             // Keep the entire alternating stair lane and its turnaround free of furniture.
-            if(c.tx>=-9&&c.tx<=5&&c.tz>=-1&&c.tz<=7)return Material.AIR;
+            if(c.tx>=-9&&c.tx<=5&&c.tz>=-4&&c.tz<=4)return Material.AIR;
             if(a%4==0&&b%4==0&&(f==8||f==9))return f==8?Material.CRIMSON:Material.BONE;
             if(f<=4&&c.tz<=-(radius-4)&&a<=radius-6&&a%4!=3)return floor%30==0?Material.WOOD:Material.BOOKS;
             if(f==1&&c.tx>=6&&c.tx<=8&&Math.abs(c.tz)<=2)return Material.TABLE;
