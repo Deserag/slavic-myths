@@ -120,7 +120,7 @@ public final class DeckCrewBrain {
     private List<BlockPos> path(FirstShipEntity ship,BlockPos start,BlockPos goal){
         var queue=new ArrayDeque<BlockPos>();var prev=new HashMap<BlockPos,BlockPos>();
         queue.add(start);prev.put(start,start);BlockPos best=start;
-        while(!queue.isEmpty()&&prev.size()<450){
+        while(!queue.isEmpty()&&prev.size()<1000){
             BlockPos at=queue.remove();
             if(at.distSqr(goal)<best.distSqr(goal))best=at;
             if(at.equals(goal))break;
