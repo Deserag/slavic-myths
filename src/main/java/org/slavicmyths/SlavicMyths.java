@@ -90,11 +90,13 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.DragonMotherIslandStructure.init();
         org.slavicmyths.world.dimensions.end.ChernorizetsTempleStructure.init();
         org.slavicmyths.entity.boss.end.lighthouse.GuardianContent.init();
+        org.slavicmyths.entity.boss.end.whale.WhaleContent.init();
         org.slavicmyths.entity.boss.end.koschei.KoscheiContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.koschei.KoscheiContent::attributes);
         org.slavicmyths.entity.boss.end.stargazer.StargazerContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.stargazer.StargazerContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);
+        bus.addListener(org.slavicmyths.entity.boss.end.whale.WhaleContent::attributes);
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);
