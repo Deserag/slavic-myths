@@ -171,6 +171,7 @@ public final class ClientSetup {
 
         bus.addListener(FirebirdClient::renderers);
         bus.addListener(EndFaunaClient::renderers);
+        bus.addListener(GreatSkyWhaleRenderer::register);
         bus.addListener(SirinGuardRenderer::register);
         bus.addListener(EndFamilyDragonRenderer::register);
         bus.addListener(MotherDragonRenderer::register);
