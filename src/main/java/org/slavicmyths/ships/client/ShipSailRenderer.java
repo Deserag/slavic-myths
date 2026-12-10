@@ -20,6 +20,26 @@ public final class ShipSailRenderer {
         render(config,access,pose,buffers,light,phase,pressure,false);
     }
     public static void render(ShipBuildConfiguration config,RegistryAccess access,PoseStack pose,MultiBufferSource buffers,int light,double phase,double pressure,boolean cursed){
+        if(cursed && ShipSailRigGeometry.isFrigate(config.structure())){
+            // Four large, continuous square sails instead of short narrow strips.
+            // Their edges use the actual horizontal yards at Y=21 and Y=39.
+            var plan=config.structure();
+            for(int i=0;i<plan.mastPositions().size();i++){
+                boolean central=i==1||i==2;
+                int tier=plan.sailTiers().get(i);
+                double z=plan.mastPositions().get(i);
+                double span=(central?8D:6D)+tier-1D;
+                var panel=new ShipSailRigGeometry.Panel(i,tier,z,22D,39D,span);
+                pose.pushPose();pose.translate(0,0,z);
+                cursedSurface(panel,i==1,pose,buffers,light,phase,pressure);
+                if(central && tier==3){
+                    var top=new ShipSailRigGeometry.Panel(i,tier,z,40D,45D,span-3D);
+                    cursedSurface(top,false,pose,buffers,light,phase,pressure);
+                }
+                pose.popPose();
+            }
+            return;
+        }
         for(var panel:ShipSailPresentationGeometry.panels(config)){
             var look=config.sails().forMast(panel.mast());var layers=look.layers(access);
             pose.pushPose();pose.translate(0,0,panel.mastZ());
@@ -39,6 +59,51 @@ public final class ShipSailRenderer {
             for(int i=0;i<layers.layers().size();i++){var layer=layers.layers().get(i);stay(triangle,Sheets.getBannerMaterial(layer.pattern()),layer.color(),pose,buffers,light,i+1);}
         }
     }
+    private static final String[] SKULL={
+        "    ######    ",
+        "   ########   ",
+        "  ##########  ",
+        "  ##  ##  ##  ",
+        "  ##  ##  ##  ",
+        "   ###  ###   ",
+        "    ######    ",
+        "    # # ##    ",
+        "              ",
+        " ##        ## ",
+        "  ###    ###  ",
+        "    ######    ",
+        "  ###    ###  ",
+        " ##        ## "
+    };
+    private static void cursedSurface(ShipSailRigGeometry.Panel panel,boolean emblem,PoseStack pose,
+            MultiBufferSource buffers,int light,double phase,double pressure){
+        var out=clothBuffer(Sheets.BANNER_BASE,buffers);
+        final int columns=24,rows=24;
+        for(int row=0;row<rows;row++)for(int col=0;col<columns;col++){
+            int top=rows-1-row;
+            int edge=Math.min(col,columns-1-col);
+            int hash=Math.floorMod(col*17+row*13+panel.mast()*11,11);
+            // Bottom shreds remain attached above; asymmetric perforations outside the emblem.
+            if(row<((col*7+panel.mast()*3)%5)
+                    || (edge<=1 && row<11 && hash<6)
+                    || (col>=2&&col<=3&&row>=13&&row<=16)
+                    || (col>=20&&col<=21&&row>=8&&row<=12))continue;
+            boolean skull=emblem&&top>=4&&top<18&&col>=5&&col<19
+                    &&SKULL[top-4].charAt(col-5)=='#';
+            int rgb=(skull?DyeColor.LIGHT_GRAY:hash==0?DyeColor.BLACK:hash<=2?DyeColor.CYAN:DyeColor.GRAY).getTextureDiffuseColor();
+            double u0=col/(double)columns,u1=(col+1D)/columns,v0=row/(double)rows,v1=(row+1D)/rows;
+            var a=ShipSailPresentationGeometry.point(panel,0,u0,v0,phase,pressure,false);
+            var b=ShipSailPresentationGeometry.point(panel,0,u1,v0,phase,pressure,false);
+            var c=ShipSailPresentationGeometry.point(panel,0,u1,v1,phase,pressure,false);
+            var d=ShipSailPresentationGeometry.point(panel,0,u0,v1,phase,pressure,false);
+            for(int side:new int[]{-1,1}){
+                double offset=side*.002D;
+                if(side>0){vertex(out,pose,a,u0,v0,offset,side,rgb,light);vertex(out,pose,b,u1,v0,offset,side,rgb,light);vertex(out,pose,c,u1,v1,offset,side,rgb,light);vertex(out,pose,d,u0,v1,offset,side,rgb,light);}
+                else{vertex(out,pose,d,u0,v1,offset,side,rgb,light);vertex(out,pose,c,u1,v1,offset,side,rgb,light);vertex(out,pose,b,u1,v0,offset,side,rgb,light);vertex(out,pose,a,u0,v0,offset,side,rgb,light);}
+            }
+        }
+    }
+
     private static void stay(ShipSailRigGeometry.Staysail sail,Material material,DyeColor color,PoseStack pose,MultiBufferSource buffers,int light,int layer){
         var out=clothBuffer(material,buffers);int rgb=color.getTextureDiffuseColor();
         for(int row=0;row<8;row++)for(int col=0;col<10;col++){
