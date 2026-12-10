@@ -8708,5 +8708,7 @@
   "item.slavicmyths.buyan_return_stone.desc": "ПКМ: перемещение на Буян. Врата возвращают в исходную точку.",
   "buyan.gate.claimed": "Камень возвращения уже получен.",
   "buyan.gate.inventory_full": "Освободите место в инвентаре и снова сдайте заказы.",
-  "buyan.gate.reward": "Получена награда: Камень возвращения на Буян."
+  "buyan.gate.reward": "Получена награда: Камень возвращения на Буян.",
+  "entity.slavicmyths.cursed_drowned": "Проклятый утопленник",
+  "entity.slavicmyths.drowned_skeleton": "Скелет-утопленник"
 }

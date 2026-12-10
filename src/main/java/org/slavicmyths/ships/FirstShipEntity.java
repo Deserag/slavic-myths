@@ -1627,7 +1627,10 @@ public final class FirstShipEntity extends Boat {
                     || Math.abs(getZ() - oldZ) > 1E-6D
                     || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
                 FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
-                if (isCursedShip()) org.slavicmyths.marine.cursedship.CursedShipPilot.carryItems(this, oldX, oldY, oldZ, oldYaw);
+                if (isCursedShip()) {
+                    org.slavicmyths.marine.cursedship.CursedShipPilot.carryItems(this, oldX, oldY, oldZ, oldYaw);
+                    org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.carry(server,this,oldX,oldY,oldZ);
+                }
             }
             FirstShipNetwork.sendMotionPose(this);
             if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver

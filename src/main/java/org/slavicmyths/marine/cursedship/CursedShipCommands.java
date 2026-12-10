@@ -45,6 +45,7 @@ public final class CursedShipCommands {
                 ship.discard();s.sendSuccess(()->Component.literal("Корабль проклятых исчез."),true);
             }
             default -> s.sendSuccess(()->Component.literal("Корабль проклятых: "+(ship.cursedStopped()?"остановлен":"патрулирует")
+                    +"; экипаж "+org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.count(s.getLevel(),ship)
                     +"; координаты "+ship.blockPosition().toShortString()+"; скорость "+String.format(java.util.Locale.ROOT,"%.2f",ship.serverMovingSpeed()*20)+" бл/с."),false);
         }
         return 1;

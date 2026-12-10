@@ -36,6 +36,7 @@ public final class CursedShipPilot {
             else farTicks=0;
         }
         if(farTicks>=GRACE_TICKS)return false;
+        if(ship.tickCount==40 && farTicks==0) org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.populate(world,ship);
         if(farTicks==0 && ship.tickCount%10==0) {
             double spread=Math.min(8,ship.modularConfiguration().width()/2D);
             world.sendParticles(ParticleTypes.SOUL,ship.getX(),ship.getY()+3,ship.getZ(),8,spread,2,spread,.015D);

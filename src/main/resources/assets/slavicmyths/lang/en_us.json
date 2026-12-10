@@ -8692,5 +8692,7 @@
   "item.slavicmyths.buyan_return_stone.desc": "Right-click to travel to Buyan. The gate returns you to your departure point.",
   "buyan.gate.claimed": "You have already received the Return Stone.",
   "buyan.gate.inventory_full": "Free an inventory slot and submit your orders again.",
-  "buyan.gate.reward": "Reward received: Buyan Return Stone."
+  "buyan.gate.reward": "Reward received: Buyan Return Stone.",
+  "entity.slavicmyths.cursed_drowned": "Cursed Drowned",
+  "entity.slavicmyths.drowned_skeleton": "Drowned Skeleton"
 }
