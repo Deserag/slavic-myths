@@ -1,0 +1,28 @@
+name: Buyan gate temple - Java 21 placement verification
+on:
+  push:
+    branches: [feature/buyan-island-refinement]
+    paths:
+      - 'src/main/java/org/slavicmyths/buyan/**'
+      - 'src/main/java/org/slavicmyths/commands/**'
+      - 'src/main/resources/data/slavicmyths/buyan/**'
+      - 'tools/buyan-outpost-tests/**'
+      - '.github/workflows/buyan-gate-temple-java21.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile mod and native Buyan test fixtures
+        run: chmod +x gradlew && ./gradlew -PwithoutJei -PbuyanOutpostCheck compileJava compileBuyanOutpostCheckJava --no-daemon --console=plain
+      - name: Run native Buyan GameTests including gate placement
+        run: ./gradlew -PwithoutJei -PbuyanOutpostCheck runBuyanOutpostChecks --no-daemon --console=plain
