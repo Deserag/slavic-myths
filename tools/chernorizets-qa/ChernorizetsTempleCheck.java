@@ -22,6 +22,8 @@ public final class ChernorizetsTempleCheck {
             check(floor==clear&&floor>300,"open arena");
             check(m(p,14,1,3)==ChernorizetsTemplePlan.Material.BENCH_N,"seating");
             check(m(p,0,4,-18)==ChernorizetsTemplePlan.Material.CRYSTAL,"altar crystal");
+            check(m(p,0,3,-18)==ChernorizetsTemplePlan.Material.CHISELED_BRICK,"altar crystal full support");
+            check(m(p,0,1,17)==ChernorizetsTemplePlan.Material.LIGHT,"aisle does not overwrite crystal support");
             check(m(p,30,2,-2)==ChernorizetsTemplePlan.Material.WOOD_SLAB,"attendants table");
             check(m(p,8,10,6)==ChernorizetsTemplePlan.Material.SOUL_LANTERN,"suspended light");
             for(int z=0;z<=44;z++)for(int y=3;y<=5;y++)check(m(p,0,y,z)==ChernorizetsTemplePlan.Material.AIR,"main approach "+z+"/"+y);

@@ -7,3 +7,5 @@
 
 ## Interior revision v2
 Eight rows of benches (four per side), side aisles, purple carpet ceremonial path, elevated north altar, ritual bowls, crystal, timber screen, bookshelves, offering tables, overhead lamps, two attendants' pavilions and outer gallery seating. Central floor remains open, no new registered blocks. Version 1 remains readable. Manual default uses surface height, clips the foundation above the dimension minimum for superflat worlds and retains protected blocks. Natural generation still restricted to Obsidian Ridges. Earlier native search failed (4225 candidates, 0 accepted); revised height range and foundation support are tested in CI, not yet accepted. Manual command parsing and low-world bounding box covered; complete manual job still needs runtime verification.
+
+Interior details include officiants' seats, small offering stations, red/purple runners, storage barrels in service pavilions, and supported altar crystal. Added an actual asynchronous manual Overworld generation fixture (completion, furnishings, bedrock and saved record). Native and manual runtime outcomes must be checked in CI.

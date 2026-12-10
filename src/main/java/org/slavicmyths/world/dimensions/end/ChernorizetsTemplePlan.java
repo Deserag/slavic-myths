@@ -52,14 +52,14 @@ public final class ChernorizetsTemplePlan {
                 if(y==2&&(a==13||a==18))return Material.DARK_SLAB;
             }
             // Separate side aisles and a continuous ceremonial runner.
-            if(y==1&&((a<=2&&z>=-12&&z<=20)||(a>=11&&a<=12&&z>=-10&&z<=14)))
+            if(y==1&&shell==Material.AIR&&((a<=2&&z>=-12&&z<=20)||(a>=11&&a<=12&&z>=-10&&z<=14)))
                 return Material.PURPLE_CARPET;
             // Raised sanctuary with a central table, offerings and carved timber screen.
             if(z>=-20&&z<=-14&&a<=9){
                 if(y==1)return z==-14?Material.STONE_SLAB:Material.STONE_BRICK;
                 if(z>=-19&&z<=-17&&a<=3){
                     if(y==2)return a==3?Material.CHISELED_BRICK:Material.DARK_LOG;
-                    if(y==3)return Material.STONE_SLAB;
+                    if(y==3)return a==0&&z==-18?Material.CHISELED_BRICK:Material.STONE_BRICK;
                     if(y==4&&a==2&&z==-18)return Material.CAULDRON;
                     if(y==4&&x==0&&z==-18)return Material.CRYSTAL;
                 }
@@ -67,6 +67,20 @@ public final class ChernorizetsTemplePlan {
                     if(y<=7&&y>=2)return y%3==0?Material.STRIPPED_OAK:Material.DARK_LOG;
                     if(y==8)return Material.LANTERN;
                 }
+            }
+            // Front edge of the sanctuary, with a central aisle and two symmetrical officiant seats.
+            if(z==-13&&a>=5&&a<=9){
+                if(y==1)return Material.DARK_SLAB;
+                if(y==2&&(a==5||a==9))return Material.STRIPPED_OAK;
+            }
+            if(z==-16&&a>=7&&a<=8&&y==2)return Material.BENCH_S;
+            if(y==1&&shell==Material.AIR&&a>=3&&a<=9&&z>=-12&&z<=-10&&(a==3||z==-10))return Material.RED_CARPET;
+            if(y==0&&c.o>=10&&c.o<=11&&a>3)return Material.CHISELED_BRICK;
+            // Small offering stations beside the seating rows.
+            if(a==19&&(z==-9||z==6||z==13)){
+                if(y==1)return Material.CHISELED_BRICK;
+                if(y==2)return Material.TABLE;
+                if(y==3)return z==6?Material.CAULDRON:Material.LANTERN;
             }
             // Wall cabinets and low offering benches; keep a gap from main arcade.
             if(a>=18&&a<=20&&z>=-12&&z<=12&&Math.floorMod(z,6)<=2){
@@ -99,6 +113,8 @@ public final class ChernorizetsTemplePlan {
                 if(y==3&&u==0)return Material.LANTERN;
             }
             if(v==-3&&u==-3&&y>=1&&y<=3)return Material.BOOKS;
+            if(v==-3&&u==3&&y==1)return Material.BARREL;
+            if(v==2&&u==0&&y==1)return Material.PURPLE_CARPET;
             if(v==2&&Math.abs(u)==3&&y==1)return x>0?Material.BENCH_W:Material.BENCH_E;
         }
         // Gallery seating against the outer wall, leaving its central lane open.
@@ -106,8 +122,8 @@ public final class ChernorizetsTemplePlan {
             if(y==1)return Math.abs(x)>Math.abs(z)?x>0?Material.BENCH_W:Material.BENCH_E:z>0?Material.BENCH_N:Material.BENCH_S;
         }
         if(c.r>=39&&c.r<=42&&c.post==1&&!c.entrance){
-            if(y==5)return Material.SOUL_LANTERN;
-            if(y==6)return Material.CHAIN;
+            if(y==5&&c.r>40.5)return Material.SOUL_LANTERN;
+            if(y==6&&c.r>40.5)return Material.CHAIN;
         }
         return null;
     }

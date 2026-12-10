@@ -338,6 +338,35 @@ public final class LighthouseQaTests {
     }
 
     @GameTest(template="empty",timeoutTicks=2400)
+    public static void manualChernorizetsOverworld(GameTestHelper t){
+        var world=t.getLevel();
+        check(world.dimension().equals(Level.OVERWORLD),"manual fixture is Overworld");
+        var test=t.absolutePos(new BlockPos(2,2,2)).offset(512,0,512);
+        world.getChunk(test.getX()>>4,test.getZ()>>4);
+        int y=world.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,test.getX(),test.getZ())-1;
+        var origin=test.atY(y);
+        var source=world.getServer().createCommandSourceStack().withLevel(world).withPermission(2)
+            .withPosition(net.minecraft.world.phys.Vec3.atBottomCenterOf(origin.above()));
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.templeOrigin(source).equals(origin),"surface-based manual origin");
+        check(org.slavicmyths.worldgen.LighthouseGenerationJobs.startTemple(source,origin,false)==1,"start Overworld temple");
+        t.succeedWhen(()->{
+            check(!org.slavicmyths.worldgen.LighthouseGenerationJobs.busy(world),"manual temple still constructing");
+            var structure=world.registryAccess().registryOrThrow(Registries.STRUCTURE)
+                .get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chernorizets_temple"));
+            var start=world.getChunk(origin.getX()>>4,origin.getZ()>>4).getStartForStructure(structure);
+            check(start!=null&&start.isValid(),"completed manual start in Overworld");
+            var bench=origin.offset(14,1,3);world.getChunk(bench.getX()>>4,bench.getZ()>>4);
+            check(world.getBlockState(bench).is(Blocks.DARK_OAK_STAIRS),"manual seating");
+            var altar=origin.offset(0,4,-18);world.getChunk(altar.getX()>>4,altar.getZ()>>4);
+            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get())&&world.getBlockState(altar).canSurvive(world,altar),"manual altar");
+            check(world.getBlockState(origin.atY(world.getMinBuildHeight())).is(Blocks.BEDROCK),"bedrock preserved");
+            check(org.slavicmyths.worldgen.ManualStructureRecords.get(world).entries().stream().anyMatch(e->
+                e.family().equals("site/chernorizets_temple")&&e.arrival().equals(origin.offset(0,1,35))),"manual structure saved record");
+            System.out.println("CHERNORIZETS_TEMPLE_OVERWORLD_PASS origin="+origin);
+        });
+    }
+
+    @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeChernorizetsTemple(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
         check(world!=null,"missing End dimension");
@@ -389,7 +418,7 @@ public final class LighthouseQaTests {
             var bench=at.offset(14,1,3);world.getChunk(bench.getX()>>4,bench.getZ()>>4);
             check(world.getBlockState(bench).is(Blocks.DARK_OAK_STAIRS),"native seating");
             var altar=at.offset(0,4,-18);world.getChunk(altar.getX()>>4,altar.getZ()>>4);
-            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get()),"native altar");
+            check(world.getBlockState(altar).is(LighthouseBlocks.CRYSTALS.get())&&world.getBlockState(altar).canSurvive(world,altar),"native altar");
             System.out.println("CHERNORIZETS_TEMPLE_NATIVE_PASS seed="+world.getSeed()+" sampled="+sampled+" origin="+at);
             t.succeed();return;
         }
