@@ -47,6 +47,7 @@ final class KoscheiCombat {
     boolean casting(){return cast!=null;}
     boolean guarding(){return cast!=null&&cast.s==KoscheiSkill.ROYAL_GUARD&&cast.age>=10&&cast.age<50;}
     void blocked(){counter=true;}
+    boolean ownsSummon(UUID id,int kind){return Objects.equals(summons.get(id),kind);}
     boolean owned(Entity e){return e!=null&&summons.containsKey(e.getUUID());}
     void cancel(){cast=null;shots.clear();axe=null;pulling.clear();boss.axePosition(null);counter=false;rest=12;boss.publish(KoscheiSkill.NONE,0);}
     void clearSummons(){
@@ -188,6 +189,7 @@ final class KoscheiCombat {
         Vec3 d=boss.position().subtract(p.position());if(d.length()<=2.5)return false;
         Vec3 v=d.normalize().scale(Math.min(1.05,(d.length()-2.5)*.24));v=new Vec3(v.x,Math.clamp(v.y,-.35,.35),v.z);
         Vec3 next=p.position().add(v);
+        if(!w.hasChunkAt(BlockPos.containing(next)))return false;
         boolean support=false;
         for(int i=1;i<=3;i++)if(w.getBlockState(BlockPos.containing(next).below(i)).isFaceSturdy(w,BlockPos.containing(next).below(i),net.minecraft.core.Direction.UP)){support=true;break;}
         if(!boss.eligible(p)||!w.hasChunkAt(BlockPos.containing(next))||!w.noCollision(p,p.getBoundingBox().move(v))||!support)return false;

@@ -192,7 +192,7 @@ def axe_grip(side,forearm,preferred,body):
  forward=body@v(0,0,1); x=unit(forward-y*np.dot(forward,y)); z=unit(np.cross(x,y)); x=np.cross(y,z)
  return np.column_stack((x,y,z))
 def pose(p,act,t):
- hd,tor,arms,legs,cap=Q[p];m=Capture();walk=act=='walk';atk=act=='attack';sp=act=='special';punch=act=='punch';wave=math.sin(t*math.tau);a=max(0,math.sin(t*math.pi))**1.5
+ hd,tor,arms,legs,cap=Q[p];m=Capture();walk=act=='walk';atk=act=='attack';sp=act in ('special','chain_ready');punch=act=='punch';wave=math.sin(t*math.tau);a=max(0,math.sin(t*math.pi))**1.5
  r=rot(x=4 if walk else 0,y=16*wave if atk else 0,z=3*wave if walk else -6*a if atk else 0);T=v(0,24+(.3*abs(wave) if walk else .07*wave)+(3*a if p==2 and sp else 0),0)
  world=lambda x:T+r@np.array(x);m.add(tor,r,T);m.add(hd,r@rot(y=5*wave if walk else 6*a),T)
  for s in (-1,1):
@@ -243,7 +243,7 @@ def pose(p,act,t):
   elif p==2:m.add(WP['staff'],handframes[-1],hands[-1])
   elif p==3:
    m.add(WP['axe'],handframes[-1],hands[-1]);rw=handframes[1]
-   ax=hands[1]+(r@v(8*a,2*a,14*a) if sp else v(0,0,0))
+   ax=hands[1]+(r@v(8*a,2*a,14*a) if act=='special' else v(0,0,0))
    m.add(WP['chainaxe'],rw,ax)
    chain(m,hands[1]+r@v(1.4,-.2,1.2),ax+rw@v(0,-7.1,0),2.5,r@v(1.0,0,2.7))
   else:m.add(WP['sword'],handframes[-1],hands[-1]);m.add(WP['shield'],handframes[1],hands[1]+handframes[1]@v(0,0,1.8))
@@ -269,7 +269,7 @@ def export(dest):
  phases=[]
  for phase in range(1,5):
   clips={}
-  for name in ('idle','walk','punch','attack','special'):
+  for name in ('idle','walk','punch','attack','special','chain_ready'):
    clips[name]=[pose(phase,name,i/40).a for i in range(41)]
   phases.append(clips)
  # Finite data, stable handedness and real cuboid geometry.

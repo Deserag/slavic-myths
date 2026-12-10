@@ -41,6 +41,7 @@ public final class Koschei extends PathfinderMob {
     @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)&&getAttribute(a)!=null?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(AGE,0);b.define(BLOOD,0);b.define(AXE,new CompoundTag());}
+    boolean ownsSummon(UUID id,int kind){return combat.ownsSummon(id,kind);}
     public int phase(){return entityData.get(PHASE);}
     public KoscheiSkill skill(){return KoscheiSkill.byId(entityData.get(SKILL));}
     public int skillTick(){return entityData.get(AGE);}
@@ -70,7 +71,7 @@ public final class Koschei extends PathfinderMob {
         if(!(level() instanceof ServerLevel w))return false;
         if(source.getEntity()==this||combat.owned(source.getEntity()))return false;
         if(phase()==5){
-            if(source.getEntity() instanceof ServerPlayer p&&source.getDirectEntity()==p&&p.getMainHandItem().is(KoscheiContent.NEEDLE.get())&&p.isAlive()&&p.level()==level()&&(eligible(p)||p.isCreative())&&!finalizing){
+            if(amount>0&&source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)&&source.getEntity() instanceof ServerPlayer p&&source.getDirectEntity()==p&&p.getMainHandItem().is(KoscheiContent.NEEDLE.get())&&p.isAlive()&&p.level()==level()&&(eligible(p)||p.isCreative())&&!finalizing){
                 finalizing=true;if(!p.isCreative())contributors.add(p.getUUID());setHealth(0);die(source);
                 if(dead){if(!p.isCreative())p.getMainHandItem().shrink(1);return true;}
                 finalizing=false;setHealth(1);

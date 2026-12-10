@@ -74,7 +74,7 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
                 }
                 clips.put(e.getKey(),List.copyOf(frames));
             }
-            for(String name:List.of("idle","walk","attack","special","punch"))if(!clips.containsKey(name)||clips.get(name).size()!=41)throw new IllegalStateException("Koschei clip "+name);
+            for(String name:List.of("idle","walk","attack","special","punch","chain_ready"))if(!clips.containsKey(name)||clips.get(name).size()!=41)throw new IllegalStateException("Koschei clip "+name);
             phases.add(Map.copyOf(clips));
         }
         if(phases.size()!=4)throw new IllegalStateException("Koschei phase count");
@@ -92,7 +92,7 @@ public final class KoscheiRenderer extends EntityRenderer<Koschei> {
         if(!e.isInvisible()){
             int p=Math.clamp(e.phase(),1,4)-1;String clip;float t;
             if(e.phase()==5||!e.isAlive()){clip="punch";t=0;}
-            else if(e.skill()!=KoscheiSkill.NONE){clip=e.skill()==KoscheiSkill.CHAIN_AXE&&e.axePosition().length==3?"attack":e.skill().clip;t=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1);}
+            else if(e.skill()!=KoscheiSkill.NONE){clip=e.skill()==KoscheiSkill.CHAIN_AXE?"chain_ready":e.skill().clip;t=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1);}
             else if(e.getDeltaMovement().horizontalDistanceSqr()>.002){clip="walk";t=((e.tickCount+partial)/20F)%1;}
             else{clip="idle";t=((e.tickCount+partial)/40F)%1;}
             var frames=phases.get(p).get(clip);float sample=t*(frames.size()-1);

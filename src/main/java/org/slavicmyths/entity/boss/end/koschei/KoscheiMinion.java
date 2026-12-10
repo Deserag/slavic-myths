@@ -41,7 +41,7 @@ public final class KoscheiMinion extends Monster {
         if(owner==null){discard();return;}
         if(!(w.getEntity(owner) instanceof Koschei boss)||!boss.isAlive()||boss.phase()==5){if(++missing>40)discard();return;}
         missing=0;boolean allowed=boss.phase()==4||boss.phase()==1&&kind()==0||boss.phase()==2&&kind()==1||boss.phase()==3&&(kind()==2||kind()==3);
-        if(!allowed||position().subtract(Vec3.atBottomCenterOf(boss.arena())).horizontalDistanceSqr()>29*29){discard();return;}
+        if(!allowed||!boss.ownsSummon(getUUID(),kind())||position().subtract(Vec3.atBottomCenterOf(boss.arena())).horizontalDistanceSqr()>29*29){discard();return;}
         if(w.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL){discard();return;}
         var p=boss.getTarget();if(!(p instanceof ServerPlayer player)||!boss.eligible(player)){setTarget(null);getNavigation().stop();return;}
         if(kind()!=4){setTarget(player);return;}
