@@ -26,6 +26,10 @@ public final class HelmsmenEncounter {
         if(!w.addFreshEntity(navigator)){captain.discard();return false;}
         ACTIVE.put(ship,new State(captain,navigator));return true;
     }
+    public static void abort(ServerLevel w,FirstShipEntity ship){
+        var state=ACTIVE.remove(ship);if(state!=null)for(var id:List.of(state.captain,state.navigator))if(w.getEntity(id) instanceof Helmsman h)h.discard();
+        for(var mob:w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,ship.getBoundingBox().inflate(24,18,24),m->m instanceof org.slavicmyths.marine.cursedship.crew.CrewMember c&&c.crew().belongs(ship)))mob.discard();
+    }
     public static boolean victorious(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.captainDead&&state.navigatorDead;}
     public static boolean engaged(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.engaged&&!victorious(s);}
     public static void engage(FirstShipEntity s){var state=ACTIVE.get(s);if(state!=null){state.engaged=true;state.lastCombatTick=s.tickCount;}}

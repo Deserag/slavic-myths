@@ -103,7 +103,7 @@ final class HelmsmanCombat {
         skill=s;age=0;parried=false;mob.getNavigation().stop();mob.publish(s,0);
         ready.put(s,mob.tickCount+(int)(s.cooldown*(mob.enraged()?.8:1)));
         anchor=t.position();if(ship!=null){var local=FirstShipHull.toLocal(t.getX(),t.getZ(),ship.getX(),ship.getZ(),ship.getYRot());anchor=new Vec3(local.x(),t.getY()-ship.getY(),local.z());}
-        mob.playSound(SoundEvents.SOUL_ESCAPE,.8F,.8F);
+        mob.playSound(SoundEvents.SOUL_ESCAPE.value(),.8F,.8F);
     }
     void enrage(){skill=HelmsmanSkill.ENRAGE;age=0;mob.publish(skill,0);mob.playSound(SoundEvents.BEACON_ACTIVATE,1,.6F);}
     private Vec3 zone(FirstShipEntity ship){
@@ -114,7 +114,7 @@ final class HelmsmanCombat {
         switch(skill){
             case COMBO -> {if(age==10||age==19||age==28||age==40)strike(w,t,age==40?22:age==28?8:12,3.8,ship);}
             case SWEEP -> {if(age==16)area(w,mob.position(),5,24,true);}
-            case CHAIN -> {if(age==15&&mob.distanceTo(t)<25&&visible(ship,t)){damage(t,10);pull(t,mob.position(),1.1);controlReady=mob.tickCount+100;}}
+            case CHAIN -> {if(age==15&&mob.distanceTo(t)<25&&visible(ship,t)){damage(t,10);pull(t,mob.position(),1.1);controlReady=mob.tickCount+100;var other=mob.partner();if(other!=null)other.combat.controlReady=other.tickCount+100;}}
             case DASH -> {if(age==10){approach(ship,t,1.2);strike(w,t,26,4,ship);}}
             case BREAK_GUARD -> {if(age==23&&mob.distanceTo(t)<4&&visible(ship,t)){if(t instanceof Player player)player.getCooldowns().addCooldown(Items.SHIELD,100);damage(t,32);}}
             case ORDER -> {if(age==18&&ship!=null)for(var m:w.getEntitiesOfClass(Mob.class,ship.getBoundingBox().inflate(24,18,24),m->m instanceof CrewMember c&&c.crew().belongs(ship))){m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST,200,0));m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,200,0));}}
@@ -138,7 +138,7 @@ final class HelmsmanCombat {
     }
     private boolean visible(FirstShipEntity ship,LivingEntity t){return mob.hasLineOfSight(t)&&(ship==null||DeckCrewBrain.visible(ship,mob.getEyePosition(),t.getEyePosition()));}
     boolean parry(DamageSource source){
-        if(mob.navigator()||!(skill==HelmsmanSkill.PARRY||skill==HelmsmanSkill.COUNTER)||age<8||age>32||source.is(DamageTypeTags.BYPASSES_INVULNERABILITY))return false;
+        if(mob.navigator()||!(skill==HelmsmanSkill.PARRY||skill==HelmsmanSkill.COUNTER)||age<8||age>32||source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)||source.is(DamageTypeTags.IS_EXPLOSION))return false;
         Entity attacker=source.getDirectEntity();if(attacker==null)return false;
         Vec3 d=attacker.position().subtract(mob.position());Vec3 look=mob.getLookAngle();
         if(d.horizontalDistanceSqr()<.001||new Vec3(d.x,0,d.z).normalize().dot(new Vec3(look.x,0,look.z).normalize())<.4)return false;
@@ -163,21 +163,23 @@ final class HelmsmanCombat {
         Vec3 d=delta.yRot((float)side);a.shoot(d.x,d.y+delta.horizontalDistance()*.09,d.z,2F,1F);a.pickup=net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;w.addFreshEntity(a);
     }
     private void volley(ServerLevel w,LivingEntity t,int count){for(int i=0;i<count;i++)bolt(w,t,9,(i-(count-1)/2D)*.11);}
-    private void launch(LivingEntity t,boolean hook){this.hook=hook;spear=mob.getEyePosition().add(mob.getLookAngle().scale(.5));velocity=t.getEyePosition().subtract(spear).normalize().scale(1.7);flightAge=0;returning=false;outbound.clear();inbound.clear();mob.playSound(SoundEvents.TRIDENT_THROW,1,.8F);}
+    private void launch(LivingEntity t,boolean hook){this.hook=hook;spear=mob.getEyePosition().add(mob.getLookAngle().scale(.5));velocity=t.getEyePosition().subtract(spear).normalize().scale(1.7);flightAge=0;returning=false;outbound.clear();inbound.clear();mob.playSound(SoundEvents.TRIDENT_THROW.value(),1,.8F);}
     private void tickHarpoon(ServerLevel w,FirstShipEntity ship){
         if(spear==null)return;
         if(++flightAge>100){clear();return;}
         Vec3 hand=mob.getEyePosition().add(0,-.55,0);
         if(returning){Vec3 d=hand.subtract(spear);if(d.length()<1.8){clear();mob.playSound(SoundEvents.TRIDENT_RETURN,1,1);return;}velocity=d.normalize().scale(mob.enraged()?2.9:2.1);}
         Vec3 next=spear.add(velocity);
+        if(!w.hasChunkAt(net.minecraft.core.BlockPos.containing(next))){clear();return;}
         if(!returning){
             if(w.clip(new ClipContext(spear,next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,mob)).getType()!=HitResult.Type.MISS||ship!=null&&!DeckCrewBrain.visible(ship,spear,next)||flightAge>=24){returning=true;return;}
         }
         for(var e:w.getEntitiesOfClass(LivingEntity.class,new AABB(spear,next).inflate(.65),this::eligible)){
-            var seen=returning?inbound:outbound;if(!seen.add(e.getUUID()))continue;
+            var seen=returning?inbound:outbound;if(seen.contains(e.getUUID()))continue;
             if(e.getBoundingBox().inflate(.35).clip(spear,next).isEmpty())continue;
+            seen.add(e.getUUID());
             damage(e,returning?8:hook?18:16);
-            if(!returning){if(hook){var other=mob.partner();pull(e,other!=null?other.position():mob.position(),1.2);controlReady=mob.tickCount+100;}returning=true;break;}
+            if(!returning){if(hook){var other=mob.partner();pull(e,other!=null?other.position():mob.position(),1.2);controlReady=mob.tickCount+100;if(other!=null)other.combat.controlReady=other.tickCount+100;}returning=true;break;}
         }
         spear=next;w.sendParticles(ParticleTypes.SOUL,spear.x,spear.y,spear.z,3,.08,.08,.08,.015);
         Vec3 d=spear.subtract(mob.position());mob.publishHarpoon(new int[]{(int)(d.x*256),(int)(d.y*256),(int)(d.z*256),(int)(velocity.x*256),(int)(velocity.y*256),(int)(velocity.z*256)});

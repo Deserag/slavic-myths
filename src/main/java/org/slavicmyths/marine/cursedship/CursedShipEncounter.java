@@ -74,7 +74,10 @@ public final class CursedShipEncounter {
                 if(!org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.populate(world,ship)){
                     ship.discard();ACTIVE.remove(ship);continue;
                 }
-                org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.populate(world,ship);
+                if(!org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.populate(world,ship)){
+                    org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.abort(world,ship);
+                    ship.discard();ACTIVE.remove(ship);continue;
+                }
                 return ship;
             }
         }

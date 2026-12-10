@@ -41,7 +41,7 @@ final class HelmsmanDeck {
         var p=FirstShipHull.toLocal(target.getX(),target.getZ(),ship.getX(),ship.getZ(),ship.getYRot());
         double tx=p.x(),tz=p.z();
         if(retreat){double dx=x-tx,dz=z-tz,l=Math.max(.1,Math.hypot(dx,dz));tx=x+dx/l*7;tz=z+dz/l*7;}
-        if(refresh--<=0||route.isEmpty()){
+        if(refresh--<=0){
             refresh=12;route.clear();
             BlockPos start=new BlockPos((int)Math.round(x),0,(int)Math.round(z)),goal=new BlockPos((int)Math.round(tx),0,(int)Math.round(tz));
             var queue=new ArrayDeque<BlockPos>();var prev=new HashMap<BlockPos,BlockPos>();queue.add(start);prev.put(start,start);BlockPos best=start;
