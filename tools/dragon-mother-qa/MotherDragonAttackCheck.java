@@ -14,7 +14,16 @@ public final class MotherDragonAttackCheck {
         check(MotherDragonAttackAI.weight(Skill.BREATH,s(3,25,12,1,true,true,true,Skill.IDLE))>0,"anti-air");
         check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,false,false,false,Skill.IDLE))==0,"wall");
         check(MotherDragonAttackAI.weight(Skill.LIGHT,s(1,12,0,1,true,false,false,Skill.LIGHT))==0,"avoid immediate repeat");
-        check(MotherDragonRules.recovery(1)<=10&&MotherDragonRules.recovery(4)<MotherDragonRules.recovery(1),"active recovery");
+        check(MotherDragonRules.recovery(1)==13&&MotherDragonRules.recovery(2)==11&&
+            MotherDragonRules.recovery(3)==9&&MotherDragonRules.recovery(4)==7,"approved recovery window");
+        for(var skill:Skill.values())if(skill.allowed(1)||skill.allowed(4)){
+            for(int phase=1;phase<=4;phase++)if(skill.allowed(phase)){
+                long old=Math.max(skill.duration+8,(long)(skill.cooldown*(phase>=3?.78:.90)));
+                long adjusted=MotherDragonRules.cooldown(skill,phase);
+                check(adjusted>=old&&adjusted<=old+45,"moderate cooldown adjustment "+skill+" phase "+phase);
+                check(adjusted>=skill.duration+8,"cooldown cannot truncate attack");
+            }
+        }
         check(MotherDragonAttackAI.weight(Skill.STOMP,s(3,1,-7,0,true,true,false,Skill.IDLE))>MotherDragonAttackAI.weight(Skill.BITE,s(3,1,-7,0,true,true,false,Skill.IDLE)),"below body response");
         check(MotherDragonAttackAI.weight(Skill.STOMP,s(3,1,10,0,true,true,true,Skill.IDLE))==0,"no ground stomp against high flyer");
         check(MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.LIGHT,3)>MotherDragonAttackAI.chainBonus(Skill.DARK,Skill.PACK,3),"void combo priority");
