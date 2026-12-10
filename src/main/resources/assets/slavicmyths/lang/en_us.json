@@ -8687,5 +8687,10 @@
   "entity.slavicmyths.mother_of_dragons": "Mother of Dragons",
   "item.slavicmyths.mother_of_dragons_spawn_egg": "Mother of Dragons Spawn Egg",
   "effect.slavicmyths.bone_resonance": "Bone Resonance",
-  "effect.slavicmyths.ossification": "Ossification"
+  "effect.slavicmyths.ossification": "Ossification",
+  "item.slavicmyths.buyan_return_stone": "Buyan Return Stone",
+  "item.slavicmyths.buyan_return_stone.desc": "Right-click to travel to Buyan. The gate returns you to your departure point.",
+  "buyan.gate.claimed": "You have already received the Return Stone.",
+  "buyan.gate.inventory_full": "Free an inventory slot and submit your orders again.",
+  "buyan.gate.reward": "Reward received: Buyan Return Stone."
 }
