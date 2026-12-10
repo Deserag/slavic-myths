@@ -86,7 +86,7 @@ public final class DeckCrewBrain {
                 }
                 if(role==CrewRole.GUARD && cooldown>5 && !mob.isUsingItem())mob.startUsingItem(InteractionHand.OFF_HAND);
                 if(cooldown==0 && (!role.ranged||aimTicks>=20)){
-                    mob.stopUsingItem();attack(mob,target);cooldown=role.cooldown;aimTicks=0;
+                    mob.stopUsingItem();org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.engage(ship);attack(mob,target);cooldown=role.cooldown;aimTicks=0;
                 }
                 sync(mob,ship);return;
             }
