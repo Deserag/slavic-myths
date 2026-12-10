@@ -1,4 +1,18 @@
 {
+  "subtitles.slavicmyths.great_sky_whale.ambient": "Great whale sings",
+  "subtitles.slavicmyths.great_sky_whale.warning": "Whale draws breath",
+  "subtitles.slavicmyths.great_sky_whale.song": "Whale sonic pulse",
+  "subtitles.slavicmyths.great_sky_whale.resonance": "Great whale resonance",
+  "subtitles.slavicmyths.great_sky_whale.fin": "Fin sweeps",
+  "subtitles.slavicmyths.great_sky_whale.tail": "Tail strikes",
+  "subtitles.slavicmyths.great_sky_whale.breath": "Whale exhales",
+  "subtitles.slavicmyths.great_sky_whale.net": "Air vortex",
+  "subtitles.slavicmyths.great_sky_whale.roll": "Whale rolls",
+  "subtitles.slavicmyths.great_sky_whale.breach": "Whale breaches",
+  "subtitles.slavicmyths.great_sky_whale.teleport": "Whale shifts through space",
+  "subtitles.slavicmyths.great_sky_whale.hurt": "Whale hurt",
+  "subtitles.slavicmyths.great_sky_whale.death": "Whale's final song",
+
   "entity.slavicmyths.great_sky_whale": "Great Sky Whale",
   "item.slavicmyths.great_sky_whale_spawn_egg": "Great Sky Whale Spawn Egg",
   "effect.slavicmyths.whale_stun": "Stun",
