@@ -176,7 +176,7 @@ public final class KoscheiCastlePlan {
         }
         int radius=y<=104?42:34, diagonal=y<=104?74:60;
         boolean shape=shape(a,b,radius,diagonal),inside=shape(a,b,radius-3,diagonal-5);
-        if(y<=134&&shape){
+        if(y<=144&&shape){
             if((y-44)%15==0){
                 if(stairHole(c.x,c.z,y,44,15,-11,19,6))return Material.AIR;
                 return inside?Material.TILE:Material.IVORY;
@@ -206,8 +206,8 @@ public final class KoscheiCastlePlan {
             if(local==1&&a<=7&&b<=7&&floor!=ARENA_Y)return Material.CARPET;
             return Material.AIR;
         }
-        if(y>=135&&y<=163){
-            int t=y-135,r=Math.max(3,34-t);
+        if(y>=145&&y<=163){
+            int t=y-145,r=Math.max(3,34-t*5/3);
             if(shape(a,b,r,r*7/4)){
                 if(t==0||!shape(a,b,r-2,r*7/4-3))return t%7==0?Material.IVORY:Material.RED;
                 return Material.AIR;
