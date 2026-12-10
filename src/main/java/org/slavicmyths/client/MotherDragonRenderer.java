@@ -5,8 +5,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -19,17 +17,7 @@ import java.util.List;
 /** Two authored rigs; phase armor is attached to the same animated bones, not floating overlays. */
 public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherDragonRenderer.Model> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/end/mother_of_dragons.png");
-    private static final ResourceLocation GLOW=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/end/mother_of_dragons_glow.png");
-    public MotherDragonRenderer(EntityRendererProvider.Context c){
-        super(c,new Model(),.85F);
-        addLayer(new EyesLayer<MotherDragon,Model>(this){
-            @Override public RenderType renderType(){return RenderType.eyes(GLOW);}
-            @Override public void render(PoseStack pose,net.minecraft.client.renderer.MultiBufferSource buffers,int light,MotherDragon e,
-                float limbSwing,float limbSwingAmount,float partial,float age,float yaw,float pitch){
-                getParentModel().renderGlow(pose,buffers.getBuffer(renderType()),light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,0xffffffff);
-            }
-        });
-    }
+    public MotherDragonRenderer(EntityRendererProvider.Context c){super(c,new Model(),.85F);}
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MotherDragonContent.TYPE.get(),MotherDragonRenderer::new);}
     @Override public ResourceLocation getTextureLocation(MotherDragon e){return TEXTURE;}
     @Override public boolean shouldRender(MotherDragon e,Frustum f,double x,double y,double z){
@@ -55,8 +43,13 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
         private record Loft(ModelPart part,int tile,List<Face> faces){}
         private final List<Loft> anatomy=new ArrayList<>();
         private final float[][] innerX=new float[6][],innerFront=new float[6][],innerBack=new float[6][],outerX=new float[6][],outerFront=new float[6][],outerBack=new float[6][];
-        private ModelPart part(ModelPart parent,float x,float y,float z){var p=g.part(512,512);if(parent!=null)g.attach(parent,p);p.setPos(x,y,z);return p;}
-        private void box(ModelPart p,int color,float x,float y,float z,float w,float h,float d){g.box(p,color%4*128,color/4*128,x,y,z,w,h,d);cubes++;}
+        private final java.util.IdentityHashMap<ModelPart,ModelPart> parents=new java.util.IdentityHashMap<>();
+        private final List<ModelPart> luminous=new ArrayList<>();
+        private ModelPart part(ModelPart parent,float x,float y,float z){var p=g.part(512,512);if(parent!=null){g.attach(parent,p);parents.put(p,parent);}p.setPos(x,y,z);return p;}
+        private void box(ModelPart p,int color,float x,float y,float z,float w,float h,float d){
+            if(color==CRYSTAL||color==EYE){p=part(p,0,0,0);p.visible=false;luminous.add(p);}
+            g.box(p,color%4*128,color/4*128,x,y,z,w,h,d);cubes++;
+        }
         // Closed, bevelled eight-sided lofts replace stacks of intersecting body boxes.
         // Each ring is z, center Y, half-width, half-height, corner bevel.
         private void loft(ModelPart parent,int tile,float[]... rings){
@@ -88,21 +81,20 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
         Model(){
             human=part(null,0,24,0);hBody=part(human,0,-23,0);
             // Player-derived proportions, articulated sleeves, fitted bodice and layered floor-length gown.
-            box(hBody,DRESS,-6.5F,-17,-4,13,17,8);
-            box(hBody,FOLD,-5.5F,-8,-4.4F,11,8,8.8F);
-            box(hBody,DRESS,-6,-16,-7,12,8,4);
-            box(hBody,FOLD,-5.8F,-14.5F,-9,11.6F,5.8F,4.2F);
-            box(hBody,DRESS,-5,-9,-6.8F,10,2.7F,3.8F);
-            box(hBody,SKIN,-3,-18,-5.2F,6,2.5F,2.2F);
-            box(hBody,BONE,-6.7F,-2,-4.7F,13.4F,2,9.4F);
-            box(hBody,CRYSTAL,-1.5F,-13,-9.6F,3,3,1);
+            // Single fitted torso with distinct raised front panels; avoid coincident inner surfaces.
+            box(hBody,DRESS,-6.3F,-17,-3.9F,12.6F,17,7.8F);
+            box(hBody,FOLD,-5.7F,-15.8F,-6.6F,11.4F,7.1F,2.85F);
+            box(hBody,DRESS,-5.2F,-8.5F,-5.5F,10.4F,6.1F,1.8F);
+            box(hBody,SKIN,-2.8F,-17.2F,-4.4F,5.6F,1.4F,.7F);
+            box(hBody,GOLD,-6.5F,-2,-4.5F,13,1.65F,9);
+            box(hBody,CRYSTAL,-1.15F,-13.1F,-7.12F,2.3F,2.5F,.65F);
             for(int s:new int[]{-1,1}){
-                box(hBody,GOLD,s<0?-5.7F:4.7F,-16,-7.2F,1,7,1);
-                box(hBody,IVORY,s<0?-6.5F:5.5F,-8,-6.7F,1,5,1.2F);
+                box(hBody,GOLD,s<0?-5.75F:4.85F,-15.4F,-6.78F,.9F,6.4F,.45F);
+                box(hBody,IVORY,s<0?-5.25F:4.45F,-8.2F,-5.72F,.8F,5.5F,.45F);
             }
             hHead=part(hBody,0,-18,0);box(hHead,SKIN,-6.5F,-13,-6.5F,13,13,13);
             box(hHead,HAIR,-7,-14,-7,14,2,14);
-            box(hHead,HAIR,-7.5F,-13,-4,2,13,11);box(hHead,HAIR,5.5F,-13,-4,2,13,11);
+            box(hHead,HAIR,-7.45F,-12.8F,-3.5F,1.4F,10.9F,9.8F);box(hHead,HAIR,6.05F,-12.8F,-3.5F,1.4F,10.9F,9.8F);
             for(int i=0;i<5;i++)box(hHead,i%2==0?HAIR:HAIR_LIGHT,-6.8F+i*2.7F,-13,-7,2.7F,2.5F+(i%3)*.65F,1);
             for(int s:new int[]{-1,1}){
                 float x=s<0?-5.2F:1.5F;
@@ -114,33 +106,46 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             box(hHead,BONE,-7.4F,-13.7F,-7.4F,14.8F,2,14.8F);
             for(int i=0;i<5;i++)box(hHead,IVORY,-6.5F+i*2.8F,-16-(i==2?2:0),-7.5F,1.5F,3+(i==2?2:0),1.5F);
             box(hHead,CRYSTAL,-1.2F,-15.5F,-8,2.4F,3,1.2F);
-            hHair=part(hHead,0,0,0);box(hHair,HAIR,-7,-12,5,14,18,4);
-            for(int i=0;i<7;i++)box(hHair,i%2==0?HAIR_LIGHT:HAIR,-7.4F+i*2.1F,-3,7,2.5F,18+(i%3)*3,3);
+            hHair=part(hHead,0,-13.2F,0);
+            // Locks originate at the crown, not at ear height. Their moving root is at the scalp.
+            box(hHair,HAIR,-6.6F,.25F,6.2F,13.2F,16.3F,3.0F);
+            for(int i=0;i<7;i++){
+                float x=-6.55F+i*1.9F;
+                box(hHair,i%2==0?HAIR_LIGHT:HAIR,x,1.1F,9.28F,1.8F,27+(i%3)*1.8F,1.5F);
+            }
             for(int i=0;i<2;i++){
                 int s=i==0?-1:1;
-                box(hHair,HAIR_LIGHT,s<0?-8:5.4F,-8,-5,2.6F,22,3);
+                var lock=part(hHair,s*6.9F,.6F,-4.9F);lock.zRot=s*.035F;
+                box(lock,HAIR,-1.25F,0,-.8F,2.5F,11.5F,2.8F);
+                box(lock,HAIR_LIGHT,-1.0F,11.65F,-.65F,2,17.0F,2.35F);
                 arms[i]=part(hBody,s*8,-16,0);
-                box(arms[i],DRESS,-2.5F,0,-2.5F,5,11,5);box(arms[i],FOLD,-2.8F,9,-2.8F,5.6F,8,5.6F);
-                box(arms[i],BONE,-3,0,-3,6,2,6);box(arms[i],GOLD,-2.9F,15,-3,5.8F,2,6);
+                box(arms[i],DRESS,-2.5F,2.15F,-2.5F,5,8.85F,5);box(arms[i],FOLD,-2.8F,11.1F,-2.8F,5.6F,4.0F,5.6F);
+                box(arms[i],BONE,-2.9F,0,-2.9F,5.8F,2.05F,5.8F);box(arms[i],GOLD,-2.85F,15.2F,-2.85F,5.7F,1.7F,5.7F);
                 box(arms[i],SKIN,-2,17,-2,4,3,4);
-                humanLegs[i]=part(human,s*3,-23,0);box(humanLegs[i],BLACK,-2.6F,0,-2.8F,5.2F,23,5.6F);
-                box(humanLegs[i],BONE,-2.7F,20,-3,5.4F,2,6);
+                humanLegs[i]=part(human,s*3,-23,0);box(humanLegs[i],DRESS,-2.35F,0,-2.4F,4.7F,18.3F,4.8F);
+                box(humanLegs[i],BLACK,-2.25F,18.4F,-2.2F,4.5F,2.65F,4.4F);
+                box(humanLegs[i],BLACK,-2.35F,21.15F,-3.2F,4.7F,1.8F,5.4F);
+                box(humanLegs[i],GOLD,-2.28F,19,-2.35F,4.56F,.7F,.3F);
             }
             hSkirt=part(human,0,-23,0);
+            // Full front, back and sides with a flared silhouette; no floor-sized hem slab.
+            // Bands have disjoint height intervals and different widths/depths.
             for(int i=0;i<5;i++){
-                float w=6+i*.9F,d=4+i*.5F;
-                box(hSkirt,DRESS,-w,i*4,0,2*w,4.3F,d);
+                float w=5.8F+i*.68F,d=3.9F+i*.36F,y=i*4;
+                box(hSkirt,DRESS,-w,y,-d,2*w,4,2*d);
+                float trim=.48F;
                 for(int s:new int[]{-1,1}){
-                    box(hSkirt,FOLD,s<0?-w:w-2.8F,i*4,-d,2.8F,4.3F,2*d);
-                    box(hSkirt,GOLD,s<0?-w+.5F:w-1.1F,i*4,-d-.1F,.6F,4.3F,.8F);
+                    float x=s<0?-w+.65F:w-1.13F;
+                    box(hSkirt,GOLD,x,y+.18F,-d-.13F,trim,3.64F,.22F);
+                    box(hSkirt,FOLD,s<0?-w+.15F:w-.60F,y+.12F,d+.02F,.45F,3.76F,.24F);
                 }
+                if(i==4)box(hSkirt,GOLD,-w+.12F,y+3.1F,-d-.18F,2*w-.24F,.64F,.2F);
             }
-            box(hSkirt,BONE,-10.7F,21,-6.5F,21.4F,1.3F,13);
             axe=part(arms[0],0,18,0);box(axe,DARK,-.85F,-23,-.85F,1.7F,43,1.7F);
             box(axe,BONE,-9,-26,-2.5F,18,9,5);box(axe,IVORY,-12,-28,-1.5F,5,13,3);
             box(axe,IVORY,7,-28,-1.5F,5,13,3);box(axe,CRYSTAL,-2,-24,-3,4,5,6);
-            hammer=part(arms[0],0,18,0);box(hammer,DARK,-1,-22,-1,2,42,2);
-            box(hammer,BONE,-10,-29,-5,20,10,10);box(hammer,SCALE,-7,-30,-5.5F,14,12,11);
+            hammer=part(arms[1],0,18,0);box(hammer,DARK,-1,-22,-1,2,42,2);
+            box(hammer,BONE,-9.6F,-29,-4.8F,19.2F,10,9.6F);box(hammer,SCALE,-6.8F,-30.2F,-5.6F,13.6F,12.4F,11.2F);
             box(hammer,IVORY,-11,-30,-6,4,12,12);box(hammer,IVORY,7,-30,-6,4,12,12);
             box(hammer,CRYSTAL,-2.5F,-27,-6.5F,5,5,2);
             int start=cubes;
@@ -188,10 +193,10 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
             for(int s:new int[]{-1,1})for(int i=0;i<3;i++)box(jaw,IVORY,s<0?-4.6F:3.3F,-1.6F,-9+i*3,1.3F,2,1.4F);
             for(int i=0;i<4;i++){
                 int s=i%2==0?-1:1;float z=i<2?-10:11;
-                legs[i]=part(body,s*8,3,z);box(legs[i],DARK,-3.7F,-1,-3.8F,7.4F,8,7.6F);
+                legs[i]=part(body,s*8,3,z);box(legs[i],SCALE,-3.8F,-1,-3.8F,7.6F,8,7.6F);
                 box(legs[i],SCALE,-4.05F,.15F,-3.15F,8.1F,4.7F,6.3F);box(legs[i],BONE,-3.6F,2.2F,-4.35F,7.2F,2.7F,1.8F);
                 shins[i]=part(legs[i],0,7,0);box(shins[i],SCALE,-2.7F,0,-2.7F,5.4F,6,5.4F);
-                box(shins[i],DARK,-3.7F,5.15F,-4.9F,7.4F,1.9F,7.8F);
+                box(shins[i],SCALE,-3.7F,5.15F,-4.9F,7.4F,1.9F,7.8F);
                 for(int k=0;k<3;k++)box(shins[i],IVORY,-3.4F+k*2.4F,4.5F,-6,1.8F,1.5F,2.5F);
                 var guard=armor(shins[i],armorIV,0,1,0);box(guard,BONE,-3.4F,-1,-3.6F,6.8F,5,2);box(guard,IVORY,-2.4F,0,-4,4.8F,2,1);
             }
@@ -200,7 +205,7 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 for(int i=0;i<6;i++){
                     float w=6.4F-i*.8F;
                     var tail=part(previous,i==0?sign*5:0,0,i==0?17:8);tails[s][i]=tail;previous=tail;
-                    box(tail,SCALE,-w/2,-w/2,0,w,w,8.35F);
+                    box(tail,SCALE,-w/2,-w/2,.03F,w,w,8.0F);
                     box(tail,BONE,-.8F,-w*.5F-2,2,1.6F,2.3F,3);
                     if(i==2||i==4){var cuff=armor(tail,armorIV,0,0,0);box(cuff,IVORY,-w*.65F,-w*.5F,3,w*1.3F,w,2);}
                 }
@@ -312,14 +317,22 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 hHair.xRot=.04F*Mth.sin(age*.12F);hSkirt.xRot=.04F*gait;
                 for(int i=0;i<2;i++){int s=i==0?-1:1;arms[i].xRot=s*gait*.55F;arms[i].zRot=-s*.12F;arms[i].yRot=0;humanLegs[i].xRot=-s*gait*.45F;}
                 boolean wieldHammer=e.skill()==Skill.HAMMER||e.skill()==Skill.COMBO&&t>=30;
-                axe.visible=!e.passed()&&!wieldHammer;hammer.visible=!e.passed()&&wieldHammer;
+                axe.visible=hammer.visible=!e.passed();
                 boolean weaponAttack=e.skill()==Skill.AXE||e.skill()==Skill.HAMMER||e.skill()==Skill.COMBO;
                 if(!e.passed()){
-                    arms[0].xRot=-.65F;arms[0].yRot=.28F;arms[0].zRot=.18F;axe.xRot=hammer.xRot=.95F;
-                    if(weaponAttack){float strike=e.skill()==Skill.COMBO&&t>=30?strike(t,40,15):pulse;
-                        arms[0].xRot=-.75F-1.45F*strike;arms[1].xRot=arms[0].xRot;arms[0].yRot=.4F;arms[1].yRot=-.4F;
-                        arms[0].zRot=.34F;arms[1].zRot=-.34F;axe.xRot=hammer.xRot=.70F;}
-                    else if(e.skill()!=Skill.IDLE){arms[1].xRot=-1.65F;arms[1].zRot=-.45F;}
+                    // Both weapons remain in separate hands, with an independent ready pose.
+                    arms[0].xRot=-.62F;arms[0].yRot=.18F;arms[0].zRot=.22F;
+                    arms[1].xRot=-.48F;arms[1].yRot=-.18F;arms[1].zRot=-.28F;
+                    axe.xRot=.88F;hammer.xRot=1.1F;
+                    if(weaponAttack){
+                        int active=wieldHammer?1:0;int other=1-active;
+                        float swing=e.skill()==Skill.COMBO&&t>=30?strike(t,40,15):pulse;
+                        arms[active].xRot=-.72F-1.45F*swing;
+                        arms[active].yRot=active==0?.32F:-.32F;
+                        arms[active].zRot=active==0?.26F:-.26F;
+                        arms[other].xRot=-.4F;
+                        if(active==0)axe.xRot=.70F;else hammer.xRot=.70F;
+                    }else if(e.skill()!=Skill.IDLE){arms[1].xRot=-1.05F;arms[1].zRot=-.38F;}
                 }else hHead.xRot=.12F;
                 return;
             }
@@ -346,15 +359,22 @@ public final class MotherDragonRenderer extends MobRenderer<MotherDragon,MotherD
                 if(e.skill()==Skill.TAILS)tails[i][j].yRot+=s*.55F*Mth.sin(Mth.clamp((t-i*16)/25,0,1)*Mth.PI);
             }
         }
-        void renderGlow(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
-            if(!dragonForm){human.render(pose,out,light,overlay,color);return;}
-            pose.pushPose();pose.translate(0,1.5,0);pose.scale(4,2.8F,4);pose.translate(0,-1.5,0);
-            dragon.render(pose,out,light,overlay,color);pose.popPose();
+        private void renderLuminous(ModelPart root,PoseStack pose,VertexConsumer out,int overlay,int color){
+            for(var p:luminous){
+                var path=new ArrayList<ModelPart>();ModelPart node=parents.get(p);
+                while(node!=null){path.add(node);if(node==root)break;node=parents.get(node);}
+                if(node!=root||path.stream().anyMatch(x->!x.visible))continue;
+                pose.pushPose();
+                for(int i=path.size()-1;i>=0;i--)path.get(i).translateAndRotate(pose);
+                // Emissive geometry is drawn exactly once; no second coincident overlay pass.
+                p.visible=true;p.render(pose,out,0xF000F0,overlay,color);p.visible=false;
+                pose.popPose();
+            }
         }
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
-            if(!dragonForm){human.render(pose,out,light,overlay,color);return;}
+            if(!dragonForm){human.render(pose,out,light,overlay,color);renderLuminous(human,pose,out,overlay,color);return;}
             pose.pushPose();pose.translate(0,1.5,0);pose.scale(4,2.8F,4);pose.translate(0,-1.5,0);
-            dragon.render(pose,out,light,overlay,color);renderAnatomy(pose,out,light,overlay,color);renderMembranes(pose,out,light,overlay,color);pose.popPose();
+            dragon.render(pose,out,light,overlay,color);renderAnatomy(pose,out,light,overlay,color);renderMembranes(pose,out,light,overlay,color);renderLuminous(dragon,pose,out,overlay,color);pose.popPose();
         }
     }
 }

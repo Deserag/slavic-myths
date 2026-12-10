@@ -42,7 +42,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     private UUID grabbed,grabConstruct;
     private final Set<UUID> constructs=new HashSet<>();
     private Vec3 holdAt;
-    private int rest=9,grabUntil;private Skill previous=Skill.IDLE;private UUID castTarget;private long landUntil,nextLanding,landingDeadline;private Vec3 landingDestination;private int stuckTicks;
+    private int rest=MotherDragonRules.recovery(1),grabUntil;private Skill previous=Skill.IDLE;private UUID castTarget;private long landUntil,nextLanding,landingDeadline;private Vec3 landingDestination;private int stuckTicks;
     public MotherDragon(EntityType<? extends MotherDragon> t,Level w){super(t,w);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());
         for(int i=0;i<parts.length;i++)parts[i]=new MotherDragonPart(this,i);
         setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);
@@ -254,7 +254,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
     }
     private void begin(ServerLevel w,Skill s,ServerPlayer p){
         action(s);previous=s;castTarget=p.getUUID();aim=p.position();if(s!=Skill.TAILS)face(aim);castOrigin=position();castForward=forward();
-        ready[s.ordinal()]=w.getGameTime()+Math.max(s.duration+8,(long)(s.cooldown*(phase()>=3?.78:.90)));getNavigation().stop();setDeltaMovement(Vec3.ZERO);
+        ready[s.ordinal()]=w.getGameTime()+MotherDragonRules.cooldown(s,phase());getNavigation().stop();setDeltaMovement(Vec3.ZERO);
         playSound(SoundEvents.AMETHYST_BLOCK_CHIME,1.3F,.7F);
     }
     private void choose(ServerLevel w,ServerPlayer p){
@@ -359,7 +359,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
             case HEART->{if(t>=24&&t<=84&&t%20==4){double r=6+(t-24)/10.0;ring(w,castOrigin,r,ParticleTypes.END_ROD);for(var p:targets(w))if(Math.abs(p.distanceTo(this)-r)<2.5&&hasLineOfSight(p))hit(p,34,false,false);}}
             default->{}
         }
-        if(t>=s.duration){release(w);action(Skill.IDLE);rest=Math.max(2,MotherDragonRules.recovery(phase())-(phase()>=3?2:0));}
+        if(t>=s.duration){release(w);action(Skill.IDLE);rest=MotherDragonRules.recovery(phase());}
     }
     private void steer(ServerLevel w,Vec3 at,double speed){
         Vec3 d=at.subtract(position());if(d.lengthSqr()<1){setDeltaMovement(Vec3.ZERO);return;}
