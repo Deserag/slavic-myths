@@ -2,12 +2,14 @@ package org.slavicmyths.world.structures.forbiddencity;
 
 /** Immutable, chunk-independent blueprint. Coordinates are relative to the city street level. */
 public final class ForbiddenCityPlan {
-    public static final int RADIUS=120, VERSION=1;
-    public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR }
+    public static final int RADIUS=120, VERSION=2;
+    public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR, BARREL, FURNACE, BENCH, RUG, SHELF, BED_BASE, BED_TOP, CHAIN, SOUL_LIGHT, CRACKED, LADDER }
     private static final int[] TOWER_X={-103,103}, TOWER_Z={-76,76};
     private final long seed;
-    private final int water;
-    public ForbiddenCityPlan(long seed,int water){this.seed=seed;this.water=water;}
+    private final int water,version;
+    public ForbiddenCityPlan(long seed,int water){this(seed,water,VERSION);}
+    public ForbiddenCityPlan(long seed,int water,int version){this.seed=seed;this.water=water;this.version=version;}
+    public int version(){return version;}
     private static int abs(int n){return Math.abs(n);}
     private static int sq(int n){return n*n;}
     private int hash(int x,int y,int z){long h=seed^(x*341873128712L)^(z*132897987541L)^(y*42317861L);h^=h>>>33;h*=0xff51afd7ed558ccdL;return (int)(h^(h>>>32));}
@@ -39,7 +41,7 @@ public final class ForbiddenCityPlan {
         if(main||branch||outer||junction){
             int cross=junction?Math.max(ax,abs(az-46)):main?ax:outer?abs(ax-103):abs(az-46);
             int r=junction?9:outer?4:5;
-            if(y>=-2&&y<=0)return y==0&&cross%4==0?Material.TRIM:Material.DARK;
+            if(y>=-2&&y<=0){if(version>=2&&y==0&&cross<=1&&(main?z:x)%10==0)return Material.LIGHT;return y==0&&cross%4==0?Material.TRIM:Material.DARK;}
             if(y>0&&y<=7){
                 boolean rim=cross==r||y==7||(cross==r-1&&y==6);
                 // Open portals at intersections, not walls bisecting the roads.
@@ -66,7 +68,7 @@ public final class ForbiddenCityPlan {
                     if(abs(dz)>7){
                         int hx=dx<0?-12:12,hz=dz<0?-13:13;
                         int kind=(cx>0?1:0)+(cz>0?2:0);
-                        m=house(dx-hx,y,dz-hz,kind,dx>0);if(m!=null)return m;
+                        m=house(dx-hx,y,version>=2&&hz>0?hz-dz:dz-hz,kind,dx>0);if(m!=null)return m;
                     }
                     if(abs(dx)<=2&&abs(dz-6)<=2&&y<=4)return y==4?Material.LIGHT:Material.TRIM;
                     return empty(y);
@@ -86,6 +88,7 @@ public final class ForbiddenCityPlan {
                 if(y%5>=2&&((abs(x)==w&&abs(z)%4<=1)||(abs(z)==l&&abs(x)%4<=1)))return Material.GLASS;
                 return masonry(x,y,z);
             }
+            if(version>=2){Material furnished=houseInterior(x,y,z,w,l,h,kind,large);if(furnished!=null)return furnished;return empty(y);}
             if(y%5==0&&abs(x)>1)return Material.WOOD;
             if(y==1&&abs(z)==l-1&&abs(x)>=2)return kind==1?Material.BOOK:kind==2?Material.TABLE:Material.DARK;
             if(y%5==1&&abs(x)==w-1&&z==0)return Material.LIGHT;
@@ -96,6 +99,20 @@ public final class ForbiddenCityPlan {
             if(abs(x)<=Math.max(1,edge)&&(abs(x)>=Math.max(0,edge-2)||abs(z)==l+1))return Material.DARK;
             if(abs(x)<edge)return empty(y);
         }
+        return null;
+    }
+    private Material houseInterior(int x,int y,int z,int w,int l,int h,int kind,boolean large){
+        int ax=abs(x),az=abs(z),floor=y/5,rel=y%5;
+        if(y==h)return Material.WOOD;
+        // A stepped staircase occupies a dedicated side bay; the doorway and central aisle stay open.
+        if(x==w-2&&z>=-4&&z<=0){int step=z+5;if(rel==step%5&&y<=h)return Material.TRIM;if(rel==0&&step<5)return empty(y);}
+        if(rel==0)return Material.WOOD;
+        if(rel==4&&ax==w-2&&az==l-2)return Material.LIGHT;
+        if(rel==1&&az==l-1&&ax>=2){if(floor>0)return z<0?Material.BED_BASE:Material.BARREL;return switch(kind){case 1->Material.BOOK;case 2->Material.TABLE;case 3->Material.FURNACE;default->Material.BARREL;};}
+        if(rel==2&&z==-l+1&&ax>=2&&(kind==1||floor==0&&kind==0))return kind==1?Material.BOOK:Material.SHELF;
+        if(rel==1&&z==-2&&ax<=2)return ax==2?Material.BENCH:Material.TABLE;
+        if(rel==1&&z==-l+2&&ax>=2&&floor>0)return Material.BED_TOP;
+        if(rel<=3&&large&&x==0&&z<-2)return z==-3&&rel<=2?empty(y):Material.TRIM;
         return null;
     }
     private Material tower(int x,int y,int z,int island,boolean ruined){
@@ -119,6 +136,8 @@ public final class ForbiddenCityPlan {
             int sz=switch(phase){case 1,2,3->2;case 5,6,7->-2;default->0;};
             if(abs(x-sx)<=1&&abs(z-sz)<=1)return Material.TRIM;
             if(x==0&&z==0)return y%5==0?Material.LIGHT:Material.DARK;
+            if(version>=2&&y%10==1&&abs(x)==4&&abs(z)<=1)return Material.BARREL;
+            if(version>=2&&y%10==5&&abs(x)==3&&z==0)return Material.LIGHT;
             return empty(y);
         }
         int r=Math.max(0,7-(y-h));
@@ -143,6 +162,7 @@ public final class ForbiddenCityPlan {
                 if(y%9>=3&&y%9<=7)return Material.GLASS;
                 return Material.BRICK;
             }
+            if(version>=2){Material inside=palaceInterior(x,y,z,h);if(inside!=null)return inside;}
             if(ax==14&&az%9==0)return y%7==0?Material.LIGHT:Material.TRIM;
             if(y<=3&&z<-13&&ax<=8)return y==3?Material.TRIM:Material.DARK;
             if(y==4&&z==-17&&ax<=2)return Material.LIGHT;
@@ -152,10 +172,46 @@ public final class ForbiddenCityPlan {
         if(ax<=r&&az<=Math.min(22,r))return ax>=r-1||az>=Math.min(22,r)-1||r==0?Material.COPPER:empty(y);
         return null;
     }
+    /** Six side rooms per floor, two galleries, a vestibule and a clear central arena. */
+    private Material palaceInterior(int x,int y,int z,int h){
+        int ax=abs(x),az=abs(z),level=(y-1)/7,rel=(y-1)%7+1;
+        if(ax<=12){
+            // Low recessed aisle lighting and high hanging fixtures do not obstruct combat.
+            if(y==1&&ax==12&&z%6==0)return Material.LIGHT;
+            if(y==h-1&&ax==8&&z%8==0)return Material.LIGHT;
+            if(y==h-2&&ax==8&&z%8==0)return Material.CHAIN;
+            if(z==15&&ax>=6&&ax<=11&&y<=5)return y==5?Material.LIGHT:Material.TRIM;
+            return null;
+        }
+        if(y>h-3)return null;
+        if(ax==13){
+            boolean portal=(z>=-12&&z<=-10)||(z>=-1&&z<=1)||(z>=10&&z<=12);
+            if(portal&&rel<=4)return empty(y);
+            if(rel==5&&portal)return Material.LIGHT;
+            return rel==7?Material.TRIM:Material.BRICK;
+        }
+        if(ax==14&&rel==7)return Material.LIGHT;
+        // Vertical access through a clear flooded shaft, including its floor openings.
+        if(ax>=20&&ax<=21&&z>=3&&z<=5)return empty(y);
+        if(rel==7&&ax>=14)return Material.DARK;
+        if((z==-6||z==6)&&ax>=15){if(ax==15&&rel<=3)return empty(y);return Material.TRIM;}
+        int room=z<-6?0:z>6?2:1;
+        if(rel==6&&ax==18&&(z==-13||z==0||z==13))return Material.LIGHT;
+        if(rel<=3&&ax==22&&az<=16){
+            if(room==0)return Material.BOOK;
+            if(room==1)return rel==1?Material.BARREL:empty(y);
+            if(level%2==0)return rel==1?Material.FURNACE:empty(y);
+            return rel==1?Material.BED_BASE:empty(y);
+        }
+        if(rel==1&&ax==19&&z%4==0)return room==0?Material.TABLE:room==1?Material.BENCH:Material.BARREL;
+        if(rel==1&&room==2&&ax==21&&z%3==0)return Material.BED_TOP;
+        if(rel==1&&ax==16&&z%6==0)return Material.LIGHT;
+        return empty(y);
+    }
     private Material gate(int x,int y,int z){
         int ax=abs(x),az=abs(z);
         if(ax>13||az>4||y<0||y>18)return null;
-        if(y==0)return Material.DARK;
+        if(y==0)return version>=2&&ax%5==0?Material.LIGHT:Material.DARK;
         if(ax>=7&&ax<=13)return ax==7||ax==13||az==4||y%6==0?Material.BRICK:empty(y);
         if(y>=8&&y<=12)return y==12?Material.TRIM:Material.BRICK;
         return null;

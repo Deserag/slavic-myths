@@ -17,17 +17,18 @@ public final class ForbiddenCityPiece extends StructurePiece {
     private final long seed;
     private final int water;
     private final ForbiddenCityPlan plan;
-    public ForbiddenCityPiece(BlockPos origin,long seed,int water){
-        super(ForbiddenCityStructure.PIECE.get(),0,new BoundingBox(origin.getX()-120,origin.getY()-18,origin.getZ()-120,
+    public ForbiddenCityPiece(BlockPos origin,long seed,int water){this(origin,seed,water,origin.getY()-18);}
+    public ForbiddenCityPiece(BlockPos origin,long seed,int water,int minY){
+        super(ForbiddenCityStructure.PIECE.get(),0,new BoundingBox(origin.getX()-120,minY,origin.getZ()-120,
             origin.getX()+120,origin.getY()+water+37,origin.getZ()+120));
         this.origin=origin;this.seed=seed;this.water=water;plan=new ForbiddenCityPlan(seed,water);
     }
     public ForbiddenCityPiece(CompoundTag tag){
         super(ForbiddenCityStructure.PIECE.get(),tag);
-        origin=BlockPos.of(tag.getLong("Origin"));seed=tag.getLong("Seed");water=tag.getInt("Water");plan=new ForbiddenCityPlan(seed,water);
+        origin=BlockPos.of(tag.getLong("Origin"));seed=tag.getLong("Seed");water=tag.getInt("Water");plan=new ForbiddenCityPlan(seed,water,tag.contains("PlanVersion")?tag.getInt("PlanVersion"):1);
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag tag){
-        tag.putLong("Origin",origin.asLong());tag.putLong("Seed",seed);tag.putInt("Water",water);tag.putInt("PlanVersion",ForbiddenCityPlan.VERSION);
+        tag.putLong("Origin",origin.asLong());tag.putLong("Seed",seed);tag.putInt("Water",water);tag.putInt("PlanVersion",plan.version());
     }
     private static BlockState state(ForbiddenCityPlan.Material m){return switch(m){
         case ROCK->Blocks.PRISMARINE.defaultBlockState();
@@ -43,7 +44,31 @@ public final class ForbiddenCityPiece extends StructurePiece {
         case BOOK->Blocks.BOOKSHELF.defaultBlockState();
         case TABLE->Blocks.CRAFTING_TABLE.defaultBlockState();
         case STAIR->Blocks.PRISMARINE_BRICK_STAIRS.defaultBlockState();
+        case BARREL->Blocks.BARREL.defaultBlockState();
+        case FURNACE->Blocks.FURNACE.defaultBlockState();
+        case BENCH->Blocks.DARK_PRISMARINE.defaultBlockState();
+        case RUG->Blocks.CYAN_WOOL.defaultBlockState();
+        case SHELF->Blocks.WARPED_PLANKS.defaultBlockState();
+        case BED_BASE->Blocks.CYAN_WOOL.defaultBlockState();
+        case BED_TOP->Blocks.WHITE_WOOL.defaultBlockState();
+        case CHAIN->Blocks.DARK_PRISMARINE.defaultBlockState();
+        case SOUL_LIGHT->Blocks.SEA_LANTERN.defaultBlockState();
+        case CRACKED->Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState();
+        case LADDER->Blocks.DARK_PRISMARINE.defaultBlockState();
     };}
+    public boolean foundation(int x,int z){return plan.foundation(x-origin.getX(),z-origin.getZ());}
+    public java.util.function.IntFunction<BlockState> manualColumn(int x,int z,int floor){
+        int dx=x-origin.getX(),dz=z-origin.getZ();
+        boolean support=plan.foundation(dx,dz);
+        return y->{
+            int dy=y-origin.getY();
+            var m=plan.material(dx,dy,dz);
+            if(m==null&&support&&dy<0&&y>=floor)m=ForbiddenCityPlan.Material.ROCK;
+            // Cut protruding seabed within the module footprint, never outside it.
+            if(m==null&&support&&dy>0&&dy<water&&y<floor)m=ForbiddenCityPlan.Material.WATER;
+            return m==null?null:state(m);
+        };
+    }
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         if(!world.getLevel().dimension().equals(Level.OVERWORLD))return;
         var box=getBoundingBox();var p=new BlockPos.MutableBlockPos();
