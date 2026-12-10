@@ -155,10 +155,15 @@ public final class BuyanGateTemple {
                     return "Строительство остановлено: площадка занята, "+at.toShortString()+".";
             }
         }
-        AABB volume=new AABB(origin.offset(-R,0,-R),origin.offset(R+1,TOP+1,R+1));
+        AABB volume=new AABB(origin.getX()-R,origin.getY(),origin.getZ()-R,
+            origin.getX()+R+1,origin.getY()+TOP+1,origin.getZ()+R+1);
         for(var entity:world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,volume)) {
-            for(var p:plan.keySet())if(entity.getBoundingBox().intersects(new AABB(origin.offset(p), origin.offset(p).offset(1,1,1))))
-                return "Освободите место строительства от игроков и существ, затем повторите.";
+            for(var p:plan.keySet()){
+                BlockPos at=origin.offset(p);
+                AABB block=new AABB(at.getX(),at.getY(),at.getZ(),at.getX()+1,at.getY()+1,at.getZ()+1);
+                if(entity.getBoundingBox().intersects(block))
+                    return "Освободите место строительства от игроков и существ, затем повторите.";
+            }
         }
         Map<BlockPos,BlockState> original=new LinkedHashMap<>();
         try {
