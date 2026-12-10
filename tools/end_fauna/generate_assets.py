@@ -247,3 +247,64 @@ def great_whale_materials():
     target.parent.mkdir(parents=True,exist_ok=True)
     icon.save(target)
 great_whale_materials()
+
+# Dedicated whale-boss audio. A fundamental plus strong audible harmonics,
+# rather than sub-bass alone, keeps the voice perceptible on laptop speakers.
+def great_whale_voices():
+    specs = {
+        "ambient": (6.4, 115, .45, .05),
+        "warning": (2.4, 145, .70, .10),
+        "song": (1.45, 98, .55, .12),
+        "resonance": (1.1, 84, .80, .20),
+        "fin": (1.15, 170, .65, .60),
+        "tail": (1.35, 92, .75, .50),
+        "breath": (1.9, 155, .45, .66),
+        "net": (2.7, 136, .50, .58),
+        "roll": (2.2, 101, .47, .39),
+        "breach": (2.5, 120, .50, .55),
+        "teleport": (2.15, 195, .85, .22),
+        "hurt": (.7, 175, .38, .20),
+        "death": (7.5, 105, .52, .12),
+    }
+    directory=OUTPUT/"sounds/great_sky_whale"
+    directory.mkdir(parents=True,exist_ok=True)
+    digests=set()
+    for cue,(duration,root,sweep,noise_amount) in specs.items():
+        rng=np.random.default_rng(int.from_bytes(hashlib.sha256(("great_whale/"+cue).encode()).digest()[:8],"big"))
+        t=np.arange(int(SAMPLE_RATE*duration),dtype=np.float64)/SAMPLE_RATE
+        u=t/duration
+        if cue=="warning":
+            pitch=root*(.72+sweep*u+.10*np.sin(2*np.pi*2*u))
+            env=np.sin(np.pi*u)**.6
+        elif cue in ("ambient","death"):
+            pitch=root*(1+sweep*np.sin(np.pi*u)-(.55 if cue=="death" else .18)*u)
+            env=np.sin(np.pi*u)**.7*(.82+.18*np.sin(2*np.pi*2*u)**2)
+        elif cue=="teleport":
+            pitch=root*(.55+1.25*u+.12*np.sin(2*np.pi*5*u))
+            env=np.sin(np.pi*u)**.8
+        elif cue in ("song","resonance","hurt","tail"):
+            pitch=root*(1+sweep*np.exp(-4*u)-.20*u+.045*np.sin(2*np.pi*7*t))
+            env=np.minimum(1,u*22)*np.exp(-2.2*u)
+        else:
+            pitch=root*(.75+sweep*np.sin(np.pi*u))
+            env=np.sin(np.pi*u)**.65
+        phase=2*np.pi*np.cumsum(pitch)/SAMPLE_RATE
+        tone=sum(a*np.sin((i+1)*phase+.13*np.sin(phase*.23)) for i,a in enumerate((.66,1,.75,.43,.22,.11)))
+        if cue in ("song","resonance"):
+            tone*=.80+.20*np.cos(2*np.pi*(7 if cue=="song" else 12)*t)
+        noise=np.convolve(rng.normal(0,1,len(t)),np.ones(7)/7,mode="same")
+        signal=(tone*(1-noise_amount*.6)+noise*noise_amount*1.6)*env
+        if cue in ("fin","breath","net","roll","breach"):
+            signal+=noise*noise_amount*.4*np.sin(np.pi*u)
+        fade=np.minimum(1,t/.025)*np.minimum(1,(duration-t)/.075)
+        signal*=np.clip(fade,0,1)
+        signal*=.88/max(.001,np.max(np.abs(signal)))
+        path=directory/(cue+".ogg")
+        sf.write(path,signal.astype(np.float32),SAMPLE_RATE,format="OGG",subtype="VORBIS")
+        info=sf.info(path)
+        assert info.channels==1 and info.frames==len(t) and info.format=="OGG"
+        assert np.sqrt(np.mean(signal**2))>.035
+        digests.add(hashlib.sha256(path.read_bytes()).digest())
+    assert len(digests)==len(specs)
+    print("PASS Great sky whale: 13 distinct audible OGG voice and attack cues")
+great_whale_voices()
