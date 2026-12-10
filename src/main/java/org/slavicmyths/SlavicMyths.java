@@ -97,6 +97,7 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.entity.boss.end.stargazer.StargazerContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.whale.WhaleContent::attributes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.boss.end.whale.WhalePopulation::tick);
         org.slavicmyths.blackcinder.CinderBlocks.init();
         org.slavicmyths.blackcinder.CinderContent.init(bus);
         org.slavicmyths.burningislands.IslandsContent.init(bus);
