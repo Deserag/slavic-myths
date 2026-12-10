@@ -20,9 +20,10 @@ import org.slavicmyths.entity.boss.end.whale.*;
 
 public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,GreatSkyWhaleRenderer.Model> {
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
-    private static final ResourceLocation BODY=id("textures/entity/end_fauna/sky_whale.png");
-    private static final ResourceLocation GLOW=id("textures/entity/end_fauna/sky_whale_emissive.png");
-    private static final ResourceLocation CRYSTAL=ResourceLocation.withDefaultNamespace("textures/block/amethyst_block.png");
+    private static final ResourceLocation BODY=id("textures/entity/end_fauna/great_sky_whale.png");
+    private static final ResourceLocation GLOW=id("textures/entity/end_fauna/great_sky_whale_emissive.png");
+    private static final ResourceLocation CRYSTAL=id("textures/entity/end_fauna/great_sky_whale_crystals.png");
+    private static final ResourceLocation CRYSTAL_GLOW=id("textures/entity/end_fauna/great_sky_whale_crystals_emissive.png");
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(WhaleContent.TYPE.get(),GreatSkyWhaleRenderer::new);}
     public GreatSkyWhaleRenderer(EntityRendererProvider.Context ctx){
         super(ctx,new Model(),0);
@@ -31,6 +32,7 @@ public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,Great
                 if(e.isInvisible())return;
                 getParentModel().renderToBuffer(pose,out.getBuffer(RenderType.eyes(GLOW)),15728880,OverlayTexture.NO_OVERLAY,0xffffffff);
                 getParentModel().crystals(pose,out.getBuffer(RenderType.entityCutoutNoCull(CRYSTAL)),light,OverlayTexture.NO_OVERLAY);
+                getParentModel().crystals(pose,out.getBuffer(RenderType.eyes(CRYSTAL_GLOW)),15728880,OverlayTexture.NO_OVERLAY);
             }
         });
     }
