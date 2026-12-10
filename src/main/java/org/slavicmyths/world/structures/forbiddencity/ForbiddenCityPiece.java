@@ -30,7 +30,7 @@ public final class ForbiddenCityPiece extends StructurePiece {
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag tag){
         tag.putLong("Origin",origin.asLong());tag.putLong("Seed",seed);tag.putInt("Water",water);tag.putInt("PlanVersion",plan.version());
     }
-    private static BlockState state(ForbiddenCityPlan.Material m){return switch(m){
+    private static BlockState state(ForbiddenCityPlan.Material m,boolean submerged){return switch(m){
         case ROCK->Blocks.PRISMARINE.defaultBlockState();
         case BRICK->Blocks.PRISMARINE_BRICKS.defaultBlockState();
         case DARK->Blocks.DEEPSLATE_BRICKS.defaultBlockState();
@@ -51,10 +51,13 @@ public final class ForbiddenCityPiece extends StructurePiece {
         case SHELF->Blocks.WARPED_PLANKS.defaultBlockState();
         case BED_BASE->Blocks.CYAN_WOOL.defaultBlockState();
         case BED_TOP->Blocks.WHITE_WOOL.defaultBlockState();
-        case CHAIN->Blocks.DARK_PRISMARINE.defaultBlockState();
+        case CHAIN->Blocks.CHAIN.defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED,submerged);
         case SOUL_LIGHT->Blocks.SEA_LANTERN.defaultBlockState();
         case CRACKED->Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState();
         case LADDER->Blocks.DARK_PRISMARINE.defaultBlockState();
+        case LADDER_EAST, LADDER_WEST->Blocks.LADDER.defaultBlockState()
+            .setValue(net.minecraft.world.level.block.LadderBlock.FACING,m==ForbiddenCityPlan.Material.LADDER_EAST?net.minecraft.core.Direction.EAST:net.minecraft.core.Direction.WEST)
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED,submerged);
     };}
     public boolean foundation(int x,int z){return plan.foundation(x-origin.getX(),z-origin.getZ());}
     public java.util.function.IntFunction<BlockState> manualColumn(int x,int z,int floor){
@@ -66,14 +69,15 @@ public final class ForbiddenCityPiece extends StructurePiece {
             if(m==null&&support&&dy<0&&y>=floor)m=ForbiddenCityPlan.Material.ROCK;
             // Cut protruding seabed within the module footprint, never outside it.
             if(m==null&&support&&dy>0&&dy<water&&y<floor)m=ForbiddenCityPlan.Material.WATER;
-            return m==null?null:state(m);
+            return m==null?null:state(m,dy<water);
         };
     }
     @Override public void postProcess(WorldGenLevel world,StructureManager manager,ChunkGenerator generator,RandomSource random,BoundingBox clip,ChunkPos chunk,BlockPos pivot){
         if(!world.getLevel().dimension().equals(Level.OVERWORLD))return;
         var box=getBoundingBox();var p=new BlockPos.MutableBlockPos();
         var palette=new java.util.EnumMap<ForbiddenCityPlan.Material,BlockState>(ForbiddenCityPlan.Material.class);
-        for(var m:ForbiddenCityPlan.Material.values())palette.put(m,state(m));
+        var submerged=new java.util.EnumMap<ForbiddenCityPlan.Material,BlockState>(ForbiddenCityPlan.Material.class);
+        for(var m:ForbiddenCityPlan.Material.values()){palette.put(m,state(m,false));submerged.put(m,state(m,true));}
         for(int x=Math.max(box.minX(),clip.minX());x<=Math.min(box.maxX(),clip.maxX());x++)
             for(int z=Math.max(box.minZ(),clip.minZ());z<=Math.min(box.maxZ(),clip.maxZ());z++){
                 int dx=x-origin.getX(),dz=z-origin.getZ();
@@ -83,12 +87,13 @@ public final class ForbiddenCityPiece extends StructurePiece {
                     int dy=y-origin.getY();
                     var m=plan.material(dx,dy,dz);
                     if(m==null&&support&&dy<0&&y>=floor)m=ForbiddenCityPlan.Material.ROCK;
+                    if(m==null&&support&&dy>0&&dy<water&&y<floor)m=ForbiddenCityPlan.Material.WATER;
                     if(m==null)continue;
                     p.set(x,y,z);
                     if(!world.ensureCanWrite(p))continue;
                     var old=world.getBlockState(p);
                     if(old.hasBlockEntity()||old.is(Blocks.BEDROCK)||old.is(Blocks.END_PORTAL)||old.is(Blocks.NETHER_PORTAL))continue;
-                    world.setBlock(p,palette.get(m),2);
+                    world.setBlock(p,(dy<water?submerged:palette).get(m),2);
                     if(m==ForbiddenCityPlan.Material.WATER)world.getChunk(p).markPosForPostprocessing(p.immutable());
                 }
             }

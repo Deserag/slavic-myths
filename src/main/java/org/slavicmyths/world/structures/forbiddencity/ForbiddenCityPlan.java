@@ -3,7 +3,7 @@ package org.slavicmyths.world.structures.forbiddencity;
 /** Immutable, chunk-independent blueprint. Coordinates are relative to the city street level. */
 public final class ForbiddenCityPlan {
     public static final int RADIUS=120, VERSION=2;
-    public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR, BARREL, FURNACE, BENCH, RUG, SHELF, BED_BASE, BED_TOP, CHAIN, SOUL_LIGHT, CRACKED, LADDER }
+    public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR, BARREL, FURNACE, BENCH, RUG, SHELF, BED_BASE, BED_TOP, CHAIN, SOUL_LIGHT, CRACKED, LADDER, LADDER_EAST, LADDER_WEST }
     private static final int[] TOWER_X={-103,103}, TOWER_Z={-76,76};
     private final long seed;
     private final int water,version;
@@ -46,6 +46,7 @@ public final class ForbiddenCityPlan {
                 boolean rim=cross==r||y==7||(cross==r-1&&y==6);
                 // Open portals at intersections, not walls bisecting the roads.
                 if(junction&&y<=5&&((ax<=4)||(abs(az-46)<=4)))rim=false;
+                if(version>=2&&branch&&y<=3&&abs(ax-53)<=20&&(abs(ax-41)<=2||abs(ax-65)<=2))rim=false;
                 if(rim)return (main?z:x)%8==0?Material.TRIM:Material.GLASS;
                 if(y==1&&cross==r-1&&(main?z:x)%8==0)return Material.LIGHT;
                 return empty(y);
@@ -104,8 +105,10 @@ public final class ForbiddenCityPlan {
     private Material houseInterior(int x,int y,int z,int w,int l,int h,int kind,boolean large){
         int ax=abs(x),az=abs(z),floor=y/5,rel=y%5;
         if(y==h)return Material.WOOD;
-        // A stepped staircase occupies a dedicated side bay; the doorway and central aisle stay open.
-        if(x==w-2&&z>=-4&&z<=0){int step=z+5;if(rel==step%5&&y<=h)return Material.TRIM;if(rel==0&&step<5)return empty(y);}
+        // A backed ladder occupies a dedicated side bay; the doorway and central aisle stay open.
+        if(x==w-1&&z==0)return Material.TRIM;
+        if(x==w-2&&z==0)return Material.LADDER_WEST;
+        if(x==w-3&&z==0)return empty(y);
         if(rel==0)return Material.WOOD;
         if(rel==4&&ax==w-2&&az==l-2)return Material.LIGHT;
         if(rel==1&&az==l-1&&ax>=2){if(floor>0)return z<0?Material.BED_BASE:Material.BARREL;return switch(kind){case 1->Material.BOOK;case 2->Material.TABLE;case 3->Material.FURNACE;default->Material.BARREL;};}
@@ -192,7 +195,9 @@ public final class ForbiddenCityPlan {
         }
         if(ax==14&&rel==7)return Material.LIGHT;
         // Vertical access through a clear flooded shaft, including its floor openings.
-        if(ax>=20&&ax<=21&&z>=3&&z<=5)return empty(y);
+        if(ax==22&&z==4)return Material.TRIM;
+        if(ax==21&&z==4)return x>0?Material.LADDER_WEST:Material.LADDER_EAST;
+        if(ax==20&&z==4)return empty(y);
         if(rel==7&&ax>=14)return Material.DARK;
         if((z==-6||z==6)&&ax>=15){if(ax==15&&rel<=3)return empty(y);return Material.TRIM;}
         int room=z<-6?0:z>6?2:1;
