@@ -28,13 +28,18 @@ final class HelmsmanDeck {
         return state==null||state.isAir();
     }
     static BlockPos find(FirstShipEntity ship,int wanted,int x,int z,boolean female){
-        for(int f:new int[]{wanted,1,2,0})for(int r=0;r<=10;r++)for(int dx=-r;dx<=r;dx++)for(int dz=-r;dz<=r;dz++)
+        for(int f:new int[]{wanted,2,3,1,0})for(int r=0;r<=10;r++)for(int dx=-r;dx<=r;dx++)for(int dz=-r;dz<=r;dz++)
             if(Math.max(Math.abs(dx),Math.abs(dz))==r&&fits(ship,f,x+dx,z+dz,female))return new BlockPos(x+dx,f,z+dz);
         return null;
     }
     void shift(FirstShipEntity ship,LivingEntity target){
         var p=FirstShipHull.toLocal(target.getX(),target.getZ(),ship.getX(),ship.getZ(),ship.getYRot());
-        var cell=find(ship,floor==2?1:2,p.x()>0?-4:4,p.z()>0?-8:7,mob.navigator());
+        int wanted=2;
+        double targetY=target.getY()-ship.getY();
+        if(targetY<9D)wanted=1;
+        else if(targetY>15D && p.z()<-ship.modularConfiguration().length()/2D+20D)wanted=3;
+        if(mob.navigator()&&floor==wanted)wanted=floor==2?3:2;
+        var cell=find(ship,wanted,p.x()>0?-4:4,wanted==3?-ship.modularConfiguration().length()/2+12:(int)Math.max(-22,Math.min(22,p.z())),mob.navigator());
         if(cell!=null){floor=cell.getY();x=cell.getX();z=cell.getZ();route.clear();sync(ship);}
     }
     void move(FirstShipEntity ship,LivingEntity target,double speed,boolean retreat){
@@ -45,7 +50,7 @@ final class HelmsmanDeck {
             refresh=12;route.clear();
             BlockPos start=new BlockPos((int)Math.round(x),0,(int)Math.round(z)),goal=new BlockPos((int)Math.round(tx),0,(int)Math.round(tz));
             var queue=new ArrayDeque<BlockPos>();var prev=new HashMap<BlockPos,BlockPos>();queue.add(start);prev.put(start,start);BlockPos best=start;
-            while(!queue.isEmpty()&&prev.size()<450){
+            while(!queue.isEmpty()&&prev.size()<1500){
                 var at=queue.remove();if(at.distSqr(goal)<best.distSqr(goal))best=at;if(at.equals(goal))break;
                 for(var n:List.of(at.north(),at.south(),at.east(),at.west()))if(!prev.containsKey(n)&&fits(ship,floor,n.getX(),n.getZ(),mob.navigator())){prev.put(n,at);queue.add(n);}
             }
