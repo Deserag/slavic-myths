@@ -132,12 +132,13 @@ public final class GreatSkyWhale extends PathfinderMob {
         playSound(EndFaunaContent.sound(EndFaunaSpecies.SKY_WHALE,EndFaunaContent.Cue.AMBIENT),5F,s==Skill.RESONANCE?.55F:.8F);}
     private void finish(){entityData.set(SKILL,0);entityData.set(AGE,0);rest=phase()==3?45:75;}
     private AABB envelope(Vec3 offset){return new AABB(getX()-67,getY(),getZ()-67,getX()+67,getY()+43,getZ()+67).move(offset);}
-    private boolean clear(ServerLevel w,Vec3 offset){
+    boolean clear(ServerLevel w,Vec3 offset){
         AABB b=envelope(offset);
         if(b.minY<w.getMinBuildHeight()||b.maxY>=w.getMaxBuildHeight())return false;
+        if(w.dimension().equals(Level.END)&&Math.hypot(getX()+offset.x,getZ()+offset.z)<1150)return false;
         for(int x=Mth.floor(b.minX)>>4;x<=Mth.floor(b.maxX)>>4;x++)for(int z=Mth.floor(b.minZ)>>4;z<=Mth.floor(b.maxZ)>>4;z++)
             if(!w.hasChunkAt(new BlockPos(x<<4,Mth.floor(b.minY),z<<4)))return false;
-        return w.noCollision(this,b);
+        return w.getWorldBorder().isWithinBounds(b)&&!w.getBlockCollisions(this,b).iterator().hasNext();
     }
     private void roam(ServerLevel w){
         if(destination==null||position().distanceToSqr(destination)<16||tickCount%200==0){
@@ -150,7 +151,8 @@ public final class GreatSkyWhale extends PathfinderMob {
         if(destination==null){setDeltaMovement(Vec3.ZERO);return;}
         Vec3 step=destination.subtract(position()).normalize().scale(skill()==Skill.NONE?.18:.09);
         if(skill()==Skill.BREACH)step=step.add(0,skillAge()<50?-.25:.25,0);
-        if(!clear(w,step)){destination=null;setDeltaMovement(Vec3.ZERO);return;}
+        // Check the swept region ahead periodically, not the entire giant volume every tick.
+        if(tickCount%20==0&&!clear(w,step.scale(21))){destination=null;setDeltaMovement(Vec3.ZERO);return;}
         setDeltaMovement(step);
         float wanted=(float)Math.toDegrees(Math.atan2(-step.x,step.z));
         setYRot(Mth.approachDegrees(getYRot(),wanted,.65F));yBodyRot=getYRot();yHeadRot=getYRot();
@@ -205,7 +207,7 @@ public final class GreatSkyWhale extends PathfinderMob {
     }
     private void jump(ServerLevel w,boolean fighting){
         for(int i=0;i<16;i++){
-            double a=random.nextDouble()*Math.PI*2,r=fighting?150+random.nextDouble()*100:1000+random.nextDouble()*2000;
+            double a=random.nextDouble()*Math.PI*2,r=i<8?(fighting?150+random.nextDouble()*100:1000+random.nextDouble()*2000):65+random.nextDouble()*75;
             Vec3 shift=new Vec3(Math.cos(a)*r,0,Math.sin(a)*r);
             if(!clear(w,shift))continue;
             boolean safe=true;
