@@ -5,6 +5,7 @@ import math
 import sys
 import hashlib
 import random
+import copy
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageColor
@@ -77,6 +78,15 @@ def texture(spec, ident):
                             else:
                                 luminous = (xx+yy)%7==0
                             if luminous: color=(83,217,225)
+                        elif pattern == "whale_skin":
+                            if fh>=8 and fw>=10:
+                                wave_y=fh*.55+math.sin(xx*.29)*fh*.18
+                                luminous=abs(yy-wave_y)<.65
+                                if luminous: color=(105,216,239)
+                                elif abs(yy-wave_y)<1.8: color=(72,111,163)
+                        elif pattern == "whale_belly":
+                            shade2=20 if xx%3==0 else -12 if xx%3==1 else 0
+                            color=tuple(max(0,min(255,c+shade2)) for c in color)
                         elif pattern == "stripe":
                             luminous = fw>=5 and (xx==fw//2 or yy==fh//2) and (xx+yy)%3!=0
                             if luminous: color=(65,193,201)
@@ -86,6 +96,7 @@ def texture(spec, ident):
     assert base.getbbox() and glow.getbbox()
     limits={"silverwing":(.5,1.0),"void_ray":(3,5),"void_turtle":(12,15),"air_serpent":(6,10),"void_spirit":(.4,.65),"sky_whale":(20,35),"stonewalker":(1.5,2),"rocktooth":(1.625,4),"forgotten_wanderer":(0.65,1.6),"celestial_deer":(1.4300000000000002,3.5200000000000005),"azure_fish":(0.52,1.2800000000000002),"crimson_pollinator":(0.78,1.92),"void_angler":(2.08,5.120000000000001)}
     dims=[(hi-lo)*spec["scale"]/16 for lo,hi in zip(lows,highs)]
+    limits["great_sky_whale"]=(120,135)
     measure=dims[0] if ident=="void_ray" else dims[2]
     assert limits[ident][0]<=measure<=limits[ident][1], f"wrong model scale: {ident}: {dims}"
     print(f"{ident} rest width/height/length: "+"/".join(f"{d:.2f}" for d in dims))
@@ -197,28 +208,27 @@ print("PASS End fauna generated: 13 models, 26 PNG atlases, 44 original OGG call
 # Boss-only materials derived from the ordinary whale, with no change to its resources.
 def great_whale_materials():
     entity = OUTPUT / "textures/entity/end_fauna"
-    base = Image.open(entity / "sky_whale.png").convert("RGBA")
-    glow = Image.open(entity / "sky_whale_emissive.png").convert("RGBA")
-    bd, gd = ImageDraw.Draw(base), ImageDraw.Draw(glow)
-    # The long sides of the main body have two independent UV islands.
-    for u in (0, 50):
-        for x in range(2, 28):
-            y = 30 + 7 + round(4 * math.sin(x * .24))
-            bd.point((u+x, y), fill=(124, 219, 239, 255))
-            gd.point((u+x, y), fill=(124, 219, 239, 255))
-            if x % 4:
-                bd.point((u+x, y+1), fill=(56, 117, 153, 255))
-            y2 = 30 + 10 + round(2 * math.sin(x * .35 + 1))
-            if y2 != y and x % 3:
-                bd.point((u+x, y2), fill=(101, 79, 156, 255))
-    # Pleated light belly, with alternating cold-blue rib shading.
-    for y in range(27):
-        for x in range(16):
-            shade = 19 if y % 3 == 0 else -12 if y % 3 == 1 else 0
-            c = tuple(max(0, min(255, v + shade)) for v in (130, 150, 180))
-            bd.point((144+x,y), fill=(*c,255))
-    base.resize((1024,1024), Image.Resampling.NEAREST).save(entity/"great_sky_whale.png")
-    glow.resize((1024,1024), Image.Resampling.NEAREST).save(entity/"great_sky_whale_emissive.png")
+    spec=copy.deepcopy(layout["sky_whale"])
+    spec["scale"]=32
+    spec["width"]=spec["height"]=512
+    head=json.loads(SOURCE.with_name("great_whale_head.json").read_text(encoding="utf-8"))
+    for part in spec["parts"]:
+        if part["name"]=="body": part["boxes"]=head
+    x=y=row=0
+    for part in spec["parts"]:
+        for box in part["boxes"]:
+            w,h,d=(max(1,math.ceil(i)) for i in box["box"][3:])
+            width,height=2*(w+d),h+d
+            if x+width>512:
+                x=0
+                y+=row+1
+                row=0
+            assert y+height<=512
+            box["uv"]=[x,y]
+            x+=width+1
+            row=max(row,height)
+    write(OUTPUT/"end_fauna"/"great_sky_whale.json",spec)
+    texture(spec,"great_sky_whale")
     # Pixel-art mineral atlas, with alternating violet facets and subtle highlights.
     crystal = Image.new("RGBA",(64,64))
     light = Image.new("RGBA",(64,64))
