@@ -31,8 +31,9 @@ jobs:
         if: github.ref_name == 'feature/end-chernorizets' || github.ref_name == 'main'
         run: |
           mkdir -p build/chernorizets-qa
-          javac -d build/chernorizets-qa src/main/java/org/slavicmyths/world/dimensions/end/ChernorizetsTemplePlan.java tools/chernorizets-qa/ChernorizetsTempleCheck.java
+          javac -d build/chernorizets-qa src/main/java/org/slavicmyths/world/dimensions/end/ChernorizetsTemplePlan.java src/main/java/org/slavicmyths/entity/boss/end/chernorizets/ChernorizetsRules.java tools/chernorizets-qa/ChernorizetsTempleCheck.java tools/chernorizets-qa/ChernorizetsCombatCheck.java
           java -cp build/chernorizets-qa org.slavicmyths.world.dimensions.end.ChernorizetsTempleCheck
+          java -cp build/chernorizets-qa org.slavicmyths.world.dimensions.end.ChernorizetsCombatCheck
       - name: Dragon Mother island layout contracts
         if: github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'main'
         run: |

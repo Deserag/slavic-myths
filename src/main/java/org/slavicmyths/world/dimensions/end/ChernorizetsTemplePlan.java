@@ -2,7 +2,7 @@ package org.slavicmyths.world.dimensions.end;
 
 /** Pure, versioned voxel plan. Y=0 is the finished ceremonial court. No new block IDs. */
 public final class ChernorizetsTemplePlan {
-    public static final int VERSION=2,RADIUS=50,BOTTOM=-18,TOP=42;
+    public static final int VERSION=3,RADIUS=50,BOTTOM=-18,TOP=42;
     public enum Material { AIR, RIDGE, OBSIDIAN, STONE, COBBLE, MOSSY_COBBLE, ANDESITE, STONE_BRICK,
         CRACKED_BRICK, MOSSY_BRICK, CHISELED_BRICK, CLAY_BRICK, BLACKSTONE, BLACK_BRICK,
         DARK_LOG, SPRUCE, OAK, STRIPPED_DARK, STRIPPED_OAK, SANDSTONE, AMETHYST, LIGHT, CRYSTAL,
@@ -38,6 +38,13 @@ public final class ChernorizetsTemplePlan {
     public Material material(Column c,int y){
         Material shell=architecture(c,y);
         if(version==1||shell==null)return shell;
+        if(version>=3){
+            for(int i=0;i<org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsRules.IDOLS;i++){
+                int dx=Math.abs(c.x-org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsRules.postX(i));
+                int dz=Math.abs(c.z-org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsRules.postZ(i));
+                if(dx<=1&&dz<=1){if(y==0)return Material.CHISELED_BRICK;if(y==1)return Material.BLACK_BRICK;if(y>=2&&y<=6)return Material.AIR;}
+            }
+        }
         Material detail=interior(c,y,shell);
         return detail==null?shell:detail;
     }

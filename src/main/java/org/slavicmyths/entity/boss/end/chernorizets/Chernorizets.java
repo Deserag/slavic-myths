@@ -76,14 +76,15 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
             if(bound)at=home().offset(ChernorizetsRules.postX(i),1,ChernorizetsRules.postZ(i));
             else{double a=(i+.5)*Math.PI/4;at=home().offset((int)Math.round(9*Math.cos(a)),0,(int)Math.round(9*Math.sin(a)));}
             if(!w.hasChunkAt(at))continue;
+            if(bound&&!w.getBlockState(at.below()).isFaceSturdy(w,at.below(),Direction.UP))continue;
             if(!bound){int y=w.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,at.getX(),at.getZ());if(Math.abs(y-home().getY())>6)continue;at=at.atY(y);}
             var e=ChernorizetsContent.IDOL.get().create(w);if(e==null)continue;e.bind(this,i);
             e.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,(float)(Math.toDegrees(Math.atan2(- (home().getX()-at.getX()),home().getZ()-at.getZ()))),0);
             if(w.noCollision(e,e.getBoundingBox())&&w.addFreshEntity(e))idols[i]=e.getUUID();else e.discard();
         }
     }
-    private void clearOwned(ServerLevel w){for(int i=0;i<8;i++){var e=idol(w,i);if(e!=null)e.discard();idols[i]=null;}
-        for(UUID id:spirits)if(w.getEntity(id) instanceof RitualSpirit s&&s.ownedBy(this))s.discard();spirits.clear();}
+    private void clearOwned(ServerLevel w){for(int i=0;i<8;i++){var e=idol(w,i);if(e!=null)e.discard();idols[i]=null;}clearSpirits(w);}
+    private void clearSpirits(ServerLevel w){for(UUID id:spirits)if(w.getEntity(id) instanceof RitualSpirit s&&s.ownedBy(this))s.discard();spirits.clear();}
     private void face(Vec3 at){Vec3 d=at.subtract(position());if(d.horizontalDistanceSqr()>.01){setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=yHeadRot=getYRot();}}
     private boolean sight(ServerLevel w,Vec3 from,Vec3 to){return w.clip(new ClipContext(from,to,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this)).getType()==HitResult.Type.MISS;}
     public void ring(ServerLevel w,Vec3 at,double r){for(int i=0;i<24;i++){double a=i*Math.PI/12;w.sendParticles(ParticleTypes.WITCH,at.x+r*Math.cos(a),at.y+.18,at.z+r*Math.sin(a),1,0,0,0,0);}}
@@ -179,7 +180,7 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
             case DIVINE_AXE->{if(t==20)melee(w,6,28,false);if(t==42)area(w,aim,5,20,true);}
             case EIGHT->{if(t==20||t==45||t==65)commandIdols(w,p,4);}
             case GATES->{if(t==24||t==48){summon(w,aim,2,false);ring(w,aim,4);}}
-            case JUDGMENT->{if(t==22||t==44||t==62){area(w,aim,3.5,26,true);aim=p.position();ring(w,aim,3.5);}}
+            case JUDGMENT->{if(t==22||t==44||t==62){area(w,aim,3.5,26,true);}if(t==26||t==46){aim=p.position();ring(w,aim,3.5);}}
             case RIFT->{if(t==20||t==26)beam(w,getEyePosition(),aim.add(0,1,0));if(t==34)line(w,getEyePosition(),aim.add(0,1,0),24,1.8);}
             case STORM->{if(t==24||t==46||t==64){ring(w,position(),6);area(w,position(),6,18,true);}}
             case PRISON->{if(t==28){mark(w,aim,4);if(p.position().distanceToSqr(aim)<16)p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,60,2));}}
@@ -195,7 +196,7 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
         hpBar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));ritualBar.setProgress(ritual()/100F);
         ritualBar.setName(Component.translatable("boss.slavicmyths.chernorizets.ritual").append(" — "+ritual()+"%"));
         var p=w.getDifficulty()==Difficulty.PEACEFUL?null:targetPlayer(w);
-        if(p==null){active=false;setTarget(null);getNavigation().stop();if(skill()!=Skill.IDLE)action(Skill.IDLE);ritualBar.setVisible(false);if(tickCount%20==0)clearOwned(w);return;}
+        if(p==null){active=false;setTarget(null);getNavigation().stop();if(skill()!=Skill.IDLE)action(Skill.IDLE);ritualBar.setVisible(false);if(tickCount%20==0){clearSpirits(w);if(bound)ensureIdols(w);else clearOwned(w);}return;}
         active=true;setTarget(p);ritualBar.setVisible(true);if(tickCount%20==0){ensureIdols(w);if(p.hasEffect(ChernorizetsContent.NAV)&&tickCount%60==0)summon(w,p.position(),1,false);}
         if(skill()!=Skill.IDLE){entityData.set(AGE,age()+1);execute(w,p);return;}
         face(p.position());if(distanceToSqr(p)>25)getNavigation().moveTo(p,1.05);else getNavigation().stop();

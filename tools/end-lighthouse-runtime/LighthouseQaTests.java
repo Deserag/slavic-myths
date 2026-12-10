@@ -337,6 +337,26 @@ public final class LighthouseQaTests {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void chernorizetsCombat(GameTestHelper t){
+        var world=t.getLevel();var boss=org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.TYPE.get().create(world);
+        check(boss!=null,"registered Chernorizets");
+        var at=t.absolutePos(new BlockPos(2,2,2));boss.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);boss.bind(at);
+        try{
+            check(boss.getMaxHealth()==3200&&boss.getHealth()==3200,"3200 uncapped HP");
+            boss.setHealth(2080);boss.aiStep();check(boss.phase()==2,"phase II");
+            boss.setHealth(960);boss.aiStep();check(boss.phase()==3,"phase III");
+            var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());var restored=org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.TYPE.get().create(world);
+            check(restored!=null,"reload boss");
+            try{restored.load(tag);check(restored.phase()==3&&restored.getHealth()==960&&restored.home().equals(at),"saved phase and home");}finally{restored.discard();}
+            var attacker=net.neoforged.neoforge.common.util.FakePlayerFactory.get(world,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"ChernorizetsQA"));
+            attacker.moveTo(at.getX()+.5,at.getY(),at.getZ()+3,0,0);attacker.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
+            check(boss.hurt(world.damageSources().playerAttack(attacker),20),"creative can hit boss");
+            check(!boss.eligible(attacker),"creative not a target");
+        }finally{boss.discard();}
+        System.out.println("CHERNORIZETS_BOSS_NATIVE_PASS 3200 HP, phases, NBT and creative damage");t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=2400)
     public static void manualChernorizetsOverworld(GameTestHelper t){
         var world=t.getLevel();

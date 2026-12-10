@@ -27,9 +27,15 @@ public final class ChernorizetsTempleStructure extends Structure {
         if(Math.hypot((double)x,(double)z)<EndRegionLayout.OUTER_CENTER_MIN+50)return Optional.empty();
         var profile=access.slavicmyths$endContext().planAt(x,z).orElse(null);
         if(!(profile instanceof ObsidianRidgeProfile.Plan ridge)||ridge.region().entry())return Optional.empty();
+        // Candidate centers may fall near the edge of a ridge. Move toward its main island,
+        // within the native 8-chunk reference window; never create a new island.
+        int towardsX=ridge.region().centerX()-x,towardsZ=ridge.region().centerZ()-z;
+        double distance=Math.hypot(towardsX,towardsZ);
+        if(distance>75)return Optional.empty();
+        if(distance>1){double shift=Math.min(40,distance);x+=(int)Math.round(towardsX/distance*shift);z+=(int)Math.round(towardsZ/distance*shift);}
         // Reject nearby existing large-structure candidates; avoid recursive acceptance checks.
-        if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"end_city")?12:
-            id!=null&&id.getNamespace().equals("slavicmyths")&&List.of("great_lighthouse","star_observatory","sirin_palace","dragon_mother_island").contains(id.getPath())?18:0))return Optional.empty();
+        if(!StructureCandidates.clear(c,new net.minecraft.world.level.ChunkPos(x>>4,z>>4),id->StructureCandidates.vanilla(id,"end_city")?9:
+            id!=null&&id.getNamespace().equals("slavicmyths")?switch(id.getPath()){case "great_lighthouse","star_observatory"->11;case "sirin_palace","dragon_mother_island"->13;default->0;}:0))return Optional.empty();
         // Use the entire footprint's height range; a median alone rejects nearly every ridge slope.
         int min=Integer.MAX_VALUE,max=Integer.MIN_VALUE;
         int[] heights=new int[8000];int n=0;
@@ -38,9 +44,9 @@ public final class ChernorizetsTempleStructure extends Structure {
             var col=ridge.columnAt(x+dx,z+dz).orElse(null);if(col==null)return Optional.empty();
             int h=col.topY();min=Math.min(min,h);max=Math.max(max,h);heights[n++]=h;
         }
-        if(max-min>37)return Optional.empty();
+        if(max-min>50)return Optional.empty();
         Arrays.sort(heights,0,n);
-        int y=Math.max(max-22,Math.min(min+15,heights[n/2]+1));
+        int y=Math.max(max-33,Math.min(min+17,heights[n/2]+1));
         if(y-18<c.heightAccessor().getMinBuildHeight()||y+42>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
         // Reject unsupported islands, preserve the native solid shell. Deep ravines are filled only within the footprint.
         int support=0;
