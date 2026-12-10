@@ -22,7 +22,7 @@ final class ShipVisualPalette {
 
     Map<BlockPos, BlockState> movingPalette(FirstShipEntity ship) {
         var config = ship.modularConfiguration();
-        String key = ship.geometryVersion() + ":" + ship.rigLevel() + ":"
+        String key = ship.isCursedShip() + ":" + ship.geometryVersion() + ":" + ship.rigLevel() + ":"
                 + ship.fabricQuality() + ":" + ship.movingCargoView()
                 + ":" + (config == null ? "" : config.wire());
         Map<BlockPos, BlockState> cached = paletteCache.get(key);
@@ -41,6 +41,8 @@ final class ShipVisualPalette {
         } catch (RuntimeException invalid) {
             palette = Map.of();
         }
+        if (ship.isCursedShip() && config != null && !palette.isEmpty())
+            palette = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(config, palette);
         // Calculate hidden cells only when the ship palette changes. Doing
         // six neighbour lookups for every cube on every rendered frame would
         // replace GPU pressure with avoidable render-thread CPU work.
@@ -70,7 +72,12 @@ final class ShipVisualPalette {
                 || state.is(Blocks.STRIPPED_SPRUCE_LOG)
                 || state.is(Blocks.STRIPPED_DARK_OAK_LOG)
                 || state.is(Blocks.DARK_OAK_LOG)
-                || state.is(Blocks.WHITE_WOOL);
+                || state.is(Blocks.WHITE_WOOL)
+                || state.is(Blocks.POLISHED_BLACKSTONE_BRICKS)
+                || state.is(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS)
+                || state.is(Blocks.DARK_PRISMARINE)
+                || state.is(Blocks.BLACKSTONE)
+                || state.is(Blocks.BONE_BLOCK);
     }
 
     private static boolean hiddenOpaque(BlockPos pos, BlockState state,

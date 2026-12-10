@@ -1,0 +1,11 @@
+def helmsmenRoot = layout.buildDirectory.dir('generated/cursed-helmsmen-resources')
+def helmsmenPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def generateHelmsmen = tasks.register('generateCursedHelmsmenAssets', Exec) {
+    inputs.files(fileTree('tools/cursed_helmsmen') { include '*.py' })
+    outputs.dir(helmsmenRoot)
+    commandLine helmsmenPython.get(), 'tools/cursed_helmsmen/export.py', helmsmenRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn generateHelmsmen
+    from(helmsmenRoot)
+}

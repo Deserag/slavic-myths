@@ -8706,5 +8706,14 @@
   "advancements.slavicmyths.defeat_koschei.title": "Defender of Human Worlds",
   "advancements.slavicmyths.defeat_koschei.description": "Destroy Koschei's immortality.",
   "block.slavicmyths.koschei_crimson_carved_stone": "Crimson Carved Stone",
-  "block.slavicmyths.koschei_crimson_luminous_glass": "Luminous Crimson Glass"
+  "block.slavicmyths.koschei_crimson_luminous_glass": "Luminous Crimson Glass",
+  "entity.slavicmyths.cursed_drowned": "Cursed Drowned",
+  "entity.slavicmyths.drowned_skeleton": "Drowned Skeleton",
+  "entity.slavicmyths.cursed_captain": "Cursed Captain",
+  "entity.slavicmyths.cursed_navigator": "Cursed Navigator",
+  "item.slavicmyths.cursed_captain_spawn_egg": "Cursed Captain Spawn Egg",
+  "item.slavicmyths.cursed_navigator_spawn_egg": "Cursed Navigator Spawn Egg",
+  "item.slavicmyths.cursed_drowned_spawn_egg": "Cursed Drowned Spawn Egg",
+  "item.slavicmyths.drowned_skeleton_spawn_egg": "Drowned Skeleton Spawn Egg",
+  "entity.slavicmyths.helmsmen.rage": "Loss of a Kindred Soul"
 }

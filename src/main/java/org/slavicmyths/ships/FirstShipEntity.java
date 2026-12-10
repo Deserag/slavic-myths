@@ -58,6 +58,37 @@ public final class FirstShipEntity extends Boat {
     private static final EntityDataAccessor<String> MODULAR_BLUEPRINT = SynchedEntityData.defineId(FirstShipEntity.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> MOVING = SynchedEntityData.defineId(FirstShipEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> MOTION_CARGO_VIEW = SynchedEntityData.defineId(FirstShipEntity.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> CURSED = SynchedEntityData.defineId(FirstShipEntity.class, EntityDataSerializers.BOOLEAN);
+    private final org.slavicmyths.marine.cursedship.CursedShipPilot cursedPilot = new org.slavicmyths.marine.cursedship.CursedShipPilot();
+
+    public boolean isCursedShip() { return entityData.get(CURSED); }
+    public boolean cursedStopped() { return cursedPilot.stopped(); }
+    public void setCursedStopped(boolean stopped) {
+        if (!isCursedShip()) return;
+        cursedPilot.setStopped(stopped);
+        if (stopped && movingBody != null) movingBody.motion().restore(movingBody.pose(),0D,0D);
+    }
+    public boolean initializeCursedShip(net.minecraft.server.level.ServerLevel world, BlockPos anchor, int turns) {
+        if (isNativeHull() || isMoving() || level() != world) return false;
+        var configuration = org.slavicmyths.marine.cursedship.CursedShipHull.configuration();
+        var body = ShipMovingContraption.createCursed(world, anchor, turns, configuration);
+        if (body == null) return false;
+        initializeNativeHull(anchor, turns);
+        setModularConfiguration(configuration);
+        setGeometryVersion(10);
+        setRigging(1, 1);
+        smoothEnabled = true;
+        movingBody = body;
+        entityData.set(CURSED, true);
+        entityData.set(MOVING, true);
+        syncMovingCargo();
+        setCustomName(Component.literal("Корабль проклятых"));
+        return true;
+    }
+
+    /** Encounters never survive chunk unload; no force-loaded chunks or orphan hull blocks. */
+    @Override public boolean shouldBeSaved() { return !isCursedShip() && super.shouldBeSaved(); }
+
     private static final float NO_SURFACE = -10000F;
     private static final double DRAFT = 0.14D;
     private static final int CELLS = ShipModuleGrid.CELLS;
@@ -259,6 +290,7 @@ public final class FirstShipEntity extends Boat {
         builder.define(GEOMETRY, 5);
         builder.define(MODULAR_BLUEPRINT, "");
         builder.define(MOVING, false);
+        builder.define(CURSED, false);
         builder.define(MOTION_CARGO_VIEW, "");
     }
 
@@ -407,16 +439,22 @@ public final class FirstShipEntity extends Boat {
     @Override protected boolean canAddPassenger(Entity passenger) {
         // Boat rejects boarding when its water-state check sees the ship's
         // waterline inside water. This hull has a dry wheel above the deck.
-        return isNativeHull() ? passenger instanceof Player && !isVehicle()
-                && !isRemoved() : super.canAddPassenger(passenger);
+        return !isCursedShip() && (isNativeHull() ? passenger instanceof Player && !isVehicle()
+                && !isRemoved() : super.canAddPassenger(passenger));
     }
 
     @Override public boolean canCollideWith(Entity other) {
-        return !(other instanceof Player) && super.canCollideWith(other);
+        return !isCursedShip() && !(other instanceof Player) && super.canCollideWith(other);
+    }
+
+    @Override public boolean isPushable() { return !isCursedShip() && super.isPushable(); }
+
+    @Override public void push(Entity other) {
+        if (!isCursedShip()) super.push(other);
     }
 
     @Override public boolean hurt(DamageSource source, float damage) { return false; }
-    @Override public ItemStack getPickResult() { return new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()); }
+    @Override public ItemStack getPickResult() { return isCursedShip() ? ItemStack.EMPTY : new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()); }
     @Override public Item getDropItem() { return RaftContent.FIRST_SHIP_ITEM.get(); }
     @Override protected Component getTypeName() { return Component.translatable("entity.slavicmyths.ship_wooden_7x11_entity"); }
 
@@ -609,6 +647,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     private InteractionResult packWithKey(Player player, boolean atHelm) {
+        if (isCursedShip()) return InteractionResult.FAIL;
         if (level().isClientSide) return InteractionResult.SUCCESS;
         if (!(player instanceof ServerPlayer) || !player.isAlive() || player.isSpectator()
                 || player.isPassenger() || !player.getAbilities().mayBuild || !holdsShipyardKey(player)
@@ -711,6 +750,7 @@ public final class FirstShipEntity extends Boat {
      */
     /** Exact physical modular helm block click, validated on the server. */
     public boolean tryHelmFromBlock(ServerPlayer player, BlockPos clicked) {
+        if (isCursedShip()) return false;
         if (player == null || clicked == null || player.level() != level()
                 || !isNativeHull() || isMoving() || isRemoved()
                 || modularConfiguration() == null || isVehicle()
@@ -740,6 +780,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     public boolean tryHelm(ServerPlayer player) {
+        if (isCursedShip()) return false;
         if (isVehicle() || player.isPassenger() || player.isSpectator()) return false;
         FirstShipHull.Point local = FirstShipHull.toLocal(
                 player.getX(), player.getZ(), getX(), getZ(), shipYaw());
@@ -953,6 +994,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     @Override public InteractionResult interact(Player player, InteractionHand hand) {
+        if (isCursedShip()) return InteractionResult.PASS;
         ItemStack held = player.getItemInHand(hand);
         if (held.is(RaftContent.SHIPYARD_KEY.get())) return packWithKey(player);
         FirstShipHull.Point local = FirstShipHull.toLocal(
@@ -1022,6 +1064,7 @@ public final class FirstShipEntity extends Boat {
      */
     public boolean placeMovingCargo(ServerPlayer player, BlockPos local,
             InteractionHand hand) {
+        if (isCursedShip()) return false;
         if (!isMoving() || movingBody == null || modularConfiguration == null
                 || player == null || local == null || player.isPassenger()
                 || player.isSpectator() || !player.isAlive()
@@ -1202,6 +1245,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     public boolean useMovingDoor(ServerPlayer player, BlockPos local) {
+        if (isCursedShip()) return false; // keep the encounter palette immutable until combat cargo is implemented
         if (!isMoving() || movingBody == null || player == null || local == null
                 || player.isPassenger() || player.isSpectator()) return false;
         Vec3 eye = player.getEyePosition();
@@ -1245,6 +1289,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     public boolean breakMovingBlock(ServerPlayer player, BlockPos local) {
+        if (isCursedShip()) return false;
         if (!isMoving() || movingBody == null || player == null || local == null
                 || player.isPassenger() || player.isSpectator()
                 || !aboardMovingShip(player) || !player.getAbilities().mayBuild) return false;
@@ -1378,6 +1423,12 @@ public final class FirstShipEntity extends Boat {
      * dragging people off the fake floors. Vanilla blocks provide real collision.
      */
     @Override public void tick() {
+        if (isCursedShip()) {
+            if (level() instanceof net.minecraft.server.level.ServerLevel world
+                    && !cursedPilot.keepAlive(world, this)) { discard(); return; }
+            tickMovingHull();
+            return;
+        }
         tickHullMigration();
         if (isMoving()) {
             tickMovingHull();
@@ -1545,7 +1596,9 @@ public final class FirstShipEntity extends Boat {
             movingMining.values().removeIf(
                     mining -> level().getGameTime() - mining.tick() > 40L);
         }
-        ShipRigidMotion.Control control = helm.controlAt(level().getGameTime());
+        ShipRigidMotion.Control control = isCursedShip() ? cursedPilot.control(server, this) : helm.controlAt(level().getGameTime());
+        if (isCursedShip() && control.equals(ShipRigidMotion.Control.IDLE))
+            movingBody.motion().restore(movingBody.pose(), 0D, 0D);
         double oldX = getX(), oldY = getY(), oldZ = getZ();
         float oldYaw = getYRot();
         ShipRigidMotion.Control propulsion = modularConfiguration == null
@@ -1560,7 +1613,8 @@ public final class FirstShipEntity extends Boat {
         ShipRigidMotion.Frame frame = movingBody.tick(server,
                 movingBody.mode() == ShipMovingContraption.TravelMode.AIR ? control : propulsion);
         ShipRigidMotion.Pose next = movingBody.pose();
-        if (frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
+        if (isCursedShip() && frame.blocked()) cursedPilot.blocked();
+        if (!isCursedShip() && frame.blocked() && !hasOpenShipMenus(server) && movingBody.park(server)) {
             BlockPos restored = BlockPos.containing(next.x(), movingBody.waterlineY(), next.z());
             int restoredTurns = Math.floorMod((int)Math.round(next.yaw() / 90D), 4);
             initializeNativeHull(restored, restoredTurns);
@@ -1581,6 +1635,11 @@ public final class FirstShipEntity extends Boat {
                     || Math.abs(getZ() - oldZ) > 1E-6D
                     || Math.abs(ShipRigidMotion.wrapDegrees(getYRot() - oldYaw)) > 1E-5D) {
                 FirstShipMovingDeckEvents.carryServerCrew(this, oldX, oldY, oldZ, oldYaw);
+                if (isCursedShip()) {
+                    org.slavicmyths.marine.cursedship.CursedShipPilot.carryItems(this, oldX, oldY, oldZ, oldYaw);
+                    org.slavicmyths.marine.cursedship.crew.CursedCrewSpawner.carry(server,this,oldX,oldY,oldZ);
+                    org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.carry(server,this);
+                }
             }
             FirstShipNetwork.sendMotionPose(this);
             if (frame.blocked() && getFirstPassenger() instanceof ServerPlayer driver
@@ -1683,6 +1742,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     public boolean flightHelm(ServerPlayer driver, int action) {
+        if (isCursedShip()) return false;
         if (driver.getVehicle() != this || getFirstPassenger() != driver
                 || !(level() instanceof net.minecraft.server.level.ServerLevel server)) return false;
         if (action == FirstShipNetwork.LIFT_UP) {
@@ -1762,6 +1822,7 @@ public final class FirstShipEntity extends Boat {
      * integrity and destination BEFORE moving any vanilla block.
      */
     public boolean helmStep(ServerPlayer driver, int action) {
+        if (isCursedShip()) return false;
         if (!isNativeHull() || driver.getVehicle() != this || getFirstPassenger() != driver
                 || !(level() instanceof net.minecraft.server.level.ServerLevel server)
                 || action < FirstShipNetwork.FORWARD || action > FirstShipNetwork.HELM_IDLE)

@@ -189,6 +189,8 @@ public final class SlavicMyths {
         org.slavicmyths.kupala.KupalaContent.init();
         org.slavicmyths.dozhinnik.DozhinnikContent.init();
         org.slavicmyths.marine.PharaohkaContent.init(bus);
+        org.slavicmyths.marine.cursedship.crew.CursedCrewContent.init(bus);
+        org.slavicmyths.marine.cursedship.boss.HelmsmenContent.init(bus);
         org.slavicmyths.marine.TsarPikeContent.init(bus);
         org.slavicmyths.marine.DeepSeaSerpentContent.init(bus);
         org.slavicmyths.marine.StratimBirdContent.init(bus);

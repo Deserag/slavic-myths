@@ -8722,5 +8722,14 @@
   "advancements.slavicmyths.defeat_koschei.title": "Защитник людских миров",
   "advancements.slavicmyths.defeat_koschei.description": "Разрушьте бессмертие Кощея.",
   "block.slavicmyths.koschei_crimson_carved_stone": "Багряный резной камень",
-  "block.slavicmyths.koschei_crimson_luminous_glass": "Светящийся багряный витраж"
+  "block.slavicmyths.koschei_crimson_luminous_glass": "Светящийся багряный витраж",
+  "entity.slavicmyths.cursed_drowned": "Проклятый утопленник",
+  "entity.slavicmyths.drowned_skeleton": "Скелет-утопленник",
+  "entity.slavicmyths.cursed_captain": "Проклятый капитан",
+  "entity.slavicmyths.cursed_navigator": "Проклятая кормчая",
+  "item.slavicmyths.cursed_captain_spawn_egg": "Яйцо призыва проклятого капитана",
+  "item.slavicmyths.cursed_navigator_spawn_egg": "Яйцо призыва проклятой кормчей",
+  "item.slavicmyths.cursed_drowned_spawn_egg": "Яйцо призыва проклятого утопленника",
+  "item.slavicmyths.drowned_skeleton_spawn_egg": "Яйцо призыва скелета-утопленника",
+  "entity.slavicmyths.helmsmen.rage": "Потеря родственной души"
 }
