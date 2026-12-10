@@ -22,7 +22,7 @@ final class ShipVisualPalette {
 
     Map<BlockPos, BlockState> movingPalette(FirstShipEntity ship) {
         var config = ship.modularConfiguration();
-        String key = ship.geometryVersion() + ":" + ship.rigLevel() + ":"
+        String key = ship.isCursedShip() + ":" + ship.geometryVersion() + ":" + ship.rigLevel() + ":"
                 + ship.fabricQuality() + ":" + ship.movingCargoView()
                 + ":" + (config == null ? "" : config.wire());
         Map<BlockPos, BlockState> cached = paletteCache.get(key);
@@ -41,6 +41,8 @@ final class ShipVisualPalette {
         } catch (RuntimeException invalid) {
             palette = Map.of();
         }
+        if (ship.isCursedShip() && config != null && !palette.isEmpty())
+            palette = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(config, palette);
         // Calculate hidden cells only when the ship palette changes. Doing
         // six neighbour lookups for every cube on every rendered frame would
         // replace GPU pressure with avoidable render-thread CPU work.

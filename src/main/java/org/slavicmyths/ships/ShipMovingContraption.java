@@ -36,6 +36,7 @@ public final class ShipMovingContraption {
     private double rudderEfficiency;
     private double extraMass;
     private final Set<BlockPos> openDoors = new HashSet<>();
+    private boolean cursed;
     private int waterlineY;
     private TravelMode mode;
     private double airY, verticalSpeed, fuelReserve;
@@ -173,6 +174,19 @@ public final class ShipMovingContraption {
         return configuration.physicalRadius();
     }
 
+    /** A transient encounter is assembled directly into a detached palette, not world blocks. */
+    public static ShipMovingContraption createCursed(ServerLevel level, BlockPos anchor,
+            int turns, ShipBuildConfiguration configuration) {
+        var pose = new ShipRigidMotion.Pose(anchor.getX() + .5D, anchor.getZ() + .5D, turns * 90D);
+        var body = new ShipMovingContraption(configuration, new ListTag(), turns, anchor.getY(),
+                new ShipRigidMotion(pose, collisionRadius(configuration)), true);
+        body.cursed = true;
+        var decorated = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(configuration, body.palette);
+        body.palette.clear();
+        body.palette.putAll(decorated);
+        return ShipMovingClearance.clearPose(level, pose, anchor.getY(), body.palette) ? body : null;
+    }
+
     public static ShipMovingContraption prepare(ServerLevel level, BlockPos anchor,
             int turns, ShipBuildConfiguration configuration) {
         ListTag cargo = ShipModularBlockHull.pack(level, anchor, turns, configuration);
@@ -229,7 +243,7 @@ public final class ShipMovingContraption {
                 pose -> ShipMovingClearance.clearPose(world, pose, waterlineY, palette),
                 hullEfficiency * rigEfficiency / (1D + extraMass / 1000D),
                 rudderEfficiency);
-        if (!frame.blocked() && !frame.before().equals(frame.after()))
+        if (!cursed && !frame.blocked() && !frame.before().equals(frame.after()))
             ShipMovingClearance.clearSoftObstacles(world, frame.after(), waterlineY, palette);
         return frame;
     }

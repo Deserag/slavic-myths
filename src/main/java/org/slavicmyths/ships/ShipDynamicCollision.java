@@ -188,7 +188,7 @@ public final class ShipDynamicCollision {
 
     private static Geometry geometry(FirstShipEntity ship, Level level) {
         var configuration = ship.modularConfiguration();
-        String key = ship.geometryVersion() + ":" + ship.rigLevel() + ":"
+        String key = ship.isCursedShip() + ":" + ship.geometryVersion() + ":" + ship.rigLevel() + ":"
                 + ship.fabricQuality() + ":" + ship.movingCargoView()
                 + ":" + (configuration == null ? "" : configuration.wire());
         synchronized (GEOMETRY) {
@@ -205,6 +205,8 @@ public final class ShipDynamicCollision {
                                         ship.geometryVersion(), ship.rigLevel(),
                                         ship.fabricQuality(), 0))
                             : ShipModularBlockHull.localVisualPalette(configuration, cargo);
+                    if (ship.isCursedShip() && configuration != null)
+                        palette = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(configuration, palette);
                 } catch (RuntimeException invalid) {
                     palette = Map.of();
                 }

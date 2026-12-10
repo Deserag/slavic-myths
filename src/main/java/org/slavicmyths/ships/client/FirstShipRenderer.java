@@ -85,7 +85,7 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
                                 light, OverlayTexture.NO_OVERLAY);
                     }
                 } else Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
-                        state, pose, buffers, light, OverlayTexture.NO_OVERLAY);
+                        state, pose, buffers, ship.isCursedShip() && state.is(Blocks.SOUL_LANTERN) ? 0xF000F0 : light, OverlayTexture.NO_OVERLAY);
                 pose.popPose();
             }
             pose.popPose();
@@ -144,7 +144,7 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
         if (geometry.panels().isEmpty()) {
             pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving()?yaw:ship.shipYaw())));
             ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,
-                ship.tickCount+partialTick,ship.isMoving()?Math.min(1D,Math.abs(ship.visualMotionSpeed())/.3D):0D);
+                ship.tickCount+partialTick,ship.isMoving()?Math.min(1D,Math.abs(ship.visualMotionSpeed())/.3D):0D,ship.isCursedShip());
             pose.popPose();return;
         }
         double cap = ShipSailRigGeometry.isFrigate(plan)
@@ -159,7 +159,7 @@ public final class FirstShipRenderer extends EntityRenderer<FirstShipEntity> {
 
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees(-(ship.isMoving() ? yaw : ship.shipYaw())));
-        if(decorated)ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,ship.tickCount+partialTick,pressure);
+        if(decorated)ShipSailRenderer.render(ship.modularConfiguration(),ship.registryAccess(),pose,buffers,light,ship.tickCount+partialTick,pressure,ship.isCursedShip());
         VertexConsumer cloth = buffers.getBuffer(RenderType.entityCutoutNoCull(SAIL_TEXTURE));
         if(!decorated)for (var panel : geometry.panels()) {
             pose.pushPose();

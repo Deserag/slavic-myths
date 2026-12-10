@@ -57,6 +57,7 @@ final class CommandContributors {
             new Contributor("org.slavicmyths.navya.NavyaCommands", org.slavicmyths.navya.NavyaCommands::register),
             new Contributor("org.slavicmyths.posad.PosadBossSearch", org.slavicmyths.posad.PosadBossSearch::register),
             new Contributor("org.slavicmyths.posad.PosadCommands", org.slavicmyths.posad.PosadCommands::register),
+            new Contributor("org.slavicmyths.marine.cursedship.CursedShipCommands", org.slavicmyths.marine.cursedship.CursedShipCommands::register),
             new Contributor("org.slavicmyths.buyan.BuyanCommands", org.slavicmyths.buyan.BuyanCommands::register),
             new Contributor("org.slavicmyths.netherstructures.ManualNetherBuildings", org.slavicmyths.netherstructures.ManualNetherBuildings::register),
             new Contributor("org.slavicmyths.worldgen.ManualStructureCommands", org.slavicmyths.worldgen.ManualStructureCommands::register),
