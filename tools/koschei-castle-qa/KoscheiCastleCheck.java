@@ -1,0 +1,44 @@
+package org.slavicmyths.world.structures.koschei;
+
+import static org.slavicmyths.world.structures.koschei.KoscheiCastlePlan.*;
+
+public final class KoscheiCastleCheck {
+    private static Material at(int x,int y,int z){return material(column(x,z),y);}
+    private static boolean solid(Material m){return m!=null&&m!=Material.AIR&&m!=Material.CARPET&&m!=Material.LANTERN;}
+    private static void require(boolean good,String message){if(!good)throw new AssertionError(message);}
+    private static void walk(int x,int y,int z){
+        require(solid(at(x,y,z)),"missing floor "+x+","+y+","+z);
+        require(!solid(at(x,y+1,z))&&!solid(at(x,y+2,z)),"blocked headroom "+x+","+y+","+z);
+    }
+    public static void main(String[] args){
+        for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
+            int x=sx*TOWER_CENTER,z=sz*TOWER_CENTER;
+            for(int f=0;f<TOWER_FLOORS;f++)walk(x+4,f*10,z);
+            for(boolean upper:new boolean[]{false,true}){
+                int previous=bridgeY(90,upper);
+                for(int u=90;u>=35;u--){
+                    int y=bridgeY(u,upper);
+                    require(y>=previous&&y-previous<=1,"bad bridge slope");
+                    walk(sx*u,y,sz*u);previous=y;
+                }
+                require(previous==(upper?UPPER_PALACE:LOWER_PALACE),"wrong arrival");
+            }
+        }
+        for(int level:new int[]{LOWER_PALACE,UPPER_PALACE}){
+            for(int z:new int[]{-44,44})for(int x=-35;x<=35;x++){
+                if(column(x,z).gallery())walk(x,level,z);
+            }
+            for(int z:new int[]{-44,-43,-42,-41,-40,40,41,42,43,44})walk(0,level,z);
+        }
+        for(int x=-30;x<=30;x++)for(int z=-30;z<=30;z++)
+            require(at(x,0,z)==null,"central ground support");
+        walk(0,ARENA_Y,0);
+        int bones=0,sockets=0;
+        for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
+            Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;
+        }
+        require(bones>200&&sockets>10,"missing multiblock skull");
+        for(int y=0;y<=TOP;y++)require(at(RADIUS+1,y,0)==null,"outside footprint");
+        System.out.println("Koschei geometry: 4 towers x 8 floors, 8 independent routes, both gallery levels, suspended core and multiblock skull PASS");
+    }
+}
