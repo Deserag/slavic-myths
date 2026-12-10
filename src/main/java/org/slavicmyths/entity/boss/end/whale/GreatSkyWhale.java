@@ -66,7 +66,6 @@ public final class GreatSkyWhale extends PathfinderMob {
     private static Vec3 forward(float yaw){double a=Math.toRadians(yaw);return new Vec3(-Math.sin(a),0,Math.cos(a));}
     private static Vec3 right(float yaw){double a=Math.toRadians(yaw);return new Vec3(Math.cos(a),0,Math.sin(a));}
     private Vec3 local(Vec3 p,Vec3 origin,float yaw){Vec3 d=p.subtract(origin);return new Vec3(d.dot(right(yaw)),d.y,d.dot(forward(yaw)));}
-    private Vec3 at(double x,double y,double z){return position().add(right(getYRot()).scale(x)).add(forward(getYRot()).scale(z)).add(0,y,0);}
     public WhaleGeometry.Pose bodyPose(){return new WhaleGeometry.Pose(position(),yBodyRot,tickCount,skill(),skillAge());}
     @Override public boolean isPickable(){return false;}
     @Override public boolean isPushable(){return false;}
@@ -91,8 +90,8 @@ public final class GreatSkyWhale extends PathfinderMob {
         if(level() instanceof ServerLevel w){
             bar.setName(getDisplayName().copy().append(" • "+Math.round(getHealth())+"/"+Math.round(getMaxHealth())));
             bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
-            carryWalkers(before);
-        }else carryWalkers(before);
+        }
+        carryWalkers(before);
     }
     /** Preserve free movement; carry only a player actually in contact with an upward surface. */
     private void carryWalkers(WhaleGeometry.Pose before){
@@ -144,7 +143,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         voice(s==Skill.TELEPORT?Voice.TELEPORT:Voice.WARNING,150);
     }
     /** Each listener hears one event, attenuated from the closest point of this huge animal.
-     * A 112-block creature cannot use ordinary point-source sound at its entity origin.
+     * A 126-block creature cannot use ordinary point-source sound at its entity origin.
      */
     private void voice(Voice cue,double radius){
         if(!(level() instanceof ServerLevel w))return;
@@ -157,7 +156,7 @@ public final class GreatSkyWhale extends PathfinderMob {
         }
     }
     private void finish(){entityData.set(SKILL,0);entityData.set(AGE,0);rest=phase()==3?45:75;}
-    private AABB envelope(Vec3 offset){return new AABB(getX()-67,getY(),getZ()-67,getX()+67,getY()+43,getZ()+67).move(offset);}
+    private AABB envelope(Vec3 offset){return new AABB(getX()-80,getY()-8,getZ()-80,getX()+80,getY()+53,getZ()+80).move(offset);}
     boolean clear(ServerLevel w,Vec3 offset){
         AABB b=envelope(offset);
         if(b.minY<w.getMinBuildHeight()||b.maxY>=w.getMaxBuildHeight())return false;
