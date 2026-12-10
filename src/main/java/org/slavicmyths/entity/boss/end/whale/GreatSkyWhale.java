@@ -111,6 +111,7 @@ public final class GreatSkyWhale extends PathfinderMob {
                 if(p instanceof ServerPlayer server)server.teleportTo(p.getX()+delta.x,p.getY()+delta.y,p.getZ()+delta.z);
                 else continue;
             }else if(delta.lengthSqr()>1E-8)WhaleCollision.carry(p,this,delta);
+            if(WhaleGeometry.contact(p.position(),after)==null)continue;
             if(p.getDeltaMovement().y<0)p.setDeltaMovement(p.getDeltaMovement().x,0,p.getDeltaMovement().z);
             p.setOnGround(true);p.fallDistance=0;
             next.add(p.getUUID());
