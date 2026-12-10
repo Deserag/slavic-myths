@@ -62,6 +62,9 @@ public final class BuyanGateTemple {
     }
 
     private static long key(BuyanState.Site site) { return ChunkPos.asLong(site.x(), site.z()); }
+    static boolean isBuilt(ServerLevel world,BuyanState.Site site) {
+        return State.get(world).built.contains(key(site))&&BuyanCityPlan.savedLayout(world,site)!=null;
+    }
     static boolean inside(int x,int z) {
         return Math.abs(x)<=R && Math.abs(z)<=R && Math.abs(x)+Math.abs(z)<=2*R-5;
     }
@@ -200,8 +203,13 @@ public final class BuyanGateTemple {
         }
         BuyanState.Site site=nearest(world,x,z);
         if(site==null||orders&&!onIsland(site,x,z)){source.sendFailure(Component.literal("Готовый город Буяна не найден."));return 0;}
+        if(isBuilt(world,site)){
+            if(source.getEntity() instanceof ServerPlayer player && BuyanGateTravel.claim(player,site))return 1;
+            source.sendFailure(Component.literal("Храм Врат уже построен."));return 0;
+        }
         String error=build(world,site);
         if(error!=null){source.sendFailure(Component.literal(error));return 0;}
+        if(source.getEntity() instanceof ServerPlayer player)BuyanGateTravel.claim(player,site);
         source.sendSuccess(()->Component.literal("Храм Врат мироздания возведён на центральной площади Буяна."),true);
         return 1;
     }
