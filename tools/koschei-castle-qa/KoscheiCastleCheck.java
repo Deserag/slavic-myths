@@ -28,10 +28,10 @@ public final class KoscheiCastleCheck {
         for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1}){
             int x=sx*TOWER_CENTER,z=sz*TOWER_CENTER;
             for(int f=0;f<TOWER_FLOORS;f++)walk(x+4,f*10,z);
-            internalFlight(x,z,0,10,-7,4,7);
+            internalFlight(x,z,0,10,-7,0,7);
             for(boolean upper:new boolean[]{false,true}){
-                int previous=bridgeY(90,upper);
-                for(int u=90;u>=35;u--){
+                int previous=bridgeY(95,upper);
+                for(int u=95;u>=35;u--){
                     int y=bridgeY(u,upper);
                     require(y>=previous&&y-previous<=1,"bad bridge slope");
                     walk(sx*u,y,sz*u);previous=y;
@@ -62,6 +62,14 @@ public final class KoscheiCastleCheck {
         try { KoscheiFoundationPlan.target(30,68,0);throw new AssertionError("excessive terrain accepted"); }
         catch(IllegalArgumentException expected) { }
         internalFlight(0,0,44,15,-11,19,6);
+        require(at(116,0,100)!=null&&at(116,0,116)==null,"round tower base");
+        require(at(115,15,100)!=null&&at(115,35,100)==null,"tower taper");
+        require(at(116,20,100)!=null,"lower balcony");
+        require(at(114,50,100)!=null,"upper balcony");
+        walk(0,ARENA_Y,46);
+        require(at(0,ARENA_Y+8,-26)==Material.RED,"throne back missing");
+        require(at(13,60,15)==Material.BLACK,"room partitions missing");
+        require(at(12,44,12)==Material.CRIMSON,"floor lighting missing");
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
             Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;

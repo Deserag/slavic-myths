@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "slavicmyths:block/koschei_crimson_carved_stone"
+  }
+}

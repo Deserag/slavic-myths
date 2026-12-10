@@ -6,11 +6,11 @@ public final class KoscheiFoundationPlan {
     public static final int RADIUS=KoscheiCastlePlan.TOWER_CENTER+18+MARGIN;
     public static final int MAX_CHANGES=220_000;
 
-    /** Distance from the closest chamfered tower base, not from a rectangular whole-castle plot. */
+    /** Distance from the closest circular tower base, not from a rectangular whole-castle plot. */
     public static int distance(int x,int z){
         int a=Math.abs(Math.abs(x)-KoscheiCastlePlan.TOWER_CENTER);
         int b=Math.abs(Math.abs(z)-KoscheiCastlePlan.TOWER_CENTER);
-        int tower=Math.max(0,Math.max(Math.max(a-16,b-16),(a+b-28+1)/2));
+        int tower=Math.max(0,(int)Math.ceil(Math.hypot(a,b)-16));
         int outward=Math.abs(z)-KoscheiCastlePlan.TOWER_CENTER;
         int entry=Math.max(0,Math.max(a-4,Math.max(14-outward,outward-18)));
         return Math.min(tower,entry);

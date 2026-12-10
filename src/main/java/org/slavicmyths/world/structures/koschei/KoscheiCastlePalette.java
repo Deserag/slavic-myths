@@ -5,7 +5,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
-/** All materials are existing Minecraft blocks. No new registry IDs. */
+/** Vanilla architecture plus two dedicated red emissive construction materials. */
 public final class KoscheiCastlePalette {
     public static BlockState state(KoscheiCastlePlan.Material m){
         return switch(m){
@@ -19,6 +19,10 @@ public final class KoscheiCastlePalette {
             case RED_GLASS -> Blocks.RED_STAINED_GLASS.defaultBlockState();
             case LIGHT -> Blocks.SHROOMLIGHT.defaultBlockState();
             case REDSTONE -> Blocks.REDSTONE_BLOCK.defaultBlockState();
+            case CRIMSON -> KoscheiCastleBlocks.CRIMSON.get().defaultBlockState();
+            case GLOW_GLASS -> KoscheiCastleBlocks.GLASS.get().defaultBlockState();
+            case GOLD -> Blocks.CUT_SANDSTONE.defaultBlockState();
+            case TABLE -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
             case WOOD -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case CARPET -> Blocks.RED_CARPET.defaultBlockState();
