@@ -74,6 +74,12 @@ public final class ShipDynamicCollision {
 
     private static boolean shipLadder(FirstShipEntity ship, double x, double z, double y) {
         var config = ship.modularConfiguration();
+        if (ship.isCursedShip() && config != null && config.shipClass() == ShipSectionPlan.ShipClass.LARGE) {
+            int station = z < 0D ? -8 : 8;
+            int side = ShipHullVoxelLayout.halfBeam(config.structure(), station);
+            return Math.abs(Math.abs(x)-side)<.49D && Math.abs(z-station)<.49D
+                    && y>=.9D && y<=11.35D;
+        }
         if (config == null) return FirstShipHull.onLadder(x, z)
                 && y >= .9D && y <= 5.3D;
         if (config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
@@ -138,7 +144,7 @@ public final class ShipDynamicCollision {
                         // The physical hatch is open at these levels. Axis-aligned
                         // approximations of adjacent rotated roof blocks otherwise
                         // intrude into its one-block-wide climbing shaft.
-                        if (inLadderShaft && (y == 3 || y == 4)
+                        if (!ship.isCursedShip() && inLadderShaft && (y == 3 || y == 4)
                                 && x >= -2 && x <= 1 && z >= 0 && z <= 3) continue;
                         List<AABB> shapes = geometry.cells().get(new BlockPos(x, y, z));
                         if (shapes == null) continue;
