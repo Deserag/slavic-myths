@@ -46,7 +46,8 @@ public final class ForbiddenCityGenerationJobs {
     }
     private static final class Job {
         static final int R=ForbiddenCityPlan.RADIUS,SIZE=R*2+1;
-        final CommandSourceStack source;final ServerLevel w;final SiteChunks chunks;final int x,z,sea,minY;
+        final CommandSourceStack source;final ServerLevel w;final SiteChunks chunks;final int x,z,minY;
+        int sea=Integer.MAX_VALUE,highestWater=Integer.MIN_VALUE;
         final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
         final int[] floors=new int[SIZE*SIZE];
         final Structure structure;final BoundingBox survey;
@@ -56,10 +57,9 @@ public final class ForbiddenCityGenerationJobs {
         Job(CommandSourceStack source,BlockPos requested){
             this.source=source;w=source.getLevel();
             var center=new ChunkPos(requested);x=center.getMiddleBlockX();z=center.getMiddleBlockZ();
-            sea=w.getChunkSource().getGenerator().getSeaLevel();minY=w.getMinBuildHeight()+1;
-            if(sea-24<=minY||sea+37>=w.getMaxBuildHeight())throw new IllegalArgumentException("Недостаточная высота мира.");
-            survey=new BoundingBox(x-R,minY,z-R,x+R,sea+37,z+R);
-            if(!w.getWorldBorder().isWithinBounds(new BlockPos(x-R,sea,z-R))||!w.getWorldBorder().isWithinBounds(new BlockPos(x+R,sea,z+R)))throw new IllegalArgumentException("Город выходит за границу мира.");
+            minY=w.getMinBuildHeight()+1;
+            survey=new BoundingBox(x-R,minY,z-R,x+R,w.getMaxBuildHeight()-1,z+R);
+            if(!w.getWorldBorder().isWithinBounds(new BlockPos(x-R,minY,z-R))||!w.getWorldBorder().isWithinBounds(new BlockPos(x+R,minY,z+R)))throw new IllegalArgumentException("Город выходит за границу мира.");
             if(!ManualStructureRecords.get(w).overlapping(survey).isEmpty())throw new IllegalArgumentException("Площадка пересекается с зарезервированной структурой.");
             structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ID);
             if(!(structure instanceof ForbiddenCityStructure))throw new IllegalStateException("Не найдена регистрация города.");
@@ -96,17 +96,26 @@ public final class ForbiddenCityGenerationJobs {
                         int px=x-R+scan%SIZE,pz=z-R+scan/SIZE;
                         int floor=w.getHeight(Heightmap.Types.OCEAN_FLOOR,px,pz);
                         floors[scan++]=floor;
-                        // Ocean only: inspect the surface across the entire city rather than just its center.
+                        low=Math.min(low,floor);high=Math.max(high,floor);
+                        // Flat generators may report sea level -63 even when the real water is at Y=63.
+                        // Read the actual highest water column, including waterlogged vegetation.
                         if((px-x+R)%8==0&&(pz-z+R)%8==0){
-                            var surface=w.getBlockState(new BlockPos(px,sea-1,pz));
-                            if(floor>=sea-1||(!surface.is(Blocks.WATER)&&!surface.is(Blocks.ICE)&&surface.getFluidState().isEmpty()))
-                                throw new IllegalStateException("Территория не полностью под водой: "+px+", "+pz+". Выберите открытый океан.");
-                            low=Math.min(low,floor);high=Math.max(high,floor);
+                            int top=w.getHeight(Heightmap.Types.WORLD_SURFACE,px,pz);
+                            var pos=new BlockPos(px,top-1,pz);
+                            var surface=w.getBlockState(pos);
+                            if(surface.is(Blocks.ICE)||surface.is(Blocks.FROSTED_ICE)){
+                                pos=pos.below();top--;surface=w.getBlockState(pos);
+                            }
+                            if(!surface.getFluidState().is(net.minecraft.tags.FluidTags.WATER))
+                                throw new IllegalStateException("Вода не найдена в "+px+", "+pz+" (поверхность Y="+(top-1)+"). Выберите водный участок.");
+                            sea=Math.min(sea,top);highestWater=Math.max(highestWater,top);
                         }
                     }
                     if(scan<floors.length)return;
-                    // Place the road level below water and adapt even steep terrain with foundation and cuts.
-                    int street=Math.max(minY+1,Math.min(sea-24,high+1));
+                    // Keep the city on the seabed, regardless of whether its towers reach the surface.
+                    // Shallow water may require cutting the upper terrain; no fixed minimum ocean depth.
+                    int street=ForbiddenCityElevation.street(minY,w.getMaxBuildHeight(),sea,high);
+                    if(highestWater-sea>2)throw new IllegalStateException("Неоднородная поверхность воды: Y="+sea+".."+highestWater+".");
                     origin=new BlockPos(x,street,z);arrival=origin.offset(0,1,100);
                     piece=new ForbiddenCityPiece(origin,w.getSeed()^origin.asLong(),sea-street,minY);
                     box=piece.getBoundingBox();
@@ -128,7 +137,7 @@ public final class ForbiddenCityGenerationJobs {
                     if(states==null){
                         int floor=floors[index(px,pz)];
                         states=piece.manualColumn(px,pz,floor);
-                        y=Math.max(minY,Math.min(origin.getY()-4,floor));
+                        y=Math.max(minY,Math.min(origin.getY()-8,floor));
                     }
                     if(y>box.maxY()){nextColumn();continue;}
                     var desired=states.apply(y);

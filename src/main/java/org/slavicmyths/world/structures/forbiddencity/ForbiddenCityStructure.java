@@ -33,11 +33,13 @@ public final class ForbiddenCityStructure extends Structure {
             if(floor>sea-22)return Optional.empty();
             low=Math.min(low,floor);high=Math.max(high,floor);
         }
-        int y=Math.min(sea-24,high+1);
-        if(y-low>17||high-y>3||y-18<c.heightAccessor().getMinBuildHeight()||sea+37>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
+        int y;
+        try{y=ForbiddenCityElevation.street(c.heightAccessor().getMinBuildHeight()+1,c.heightAccessor().getMaxBuildHeight(),sea,high);}
+        catch(IllegalArgumentException ex){return Optional.empty();}
+        if(y-low>40||high-y>40)return Optional.empty();
         if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"monument")?10:0))return Optional.empty();
         var origin=new BlockPos(x,y,z);
-        var piece=new ForbiddenCityPiece(origin,c.random().nextLong(),sea-y);
+        var piece=new ForbiddenCityPiece(origin,c.random().nextLong(),sea-y,Math.max(c.heightAccessor().getMinBuildHeight()+1,Math.min(y-18,low-4)));
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
     }

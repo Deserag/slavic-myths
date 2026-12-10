@@ -20,7 +20,7 @@ public final class ForbiddenCityPiece extends StructurePiece {
     public ForbiddenCityPiece(BlockPos origin,long seed,int water){this(origin,seed,water,origin.getY()-18);}
     public ForbiddenCityPiece(BlockPos origin,long seed,int water,int minY){
         super(ForbiddenCityStructure.PIECE.get(),0,new BoundingBox(origin.getX()-120,minY,origin.getZ()-120,
-            origin.getX()+120,origin.getY()+water+37,origin.getZ()+120));
+            origin.getX()+120,origin.getY()+ForbiddenCityPlan.topFor(water,ForbiddenCityPlan.VERSION),origin.getZ()+120));
         this.origin=origin;this.seed=seed;this.water=water;plan=new ForbiddenCityPlan(seed,water);
     }
     public ForbiddenCityPiece(CompoundTag tag){

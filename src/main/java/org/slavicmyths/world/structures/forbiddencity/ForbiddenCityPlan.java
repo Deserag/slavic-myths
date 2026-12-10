@@ -2,7 +2,7 @@ package org.slavicmyths.world.structures.forbiddencity;
 
 /** Immutable, chunk-independent blueprint. Coordinates are relative to the city street level. */
 public final class ForbiddenCityPlan {
-    public static final int RADIUS=120, VERSION=2;
+    public static final int RADIUS=120, VERSION=3;
     public enum Material { ROCK, BRICK, DARK, TRIM, COPPER, GLASS, LIGHT, WATER, AIR, WOOD, BOOK, TABLE, STAIR, BARREL, FURNACE, BENCH, RUG, SHELF, BED_BASE, BED_TOP, CHAIN, SOUL_LIGHT, CRACKED, LADDER, LADDER_EAST, LADDER_WEST }
     private static final int[] TOWER_X={-103,103}, TOWER_Z={-76,76};
     private final long seed;
@@ -15,7 +15,9 @@ public final class ForbiddenCityPlan {
     private int hash(int x,int y,int z){long h=seed^(x*341873128712L)^(z*132897987541L)^(y*42317861L);h^=h>>>33;h*=0xff51afd7ed558ccdL;return (int)(h^(h>>>32));}
     private Material empty(int y){return y<water?Material.WATER:Material.AIR;}
     private Material masonry(int x,int y,int z){return Math.floorMod(hash(x,y,z),13)==0?Material.DARK:Material.BRICK;}
-    public int top(){return water+37;}
+    public static final int FIXED_TOP=60;
+    public int top(){return topFor(water,version);}
+    public static int topFor(int water,int version){return version>=3?FIXED_TOP:water+37;}
     public int bottom(){return -18;}
     public Material material(int x,int y,int z){
         int ax=abs(x),az=abs(z);
@@ -26,7 +28,7 @@ public final class ForbiddenCityPlan {
             int dx=x-tx,dz=z-tz;
             m=tower(dx,y,dz,tz>0?1:0,tx<0&&tz<0);
             if(m!=null)return m;
-            if(tz>0&&sq(dx)+sq(dz)<=sq(13)&&y>=-8&&y<=water){
+            if(tz>0&&(version<3||water<=49)&&sq(dx)+sq(dz)<=sq(13)&&y>=-8&&y<=water){
                 int r= y<water-5?9:13-(water-y)/3;
                 if(sq(dx)+sq(dz)<=sq(r))return y==water?Material.ROCK:Material.DARK;
             }
@@ -119,10 +121,10 @@ public final class ForbiddenCityPlan {
         return null;
     }
     private Material tower(int x,int y,int z,int island,boolean ruined){
-        int d=Math.max(abs(x),abs(z)),h=water+30;
+        int d=Math.max(abs(x),abs(z)),h=version>=3?53:water+30;
         if(d>8||y<-3||y>h+7)return null;
         if(y<=0)return Material.DARK;
-        if(ruined&&y>water+13&&x>0&&z>0)return empty(y);
+        if(ruined&&y>(version>=3?h-10:water+13)&&x>0&&z>0)return empty(y);
         if(y<=h){
             int r=(y<=4||y%10==0||y>=h-3)?7:5;
             if(d>r)return null;
@@ -149,15 +151,15 @@ public final class ForbiddenCityPlan {
     }
     private Material palace(int x,int y,int z){
         int ax=abs(x),az=abs(z);
-        if(ax>23||az>22||y<-4||y>water+33)return null;
+        if(ax>23||az>22||y<-4||y>(version>=3?56:water+33))return null;
         if(y<=0)return y==0&&(ax%7==0||az%7==0)?Material.TRIM:Material.DARK;
         // Four corner spires with a stepped roof over the central hall.
         if(ax>=15&&az>=14){
-            int dx=ax-19,dz=az-18,d=Math.max(abs(dx),abs(dz)),h=water+26;
+            int dx=ax-19,dz=az-18,d=Math.max(abs(dx),abs(dz)),h=version>=3?49:water+26;
             if(d<=4&&y<=h)return d==4?(y%7==0?Material.TRIM:(dx==0||dz==0)?Material.GLASS:Material.BRICK):empty(y);
             if(y>h&&y<=h+7&&d==Math.max(0,4-(y-h)/2))return Material.COPPER;
         }
-        int h=water+7;
+        int h=version>=3?31:water+7;
         if(y<=h){
             if(ax==23||az==22){
                 if(z==22&&ax<=5&&y<=8)return empty(y);
