@@ -14,6 +14,7 @@ public final class KoscheiContent {
     public static final DeferredHolder<Item,Item> EGG=ModItems.ITEMS.register(ID+"_spawn_egg",()->new DeferredSpawnEggItem(TYPE,0x292027,0x9d293d,new Item.Properties()));
     // Registration of the quest item is local to this encounter; source of the dragon fragment is an integration dependency.
     public static final DeferredHolder<Item,Item> NEEDLE=ModItems.ITEMS.register("koschei_death_needle",()->new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final DeferredHolder<Item,Item> DRAGON_FRAGMENT=ModItems.ITEMS.register("koschei_primordial_dragon_fragment",()->new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static void init(){}
     public static void attributes(EntityAttributeCreationEvent e){e.put(TYPE.get(),Koschei.attributes().build());e.put(MINION.get(),KoscheiMinion.attributes().build());}
     private KoscheiContent(){}

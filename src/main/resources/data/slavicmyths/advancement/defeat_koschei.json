@@ -12,8 +12,7 @@
     "frame": "challenge",
     "show_toast": true,
     "announce_to_chat": true,
-    "hidden": true,
-    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+    "hidden": false
   },
   "criteria": {
     "needle": {
@@ -24,5 +23,6 @@
     [
       "needle"
     ]
-  ]
+  ],
+  "parent": "slavicmyths:conquer_end"
 }

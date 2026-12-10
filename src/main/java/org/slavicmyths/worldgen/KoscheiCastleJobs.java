@@ -209,7 +209,9 @@ public final class KoscheiCastleJobs {
                     phase=terrain.isEmpty()?Phase.BUILD:Phase.TERRAFORM;reset();return;
                 }
                 ManualStructureRecords.get(w).replace(id,"site/koschei_castle",0,arrival,box);
-                finish(true,"Замок построен. Вход: "+arrival.toShortString()+". Арена: "+origin.above(KoscheiCastlePlan.ARENA_Y+1).toShortString());
+                BlockPos arena=origin.above(KoscheiCastlePlan.ARENA_Y+1);
+                boolean boss=org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawnAtCastle(w,arena);
+                finish(true,"Замок построен. Вход: "+arrival.toShortString()+". Арена: "+arena.toShortString()+(boss?". Кощей создан.":". Кощей не создан: арена занята; используйте тестовую команду."));
             }catch(RuntimeException e){finish(false,e.getMessage());}
         }
         void advance(){y=0;planColumn=null;if(++column==256){column=0;chunk++;}}

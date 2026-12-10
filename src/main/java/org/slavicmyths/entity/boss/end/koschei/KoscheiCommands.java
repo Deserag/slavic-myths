@@ -12,5 +12,11 @@ public final class KoscheiCommands {
         if(!w.noCollision(e,e.getBoundingBox())||!w.addFreshEntity(e)){source.sendFailure(Component.literal("Нет свободного места для Кощея."));return 0;}
         source.sendSuccess(()->Component.literal("Кощей создан на тестовой арене: "+e.arena().toShortString()),true);return 1;
     }
+    /** Called only after successful one-time manual castle generation. */
+    public static boolean spawnAtCastle(net.minecraft.server.level.ServerLevel w,BlockPos center){
+        var e=KoscheiContent.TYPE.get().create(w);if(e==null)return false;
+        Vec3 p=Vec3.atBottomCenterOf(center);e.moveTo(p.x,p.y,p.z,0,0);e.bind(center);
+        return w.hasChunkAt(center)&&w.noCollision(e,e.getBoundingBox())&&w.addFreshEntity(e);
+    }
     private KoscheiCommands(){}
 }

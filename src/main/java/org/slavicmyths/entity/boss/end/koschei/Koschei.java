@@ -32,7 +32,7 @@ public final class Koschei extends PathfinderMob {
     private BlockPos arena;
     private int rest=30;
     private float blood,healed;
-    private boolean awakened,finalizing;
+    private boolean awakened,finalizing,preview;
     public Koschei(EntityType<? extends Koschei> type,Level world){super(type,world);setPersistenceRequired();xpReward=0;setHealth(getMaxHealth());}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,KoscheiRules.HP)
         .add(Attributes.MOVEMENT_SPEED,.32).add(Attributes.ATTACK_DAMAGE,26).add(Attributes.FOLLOW_RANGE,64)
@@ -50,7 +50,7 @@ public final class Koschei extends PathfinderMob {
     void publish(KoscheiSkill s,int t){entityData.set(SKILL,s.ordinal());entityData.set(AGE,t);}
     public BlockPos arena(){return arena==null?blockPosition():arena;}
     public void bind(BlockPos pos){arena=pos.immutable();}
-    void previewPhase(int p){if(p<1||p>4)throw new IllegalArgumentException("phase");entityData.set(PHASE,p);profile();setHealth(KoscheiRules.ceiling(p,getMaxHealth()));rest=30;refreshBar();}
+    void previewPhase(int p){preview=p>1;if(p<1||p>4)throw new IllegalArgumentException("phase");entityData.set(PHASE,p);profile();setHealth(KoscheiRules.ceiling(p,getMaxHealth()));rest=30;refreshBar();}
     float blood(){return blood;}
     void spend(int amount){blood=Math.max(0,blood-amount);entityData.set(BLOOD,(int)blood);}
     void creditBlood(float actual){if(phase()==1){blood=KoscheiRules.blood(blood,actual);entityData.set(BLOOD,(int)blood);}}
@@ -94,7 +94,7 @@ public final class Koschei extends PathfinderMob {
             else setHealth(1);
             return;
         }
-        if(s.getEntity() instanceof ServerPlayer killer&&AdvancementMilestones.eligible(killer)){
+        if(!preview&&s.getEntity() instanceof ServerPlayer killer&&AdvancementMilestones.eligible(killer)){
             AdvancementMilestones.beginDeath(this);AdvancementMilestones.nativeVictory(killer,this,"defeat_koschei");
             if(level() instanceof ServerLevel w)for(UUID id:contributors){var p=w.getServer().getPlayerList().getPlayer(id);if(p!=null&&eligible(p))AdvancementMilestones.nativeVictory(p,this,"defeat_koschei");}
         }
@@ -107,7 +107,7 @@ public final class Koschei extends PathfinderMob {
     @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
     private void refreshBar(){
         bar.setName(getDisplayName().copy().append(" • ").append(Component.translatable("entity.slavicmyths.koschei.phase."+phase()))
-            .append(phase()==1?Component.literal(" ["+bloodDisplay()+"/100]"):phase()==5?Component.literal(" • 1 / "+(int)getMaxHealth()):Component.empty()));
+            .append(phase()==1?Component.literal(" • Кровь: "+bloodDisplay()+" из 100"):phase()==5?Component.literal(" • 1 / "+(int)getMaxHealth()):Component.empty()));
         bar.setProgress(phase()==5?1:Mth.clamp(getHealth()/getMaxHealth(),0,1));bar.setVisible(isAlive());}
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);refreshBar();bar.addPlayer(p);}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
@@ -141,10 +141,10 @@ public final class Koschei extends PathfinderMob {
             if(combat.casting())getNavigation().stop();else if(best>9)getNavigation().moveTo(target,1.15);else getNavigation().stop();
         }
     }
-    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(arena!=null)n.putLong("Arena",arena.asLong());n.putInt("KoscheiPhase",phase());n.putFloat("Blood",blood);n.putFloat("Healed",healed);n.putBoolean("Awakened",awakened);
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);if(arena!=null)n.putLong("Arena",arena.asLong());n.putInt("KoscheiPhase",phase());n.putFloat("Blood",blood);n.putFloat("Healed",healed);n.putBoolean("Awakened",awakened);n.putBoolean("Preview",preview);
         ListTag list=new ListTag();for(UUID id:contributors)list.add(StringTag.valueOf(id.toString()));n.put("Contributors",list);combat.save(n);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);arena=n.contains("Arena")?BlockPos.of(n.getLong("Arena")):null;int p=Math.clamp(n.getInt("KoscheiPhase"),1,5);entityData.set(PHASE,p);
-        blood=Math.clamp(n.getFloat("Blood"),0,100);healed=Math.clamp(n.getFloat("Healed"),0,KoscheiRules.HEAL_BUDGET);entityData.set(BLOOD,(int)blood);awakened=n.getBoolean("Awakened");contributors.clear();
+        blood=Math.clamp(n.getFloat("Blood"),0,100);healed=Math.clamp(n.getFloat("Healed"),0,KoscheiRules.HEAL_BUDGET);entityData.set(BLOOD,(int)blood);awakened=n.getBoolean("Awakened");preview=n.getBoolean("Preview");contributors.clear();
         for(var row:n.getList("Contributors",Tag.TAG_STRING)){try{if(contributors.size()<64)contributors.add(UUID.fromString(row.getAsString()));}catch(IllegalArgumentException ignored){}}
         combat.load(n);profile();if(p==5)setHealth(1);rest=30;setNoGravity(false);}
 }

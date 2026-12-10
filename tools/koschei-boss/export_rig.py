@@ -282,5 +282,15 @@ def export(dest):
    n=220+(x*71+y*113+x*y*29)%36
    texture.putpixel((x,y),(n,n,n,255))
  texture.save(dest/'surface.png')
+ # Generated quest component sprite. Keep texture creation deterministic.
+ items=dest.parent/'textures'/'item';items.mkdir(parents=True,exist_ok=True)
+ fragment=Image.new('RGBA',(16,16))
+ for y in range(2,14):
+  x=10-(y-2)//2
+  for dx in range(-1,2):
+   col=(224,204,164,255) if dx==0 else (119,95,84,255)
+   fragment.putpixel((x+dx,y),col)
+  if y%3==0:fragment.putpixel((x+1,y),(168,55,61,255))
+ fragment.save(items/'koschei_primordial_dragon_fragment.png')
  print('Koschei exact Python mesh export:',len(parts),'parts;',sum(map(len,parts)),'cuboids;',sum(len(c) for p in phases for c in p.values()),'pose samples')
 if __name__=='__main__':export(sys.argv[1])
