@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "slavicmyths:koschei_death_needle"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.defeat_koschei.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.defeat_koschei.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true,
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+  },
+  "criteria": {
+    "needle": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "needle"
+    ]
+  ]
+}

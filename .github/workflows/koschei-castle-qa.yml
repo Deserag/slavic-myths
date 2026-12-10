@@ -21,6 +21,8 @@ jobs:
           mkdir -p build/koschei-plan-qa
           javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/world/structures/koschei/KoscheiCastlePlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiInteriorPlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiFoundationPlan.java tools/koschei-castle-qa/KoscheiCastleCheck.java
           java -cp build/koschei-plan-qa org.slavicmyths.world.structures.koschei.KoscheiCastleCheck
+          javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/entity/boss/end/koschei/KoscheiRules.java src/main/java/org/slavicmyths/entity/boss/end/koschei/KoscheiSkill.java tools/koschei-boss/KoscheiRulesCheck.java
+          java -cp build/koschei-plan-qa org.slavicmyths.entity.boss.end.koschei.KoscheiRulesCheck
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 40
