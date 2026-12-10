@@ -1,0 +1,233 @@
+package org.slavicmyths.entity.boss.end.whale;
+
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.*;
+import net.minecraft.util.Mth;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.*;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.entity.PartEntity;
+import org.slavicmyths.combat.CreatureHealthBalance;
+import org.slavicmyths.entity.boss.shared.CreatureBossBar;
+import org.slavicmyths.entity.creatures.end.*;
+import org.slavicmyths.registry.ModEffects;
+import org.slavicmyths.entity.boss.end.whale.WhaleRules.Skill;
+
+/** Server-owned neutral roaming encounter. No target-directed attacks or block destruction. */
+public final class GreatSkyWhale extends PathfinderMob {
+    private static final EntityDataAccessor<Integer> SKILL=SynchedEntityData.defineId(GreatSkyWhale.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> AGE=SynchedEntityData.defineId(GreatSkyWhale.class,EntityDataSerializers.INT);
+    private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
+    private final Section[] parts=new Section[6];
+    private Vec3 destination;
+    private int anger,rest=60,sequence,migration=2400;
+    private final Set<UUID> riders=new HashSet<>();
+    public GreatSkyWhale(EntityType<? extends GreatSkyWhale> type,Level world){
+        super(type,world);setPersistenceRequired();setNoGravity(true);xpReward=0;setHealth(getMaxHealth());
+        for(int i=0;i<parts.length;i++)parts[i]=new Section(this,i);
+        setId(ENTITY_COUNTER.getAndAdd(parts.length+1)+1);
+    }
+    public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,WhaleRules.HP)
+        .add(Attributes.MOVEMENT_SPEED,.18).add(Attributes.FLYING_SPEED,.18).add(Attributes.ATTACK_DAMAGE,24)
+        .add(Attributes.FOLLOW_RANGE,128).add(Attributes.KNOCKBACK_RESISTANCE,1).add(Attributes.ARMOR,8);}
+    @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?WhaleRules.HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
+    @Override public double getAttributeValue(Holder<Attribute> a){return a.equals(Attributes.MAX_HEALTH)&&getAttribute(a)!=null?CreatureHealthBalance.uncappedMaximum(getAttribute(a)):super.getAttributeValue(a);}
+    @Override protected void registerGoals(){}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(SKILL,0);b.define(AGE,0);}
+    public Skill skill(){return Skill.byId(entityData.get(SKILL));}
+    public int skillAge(){return entityData.get(AGE);}
+    public int phase(){return WhaleRules.phase(getHealth(),getMaxHealth());}
+    @Override public boolean isMultipartEntity(){return true;}
+    @Override public Section[] getParts(){return parts;}
+    @Override public void setId(int id){super.setId(id);if(parts!=null)for(int i=0;i<parts.length;i++)if(parts[i]!=null)parts[i].setId(id+i+1);}
+    @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
+    @Override protected boolean shouldDespawnInPeaceful(){return false;}
+    @Override public boolean hurt(DamageSource s,float a){
+        boolean hit=super.hurt(s,a);
+        if(hit&&!level().isClientSide&&s.getEntity() instanceof LivingEntity&&isAlive())anger=1200;
+        return hit;
+    }
+    @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);bar.addPlayer(p);}
+    @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
+    @Override public void die(DamageSource s){riders.clear();bar.removeAllPlayers();super.die(s);}
+    private static Vec3 forward(float yaw){double a=Math.toRadians(yaw);return new Vec3(-Math.sin(a),0,Math.cos(a));}
+    private static Vec3 right(float yaw){double a=Math.toRadians(yaw);return new Vec3(Math.cos(a),0,Math.sin(a));}
+    private Vec3 local(Vec3 p,Vec3 origin,float yaw){Vec3 d=p.subtract(origin);return new Vec3(d.dot(right(yaw)),d.y,d.dot(forward(yaw)));}
+    private Vec3 at(double x,double y,double z){return position().add(right(getYRot()).scale(x)).add(forward(getYRot()).scale(z)).add(0,y,0);}
+    private double bodyDistance(Vec3 p){
+        Vec3 q=local(p,position(),getYRot());
+        double d=WhaleRules.distanceToBox(q.x,q.y,q.z,20,6,38,-24,44);
+        d=Math.min(d,WhaleRules.distanceToBox(q.x,q.y,q.z,12,14,34,-46,-24));
+        d=Math.min(d,WhaleRules.distanceToBox(q.x,q.y,q.z,26,18,26,-66,-46));
+        for(int side:new int[]{-1,1})d=Math.min(d,WhaleRules.distanceToBox(q.x-side*34,q.y,q.z-4,18,18,26,-8,8));
+        return d;
+    }
+    private void updateParts(){
+        if(parts==null)return;
+        double[][] pos={{0,6,32},{0,6,-12},{0,14,-35},{0,18,-55},{-34,18,4},{34,18,4}};
+        for(int i=0;i<parts.length;i++)if(parts[i]!=null){Vec3 p=at(pos[i][0],pos[i][1],pos[i][2]);parts[i].setPos(p.x,p.y,p.z);}
+    }
+    private boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&!p.isCreative();}
+    private boolean deck(Vec3 p){return Math.abs(p.x)<19&&p.z>=-23&&p.z<=35&&p.y>=WhaleRules.DECK_Y-1.6&&p.y<=WhaleRules.DECK_Y+.7;}
+    @Override public void tick(){
+        Vec3 before=position();float yaw=getYRot();
+        super.tick();updateParts();
+        if(!(level() instanceof ServerLevel w)||!isAlive())return;
+        bar.setName(getDisplayName().copy().append(" • "+Math.round(getHealth())+"/"+Math.round(getMaxHealth())));
+        bar.setProgress(Mth.clamp(getHealth()/getMaxHealth(),0,1));
+        carryDeck(w,before,yaw);
+    }
+    /** Prototype deck transport. Server only; moving client collision prediction is not yet implemented. */
+    private void carryDeck(ServerLevel w,Vec3 before,float yaw){
+        Set<UUID> next=new HashSet<>();
+        if(skill()==Skill.ROLL&&skillAge()>28&&skillAge()<78){riders.clear();return;}
+        for(var p:w.players()){
+            if(!p.isAlive()||p.isSpectator()||p.isPassenger()||p.isFallFlying()||p.getAbilities().flying)continue;
+            Vec3 q=local(p.position(),before,yaw);
+            if(!deck(q)||p.getDeltaMovement().y>.12)continue;
+            Vec3 goal=at(q.x,WhaleRules.DECK_Y,q.z);
+            Vec3 delta=goal.subtract(p.position());
+            if(!w.noCollision(p,p.getBoundingBox().move(delta)))continue;
+            if(delta.lengthSqr()>64)p.teleportTo(goal.x,goal.y,goal.z);
+            else p.move(MoverType.SELF,delta);
+            p.setDeltaMovement(p.getDeltaMovement().x,0,p.getDeltaMovement().z);p.setOnGround(true);p.fallDistance=0;
+            next.add(p.getUUID());
+        }
+        riders.clear();riders.addAll(next);
+    }
+    @Override public void aiStep(){
+        super.aiStep();
+        if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
+        setNoGravity(true);
+        if(anger>0)anger--;
+        boolean active=anger>0&&w.getDifficulty()!=Difficulty.PEACEFUL&&w.players().stream().anyMatch(p->eligible(p)&&bodyDistance(p.position())<110);
+        if(active)anger=Math.max(anger,80);
+        if(skill()!=Skill.NONE){
+            int t=skillAge()+1;entityData.set(AGE,t);
+            if(!active&&skill()!=Skill.TELEPORT){finish();return;}
+            cast(w,skill(),t);
+            if(t>=skill().duration)finish();
+        }else if(active&&--rest<=0){
+            Skill[] list=phase()==1?new Skill[]{Skill.SONG,Skill.LEFT_FIN,Skill.RIGHT_FIN,Skill.TAIL,Skill.BREATH}:
+                phase()==2?new Skill[]{Skill.SONG,Skill.NET,Skill.ROLL,Skill.BREACH,Skill.TELEPORT,Skill.TAIL}:
+                new Skill[]{Skill.RESONANCE,Skill.TAIL,Skill.NET,Skill.SONG,Skill.ROLL,Skill.TELEPORT,Skill.BREACH};
+            begin(list[Math.floorMod(sequence++,list.length)]);
+        }else if(!active&&--migration<=0){migration=2400;begin(Skill.TELEPORT);}
+        if(skill()==Skill.TELEPORT||skill()==Skill.ROLL||skill()==Skill.NET){setDeltaMovement(Vec3.ZERO);return;}
+        roam(w);
+    }
+    private void begin(Skill s){entityData.set(SKILL,s.ordinal());entityData.set(AGE,0);
+        playSound(EndFaunaContent.sound(EndFaunaSpecies.SKY_WHALE,EndFaunaContent.Cue.AMBIENT),5F,s==Skill.RESONANCE?.55F:.8F);}
+    private void finish(){entityData.set(SKILL,0);entityData.set(AGE,0);rest=phase()==3?45:75;}
+    private AABB envelope(Vec3 offset){return new AABB(getX()-67,getY(),getZ()-67,getX()+67,getY()+43,getZ()+67).move(offset);}
+    private boolean clear(ServerLevel w,Vec3 offset){
+        AABB b=envelope(offset);
+        if(b.minY<w.getMinBuildHeight()||b.maxY>=w.getMaxBuildHeight())return false;
+        for(int x=Mth.floor(b.minX)>>4;x<=Mth.floor(b.maxX)>>4;x++)for(int z=Mth.floor(b.minZ)>>4;z<=Mth.floor(b.maxZ)>>4;z++)
+            if(!w.hasChunkAt(new BlockPos(x<<4,Mth.floor(b.minY),z<<4)))return false;
+        return w.noCollision(this,b);
+    }
+    private void roam(ServerLevel w){
+        if(destination==null||position().distanceToSqr(destination)<16||tickCount%200==0){
+            destination=null;
+            for(int i=0;i<8;i++){double a=random.nextDouble()*Math.PI*2;
+                Vec3 p=position().add(Math.cos(a)*60,random.nextInt(19)-9,Math.sin(a)*60);
+                if(clear(w,p.subtract(position()))){destination=p;break;}
+            }
+        }
+        if(destination==null){setDeltaMovement(Vec3.ZERO);return;}
+        Vec3 step=destination.subtract(position()).normalize().scale(skill()==Skill.NONE?.18:.09);
+        if(skill()==Skill.BREACH)step=step.add(0,skillAge()<50?-.25:.25,0);
+        if(!clear(w,step)){destination=null;setDeltaMovement(Vec3.ZERO);return;}
+        setDeltaMovement(step);
+        float wanted=(float)Math.toDegrees(Math.atan2(-step.x,step.z));
+        setYRot(Mth.approachDegrees(getYRot(),wanted,.65F));yBodyRot=getYRot();yHeadRot=getYRot();
+    }
+    private void cast(ServerLevel w,Skill s,int t){
+        if(t%8==0)ring(w,Math.min(100,t),s==Skill.TELEPORT?ParticleTypes.PORTAL:ParticleTypes.CLOUD);
+        switch(s){
+            case SONG,RESONANCE->{int period=s==Skill.SONG?24:16;if(t>=30&&(t-30)%period==0)soundPulse(w,s==Skill.SONG?18:26);}
+            case LEFT_FIN,RIGHT_FIN,TAIL,BREATH,ROLL,BREACH->{if(t==35||s==Skill.BREACH&&t==80)physical(w,s);}
+            case NET->{if(t>=36&&t<=86&&t%10==0)physical(w,s);}
+            case TELEPORT->{if(t==60)jump(w,anger>0);}
+            default->{}
+        }
+    }
+    private void ring(ServerLevel w,double r,net.minecraft.core.particles.ParticleOptions type){
+        Vec3 c=position().add(0,23,0);
+        for(int i=0;i<36;i++){double a=i*Math.PI/18;w.sendParticles(type,c.x+Math.cos(a)*r,c.y,c.z+Math.sin(a)*r,1,0,0,0,.01);}
+    }
+    private void soundPulse(ServerLevel w,float damage){
+        playSound(EndFaunaContent.sound(EndFaunaSpecies.SKY_WHALE,EndFaunaContent.Cue.AMBIENT),6F,.6F);
+        for(var p:w.players()){
+            if(!eligible(p))continue;double d=bodyDistance(p.position());int level=WhaleRules.stun(d);
+            if(level==0)continue;
+            p.hurt(damageSources().mobAttack(this),damage*(.45F+.14F*level));
+            int amp=level-1;int duration=100+level*20;
+            var old=p.getEffect(WhaleContent.STUN);
+            if(old==null||old.getAmplifier()<=amp){
+                p.addEffect(new MobEffectInstance(WhaleContent.STUN,duration,amp));
+                p.addEffect(new MobEffectInstance(MobEffects.CONFUSION,duration,amp));
+                p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,duration,amp));
+                if(level>=3)p.addEffect(new MobEffectInstance(ModEffects.RARE_BLEED,duration,WhaleRules.bleeding(level)-1));
+            }
+            Vec3 away=p.position().subtract(position()).normalize();p.push(away.x*.45,away.y*.3,away.z*.45);p.hurtMarked=true;
+        }
+    }
+    private void physical(ServerLevel w,Skill s){
+        for(var p:w.players()){
+            if(!eligible(p)||bodyDistance(p.position())>55)continue;
+            Vec3 q=local(p.position(),position(),getYRot());
+            boolean hit=switch(s){
+                case LEFT_FIN->q.x<-14;case RIGHT_FIN->q.x>14;case TAIL->q.z<-24;
+                case BREATH->q.z>15&&Math.abs(q.x)<15&&q.y>30;
+                case ROLL->bodyDistance(p.position())<14;case NET->bodyDistance(p.position())<45;
+                case BREACH->bodyDistance(p.position())<35;default->false;
+            };
+            if(!hit)continue;
+            Vec3 dir=p.position().subtract(position()).normalize();
+            if(s==Skill.NET)dir=dir.scale(-.6);
+            p.hurt(damageSources().mobAttack(this),s==Skill.NET?6:20+phase()*4);
+            p.push(dir.x*1.6,s==Skill.BREATH?2.1:dir.y*.6+.3,dir.z*1.6);p.hurtMarked=true;
+        }
+    }
+    private void jump(ServerLevel w,boolean fighting){
+        for(int i=0;i<16;i++){
+            double a=random.nextDouble()*Math.PI*2,r=fighting?150+random.nextDouble()*100:1000+random.nextDouble()*2000;
+            Vec3 shift=new Vec3(Math.cos(a)*r,0,Math.sin(a)*r);
+            if(!clear(w,shift))continue;
+            boolean safe=true;
+            for(var p:w.players())if(riders.contains(p.getUUID())&&!w.noCollision(p,p.getBoundingBox().move(shift))){safe=false;break;}
+            if(!safe)continue;
+            Vec3 dest=position().add(shift);teleportTo(dest.x,dest.y,dest.z);
+            // Deck carry in tick uses the original position and applies the same displacement once.
+            destination=null;setDeltaMovement(Vec3.ZERO);return;
+        }
+    }
+    @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);CreatureHealthBalance.mark(n);n.putInt("WhaleAnger",anger);n.putInt("WhaleMigration",migration);n.putInt("WhaleSequence",sequence);}
+    @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);anger=Math.clamp(n.getInt("WhaleAnger"),0,1200);migration=n.contains("WhaleMigration")?Math.clamp(n.getInt("WhaleMigration"),0,2400):2400;sequence=Math.max(0,n.getInt("WhaleSequence"));setNoGravity(true);}
+    public static final class Section extends PartEntity<GreatSkyWhale>{
+        private final int index;
+        Section(GreatSkyWhale p,int i){super(p);index=i;noPhysics=true;refreshDimensions();}
+        @Override public EntityDimensions getDimensions(Pose p){return switch(index){case 0,1->EntityDimensions.scalable(36,32);case 2->EntityDimensions.scalable(24,20);case 3->EntityDimensions.scalable(28,8);default->EntityDimensions.scalable(32,8);};}
+        @Override public boolean isPickable(){return getParent().isAlive();}
+        @Override public boolean is(Entity other){return other==this||other==getParent();}
+        @Override public boolean hurt(DamageSource s,float a){return isPickable()&&getParent().hurt(s,a);}
+        @Override protected void defineSynchedData(SynchedEntityData.Builder b){}
+        @Override protected void readAdditionalSaveData(CompoundTag n){}
+        @Override protected void addAdditionalSaveData(CompoundTag n){}
+        @Override public boolean shouldBeSaved(){return false;}
+    }
+}
