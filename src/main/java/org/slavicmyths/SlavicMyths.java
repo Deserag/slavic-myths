@@ -84,6 +84,7 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.LighthouseBlocks.init();
         org.slavicmyths.world.structures.koschei.KoscheiCastleBlocks.init();
         org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
+        org.slavicmyths.world.structures.forbiddencity.ForbiddenCityStructure.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryStructure.init();
         org.slavicmyths.world.dimensions.end.SirinPalaceStructure.init();
