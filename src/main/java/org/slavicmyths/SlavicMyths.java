@@ -116,6 +116,7 @@ public final class SlavicMyths {
         org.slavicmyths.netherstructures.AncestorShrineWorldgen.init();
         bus.addListener(org.slavicmyths.navya.NavyaSpawns::register);
         org.slavicmyths.furniture.Furniture.init();
+        org.slavicmyths.woodcarving.Woodcarving.init();
         org.slavicmyths.trophy.TrophyHeads.init();
         org.slavicmyths.content.accessories.Accessories.init();
         org.slavicmyths.content.accessories.EarlyAccessories.init();

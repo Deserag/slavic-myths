@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_log_guardian",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/linden_log",
+    "end": "slavicmyths:block/linden_log_top"
+  }
+}

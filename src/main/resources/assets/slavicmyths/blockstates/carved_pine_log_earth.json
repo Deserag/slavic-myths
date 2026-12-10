@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_pine_log_earth"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_pine_log_earth",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_pine_log_earth",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

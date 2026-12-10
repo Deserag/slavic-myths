@@ -418,6 +418,7 @@ public final class ClientSetup {
             event.register(org.slavicmyths.armorer.ArmorerMenu.TYPE.get(),ArmorerScreen::new);
 
             event.register(org.slavicmyths.kitchen.KitchenMenu.TYPE.get(),KitchenScreen::new);
+            event.register(org.slavicmyths.woodcarving.WoodcarvingMenu.TYPE.get(),WoodcarvingScreen::new);
 
             event.register(org.slavicmyths.brewing.VatMenu.TYPE.get(),VatScreen::new);
 
