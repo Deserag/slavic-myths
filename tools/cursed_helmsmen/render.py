@@ -15,7 +15,7 @@ def render(name,angle=0,w=720,h=1080):
   transforms[n]=(R,t)
  for c in rig['cubes']:
   v=(U*np.array(c['size']))@rot(c['rotation']).T+np.array(c['center']);R,t=transforms[c['bone']];v=v@R.T+t;q=v@M.T;meshes.append((c,q,v))
- allv=np.concatenate([q for c,q,v in meshes]); lo=allv.min(0);hi=allv.max(0);s=min((w-70)/(hi[0]-lo[0]),24.0,(h-70)/(hi[1]-lo[1])); mid=(hi+lo)/2
+ allv=np.concatenate([q for c,q,v in meshes]); lo=allv.min(0);hi=allv.max(0);s=23.0; mid=(hi+lo)/2; mid[1]=18.4
  light=np.array([-.45,.85,-.55]);light/=np.linalg.norm(light)
  for c,q,v in meshes:
   pp=np.column_stack(((q[:,0]-mid[0])*s+w/2,h/2-(q[:,1]-mid[1])*s,q[:,2]))
