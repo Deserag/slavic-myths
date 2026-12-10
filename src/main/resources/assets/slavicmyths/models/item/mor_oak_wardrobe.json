@@ -1,3 +1,8 @@
 {
-  "parent": "slavicmyths:block/mor_oak_wardrobe_lower"
+  "parent": "slavicmyths:item/pine_wardrobe",
+  "textures": {
+    "wood": "slavicmyths:block/mor_oak_planks",
+    "beam": "slavicmyths:block/mor_oak_log",
+    "particle": "slavicmyths:block/mor_oak_planks"
+  }
 }

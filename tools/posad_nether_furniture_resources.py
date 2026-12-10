@@ -42,3 +42,6 @@ for wood in ("crimson","warped"):
   key="slavicmyths:"+wood+"_"+kind
   if key not in d["values"]:d["values"].append(key)
 write(p,d)
+
+from furniture_inventory_visuals import apply as apply_furniture_inventory_visuals
+apply_furniture_inventory_visuals()

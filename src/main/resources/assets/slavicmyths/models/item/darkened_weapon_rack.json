@@ -1,3 +1,23 @@
 {
-  "parent": "slavicmyths:block/darkened_weapon_rack"
+  "parent": "slavicmyths:block/darkened_weapon_rack",
+  "gui_light": "side",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ]
+    }
+  }
 }
