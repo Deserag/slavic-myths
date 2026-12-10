@@ -22,7 +22,7 @@ public final class WhalePopulation {
             for(int i=0;i<5;i++){
                 double a=w.getRandom().nextDouble()*Math.PI*2,r=72+w.getRandom().nextDouble()*24;
                 double x=p.getX()+Math.cos(a)*r,z=p.getZ()+Math.sin(a)*r;
-                double y=Math.min(w.getMaxBuildHeight()-45,Math.max(145,p.getY()+12));
+                double y=Math.min(w.getMaxBuildHeight()-55,Math.max(145,p.getY()+12));
                 if(!w.hasChunkAt(BlockPos.containing(x,y,z)))continue;
                 var whale=WhaleContent.TYPE.get().create(w);if(whale==null)return;
                 whale.moveTo(x,y,z,w.getRandom().nextFloat()*360F,0);
