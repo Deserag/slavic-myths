@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_navya_log_svarog"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_navya_log_svarog",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_navya_log_svarog",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

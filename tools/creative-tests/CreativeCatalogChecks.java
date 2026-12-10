@@ -14,7 +14,7 @@ public final class CreativeCatalogChecks {
     }
     public static void main(String[] args) throws Exception {
         var entries = CreativeCatalog.entries();
-        check(entries.size() == 2306, "2306 catalogued IDs");
+        check(entries.size() == 3027, "3027 catalogued IDs");
         invalid("sword\tweapons\ta\nsword\ttools\tb\n");
         invalid("sword\tunknown\ta\n");
         invalid("sword\tweapons\n");

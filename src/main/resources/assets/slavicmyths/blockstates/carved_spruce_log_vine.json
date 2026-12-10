@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_spruce_log_vine"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_spruce_log_vine",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_spruce_log_vine",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

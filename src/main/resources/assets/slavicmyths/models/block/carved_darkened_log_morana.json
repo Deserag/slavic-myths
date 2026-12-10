@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_log_morana",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/darkened_log",
+    "end": "slavicmyths:block/darkened_log_top"
+  }
+}

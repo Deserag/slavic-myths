@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_planks_braid",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/apple_planks",
+    "end": "slavicmyths:block/apple_planks"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_planks_earth",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "minecraft:block/bamboo_planks",
+    "end": "minecraft:block/bamboo_planks"
+  }
+}

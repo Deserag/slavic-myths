@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_willow_log_dazhdbog"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_willow_log_dazhdbog",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_willow_log_dazhdbog",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

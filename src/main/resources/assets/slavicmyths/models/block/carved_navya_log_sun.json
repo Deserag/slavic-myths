@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_log_sun",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/navya_log",
+    "end": "slavicmyths:block/navya_log_top"
+  }
+}

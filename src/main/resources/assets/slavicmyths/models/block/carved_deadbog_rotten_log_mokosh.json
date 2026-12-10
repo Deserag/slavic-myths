@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_log_mokosh",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/deadbog_rotten_log",
+    "end": "slavicmyths:block/deadbog_rotten_log_top"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_grove_log_braid"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_grove_log_braid",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_grove_log_braid",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_mangrove_log_morana"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_mangrove_log_morana",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_mangrove_log_morana",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

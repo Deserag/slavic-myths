@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_log_thunder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/apple_log",
+    "end": "slavicmyths:block/apple_log_top"
+  }
+}

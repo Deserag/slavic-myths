@@ -17,8 +17,9 @@ import net.minecraft.world.phys.shapes.*;
 
 public final class WoodcarvingBenchBlock extends HorizontalDirectionalBlock {
     private static final MapCodec<WoodcarvingBenchBlock> CODEC = simpleCodec(WoodcarvingBenchBlock::new);
-    private static final VoxelShape SHAPE = Shapes.or(box(0,12,0,16,15,16), box(2,0,2,5,12,5),
-            box(11,0,2,14,12,5), box(2,0,11,5,12,14), box(11,0,11,14,12,14), box(2,15,2,14,16,14));
+    private static final VoxelShape SHAPE = Shapes.or(box(0,9,0,16,12,16), box(1,0,1,4,9,4),
+            box(12,0,1,15,9,4), box(1,0,12,4,9,15), box(12,0,12,15,9,15),
+            box(2,4,2,14,5,14), box(1,12,1,15,16,15));
     public WoodcarvingBenchBlock() { this(Properties.ofFullCopy(Blocks.CRAFTING_TABLE).noOcclusion()); }
     private WoodcarvingBenchBlock(Properties properties) {
         super(properties);

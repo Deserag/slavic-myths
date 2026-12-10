@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_oak_log_veles"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_oak_log_veles",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_oak_log_veles",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

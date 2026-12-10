@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "slavicmyths:block/carved_darkened_log_water"
+    },
+    "axis=z": {
+      "model": "slavicmyths:block/carved_darkened_log_water",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "slavicmyths:block/carved_darkened_log_water",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

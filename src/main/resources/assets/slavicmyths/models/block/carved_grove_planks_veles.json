@@ -1,0 +1,8 @@
+{
+  "parent": "slavicmyths:block/woodcarving_planks_veles",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "side": "slavicmyths:block/grove_planks",
+    "end": "slavicmyths:block/grove_planks"
+  }
+}
