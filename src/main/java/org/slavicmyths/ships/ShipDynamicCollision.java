@@ -74,10 +74,6 @@ public final class ShipDynamicCollision {
 
     private static boolean shipLadder(FirstShipEntity ship, double x, double z, double y) {
         var config = ship.modularConfiguration();
-        if (ship.isCursedShip() && config != null) {
-            return Math.abs(x+2D)<.49D && ((Math.abs(z-1D)<.49D && y>=.9D && y<=5.3D)
-                || (Math.abs(z-(-config.length()/2+9))<.49D && y>=4.9D && y<=9.4D));
-        }
         if (config == null) return FirstShipHull.onLadder(x, z)
                 && y >= .9D && y <= 5.3D;
         if (config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
