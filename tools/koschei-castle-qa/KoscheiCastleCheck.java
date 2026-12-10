@@ -96,6 +96,36 @@ public final class KoscheiCastleCheck {
         require(at(0,58,6)==Material.BONE,"missing hall rib");
         require(at(16,166,16)==Material.CRIMSON,"missing crown finial");
         require(solid(at(16,145,16)),"unsupported crown");
+        int caches=0;
+        var cacheKinds=java.util.EnumSet.noneOf(Material.class);
+        // Full placement plan: every loot chest has a floor, clear lid and accessible neighbor.
+        for(int x=-RADIUS;x<=RADIUS;x++)for(int z=-RADIUS;z<=RADIUS;z++){
+            Column c=column(x,z);
+            if(!active(c))continue;
+            for(int y=1;y<=144;y++){
+                Material m=material(c,y);
+                if(m==null||!m.name().startsWith("CHEST_"))continue;
+                caches++;cacheKinds.add(m);
+                require(solid(at(x,y-1,z)),"unsupported chest "+x+","+y+","+z);
+                require(!solid(at(x,y+1,z)),"blocked chest lid "+x+","+y+","+z);
+                boolean access=false;
+                for(int[] d:new int[][]{{1,0},{-1,0},{0,1},{0,-1}}){
+                    int nx=x+d[0],nz=z+d[1];
+                    if(solid(at(nx,y-1,nz))&&!solid(at(nx,y,nz))&&!solid(at(nx,y+1,nz)))access=true;
+                    Material neighbor=at(nx,y,nz);
+                    require(neighbor==null||!neighbor.name().startsWith("CHEST_"),"adjacent chest");
+                }
+                require(access,"inaccessible chest "+x+","+y+","+z);
+            }
+        }
+        require(caches>=20&&cacheKinds.size()==4,"too few themed loot caches: "+caches+" "+cacheKinds);
+        for(int floor:new int[]{44,59,74,89,119,134}){
+            for(int x=-11;x<=11;x++)for(int z=-11;z<=11;z++)walk(x,floor,z);
+            for(int sx:new int[]{-1,1})for(int sz:new int[]{-1,1})
+                for(int u=20;u<=25;u++)for(int h=1;h<=8;h++)
+                    require(!solid(at(sx*u,floor+h,sz*u)),"low tunnel in wing route");
+        }
+        System.out.println("Accessible loot caches: "+caches+"; types: "+cacheKinds);
         int bones=0,sockets=0;
         for(int x=-18;x<=18;x++)for(int y=90;y<=115;y++)for(int z=-46;z<=-43;z++){
             Material m=at(x,y,z);if(m==Material.BONE||m==Material.IVORY)bones++;if(m==Material.BLACK)sockets++;

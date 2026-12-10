@@ -19,7 +19,7 @@ jobs:
           java-version: '21'
       - run: |
           mkdir -p build/koschei-plan-qa
-          javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/world/structures/koschei/KoscheiCastlePlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiFoundationPlan.java tools/koschei-castle-qa/KoscheiCastleCheck.java
+          javac -d build/koschei-plan-qa src/main/java/org/slavicmyths/world/structures/koschei/KoscheiCastlePlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiInteriorPlan.java src/main/java/org/slavicmyths/world/structures/koschei/KoscheiFoundationPlan.java tools/koschei-castle-qa/KoscheiCastleCheck.java
           java -cp build/koschei-plan-qa org.slavicmyths.world.structures.koschei.KoscheiCastleCheck
   build:
     runs-on: ubuntu-latest

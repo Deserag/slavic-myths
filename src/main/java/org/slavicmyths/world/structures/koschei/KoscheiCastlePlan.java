@@ -2,13 +2,13 @@ package org.slavicmyths.world.structures.koschei;
 
 /** Versioned, dimension-independent, block-scale blueprint. No world access. */
 public final class KoscheiCastlePlan {
-    public static final int VERSION=3, RADIUS=118, TOP=168;
+    public static final int VERSION=4, RADIUS=118, TOP=168;
     public static final int TOWER_CENTER=100, TOWER_FLOORS=8, TOWER_FLOOR_HEIGHT=10;
     public static final int LOWER_TOWER=20, UPPER_TOWER=50, LOWER_PALACE=44, UPPER_PALACE=74;
     public static final int ARENA_Y=104;
     public enum Material {
         AIR, DARK, TILE, BLACK, BONE, IVORY, RED, RED_GLASS, LIGHT, REDSTONE,
-        BOOKS, WOOD, CARPET, RAIL, LANTERN, CRIMSON, GLOW_GLASS, GOLD, TABLE, STEP_NORTH, STEP_SOUTH, STEP_WEST, STEP_EAST
+        BOOKS, WOOD, CARPET, RAIL, LANTERN, CRIMSON, GLOW_GLASS, GOLD, TABLE, TABLE_LEG, TABLE_TOP, CHAIR_EAST, CHAIR_WEST, CHAIN, WORKBENCH, CHEST_SUPPLY, CHEST_ARCHIVE, CHEST_ARMORY, CHEST_TREASURE, STEP_NORTH, STEP_SOUTH, STEP_WEST, STEP_EAST
     }
     public record Column(int x,int z,int ax,int az,int u,int diff,int tx,int tz,boolean tower,boolean bridge,boolean core,boolean gallery) {}
     private static boolean shape(int a,int b,int radius,int diagonal) {
@@ -133,13 +133,8 @@ public final class KoscheiCastlePlan {
             if(stairs!=null)return stairs;
             // Keep the entire alternating stair lane and its turnaround free of furniture.
             if(c.tx>=-9&&c.tx<=5&&c.tz>=-4&&c.tz<=4)return Material.AIR;
-            if(a%4==0&&b%4==0&&(f==8||f==9))return f==8?Material.CRIMSON:Material.BONE;
-            if(f<=4&&c.tz<=-(radius-4)&&a<=radius-6&&a%4!=3)return floor%30==0?Material.WOOD:Material.BOOKS;
-            if(f==1&&c.tx>=6&&c.tx<=8&&Math.abs(c.tz)<=2)return Material.TABLE;
-            if(f==2&&c.tx==7&&c.tz==0)return Material.CRIMSON;
-            if(f==1&&a<=2&&b<=2&&floor>0)return Material.CARPET;
-            if(f==1&&a>=radius-5&&a<=radius-3&&b==0)return Material.STEP_EAST;
-            return Material.AIR;
+            if(a%6==0&&b%6==0&&(f==8||f==9))return f==8?Material.CRIMSON:Material.BONE;
+            return KoscheiInteriorPlan.tower(c,floor,f,radius);
         }
         // Tall tent roof with bone ribs and a pronounced red crown, rather than a flat pyramid.
         if(y>=81&&y<=105){
@@ -185,11 +180,9 @@ public final class KoscheiCastlePlan {
                 return Material.DARK;
             }
             if(f==1&&a<=1&&b<=1)return Material.CARPET;
-            if(f<=3&&b>=3&&a<=2&&!wingDoor(c))return floor%30==14?Material.BOOKS:Material.WOOD;
-            if(f==1&&a==3&&b==0)return Material.CRIMSON;
             if(f==8&&a==0&&b==0)return Material.CRIMSON;
             if(f>=9&&f<=14&&a==0&&b==0)return Material.BONE;
-            return Material.AIR;
+            return KoscheiInteriorPlan.wing(c,floor,f);
         }
         if(y==145&&rr<=64)return Material.BLACK;
         if(y>=146&&y<=157){
@@ -201,13 +194,17 @@ public final class KoscheiCastlePlan {
         return null;
     }
     private static Material wingPassage(Column c,int y){
-        if(!wingPassageColumn(c)||y<44||y>140)return null;
-        int f=(y-44)%15;
-        if(f==0)return c.diff==3?Material.BONE:Material.TILE;
-        if(f>=1&&f<=6&&c.diff<=2)return Material.AIR;
-        if(f>=1&&f<=5&&c.diff==3)return f==3?Material.GLOW_GLASS:Material.BLACK;
-        if(f==7)return Material.DARK;
-        if(f==8&&c.diff==3&&c.u%5==0)return Material.CRIMSON;
+        if(!wingPassageColumn(c)||y<44||y>144)return null;
+        int floor=44+(y-44)/15*15,f=y-floor;
+        // Within the room envelope the passage is an open aisle, not a second building.
+        // Through the exterior shell and over the exposed gap it is a protected connector.
+        boolean interior=palaceShape(c,palaceRadius(y),3);
+        if(f==0)return interior?null:c.diff==3?Material.BONE:Material.TILE;
+        if(f<=8&&c.diff<=2)return Material.AIR;
+        if(interior)return null;
+        if(f<=8&&c.diff==3)return f==4||f==5?Material.GLOW_GLASS:Material.BLACK;
+        if(f==9)return Material.DARK;
+        if(f==10&&c.diff==3&&c.u%5==0)return Material.CRIMSON;
         return null;
     }
     private static boolean skullColumn(Column c){return c.z>=-48&&c.z<=-42&&c.ax<=18;}
@@ -288,8 +285,8 @@ public final class KoscheiCastlePlan {
                 if(c.z==-24&&a==3&&f<=6)return Material.IVORY;
             }
             if(f==1&&a<=3&&c.z>-20&&c.z<16)return Material.CARPET;
-            if(f==1&&a==15&&b==18)return Material.CRIMSON;
-            if(f>=1&&f<=10&&a==15&&b==18)return f==10?Material.CRIMSON:Material.BONE;
+            Material royal=KoscheiInteriorPlan.royal(c,f);
+            if(royal!=null)return royal;
             return Material.AIR;
         }
         // Real partitions: four side chambers around a broad cross-shaped circulation hall.
@@ -301,25 +298,7 @@ public final class KoscheiCastlePlan {
             if(f==10&&q%6==0)return Material.CRIMSON;
             return f==1?Material.BLACK:Material.DARK;
         }
-        if(f<=4&&a>=radius-7&&a<=radius-5&&b>=17&&b<=radius-7&&b%5!=0)
-            return floor%30==14?Material.BOOKS:Material.WOOD;
-        int room=(c.x>0?1:0)+(c.z>0?2:0),theme=(room+(floor-44)/15)%4;
-        if(a>=17&&b>=17&&a<=radius-6&&b<=radius-6){
-            // Distinct rooms: archives, ceremonial council, reliquary, magical study.
-            if(theme==0&&f<=4&&(a==19||a==25)&&b%6!=0)return Material.BOOKS;
-            if(theme==1&&f==1&&a>=19&&a<=23&&b>=21&&b<=28)return Material.TABLE;
-            if(theme==1&&f==1&&(a==17||a==25)&&b>=21&&b<=28&&b%2==1)return a==17?(c.x>0?Material.STEP_EAST:Material.STEP_WEST):(c.x>0?Material.STEP_WEST:Material.STEP_EAST);
-            if(theme==1&&f==2&&a==21&&b%4==0)return Material.CRIMSON;
-            if(theme==2&&a>=20&&a<=24&&b>=20&&b<=24&&f==1)return Material.BLACK;
-            if(theme==2&&a==22&&b==22&&f<=4)return f==4?Material.CRIMSON:Material.BONE;
-            if(theme==2&&a==b&&(a==18||a==27)&&f<=6)return f==6?Material.CRIMSON:Material.BONE;
-            if(theme==3&&f==1&&a>=19&&a<=23&&b>=24&&b<=26)return Material.TABLE;
-            if(theme==3&&f==2&&a==21&&b==25)return Material.CRIMSON;
-            if(theme==3&&f<=3&&b==18&&a%4!=3)return Material.BOOKS;
-        }
-        if(f==1&&a<=3&&b<=radius-5)return Material.CARPET;
-        if(f==1&&a==18&&b==18)return Material.STEP_EAST;
-        return Material.AIR;
+        return KoscheiInteriorPlan.palace(c,floor,f,radius);
     }
     private static boolean facadeColumn(Column c){
         return c.ax<=16&&c.az>=38&&c.az<=47;
@@ -358,11 +337,11 @@ public final class KoscheiCastlePlan {
         if(a%12==6&&b<=11)cross=b;
         if(cross<0)return null;
         int ribY=14-Math.max(0,cross-4)/2;
-        if(f==ribY||f==ribY-1){
-            if(f==ribY&&cross%4==0)return Material.BONE;
-            return f==ribY-1&&cross==6?Material.CRIMSON:Material.DARK;
+        // High, attached ceiling ornament only: no posts or low arch in the travel aisle.
+        if(f>=Math.max(12,ribY)&&f<=14){
+            if(f==14&&cross%4==0)return Material.BONE;
+            return f==12&&cross==6?Material.CRIMSON:Material.DARK;
         }
-        if(cross==11&&f>=1&&f<=ribY)return f==1||f==ribY-2?Material.BONE:Material.BLACK;
         return null;
     }
     /** Small solid architectural finials, not inaccessible hollow towers.

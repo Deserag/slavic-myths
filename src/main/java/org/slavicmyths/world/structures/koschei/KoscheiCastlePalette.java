@@ -23,6 +23,13 @@ public final class KoscheiCastlePalette {
             case GLOW_GLASS -> KoscheiCastleBlocks.GLASS.get().defaultBlockState();
             case GOLD -> Blocks.CUT_SANDSTONE.defaultBlockState();
             case TABLE -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
+            case TABLE_LEG -> Blocks.DARK_OAK_FENCE.defaultBlockState();
+            case TABLE_TOP -> Blocks.DARK_OAK_SLAB.defaultBlockState();
+            case CHAIR_EAST -> Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
+            case CHAIR_WEST -> Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.WEST);
+            case CHAIN -> Blocks.CHAIN.defaultBlockState();
+            case WORKBENCH -> Blocks.CRAFTING_TABLE.defaultBlockState();
+            case CHEST_SUPPLY, CHEST_ARCHIVE, CHEST_ARMORY, CHEST_TREASURE -> Blocks.CHEST.defaultBlockState();
             case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
             case WOOD -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
             case CARPET -> Blocks.RED_CARPET.defaultBlockState();

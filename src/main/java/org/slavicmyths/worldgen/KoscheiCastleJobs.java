@@ -24,6 +24,7 @@ import org.slavicmyths.world.structures.SiteFootprint;
 import org.slavicmyths.world.structures.koschei.KoscheiCastlePlan;
 import org.slavicmyths.world.structures.koschei.KoscheiFoundationPlan;
 import org.slavicmyths.world.structures.koschei.KoscheiCastlePalette;
+import org.slavicmyths.world.structures.koschei.KoscheiCastleLoot;
 
 /** Explicit architectural test placement, with opt-in local foundation preparation. Never natural worldgen. */
 @EventBusSubscriber(modid="slavicmyths")
@@ -195,6 +196,7 @@ public final class KoscheiCastleJobs {
                             throw new IllegalStateException("Занятый блок: "+pos.toShortString());
                         if(phase==Phase.BUILD&&!old.equals(desired)&&!desired.isAir()){
                             if(!w.setBlock(pos,desired,2))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());
+                            KoscheiCastleLoot.initialize(w,pos,m);
                             changed++;
                         }
                     }
