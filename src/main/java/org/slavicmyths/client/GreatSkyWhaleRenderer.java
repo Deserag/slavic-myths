@@ -103,14 +103,8 @@ public final class GreatSkyWhaleRenderer extends MobRenderer<GreatSkyWhale,Great
         }
         @Override public void setupAnim(GreatSkyWhale e,float walk,float amount,float age,float yaw,float pitch){
             rest.forEach((name,r)->{for(var map:List.of(body,crystal))FolkModelGeometry.pose(map.get(name),r[0],r[1],r[2],r[3],r[4],r[5]);});
-            float wave=(float)Math.sin(age*.035F);float strike=(float)Math.sin(Math.PI*Math.min(1,e.skillAge()/(float)Math.max(1,e.skill().duration)));
-            var s=e.skill();
-            pose("left",0,wave*.12F+(s==WhaleRules.Skill.LEFT_FIN?strike*.65F:0));
-            pose("right",0,-wave*.12F-(s==WhaleRules.Skill.RIGHT_FIN?strike*.65F:0));
-            pose("tail0",wave*.12F+(s==WhaleRules.Skill.TAIL?strike*.45F:0),0);
-            pose("tail1",(float)Math.sin(age*.035F-.65F)*.18F+(s==WhaleRules.Skill.TAIL?strike*.6F:0),0);
-            if(s==WhaleRules.Skill.ROLL)pose("body",0,strike*1.45F);
-            if(s==WhaleRules.Skill.BREACH)pose("body",strike*(e.skillAge()<55?.28F:-.28F),0);
+            String[] nodes={"body","left","right","tail0","tail1"};
+            for(int i=0;i<nodes.length;i++)pose(nodes[i],WhaleGeometry.pitch(i,age,e.skill(),e.skillAge()),WhaleGeometry.roll(i,age,e.skill(),e.skillAge()));
         }
         @Override public void renderToBuffer(PoseStack pose,VertexConsumer out,int light,int overlay,int color){body.get("root").render(pose,out,light,overlay,color);}
         void crystals(PoseStack pose,VertexConsumer out,int light,int overlay){crystal.get("root").render(pose,out,light,overlay,0xffffffff);}
