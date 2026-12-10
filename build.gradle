@@ -218,3 +218,6 @@ apply from: 'gradle/sirin-guard-assets.gradle'
 
 // Accepted Stargazer V2 authoring asset.
 apply from: 'gradle/stargazer-assets.gradle'
+
+// Koschei approved Python rig; deterministic client resources.
+apply from: 'gradle/koschei-assets.gradle'
