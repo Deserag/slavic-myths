@@ -14,6 +14,7 @@ public final class CursedShipPilot {
     private static final int GRACE_TICKS = 100;
     private boolean stopped;
     private int farTicks, turnTicks;
+    private double escapeSign=1D;
     private double desiredYaw = Double.NaN;
     public boolean stopped() { return stopped; }
     public void setStopped(boolean value) { stopped=value; }
@@ -47,7 +48,8 @@ public final class CursedShipPilot {
         if(Double.isNaN(desiredYaw))desiredYaw=ship.getYRot();
         if(turnTicks>0) {
             turnTicks--;
-            return new ShipRigidMotion.Control(0D, 0.28D);
+            return turnTicks>50 ? new ShipRigidMotion.Control(-.6D,0D)
+                : new ShipRigidMotion.Control(0D,escapeSign*.4D);
         }
         if(ship.tickCount%40==0) {
             ServerPlayer target=nearest(world,ship,72);
@@ -62,7 +64,7 @@ public final class CursedShipPilot {
         return new ShipRigidMotion.Control(Math.abs(delta)>30D?.12D:.48D,rudder);
     }
 
-    public void blocked(){ if(turnTicks==0){turnTicks=65;desiredYaw=Double.NaN;} }
+    public void blocked(){ if(turnTicks==0){turnTicks=90;escapeSign=-escapeSign;desiredYaw=Double.NaN;} }
 
     /** Loose drops are transported in the same local reference frame as deck walkers. */
     public static void carryItems(FirstShipEntity ship,double oldX,double oldY,double oldZ,float oldYaw) {
@@ -74,7 +76,7 @@ public final class CursedShipPilot {
                 double surface=oldY+ShipDeckContact.height(ship.modularConfiguration(),floor);
                 if(Math.abs(item.getY()-surface)>.35D || !ShipDeckContact.supports(ship,local.x(),local.z(),floor))continue;
                 var pos=FirstShipHull.toWorld(local.x(),local.z(),ship.getX(),ship.getZ(),ship.getYRot());
-                item.setPos(pos.x(),item.getY()+ship.getY()-oldY,pos.z());
+                ShipDynamicCollision.carryWithWorldCollision(item,ship,new Vec3(pos.x()-item.getX(),ship.getY()-oldY,pos.z()-item.getZ()));
                 Vec3 velocity=item.getDeltaMovement();
                 if(velocity.y<0)item.setDeltaMovement(velocity.x,0,velocity.z);
                 item.setOnGround(true);

@@ -179,7 +179,7 @@ public final class ShipMovingContraption {
             int turns, ShipBuildConfiguration configuration) {
         var pose = new ShipRigidMotion.Pose(anchor.getX() + .5D, anchor.getZ() + .5D, turns * 90D);
         var body = new ShipMovingContraption(configuration, new ListTag(), turns, anchor.getY(),
-                new ShipRigidMotion(pose, collisionRadius(configuration)), true);
+                new ShipRigidMotion(pose, collisionRadius(configuration)+4D), true);
         body.cursed = true;
         var decorated = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(configuration, body.palette);
         body.palette.clear();

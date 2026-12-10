@@ -31,40 +31,53 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class ShipDynamicCollision {
     private record Geometry(String key, Map<BlockPos, List<AABB>> cells) {}
     private static final Map<FirstShipEntity, Geometry> GEOMETRY = new WeakHashMap<>();
-    private record Carry(Player player, FirstShipEntity ship) {}
+    private record Carry(Entity entity, FirstShipEntity ship) {}
     private static final ThreadLocal<Carry> CARRY = new ThreadLocal<>();
 
     /** World collision still applies while the hull carries its own walker. */
-    public static void carryWithWorldCollision(Player player, FirstShipEntity ship, Vec3 delta) {
-        CARRY.set(new Carry(player, ship));
+    public static void carryWithWorldCollision(Entity entity, FirstShipEntity ship, Vec3 delta) {
+        CARRY.set(new Carry(entity, ship));
         try {
             // External platform transport must not run Player's SELF/PLAYER
             // sneak edge-backoff: our own hull is deliberately excluded from
             // this collision query, so that guard sees an artificial drop.
             // SHULKER retains world collisions without the piston distance cap.
-            player.move(MoverType.SHULKER, delta);
+            entity.move(MoverType.SHULKER, delta);
         } finally {
             CARRY.remove();
         }
     }
 
+    private static boolean eligiblePlayer(Entity entity) {
+        return entity instanceof Player p && p.isAlive() && !p.isSpectator()
+                && !p.isFallFlying() && !p.isPassenger();
+    }
+    private static boolean eligibleItem(Entity entity, Level level, AABB region) {
+        return entity instanceof net.minecraft.world.entity.item.ItemEntity
+                && level instanceof net.minecraft.server.level.ServerLevel server
+                && org.slavicmyths.marine.cursedship.CursedShipEncounter.hasActiveNear(server,region);
+    }
+
     /** Avoid allocating a copied vanilla collision list on unrelated entity moves. */
     public static boolean hasNearbyMovingShip(Entity entity, Level level, AABB region) {
-        if (!(entity instanceof Player player) || !player.isAlive() || player.isSpectator()
-                || player.isFallFlying() || player.isPassenger())
-            return false;
+        boolean player=eligiblePlayer(entity);
+        if (!player && !eligibleItem(entity,level,region)) return false;
         Carry carry = CARRY.get();
         for (FirstShipEntity ship : level.getEntitiesOfClass(FirstShipEntity.class,
                 region.inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
                         ShipBuildConfiguration.MAX_INTERACTION_REACH)))
-            if (!ship.isRemoved() && ship.isMoving()
-                    && (carry == null || carry.player() != player || carry.ship() != ship))
+            if (!ship.isRemoved() && ship.isMoving() && (player || ship.isCursedShip())
+                    && (carry == null || carry.entity() != entity || carry.ship() != ship))
                 return true;
         return false;
     }
 
     private static boolean shipLadder(FirstShipEntity ship, double x, double z, double y) {
         var config = ship.modularConfiguration();
+        if (ship.isCursedShip() && config != null) {
+            return Math.abs(x+2D)<.49D && ((Math.abs(z-1D)<.49D && y>=.9D && y<=5.3D)
+                || (Math.abs(z-(-config.length()/2+9))<.49D && y>=4.9D && y<=9.4D));
+        }
         if (config == null) return FirstShipHull.onLadder(x, z)
                 && y >= .9D && y <= 5.3D;
         if (config.shipClass() == ShipSectionPlan.ShipClass.LARGEST
@@ -101,21 +114,21 @@ public final class ShipDynamicCollision {
 
     public static void collect(Entity entity, Level level, AABB region,
                                List<VoxelShape> collisions) {
-        if (!(entity instanceof Player player) || !player.isAlive() || player.isSpectator()
-                || player.isFallFlying() || player.isPassenger()) return;
+        boolean player=eligiblePlayer(entity);
+        if(!player && !eligibleItem(entity,level,region))return;
         Carry carry = CARRY.get();
         for (FirstShipEntity ship : level.getEntitiesOfClass(FirstShipEntity.class,
                 region.inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH, 50D,
                         ShipBuildConfiguration.MAX_INTERACTION_REACH))) {
-            if (ship.isRemoved() || !ship.isMoving()
-                    || carry != null && carry.player() == player && carry.ship() == ship)
+            if (ship.isRemoved() || !ship.isMoving() || (!player && !ship.isCursedShip())
+                    || carry != null && carry.entity() == entity && carry.ship() == ship)
                 continue;
             Geometry geometry = geometry(ship, level);
             AABB local = localBounds(region, ship);
-            FirstShipHull.Point feet = FirstShipHull.toLocal(player.getX(), player.getZ(),
+            FirstShipHull.Point feet = FirstShipHull.toLocal(entity.getX(), entity.getZ(),
                     ship.getX(), ship.getZ(), ship.getYRot());
-            boolean inLadderShaft = shipLadder(ship, feet.x(), feet.z(),
-                    player.getY() - ship.getY());
+            boolean inLadderShaft = player && shipLadder(ship, feet.x(), feet.z(),
+                    entity.getY() - ship.getY());
             double angle = Math.toRadians(ship.getYRot());
             double cos = Math.cos(angle), sin = Math.sin(angle);
             double remainder = Math.abs(ship.getYRot()) % 90D;

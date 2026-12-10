@@ -63,7 +63,11 @@ public final class FirstShipEntity extends Boat {
 
     public boolean isCursedShip() { return entityData.get(CURSED); }
     public boolean cursedStopped() { return cursedPilot.stopped(); }
-    public void setCursedStopped(boolean stopped) { if (isCursedShip()) cursedPilot.setStopped(stopped); }
+    public void setCursedStopped(boolean stopped) {
+        if (!isCursedShip()) return;
+        cursedPilot.setStopped(stopped);
+        if (stopped && movingBody != null) movingBody.motion().restore(movingBody.pose(),0D,0D);
+    }
     public boolean initializeCursedShip(net.minecraft.server.level.ServerLevel world, BlockPos anchor, int turns) {
         if (isNativeHull() || isMoving() || level() != world) return false;
         var configuration = org.slavicmyths.marine.cursedship.CursedShipHull.configuration();
@@ -435,8 +439,8 @@ public final class FirstShipEntity extends Boat {
     @Override protected boolean canAddPassenger(Entity passenger) {
         // Boat rejects boarding when its water-state check sees the ship's
         // waterline inside water. This hull has a dry wheel above the deck.
-        return isNativeHull() ? passenger instanceof Player && !isVehicle()
-                && !isRemoved() : super.canAddPassenger(passenger);
+        return !isCursedShip() && (isNativeHull() ? passenger instanceof Player && !isVehicle()
+                && !isRemoved() : super.canAddPassenger(passenger));
     }
 
     @Override public boolean canCollideWith(Entity other) {
@@ -444,7 +448,7 @@ public final class FirstShipEntity extends Boat {
     }
 
     @Override public boolean hurt(DamageSource source, float damage) { return false; }
-    @Override public ItemStack getPickResult() { return new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()); }
+    @Override public ItemStack getPickResult() { return isCursedShip() ? ItemStack.EMPTY : new ItemStack(RaftContent.FIRST_SHIP_ITEM.get()); }
     @Override public Item getDropItem() { return RaftContent.FIRST_SHIP_ITEM.get(); }
     @Override protected Component getTypeName() { return Component.translatable("entity.slavicmyths.ship_wooden_7x11_entity"); }
 

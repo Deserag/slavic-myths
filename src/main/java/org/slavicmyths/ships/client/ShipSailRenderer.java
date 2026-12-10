@@ -59,7 +59,7 @@ public final class ShipSailRenderer {
     private static void surface(ShipSailRigGeometry.Panel panel,int type,Material material,DyeColor color,PoseStack pose,MultiBufferSource buffers,int light,double phase,double pressure,int layer,boolean cursed){
         var out=clothBuffer(material,buffers);int rgb=color.getTextureDiffuseColor();
         for(int row=0;row<8;row++)for(int col=0;col<10;col++){
-            if(cursed && ((row>=6 && (col+row)%3!=0) || (row==3 && (col==2 || col==7))))continue;
+            if(cursed && ((row<=1 && (col+row)%3!=0) || (row==3 && (col==2 || col==7))))continue;
             double u0=col/10D,u1=(col+1)/10D,v0=row/8D,v1=(row+1)/8D;boolean right=col>=5;
             var a=ShipSailPresentationGeometry.point(panel,type,u0,v0,phase,pressure,right);
             var b=ShipSailPresentationGeometry.point(panel,type,u1,v0,phase,pressure,right);

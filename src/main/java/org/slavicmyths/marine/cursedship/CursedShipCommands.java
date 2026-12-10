@@ -19,7 +19,7 @@ public final class CursedShipCommands {
 
     private static int spawn(CommandSourceStack s) {
         var ship=CursedShipEncounter.spawnNear(s.getLevel(),BlockPos.containing(s.getPosition()),false);
-        if(ship==null){s.sendFailure(Component.literal("Не найден свободный участок океана в загруженных чанках. Встаньте над глубокой открытой водой."));return 0;}
+        if(ship==null){s.sendFailure(Component.literal("Не найден свободный участок воды в загруженных чанках. Встаньте над глубокой открытой водой."));return 0;}
         s.sendSuccess(()->Component.literal("Корабль проклятых появился: "+ship.blockPosition().toShortString()),true);
         return 1;
     }
