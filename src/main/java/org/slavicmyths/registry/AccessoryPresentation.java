@@ -23,7 +23,7 @@ public final class AccessoryPresentation {
     private static final Set<String> ACTIVE = Set.of("hunter_charm", "obereg_ohotnika",
         "amulet_two_winters", "badlands_copper_crown", "tailwind_feather",
         "viy_ring", "ring_of_grey_pack", "elusive_shadow_charm", "unbreakable_mountain_heart");
-    public static boolean isActive(String id) { return ACTIVE.contains(id); }
+    public static boolean isActive(String id) { return ACTIVE.contains(id)||id.equals("navigator_compass"); }
     public static boolean isAccessory(String id) {
         var entry = CreativeCatalog.entry(id);
         return entry != null && entry.tab().equals("accessories");

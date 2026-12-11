@@ -22,6 +22,7 @@ final class DepthPressure {
     private static Component label(int n){return Component.translatable("boss.slavicmyths.abyss_pressure",n);}
     void add(Player p,int amount){
         if(!(p instanceof ServerPlayer player)||!boss.eligible(p))return;
+        if(org.slavicmyths.marine.rewards.MarineBossRewards.wears(player,"depth_pressure_ward"))amount=Math.max(1,Math.round(amount*.60F));
         var s=attach(player);s.pressure=Math.min(100,s.pressure+amount);s.lastHit=boss.level().getGameTime();
         update(s);
     }

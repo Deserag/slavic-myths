@@ -109,7 +109,18 @@ public enum RuneKey {
     TRIAL_ELEMENTS(RuneIds.TRIAL_ELEMENTS),
     TRIAL_TIME(RuneIds.TRIAL_TIME),
     TRIAL_DOOM(RuneIds.TRIAL_DOOM),
-    TRIAL_IMMORTAL(RuneIds.TRIAL_IMMORTAL);
+    TRIAL_IMMORTAL(RuneIds.TRIAL_IMMORTAL),
+    BOARDING_III("boarding_iii"),
+    CAPTAIN_RESOLVE_III("captain_resolve_iii"),
+    LAST_ORDER_IV("last_order_iv"),
+    DROWNED_III("drowned_iii"),
+    GHOST_TRAIL_III("ghost_trail_iii"),
+    WANDERING_SOUL_IV("wandering_soul_iv"),
+    INFECTED_WATERS_III("infected_waters_iii"),
+    DEPTH_PRESSURE_IV("depth_pressure_iv"),
+    ABYSS_ABSORPTION_IV("abyss_absorption_iv"),
+    SUNKEN_KINGDOM_IV("sunken_kingdom_iv"),
+    ABYSS_SHELL_IV("abyss_shell_iv");
 
     public static final List<String> IDS = Arrays.stream(values()).map(RuneKey::id).toList();
     private final String id;
