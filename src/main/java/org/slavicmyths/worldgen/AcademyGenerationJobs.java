@@ -19,6 +19,8 @@ import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan;
+import org.slavicmyths.world.dimensions.end.academy.AcademyVoxelPlan;
+import org.slavicmyths.world.dimensions.end.academy.AcademyCampusPlan;
 import org.slavicmyths.world.structures.SiteFootprint;
 
 /** Operator-only central-island preview. Two passes: verify the entire volume, then place only in air. */
@@ -40,6 +42,7 @@ public final class AcademyGenerationJobs {
     private static BlockState door(Direction facing,DoubleBlockHalf half){return Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,facing).setValue(DoorBlock.HALF,half);}
     private static BlockState furnishing(String id,Direction d){return org.slavicmyths.furniture.Furniture.get(id).defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,d);}
     private static BlockState wardrobe(Direction d,DoubleBlockHalf h){return furnishing("blackwood_wardrobe",d).setValue(org.slavicmyths.furniture.WardrobeBlock.HALF,h);}
+    private static BlockState dummy(Direction d,DoubleBlockHalf h){return furnishing("training_dummy",d).setValue(org.slavicmyths.furniture.TrainingDummyBlock.HALF,h);}
     private static BlockState stair(Direction d){return Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,d);}
     private static BlockState state(AcademyMainPlan.Material m){return switch(m){
         case ROCK -> Blocks.DEEPSLATE.defaultBlockState();case LAND -> Blocks.END_STONE.defaultBlockState();
@@ -82,45 +85,56 @@ public final class AcademyGenerationJobs {
         case STONE_RIB -> Blocks.POLISHED_BLACKSTONE.defaultBlockState();
         case ROOM_SIGN_N -> Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING,Direction.NORTH);
         case ROOM_SIGN_S -> Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING,Direction.SOUTH);
+        case TARGET -> Blocks.TARGET.defaultBlockState();case ANVIL -> Blocks.ANVIL.defaultBlockState();case SMITHING -> Blocks.SMITHING_TABLE.defaultBlockState();
+        case WEAPON_RACK_N -> furnishing("blackwood_weapon_rack",Direction.NORTH);case WEAPON_RACK_S -> furnishing("blackwood_weapon_rack",Direction.SOUTH);
+        case DUMMY_N_LOWER -> dummy(Direction.NORTH,DoubleBlockHalf.LOWER);case DUMMY_N_UPPER -> dummy(Direction.NORTH,DoubleBlockHalf.UPPER);
+        case DUMMY_S_LOWER -> dummy(Direction.SOUTH,DoubleBlockHalf.LOWER);case DUMMY_S_UPPER -> dummy(Direction.SOUTH,DoubleBlockHalf.UPPER);
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
     private static boolean railJoin(AcademyMainPlan.Material m){return rail(m)||m==AcademyMainPlan.Material.COLUMN||m==AcademyMainPlan.Material.TUFF||m==AcademyMainPlan.Material.TRIM||m==AcademyMainPlan.Material.BRICK;}
-    private static BlockState railState(AcademyMainPlan plan,int x,int y,int z,BlockState s){
+    private static BlockState railState(AcademyVoxelPlan plan,int x,int y,int z,BlockState s){
         return s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH,railJoin(plan.material(x,y,z-1)))
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH,railJoin(plan.material(x,y,z+1)))
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,railJoin(plan.material(x-1,y,z)))
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,railJoin(plan.material(x+1,y,z)));
     }
     /** Exact placement state used by native QA and by the bounded generation job's cached palette. */
-    public static BlockState plannedState(AcademyMainPlan plan,int x,int y,int z){
+    public static BlockState plannedState(AcademyVoxelPlan plan,int x,int y,int z){
         var m=plan.material(x,y,z);if(m==null)return Blocks.AIR.defaultBlockState();
         var s=state(m);return rail(m)?railState(plan,x,y,z,s):s;
     }
-    private static void writeSign(ServerLevel w,BlockPos pos,AcademyMainPlan plan,AcademyMainPlan.Material m,int dx,int dy,int dz){
+    private static void writeSign(ServerLevel w,BlockPos pos,AcademyVoxelPlan plan,AcademyMainPlan.Material m,int dx,int dy,int dz){
 if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SIGN_S)&&w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign){
 String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
 if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
-front=front.setMessage(3,Component.literal("Этаж "+(dy/10+1)));
+front=front.setMessage(3,Component.literal(dx<-130?"Тренировки":"Этаж "+(dy/10+1)));
 sign.setText(front,true);sign.setChanged();
 }
     }
-    private static boolean supportSensitive(AcademyMainPlan.Material m,BlockState desired){
-        return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock;
+    private static boolean placeExpected(ServerLevel w,BlockPos pos,BlockState desired){
+        var actual=w.getBlockState(pos);
+        // TrainingDummyBlock.onPlace creates its upper half. Accept ONLY that exact expected state.
+        if(actual.equals(desired)&&desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock&&desired.getValue(org.slavicmyths.furniture.TrainingDummyBlock.HALF)==DoubleBlockHalf.UPPER)return true;
+        return actual.isAir()&&w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
     }
-    private static BoundingBox mainBounds(BlockPos origin){
+    private static boolean supportSensitive(AcademyMainPlan.Material m,BlockState desired){
+        return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
+    }
+    private static BoundingBox bounds(BlockPos origin,boolean campus){
+        if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()-AcademyCampusPlan.RZ,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.RZ);
         return new BoundingBox(origin.getX()-AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.BOTTOM,origin.getZ()-AcademyMainPlan.RZ,origin.getX()+AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.TOP,origin.getZ()+AcademyMainPlan.RZ);
     }
     /** Dedicated test preset only: same block plan and palette as manual generation, before login.
      * Three chunk-local passes without holding the entire site in region tickets. */
     static BlockPos buildBeforeLogin(ServerLevel w,BlockPos origin){
         if(!AcademyTestWorld.isAcademyPreset(w)||!w.players().isEmpty())throw new IllegalStateException("Only a pre-login academy test world may use synchronous construction");
-        var box=mainBounds(origin);
+        var box=bounds(origin,true);
         if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight())throw new IllegalStateException("Academy exceeds world height");
         var records=ManualStructureRecords.get(w);
         if(!records.overlapping(box).isEmpty())throw new IllegalStateException("Academy footprint already reserved");
-        var plan=new AcademyMainPlan(w.getSeed()^origin.asLong());
+        var plan=new AcademyCampusPlan(w.getSeed()^origin.asLong());
         var palette=new EnumMap<AcademyMainPlan.Material,BlockState>(AcademyMainPlan.Material.class);
         for(var m:AcademyMainPlan.Material.values())palette.put(m,state(m));
         var footprint=new ArrayList<ChunkPos>();SiteFootprint.appendChunks(box,footprint);
@@ -141,7 +155,7 @@ sign.setText(front,true);sign.setChanged();
                             var m=plan.material(dx,dy,dz);if(m==null)continue;
                             var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
                             if(phase==1){
-                                if(!w.getBlockState(pos).isAir()||!w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Academy placement failed: "+pos.toShortString());
+                                if(!placeExpected(w,pos,desired))throw new IllegalStateException("Academy placement failed: "+pos.toShortString());
                                 writeSign(w,pos,plan,m,dx,dy,dz);
                             }else if(supportSensitive(m,desired)){
                                 var actual=w.getBlockState(pos);
@@ -156,17 +170,17 @@ sign.setText(front,true);sign.setChanged();
     }
     private static final class Job {
         final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;final boolean campus;
-        final AcademyMainPlan plan;final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
+        final AcademyVoxelPlan plan;final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
         final EnumMap<AcademyMainPlan.Material,BlockState> palette=new EnumMap<>(AcademyMainPlan.Material.class);
         final SiteChunks chunks;int phase,index,column,y;long changed,nextNotice;boolean reserved;
-        Job(CommandSourceStack s,BlockPos origin,boolean campus,boolean testWorld){
+        Job(CommandSourceStack s,BlockPos origin,boolean campus){
             this.s=s;w=s.getLevel();this.origin=origin.immutable();this.campus=campus;
-            box=mainBounds(origin);
+            box=bounds(origin,campus);
             if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight())throw new IllegalArgumentException("Корпус не помещается по высоте.");
             if(w.dimension().equals(Level.END)&&Math.hypot(origin.getX(),origin.getZ())<2000)throw new IllegalArgumentException("Выберите место вне центрального острова и входного кольца (не менее 2000 блоков от центра).");
             if(!w.getWorldBorder().isWithinBounds(new BlockPos(box.minX(),origin.getY(),box.minZ()))||!w.getWorldBorder().isWithinBounds(new BlockPos(box.maxX(),origin.getY(),box.maxZ())))throw new IllegalArgumentException("Площадка за границей мира.");
             if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalArgumentException("Площадка занята.");
-            plan=new AcademyMainPlan(w.getSeed()^origin.asLong());for(var m:AcademyMainPlan.Material.values())palette.put(m,state(m));
+            plan=campus?new AcademyCampusPlan(w.getSeed()^origin.asLong()):new AcademyMainPlan(w.getSeed()^origin.asLong());for(var m:AcademyMainPlan.Material.values())palette.put(m,state(m));
             SiteFootprint.appendChunks(box,footprint);chunks=new SiteChunks(w);y=box.minY();
         }
         String progress(){return "Академия: "+(phase==0?"загрузка":phase==1?"проверка":phase==2?"строительство":"проверка блоков")+" "+index+"/"+footprint.size()+", блоков: "+changed;}
@@ -183,11 +197,10 @@ sign.setText(front,true);sign.setChanged();
                         if(phase==1){if(!w.getBlockState(pos).isAir()||w.getBlockEntity(pos)!=null)throw new IllegalStateException("Площадка не свободна: "+pos.toShortString());}
                         else{int dx=x-origin.getX(),dy=y-origin.getY(),dz=z-origin.getZ();var m=plan.material(dx,dy,dz);
                             if(m!=null){var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
-                                if(phase==2){if(!w.getBlockState(pos).isAir())throw new IllegalStateException("Новое препятствие: "+pos.toShortString());
-                                    if(!w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
+                                if(phase==2){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
                                     writeSign(w,pos,plan,m,dx,dy,dz);
                                 }
-                                else if(rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock){
+                                else if(supportSensitive(m,desired)){
                                     var actual=w.getBlockState(pos);
                                     if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
                                 }
