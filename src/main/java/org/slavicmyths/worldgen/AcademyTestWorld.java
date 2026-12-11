@@ -4,7 +4,7 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
+import com.mojang.logging.LogUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
@@ -12,9 +12,9 @@ import net.minecraft.world.level.levelgen.flat.FlatLayerInfo;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
-/** Only the exact Academy superflat template opts into one automatic, bounded campus build.
+/** Only the exact Academy superflat template opts into one automatic pre-login campus build.
  * A persisted attempt prevents duplication or unsafe overwrites after shutdown. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class AcademyTestWorld {
@@ -39,28 +39,28 @@ public final class AcademyTestWorld {
         @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){tag.putInt("Phase",phase);return tag;}
     }
     private static State state(ServerLevel level){return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(State::new,(tag,registries)->State.load(tag)),KEY);}
-    @SubscribeEvent public static void tick(ServerTickEvent.Post e){
+    @SubscribeEvent public static void beforePlayers(ServerStartedEvent e){
         var level=e.getServer().overworld();
         if(!isAcademyPreset(level))return;
         var state=state(level);
-        if(state.phase()==BUILDING&&!AcademyGenerationJobs.busy(level)){
-            // A previous process stopped mid-construction. Never erase or duplicate the site.
-            state.phase(FAILED);return;
+        if(state.phase()==COMPLETE)return;
+        if(state.phase()!=NEW){
+            state.phase(FAILED);
+            LogUtils.getLogger().error("Academy test world contains an interrupted build; create a fresh preset world. No automatic overwrite.");
+            return;
         }
-        if(state.phase()!=NEW||level.players().isEmpty()||AcademyGenerationJobs.busy(level)||ManualStructureJobs.active(level))return;
-        state.phase(BUILDING);
-        for(var player:level.players())player.sendSystemMessage(Component.literal("Академия: началось автоматическое строительство. Вход станет доступен после завершения."));
-        if(AcademyGenerationJobs.startTestWorld(e.getServer().createCommandSourceStack().withLevel(level).withPermission(2),CENTER)==0)state.phase(FAILED);
-    }
-    static void finished(ServerLevel level,boolean ok,BlockPos entry,String message){
-        var state=state(level);state.phase(ok?COMPLETE:FAILED);
-        if(!ok){for(var player:level.players())player.sendSystemMessage(Component.literal("Академия: генерация остановлена. "+message));return;}
-        level.setDefaultSpawnPos(entry,180F);
-        for(var player:level.players()){
-            // Only relocate initial visitors who stayed on the staging ground near the site.
-            if(player.getY()<CENTER.getY()-50&&Math.abs(player.getX())<=128&&Math.abs(player.getZ())<=128)
-                player.teleportTo(level,entry.getX()+.5,entry.getY(),entry.getZ()+.5,180F,0F);
-            player.sendSystemMessage(Component.literal("Академия создана. Точка появления перенесена ко входу: "+entry.toShortString()));
+        // Persist the attempt before touching any chunks. Never replay a partial construction.
+        state.phase(BUILDING);level.getDataStorage().save();
+        long begin=System.nanoTime();
+        try{
+            var entry=AcademyGenerationJobs.buildBeforeLogin(level,CENTER);
+            level.setDefaultSpawnPos(entry,180F);
+            state.phase(COMPLETE);
+            level.getDataStorage().save();
+            LogUtils.getLogger().info("Academy ready before player login; elapsed {} ms", (System.nanoTime()-begin)/1_000_000L);
+        }catch(RuntimeException ex){
+            state.phase(FAILED);level.getDataStorage().save();
+            LogUtils.getLogger().error("Academy pre-spawn build incomplete; use a fresh test world",ex);
         }
     }
     private AcademyTestWorld(){}
