@@ -6,7 +6,7 @@ import java.util.List;
 /** V3. Central nave, four independent inhabited towers and recessed academic wings.
  * A single voxel query is shared by the preview renderer and geometry tests. */
 public final class AcademyMainPlan implements AcademyVoxelPlan {
-    public static final int VERSION=4,RX=100,RZ=75,BOTTOM=-44,TOP=104,FLOORS=5,STOREY=10;
+    public static final int VERSION=5,RX=100,RZ=75,BOTTOM=AcademyUndergroundPlan.BOTTOM,TOP=104,FLOORS=5,STOREY=10;
     public enum Material {
         ROCK,LAND,BRICK,TRIM,COLUMN,ROOF,GLASS,FLOOR,WOOD,BOOKS,LECTERN,BARREL,BOARD,
         STAIR_SOUTH,STAIR_NORTH,FENCE,CRYSTAL,MULLION,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER,
@@ -19,9 +19,10 @@ public final class AcademyMainPlan implements AcademyVoxelPlan {
     public record Tower(int x,int z,int levels,int roofTop){}
     public static final List<Tower> TOWERS=List.of(new Tower(-64,34,8,102),new Tower(64,34,8,102),new Tower(-64,-34,7,90),new Tower(64,-34,7,90));
     private final long seed;
+    private final AcademyUndergroundPlan underground;
     private final List<Room> rooms;
     public AcademyMainPlan(long seed){
-        this.seed=seed;var list=new ArrayList<Room>();
+        this.seed=seed;underground=new AcademyUndergroundPlan(seed^0x581D06L);var list=new ArrayList<Room>();
         for(int f=0;f<FLOORS;f++)for(int s:new int[]{-1,1})for(int b=0;b<2;b++)for(int h:new int[]{-1,1}){
             int a=24+b*15,c=a+15;
             list.add(new Room(f,s,b,h,s>0?a:-c,s>0?c:-a,h<0?-28:4,h<0?-4:28,use(f,s,b,h)));
@@ -37,6 +38,7 @@ public final class AcademyMainPlan implements AcademyVoxelPlan {
     };}
     public List<Room> rooms(){return rooms;}
     public String roomName(int x,int y,int z){
+        if(y<0&&underground.contains(x,y,z))return underground.roomName(x,y,z);
         int ax=Math.abs(x),f=y/10,b=Math.min(1,(ax-24)/15);
         if(f==5)return "Верхняя мастерская";
         return switch(use(f,x<0?-1:1,b,z<0?-1:1)){
@@ -61,8 +63,8 @@ public final class AcademyMainPlan implements AcademyVoxelPlan {
     }
     public int islandBottom(int x,int z){
         double r=Math.sqrt(x*x/10000.0+z*z/5625.0),edge=1+.025*Math.sin(Math.atan2(z,x)*7)+.018*Math.cos(Math.atan2(z,x)*11);
-        if(occupied(x,z))return -12-(int)(30*Math.max(0,1-r));
-        return r<=edge?-3-(int)(38*Math.pow(Math.max(0,1-r/edge),.72)):1;
+        int natural=occupied(x,z)?-12-(int)(30*Math.max(0,1-r)):r<=edge?-3-(int)(38*Math.pow(Math.max(0,1-r/edge),.72)):1;
+        return underground.foundationBottom(x,z,natural);
     }
     private static Material door(int z,int l){return z>0?(l==1?Material.DOOR_SOUTH_LOWER:Material.DOOR_SOUTH_UPPER):(l==1?Material.DOOR_NORTH_LOWER:Material.DOOR_NORTH_UPPER);}
     private static Material chair(int z){return z>0?Material.CHAIR_S:Material.CHAIR_N;}
@@ -155,7 +157,8 @@ public final class AcademyMainPlan implements AcademyVoxelPlan {
     public Material material(int x,int y,int z){
         int ax=Math.abs(x),az=Math.abs(z);
         if(ax>RX||az>RZ||y<BOTTOM||y>TOP)return null;
-        if(y<0){if(y<islandBottom(x,z))return null;return y==-1?Material.ROCK:Math.floorMod(hash(x,y,z),17)==0?Material.BRICK:Material.ROCK;}
+        if(underground.surfaceOverride(x,y,z))return underground.surface(x,y,z);
+        if(y<0){if(underground.contains(x,y,z))return underground.material(x,y,z);if(y<islandBottom(x,z))return null;return y==-1?Material.ROCK:Math.floorMod(hash(x,y,z),17)==0?Material.BRICK:Material.ROCK;}
         if(y==0&&islandBottom(x,z)<=0){
             if(occupied(x,z))return floor(x,z);
             return ax<=12&&z>=44||az<=30&&ax<=76?Material.TILE:Material.LAND;
