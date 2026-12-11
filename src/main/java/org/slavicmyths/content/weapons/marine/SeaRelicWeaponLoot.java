@@ -31,10 +31,21 @@ public final class SeaRelicWeaponLoot {
   var boss=event.getEntity();if(boss.level().isClientSide||boss.isAlive()||!boss.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
   if(!(event.getSource().getEntity() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()||p.level()!=boss.level())return;
   Pool pool=boss instanceof Helmsman h?(h.navigator()?Pool.NAVIGATOR:Pool.CAPTAIN):boss instanceof AbyssLord?Pool.ABYSS:null;
-  if(pool==null)return;var state=ledger(p);boolean first=!state.getBoolean(pool.name());
+  if(pool==null)return;
+  switch(pool){
+   case CAPTAIN -> { material(event,"captain_soul",1,1); material(event,"cursed_steel",8,14); material(event,"spectral_chain_link",4,8); material(event,"captain_seal",1,1); }
+   case NAVIGATOR -> { material(event,"navigator_soul",1,1); material(event,"spectral_pearl",6,10); material(event,"dead_sea_shard",8,12); material(event,"navigator_seal",1,1); }
+   case ABYSS -> { material(event,"mor_abyss_core",1,1); material(event,"infected_tentacle",6,12); material(event,"mor_scale",12,20); material(event,"depth_pressure_crystal",4,8); material(event,"infected_prismarine",16,32); material(event,"sunken_kingdom_seal",1,1); }
+  }
+  var state=ledger(p);boolean first=!state.getBoolean(pool.name());
   if(!first&&boss.getRandom().nextInt(100)>=30)return;
   var spec=pool.choose(boss.getRandom().nextInt(100));var item=new ItemEntity(boss.level(),boss.getX(),boss.getY()+.8,boss.getZ(),new ItemStack(SeaRelicWeapons.item(spec)));
   item.setDefaultPickUpDelay();event.getDrops().add(item);state.putBoolean(pool.name(),true);
+ }
+ private static void material(LivingDropsEvent event,String id,int min,int max){
+  var boss=event.getEntity();int count=min+boss.getRandom().nextInt(max-min+1);
+  var drop=new ItemEntity(boss.level(),boss.getX(),boss.getY()+.8,boss.getZ(),new ItemStack(SeaRelicMaterials.item(id),count));
+  drop.setDefaultPickUpDelay();event.getDrops().add(drop);
  }
  private SeaRelicWeaponLoot(){}
 }

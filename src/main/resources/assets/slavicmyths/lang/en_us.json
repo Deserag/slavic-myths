@@ -9594,5 +9594,19 @@
   "sea_relic.skill.depth_execution": "Depth execution",
   "sea_relic.skill.depth_execution.desc": "Strike consumes pressure for extra damage.",
   "sea_relic.skill.abyss_uprising": "Abyss uprising",
-  "sea_relic.skill.abyss_uprising.desc": "Successive waves and blighted tendrils."
+  "sea_relic.skill.abyss_uprising.desc": "Successive waves and blighted tendrils.",
+  "item.slavicmyths.captain_soul": "Soul of the Fallen Captain",
+  "item.slavicmyths.cursed_steel": "Cursed Steel",
+  "item.slavicmyths.spectral_chain_link": "Spectral Chain Link",
+  "item.slavicmyths.captain_seal": "Captain's Seal",
+  "item.slavicmyths.navigator_soul": "Soul of the Fallen Navigator",
+  "item.slavicmyths.spectral_pearl": "Spectral Pearl",
+  "item.slavicmyths.dead_sea_shard": "Dead Sea Shard",
+  "item.slavicmyths.navigator_seal": "Navigator's Seal",
+  "item.slavicmyths.mor_abyss_core": "Blighted Abyss Core",
+  "item.slavicmyths.infected_tentacle": "Infected Tentacle",
+  "item.slavicmyths.mor_scale": "Blighted Scale",
+  "item.slavicmyths.depth_pressure_crystal": "Depth Pressure Crystal",
+  "item.slavicmyths.infected_prismarine": "Infected Prismarine",
+  "item.slavicmyths.sunken_kingdom_seal": "Seal of the Sunken Kingdom"
 }

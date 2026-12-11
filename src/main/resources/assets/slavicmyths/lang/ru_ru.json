@@ -9610,5 +9610,19 @@
   "sea_relic.skill.depth_execution": "Казнь глубин",
   "sea_relic.skill.depth_execution.desc": "Удар поглощает давление и усиливается.",
   "sea_relic.skill.abyss_uprising": "Восстание бездны",
-  "sea_relic.skill.abyss_uprising.desc": "Серия волн и заражённых отростков."
+  "sea_relic.skill.abyss_uprising.desc": "Серия волн и заражённых отростков.",
+  "item.slavicmyths.captain_soul": "Душа погибшего капитана",
+  "item.slavicmyths.cursed_steel": "Проклятая сталь",
+  "item.slavicmyths.spectral_chain_link": "Звено призрачной цепи",
+  "item.slavicmyths.captain_seal": "Печать капитана",
+  "item.slavicmyths.navigator_soul": "Душа погибшей кормчей",
+  "item.slavicmyths.spectral_pearl": "Призрачная жемчужина",
+  "item.slavicmyths.dead_sea_shard": "Осколок мёртвого моря",
+  "item.slavicmyths.navigator_seal": "Печать кормчей",
+  "item.slavicmyths.mor_abyss_core": "Ядро Моровой бездны",
+  "item.slavicmyths.infected_tentacle": "Заражённое щупальце",
+  "item.slavicmyths.mor_scale": "Моровая чешуя",
+  "item.slavicmyths.depth_pressure_crystal": "Кристалл глубинного давления",
+  "item.slavicmyths.infected_prismarine": "Заражённый призмарин",
+  "item.slavicmyths.sunken_kingdom_seal": "Печать затонувшего царства"
 }
