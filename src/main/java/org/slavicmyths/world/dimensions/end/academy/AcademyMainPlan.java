@@ -12,7 +12,7 @@ public final class AcademyMainPlan {
         STAIR_SOUTH,STAIR_NORTH,FENCE,CRYSTAL, MULLION,DESK_LEG,DESK_TOP,SEAT_NORTH,SEAT_SOUTH,
         SEAT_EAST,SEAT_WEST,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER,
         DOOR_EAST_LOWER,DOOR_EAST_UPPER,DOOR_WEST_LOWER,DOOR_WEST_UPPER,
-        CANDLE_LIGHT,SOUL_LIGHT,UNLIT_CANDLE,CHAIN,CAULDRON,BREWING,ENCHANT,AMETHYST,IRON_BARS,BRASS,CHISELED,STAIR_EAST,STAIR_WEST
+        CANDLE_LIGHT,SOUL_LIGHT,SOUL_WALL_NORTH,SOUL_WALL_SOUTH,UNLIT_CANDLE,CHAIN,CAULDRON,BREWING,ENCHANT,AMETHYST,IRON_BARS,BRASS,CHISELED,STAIR_EAST,STAIR_WEST
     }
     public record Room(int floor,int side,int bay,int half,int x0,int x1,int z0,int z1,String use){}
     private final long seed;
@@ -140,12 +140,13 @@ public final class AcademyMainPlan {
                 }
                 if(az==16&&ax>4){if(ax==7||ax==8){if(l<=2)return door(z,l);if(l==3)return Material.TRIM;}return Material.BRICK;}
                 if(az>16&&ax>4){
+                    if(az>=41||ax==22&&az>30)return null;
                     int v=az-16;
                     if(ax==5&&l<=8)return Material.BRICK;
                     if(ax==22&&az<=37&&l<=3&&v%7<=4)return Material.BOOKS;
                     if(l==1&&ax>=9&&ax<=18&&v%9==4)return ax==9||ax==18?Material.DESK_LEG:Material.DESK_TOP;
                     if(l==1&&ax>=10&&ax<=17&&v%9==5)return z>0?Material.SEAT_NORTH:Material.SEAT_SOUTH;
-                    if(l==4&&ax==21&&v==12)return Material.SOUL_LIGHT;
+                    if(l==1&&ax==21&&v==12)return Material.SOUL_LIGHT;
                     return null;
                 }
                 if(l==1&&ax<=2)return Material.CARPET;
@@ -155,7 +156,7 @@ public final class AcademyMainPlan {
             if(az<=3){
                 if(l==1&&az==0)return Material.CARPET;
                 if(l==1&&az==3&&ax%15==5)return Material.SEAT_NORTH;
-                if(l==4&&az==3&&ax%30==8)return Material.SOUL_LIGHT;
+                if(l==4&&az==3&&ax%30==8)return z>0?Material.SOUL_WALL_NORTH:Material.SOUL_WALL_SOUTH;
                 return null;
             }
             int bay=Math.min(2,(ax-23)/15),u=(ax-23)-bay*15,v=az-4;
@@ -207,7 +208,7 @@ public final class AcademyMainPlan {
         return null;
     }
     private Material furniture(String type,int x,int z,int u,int v,int l,int f,int bay){
-        if(l==1&&u==7&&v<=3)return Material.CARPET;
+        if(l==1&&u==7&&v>=2&&v<=3)return Material.CARPET;
         boolean lecture=type.equals("lecture"), theory=type.equals("theory")||type.equals("history"),
             seminar=type.equals("seminar")||type.equals("classroom")||type.equals("consultation");
         Material toward=z>0?Material.SEAT_SOUTH:Material.SEAT_NORTH;
@@ -225,7 +226,6 @@ public final class AcademyMainPlan {
             if(l==1&&between(v,8,16)&&v%2==0&&(u==3||u==5||u==9||u==11))return (u==3||u==9)==(x>0)?Material.SEAT_EAST:Material.SEAT_WEST;
             if(l==1&&v==20&&u==7)return Material.LECTERN;
             if(l<=4&&v>=18&&v<=22&&u==1)return Material.BOOKS;
-            if(l==1&&v==12&&u==4)return Material.DESK_LEG;
             if(l==2&&v==12&&u==4)return Material.CANDLE_LIGHT;
             return null;
         }

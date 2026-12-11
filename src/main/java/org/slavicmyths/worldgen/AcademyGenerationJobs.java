@@ -68,6 +68,8 @@ public final class AcademyGenerationJobs {
         case CANDLE_LIGHT -> Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT,true);
         case UNLIT_CANDLE -> Blocks.CANDLE.defaultBlockState();
         case SOUL_LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();
+        case SOUL_WALL_NORTH -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.NORTH);
+        case SOUL_WALL_SOUTH -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.SOUTH);
         case CHAIN -> Blocks.CHAIN.defaultBlockState();
         case CAULDRON -> Blocks.CAULDRON.defaultBlockState();
         case BREWING -> Blocks.BREWING_STAND.defaultBlockState();
