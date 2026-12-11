@@ -14,36 +14,36 @@
   "display": {
     "thirdperson_righthand": {
       "rotation": [
+        90,
         0,
-        -90,
-        55
+        0
       ],
       "translation": [
         0,
-        4,
-        1
+        0,
+        0
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
+        0.6,
+        0.6,
+        0.6
       ]
     },
     "thirdperson_lefthand": {
       "rotation": [
-        0,
         90,
-        -55
+        0,
+        0
       ],
       "translation": [
         0,
-        4,
-        1
+        0,
+        0
       ],
       "scale": [
-        0.55,
-        0.55,
-        0.55
+        0.6,
+        0.6,
+        0.6
       ]
     },
     "firstperson_righthand": {

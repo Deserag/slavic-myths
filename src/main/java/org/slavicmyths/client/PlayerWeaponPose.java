@@ -72,8 +72,8 @@ public final class PlayerWeaponPose {
     if(!pair&&hand!=InteractionHand.MAIN_HAND)continue;
     ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
     float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
-    part.xRot=-35F*Mth.DEG_TO_RAD-.72F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);
-    part.yRot=0;part.zRot=0;
+    part.xRot=-.30F-.85F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);
+    part.yRot=arm==HumanoidArm.LEFT?.12F:-.12F;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
    }
   }
   if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
