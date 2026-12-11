@@ -5,11 +5,12 @@ import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Mater
 /** Single deterministic plan for both operator and pre-login generation. */
 public final class AcademyCampusPlan implements AcademyVoxelPlan {
     public static final int TRAINING_X=-204,MIN_X=TRAINING_X-AcademyTrainingPlan.RX,LIBRARY_X=204,MAX_X=LIBRARY_X+AcademyLibraryPlan.RX,
-        RZ=AcademyMainPlan.RZ,BOTTOM=-54,TOP=AcademyMainPlan.TOP;
+        RZ=AcademyMainPlan.RZ,DORM_Z=200,MAX_Z=DORM_Z+AcademyDormitoryPlan.RZ,BOTTOM=-54,TOP=AcademyMainPlan.TOP;
     private final AcademyMainPlan main;
     private final AcademyTrainingPlan training;
     private final AcademyLibraryPlan library;
-    private final int height,libraryHeight;
+    private final AcademyDormitoryPlan dorm;
+    private final int height,libraryHeight,dormHeight;
     public AcademyCampusPlan(long seed){
         main=new AcademyMainPlan(seed);
         training=new AcademyTrainingPlan(seed^0x581A9E3L);
@@ -18,7 +19,12 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         library=new AcademyLibraryPlan(seed^0x581B1B1L);
         long lm=(seed^0x581B1B1L)*0xc4ceb9fe1a85ec53L;lm^=lm>>>33;
         libraryHeight=(int)Math.floorMod(lm,25L)-12;
+        dorm=new AcademyDormitoryPlan(seed^0x581D04L);
+        long dm=(seed^0x581D04L)*0xff51afd7ed558ccdL;dm^=dm>>>33;
+        dormHeight=(int)Math.floorMod(dm,25L)-12;
     }
+    public int dormHeight(){return dormHeight;}
+    public int dormBridgeFloor(int z){if(z<=75)return 0;if(z>=140)return dormHeight;return (int)Math.round(dormHeight*((z-75)/65.0));}
     public int trainingHeight(){return height;}
     public int libraryHeight(){return libraryHeight;}
     public int libraryBridgeFloor(int x){if(x<=100)return 0;if(x>=130)return libraryHeight;return (int)Math.round(libraryHeight*((x-100)/30.0));}
@@ -27,9 +33,20 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         if(x<=-129)return height;
         return (int)Math.round(height*((-100-x)/29.0));
     }
-    public String roomName(int x,int y,int z){return x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
+    public String roomName(int x,int y,int z){return z>=140?dorm.roomName(x,y-dormHeight,z-DORM_Z):x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
     public AcademyMainPlan.Material material(int x,int y,int z){
-        int q=Math.abs(z);
+        int q=Math.abs(z),a=Math.abs(x);
+        if(z>=60&&z<=170&&a<=5){
+            int f=dormBridgeFloor(z),h=y-f;
+            if(h==0){if(a<=3){if(dormBridgeFloor(z-1)<f)return STAIR_SOUTH;if(dormBridgeFloor(z+1)<f)return STAIR_NORTH;}return TRIM;}
+            if(h==-1)return BRICK;
+            if(h>=1&&h<=5&&a<=3)return null;
+            if(a==4&&h==1)return FENCE;
+            if(a==5&&h>=1&&h<=6&&Math.floorMod(z-60,10)<=1)return h==1||h==6?TRIM:TUFF;
+            if(h==6||h==7&&a<=2)return a==5?TRIM:ROOF_TEAL;
+            if(h>=-9&&h<=-2&&a>=3){int u=Math.floorMod(z-60,10);if(h==-2||u<=1)return BRICK;}
+        }
+        if(z>=140)return dorm.material(x,y-dormHeight,z-DORM_Z);
         // Covered connector: 7-block clear walking width, railings, structural arches and roof.
         if(x>=-150&&x<=-90&&q<=5){
             int floor=bridgeFloor(x),h=y-floor;
