@@ -217,6 +217,7 @@ public final class AcademyMainPlan {
             if(az%10==0&&h>=27&&h<=roof-2&&Math.abs(h-(49-ax))<=2)return Material.STONE_RIB;
             if(az%20==10&&ax==17&&h>=8&&h<=14)return Material.BANNER;
             if(ax==17&&az%20==10&&h==5)return Material.ARCANE_LAMP;
+            if(ax==17&&az%20==10&&h==4)return Material.TRIM;
             if(h==1&&ax+az<=7&&Math.max(ax,az)<=5)return Material.TRIM;
             if(h==2&&ax+az<=5&&Math.max(ax,az)<=4)return Material.STONE_RIB;
             if(h==3&&ax+az<=3)return Material.CHISELED;
@@ -358,7 +359,7 @@ public final class AcademyMainPlan {
             if(l==1&&az==3&&ax%15==4)return z>0?Material.BENCH_N:Material.BENCH_S;
             if(l==3&&az==3&&ax<=54&&Math.floorMod(ax-24,15)==10)return z>0?Material.ROOM_SIGN_N:Material.ROOM_SIGN_S;
             if(l==4&&az==3&&ax==31)return z>0?Material.SOUL_WALL_N:Material.SOUL_WALL_S;
-            if(l==5&&az==3&&ax<=54&&Math.floorMod(ax-24,15)==4)return Material.ARCANE_LAMP;
+            if(az==3&&ax<=54&&Math.floorMod(ax-24,15)==4&&l<=3)return l==3?Material.ARCANE_LAMP:l==2?Material.CHISELED:Material.TRIM;
             if(l==1&&ax==68&&az==12)return Material.SOUL_LIGHT;
             return null;
         }

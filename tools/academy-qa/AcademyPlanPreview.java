@@ -16,7 +16,7 @@ public final class AcademyPlanPreview {
         case LAND -> 0xaaa18a;case ROCK -> 0x37313e;case BRICK -> 0x504956;case TRIM,MULLION -> 0x302b39;case COLUMN -> 0x625e68;
         case TUFF -> 0x787781;case ROOF_TEAL -> 0x24494d;case GLASS -> 0x633f8d;case WINDOW_AMBER -> 0xb88a54;
         case WINDOW_VIOLET -> 0x9a55ac;case BRASS,FENCE -> 0x997546;case FLOOR -> 0x77727b;case DARK_TILE -> 0x43404d;case TILE -> 0x68567c;
-        case AMETHYST,CRYSTAL -> 0xab71e1;case SOUL_LIGHT,SOUL_WALL_N,SOUL_WALL_S -> 0x5ca7ac;
+        case AMETHYST,CRYSTAL,ARCANE_CORE,ARCANE_TIP_UP,ARCANE_TIP_DOWN -> 0xab71e1;case ARCANE_ORRERY,ARCANE_LAMP -> 0xb98d5c;case ARCANE_DIAGRAM,PURPLE_RUNE,BANNER -> 0x79539f;case STONE_RIB -> 0x4c4754;case ARCANE_BOOKS,ROOM_SIGN_N,ROOM_SIGN_S -> 0x8c694d;case SOUL_LIGHT,SOUL_WALL_N,SOUL_WALL_S -> 0x5ca7ac;
         case CANDLE_LIGHT -> 0xf3cb84;case BOOKS,BOOK_CASE -> 0x76604a;case CHISELED -> 0x514c62;case IRON_BARS -> 0x777984;
         case TABLE,CHAIR_N,CHAIR_S,CHAIR_E,CHAIR_W,BENCH_N,BENCH_S,CABINET,CRATE,WOOD,BEAM,BARREL,LECTERN,WARDROBE_N_LOWER,WARDROBE_N_UPPER,WARDROBE_S_LOWER,WARDROBE_S_UPPER,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER -> 0x624b3d;
         default -> 0x454050;
@@ -47,6 +47,19 @@ public final class AcademyPlanPreview {
         g.setFont(new Font("SansSerif",Font.PLAIN,13));g.drawString("AcademyMainPlan V"+AcademyMainPlan.VERSION+" | seed 581 | block geometry, schematic colors",25,53);
         g.dispose();ImageIO.write(image,"png",path.toFile());
     }
+    static void floorPlan(Path path,int floor)throws Exception{
+        BufferedImage image=new BufferedImage(1000,780,BufferedImage.TYPE_INT_RGB);Graphics2D g=image.createGraphics();
+        g.setColor(new Color(0x17141e));g.fillRect(0,0,1000,780);
+        int y=floor*10;
+        for(int z=-Z;z<=Z;z++)for(int x=-X;x<=X;x++){
+            var under=at(x,y,z,Z);var m=at(x,y+1,z,Z);
+            if(under==null&&m==null)continue;
+            g.setColor(m!=null?color(m):color(under).darker());g.fillRect(100+(x+X)*4,80+(z+Z)*4,4,4);
+        }
+        g.setColor(new Color(0xe5d6f1));g.setFont(new Font("SansSerif",Font.BOLD,22));g.drawString("Academy V"+AcademyMainPlan.VERSION+" | Floor "+(floor+1),28,32);
+        g.setFont(new Font("SansSerif",Font.PLAIN,14));g.drawString("Exact plan at walking level; furniture shown as block footprint",28,55);
+        g.dispose();ImageIO.write(image,"png",path.toFile());
+    }
     public static void main(String[] args)throws Exception{
         var p=new AcademyMainPlan(581);for(int y=B;y<=T;y++)for(int z=-Z;z<=Z;z++)for(int x=-X;x<=X;x++){
             var m=p.material(x,y,z);voxels[idx(x,y,z)]=(byte)(m==null?0:m.ordinal()+1);
@@ -54,5 +67,6 @@ public final class AcademyPlanPreview {
         Path out=Path.of(args[0]);Files.createDirectories(out);
         render(out.resolve("academy-exterior.png"),Z,"Exterior / actual generated block volumes");
         render(out.resolve("academy-section.png"),8,"Section / front half removed for inspection");
+        for(int f=0;f<=5;f++)floorPlan(out.resolve("academy-floor-"+(f+1)+".png"),f);
     }
 }

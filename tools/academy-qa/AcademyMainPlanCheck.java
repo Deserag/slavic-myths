@@ -6,7 +6,7 @@ public final class AcademyMainPlanCheck {
     private static boolean stair(AcademyMainPlan.Material m){return m==STAIR_NORTH||m==STAIR_SOUTH||m==STAIR_EAST||m==STAIR_WEST;}
     private static boolean door(AcademyMainPlan.Material m){return m==DOOR_NORTH_LOWER||m==DOOR_NORTH_UPPER||m==DOOR_SOUTH_LOWER||m==DOOR_SOUTH_UPPER;}
     private static boolean free(AcademyMainPlan.Material m){return m==null||door(m);}
-    private static boolean ground(AcademyMainPlan.Material m){return m==FLOOR||m==DARK_TILE||m==TILE||m==TRIM||m==TUFF||m==CHISELED||m==LAND||m==BRICK||m==PURPLE_RUNE||m==STONE_RIB||stair(m);}
+    private static boolean ground(AcademyMainPlan.Material m){return m==FLOOR||m==DARK_TILE||m==TILE||m==TRIM||m==TUFF||m==CHISELED||m==LAND||m==BRICK||m==WOOD||m==PURPLE_RUNE||m==STONE_RIB||stair(m);}
     private static final int X=201,Z=151,Y=105,XS=100,ZS=75;
     private static int id(int x,int y,int z){return ((y*Z+z+ZS)*X+x+XS);}
     private static boolean inside(int x,int y,int z){return x>=-XS&&x<=XS&&z>=-ZS&&z<=ZS&&y>=0&&y<Y;}
@@ -76,6 +76,14 @@ public final class AcademyMainPlanCheck {
                 require(p.material(s*(34+15*bay),53,h*3)==(h>0?ROOM_SIGN_N:ROOM_SIGN_S),"attic sign");
             }
             require(p.rooms().stream().anyMatch(room->room.use().equals("research")),"missing research room");
+            for(var room:p.rooms()){
+                int sx=room.side()*(34+15*room.bay()),sz=room.half()*3,sy=room.floor()*10+3;
+                require(p.material(sx,sy,sz)==(sz>0?ROOM_SIGN_N:ROOM_SIGN_S),"unmarked room "+room);
+                if(room.use().equals("research")){
+                    int x=room.side()*(24+15*room.bay()+3),z=room.half()*12;
+                    require(p.material(x,22,z)==ARCANE_ORRERY,"research instrument missing");
+                }
+            }
             require(p.material(0,59,0)==ARCANE_CORE&&p.material(0,63,0)==ARCANE_TIP_UP,"missing suspended core");
             require(p.material(14,29,20)!=null,"truncated nave pier");
             int rails=0;

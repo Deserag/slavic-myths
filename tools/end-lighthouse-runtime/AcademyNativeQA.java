@@ -33,8 +33,13 @@ public final class AcademyNativeQA {
         place(t,p,door.below(),31,0,4);place(t,p,door,31,1,4);place(t,p,door.above(),31,2,4);
         // Actual table and usable chair from a generated lecture room.
         var table=origin.offset(0,0,8);var chair=table.north();
-        place(t,p,table.below(),27,10,10);place(t,p,chair.below(),27,10,9);
-        place(t,p,table,27,11,10);place(t,p,chair,27,11,9);
+        place(t,p,table.below(),27,11,10);place(t,p,chair.below(),27,11,9);
+        place(t,p,table,27,12,10);place(t,p,chair,27,12,9);
+        var sign=origin.offset(4,0,4);
+        place(t,p,sign.south(),34,3,4);place(t,p,sign,34,3,3);
+        var crystal=origin.offset(5,0,6);place(t,p,crystal,0,59,0);
+        var orrery=origin.offset(5,0,8);place(t,p,orrery,27,22,12);
+        var rune=origin.offset(5,-1,10);place(t,p,rune,0,50,10);
         var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
         for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000"}){
             var parsed=w.getServer().getCommands().getDispatcher().parse(command,src);
@@ -50,7 +55,12 @@ public final class AcademyNativeQA {
             check(lower.canSurvive(w,door)&&upper.canSurvive(w,door.above()),"unsupported door");
             check(w.getBlockState(table).is(Furniture.get("blackwood_table"))&&w.getBlockEntity(table)!=null,"real table and tile entity");
             check(w.getBlockState(chair).is(Furniture.get("blackwood_chair")),"real chair");
-            System.out.println("ACADEMY_NATIVE_FIXTURES_PASS connected rail, door, table tile, chair, command");
+            check(w.getBlockState(sign).is(Blocks.DARK_OAK_WALL_SIGN)&&w.getBlockEntity(sign) instanceof net.minecraft.world.level.block.entity.SignBlockEntity,"room sign");
+            check(w.getBlockState(sign).canSurvive(w,sign),"sign support");
+            check(w.getBlockState(crystal).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CORE.get()),"registered arcane core");
+            check(w.getBlockState(orrery).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ORRERY.get()),"registered research instrument");
+            check(w.getBlockState(rune).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.RUNE.get()),"registered rune tile");
+            System.out.println("ACADEMY_NATIVE_FIXTURES_PASS connected rail, door, table tile, chair, room sign, crystal, orrery, rune tile, command");
             t.succeed();
         });
     }
