@@ -6,6 +6,8 @@ import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Mater
 public final class AcademyCampusPlan implements AcademyVoxelPlan {
     public static final int TRAINING_X=-204,MIN_X=TRAINING_X-AcademyTrainingPlan.RX,LIBRARY_X=204,MAX_X=LIBRARY_X+AcademyLibraryPlan.RX,
         RZ=AcademyMainPlan.RZ,DORM_Z=200,MAX_Z=DORM_Z+AcademyDormitoryPlan.RZ,ALCHEMY_Z=-200,MIN_Z=ALCHEMY_Z-AcademyAlchemyPlan.RZ,BOTTOM=-54,TOP=AcademyMainPlan.TOP;
+    public record ResearchSite(int x,int z,int height,int parentHeight,AcademyResearchPlan plan){}
+    private final ResearchSite[] research;
     private final AcademyMainPlan main;
     private final AcademyTrainingPlan training;
     private final AcademyLibraryPlan library;
@@ -26,6 +28,20 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         alchemy=new AcademyAlchemyPlan(seed^0x581A1C4L);
         long am=(seed^0x581A1C4L)*0xc4ceb9fe1a85ec53L;am^=am>>>33;
         alchemyHeight=(int)Math.floorMod(am,25L)-12;
+        var kinds=AcademyResearchPlan.Kind.values();
+        research=new ResearchSite[kinds.length];
+        for(int i=0;i<kinds.length;i++){
+            int x=i<2?TRAINING_X+28:LIBRARY_X,z=i%2==0?-140:140;
+            long ts=(seed^((i+1)*0x581B01L))*0xff51afd7ed558ccdL;ts^=ts>>>33;
+            research[i]=new ResearchSite(x,z,(int)Math.floorMod(ts,25L)-12,i<2?height:libraryHeight,new AcademyResearchPlan(kinds[i],ts));
+        }
+    }
+    public ResearchSite[] researchSites(){return research.clone();}
+    public int researchBridgeFloor(ResearchSite site,int z){
+        int q=Math.abs(z);
+        if(q<=58)return site.parentHeight();
+        if(q>=105)return site.height();
+        return site.parentHeight()+(int)Math.round((site.height()-site.parentHeight())*((q-58)/47.0));
     }
     public int alchemyHeight(){return alchemyHeight;}
     public int alchemyBridgeFloor(int z){if(z>=-75)return 0;if(z<=-136)return alchemyHeight;return (int)Math.round(alchemyHeight*((-75-z)/61.0));}
@@ -39,9 +55,23 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         if(x<=-129)return height;
         return (int)Math.round(height*((-100-x)/29.0));
     }
-    public String roomName(int x,int y,int z){return z<=-136?alchemy.roomName(x,y-alchemyHeight,z-ALCHEMY_Z):z>=140?dorm.roomName(x,y-dormHeight,z-DORM_Z):x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
+    public String roomName(int x,int y,int z){for(var t:research)if(Math.abs(x-t.x())<=AcademyResearchPlan.R&&Math.abs(z-t.z())<=AcademyResearchPlan.R)return t.plan().roomName(x-t.x(),y-t.height(),z-t.z());return z<=-136?alchemy.roomName(x,y-alchemyHeight,z-ALCHEMY_Z):z>=140?dorm.roomName(x,y-dormHeight,z-DORM_Z):x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
     public AcademyMainPlan.Material material(int x,int y,int z){
         int q=Math.abs(z),a=Math.abs(x);
+        for(var t:research){
+            int dx=x-t.x(),dz=z-t.z(),side=Math.abs(dx),start=t.x()<0?17:18;
+            if(Integer.signum(z)==Integer.signum(t.z())&&q>=start&&q<=120&&side<=5){
+                int f=researchBridgeFloor(t,z),h=y-f;
+                if(h==0){if(side<=3){if(researchBridgeFloor(t,z-1)<f)return STAIR_SOUTH;if(researchBridgeFloor(t,z+1)<f)return STAIR_NORTH;}return TRIM;}
+                if(h==-1)return BRICK;
+                if(h>=1&&h<=5&&side<=3)return null;
+                if(h==1&&side==4)return FENCE;
+                if(side==5&&h>=1&&h<=6&&Math.floorMod(q-start,10)<=1)return h==1||h==6?TRIM:TUFF;
+                if(h==6||h==7&&side<=2)return side==5?TRIM:ROOF_TEAL;
+                if(h>=-9&&h<=-2&&side>=3&&(h==-2||Math.floorMod(q-start,10)<=1))return BRICK;
+            }
+            if(side<=AcademyResearchPlan.R&&Math.abs(dz)<=AcademyResearchPlan.R)return t.plan().material(dx,y-t.height(),dz);
+        }
         // Northern gallery connects the inhabited main nave to the alchemical college.
         if(z>=-168&&z<=-44&&a<=5){
             int f=alchemyBridgeFloor(z),h=y-f;
