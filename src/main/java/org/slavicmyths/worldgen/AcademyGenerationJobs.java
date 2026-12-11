@@ -39,6 +39,7 @@ public final class AcademyGenerationJobs {
         catch(RuntimeException e){s.sendFailure(Component.literal("Академия: "+e.getMessage()));return 0;}
     }
     public static int control(CommandSourceStack s,boolean cancel){var j=ACTIVE.get(s.getLevel());if(j==null)return 0;if(cancel)j.finish(false,"Отменено.");else s.sendSuccess(()->Component.literal(j.progress()),false);return 1;}
+    private static BlockState bed(Direction d,net.minecraft.world.level.block.state.properties.BedPart p){return Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING,d).setValue(BedBlock.PART,p);}
     private static BlockState door(Direction facing,DoubleBlockHalf half){return Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,facing).setValue(DoorBlock.HALF,half);}
     private static BlockState furnishing(String id,Direction d){return org.slavicmyths.furniture.Furniture.get(id).defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,d);}
     private static BlockState wardrobe(Direction d,DoubleBlockHalf h){return furnishing("blackwood_wardrobe",d).setValue(org.slavicmyths.furniture.WardrobeBlock.HALF,h);}
@@ -93,6 +94,9 @@ public final class AcademyGenerationJobs {
         case LIBRARY_SHELF_Z -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_SHELF.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z);
         case LIBRARY_CASE -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_CASE.get().defaultBlockState();
         case LIBRARY_ATLAS -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_ATLAS.get().defaultBlockState();
+        case BED_N_FOOT -> bed(Direction.NORTH,net.minecraft.world.level.block.state.properties.BedPart.FOOT);case BED_N_HEAD -> bed(Direction.NORTH,net.minecraft.world.level.block.state.properties.BedPart.HEAD);
+        case BED_S_FOOT -> bed(Direction.SOUTH,net.minecraft.world.level.block.state.properties.BedPart.FOOT);case BED_S_HEAD -> bed(Direction.SOUTH,net.minecraft.world.level.block.state.properties.BedPart.HEAD);
+        case FURNACE -> Blocks.FURNACE.defaultBlockState();
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
@@ -113,7 +117,7 @@ if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SI
 String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
 if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
-front=front.setMessage(3,Component.literal(dx<-130?"Тренировки":dx>=130?"Библиотека":"Этаж "+(dy/10+1)));
+front=front.setMessage(3,Component.literal(dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":"Этаж "+(dy/10+1)));
 sign.setText(front,true);sign.setChanged();
 }
     }
@@ -127,7 +131,7 @@ sign.setText(front,true);sign.setChanged();
         return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
     }
     private static BoundingBox bounds(BlockPos origin,boolean campus){
-        if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()-AcademyCampusPlan.RZ,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.RZ);
+        if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()-AcademyCampusPlan.RZ,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.MAX_Z);
         return new BoundingBox(origin.getX()-AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.BOTTOM,origin.getZ()-AcademyMainPlan.RZ,origin.getX()+AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.TOP,origin.getZ()+AcademyMainPlan.RZ);
     }
     /** Dedicated test preset only: same block plan and palette as manual generation, before login.
