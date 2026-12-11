@@ -29,6 +29,11 @@ jobs:
           mkdir -p build/academy-qa
           javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java tools/academy-qa/AcademyPlanPreview.java
           java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyPlanPreview build/academy-preview
+      - name: Render training college and campus
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyCampusPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyCampusPreview build/academy-preview
       - uses: actions/upload-artifact@v4
         if: github.ref_name == 'feature/academy'
         with:

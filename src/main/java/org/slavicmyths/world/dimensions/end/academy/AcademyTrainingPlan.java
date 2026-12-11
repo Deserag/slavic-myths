@@ -53,17 +53,29 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
         int bottom=bottom(x,z);
         if(y<bottom)return null;
         if(y<0&&(!body(x,z)||y<-10))return ((seed+x*31L+z*17L+y*13L)&15)==0?BRICK:ROCK;
-        if(y==0&&!body(x,z))return a>=54&&q<=4?TILE:LAND;
+        if(y==0&&!body(x,z))return a>=54&&q<=7||range(q,40,43)&&range(a,36,54)||range(q,31,34)&&a<=34?TILE:LAND;
         if(y>0&&!body(x,z)){
             // Entrance piers, projecting buttresses, carved eaves and small pinnacles.
-            if(a>=55&&a<=58&&q>=7&&q<=10&&y<=23)return y%7==0?TRIM:TUFF;
-            if(a>=55&&a<=58&&q<=10&&y==23-q/2)return TRIM;
+            if(a>=55&&a<=61&&q>=9&&q<=12&&y<=22)return y==1||y%7==0||y==22?TRIM:q==10?COLUMN:TUFF;
+            if(a>=55&&a<=61&&q<=12){
+                int inner=17-q/2,peak=25-q/2;
+                if(y==inner+1||y==inner+2)return y==inner+2?TRIM:STONE_RIB;
+                if(y==peak||y==peak-1)return a==61?TRIM:ROOF_TEAL;
+                if(a==61&&y>inner+2&&y<peak-1)return BRICK;
+            }
+            if(a==55&&range(q,7,8)&&range(y,10,19))return BANNER;
+            if(a==55&&range(q,7,8)&&y==20)return BRASS;
+            if(a>=56&&a<=59&&q==12&&range(y,23,29)){
+                int rad=y<=25?2:y<=27?1:0;
+                if(Math.abs(a-57)<=rad)return y==29?BRASS:ROOF_TEAL;
+            }
             if(q>=40&&q<=43&&a>=36&&a<=54&&Math.floorMod(a-36,9)<=1&&y<=30){
                 int reach=y<12?3:y<23?2:1;
                 if(q<=39+reach)return y%10==0?TRIM:STONE_RIB;
             }
             if(q>=31&&q<=33&&a<=34&&a%11<=1&&y<=36)return y%9==0?TRIM:TUFF;
-            if(a>=57&&a<=61&&q==7&&y<=3)return y==3?ARCANE_LAMP:TRIM;
+            if(a==63&&q==10&&y<=3)return y==3?ARCANE_LAMP:y==2?CHISELED:TRIM;
+            if(a==42&&q==45&&y<=4)return y==4?ARCANE_TIP_UP:y==3?ARCANE_CORE:y==2?CHISELED:TRIM;
             return null;
         }
         if(!body(x,z))return null;
@@ -97,7 +109,13 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
         if(y>=roof-1)return a%11<=1||q==30?TRIM:ROOF_TEAL;
         if(a==34||q==30){
             if(a==34&&q<=3&&(y>=1&&y<=5||y>=11&&y<=15||y>=21&&y<=25))return null;
-            int d=q==30?Math.abs(Math.floorMod(x+33,11)-5):Math.abs(Math.floorMod(z+30,10)-5);
+            // Only exposed exterior gets windows; the adjoining teaching wing is not a window well.
+            if(a==34){
+                int dy=y-48,d2=q*q+dy*dy;
+                if(y>=44&&d2<=16&&y>34+(39-q)/3)return q==0||dy==0?MULLION:WINDOW_VIOLET;
+                return y%10==0||q%10==0?TRIM:BRICK;
+            }
+            int d=Math.abs(Math.floorMod(x+33,11)-5);
             if(y>=5&&y<=29&&y!=10&&y!=20&&d<=(y>=26?(30-y)/2:2))return d==0&&y<26?MULLION:GLASS;
             if(d==3&&y>=4&&y<=29)return TUFF;
             return y%10==0||y==37?TRIM:BRICK;
@@ -108,11 +126,14 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
             return floor(x,z);
         }
         // Tiered spectators' seating, with radial stair aisles and a continuous rim at Y=10/20.
-        if(range(q,21,28)&&a<=22&&y<=q-20){
+        if(range(q,21,25)&&a<=22&&y<=q-20){
             int rise=q-20;
             if(y<rise)return BRICK;
             return z>0?STAIR_SOUTH:STAIR_NORTH;
         }
+        if(range(q,26,28)&&a<=22&&y<=5)return y==5?FLOOR:BRICK;
+        if(range(q,21,25)&&a<=22&&y==q-19&&a%11>=3&&a%11<=7)return z>0?BENCH_N:BENCH_S;
+        if(q==27&&a%11>=4&&a%11<=7&&y==6)return z>0?BENCH_N:BENCH_S;
         if((y==10||y==20)&&(a>=24||q>=22))return floor(x,z);
         if((y==11||y==21)&&(a==24&&q<=22||q==22&&a<=24)&&!(a==24&&q<=3))return FENCE;
         if((y==11||y==21)&&q==25&&a%5<=2)return z>0?BENCH_N:BENCH_S;
@@ -184,13 +205,18 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
             }
             if(l==1&&a==40&&q==10)return ARCANE_LAMP;
         }else if(f==1){
-            if((l==1||l==2)&&a==38&&q%6==0)return dummy(z,l);
+            if((l==1||l==2)&&a==38&&q%6==0&&!(x>0&&z<0))return dummy(z,l);
             if(l==1&&a==41&&q%6==0)return TARGET;
+            if(x>0&&z<0&&a==37&&q%6==0&&l==2)return TARGET;
+            if(x>0&&z<0&&a==37&&q%6==0&&l==1)return CHISELED;
             if(l==1&&a==37&&q%9==3)return TABLE;
             if(l==2&&a==37&&q%9==3)return ARCANE_ORRERY;
             if(l==1&&a==40&&q==10)return ARCANE_LAMP;
             if(l==4&&a==36&&q%9==3)return ARCANE_DIAGRAM;
         }else{
+            if(x<0&&z<0&&l==1&&a==46&&range(q,10,19))return TABLE;
+            if(x<0&&z<0&&l==1&&(a==45||a==47)&&q%3==1&&range(q,10,19))return a==45?CHAIR_E:CHAIR_W;
+            if(x<0&&z<0&&l==2&&a==46&&q==13)return ARCANE_DIAGRAM;
             if(l==1&&a==39&&range(q,10,14))return TABLE;
             if(l==1&&a==40&&q%4==0)return chair(z);
             if(l==2&&a==39&&q==12)return ARCANE_BOOKS;
