@@ -69,6 +69,15 @@ public final class AcademyMainPlan {
             if(y==rise||y==rise-1)return Material.TRIM;
             if(y==18&&ax<=9&&z<=45)return Material.ROOF;
         }
+        // Tall central entrance piers, tapered finials, deep cornices and roof balustrades.
+        if(ax>=15&&ax<=17&&az>=43&&az<=46&&y<=57){
+            int reach=y<12?4:y<34?3:y<49?2:1;
+            if(y<=49&&az<=42+reach)return y%10==0||y==49?Material.TRIM:Material.COLUMN;
+            if(y>=50&&ax==16&&az==43)return y==57?Material.BRASS:Material.ROOF;
+        }
+        if(y==51&&ax<=23&&az==42)return ax%4==0?Material.CHISELED:Material.FENCE;
+        if(y==52&&ax<=23&&az==42&&ax%4==0)return Material.TRIM;
+        if(y>=93&&y<=96&&x==0&&az==34)return y==96?Material.BRASS:Material.ROOF;
         // Vertical buttresses with taper, projecting away from all principal window openings.
         if(ax>=25&&ax<=68&&az>=31&&az<=34&&y<=54){
             int d=(ax-23)%15,reach=y<15?4:y<34?3:y<49?2:1;
@@ -94,6 +103,7 @@ public final class AcademyMainPlan {
                 return d==radius&&y%5==0?Material.TRIM:Material.COLUMN;
             }
         }
+        if(y==50&&ax<=26&&az<=34&&!body(x,z))return Material.FLOOR;
         if(body(x,z)&&y<=50){
             int f=y/10,l=y%10;
             for(int i=0;i<5;i++)if(stairLane(ax,z,i)){
@@ -105,7 +115,7 @@ public final class AcademyMainPlan {
             boolean exterior=ax==68||az==30&&ax>23||az==42&&ax<=23||ax==23&&az>30;
             if(exterior){
                 if(z==42&&ax<=6&&y<=10-(ax/2))return null;
-                if(az==42&&ax<=7&&y>=15&&y<=35){
+                if(az==42&&ax<=7&&y>=15&&y<=35&&l>=2&&l<=8){
                     int dy=y-25;
                     if(ax*ax+dy*dy<=64)return ax==0||dy==0?Material.MULLION:Material.GLASS;
                 }

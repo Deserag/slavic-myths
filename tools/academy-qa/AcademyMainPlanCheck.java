@@ -40,7 +40,15 @@ public final class AcademyMainPlanCheck {
                 require(p.material(x,y,z+Integer.signum(z))==null,"blocked exterior window");
                 windows++;
             }
+            for(int f=0;f<5;f++)for(int z=-29;z<=29;z++)for(int x:new int[]{-68,68})for(int l=2;l<=8;l++){
+                int y=f*10+l;if(p.material(x,y,z)!=GLASS)continue;
+                require(p.material(x-Integer.signum(x),y,z)==null,"blocked side window inside");
+                require(p.material(x+Integer.signum(x),y,z)==null,"blocked side window outside");
+                windows++;
+            }
             require(windows>100,"insufficient glazing");
+            require(p.material(16,25,43)==COLUMN,"central buttress");
+            require(p.material(16,57,43)==BRASS,"central finial");
             require(p.material(0,5,42)==null,"front entrance");
             require(p.material(0,20,0)==null,"atrium");
             require(p.material(0,92,0)==ROOF||p.material(0,92,0)==TRIM,"upper hall roof");
