@@ -19,7 +19,7 @@ public final class DesertTwoHandClient {
   var itemId=BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem());
   if(!itemId.getNamespace().equals("slavicmyths"))return;
   String id=itemId.getPath();
-  if(!java.util.Set.of("buried_hammer","desert_halberd","desert_scythe","lamya_weapon").contains(id)||!p.getOffhandItem().isEmpty())return;
+  if(!java.util.Set.of("buried_hammer","desert_halberd","desert_scythe","lamya_weapon","depth_devourer").contains(id)||!p.getOffhandItem().isEmpty())return;
   e.setCanceled(true);if(e.getHand()!=InteractionHand.MAIN_HAND)return;
   boolean left=p.getMainArm()==HumanoidArm.LEFT;int sign=left?-1:1;float arc=(float)Math.sin(Math.sqrt(e.getSwingProgress())*Math.PI);
   var pose=e.getPoseStack();pose.pushPose();
@@ -27,12 +27,12 @@ public final class DesertTwoHandClient {
    pose.translate(sign*.27,-.55,-1.20);
    pose.mulPose(Axis.XP.rotationDegrees(-14-38*arc));
    pose.mulPose(Axis.ZP.rotationDegrees(sign*-28));
-   float size=id.equals("buried_hammer")?.69F:.64F;
+   float size=id.equals("depth_devourer")?.72F:id.equals("buried_hammer")?.69F:.64F;
    wrist(e,sign,-3.0F*size/16F,sign*22F);
    wrist(e,-sign,4.0F*size/16F,-sign*39F);
    pose.pushPose();
    try{
-    pose.mulPose(Axis.YP.rotationDegrees(id.equals("buried_hammer")?55F:-40F));
+    pose.mulPose(Axis.YP.rotationDegrees(id.equals("buried_hammer")||id.equals("depth_devourer")?55F:-40F));
     pose.scale(size,size,size);
     var model=mc.getModelManager().getModel(ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+"_held")));
     mc.getItemRenderer().render(p.getMainHandItem(),ItemDisplayContext.NONE,left,pose,e.getMultiBufferSource(),e.getPackedLight(),OverlayTexture.NO_OVERLAY,model);
