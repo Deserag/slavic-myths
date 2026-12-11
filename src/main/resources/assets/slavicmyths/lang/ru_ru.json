@@ -9550,5 +9550,13 @@
 ,
   "entity.slavicmyths.mor_abyss_lord": "Моровой владыка глубин",
   "item.slavicmyths.mor_abyss_lord_spawn_egg": "Яйцо призыва Морового владыки глубин",
-  "boss.slavicmyths.abyss_pressure": "Давление глубин %s / 100"
+  "boss.slavicmyths.abyss_pressure": "Давление глубин %s / 100",
+  "item.slavicmyths.captain_sabre": "Сабля погибшего капитана",
+  "item.slavicmyths.dead_crew_hook": "Крюк мёртвой команды",
+  "item.slavicmyths.lost_soul_harpoon": "Гарпун заблудших душ",
+  "item.slavicmyths.lost_soul_lantern": "Фонарь заблудших душ",
+  "item.slavicmyths.fallen_oath": "Клятва погибших",
+  "item.slavicmyths.mor_abyss_hand": "Длань Моровой бездны",
+  "item.slavicmyths.sunken_scepter": "Скипетр затонувшего царства",
+  "item.slavicmyths.depth_devourer": "Поглотитель глубин"
 }

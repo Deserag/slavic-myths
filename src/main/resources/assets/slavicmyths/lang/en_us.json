@@ -9534,5 +9534,13 @@
 ,
   "entity.slavicmyths.mor_abyss_lord": "Mor Lord of the Depths",
   "item.slavicmyths.mor_abyss_lord_spawn_egg": "Mor Lord of the Depths Spawn Egg",
-  "boss.slavicmyths.abyss_pressure": "Depth Pressure %s / 100"
+  "boss.slavicmyths.abyss_pressure": "Depth Pressure %s / 100",
+  "item.slavicmyths.captain_sabre": "Sabre of the Fallen Captain",
+  "item.slavicmyths.dead_crew_hook": "Dead Crew Hook",
+  "item.slavicmyths.lost_soul_harpoon": "Harpoon of Lost Souls",
+  "item.slavicmyths.lost_soul_lantern": "Lantern of Lost Souls",
+  "item.slavicmyths.fallen_oath": "Oath of the Fallen",
+  "item.slavicmyths.mor_abyss_hand": "Hand of the Blighted Abyss",
+  "item.slavicmyths.sunken_scepter": "Scepter of the Sunken Kingdom",
+  "item.slavicmyths.depth_devourer": "Devourer of the Depths"
 }
