@@ -40,8 +40,14 @@ public final class AcademyNativeQA {
         var crystal=origin.offset(5,0,6);place(t,p,crystal,0,59,0);
         var orrery=origin.offset(5,0,8);place(t,p,orrery,27,22,12);
         var rune=origin.offset(5,-1,10);place(t,p,rune,0,50,10);
+        var layers=java.util.List.of(new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1,Blocks.BEDROCK),new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(120,Blocks.STONE),new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1,Blocks.CHISELED_DEEPSLATE),new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(3,Blocks.DIRT),new net.minecraft.world.level.levelgen.flat.FlatLayerInfo(1,Blocks.GRASS_BLOCK));
+        check(org.slavicmyths.worldgen.AcademyTestWorld.matchesLayers(layers),"academy preset signature");
+        check(!org.slavicmyths.worldgen.AcademyTestWorld.matchesLayers(layers.subList(0,4)),"ordinary flat accepted");
+        var persisted=new org.slavicmyths.worldgen.AcademyTestWorld.State();
+        persisted.phase(org.slavicmyths.worldgen.AcademyTestWorld.COMPLETE);
+        check(org.slavicmyths.worldgen.AcademyTestWorld.State.load(persisted.save(new net.minecraft.nbt.CompoundTag(),w.registryAccess())).phase()==org.slavicmyths.worldgen.AcademyTestWorld.COMPLETE,"academy saved phase");
         var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
-        for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000"}){
+        for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000","slavicmyths dev generate academy","slavicmyths dev generate academy 5000 200 5000"}){
             var parsed=w.getServer().getCommands().getDispatcher().parse(command,src);
             check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"academy command "+command);
         }

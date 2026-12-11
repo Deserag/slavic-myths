@@ -27,11 +27,14 @@ public final class AcademyGenerationJobs {
     private static final Map<ServerLevel,Job> ACTIVE=new HashMap<>();
     public static boolean busy(ServerLevel world){return ACTIVE.containsKey(world);}
     public static BlockPos defaultOrigin(CommandSourceStack s){return BlockPos.containing(s.getPosition()).atY(s.getLevel().dimension().equals(Level.END)?150:200);}
-    public static int start(CommandSourceStack s,BlockPos origin){
+    public static int start(CommandSourceStack s,BlockPos origin){return start(s,origin,false,false);}
+    public static int startCampus(CommandSourceStack s,BlockPos origin){return start(s,origin,true,false);}
+    static int startTestWorld(CommandSourceStack s,BlockPos origin){return start(s,origin,true,true);}
+    private static int start(CommandSourceStack s,BlockPos origin,boolean campus,boolean testWorld){
         var w=s.getLevel();
         if(!w.dimension().equals(Level.END)&&!w.dimension().equals(Level.OVERWORLD)){s.sendFailure(Component.literal("Академия: доступно в Крае и обычном мире."));return 0;}
         if(busy(w)||ManualStructureJobs.active(w)||ObservatoryGenerationJobs.busy(w)||LighthouseGenerationJobs.busy(w)){s.sendFailure(Component.literal("Уже выполняется генерация сооружения."));return 0;}
-        try{var j=new Job(s,origin);ACTIVE.put(w,j);s.sendSuccess(()->Component.literal("Академия: проверка площадки главного корпуса "+origin.toShortString()),false);return 1;}
+        try{var j=new Job(s,origin,campus,testWorld);ACTIVE.put(w,j);s.sendSuccess(()->Component.literal((campus?"Академия: проверка площадки комплекса ":"Академия: проверка площадки главного корпуса ")+origin.toShortString()),false);return 1;}
         catch(RuntimeException e){s.sendFailure(Component.literal("Академия: "+e.getMessage()));return 0;}
     }
     public static int control(CommandSourceStack s,boolean cancel){var j=ACTIVE.get(s.getLevel());if(j==null)return 0;if(cancel)j.finish(false,"Отменено.");else s.sendSuccess(()->Component.literal(j.progress()),false);return 1;}
@@ -96,12 +99,12 @@ public final class AcademyGenerationJobs {
         var s=state(m);return rail(m)?railState(plan,x,y,z,s):s;
     }
     private static final class Job {
-        final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;
+        final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;final boolean campus,testWorld;
         final AcademyMainPlan plan;final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
         final EnumMap<AcademyMainPlan.Material,BlockState> palette=new EnumMap<>(AcademyMainPlan.Material.class);
         final SiteChunks chunks;int phase,index,column,y;long changed,nextNotice;boolean reserved;
-        Job(CommandSourceStack s,BlockPos origin){
-            this.s=s;w=s.getLevel();this.origin=origin.immutable();
+        Job(CommandSourceStack s,BlockPos origin,boolean campus,boolean testWorld){
+            this.s=s;w=s.getLevel();this.origin=origin.immutable();this.campus=campus;this.testWorld=testWorld;
             box=new BoundingBox(origin.getX()-AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.BOTTOM,origin.getZ()-AcademyMainPlan.RZ,origin.getX()+AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.TOP,origin.getZ()+AcademyMainPlan.RZ);
             if(box.minY()<w.getMinBuildHeight()||box.maxY()>=w.getMaxBuildHeight())throw new IllegalArgumentException("Корпус не помещается по высоте.");
             if(w.dimension().equals(Level.END)&&Math.hypot(origin.getX(),origin.getZ())<2000)throw new IllegalArgumentException("Выберите место вне центрального острова и входного кольца (не менее 2000 блоков от центра).");
@@ -145,11 +148,11 @@ public final class AcademyGenerationJobs {
                 if(index==footprint.size()){
                     if(phase==1){if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка занята при проверке.");ManualStructureRecords.get(w).add(token,"construction",0,origin.offset(0,1,55),box);reserved=true;phase=2;index=0;}
                     else if(phase==2){phase=3;index=0;}
-                    else {ManualStructureRecords.get(w).replace(token,"site/academy_main",0,origin.offset(0,1,55),box);finish(true,"Главный корпус создан. Вход: "+origin.offset(0,1,55).toShortString());}
+                    else {ManualStructureRecords.get(w).replace(token,campus?"site/academy":"site/academy_main",0,origin.offset(0,1,55),box);finish(true,(campus?"Комплекс создан. Вход: ":"Главный корпус создан. Вход: ")+origin.offset(0,1,55).toShortString());}
                 }
             }catch(RuntimeException e){finish(false,e.getMessage());}
         }
-        void finish(boolean ok,String message){chunks.close();ACTIVE.remove(w,this);if(ok)s.sendSuccess(()->Component.literal("Академия: "+message),true);else s.sendFailure(Component.literal("Академия: "+message+(reserved?" Частичная площадка сохранена и зарезервирована.":"")));}
+        void finish(boolean ok,String message){chunks.close();ACTIVE.remove(w,this);if(testWorld)AcademyTestWorld.finished(w,ok,origin.offset(0,1,55),message);if(ok)s.sendSuccess(()->Component.literal("Академия: "+message),true);else s.sendFailure(Component.literal("Академия: "+message+(reserved?" Частичная площадка сохранена и зарезервирована.":"")));}
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){for(var j:List.copyOf(ACTIVE.values()))if(j.w.getServer()==e.getServer())j.step();}
     @SubscribeEvent public static void unload(LevelEvent.Unload e){if(e.getLevel() instanceof ServerLevel w){var j=ACTIVE.get(w);if(j!=null)j.finish(false,"Мир выгружен.");}}

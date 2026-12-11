@@ -9564,5 +9564,6 @@
   "block.slavicmyths.academy_arcane_diagram": "Схема высшей магии",
   "block.slavicmyths.academy_caged_lamp": "Академический рунический светильник",
   "block.slavicmyths.academy_banner": "Геральдика академии",
-  "block.slavicmyths.academy_rune_tile": "Руническая плитка академии"
+  "block.slavicmyths.academy_rune_tile": "Руническая плитка академии",
+  "flat_world_preset.slavicmyths.academy": "Академия"
 }
