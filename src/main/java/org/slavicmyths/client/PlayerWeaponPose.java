@@ -20,7 +20,7 @@ public final class PlayerWeaponPose {
   add(Shape.HEAVY,"desert_axe","desert_mace","dune_mace","buried_hammer");
   add(Shape.POLEAXE,"desert_halberd","lamya_weapon");
   add(Shape.SICKLE,"desert_scythe");add(Shape.STAFF,"hala_solar_staff","colony_scepter");add(Shape.WHIP,"quicksand_whip");
-  add(Shape.BLADE,"bone_knife","silver_dagger","ancient_carolingian_sword","restored_carolingian_sword","silver_sword","perunite_sword","tugarin_sword","trophy_kalin_sabre","nightingale_dagger");
+  add(Shape.BLADE,"absolute_silence_sword","bone_knife","silver_dagger","ancient_carolingian_sword","restored_carolingian_sword","silver_sword","perunite_sword","tugarin_sword","trophy_kalin_sabre","nightingale_dagger");
   add(Shape.HEAVY,"gneteya_great_hammer","ashen_greatsword","club","wooden_mace","stone_mace","mace","silver_mace","perunite_mace","battle_axe","chekan","ancient_chekan","thunder_axe");
   add(Shape.SPEAR,"ice_queen_spear_staff","navya_ostroga","ancient_spear","restored_spear","spear","gold_spear","iron_spear","silver_spear","diamond_spear","zhara_spear","perunite_spear","netherite_spear","pool_spear","thunder_spear","victor_spear");
   add(Shape.POLEAXE,"berdysh");add(Shape.SICKLE,"noon_sickle");add(Shape.STAFF,"carved_staff","storm_staff","veles_staff","likho_staff");
@@ -62,18 +62,6 @@ public final class PlayerWeaponPose {
     ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
     float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
     part.xRot=-.36F-1.0F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=0;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
-   }
-  }
-  if(TugarinPairClient.uprightWinter(entity.getMainHandItem())&&!entity.isUsingItem()){
-   boolean pair=org.slavicmyths.combat.TugarinPair.holdsPair((net.minecraft.world.entity.player.Player)entity);
-   float partial=Mth.clamp(age-entity.tickCount,0,1);
-   for(HumanoidArm arm:HumanoidArm.values()){
-    InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
-    if(!pair&&hand!=InteractionHand.MAIN_HAND)continue;
-    ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
-    float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
-    part.xRot=-.30F-.85F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);
-    part.yRot=arm==HumanoidArm.LEFT?.12F:-.12F;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
    }
   }
   if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){

@@ -49,14 +49,9 @@ public final class TugarinPairClient {
     private static InteractionHand slash(net.minecraft.world.entity.player.Player p,float partial){var state=SWINGS.computeIfAbsent(p,k->new SwingState());float current=p.getAttackAnim(partial);if(current>0&&(state.previous<=0||current<state.previous-.2F))state.count++;state.previous=current;return(state.count&1)==1?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;}
     @SubscribeEvent public static void beforePlayer(RenderPlayerEvent.Pre e){var p=e.getEntity();if(!TugarinPair.holdsPair(p))return;var hand=slash(p,e.getPartialTick());var state=SWINGS.get(p);state.original=p.swingingArm;p.swingingArm=hand;}
     @SubscribeEvent public static void afterPlayer(RenderPlayerEvent.Post e){var p=e.getEntity();var state=SWINGS.get(p);if(state!=null&&state.original!=null){p.swingingArm=state.original;state.original=null;}}
-    static boolean uprightWinter(net.minecraft.world.item.ItemStack stack){
-        return stack.is(org.slavicmyths.registry.ModItems.ICE_CAPTAIN_AXES.get())
-                ||stack.is(org.slavicmyths.registry.ModItems.SNOW_WANDERER_HAMMERS.get())
-                ||stack.is(org.slavicmyths.registry.ModItems.ABSOLUTE_SILENCE_SWORD.get());
-    }
     @SubscribeEvent public static void hand(RenderHandEvent e){var mc=Minecraft.getInstance();var p=mc.player;if(p==null)return;
-        boolean pair=TugarinPair.holdsPair(p),upright=uprightWinter(p.getMainHandItem()),main=e.getHand()==InteractionHand.MAIN_HAND;
-        if(!pair&&(!upright||!main))return;
+        boolean pair=TugarinPair.holdsPair(p),main=e.getHand()==InteractionHand.MAIN_HAND;
+        if(!pair)return;
         e.setCanceled(true);if(pair&&!main&&!secondVisible(p))return;
         boolean left=main?p.getMainArm()==HumanoidArm.LEFT:p.getMainArm()==HumanoidArm.RIGHT;var pose=e.getPoseStack();pose.pushPose();
         float swing=pair?(slash(p,e.getPartialTick())==e.getHand()?p.getAttackAnim(e.getPartialTick()):0):e.getSwingProgress();
