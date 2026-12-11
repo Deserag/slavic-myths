@@ -1,0 +1,54 @@
+name: Academy Magister isolated client visual QA
+on:
+  push:
+    branches: [feature/academy]
+    paths:
+      - 'src/main/java/org/slavicmyths/client/Magister*.java'
+      - 'src/main/java/org/slavicmyths/entity/boss/end/academy/**'
+      - 'src/main/resources/assets/slavicmyths/academy/magister_rig.json'
+      - 'src/main/resources/assets/slavicmyths/textures/entity/academy/magister*.png'
+      - 'tools/boss-audit/visual/BossAuditVisual.java'
+      - '.github/workflows/academy-magister-visual.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: academy-magister-visual-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    if: github.ref == 'refs/heads/feature/academy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - name: Install isolated software display
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri mesa-utils libopenal1
+      - name: Build production and native visual fixture
+        run: chmod +x gradlew && ./gradlew --no-daemon -I tools/boss-audit-visual.gradle clean build compileBossAuditVisualJava --console=plain
+      - name: Capture actual Magister phases, all casts and death from packaged game client
+        run: xvfb-run -a -s '-screen 0 1280x800x24' timeout 30m ./gradlew --no-daemon -I tools/boss-audit-visual.gradle runBossAuditVisual -PbossAuditIds=academy_magister --console=plain
+      - name: Verify native frame receipt
+        run: python tools/academy-qa/verify_magister_frames.py
+      - name: Preserve visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: academy-magister-native-visual
+          path: |
+            build/boss-audit-visual/
+            work/boss-audit/hosted-client/logs/
+          retention-days: 14
+          if-no-files-found: warn

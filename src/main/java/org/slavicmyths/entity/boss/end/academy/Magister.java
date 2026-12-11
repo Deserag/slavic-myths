@@ -57,7 +57,7 @@ public final class Magister extends PathfinderMob {
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);}
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;if(arena==null)arena=blockPosition();
-        int next=MagisterSkill.phase(getHealth(),getMaxHealth());if(next!=phase()){entityData.set(PHASE,next);combat.cancel();rest=30;playSound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE,1.3F,.7F);}
+        int next=MagisterSkill.phase(getHealth(),getMaxHealth());if(next!=phase()){entityData.set(PHASE,next);combat.cancel();rest=30;getNavigation().stop();setDeltaMovement(Vec3.ZERO);setNoGravity(next==3);w.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,getX(),getY()+1.9,getZ(),80,.8,1.3,.8,.2);playSound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE,1.3F,.7F);}
         Player target=null;if(provoker!=null&&w.getDifficulty()!=Difficulty.PEACEFUL){double best=Double.MAX_VALUE;for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){best=distanceToSqr(p);target=p;}}
         setTarget(target);entityData.set(ACTIVE,target!=null);refreshBar();Vec3 home=Vec3.atBottomCenterOf(arena());
         if(target==null){combat.cancel();getNavigation().stop();setNoGravity(false);return;}

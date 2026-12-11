@@ -21,12 +21,16 @@ public final class MagisterEncounter {
     private static BlockPos center(ManualStructureRecords.Entry e){return e.arrival().offset(0,50,-39);}
     private static Ledger ledger(ServerLevel w){return w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Ledger::new,(tag,lookup)->Ledger.load(tag),null),"slavicmyths_academy_magister");}
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent e){
-        if(e.isCanceled()||!(e.getEntity() instanceof Magister b)||!(b.level() instanceof ServerLevel w)||!(e.getSource().getEntity() instanceof ServerPlayer player)||!b.eligible(player))return;
+        if(e.isCanceled()||!(e.getEntity() instanceof Magister b)||!(b.level() instanceof ServerLevel w))return;
         var ledger=ledger(w);for(var site:ManualStructureRecords.get(w).entries()){
             if(!academy(site)||!center(site).equals(b.arena()))continue;String key=site.id().toString();
             // Legacy residents had only the old Spawned flag; never credit unbound command/egg bosses on a new site.
             if(b.siteId()!=null?!site.id().equals(b.siteId())||!ledger.residents.hasUUID(key)||!ledger.residents.getUUID(key).equals(b.getUUID()):!ledger.spawned.getBoolean(key)||ledger.residents.hasUUID(key))continue;
-            var progress=AcademyProgress.get(w);if(progress.record(site.id(),AcademyProgress.Seal.MAGISTER)){
+            var progress=AcademyProgress.get(w);
+            if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!b.eligible(player)){
+                if(!progress.has(site.id(),AcademyProgress.Seal.MAGISTER)){ledger.spawned.remove(key);ledger.residents.remove(key);ledger.setDirty();}return;
+            }
+            if(progress.record(site.id(),AcademyProgress.Seal.MAGISTER)){
                 ledger.residents.putUUID(key,b.getUUID());ledger.setDirty();
                 for(var p:w.players())if(b.eligible(p))p.displayClientMessage(Component.translatable("slavicmyths.academy.seal.magister",progress.count(site.id())),false);
             }return;
