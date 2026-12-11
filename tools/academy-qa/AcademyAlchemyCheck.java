@@ -63,7 +63,7 @@ public final class AcademyAlchemyCheck {
             for(int side:new int[]{-1,1})for(int f=0;f<=1;f++){
                 int y=h+f*10+1;
                 reached(seen,side*66,y,c,"greenhouse floor");
-                reached(seen,side*85,y,c+18,"greenhouse perimeter");
+                reached(seen,side*84,y,c+18,"greenhouse perimeter");
                 int count=0;
                 for(int a=49;a<=86;a++)for(int q=-27;q<=27;q++){
                     int x=side*a,z=c+q;
