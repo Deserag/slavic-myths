@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SCP",
+    "AMN",
+    "PCZ"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:cursed_steel"
+    },
+    "C": {
+      "item": "slavicmyths:spectral_chain_link"
+    },
+    "P": {
+      "item": "slavicmyths:spectral_pearl"
+    },
+    "A": {
+      "item": "slavicmyths:captain_soul"
+    },
+    "M": {
+      "item": "slavicmyths:captain_seal"
+    },
+    "N": {
+      "item": "slavicmyths:navigator_soul"
+    },
+    "Z": {
+      "item": "slavicmyths:navigator_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:fallen_oath",
+    "count": 1
+  }
+}

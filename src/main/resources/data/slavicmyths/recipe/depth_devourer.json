@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LCP",
+    "AKT",
+    "SFS"
+  ],
+  "key": {
+    "L": {
+      "item": "slavicmyths:deep_sea_serpent_scale"
+    },
+    "C": {
+      "item": "slavicmyths:mor_abyss_core"
+    },
+    "P": {
+      "item": "slavicmyths:zhelva_shell_plate"
+    },
+    "A": {
+      "item": "slavicmyths:depth_pressure_crystal"
+    },
+    "K": {
+      "item": "slavicmyths:mor_scale"
+    },
+    "T": {
+      "item": "slavicmyths:tsar_pike_fang"
+    },
+    "S": {
+      "item": "slavicmyths:cursed_steel"
+    },
+    "F": {
+      "item": "slavicmyths:infected_prismarine"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:depth_devourer",
+    "count": 1
+  }
+}

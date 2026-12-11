@@ -52,6 +52,7 @@ final class RuneEquipmentPolicy {
     public static boolean armor(ItemStack s){return s.getItem() instanceof ArmorItem a&&a.getType()!=ArmorItem.Type.BODY;}
 
     public static String category(ItemStack s){
+  var seaRelic=org.slavicmyths.content.weapons.marine.SeaRelicWeapons.spec(s);if(seaRelic!=null)return seaRelic.category;
   if(s.is(org.slavicmyths.content.weapons.marine.MarineWeapons.ANCHOR.get()))return "heavy";
   if(s.is(org.slavicmyths.content.weapons.marine.MarineWeapons.STAFF.get()))return "staff";
   // Armor stores runes, but is never classified as a combat weapon.
@@ -73,7 +74,7 @@ final class RuneEquipmentPolicy {
   Item i=s.getItem();if(i instanceof BowItem||i instanceof CrossbowItem)return "bow";if(i instanceof ShieldItem)return "shield";if(i instanceof AxeItem||i instanceof net.minecraft.world.item.MaceItem||i instanceof org.slavicmyths.combat.MaceItem)return "heavy";if(i instanceof TridentItem)return "spear";if(i instanceof SwordItem)return "sword";return "";
  }
 
-    public static int capacity(ItemStack s){if(org.slavicmyths.content.weapons.marine.MarineWeaponRules.weapon(s))return 3;
+    public static int capacity(ItemStack s){var seaRelic=org.slavicmyths.content.weapons.marine.SeaRelicWeapons.spec(s);if(seaRelic!=null)return seaRelic.sockets;if(org.slavicmyths.content.weapons.marine.MarineWeaponRules.weapon(s))return 3;
   if(s.is(org.slavicmyths.ninemor.NineMorContent.SPEAR.get())||s.is(org.slavicmyths.ninemor.NineMorContent.AXE.get())||s.is(org.slavicmyths.ninemor.NineMorContent.SHIELD.get()))return 4;
   if(s.getItem() instanceof org.slavicmyths.posad.boss.ShackledSickleItem)return 3;
   if(s.getItem() instanceof org.slavicmyths.sisters.BossRewardWeapons.Weapon||s.getItem() instanceof org.slavicmyths.sisters.GneteyaGreatHammer)return 3;

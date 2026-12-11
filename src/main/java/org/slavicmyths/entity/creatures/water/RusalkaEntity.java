@@ -20,7 +20,7 @@ import org.slavicmyths.entity.ai.AttackTimeline;
 import org.slavicmyths.progression.Knowledge;
 
 /** Existing identity/rewards/charm, dedicated synchronized visual actions and bounded water movement. */
-public final class RusalkaEntity extends WaterSpirit {
+public class RusalkaEntity extends WaterSpirit {
  private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(RusalkaEntity.class,EntityDataSerializers.INT);
  private static final EntityDataAccessor<Integer> ACTION_CLOCK=SynchedEntityData.defineId(RusalkaEntity.class,EntityDataSerializers.INT);
  private final RusalkaEncounter encounter=new RusalkaEncounter();

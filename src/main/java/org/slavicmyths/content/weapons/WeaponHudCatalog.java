@@ -89,6 +89,7 @@ public final class WeaponHudCatalog {
                 MarineWeaponSpec.TRIDENT, MarineWeaponSpec.HARPOON, MarineWeaponSpec.SHIELD)) {
             add(result, definition.id, MarineWeaponHud.slots(definition));
         }
+        for(var spec:org.slavicmyths.content.weapons.marine.SeaRelicSpec.values())add(result,spec.id,org.slavicmyths.content.weapons.marine.SeaRelicAbility.hud(spec));
         add(result, NativeWeaponSpec.MOROZKO_STAFF.id(), List.of(slot("morozko_staff_bolt", "L", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_BOLT),
                 slot("morozko_staff_stream", "R", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_STREAM),
                 slot("morozko_staff_icicles", "S+L", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_ICICLE),

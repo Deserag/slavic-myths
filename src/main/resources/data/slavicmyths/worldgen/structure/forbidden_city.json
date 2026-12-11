@@ -1,0 +1,7 @@
+{
+  "type": "slavicmyths:forbidden_city",
+  "biomes": "#minecraft:is_deep_ocean",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

@@ -21,8 +21,8 @@ import org.slavicmyths.combat.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class TugarinPairClient {
     public static final net.minecraft.client.resources.model.ModelResourceLocation HELD=net.minecraft.client.resources.model.ModelResourceLocation.standalone(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","item/tugarin_sword_held"));
-    private static final String[] PAIRS={"tugarin_sword","ice_captain_axes","snow_wanderer_hammers","silence_blades","northern_beast_claws","lomeya_hammer","four_winds_fists","scorpion_double_sting"};
-    private static final String[] DESERT_HELD={"desert_sword","desert_axe","desert_mace","desert_halberd","desert_scythe","stinger_dagger","sand_sling","desert_glass_blade","dune_mace","buried_hammer","hala_solar_staff","colony_scepter","lamya_weapon","quicksand_whip"};
+    private static final String[] PAIRS={"tugarin_sword","ice_captain_axes","snow_wanderer_hammers","silence_blades","northern_beast_claws","lomeya_hammer","four_winds_fists","scorpion_double_sting","fallen_oath"};
+    private static final String[] DESERT_HELD={"desert_sword","desert_axe","desert_mace","desert_halberd","desert_scythe","stinger_dagger","sand_sling","desert_glass_blade","dune_mace","buried_hammer","hala_solar_staff","colony_scepter","lamya_weapon","quicksand_whip","depth_devourer"};
     private static java.util.stream.Stream<String> heldIds(){return java.util.stream.Stream.concat(java.util.Arrays.stream(PAIRS),java.util.Arrays.stream(DESERT_HELD));}
     private static net.minecraft.client.resources.model.ModelResourceLocation heldModel(String id){
         return net.minecraft.client.resources.model.ModelResourceLocation.standalone(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+"_held"));

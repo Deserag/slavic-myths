@@ -45,6 +45,7 @@ public final class WeaponDefinitionCatalog {
         add(sorted,org.slavicmyths.content.weapons.nether.NetherWeaponSpec.values());
         add(sorted,org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.values());
         add(sorted,org.slavicmyths.content.weapons.marine.MarineWeaponSpec.values());
+        add(sorted,org.slavicmyths.content.weapons.marine.SeaRelicSpec.values());
         add(sorted,NativeWeaponSpec.values());
         long unclassified=sorted.values().stream().filter(entry->entry.definition()==null && entry.role()==Role.WEAPON).count();
         if(unclassified!=0)throw new IllegalStateException("Unclassified weapon entries: "+unclassified);

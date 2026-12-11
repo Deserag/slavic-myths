@@ -84,6 +84,7 @@ public final class SlavicMyths {
         org.slavicmyths.world.dimensions.end.LighthouseBlocks.init();
         org.slavicmyths.world.structures.koschei.KoscheiCastleBlocks.init();
         org.slavicmyths.world.dimensions.end.GreatLighthouseStructure.init();
+        org.slavicmyths.world.structures.forbiddencity.ForbiddenCityStructure.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.init();
         org.slavicmyths.world.dimensions.end.StarObservatoryStructure.init();
         org.slavicmyths.world.dimensions.end.SirinPalaceStructure.init();
@@ -198,6 +199,7 @@ public final class SlavicMyths {
         org.slavicmyths.dozhinnik.DozhinnikContent.init();
         org.slavicmyths.marine.PharaohkaContent.init(bus);
         org.slavicmyths.marine.cursedship.crew.CursedCrewContent.init(bus);
+        org.slavicmyths.marine.forbiddencity.MorCityContent.init(bus);
         org.slavicmyths.marine.cursedship.boss.HelmsmenContent.init(bus);
         org.slavicmyths.marine.TsarPikeContent.init(bus);
         org.slavicmyths.marine.DeepSeaSerpentContent.init(bus);
@@ -211,6 +213,8 @@ public final class SlavicMyths {
         org.slavicmyths.content.weapons.marine.PharaohkaTrident.init();
         org.slavicmyths.content.weapons.marine.ZhelvaShield.init();
         org.slavicmyths.content.weapons.marine.MarineWeapons.init();
+        org.slavicmyths.content.weapons.marine.SeaRelicWeapons.init();
+        org.slavicmyths.content.weapons.marine.SeaRelicMaterials.init();
         org.slavicmyths.content.accessories.marine.MarineAccessories.init();
         org.slavicmyths.marine.MarineArtifacts.init();
         org.slavicmyths.viy.ViyContent.init(bus);

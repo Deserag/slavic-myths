@@ -13,13 +13,16 @@ public final class RusalkaModel extends EntityModel<RusalkaEntity> {
  public static final int WIDTH=128,HEIGHT=64;
  private final FolkModelGeometry geometry=new FolkModelGeometry();
  public final Map<String,ModelPart> parts=new LinkedHashMap<>();
- private static final class Blend {int action=-1;float changedAt;final float[] last=new float[31*6],from=new float[31*6];}
+ private static final class Blend {int action=-1;float changedAt;final float[] last,from;Blend(int count){last=new float[count*6];from=new float[count*6];}}
  private final Map<UUID,Blend> blends=new LinkedHashMap<>(64,.75F,true);
  private ModelPart add(String name,String parent,int u,int v,float px,float py,float pz,float x,float y,float z,float w,float h,float d){
   ModelPart part=geometry.part(WIDTH,HEIGHT,u,v);geometry.box(part,x,y,z,w,h,d);part.setPos(px,py,pz);part.setInitialPose(PartPose.offset(px,py,pz));
   parts.put(name,part);if(parent!=null)geometry.attach(parts.get(parent),part);return part;
  }
- public RusalkaModel(){
+ private final boolean mor;
+ public RusalkaModel(){this(false);}
+ public RusalkaModel(boolean mor){
+  this.mor=mor;
   add("body",null,32,0,0,0,0,-2.8F,0,-2,5.6F,11,4);
   geometry.box(parts.get("body"),32,0,-3.5F,0,-2,7,3,4);
   geometry.box(parts.get("body"),32,0,-3.2F,3,-2.15F,6.4F,3,4.3F);
@@ -65,6 +68,18 @@ public final class RusalkaModel extends EntityModel<RusalkaEntity> {
   add("skirtSideR","body",72,45,-3.6F,10,0,-.5F,0,-2.4F,1,10,4.8F);
   add("hemL","skirtFrontL",48,45,0,9,0,-1.9F,0,-.4F,2.8F,1,1);
   add("hemR","skirtBackR",48,45,0,9,0,-.8F,0,-.6F,2.7F,1,1);
+  if(mor){
+   add("tail","body",84,29,0,10.5F,0,-2.5F,0,-2,5,5,4);
+   add("tailMid","tail",84,41,0,5,0,-2,0,-1.5F,4,4,3);
+   add("tailTip","tailMid",84,51,0,4,0,-1.5F,0,-1,3,3,2);
+   add("finL","tailTip",99,41,.65F,2.5F,0,0,0,-.5F,5,3,1);
+   add("finR","tailTip",99,49,-.65F,2.5F,0,-5,0,-.5F,5,3,1);
+   add("coralL","head",104,18,2.8F,-8,0,-.65F,-2,0,1.3F,2,1.3F);
+   add("coralR","head",104,18,-2.8F,-8,0,-.65F,-2.6F,0,1.3F,2.6F,1.3F);
+   add("coralC","head",104,18,0,-8,1,-.65F,-3.3F,0,1.3F,3.3F,1.3F);
+   add("shellL","body",104,18,3,-.15F,-1.8F,-.5F,0,-.4F,1.4F,1.5F,1);
+   add("shellR","body",104,18,-3,-.15F,-1.8F,-.9F,0,-.4F,1.4F,1.5F,1);
+  }
  }
  private ModelPart p(String name){return parts.get(name);}
  private static float sin(float v){return (float)Math.sin(v);}
@@ -98,13 +113,22 @@ public final class RusalkaModel extends EntityModel<RusalkaEntity> {
   p("skirtFrontL").zRot=-.025F;p("skirtFrontR").zRot=.025F;p("skirtBackL").zRot=-.025F;p("skirtBackR").zRot=.025F;
   p("skirtSideL").zRot=-.025F;p("skirtSideR").zRot=.025F;
   if(water||action==RusalkaActions.DIVE)p("head").xRot-=p("body").xRot*.8F;
+  if(mor){
+   float swim=water?1:.45F;
+   p("tail").xRot=sin(age*.15F)*.20F*swim;
+   p("tailMid").xRot=sin(age*.15F-.7F)*.30F*swim;
+   p("tailTip").xRot=sin(age*.15F-1.4F)*.40F*swim;
+   p("finL").zRot=-.45F+sin(age*.16F)*.12F;
+   p("finR").zRot=.45F-sin(age*.16F)*.12F;
+   p("coralL").zRot=.35F;p("coralR").zRot=-.35F;
+  }
   if(hurt>0){p("body").zRot+=sin(hurt*.6F)*.14F;p("head").xRot+=.15F;}
   if(death>0){float w=ease(death/20);p("body").zRot=.5F*w;p("body").y+=5*w;p("head").xRot=.4F*w;p("armL").xRot=.3F*w;p("armR").xRot=.3F*w;}
  }
  /** Per-entity, bounded transition memory: a shared renderer must never reuse another singer's pose. */
  public void animate(UUID id,int action,float time,float walk,float amount,float age,float yaw,float pitch,boolean water,float hurt,float death){
   Blend state=blends.get(id);
-  if(state==null){if(blends.size()>=64)blends.remove(blends.keySet().iterator().next());state=new Blend();blends.put(id,state);}
+  if(state==null){if(blends.size()>=64)blends.remove(blends.keySet().iterator().next());state=new Blend(parts.size());blends.put(id,state);}
   boolean first=state.action==-1;
   if(state.action!=action){System.arraycopy(state.last,0,state.from,0,state.last.length);state.changedAt=first?age-5:age;}
   sample(action,time,walk,amount,age,yaw,pitch,water,hurt,death);
@@ -122,6 +146,13 @@ public final class RusalkaModel extends EntityModel<RusalkaEntity> {
  }
  @Override public void setupAnim(RusalkaEntity e,float walk,float amount,float age,float yaw,float pitch){
   animate(e.getUUID(),e.visualAction(),e.actionTime(age),walk,amount,age,yaw,pitch,e.isInWater(),e.hurtTime,e.deathTime);
+  if(mor&&e instanceof org.slavicmyths.entity.creatures.water.MorRusalkaEntity infected){
+   int variant=infected.morph().ordinal();boolean tailed=variant>0;
+   p("tail").visible=tailed;
+   for(String n:List.of("legL","legR","skirtFrontL","skirtFrontR","skirtBackL","skirtBackR","skirtSideL","skirtSideR"))p(n).visible=!tailed;
+   for(String n:List.of("coralL","coralR","shellL","shellR"))p(n).visible=tailed;
+   p("coralC").visible=variant==2;
+  }
  }
  @Override public void renderToBuffer(PoseStack pose,VertexConsumer vertex,int light,int overlay,int color){p("body").render(pose,vertex,light,overlay,color);}
 }
