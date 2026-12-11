@@ -69,6 +69,12 @@ public final class AcademyMainPlanCheck {
                 }
             }
             require(reachable(reached,0,51,8),"upper hall inaccessible");
+            require(reachable(reached,0,51,16),"magister arena arrival inaccessible");
+            for(int y=51;y<=54;y++)require(p.material(0,y,16)==null,"magister spawn obstructed");
+            for(int z:new int[]{-4,28})for(int side:new int[]{-1,1}){
+                require(p.material(side*10,51,z)==MECH_ACTIVATOR&&p.material(side*11,51,z)==MECH_CONDUIT&&p.material(side*12,51,z)==MECH_ENERGY_CORE,"magister school circuit");
+                require(reachable(reached,side*9,51,z),"magister ward inaccessible");
+            }
             for(int s:new int[]{-1,1})for(int h:new int[]{-1,1})for(int bay=0;bay<2;bay++){
                 int x=s*(31+15*bay),z=h*8;
                 require(reachable(reached,x,51,z),"inaccessible attic "+x+" "+z);

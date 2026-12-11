@@ -25,7 +25,7 @@ public final class MagisterProjection extends PathfinderMob {
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Magister b)||!b.isAlive()||b.getTarget()==null){discard();return;}
         if(!(b.getTarget() instanceof Player p)||!b.eligible(p)){discard();return;}
         double angle=slot*Math.PI*2/(echo()?3:6)+tickCount*.025;
-        Vec3 center=b.position().add(0,echo()?.1:2.7,0),desired=center.add(Math.cos(angle)*(echo()?4.5:3.1),echo()?0:Math.sin(angle*2)*.7,Math.sin(angle)*(echo()?4.5:3.1));
+        Vec3 center=(echo()?b.position():p.position().lerp(b.position(),.45)).add(0,echo()?.1:2.7,0),desired=center.add(Math.cos(angle)*(echo()?4.5:3.1),echo()?0:Math.sin(angle*2)*.7,Math.sin(angle)*(echo()?4.5:3.1));
         Vec3 step=desired.subtract(position()).scale(.12);if(step.length()>.24)step=step.normalize().scale(.24);
         if(w.hasChunkAt(BlockPos.containing(position().add(step)))&&w.noCollision(this,getBoundingBox().move(step)))setDeltaMovement(step);else setDeltaMovement(Vec3.ZERO);
         Vec3 d=p.position().subtract(position());setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=getYRot();

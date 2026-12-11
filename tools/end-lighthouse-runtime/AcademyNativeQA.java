@@ -194,4 +194,22 @@ public final class AcademyNativeQA {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyMagisterAndVoidBlight(GameTestHelper t){
+        var w=t.getLevel();
+        var boss=org.slavicmyths.entity.boss.end.academy.MagisterContent.TYPE.get().create(w);
+        check(boss!=null&&boss.getMaxHealth()==2400F&&boss.getHealth()==2400F,"magister native HP");
+        var plague=org.slavicmyths.registry.ModEffects.VOID_BLIGHT;
+        var ordinary=org.slavicmyths.registry.ModEffects.MOROVA_PLAGUE;
+        check(!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(plague,400,4))&&!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(ordinary,400,2)),"boss disease immunity");
+        var pig=net.minecraft.world.entity.EntityType.PIG.create(w);check(pig!=null,"target entity");
+        pig.addEffect(new net.minecraft.world.effect.MobEffectInstance(ordinary,400,2));
+        for(int i=0;i<7;i++)org.slavicmyths.entity.boss.end.academy.VoidBlight.infect(pig);
+        check(!pig.hasEffect(ordinary)&&pig.getEffect(plague)!=null&&pig.getEffect(plague).getAmplifier()==4,"void blight replaces Mor and caps at V");
+        pig.setHealth(2);pig.heal(4);check(Math.abs(pig.getHealth()-4)<.001,"void blight healing reduction");
+        check(org.slavicmyths.entity.boss.end.academy.MagisterSkill.phase(1561,2400)==1&&org.slavicmyths.entity.boss.end.academy.MagisterSkill.phase(1560,2400)==2&&org.slavicmyths.entity.boss.end.academy.MagisterSkill.phase(720,2400)==3,"phase boundaries");
+        check(org.slavicmyths.entity.boss.end.academy.MagisterContent.BOOK.get().create(w)!=null&&org.slavicmyths.entity.boss.end.academy.MagisterContent.ECHO.get().create(w)!=null,"projection registrations");
+        t.succeed();
+    }
+
 }

@@ -13,10 +13,11 @@ final class MagisterCombat {
     private static final DustParticleOptions WARN=new DustParticleOptions(new Vector3f(1,.55F,.12F),1.2F),VOID=new DustParticleOptions(new Vector3f(.8F,.12F,.9F),1.4F);
     private final Magister b;private final EnumMap<MagisterSkill,Long> cooldown=new EnumMap<>(MagisterSkill.class);
     private MagisterSkill skill=MagisterSkill.NONE,last=MagisterSkill.NONE;private int tick,delay=12;private Vec3 mark,aim;private final long[] wardUntil=new long[4];
+    private Vec3 hazard;private long hazardUntil,hazardStart;
     private final List<Bolt> bolts=new ArrayList<>();private record Bolt(Vec3 pos,Vec3 velocity,int life,UUID target){}
     MagisterCombat(Magister b){this.b=b;}
     boolean casting(){return skill!=MagisterSkill.NONE;}
-    void cancel(){skill=MagisterSkill.NONE;b.publish(skill,0);delay=12;bolts.clear();}
+    void cancel(){skill=MagisterSkill.NONE;b.publish(skill,0);delay=12;bolts.clear();hazard=null;}
     private Vec3 origin(){return b.position().add(0,2.4,0);}
     private List<Player> players(ServerLevel w){return w.players().stream().filter(b::eligible).map(p->(Player)p).toList();}
     private Vec3 clip(ServerLevel w,Vec3 a,Vec3 z){Vec3 d=z.subtract(a);int n=Math.max(1,(int)Math.ceil(d.length()/2));for(int i=0;i<=n;i++)if(!w.hasChunkAt(BlockPos.containing(a.add(d.scale(i/(double)n)))))return a.add(d.scale(Math.max(0,i-1)/(double)n));return w.clip(new ClipContext(a,z,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,b)).getLocation();}
@@ -48,6 +49,7 @@ final class MagisterCombat {
     private Vec3 direction(Vec3 a,Vec3 z,double reach){Vec3 d=z.subtract(a);return a.add(d.normalize().scale(reach));}
     void tick(ServerLevel w,Player p){
         advanceBolts(w);
+        if(hazard!=null){long now=w.getGameTime();if(now>=hazardUntil)hazard=null;else if((now-hazardStart)%20==0)area(w,hazard,5+Math.min(3,(now-hazardStart)/80),4,true);}
         if(!casting()){
             if(--delay>0)return;var pool=new ArrayList<MagisterSkill>();double dist=Math.sqrt(b.distanceToSqr(p));
             for(var s:MagisterSkill.values())if(s!=MagisterSkill.NONE&&s.phase<=b.phase()&&w.getGameTime()>=cooldown.getOrDefault(s,0L)&&(s!=MagisterSkill.TENDRILS||dist<9)){
@@ -64,12 +66,12 @@ final class MagisterCombat {
             case SCHOOL -> {if(a==0){b.schoolNext();area(w,o,6,16,false);}}
             case TENDRILS -> {if(a==0){Vec3 dir=aim.subtract(o).normalize();for(Player t:players(w)){Vec3 d=target(t).subtract(o);if(d.length()<8&&d.normalize().dot(dir)>.15&&visible(w,o,t)){hit(t,32,true);t.push(dir.x*.5,.2,dir.z*.5);}}ring(w,b.position(),8,VOID);}}
             case REFLECTIONS -> {if(a==0)MagisterProjection.summon(w,b,true);}
-            case CORRUPTION -> {if(a%20==0&&a<300)area(w,mark,5+Math.min(3,a/80),4,true);}
+            case CORRUPTION -> {if(a==0){hazard=mark;hazardStart=w.getGameTime();hazardUntil=hazardStart+300;area(w,hazard,5,4,true);}}
             case RIFT -> {if(a<16)for(Player t:players(w)){Vec3 d=mark.subtract(t.position());if(d.length()<12&&visible(w,mark.add(0,1,0),t)){Vec3 step=d.normalize().scale(.12);t.push(step.x,step.y*.3,step.z);t.hurtMarked=true;}}if(a==16)area(w,mark,12,40,true);}
             case BEAM -> {if(a%10==0&&a<60)ray(w,o,direction(o,target(p),40),10,1.1,true);}
             case HALO -> {if(a%6==0&&a<48){double q=a*Math.PI/24;Vec3 from=o.add(Math.cos(q)*2,2,Math.sin(q)*2);ray(w,from,direction(from,target(p),35),18,.8,true);}}
             case REWRITE -> {if(a==0)for(Player t:players(w))if(t.distanceToSqr(b)<24*24)t.getPersistentData().putLong("AcademyRewriteUntil",org.slavicmyths.rpg.classes.ClassState.now(t)+160);if(a%20==0&&a<80){area(w,mark.add(Math.cos(a)*3,0,Math.sin(a)*3),5,24,true);for(Player t:players(w))if(t.distanceToSqr(b)<24*24)t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,40,1));}}
-            case LECTURE -> {if(a%15==0&&a<60){Vec3 safe=Vec3.atBottomCenterOf(b.arena()).add((a%30==0?1:-1)*10,0,0);ring(w,safe,4,WARN);for(Player t:players(w))if(t.position().distanceToSqr(safe)>16&&visible(w,o,t))hit(t,45,true);}}
+            case LECTURE -> {if(a>=0&&a<45&&a%5==0)ring(w,Vec3.atBottomCenterOf(b.arena()).add(((a/15+1)%2==0?1:-1)*10,0,0),4,WARN);if(a%15==0&&a<60){Vec3 safe=Vec3.atBottomCenterOf(b.arena()).add((a%30==0?1:-1)*10,0,0);ring(w,safe,4,WARN);for(Player t:players(w))if(t.position().distanceToSqr(safe)>16&&visible(w,o,t))hit(t,45,true);}}
             default -> {}
         }
         if(tick>=skill.duration){skill=MagisterSkill.NONE;b.publish(skill,0);delay=b.phase()==3?9:15;}

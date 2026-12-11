@@ -8,5 +8,5 @@ public final class MagisterProjectionRenderer extends EntityRenderer<MagisterPro
     private final MagisterRenderer geometry;
     public MagisterProjectionRenderer(EntityRendererProvider.Context c){super(c);geometry=new MagisterRenderer(c);shadowRadius=.2F;}
     @Override public void render(MagisterProjection e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){if(!e.isInvisible())geometry.projection(e,partial,pose,buffers,light);super.render(e,yaw,partial,pose,buffers,light);}
-    @Override public ResourceLocation getTextureLocation(MagisterProjection e){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/academy/magister_white.png");}
+    @Override public ResourceLocation getTextureLocation(MagisterProjection e){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/academy/magister_materials.png");}
 }
