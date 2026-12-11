@@ -8,6 +8,9 @@ import net.minecraft.world.item.*;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.slavicmyths.registry.ModItems;
 import org.slavicmyths.combat.MaceItem;
+import org.slavicmyths.combat.WeaponInputHandler;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 
 /** Eight real registered items. Ability and survival reward admission are staged separately. */
 public final class SeaRelicWeapons {
@@ -16,12 +19,15 @@ public final class SeaRelicWeapons {
  public static void init(){}
  public static Item item(SeaRelicSpec spec){return ITEMS.get(spec).get();}
  public static SeaRelicSpec spec(ItemStack stack){return stack.getItem() instanceof Relic relic?relic.spec:null;}
- public static final class Relic extends Item {
+ public static final class Relic extends Item implements WeaponInputHandler {
   public final SeaRelicSpec spec;
   private Relic(SeaRelicSpec spec){
    super(new Properties().durability(spec.durability).rarity(Rarity.EPIC).attributes(MaceItem.attributes(spec.damage,spec.speed)));
    this.spec=spec;
   }
+  @Override public boolean intercepts(Action action){return SeaRelicAbility.find(spec,action)!=null;}
+  @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action action){SeaRelicSkills.cast(p,held,spec,action);}
+  @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<Component> lines,TooltipFlag f){super.appendHoverText(s,c,lines,f);for(var a:SeaRelicAbility.forWeapon(spec))lines.add(Component.literal(a.action.spec().tooltipLabel+" — ").append(Component.translatable(a.translation())).append(": ").append(Component.translatable(a.translation()+".desc")).withStyle(net.minecraft.ChatFormatting.AQUA));}
   @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
    if(!attacker.level().isClientSide)stack.hurtAndBreak(1,attacker,EquipmentSlot.MAINHAND);
    return true;
