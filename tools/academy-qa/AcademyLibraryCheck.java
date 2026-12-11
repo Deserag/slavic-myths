@@ -76,6 +76,21 @@ public final class AcademyLibraryCheck {
                 require(p.material(c+s*15,h+f*10+1,0)==FENCE,"gallery guard");
                 require(p.material(c,h+f*10,8)==null,"rotunda closed by floor");
             }
+            for(int flight=0;flight<5;flight++)for(int s:new int[]{-1,1}){
+                int floor=h+flight*10,lo=flight%2==0?37:43,hi=lo+2;
+                int landing=flight%2==0?4:-5;
+                reached(seen,c+s*(lo+1),floor+1,landing,"library stair landing "+flight+" "+s);
+                for(int offset=1;offset<=3;offset++){
+                    int z=landing+(flight%2==0?-offset:offset);
+                    for(int side:new int[]{lo-1,hi+1}){
+                        int x=c+s*side;
+                        require(ground(at(vox,x,floor,z)),"unsupported stairwell guard");
+                        require(at(vox,x,floor+1,z)==FENCE,"unguarded side of library stairwell");
+                    }
+                }
+                int end=landing+(flight%2==0?-4:4);
+                for(int a=lo;a<=hi;a++)require(at(vox,c+s*a,floor+1,end)==FENCE,"unguarded end of library stairwell");
+            }
             require(p.material(c+36,h+21,-16)==LIBRARY_ATLAS,"missing cartography table");
             require(p.material(c-33,h-9,-30)==LIBRARY_CASE,"missing manuscript display");
             require(p.material(c,h+10,0)==ARCANE_CORE,"broken suspended core");
