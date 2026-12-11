@@ -9600,5 +9600,6 @@
   "entity.slavicmyths.academy_magister.phase.2": "Распространение Мора",
   "entity.slavicmyths.academy_magister.phase.3": "Аватар искажённого знания",
   "entity.slavicmyths.academy_magister_folio": "Оживший фолиант",
-  "entity.slavicmyths.academy_magister_echo": "Искажённое отражение"
+  "entity.slavicmyths.academy_magister_echo": "Искажённое отражение",
+  "slavicmyths.academy.seal.magister": "Печать Верховного магистра активирована. Печати академии: %s/6"
 }

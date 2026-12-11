@@ -54,7 +54,7 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
         float impact=skill==MagisterSkill.NONE?.5F:skill.windup/(float)skill.duration;
         float attack=skill==MagisterSkill.NONE?0:t<impact?smooth(t/impact):1-smooth((t-impact)/(1-impact));
         float strike=skill==MagisterSkill.NONE?0:t<impact*.72F?0:t<impact?smooth((t-impact*.72F)/(impact*.28F)):1-smooth((t-impact)/Math.max(.05F,1-impact));
-        float swing=skill==MagisterSkill.NONE?0:t<impact*.72F?Mth.lerp(smooth(t/(impact*.72F)),0,-112):t<impact?Mth.lerp(smooth((t-impact*.72F)/(impact*.28F)),-112,82):Mth.lerp(smooth((t-impact)/(1-impact)),82,0);
+        
         boolean physical=skill==MagisterSkill.TENDRILS||skill==MagisterSkill.TRAP||skill==MagisterSkill.LECTURE||skill==MagisterSkill.RIFT;
         float death=Mth.clamp((e.deathTime+partial)/20F,0,1);
         for(int i=0;i<nodes.size();i++){
@@ -63,9 +63,9 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
                 case "root" -> {dy=e.phase()==3?Mth.sin(age*.11F)*1.3F:Math.abs(Mth.sin(walk*.6F))*speed*.5F;z=death*72;dy-=death*5;}
                 case "body" -> {x=physical?-22*attack+42*strike:-7*attack;y=physical?-24*attack+49*strike:9*attack;z=-7*attack+11*strike;dz=physical?3*strike:0;}
                 case "head" -> {x=physical?-12*attack+9*strike:-6*attack;y=-7*attack;}
-                case "armR" -> {x=skill==MagisterSkill.NONE?Mth.sin(walk*.6F)*12*speed:physical?swing:-65*attack;z=physical?-23*attack+24*strike:-12*attack;if(skill==MagisterSkill.BOLTS)x=-45*attack-35*strike;if(skill==MagisterSkill.SCHOOL){x=-130*attack;z=-30*attack;}if(skill==MagisterSkill.BEAM)x=-95*attack;if(skill==MagisterSkill.BOOKS||skill==MagisterSkill.REFLECTIONS){x=-45*attack;z=-58*attack;}if(skill==MagisterSkill.HALO){x=-75*attack;z=-40*attack;}}
+                case "armR" -> {x=skill==MagisterSkill.NONE?Mth.sin(walk*.6F)*12*speed:physical?-120*attack+65*strike:-65*attack;z=physical?-23*attack+24*strike:-12*attack;if(skill==MagisterSkill.BOLTS)x=-45*attack-35*strike;if(skill==MagisterSkill.SCHOOL){x=-130*attack;z=-30*attack;}if(skill==MagisterSkill.BEAM)x=-95*attack;if(skill==MagisterSkill.BOOKS||skill==MagisterSkill.REFLECTIONS){x=-45*attack;z=-58*attack;}if(skill==MagisterSkill.HALO){x=-75*attack;z=-40*attack;}}
                 case "armL" -> {x=skill==MagisterSkill.NONE?-Mth.sin(walk*.6F)*17*speed:physical?-56*attack+35*strike:-77*attack;z=18*attack+10*strike;if(skill==MagisterSkill.BOOKS||skill==MagisterSkill.REFLECTIONS||skill==MagisterSkill.HALO)z=58*attack;if(skill==MagisterSkill.BEAM){x=-92*attack;z=7*attack;}if(skill==MagisterSkill.REWRITE){x=-42*attack;z=55*attack;}}
-                case "handR" -> {x=physical?-18*attack+15*strike:0;}
+                case "handR" -> {x=physical?85*attack+65*strike:0;}
                 case "legR" -> {x=Mth.sin(walk*.6F)*24*speed-15*strike;z=-8*attack;}
                 case "legL" -> {x=-Mth.sin(walk*.6F)*24*speed+15*strike;z=8*attack;}
                 case "halo" -> {y=age*(e.phase()==3?3.5F:1.2F);dy=Mth.sin(age*.11F)*.6F;}
@@ -83,14 +83,14 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
         }
     }
     @Override public void render(Magister e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
-        if(!e.isInvisible()){animate(e,partial);pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));pose.scale(1/16F,1/16F,1/16F);
+        if(!e.isInvisible()){animate(e,partial);pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));pose.scale(1/16F,1/16F,1/16F);
             float alpha=1-smooth((e.deathTime+partial-14)/6F);var out=buffers.getBuffer(alpha<.999F?RenderType.entityTranslucent(ATLAS):RenderType.entityCutoutNoCull(ATLAS));var p=new Vector3f();var n=new Vector3f();
             for(int i=0;i<nodes.size();i++)for(var v:nodes.get(i).vertices)if(e.phase()>=v.min&&e.phase()<=v.max){matrices[i].transformPosition(v.x,v.y,v.z,p);matrices[i].transformDirection(v.nx,v.ny,v.nz,n);out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(v.r,v.g,v.b,alpha).setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light).setNormal(pose.last(),n.x,n.y,n.z);}
             pose.popPose();}
         super.render(e,yaw,partial,pose,buffers,light);
     }
     void projection(MagisterProjection e,float partial,PoseStack pose,MultiBufferSource buffers,int light){
-        pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
+        pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
         pose.scale(1/16F,1/16F,1/16F);
         var out=buffers.getBuffer(e.echo()?RenderType.entityTranslucent(ATLAS):RenderType.entityCutoutNoCull(ATLAS));
         if(!e.echo()){pose.translate(0,4,0);pose.mulPose(Axis.YP.rotationDegrees((e.tickCount+partial)*3));pose.translate(18,-34,-7);}

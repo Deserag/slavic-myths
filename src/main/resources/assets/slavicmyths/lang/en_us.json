@@ -9584,5 +9584,6 @@
   "entity.slavicmyths.academy_magister.phase.2": "Spreading Blight",
   "entity.slavicmyths.academy_magister.phase.3": "Avatar of Twisted Knowledge",
   "entity.slavicmyths.academy_magister_folio": "Animated Folio",
-  "entity.slavicmyths.academy_magister_echo": "Twisted Reflection"
+  "entity.slavicmyths.academy_magister_echo": "Twisted Reflection",
+  "slavicmyths.academy.seal.magister": "Supreme Magister seal activated. Academy seals: %s/6"
 }

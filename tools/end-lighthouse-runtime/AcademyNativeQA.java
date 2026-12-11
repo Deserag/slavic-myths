@@ -212,4 +212,23 @@ public final class AcademyNativeQA {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academySealLedger(GameTestHelper t){
+        var w=t.getLevel();var id=java.util.UUID.randomUUID();var other=java.util.UUID.randomUUID();
+        var p=new org.slavicmyths.entity.boss.end.academy.AcademyProgress();
+        var seals=org.slavicmyths.entity.boss.end.academy.AcademyProgress.Seal.values();
+        check(p.record(id,seals[0])&&!p.record(id,seals[0])&&p.count(id)==1&&!p.complete(id),"unique first seal");
+        check(p.count(other)==0,"site isolation");
+        var reload=org.slavicmyths.entity.boss.end.academy.AcademyProgress.load(p.save(new net.minecraft.nbt.CompoundTag(),w.registryAccess()));
+        check(reload.has(id,seals[0])&&!reload.has(other,seals[0]),"seal persistence");
+        for(int i=1;i<seals.length;i++)check(reload.record(id,seals[i]),"distinct seal");
+        check(reload.count(id)==6&&reload.complete(id)&&!reload.complete(other),"six distinct victories unlock only same site");
+        for(int i=1;i<=3;i++)for(int n=0;n<32;n++){
+            int pitch=org.slavicmyths.entity.boss.end.academy.MagisterScore.melody(i,n);
+            float ratio=org.slavicmyths.entity.boss.end.academy.MagisterScore.pitch(pitch,60);
+            check(ratio>=.5F&&ratio<=2F,"safe music pitch");
+        }
+        t.succeed();
+    }
+
 }
