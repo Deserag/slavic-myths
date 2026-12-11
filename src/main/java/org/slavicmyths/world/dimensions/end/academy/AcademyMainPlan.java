@@ -154,11 +154,12 @@ public final class AcademyMainPlan {
             if(towerFoot(x-t.x,z-t.z,10)&&y<=t.levels*10)return null;
         }
         // Broad entrance staircase and two-level archway, framed by carved columns.
-        if(z>=45&&z<=51&&ax<=14&&y<=21){
-            if(ax>=11&&ax<=13&&y<=16)return y%5==0?Material.TRIM:Material.TUFF;
-            int rise=19-ax/2;
-            if(y==rise||y==rise-1)return y==rise?Material.TRIM:Material.TUFF;
-            if(y==21&&ax<=14&&z<=49)return Material.ROOF_TEAL;
+        if(z>=45&&z<=51&&ax<=14&&y<=23){
+            int inner=15-ax/2,peak=23-ax/2;
+            if(ax>=11&&ax<=13&&y<peak)return y%5==0?Material.TRIM:Material.TUFF;
+            if(ax<=10&&(y==inner+1||y==inner+2))return y==inner+2?Material.TRIM:Material.TUFF;
+            if(y==peak||y==peak-1)return z==45||z==51?Material.TRIM:Material.ROOF_TEAL;
+            if((z==45||z==51)&&ax<=13&&y>inner+2&&y<peak-1)return Material.BRICK;
         }
         if(ax>=19&&ax<=21&&az>=45&&az<=49&&y<=60){
             int reach=y<18?5:y<38?4:y<54?3:2;
@@ -201,7 +202,20 @@ public final class AcademyMainPlan {
             return null;
         }
         if(y>50&&ax>=24&&ax<=70&&az<=29){
-            // Wings have distinct pitched roofs; central corridor under them remains walkable.
+            // Cross-gables add a second roof direction to each teaching wing.
+            int bayCenter=ax<39?31:46,du=Math.abs(ax-bayCenter);
+            if(du<=6&&az>=19&&az<=29){
+                int cross=65-du;
+                if(y<=cross&&y>=54){
+                    if(y>=cross-1)return az==29?Material.TUFF:Material.ROOF_TEAL;
+                    if(az==29){
+                        if(du<=2&&y>=56&&y<=61-du)return du==0?Material.MULLION:Material.GLASS;
+                        if(du==6||du==3||y==54)return Material.TUFF;
+                        return Material.BRICK;
+                    }
+                    if(du==6)return Material.BRICK;
+                }
+            }
             int roof=53+(29-az)/2;
             if(y==roof||y==roof-1)return ax%15==9?Material.TRIM:Material.ROOF_TEAL;
             if((ax==70||ax==24)&&y<roof&&!(az<=3&&y<=54))return Material.BRICK;
@@ -244,7 +258,7 @@ public final class AcademyMainPlan {
             if(y==1&&ax>=5&&ax<=10&&z>=29&&z<=36&&az%6==0)return z>0?Material.BENCH_N:Material.BENCH_S;
             if(y==1&&ax>=5&&ax<=10&&z<=-20&&az%6==0)return Material.BENCH_S;
             if(y<=2&&ax<=4&&az<=4)return y==1?Material.CHISELED:ax<=2&&az<=2?Material.TRIM:null;
-            if(y>=3&&y<=9&&ax+az<=Math.max(0,8-y))return y<=4?Material.AMETHYST:Material.CRYSTAL;
+            if(y>=3&&y<=9&&ax<=2&&az<=2&&ax+az<=Math.max(0,8-y))return y<=4?Material.AMETHYST:Material.CRYSTAL;
             if(y==1&&ax==12&&az%12==6)return Material.SOUL_LIGHT;
             if(y>=10&&l==1&&!bridge&&ax==11&&z<=15&&z>=-33)return Material.FENCE;
             if(y>=10&&l==1&&az==3&&ax<=10)return Material.FENCE;
