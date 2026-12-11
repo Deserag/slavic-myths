@@ -100,11 +100,11 @@ public final class AcademyResearchPlan implements AcademyVoxelPlan {
             return null;
         }
         // Compact demonstration circuit; preserve the central walking aisle and stairs.
-        if(l==1&&z==8&&x>=-8&&x<=-4)return switch(x){case -8->MECH_ENERGY_CORE;case -7,-5->MECH_CONDUIT;case -6->MECH_ENERGY_CELL;default->MECH_ACTIVATOR;};
-        if(l==1&&x==-5&&z==9)return switch(kind){case ELEMENTS->MECH_ELEMENT_ALTAR;case SPACE->MECH_ANCHOR;case RUNES->MECH_RUNE_DESK;case LIFE->MECH_CULTIVATOR;};
-        if(kind==Kind.SPACE&&l==1&&x==-8&&z==9)return MECH_PORTAL;
-        if(kind==Kind.SPACE&&l==1&&x==-7&&z>=9&&z<=14)return MECH_CONDUIT;
-        if(kind==Kind.SPACE&&l==1&&x==-7&&z==15)return MECH_PORTAL;
+        if(l==1&&z==7&&x>=-8&&x<=-4)return switch(x){case -8->MECH_ENERGY_CORE;case -7,-5->MECH_CONDUIT;case -6->MECH_ENERGY_CELL;default->MECH_ACTIVATOR;};
+        if(l==1&&x==-5&&z==8)return switch(kind){case ELEMENTS->MECH_ELEMENT_ALTAR;case SPACE->MECH_ANCHOR;case RUNES->MECH_RUNE_DESK;case LIFE->MECH_CULTIVATOR;};
+        if(kind==Kind.SPACE&&l==1&&x==-8&&z==8)return MECH_PORTAL;
+        if(kind==Kind.SPACE&&l==1&&x==-6&&z>=8&&z<=14)return MECH_CONDUIT;
+        if(kind==Kind.SPACE&&l==1&&x==-6&&z==15)return MECH_PORTAL;
         // Every level has study furniture, instruments, labelled thematic installations and clear aisles.
         if(a==18&&q<=12&&l<=4)return l==4?BEAM:LIBRARY_SHELF_Z;
         if(q==18&&a<=10&&a%5<=2&&l<=3)return BOOK_CASE;
