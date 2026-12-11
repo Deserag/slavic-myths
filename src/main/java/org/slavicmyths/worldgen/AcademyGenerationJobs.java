@@ -10,6 +10,8 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -33,6 +35,8 @@ public final class AcademyGenerationJobs {
         catch(RuntimeException e){s.sendFailure(Component.literal("Академия: "+e.getMessage()));return 0;}
     }
     public static int control(CommandSourceStack s,boolean cancel){var j=ACTIVE.get(s.getLevel());if(j==null)return 0;if(cancel)j.finish(false,"Отменено.");else s.sendSuccess(()->Component.literal(j.progress()),false);return 1;}
+    private static BlockState door(Direction facing,DoubleBlockHalf half){return Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,facing).setValue(DoorBlock.HALF,half);}
+    private static BlockState seat(Direction facing){return Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,facing);}
     private static BlockState state(AcademyMainPlan.Material m){return switch(m){
         case ROCK -> Blocks.DEEPSLATE.defaultBlockState();case LAND -> Blocks.END_STONE.defaultBlockState();
         case BRICK -> Blocks.DEEPSLATE_BRICKS.defaultBlockState();case TRIM -> Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
@@ -42,10 +46,36 @@ public final class AcademyGenerationJobs {
         case DESK -> Blocks.DARK_OAK_PLANKS.defaultBlockState();case SEAT -> Blocks.DARK_OAK_STAIRS.defaultBlockState();
         case LECTERN -> Blocks.LECTERN.defaultBlockState();case BARREL -> Blocks.BARREL.defaultBlockState();
         case BOARD -> Blocks.BLACK_CONCRETE.defaultBlockState();case CARPET -> Blocks.PURPLE_CARPET.defaultBlockState();
-        case LIGHT -> Blocks.OCHRE_FROGLIGHT.defaultBlockState();case CRYSTAL -> Blocks.AMETHYST_BLOCK.defaultBlockState();
+        case LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();case CRYSTAL -> Blocks.AMETHYST_BLOCK.defaultBlockState();
         case FENCE -> Blocks.DARK_OAK_FENCE.defaultBlockState();
         case STAIR_SOUTH -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);
         case STAIR_NORTH -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
+        case STAIR_EAST -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.EAST);
+        case STAIR_WEST -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.WEST);
+        case MULLION -> Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+        case DESK_LEG -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
+        case DESK_TOP -> Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.TOP);
+        case SEAT_NORTH -> seat(Direction.NORTH);case SEAT_SOUTH -> seat(Direction.SOUTH);
+        case SEAT_EAST -> seat(Direction.EAST);case SEAT_WEST -> seat(Direction.WEST);
+        case DOOR_NORTH_LOWER -> door(Direction.NORTH,DoubleBlockHalf.LOWER);
+        case DOOR_NORTH_UPPER -> door(Direction.NORTH,DoubleBlockHalf.UPPER);
+        case DOOR_SOUTH_LOWER -> door(Direction.SOUTH,DoubleBlockHalf.LOWER);
+        case DOOR_SOUTH_UPPER -> door(Direction.SOUTH,DoubleBlockHalf.UPPER);
+        case DOOR_EAST_LOWER -> door(Direction.EAST,DoubleBlockHalf.LOWER);
+        case DOOR_EAST_UPPER -> door(Direction.EAST,DoubleBlockHalf.UPPER);
+        case DOOR_WEST_LOWER -> door(Direction.WEST,DoubleBlockHalf.LOWER);
+        case DOOR_WEST_UPPER -> door(Direction.WEST,DoubleBlockHalf.UPPER);
+        case CANDLE_LIGHT -> Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT,true);
+        case UNLIT_CANDLE -> Blocks.CANDLE.defaultBlockState();
+        case SOUL_LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();
+        case CHAIN -> Blocks.CHAIN.defaultBlockState();
+        case CAULDRON -> Blocks.CAULDRON.defaultBlockState();
+        case BREWING -> Blocks.BREWING_STAND.defaultBlockState();
+        case ENCHANT -> Blocks.ENCHANTING_TABLE.defaultBlockState();
+        case AMETHYST -> Blocks.AMETHYST_BLOCK.defaultBlockState();
+        case IRON_BARS -> Blocks.IRON_BARS.defaultBlockState();
+        case BRASS -> Blocks.WAXED_CUT_COPPER.defaultBlockState();
+        case CHISELED -> Blocks.CHISELED_DEEPSLATE.defaultBlockState();
     };}
     private static final class Job {
         final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;
@@ -76,7 +106,7 @@ public final class AcademyGenerationJobs {
                         if(phase==1){if(!w.getBlockState(pos).isAir()||w.getBlockEntity(pos)!=null)throw new IllegalStateException("Площадка не свободна: "+pos.toShortString());}
                         else{var m=plan.material(x-origin.getX(),y-origin.getY(),z-origin.getZ());
                             if(m!=null){if(!w.getBlockState(pos).isAir())throw new IllegalStateException("Новое препятствие: "+pos.toShortString());
-                                if(!w.setBlock(pos,palette.get(m),Block.UPDATE_CLIENTS))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;}}
+                                if(!w.setBlock(pos,palette.get(m),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;}}
                     }
                     if(++y>box.maxY()){y=box.minY();if(++column==256){column=0;index++;}}
                 }
