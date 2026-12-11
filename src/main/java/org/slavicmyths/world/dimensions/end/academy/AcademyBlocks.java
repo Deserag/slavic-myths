@@ -19,11 +19,19 @@ public final class AcademyBlocks {
     public static final DeferredHolder<Block,Block> LAMP=decor("academy_caged_lamp",7);
     public static final DeferredHolder<Block,Block> BANNER=decor("academy_banner",0);
     public static final DeferredHolder<Block,Block> RUNE=add("academy_rune_tile",false,0);
+    public static final DeferredHolder<Block,Block> LIBRARY_SHELF=shelf();
+    public static final DeferredHolder<Block,Block> LIBRARY_CASE=add("academy_library_display",false,0);
+    public static final DeferredHolder<Block,Block> LIBRARY_ATLAS=add("academy_library_atlas",false,0);
+    private static DeferredHolder<Block,Block> shelf(){
+        var b=ModBlocks.BLOCKS.register("academy_library_shelf",()->new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).noOcclusion()));
+        ModItems.ITEMS.register("academy_library_shelf",()->new BlockItem(b.get(),new Item.Properties()));return b;
+    }
     private static DeferredHolder<Block,Block> decor(String id,int light){return add(id,true,light);}
     private static DeferredHolder<Block,Block> add(String id,boolean decorative,int light){
         var b=ModBlocks.BLOCKS.register(id,()->{
             var p=BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).strength(2).lightLevel(s->light);
             if(decorative)p.noOcclusion().noCollission();
+            else if(id.startsWith("academy_library_"))p.noOcclusion();
             return new Block(p);
         });
         ModItems.ITEMS.register(id,()->new BlockItem(b.get(),new Item.Properties()));return b;

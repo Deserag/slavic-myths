@@ -9565,5 +9565,8 @@
   "block.slavicmyths.academy_caged_lamp": "Академический рунический светильник",
   "block.slavicmyths.academy_banner": "Геральдика академии",
   "block.slavicmyths.academy_rune_tile": "Руническая плитка академии",
-  "flat_world_preset.slavicmyths.academy": "Академия"
+  "flat_world_preset.slavicmyths.academy": "Академия",
+  "block.slavicmyths.academy_library_shelf": "Библиотечный шкаф академии",
+  "block.slavicmyths.academy_library_display": "Витрина древних рукописей",
+  "block.slavicmyths.academy_library_atlas": "Стол магической картографии"
 }

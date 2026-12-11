@@ -89,6 +89,10 @@ public final class AcademyGenerationJobs {
         case WEAPON_RACK_N -> furnishing("blackwood_weapon_rack",Direction.NORTH);case WEAPON_RACK_S -> furnishing("blackwood_weapon_rack",Direction.SOUTH);
         case DUMMY_N_LOWER -> dummy(Direction.NORTH,DoubleBlockHalf.LOWER);case DUMMY_N_UPPER -> dummy(Direction.NORTH,DoubleBlockHalf.UPPER);
         case DUMMY_S_LOWER -> dummy(Direction.SOUTH,DoubleBlockHalf.LOWER);case DUMMY_S_UPPER -> dummy(Direction.SOUTH,DoubleBlockHalf.UPPER);
+        case LIBRARY_SHELF_X -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_SHELF.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.X);
+        case LIBRARY_SHELF_Z -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_SHELF.get().defaultBlockState().setValue(RotatedPillarBlock.AXIS,Direction.Axis.Z);
+        case LIBRARY_CASE -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_CASE.get().defaultBlockState();
+        case LIBRARY_ATLAS -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_ATLAS.get().defaultBlockState();
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}

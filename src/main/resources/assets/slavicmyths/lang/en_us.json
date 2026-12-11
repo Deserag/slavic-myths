@@ -9549,5 +9549,8 @@
   "block.slavicmyths.academy_caged_lamp": "Academy caged lamp",
   "block.slavicmyths.academy_banner": "Academy heraldry",
   "block.slavicmyths.academy_rune_tile": "Academy rune tile",
-  "flat_world_preset.slavicmyths.academy": "Academy"
+  "flat_world_preset.slavicmyths.academy": "Academy",
+  "block.slavicmyths.academy_library_shelf": "Academy library bookcase",
+  "block.slavicmyths.academy_library_display": "Ancient manuscript display",
+  "block.slavicmyths.academy_library_atlas": "Arcane cartography table"
 }

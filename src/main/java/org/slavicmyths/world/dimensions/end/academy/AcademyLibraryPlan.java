@@ -12,7 +12,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
     private static boolean wing(int a,int q){return a>=25&&a<=48&&q<=34;}
     private static boolean body(int a,int q){return center(a,q)||wing(a,q);}
     private static boolean hole(int a,int q){return a<=14&&q<=16&&a+q<=24;}
-    private static boolean edge(int a,int q){return !hole(a,q)&&(hole(a-1,q)||hole(a,q-1));}
+    private static boolean edge(int a,int q){return !hole(a,q)&&(hole(a-1,q)||hole(a,q-1)||a+q==26&&a<=15&&q<=17);}
     private static boolean outside(int a,int q){return !center(a+1,q)||!center(a,q+1);}
     private int bottom(int x,int z){
         int a=Math.abs(x),q=Math.abs(z);
@@ -60,7 +60,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             case "sealed" -> "Закрытый архив";case "forbidden" -> "Запретные труды";case "conservation" -> "Консервация книг";case "vault" -> "Хранилище рукописей";
             case "catalog" -> "Каталог фонда";case "reception" -> "Выдача книг";case "reading" -> "Читальный зал";case "reading_small" -> "Малый читальный зал";
             case "natural" -> "Природная магия";case "history" -> "История магии";case "elements" -> "Магия стихий";case "runes" -> "Рунические труды";
-            case "maps" -> "Картографический зал";case "research" -> "Исследовательский кабинет";case "scriptorium" -> "Скрипторий";case "restoration" -> "Реставрация книг";
+            case "maps" -> "Карты и атласы";case "research" -> "Кабинет исследований";case "scriptorium" -> "Скрипторий";case "restoration" -> "Реставрация книг";
             case "chronicles" -> "Древние хроники";case "manuscripts" -> "Рукописи";case "rare" -> "Редкие трактаты";case "archive" -> "Архив академии";
             case "higher" -> "Высшая магия";case "forbidden_study" -> "Запретные знания";case "restricted" -> "Закрытая секция";default -> "Кабинет учёных";
         };
@@ -111,6 +111,10 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         if(center(a,q))return rotunda(x,y,z);
         return null;
     }
+    private static int domeRoof(int x,int z){
+        double r=x*x/(24.0*24.0)+z*z/(30.0*30.0);
+        return 52+(int)Math.floor(24*Math.sqrt(Math.max(0,1-r)));
+    }
     private AcademyMainPlan.Material rotunda(int x,int y,int z){
         int a=Math.abs(x),q=Math.abs(z),l=Math.floorMod(y,10);
         if(y<0){
@@ -118,7 +122,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             if(outside(a,q)){if(a==24&&q<=3)return null;return BRICK;}
             if((a==12||q==15)&&a>3&&q>3&&!(range(a,5,7)||range(q,5,7)))return BRICK;
             if(a<=3||q<=3)return null;
-            if(a%8==4&&q%7<=3&&l<=5)return l==5?BEAM:BOOK_CASE;
+            if(a%8==4&&q%7<=3&&l<=5)return l==5?BEAM:LIBRARY_SHELF_X;
             if(a%8==6&&q%10==5&&l==1)return TABLE;
             if(a%8==6&&q%10==5&&l==2)return ARCANE_BOOKS;
             if(a==20&&q==6&&l==1)return ARCANE_LAMP;
@@ -126,13 +130,17 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         }
         // A stepped dome with a crown lantern; a true shell, not a solid roof mass.
         if(y>=50){
-            double radius=Math.sqrt(x*x/(24.0*24.0)+z*z/(30.0*30.0));
-            int roof=52+(int)Math.floor(24*Math.sqrt(Math.max(0,1-radius*radius)));
+            int roof=domeRoof(x,z);
             if(y>roof){
                 if(a<=1&&q<=1&&y<=82)return y==82?BRASS:y==80?ARCANE_CORE:ROOF_TEAL;
                 return null;
             }
-            if(y>=roof-2)return a%8==0||q%10==0?TRIM:ROOF_TEAL;
+            int neighbor=Math.min(domeRoof(a+1,q),domeRoof(a,q+1));
+            if(y>=roof-2||y>=neighbor-1){
+                if(a%8==0||q%10==0||a==q)return TRIM;
+                if(y>=67&&y<=74&&(a%8>=2&&a%8<=5||q%10>=3&&q%10<=6))return WINDOW_VIOLET;
+                return ROOF_TEAL;
+            }
             if(outside(a,q)){
                 if(y>=51&&y<=56&&q%10>=3&&q%10<=6)return WINDOW_VIOLET;
                 return y%5==0?TRIM:BRICK;
@@ -148,6 +156,12 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             var m=glazing(d,l);if(m!=null)return m;
             return d==-6||d==5?STONE_RIB:masonry(x,y,z);
         }
+        // Suspend the uninterrupted crystal and armillary rings inside the open shaft.
+        if(y==5&&a==0&&q==0)return ARCANE_TIP_DOWN;
+        if(range(y,6,11)&&a+q<=(y==6||y==11?0:1))return ARCANE_CORE;
+        if(y==12&&a==0&&q==0)return ARCANE_TIP_UP;
+        if(y==9&&range(a*a+q*q,24,33))return BRASS;
+        if(y==11&&range(a*a+q*q,46,57))return BRASS;
         if(l==0){
             if(y>0&&hole(a,q))return null;
             int d=x*x+z*z;
@@ -161,14 +175,9 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         if(y==49&&a%8==0&&q>=18)return STONE_RIB;
         if(y==1&&a+q<=4)return TRIM;
         if(y==2&&a+q<=2)return CHISELED;
-        if(y==5&&a==0&&q==0)return ARCANE_TIP_DOWN;
-        if(range(y,6,11)&&a+q<=(y==6||y==11?0:1))return ARCANE_CORE;
-        if(y==12&&a==0&&q==0)return ARCANE_TIP_UP;
-        if(y==9&&range(a*a+q*q,24,33))return BRASS;
-        if(y==11&&range(a*a+q*q,46,57))return BRASS;
         if(y>=10&&hole(a,q))return null;
         // Bookshelves are in bays between windows; all rim paths are continuous.
-        if(q>=22&&q<=25&&a<=19&&a%12<=3&&l<=7)return l==7?BEAM:l==1?WOOD:BOOK_CASE;
+        if(q>=22&&q<=25&&a<=19&&a%12<=3&&l<=7)return l==7?BEAM:l==1?WOOD:LIBRARY_SHELF_Z;
         if(q==26&&a%12<=3&&a<=19&&l<=8)return l==8?TRIM:BEAM;
         if(y==0)return null;
         if(l==1&&range(a,17,18)&&q%12==6)return TABLE;
@@ -197,7 +206,12 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             }
             return masonry(x,y,z);
         }
-        if(y>=50)return a%8==0&&q%10==0?COLUMN:null;
+        if(y>=50){
+            if(a==25||q==6)return y%5==0?TRIM:BRICK;
+            if(a%8==0&&q%10==0)return COLUMN;
+            if(a%8==0&&y>=roof-4)return STONE_RIB;
+            return null;
+        }
         var st=stair(a,y,z);if(st!=null)return st;
         if(stairAir(a,y,z))return null;
         if(l==0)return floor(x,z);
@@ -215,7 +229,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         // Framed ceiling and bookcase alcoves. Walls are kept clear immediately behind glazing.
         if(l==9&&(a==26||a==46||q%8==0))return BEAM;
         if((a==26||a==46)&&q%8==0&&l>=4)return l==8?TRIM:STONE_RIB;
-        if(a==26&&q>=8&&q<=29&&q%8<=5&&l<=6)return l==6?BEAM:l==1?WOOD:BOOK_CASE;
+        if(a==26&&q>=8&&q<=29&&q%8<=5&&l<=6)return l==6?BEAM:l==1?WOOD:LIBRARY_SHELF_X;
         if(a==46&&q>=9&&q<=30&&q%8<=5&&l<=5)return l==5?BEAM:BOOK_CASE;
         if(a==31&&q<=9)return null;
         String t=room(f,x,z);
@@ -229,15 +243,16 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             if(l==1&&(a==32||a==40)&&q==17)return chair(-z);
             if(l==2&&q==16&&(a==32||a==40))return ARCANE_BOOKS;
             if(l==2&&a==36&&q==16)return CANDLE_LIGHT;
-            if(l<=4&&a==44&&range(q,22,28))return CABINET;
+            if(l<=4&&a==44&&range(q,22,28))return l==1?CABINET:LIBRARY_SHELF_X;
             if(l==1&&a==33&&q==25)return LECTERN;
         }else if(t.equals("maps")||t.equals("research")||t.equals("scriptorium")||t.equals("restoration")||t.equals("conservation")||t.equals("scholars")){
+            if(l==1&&a==36&&q==16&&t.equals("maps"))return LIBRARY_ATLAS;
             if(l==1&&range(a,32,41)&&range(q,15,17)&&t.equals("maps"))return TABLE;
             if(l==1&&(a==30||a==42)&&range(q,12,27)&&q%5<=2)return TABLE;
             if(l==1&&(a==31||a==41)&&range(q,12,27)&&q%5==0)return a==31?(x>0?CHAIR_W:CHAIR_E):(x>0?CHAIR_E:CHAIR_W);
             if(l==2&&a==30&&q==15)return t.equals("research")?ARCANE_ORRERY:ARCANE_BOOKS;
             if(l==2&&a==42&&q==20)return t.equals("restoration")||t.equals("conservation")?ARCANE_BOOKS:ARCANE_ORRERY;
-            if(l==2&&a==36&&q==16&&t.equals("maps"))return ARCANE_ORRERY;
+            if(l==2&&a==39&&q==16&&t.equals("maps"))return ARCANE_ORRERY;
             if(l==1&&a==36&&q==26)return t.equals("restoration")?SMITHING:LECTERN;
             if(l==1&&a==36&&q==20&&t.equals("research"))return CHISELED;
             if(l==2&&a==36&&q==20&&t.equals("research"))return ARCANE_CORE;
@@ -250,9 +265,8 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             if(l==1&&(a==34||a==38)&&q==11)return chair(-z);
             if(l==2&&a==34&&q==10)return ARCANE_BOOKS;
             if(l==1&&a==39&&q==30)return LECTERN;
-            if(l==1&&a==33&&q==30)return CHISELED;
-            if(l==2&&a==33&&q==30)return ARCANE_BOOKS;
-            if(l==3&&a==33&&q==30&&(f>=4||f<0))return GLASS;
+            if(l==1&&a==33&&q==30)return LIBRARY_CASE;
+            if(l==1&&a==36&&q==30&&(f>=4||f<0))return LIBRARY_CASE;
             if(l==1&&a==44&&q==12&&f<0)return CRATE;
         }
         if(l==1&&a==44&&q==30)return ARCANE_LAMP;
