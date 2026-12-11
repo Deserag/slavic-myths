@@ -6,7 +6,7 @@ import javax.imageio.ImageIO;
 import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Material.*;
 /** Orthographic block-plan preview, without shaders, texture packs or imagined architecture. */
 public final class AcademyCampusPreview {
-    static final int X=278,Z=AcademyCampusPlan.RZ,B=AcademyCampusPlan.BOTTOM,T=AcademyCampusPlan.TOP;
+    static final int X=AcademyCampusPlan.MAX_X,Z=AcademyCampusPlan.RZ,B=AcademyCampusPlan.BOTTOM,T=AcademyCampusPlan.TOP;
     static final int W=1640,H=970;
     static final AcademyMainPlan.Material[] MATERIALS=AcademyMainPlan.Material.values();
     static final byte[] voxels=new byte[(2*X+1)*(2*Z+1)*(T-B+1)];
@@ -21,8 +21,8 @@ public final class AcademyCampusPreview {
         case TARGET -> 0xd8b898;case DUMMY_N_LOWER,DUMMY_N_UPPER,DUMMY_S_LOWER,DUMMY_S_UPPER,WEAPON_RACK_N,WEAPON_RACK_S -> 0x987245;case TABLE,CHAIR_N,CHAIR_S,CHAIR_E,CHAIR_W,BENCH_N,BENCH_S,CABINET,CRATE,WOOD,BEAM,BARREL,LECTERN,WARDROBE_N_LOWER,WARDROBE_N_UPPER,WARDROBE_S_LOWER,WARDROBE_S_UPPER,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER -> 0x624b3d;
         default -> 0x454050;
     });}
-    static int sx(double x,double z){return (int)Math.round(W/2.0+(x+89-z)*2.65);}
-    static int sy(double x,double y,double z){return (int)Math.round(550+(x+89+z)*1.04-y*3.0);}
+    static int sx(double x,double z){return (int)Math.round(W/2.0+(x-z)*2.15);}
+    static int sy(double x,double y,double z){return (int)Math.round(550+(x+z)*.95-y*3.0);}
     static void face(Graphics2D g,Color c,double shade,int x,int y,int z,int side){
         double[][] corners=switch(side){
             case 0 -> new double[][]{{x,y+1,z},{x+1,y+1,z},{x+1,y+1,z+1},{x,y+1,z+1}};
