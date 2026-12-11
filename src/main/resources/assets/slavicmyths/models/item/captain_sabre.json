@@ -1,14 +1,22 @@
 {
-  "loader": "neoforge:separate_transforms",
-  "base": {
-    "parent": "slavicmyths:item/captain_sabre_held"
-  },
-  "perspectives": {
+  "parent": "slavicmyths:item/captain_sabre_held",
+  "display": {
     "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "slavicmyths:item/captain_sabre"
-      }
+      "rotation": [
+        25,
+        145,
+        -35
+      ],
+      "translation": [
+        1.61,
+        -1.26,
+        0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
     }
   }
 }

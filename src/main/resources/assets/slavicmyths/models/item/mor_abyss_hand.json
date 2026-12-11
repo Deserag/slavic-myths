@@ -1,14 +1,22 @@
 {
-  "loader": "neoforge:separate_transforms",
-  "base": {
-    "parent": "slavicmyths:item/mor_abyss_hand_held"
-  },
-  "perspectives": {
+  "parent": "slavicmyths:item/mor_abyss_hand_held",
+  "display": {
     "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "slavicmyths:item/mor_abyss_hand"
-      }
+      "rotation": [
+        25,
+        145,
+        -35
+      ],
+      "translation": [
+        2.02,
+        -1.22,
+        0
+      ],
+      "scale": [
+        0.57,
+        0.57,
+        0.57
+      ]
     }
   }
 }

@@ -215,7 +215,7 @@ public final class WeaponSkillHud {
     private static final java.util.List<String> SEA_RELIC_ICONS=java.util.List.of("sea_relic_parry","sea_relic_boarding","sea_relic_last_order","sea_relic_chain","sea_relic_chain_sweep","sea_relic_grapple","sea_relic_harpoon_throw","sea_relic_harpoon_volley","sea_relic_harpoon_vortex","sea_relic_soul_shot","sea_relic_soul_volley","sea_relic_soul_step","sea_relic_lament","sea_relic_cross_cut","sea_relic_spectral_dash","sea_relic_dead_sea_oath","sea_relic_tentacle_grab","sea_relic_tentacle_eruption","sea_relic_abyss_heart","sea_relic_mor_bolt","sea_relic_abyss_beam","sea_relic_mor_summon","sea_relic_mor_storm","sea_relic_floor_wave","sea_relic_depth_execution","sea_relic_abyss_uprising");
     private static void icon(GuiGraphics g,String kind,int x,int y){
         int sea=SEA_RELIC_ICONS.indexOf(kind);
-        if(sea>=0){g.blit(skillTexture("sea_relic_atlas"),x,y,(float)(sea%8*16),(float)(sea/8*16),16,16,128,64);return;}
+        if(sea>=0){g.blit(skillTexture("sea_relic_atlas"),x,y,16,16,(float)(sea%8*32),(float)(sea/8*32),32,32,256,128);return;}
         if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,0.0F,0.0F,16,16,16,16);return;}
         int desert=DESERT_ICONS.indexOf(kind);
         if(desert>=0){g.blit(skillTexture("desert_atlas"),x,y,(float)(desert%8*16),(float)(desert/8*16),16,16,128,64);return;}

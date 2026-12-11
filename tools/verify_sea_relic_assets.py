@@ -12,16 +12,16 @@ def size(p):
 ru=jsonfile(a/'lang/ru_ru.json');en=jsonfile(a/'lang/en_us.json')
 for i in ids:
  m=jsonfile(a/'models/item'/f'{i}.json');held=jsonfile(a/'models/item'/f'{i}_held.json')
- assert m['loader']=='neoforge:separate_transforms' and m['base']['parent']==f'slavicmyths:item/{i}_held',i
- assert m['perspectives']['gui']['textures']['layer0']==f'slavicmyths:item/{i}',i
+ assert m['parent']==f'slavicmyths:item/{i}_held',i
+ assert 'gui' in m['display'] and m['display']['gui']['scale'][0]>0,i
  assert size(a/'textures/item'/f'{i}.png')==(32,32),i
  assert set(held['display'])=={'firstperson_righthand','firstperson_lefthand','thirdperson_righthand','thirdperson_lefthand','ground','fixed'},i
  for e in held['elements']:
   assert all(-16<=x<y<=32 for x,y in zip(e['from'],e['to'])),i
   assert len(e['faces'])==6,i
  for l in [ru,en]:assert l.get('item.slavicmyths.'+i),i
-assert size(a/'textures/item/sea_relic_materials.png')==(32,32)
-assert size(a/'textures/gui/weapon_skills/sea_relic_atlas.png')==(128,64)
+assert size(a/'textures/item/sea_relic_materials.png')==(64,64)
+assert size(a/'textures/gui/weapon_skills/sea_relic_atlas.png')==(256,128)
 import re
 abilities=re.findall(r'\b[A-Z_]+\(SeaRelicSpec\.([A-Z_]+),WeaponActionSpec\.([A-Z_]+),"([a-z_]+)",(\d+)\)',(j/'SeaRelicAbility.java').read_text())
 assert len(abilities)==26
