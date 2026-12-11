@@ -1,386 +1,76 @@
 {
-  "gui_light": "side",
+  "parent": "minecraft:item/handheld",
   "render_type": "minecraft:cutout",
   "textures": {
-    "surface": "slavicmyths:item/winter_weapons/renewed/absolute_silence_sword_held",
-    "particle": "slavicmyths:item/winter_weapons/renewed/absolute_silence_sword_held"
+    "layer0": "slavicmyths:item/winter_weapons/renewed/absolute_silence_sword_held"
   },
-  "elements": [
-    {
-      "name": "handle",
-      "from": [
-        7.5,
-        5.5,
-        7.5
-      ],
-      "to": [
-        8.5,
-        10.5,
-        8.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#surface",
-          "uv": [
-            3,
-            0,
-            4,
-            5
-          ]
-        },
-        "south": {
-          "texture": "#surface",
-          "uv": [
-            3,
-            0,
-            4,
-            5
-          ]
-        },
-        "east": {
-          "texture": "#surface",
-          "uv": [
-            3,
-            0,
-            4,
-            5
-          ]
-        },
-        "west": {
-          "texture": "#surface",
-          "uv": [
-            3,
-            0,
-            4,
-            5
-          ]
-        },
-        "up": {
-          "texture": "#surface",
-          "uv": [
-            15,
-            0.5,
-            16,
-            1.5
-          ]
-        },
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            15,
-            0.5,
-            16,
-            1.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "pommel",
-      "from": [
-        7,
-        4.5,
-        7
-      ],
-      "to": [
-        8.5,
-        5.5,
-        8.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "south": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "east": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "west": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "up": {
-          "texture": "#surface",
-          "uv": [
-            12,
-            0.5,
-            13.5,
-            2
-          ]
-        },
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            12,
-            0.5,
-            13.5,
-            2
-          ]
-        }
-      }
-    },
-    {
-      "name": "guard",
-      "from": [
-        6,
-        10.5,
-        7
-      ],
-      "to": [
-        10,
-        11.5,
-        8.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#surface",
-          "uv": [
-            8,
-            0,
-            12,
-            1
-          ]
-        },
-        "south": {
-          "texture": "#surface",
-          "uv": [
-            8,
-            0,
-            12,
-            1
-          ]
-        },
-        "east": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "west": {
-          "texture": "#surface",
-          "uv": [
-            13.5,
-            0.5,
-            15,
-            1.5
-          ]
-        },
-        "up": {
-          "texture": "#surface",
-          "uv": [
-            4,
-            0,
-            8,
-            1.5
-          ]
-        },
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            4,
-            0,
-            8,
-            1.5
-          ]
-        }
-      }
-    },
-    {
-      "name": "blade",
-      "from": [
-        7,
-        11.5,
-        8
-      ],
-      "to": [
-        9,
-        23,
-        8.5
-      ],
-      "faces": {
-        "north": {
-          "texture": "#surface",
-          "uv": [
-            0,
-            0,
-            2,
-            11.5
-          ]
-        },
-        "south": {
-          "texture": "#surface",
-          "uv": [
-            0,
-            0,
-            2,
-            11.5
-          ]
-        },
-        "east": {
-          "texture": "#surface",
-          "uv": [
-            2,
-            0,
-            2.5,
-            11.5
-          ]
-        },
-        "west": {
-          "texture": "#surface",
-          "uv": [
-            2.5,
-            0,
-            3,
-            11.5
-          ]
-        },
-        "up": {
-          "texture": "#surface",
-          "uv": [
-            12,
-            0,
-            14,
-            0.5
-          ]
-        },
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            14,
-            0,
-            16,
-            0.5
-          ]
-        }
-      }
-    }
-  ],
   "display": {
     "thirdperson_righthand": {
       "rotation": [
         0,
         -90,
-        0
+        55
       ],
       "translation": [
         0,
-        0,
-        0
+        4,
+        0.5
       ],
       "scale": [
-        0.85,
-        0.85,
-        0.85
+        1.003,
+        1.003,
+        1.003
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        90,
+        -55
+      ],
+      "translation": [
+        0,
+        4,
+        0.5
+      ],
+      "scale": [
+        1.003,
+        1.003,
+        1.003
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
         -90,
-        0
+        25
       ],
       "translation": [
-        0,
-        0,
-        0
+        1.13,
+        3.2,
+        1.13
       ],
       "scale": [
-        0.68,
-        0.68,
-        0.68
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        -90,
-        0
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.85,
-        0.85,
-        0.85
+        0.8024,
+        0.8024,
+        0.8024
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
         0,
-        -90,
-        0
+        90,
+        -25
       ],
       "translation": [
-        0,
-        0,
-        0
+        1.13,
+        3.2,
+        1.13
       ],
       "scale": [
-        0.68,
-        0.68,
-        0.68
-      ]
-    },
-    "ground": {
-      "translation": [
-        0,
-        3,
-        0
-      ],
-      "scale": [
-        0.45,
-        0.45,
-        0.45
-      ]
-    },
-    "fixed": {
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "gui": {
-      "rotation": [
-        0,
-        0,
-        -45
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.8024,
+        0.8024,
+        0.8024
       ]
     }
   }

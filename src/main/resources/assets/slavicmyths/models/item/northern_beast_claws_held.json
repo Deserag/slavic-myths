@@ -7,15 +7,15 @@
   },
   "elements": [
     {
-      "name": "cuff_back",
+      "name": "wrist_back",
       "from": [
         5.5,
-        5,
-        5
+        4.5,
+        5.5
       ],
       "to": [
         10.5,
-        7,
+        6,
         6
       ],
       "faces": {
@@ -25,7 +25,7 @@
             0,
             0,
             5,
-            2
+            1.5
           ]
         },
         "south": {
@@ -34,332 +34,263 @@
             0,
             0,
             5,
-            2
+            1.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            14,
-            1.5,
-            15,
-            3.5
+            5,
+            0,
+            5.5,
+            1.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            14,
-            1.5,
-            15,
-            3.5
+            5,
+            0,
+            5.5,
+            1.5
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            10,
+            5.5,
             0,
-            15,
-            1
+            10.5,
+            0.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            10,
+            10.5,
             0,
-            15,
-            1
+            15.5,
+            0.5
           ]
         }
       }
     },
     {
-      "name": "cuff_left",
+      "name": "wrist_left",
       "from": [
         5.5,
-        5,
+        4.5,
         6
       ],
       "to": [
         6,
-        7,
+        6,
         10
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
-            4,
-            2,
-            4.5,
-            4
+            15.5,
+            0,
+            16,
+            1.5
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            4,
-            2,
-            4.5,
-            4
+            15.5,
+            0,
+            16,
+            1.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            0,
-            2,
-            4,
-            4
+            5.5,
+            0.5,
+            9.5,
+            2
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            0,
-            2,
-            4,
-            4
+            5.5,
+            0.5,
+            9.5,
+            2
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            15,
-            0,
-            15.5,
-            4
+            9.5,
+            0.5,
+            10,
+            4.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            15,
-            0,
-            15.5,
-            4
+            9.5,
+            0.5,
+            10,
+            4.5
           ]
         }
       }
     },
     {
-      "name": "cuff_right",
+      "name": "wrist_right",
       "from": [
         10,
-        5,
+        4.5,
         6
       ],
       "to": [
         10.5,
-        7,
+        6,
         10
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
-            4,
-            2,
-            4.5,
-            4
+            15.5,
+            0,
+            16,
+            1.5
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            4,
-            2,
-            4.5,
-            4
+            15.5,
+            0,
+            16,
+            1.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            0,
-            2,
-            4,
-            4
+            5.5,
+            0.5,
+            9.5,
+            2
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            0,
-            2,
-            4,
-            4
+            5.5,
+            0.5,
+            9.5,
+            2
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            15,
-            0,
-            15.5,
-            4
+            9.5,
+            0.5,
+            10,
+            4.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            15,
-            0,
-            15.5,
-            4
+            9.5,
+            0.5,
+            10,
+            4.5
           ]
         }
       }
     },
     {
-      "name": "cuff_bottom",
+      "name": "wrist_bottom",
       "from": [
         5.5,
-        5,
+        4.5,
         10
       ],
       "to": [
         10.5,
-        7,
+        6,
         10.5
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
-            5,
-            0,
             10,
+            0.5,
+            15,
             2
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            5,
-            0,
             10,
+            0.5,
+            15,
             2
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            4.5,
-            2,
             5,
-            4
+            0,
+            5.5,
+            1.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            4.5,
-            2,
             5,
-            4
+            0,
+            5.5,
+            1.5
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            10,
-            1,
-            15,
-            1.5
+            10.5,
+            0,
+            15.5,
+            0.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            10,
-            1,
-            15,
-            1.5
+            10.5,
+            0,
+            15.5,
+            0.5
           ]
         }
       }
     },
     {
-      "name": "knuckle_bridge",
+      "name": "backplate",
       "from": [
-        5.5,
-        8,
-        5
+        6,
+        6,
+        5.5
       ],
       "to": [
-        10.5,
         10,
-        6
-      ],
-      "faces": {
-        "north": {
-          "texture": "#surface",
-          "uv": [
-            0,
-            0,
-            5,
-            2
-          ]
-        },
-        "south": {
-          "texture": "#surface",
-          "uv": [
-            0,
-            0,
-            5,
-            2
-          ]
-        },
-        "east": {
-          "texture": "#surface",
-          "uv": [
-            14,
-            1.5,
-            15,
-            3.5
-          ]
-        },
-        "west": {
-          "texture": "#surface",
-          "uv": [
-            14,
-            1.5,
-            15,
-            3.5
-          ]
-        },
-        "up": {
-          "texture": "#surface",
-          "uv": [
-            10,
-            0,
-            15,
-            1
-          ]
-        },
-        "down": {
-          "texture": "#surface",
-          "uv": [
-            10,
-            0,
-            15,
-            1
-          ]
-        }
-      }
-    },
-    {
-      "name": "brace_L",
-      "from": [
-        5.5,
-        7,
-        5
-      ],
-      "to": [
-        6.5,
         8,
         6
       ],
@@ -367,124 +298,124 @@
         "north": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            0,
+            1.5,
+            4,
+            3.5
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            5,
+            4,
             2,
-            6,
-            3
+            8,
+            4
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            15,
+            0.5,
+            15.5,
+            2.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            15,
+            0.5,
+            15.5,
+            2.5
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            5,
+            10,
             2,
-            6,
-            3
+            14,
+            2.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            5,
+            10,
             2,
-            6,
-            3
+            14,
+            2.5
           ]
         }
       }
     },
     {
-      "name": "brace_R",
+      "name": "knuckle_bar",
       "from": [
-        9.5,
-        7,
+        5.5,
+        8,
         5
       ],
       "to": [
         10.5,
-        8,
+        9,
         6
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            10,
+            2.5,
+            15,
+            3.5
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            10,
+            2.5,
+            15,
+            3.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            5,
+            8,
             2,
-            6,
+            9,
             3
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            5,
+            8,
             2,
-            6,
+            9,
             3
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            5,
-            2,
-            6,
-            3
+            10,
+            3.5,
+            15,
+            4.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
+            0,
+            4,
             5,
-            2,
-            6,
-            3
+            5
           ]
         }
       }
@@ -493,67 +424,67 @@
       "name": "claw_-3",
       "from": [
         6.5,
-        10,
+        9,
         5
       ],
       "to": [
         7,
-        14,
-        7.5
+        13.5,
+        8
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
             15.5,
-            0,
+            1.5,
             16,
-            4
+            6
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            12.5,
-            1.5,
-            13,
-            5.5
+            9,
+            2,
+            9.5,
+            6.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
-            12.5,
-            5.5
+            5,
+            4,
+            8,
+            8.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
+            9.5,
+            4.5,
             12.5,
-            5.5
+            9
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            13,
-            1.5,
-            13.5,
-            4
+            15,
+            2.5,
+            15.5,
+            5.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            13.5,
-            1.5,
-            14,
-            4
+            8,
+            3,
+            8.5,
+            6
           ]
         }
       }
@@ -562,67 +493,67 @@
       "name": "claw_0",
       "from": [
         8,
-        10,
+        9,
         5
       ],
       "to": [
         8.5,
-        14,
-        7.5
+        13.5,
+        8
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
             15.5,
-            0,
+            1.5,
             16,
-            4
+            6
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            12.5,
-            1.5,
-            13,
-            5.5
+            9,
+            2,
+            9.5,
+            6.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
-            12.5,
-            5.5
+            5,
+            4,
+            8,
+            8.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
+            9.5,
+            4.5,
             12.5,
-            5.5
+            9
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            13,
-            1.5,
-            13.5,
-            4
+            15,
+            2.5,
+            15.5,
+            5.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            13.5,
-            1.5,
-            14,
-            4
+            8,
+            3,
+            8.5,
+            6
           ]
         }
       }
@@ -631,67 +562,67 @@
       "name": "claw_3",
       "from": [
         9.5,
-        10,
+        9,
         5
       ],
       "to": [
         10,
-        14,
-        7.5
+        13.5,
+        8
       ],
       "faces": {
         "north": {
           "texture": "#surface",
           "uv": [
             15.5,
-            0,
+            1.5,
             16,
-            4
+            6
           ]
         },
         "south": {
           "texture": "#surface",
           "uv": [
-            12.5,
-            1.5,
-            13,
-            5.5
+            9,
+            2,
+            9.5,
+            6.5
           ]
         },
         "east": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
-            12.5,
-            5.5
+            5,
+            4,
+            8,
+            8.5
           ]
         },
         "west": {
           "texture": "#surface",
           "uv": [
-            10,
-            1.5,
+            9.5,
+            4.5,
             12.5,
-            5.5
+            9
           ]
         },
         "up": {
           "texture": "#surface",
           "uv": [
-            13,
-            1.5,
-            13.5,
-            4
+            15,
+            2.5,
+            15.5,
+            5.5
           ]
         },
         "down": {
           "texture": "#surface",
           "uv": [
-            13.5,
-            1.5,
-            14,
-            4
+            8,
+            3,
+            8.5,
+            6
           ]
         }
       }
