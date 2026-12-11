@@ -36,7 +36,7 @@ public final class ClassState {
     public static int passiveRank(CompoundTag d,String id){var s=ClassDefinitions.SKILLS.get(id);return s!=null&&s.kind()==ClassDefinitions.Kind.PASSIVE&&s.base().equals(d.getString("Base"))&&available(d,id)&&(d.getString("Passive").equals(id)||secondPassive(d)&&d.getString("Passive2").equals(id))?Math.clamp(d.getCompound("Ranks").getInt(id),0,s.maxRank()):0;}
     public static int passive(Player p,String id){return passiveRank(data(p),id);}
     public static long remaining(Player p,String id){return Math.max(0,data(p).getCompound("Cooldowns").getLong(id)-now(p));}
-    public static void cooldown(Player p,String id,int ticks){int duration=ClassEquipmentPolicy.cooldownDuration(p,id,ticks);data(p).getCompound("Cooldowns").putLong(id,now(p)+duration);}
+    public static void cooldown(Player p,String id,int ticks){int duration=ClassEquipmentPolicy.cooldownDuration(p,id,ticks);if(p.getPersistentData().getLong("AcademyRewriteUntil")>now(p))duration=(int)Math.min(Integer.MAX_VALUE,Math.ceil(duration*1.25));data(p).getCompound("Cooldowns").putLong(id,now(p)+duration);}
     public static double branchMultiplier(Player p,String skill){return ClassBalance.branch(data(p),skill);}
     public static boolean branch(Player p,String id){var d=data(p);return fixedSlots(d)?ClassCatalog.onPath(d,id):d.getString("First").equals(id)||d.getString("Second").equals(id);}
     public static String blocker(CompoundTag d,String id){

@@ -9582,5 +9582,7 @@
   "effect.slavicmyths.void_blight": "Void Blight",
   "entity.slavicmyths.academy_magister.phase.1": "Supreme Instructor",
   "entity.slavicmyths.academy_magister.phase.2": "Spreading Blight",
-  "entity.slavicmyths.academy_magister.phase.3": "Avatar of Twisted Knowledge"
+  "entity.slavicmyths.academy_magister.phase.3": "Avatar of Twisted Knowledge",
+  "entity.slavicmyths.academy_magister_folio": "Animated Folio",
+  "entity.slavicmyths.academy_magister_echo": "Twisted Reflection"
 }

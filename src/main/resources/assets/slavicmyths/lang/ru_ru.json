@@ -9598,5 +9598,7 @@
   "effect.slavicmyths.void_blight": "Мор пустоты",
   "entity.slavicmyths.academy_magister.phase.1": "Верховный преподаватель",
   "entity.slavicmyths.academy_magister.phase.2": "Распространение Мора",
-  "entity.slavicmyths.academy_magister.phase.3": "Аватар искажённого знания"
+  "entity.slavicmyths.academy_magister.phase.3": "Аватар искажённого знания",
+  "entity.slavicmyths.academy_magister_folio": "Оживший фолиант",
+  "entity.slavicmyths.academy_magister_echo": "Искажённое отражение"
 }

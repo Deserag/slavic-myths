@@ -88,8 +88,19 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
             pose.popPose();}
         super.render(e,yaw,partial,pose,buffers,light);
     }
+    void projection(MagisterProjection e,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(180-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));
+        pose.scale(1/16F,1/16F,1/16F);
+        var out=buffers.getBuffer(e.echo()?RenderType.entityTranslucent(ATLAS):RenderType.entityCutoutNoCull(ATLAS));
+        if(!e.echo()){pose.translate(0,4,0);pose.mulPose(Axis.YP.rotationDegrees((e.tickCount+partial)*3));pose.translate(18,-34,-7);}
+        for(var node:nodes){
+            if(e.echo()?(node.name.startsWith("book")||node.name.startsWith("halo")||node.name.startsWith("tendril")||node.name.equals("core")):!node.name.equals("book0"))continue;
+            for(var v:node.vertices)if(v.min<=1&&v.max>=1)out.addVertex(pose.last().pose(),v.x,v.y,v.z).setColor(e.echo()?v.r*.55F:v.r,e.echo()?v.g*.35F:v.g,e.echo()?Math.min(1,v.b+.25F):v.b,e.echo()?.48F:1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light).setNormal(pose.last(),v.nx,v.ny,v.nz);
+        }
+        pose.popPose();
+    }
     @Override public boolean shouldRender(Magister e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(5,6,5));}
     @Override public ResourceLocation getTextureLocation(Magister e){return ATLAS;}
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
-    public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MagisterContent.TYPE.get(),MagisterRenderer::new);}
+    public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MagisterContent.TYPE.get(),MagisterRenderer::new);e.registerEntityRenderer(MagisterContent.BOOK.get(),MagisterProjectionRenderer::new);e.registerEntityRenderer(MagisterContent.ECHO.get(),MagisterProjectionRenderer::new);}
 }

@@ -235,6 +235,7 @@ public final class AcademyMainPlan implements AcademyVoxelPlan {
                 if(d>=30&&d<=43&&h==8+(x>0?1:0))return Material.BRASS;
                 if(d>=64&&d<=83&&h==9+(z>0?1:0))return Material.BRASS;
             }
+            if(h==1&&(z==-4||z==28)&&ax>=10&&ax<=12)return ax==10?Material.MECH_ACTIVATOR:ax==11?Material.MECH_CONDUIT:Material.MECH_ENERGY_CORE;
             if(h==1&&ax==5&&az==5)return Material.ARCANE_LAMP;
             if(h==1&&between(ax,11,15)&&az%10==5)return z>0?Material.BENCH_N:Material.BENCH_S;
             if(h==1&&ax==18&&az%20==10)return Material.SOUL_LIGHT;
