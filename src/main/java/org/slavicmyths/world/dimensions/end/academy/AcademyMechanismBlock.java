@@ -64,6 +64,11 @@ public final class AcademyMechanismBlock extends Block {
     private static boolean setCharge(ServerLevel w,BlockPos p,int charge){
         var s=w.getBlockState(p);return w.setBlock(p,s.setValue(CHARGE,charge),Block.UPDATE_ALL);
     }
+    public static boolean supply(ServerLevel w,BlockPos p){
+        if(!loaded(w,p))return false;
+        var s=w.getBlockState(p);
+        return s.getBlock() instanceof AcademyMechanismBlock b&&b.role==Role.SOURCE&&!s.getValue(FAULT)&&s.getValue(CHARGE)==0&&setCharge(w,p,4);
+    }
     /** One unit is moved, not copied. The receiver never drains an unloaded or damaged source. */
     public static boolean draw(ServerLevel w,BlockPos target){
         if(!loaded(w,target))return false;
@@ -89,7 +94,7 @@ public final class AcademyMechanismBlock extends Block {
         }
         int charge=s.getValue(CHARGE);
         if(role==Role.SOURCE){
-            if(charge==0&&hand.is(Items.AMETHYST_SHARD)&&setCharge(w,p,4)&&!player.isCreative())hand.shrink(1);
+            if(hand.is(Items.AMETHYST_SHARD)&&supply(w,p)&&!player.isCreative())hand.shrink(1);
             player.displayClientMessage(Component.translatable("slavicmyths.academy.charge",w.getBlockState(p).getValue(CHARGE)),true);
             return InteractionResult.CONSUME;
         }
@@ -141,7 +146,7 @@ public final class AcademyMechanismBlock extends Block {
         return role==Role.SEAL?Shapes.block():role==Role.CONDUIT?Block.box(0,5,0,16,11,16):Block.box(1,0,1,15,16,15);
     }
     @Override protected VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
-        return role==Role.SEAL&&charged(s)?Shapes.empty():getShape(s,w,p,ctx);
+        return role==Role.SEAL&&charged(s)?Shapes.or(Block.box(0,0,0,2,16,16),Block.box(14,0,0,16,16,16),Block.box(2,0,0,14,2,16),Block.box(2,14,0,14,16,16)):getShape(s,w,p,ctx);
     }
     @Override protected boolean isSignalSource(BlockState s){return role==Role.ACTIVATOR;}
     @Override protected int getSignal(BlockState s,BlockGetter w,BlockPos p,Direction d){return role==Role.ACTIVATOR&&charged(s)?15:0;}

@@ -162,4 +162,36 @@ public final class AcademyNativeQA {
         });
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyMechanismCircuit(GameTestHelper t){
+        var w=t.getLevel();
+        var core=t.absolutePos(new BlockPos(2,2,2));
+        var conduit=core.east();var cell=core.east(2);var seal=core.east(3);var activator=conduit.south();
+        var blocks=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.class;
+        var source=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ENERGY_CORE.get().defaultBlockState();
+        var wire=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CONDUIT.get().defaultBlockState();
+        var battery=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ENERGY_CELL.get().defaultBlockState();
+        var lock=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.SEAL.get().defaultBlockState();
+        var switchState=org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ACTIVATOR.get().defaultBlockState();
+        var charge=org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.CHARGE;
+        var fault=org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.FAULT;
+        w.setBlock(core,source,3);w.setBlock(conduit,wire,3);w.setBlock(cell,battery,3);w.setBlock(seal,lock,3);w.setBlock(activator,switchState,3);
+        check(!org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,seal),"no free charge");
+        check(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.supply(w,core),"source supplies four units");
+        check(!org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.supply(w,core),"cannot refill charged core");
+        check(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,cell),"storage transfer");
+        check(w.getBlockState(core).getValue(charge)==3&&w.getBlockState(cell).getValue(charge)==1,"conserved charge");
+        w.setBlock(conduit,wire.setValue(fault,true),3);
+        check(!org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,activator),"broken wire isolates endpoint");
+        check(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,seal),"storage powers isolated seal");
+        check(w.getBlockState(cell).getValue(charge)==0&&w.getBlockState(seal).getValue(charge)==1,"seal consumes exactly one unit");
+        check(w.getBlockState(seal).getCollisionShape(w,seal).toAabbs().size()>1,"open seal has frame-only collision");
+        check(!org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,seal),"fault interrupts source path");
+        w.setBlock(conduit,wire,3);
+        check(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.draw(w,activator),"repaired circuit transmits");
+        check(w.getBlockState(activator).getSignal(w,activator,net.minecraft.core.Direction.NORTH)==15,"charged activator emits redstone");
+        check(w.getBlockState(core).getValue(charge)==2,"source charge conserved");
+        t.succeed();
+    }
+
 }
