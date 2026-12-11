@@ -113,6 +113,7 @@ public final class AcademyUndergroundPlan {
         if(l==1&&a%12==9&&q%12==9)return ARCANE_LAMP;
         if(l<=4&&a==9&&range(q,10,RZ[n]-5)&&q%7<=4)return n==3?LIBRARY_SHELF_Z:BARREL;
         if(l==1&&a==12&&q%10==8)return CRATE;
+        if(l==1&&z==20&&x>=13&&x<=18)return switch(x){case 13->MECH_ENERGY_CORE;case 14->MECH_CONDUIT;case 15->MECH_ENERGY_CELL;case 16->n==2?MECH_FAULT_CONDUIT:MECH_CONDUIT;case 17->n==2?MECH_FAULT_REACTOR:MECH_ABSORBER;default->n==3?MECH_SEAL:MECH_CONTAINMENT;};
         if(n==1)return technical(x,z,l);
         if(n==2)return laboratory(x,z,l);
         return vault(x,z,l);

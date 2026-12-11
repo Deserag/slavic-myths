@@ -22,6 +22,23 @@ public final class AcademyBlocks {
     public static final DeferredHolder<Block,RotatedPillarBlock> LIBRARY_SHELF=shelf();
     public static final DeferredHolder<Block,Block> LIBRARY_CASE=add("academy_library_display",false,0);
     public static final DeferredHolder<Block,Block> LIBRARY_ATLAS=add("academy_library_atlas",false,0);
+    public static final DeferredHolder<Block,Block> ENERGY_CORE=mechanism("academy_energy_core",AcademyMechanismBlock.Role.SOURCE);
+    public static final DeferredHolder<Block,Block> CONDUIT=mechanism("academy_conduit",AcademyMechanismBlock.Role.CONDUIT);
+    public static final DeferredHolder<Block,Block> ENERGY_CELL=mechanism("academy_energy_cell",AcademyMechanismBlock.Role.CELL);
+    public static final DeferredHolder<Block,Block> ACTIVATOR=mechanism("academy_activator",AcademyMechanismBlock.Role.ACTIVATOR);
+    public static final DeferredHolder<Block,Block> SEAL=mechanism("academy_seal",AcademyMechanismBlock.Role.SEAL);
+    public static final DeferredHolder<Block,Block> ANCHOR=mechanism("academy_anchor",AcademyMechanismBlock.Role.ANCHOR);
+    public static final DeferredHolder<Block,Block> PORTAL=mechanism("academy_portal_frame",AcademyMechanismBlock.Role.PORTAL);
+    public static final DeferredHolder<Block,Block> ELEMENT_ALTAR=mechanism("academy_element_altar",AcademyMechanismBlock.Role.DEVICE);
+    public static final DeferredHolder<Block,Block> RUNE_DESK=mechanism("academy_rune_desk",AcademyMechanismBlock.Role.DEVICE);
+    public static final DeferredHolder<Block,Block> CULTIVATOR=mechanism("academy_cultivator",AcademyMechanismBlock.Role.DEVICE);
+    public static final DeferredHolder<Block,Block> REACTOR=mechanism("academy_reactor",AcademyMechanismBlock.Role.DEVICE);
+    public static final DeferredHolder<Block,Block> CONTAINMENT=mechanism("academy_containment",AcademyMechanismBlock.Role.DEVICE);
+    public static final DeferredHolder<Block,Block> ABSORBER=mechanism("academy_absorber",AcademyMechanismBlock.Role.ABSORBER);
+    private static DeferredHolder<Block,Block> mechanism(String id,AcademyMechanismBlock.Role role){
+        var b=ModBlocks.BLOCKS.register(id,()->new AcademyMechanismBlock(role,BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).strength(3).noOcclusion().lightLevel(AcademyMechanismBlock::light)));
+        ModItems.ITEMS.register(id,()->new BlockItem(b.get(),new Item.Properties()));return b;
+    }
     private static DeferredHolder<Block,RotatedPillarBlock> shelf(){
         var b=ModBlocks.BLOCKS.register("academy_library_shelf",()->new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BOOKSHELF).noOcclusion()));
         ModItems.ITEMS.register("academy_library_shelf",()->new BlockItem(b.get(),new Item.Properties()));return b;

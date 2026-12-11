@@ -100,6 +100,21 @@ public final class AcademyGenerationJobs {
         case POTTED_FERN -> Blocks.POTTED_FERN.defaultBlockState();case POTTED_WARPED_ROOTS -> Blocks.POTTED_WARPED_ROOTS.defaultBlockState();case POTTED_CRIMSON_ROOTS -> Blocks.POTTED_CRIMSON_ROOTS.defaultBlockState();
         case POTTED_ALLIUM -> Blocks.POTTED_ALLIUM.defaultBlockState();case POTTED_AZURE_BLUET -> Blocks.POTTED_AZURE_BLUET.defaultBlockState();case WATER -> Blocks.WATER.defaultBlockState();
         case WINDOW_GREEN -> Blocks.LIME_STAINED_GLASS.defaultBlockState();case WINDOW_LIGHT -> Blocks.WHITE_STAINED_GLASS.defaultBlockState();case MAGMA -> Blocks.MAGMA_BLOCK.defaultBlockState();case BLUE_ICE -> Blocks.BLUE_ICE.defaultBlockState();
+        case MECH_ENERGY_CORE -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ENERGY_CORE.get().defaultBlockState();
+        case MECH_CONDUIT -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CONDUIT.get().defaultBlockState();
+        case MECH_ENERGY_CELL -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ENERGY_CELL.get().defaultBlockState();
+        case MECH_ACTIVATOR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ACTIVATOR.get().defaultBlockState();
+        case MECH_SEAL -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.SEAL.get().defaultBlockState();
+        case MECH_ANCHOR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ANCHOR.get().defaultBlockState();
+        case MECH_PORTAL -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.PORTAL.get().defaultBlockState();
+        case MECH_ELEMENT_ALTAR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ELEMENT_ALTAR.get().defaultBlockState();
+        case MECH_RUNE_DESK -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.RUNE_DESK.get().defaultBlockState();
+        case MECH_CULTIVATOR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CULTIVATOR.get().defaultBlockState();
+        case MECH_REACTOR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.REACTOR.get().defaultBlockState();
+        case MECH_CONTAINMENT -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CONTAINMENT.get().defaultBlockState();
+        case MECH_ABSORBER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ABSORBER.get().defaultBlockState();
+        case MECH_FAULT_CONDUIT -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CONDUIT.get().defaultBlockState().setValue(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.FAULT,true);
+        case MECH_FAULT_REACTOR -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.REACTOR.get().defaultBlockState().setValue(org.slavicmyths.world.dimensions.end.academy.AcademyMechanismBlock.FAULT,true);
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}

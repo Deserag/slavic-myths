@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:block/academy_cultivator",
+  "textures": {
+    "energy": "minecraft:block/lime_concrete",
+    "accent": "minecraft:block/magenta_concrete"
+  }
+}

@@ -117,6 +117,8 @@ public final class AcademyAlchemyPlan implements AcademyVoxelPlan {
             if(l<=4&&between(q,10,28)&&q%6<=3)return (f==-1||f==0)&&x>0?BARREL:LIBRARY_SHELF_Z;
             if(l==1&&(q==9||q==27))return ARCANE_LAMP;
         }
+        if(l==1&&z==11&&x>=13&&x<=17)return switch(x){case 13->MECH_ENERGY_CORE;case 14,16->MECH_CONDUIT;case 15->MECH_ENERGY_CELL;default->MECH_REACTOR;};
+        if(l==1&&x==14&&z==12)return MECH_CONTAINMENT;
         String t=use(f,x,z);
         if(t.contains("Хранилище")||t.equals("Архив формул")){
             if(l<=3&&(a==12||a==25)&&between(q,12,26)&&q%7<=4)return l==3?BEAM:f==2?LIBRARY_SHELF_Z:BARREL;
