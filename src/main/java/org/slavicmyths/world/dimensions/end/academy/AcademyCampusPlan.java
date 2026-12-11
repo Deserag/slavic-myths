@@ -5,12 +5,13 @@ import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Mater
 /** Single deterministic plan for both operator and pre-login generation. */
 public final class AcademyCampusPlan implements AcademyVoxelPlan {
     public static final int TRAINING_X=-204,MIN_X=TRAINING_X-AcademyTrainingPlan.RX,LIBRARY_X=204,MAX_X=LIBRARY_X+AcademyLibraryPlan.RX,
-        RZ=AcademyMainPlan.RZ,DORM_Z=200,MAX_Z=DORM_Z+AcademyDormitoryPlan.RZ,BOTTOM=-54,TOP=AcademyMainPlan.TOP;
+        RZ=AcademyMainPlan.RZ,DORM_Z=200,MAX_Z=DORM_Z+AcademyDormitoryPlan.RZ,ALCHEMY_Z=-200,MIN_Z=ALCHEMY_Z-AcademyAlchemyPlan.RZ,BOTTOM=-54,TOP=AcademyMainPlan.TOP;
     private final AcademyMainPlan main;
     private final AcademyTrainingPlan training;
     private final AcademyLibraryPlan library;
     private final AcademyDormitoryPlan dorm;
-    private final int height,libraryHeight,dormHeight;
+    private final AcademyAlchemyPlan alchemy;
+    private final int height,libraryHeight,dormHeight,alchemyHeight;
     public AcademyCampusPlan(long seed){
         main=new AcademyMainPlan(seed);
         training=new AcademyTrainingPlan(seed^0x581A9E3L);
@@ -22,7 +23,12 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         dorm=new AcademyDormitoryPlan(seed^0x581D04L);
         long dm=(seed^0x581D04L)*0xff51afd7ed558ccdL;dm^=dm>>>33;
         dormHeight=(int)Math.floorMod(dm,25L)-12;
+        alchemy=new AcademyAlchemyPlan(seed^0x581A1C4L);
+        long am=(seed^0x581A1C4L)*0xc4ceb9fe1a85ec53L;am^=am>>>33;
+        alchemyHeight=(int)Math.floorMod(am,25L)-12;
     }
+    public int alchemyHeight(){return alchemyHeight;}
+    public int alchemyBridgeFloor(int z){if(z>=-75)return 0;if(z<=-136)return alchemyHeight;return (int)Math.round(alchemyHeight*((-75-z)/61.0));}
     public int dormHeight(){return dormHeight;}
     public int dormBridgeFloor(int z){if(z<=75)return 0;if(z>=140)return dormHeight;return (int)Math.round(dormHeight*((z-75)/65.0));}
     public int trainingHeight(){return height;}
@@ -33,9 +39,21 @@ public final class AcademyCampusPlan implements AcademyVoxelPlan {
         if(x<=-129)return height;
         return (int)Math.round(height*((-100-x)/29.0));
     }
-    public String roomName(int x,int y,int z){return z>=140?dorm.roomName(x,y-dormHeight,z-DORM_Z):x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
+    public String roomName(int x,int y,int z){return z<=-136?alchemy.roomName(x,y-alchemyHeight,z-ALCHEMY_Z):z>=140?dorm.roomName(x,y-dormHeight,z-DORM_Z):x<-130?training.roomName(x-TRAINING_X,y-height,z):x>=130?library.roomName(x-LIBRARY_X,y-libraryHeight,z):main.roomName(x,y,z);}
     public AcademyMainPlan.Material material(int x,int y,int z){
         int q=Math.abs(z),a=Math.abs(x);
+        // Northern gallery connects the inhabited main nave to the alchemical college.
+        if(z>=-168&&z<=-44&&a<=5){
+            int f=alchemyBridgeFloor(z),h=y-f;
+            if(h==0){if(a<=3){if(alchemyBridgeFloor(z-1)<f)return STAIR_SOUTH;if(alchemyBridgeFloor(z+1)<f)return STAIR_NORTH;}return TRIM;}
+            if(h==-1)return BRICK;
+            if(h>=1&&h<=5&&a<=3)return null;
+            if(a==4&&h==1)return FENCE;
+            if(a==5&&h>=1&&h<=6&&Math.floorMod(z+168,10)<=1)return h==1||h==6?TRIM:TUFF;
+            if(h==6||h==7&&a<=2)return a==5?TRIM:ROOF_TEAL;
+            if(h>=-9&&h<=-2&&a>=3){int u=Math.floorMod(z+168,10);if(h==-2||u<=1)return BRICK;}
+        }
+        if(z<=-136)return alchemy.material(x,y-alchemyHeight,z-ALCHEMY_Z);
         if(z>=60&&z<=170&&a<=5){
             int f=dormBridgeFloor(z),h=y-f;
             if(h==0){if(a<=3){if(dormBridgeFloor(z-1)<f)return STAIR_SOUTH;if(dormBridgeFloor(z+1)<f)return STAIR_NORTH;}return TRIM;}
