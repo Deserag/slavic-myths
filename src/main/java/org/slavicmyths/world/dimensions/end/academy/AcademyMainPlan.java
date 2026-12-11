@@ -171,6 +171,7 @@ public final class AcademyMainPlan {
             if((y==10||y==30||y==50)&&az==29)return Material.TRIM;
             if(y>=44&&y<=52&&d==0&&az==30)return Material.ROOF_TEAL;
         }
+        if(y==50&&ax<=10&&az<=10&&(ax==10||az==10||ax==az))return Material.TILE;
         if(body(x,z)&&y<=50){
             if(ax<=23)return center(x,y,z);
             return wing(x,y,z);
@@ -193,7 +194,6 @@ public final class AcademyMainPlan {
             }
             if(ax==19&&az%10==0&&h<=27)return Material.COLUMN;
             if(az%10==0&&h>=26&&h<=roof-3&&Math.abs(h-(43-ax))<=1)return Material.TUFF;
-            if(h==1&&ax<=10&&az<=10&&(ax==10||az==10||ax==az))return Material.TILE;
             if(h<=3&&ax<=3&&az<=3)return h==3&&ax<=1&&az<=1?Material.CHISELED:Material.TRIM;
             if(h>=4&&h<=8&&ax+az<=Math.max(1,7-h))return Material.CRYSTAL;
             if(h==1&&between(ax,11,15)&&az%10==5)return z>0?Material.BENCH_N:Material.BENCH_S;
