@@ -61,7 +61,7 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
             if(a>=14&&a<=18&&q==40&&y<=2)return AMETHYST;
             return null;
         }
-        if(y==-10||y==0)return floor(a,q);
+        if(y==-10||y==0&&a<=20)return floor(a,q);
         int roof=roof(a,q);
         // High eaves and closed, stepped roof shells; top storey opens directly into roof volume.
         if(y>roof)return null;
