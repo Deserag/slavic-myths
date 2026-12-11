@@ -85,7 +85,8 @@ public final class AcademyMainPlanCheck {
                 }
             }
             require(p.material(0,59,0)==ARCANE_CORE&&p.material(0,63,0)==ARCANE_TIP_UP,"missing suspended core");
-            require(p.material(14,29,20)!=null,"truncated nave pier");
+            for(int y=1;y<30;y++)require(p.material(14,y,20)!=null,"truncated nave pier "+y);
+            require(p.rooms().stream().anyMatch(room->room.use().equals("library")),"missing teaching library");
             int rails=0;
             for(int y=1;y<Y;y++)for(int z=-ZS;z<=ZS;z++)for(int x=-XS;x<=XS;x++){
                 var m=at(vox,x,y,z);

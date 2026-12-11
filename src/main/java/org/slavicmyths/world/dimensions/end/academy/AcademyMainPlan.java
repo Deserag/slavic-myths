@@ -31,7 +31,7 @@ public final class AcademyMainPlan {
     private static String use(int f,int s,int b,int h){return switch(f){
         case 0 -> b==0?(h>0?"reception":"registrar"):(s==h?"cloakroom":"guard");
         case 1 -> b==0?"lecture":s==h?"seminar":"history";
-        case 2 -> b==0?(s==h?"research":"alchemy"):(h>0?"practice":s<0?"runes":"enchantment");
+        case 2 -> b==0?(s==h?"research":"alchemy"):(h>0?(s>0?"practice":"library"):s<0?"runes":"enchantment");
         case 3 -> b==0?(h>0?"faculty":"office"):(s==h?"maps":"consultation");
         default -> b==0?(h>0?"council":"meeting"):(s==h?"rector":"archive");
     };}
@@ -45,7 +45,7 @@ public final class AcademyMainPlan {
             case "history" -> "История магии";case "research" -> "Исследования";case "runes" -> "Кафедра рун";
             case "alchemy" -> "Алхимия";case "practice" -> "Практикум";case "enchantment" -> "Зачарование";
             case "faculty" -> "Преподаватели";case "office" -> "Кабинет магистра";case "maps" -> "Картография";
-            case "consultation" -> "Консультации";case "council" -> "Зал совета";case "meeting" -> "Зал собраний";
+            case "library" -> "Учебная библиотека";case "consultation" -> "Консультации";case "council" -> "Зал совета";case "meeting" -> "Зал собраний";
             case "rector" -> "Ректорат";case "archive" -> "Архив";default -> "Академия";
         };
     }
@@ -299,6 +299,9 @@ public final class AcademyMainPlan {
         if(ax>=11&&ax<=20&&stairAir(sx,y,z,5))return null;
         boolean nave=ax<=10&&between(z,-33,43);
         boolean bridge=az<=3;
+        // Bundled nave piers also occupy the gallery cutouts at Y=10/20.
+        if(y>0&&y<30&&ax>=13&&ax<=15&&Math.floorMod(z+40,12)<=1&&az>=10)
+            return l==0||l==1||l==8||y>=28?Material.TRIM:ax==14?Material.COLUMN:Material.STONE_RIB;
         if(l==0){
             if(y>0&&y<30&&nave&&!bridge)return null;
             if(y>0&&y<30&&ax<=15&&z>=16&&z<=43)return null;
@@ -408,6 +411,18 @@ public final class AcademyMainPlan {
             if(l<=3&&u==1&&between(v,15,20))return Material.BOOK_CASE;
             return null;
         }
+        if(type.equals("library")){
+            // Six tall bookcase groups on wood plinths, clear cross-aisles, reading tables and a catalogue.
+            if((u==1||u==13)&&between(v,5,21)&&v%7<=4&&l<=6)return l==6?Material.BEAM:Material.BOOK_CASE;
+            if((u==4||u==10)&&between(v,8,15)&&v%7<=3&&l<=4)return l==4?Material.BEAM:Material.BOOK_CASE;
+            if(l==1&&between(u,5,9)&&v==18)return Material.TABLE;
+            if(l==1&&(u==5||u==7||u==9)&&v==17)return chair(z);
+            if(l==2&&u==6&&v==18)return Material.ARCANE_BOOKS;
+            if(l==2&&u==8&&v==18)return Material.CANDLE_LIGHT;
+            if(l==1&&u==7&&v==21)return Material.LECTERN;
+            if(l==1&&u==12&&v==20)return Material.ARCANE_LAMP;
+            return null;
+        }
         if(type.equals("research")){
             if(l==1&&((u==3||u==11)&&between(v,6,18)&&v%4<=1||between(u,5,9)&&v==18))return Material.TABLE;
             if(l==2&&u==3&&v==8||l==2&&u==11&&v==12)return Material.ARCANE_ORRERY;
@@ -489,7 +504,7 @@ public final class AcademyMainPlan {
         if(l==1&&u==12&&v==20)return Material.ARCANE_LAMP;
         if(l<=3&&(u==1||u==13)&&between(v,8,20)&&v%7<=3)return Material.BOOK_CASE;
         if(l==1&&u==3&&between(v,17,20))return Material.CABINET;
-        if(l==1&&u==7&&v==19)return type.equals("rector")?Material.ENCHANT:Material.LECTERN;
+        if(l==1&&u==7&&v==19)return Material.LECTERN;
         return null;
     }
 }
