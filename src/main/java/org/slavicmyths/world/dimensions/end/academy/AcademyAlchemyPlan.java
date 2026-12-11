@@ -180,7 +180,7 @@ public final class AcademyAlchemyPlan implements AcademyVoxelPlan {
             return (a+q)%13==0?WINDOW_VIOLET:GLASS;
         }
         if(y==10)return atrium(a,q)?null:floor(a,q);
-        if(y==11&&atriumEdge(a,q))return FENCE;
+        if(y>=11&&atriumEdge(a,q))return y==11?FENCE:null;
         if(y>=10&&atrium(a,q))return null;
         // Walkways along the central axis, perimeter and between planter rows.
         int l=y<10?y:y-10;
