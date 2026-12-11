@@ -1,6 +1,7 @@
 package org.slavicmyths.marine.forbiddencity;
 
 import net.minecraft.core.BlockPos;
+import org.slavicmyths.entity.creatures.water.MorRusalkaEntity;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.*;
@@ -36,6 +37,34 @@ public final class MorCityGuards {
             mob.setPersistenceRequired();mob.setHealth(mob.getMaxHealth());
             equip(mob,i%2==0?Items.TRIDENT:Items.IRON_SWORD);
             mob.setUUID(java.util.UUID.nameUUIDFromBytes(("slavicmyths:forbidden_city:"+origin.asLong()+":"+i).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+            if(world.addFreshEntity(mob))count++;
+        }
+        return count+populateRusalki(world,origin,clip);
+    }
+    private static final int[][] RUSALKA_POSTS={
+        {0,2,13},{-53,2,-46},{53,2,-46},{-53,2,46},{53,2,46},
+        {-1,2,-69},{-6,2,-85},{6,2,-100},{0,2,-111}
+    };
+    private static int populateRusalki(ServerLevelAccessor world,BlockPos origin,BoundingBox clip){
+        int count=0;
+        for(int i=0;i<RUSALKA_POSTS.length;i++){
+            int[] post=RUSALKA_POSTS[i];BlockPos pos=origin.offset(post[0],post[1],post[2]);
+            if(!clip.isInside(pos))continue;
+            MorRusalkaEntity mob=MorCityContent.RUSALKA.get().create(world.getLevel());
+            if(mob==null)continue;
+            // Each city has a stable mix of all three morphs, independent of chunk order.
+            mob.setMorph(MorRusalkaEntity.Morph.of(i%3),true);
+            mob.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);
+            var bb=mob.getBoundingBox();
+            BlockPos lo=BlockPos.containing(bb.minX,bb.minY,bb.minZ),hi=BlockPos.containing(bb.maxX-.001,bb.maxY-.001,bb.maxZ-.001);
+            if(!clip.isInside(lo)||!clip.isInside(hi))continue;
+            boolean safe=true;
+            for(BlockPos at:BlockPos.betweenClosed(lo,hi)){
+                if(!world.getFluidState(at).is(FluidTags.WATER)||!world.getBlockState(at).getCollisionShape(world,at).isEmpty()){safe=false;break;}
+            }
+            if(!safe)continue;
+            mob.home=pos;mob.setPersistenceRequired();
+            mob.setUUID(java.util.UUID.nameUUIDFromBytes(("slavicmyths:forbidden_city:rusalka:"+origin.asLong()+":"+i).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
             if(world.addFreshEntity(mob))count++;
         }
         return count;

@@ -9544,4 +9544,7 @@
   "entity.slavicmyths.mor_drowned_skeleton": "Моровой скелет-утопленник",
   "item.slavicmyths.mor_drowned_spawn_egg": "Яйцо призыва морового утопленника",
   "item.slavicmyths.mor_drowned_skeleton_spawn_egg": "Яйцо призыва морового скелета-утопленника"
+,
+  "entity.slavicmyths.mor_rusalka": "Моровая русалка",
+  "item.slavicmyths.mor_rusalka_spawn_egg": "Яйцо призыва моровой русалки"
 }

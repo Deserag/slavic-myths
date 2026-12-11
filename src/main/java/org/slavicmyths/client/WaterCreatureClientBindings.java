@@ -17,6 +17,7 @@ final class WaterCreatureClientBindings {
         event.registerEntityRenderer(ModEntities.VODYANOY.get(),m->new WaterSpiritRenderer(m,false));
 
         event.registerEntityRenderer(ModEntities.RUSALKA.get(),RusalkaRenderer::new);
+        event.registerEntityRenderer(org.slavicmyths.marine.forbiddencity.MorCityContent.RUSALKA.get(),ctx->new RusalkaRenderer(ctx,true));
 
         event.registerEntityRenderer(ModEntities.PIKE.get(),m->new RiverFishRenderer(m,0));
 
