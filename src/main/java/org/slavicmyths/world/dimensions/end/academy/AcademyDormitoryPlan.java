@@ -9,7 +9,7 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
     public AcademyDormitoryPlan(long seed){this.seed=seed;}
     private static boolean between(int v,int a,int b){return v>=a&&v<=b;}
     private static boolean body(int a,int q){return a<=66&&q<=30;}
-    private static int roof(int a,int q){return a<=20?57-q/2:46-q/2;}
+    private static int roof(int a,int q){return a<=20?57-q/3:50-q/3;}
     private static AcademyMainPlan.Material floor(int a,int q){return a%8==0||q%8==0?TRIM:(a/4+q/4)%2==0?FLOOR:DARK_TILE;}
     private static boolean lane(int a,int z,int f){return between(a,f%2==0?57:62,f%2==0?59:64)&&between(z,-5,4);}
     private static int step(int z,int f){return f%2==0?z+6:5-z;}
@@ -67,7 +67,7 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
         if(y>roof)return null;
         int nextRoof=roof(a,Math.min(30,q+1));
         if(y>=nextRoof-1)return a%11==0||q==30?TRIM:ROOF_TEAL;
-        if(a==66||q==30||a==21&&y>46-q/2){
+        if(a==66||q==30||a==21&&y>50-q/3){
             if(q==30&&a<=5&&y>=1&&y<=9)return null;
             int d=(q==30?Math.floorMod(a,11):Math.floorMod(q,11))-5;
             if(y>=1&&l>=3&&l<=7&&Math.abs(d)<=2)return d==0?MULLION:l==3?WINDOW_AMBER:WINDOW_VIOLET;
@@ -89,6 +89,7 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
             return null;
         }
         if(q==6){
+            if(a>=56&&a<=64&&l<=4)return null;
             if((a==30||a==47)&&l<=2)return door(z,l);
             return l==9?BEAM:BRICK;
         }
@@ -144,14 +145,13 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
     private AcademyMainPlan.Material hall(int a,int y,int z){
         int q=Math.abs(z),l=Math.floorMod(y,10);
         if(y<0){
-            if(a==20)return BRICK;
+            if(a==20)return q<=5&&l<=5?null:BRICK;
             if(l<=3&&a>=14&&q>=8&&q%6<=3)return BARREL;
             if(l==1&&a>=5&&a<=9&&q%8<=2)return TABLE;
             return null;
         }
         if(a==20){
             if(q<=5&&y<=5)return null;
-            if(y>=10&&l<=5&&q<=5)return null;
             return l==0||l==9?TRIM:BRICK;
         }
         // Open refectory, long tables and a service counter. Central route stays unobstructed.
