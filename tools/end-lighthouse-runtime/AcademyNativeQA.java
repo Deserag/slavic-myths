@@ -125,4 +125,41 @@ public final class AcademyNativeQA {
         });
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyUndergroundFixtures(GameTestHelper t){
+        var w=t.getLevel();var p=new AcademyMainPlan(581L);
+        var stair=t.absolutePos(new BlockPos(2,2,2));
+        var stairState=AcademyGenerationJobs.plannedState(p,-29,-6,48);
+        check(stairState.getBlock() instanceof StairBlock&&stairState.getValue(StairBlock.FACING)==net.minecraft.core.Direction.SOUTH,"underground stair orientation");
+        w.setBlock(stair.below(),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState(),2);
+        w.setBlock(stair,stairState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        var sign=t.absolutePos(new BlockPos(2,2,5));
+        w.setBlock(sign.south(),AcademyGenerationJobs.plannedState(p,18,-9,6),2);
+        var signState=AcademyGenerationJobs.plannedState(p,18,-9,5);
+        check(signState.is(Blocks.DARK_OAK_WALL_SIGN),"underground sign palette");
+        w.setBlock(sign,signState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        var door=t.absolutePos(new BlockPos(2,2,8));
+        w.setBlock(door.below(),AcademyGenerationJobs.plannedState(p,-17,-12,6),2);
+        var lower=AcademyGenerationJobs.plannedState(p,-17,-11,6);
+        var upper=AcademyGenerationJobs.plannedState(p,-17,-10,6);
+        w.setBlock(door,lower,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        w.setBlock(door.above(),upper,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        var relic=t.absolutePos(new BlockPos(5,2,5));
+        w.setBlock(relic.below(),AcademyGenerationJobs.plannedState(p,15,-35,15),2);
+        var relicState=AcademyGenerationJobs.plannedState(p,15,-34,15);
+        check(relicState.is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_CASE.get()),"vault display palette");
+        w.setBlock(relic,relicState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        var core=t.absolutePos(new BlockPos(5,2,8));
+        var coreState=AcademyGenerationJobs.plannedState(p,0,-40,0);
+        check(coreState.is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CORE.get()),"ancient core palette");
+        w.setBlock(core,coreState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        t.runAfterDelay(3,()->{
+            check(w.getBlockState(stair).equals(stairState),"stair placement");
+            check(w.getBlockState(sign).canSurvive(w,sign)&&w.getBlockEntity(sign)!=null,"supported dungeon sign");
+            check(w.getBlockState(door).equals(lower)&&w.getBlockState(door.above()).equals(upper)&&lower.canSurvive(w,door)&&upper.canSurvive(w,door.above()),"dungeon door halves");
+            check(w.getBlockState(relic).equals(relicState)&&w.getBlockState(core).equals(coreState),"vault and core fixtures");
+            t.succeed();
+        });
+    }
+
 }
