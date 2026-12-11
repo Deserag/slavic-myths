@@ -49,7 +49,7 @@ public final class AcademyMainPlanCheck {
                 int furniture=0,tables=0,chairs=0,lights=0;
                 for(int u=1;u<15;u++)for(int v=1;v<23;v++)for(int l=1;l<9;l++){
                     var m=p.material(room.side()*(24+room.bay()*15+u),f+l,room.half()*(4+v));
-                    if(m==TABLE||m==CHAIR_N||m==CHAIR_S||m==CHAIR_E||m==CHAIR_W||m==BOOK_CASE||m==CABINET||m==LECTERN)furniture++;
+                    if(m==TABLE||m==CHAIR_N||m==CHAIR_S||m==CHAIR_E||m==CHAIR_W||m==BOOK_CASE||m==CABINET||m==LECTERN||m==WARDROBE_N_LOWER||m==WARDROBE_S_LOWER||m==CRATE)furniture++;
                     if(m==TABLE)tables++;
                     if(m==CHAIR_N||m==CHAIR_S||m==CHAIR_E||m==CHAIR_W)chairs++;
                     if(m==CANDLE_LIGHT||m==SOUL_LIGHT)lights++;
