@@ -96,7 +96,9 @@ public final class AcademyGenerationJobs {
         case LIBRARY_ATLAS -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_ATLAS.get().defaultBlockState();
         case BED_N_FOOT -> bed(Direction.NORTH,net.minecraft.world.level.block.state.properties.BedPart.FOOT);case BED_N_HEAD -> bed(Direction.NORTH,net.minecraft.world.level.block.state.properties.BedPart.HEAD);
         case BED_S_FOOT -> bed(Direction.SOUTH,net.minecraft.world.level.block.state.properties.BedPart.FOOT);case BED_S_HEAD -> bed(Direction.SOUTH,net.minecraft.world.level.block.state.properties.BedPart.HEAD);
-        case FURNACE -> Blocks.FURNACE.defaultBlockState();
+        case FURNACE -> Blocks.FURNACE.defaultBlockState();case MOSS_PLANTER -> Blocks.MOSS_BLOCK.defaultBlockState();
+        case POTTED_FERN -> Blocks.POTTED_FERN.defaultBlockState();case POTTED_WARPED_ROOTS -> Blocks.POTTED_WARPED_ROOTS.defaultBlockState();case POTTED_CRIMSON_ROOTS -> Blocks.POTTED_CRIMSON_ROOTS.defaultBlockState();
+        case POTTED_ALLIUM -> Blocks.POTTED_ALLIUM.defaultBlockState();case POTTED_AZURE_BLUET -> Blocks.POTTED_AZURE_BLUET.defaultBlockState();case WATER -> Blocks.WATER.defaultBlockState();
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
@@ -117,7 +119,7 @@ if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SI
 String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
 if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
-front=front.setMessage(3,Component.literal(dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":"Этаж "+(dy/10+1)));
+front=front.setMessage(3,Component.literal(dz<=-136?"Алхимия":dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":"Этаж "+(dy/10+1)));
 sign.setText(front,true);sign.setChanged();
 }
     }
@@ -128,10 +130,10 @@ sign.setText(front,true);sign.setChanged();
         return actual.isAir()&&w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
     }
     private static boolean supportSensitive(AcademyMainPlan.Material m,BlockState desired){
-        return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
+        return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof FlowerPotBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
     }
     private static BoundingBox bounds(BlockPos origin,boolean campus){
-        if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()-AcademyCampusPlan.RZ,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.MAX_Z);
+        if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()+AcademyCampusPlan.MIN_Z,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.MAX_Z);
         return new BoundingBox(origin.getX()-AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.BOTTOM,origin.getZ()-AcademyMainPlan.RZ,origin.getX()+AcademyMainPlan.RX,origin.getY()+AcademyMainPlan.TOP,origin.getZ()+AcademyMainPlan.RZ);
     }
     /** Dedicated test preset only: same block plan and palette as manual generation, before login.
@@ -163,8 +165,11 @@ sign.setText(front,true);sign.setChanged();
                             var m=plan.material(dx,dy,dz);if(m==null)continue;
                             var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
                             if(phase==1){
+                                if(m==AcademyMainPlan.Material.WATER)continue;
                                 if(!placeExpected(w,pos,desired))throw new IllegalStateException("Academy placement failed: "+pos.toShortString());
                                 writeSign(w,pos,plan,m,dx,dy,dz);
+                            }else if(m==AcademyMainPlan.Material.WATER){
+                                if(!placeExpected(w,pos,desired))throw new IllegalStateException("Academy irrigation placement failed: "+pos.toShortString());
                             }else if(supportSensitive(m,desired)){
                                 var actual=w.getBlockState(pos);
                                 if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Invalid academy fixture: "+pos.toShortString());
@@ -205,9 +210,10 @@ sign.setText(front,true);sign.setChanged();
                         if(phase==1){if(!w.getBlockState(pos).isAir()||w.getBlockEntity(pos)!=null)throw new IllegalStateException("Площадка не свободна: "+pos.toShortString());}
                         else{int dx=x-origin.getX(),dy=y-origin.getY(),dz=z-origin.getZ();var m=plan.material(dx,dy,dz);
                             if(m!=null){var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
-                                if(phase==2){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
-                                    writeSign(w,pos,plan,m,dx,dy,dz);
+                                if(phase==2){if(m!=AcademyMainPlan.Material.WATER){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
+                                    writeSign(w,pos,plan,m,dx,dy,dz);}
                                 }
+                                else if(m==AcademyMainPlan.Material.WATER){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось заполнить канал: "+pos.toShortString());changed++;}
                                 else if(supportSensitive(m,desired)){
                                     var actual=w.getBlockState(pos);
                                     if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
