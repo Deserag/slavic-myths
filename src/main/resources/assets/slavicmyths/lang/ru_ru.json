@@ -9555,5 +9555,14 @@
   "boss.slavicmyths.chernorizets.ritual": "Великий обряд",
   "effect.slavicmyths.ritual_silence": "Безмолвие",
   "effect.slavicmyths.ritual_mark": "Ритуальная метка",
-  "effect.slavicmyths.nav_call": "Зов Нави"
+  "effect.slavicmyths.nav_call": "Зов Нави",
+  "block.slavicmyths.academy_arcane_core": "Сердце магического кристалла",
+  "block.slavicmyths.academy_crystal_tip": "Вершина магического кристалла",
+  "block.slavicmyths.academy_crystal_tip_down": "Нижняя грань магического кристалла",
+  "block.slavicmyths.academy_orrery": "Академическая армиллярная сфера",
+  "block.slavicmyths.academy_book_stack": "Стопка магических фолиантов",
+  "block.slavicmyths.academy_arcane_diagram": "Схема высшей магии",
+  "block.slavicmyths.academy_caged_lamp": "Академический рунический светильник",
+  "block.slavicmyths.academy_banner": "Геральдика академии",
+  "block.slavicmyths.academy_rune_tile": "Руническая плитка академии"
 }

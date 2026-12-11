@@ -6,14 +6,14 @@ import java.util.List;
 /** V3. Central nave, four independent inhabited towers and recessed academic wings.
  * A single voxel query is shared by the preview renderer and geometry tests. */
 public final class AcademyMainPlan {
-    public static final int VERSION=3,RX=100,RZ=75,BOTTOM=-44,TOP=104,FLOORS=5,STOREY=10;
+    public static final int VERSION=4,RX=100,RZ=75,BOTTOM=-44,TOP=104,FLOORS=5,STOREY=10;
     public enum Material {
         ROCK,LAND,BRICK,TRIM,COLUMN,ROOF,GLASS,FLOOR,WOOD,BOOKS,LECTERN,BARREL,BOARD,
         STAIR_SOUTH,STAIR_NORTH,FENCE,CRYSTAL,MULLION,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER,
         CANDLE_LIGHT,SOUL_LIGHT,UNLIT_CANDLE,CHAIN,CAULDRON,BREWING,ENCHANT,AMETHYST,IRON_BARS,BRASS,CHISELED,
         STAIR_EAST,STAIR_WEST,TUFF,ROOF_TEAL,WINDOW_AMBER,WINDOW_VIOLET,TILE,DARK_TILE,BEAM,
         TABLE,CHAIR_N,CHAIR_S,CHAIR_E,CHAIR_W,BENCH_N,BENCH_S,CABINET,CRATE,WARDROBE_N_LOWER,WARDROBE_N_UPPER,
-        WARDROBE_S_LOWER,WARDROBE_S_UPPER,BOOK_CASE,SOUL_WALL_N,SOUL_WALL_S
+        WARDROBE_S_LOWER,WARDROBE_S_UPPER,BOOK_CASE,SOUL_WALL_N,SOUL_WALL_S, ARCANE_CORE,ARCANE_TIP_UP,ARCANE_TIP_DOWN,ARCANE_ORRERY,ARCANE_BOOKS,ARCANE_DIAGRAM,ARCANE_LAMP,ROOM_SIGN_N,ROOM_SIGN_S,PURPLE_RUNE,STONE_RIB,BANNER
     }
     public record Room(int floor,int side,int bay,int half,int x0,int x1,int z0,int z1,String use){}
     public record Tower(int x,int z,int levels,int roofTop){}
@@ -31,11 +31,24 @@ public final class AcademyMainPlan {
     private static String use(int f,int s,int b,int h){return switch(f){
         case 0 -> b==0?(h>0?"reception":"registrar"):(s==h?"cloakroom":"guard");
         case 1 -> b==0?"lecture":s==h?"seminar":"history";
-        case 2 -> b==0?(s==h?"runes":"alchemy"):(h>0?"practice":"enchantment");
+        case 2 -> b==0?(s==h?"research":"alchemy"):(h>0?"practice":s<0?"runes":"enchantment");
         case 3 -> b==0?(h>0?"faculty":"office"):(s==h?"maps":"consultation");
         default -> b==0?(h>0?"council":"meeting"):(s==h?"rector":"archive");
     };}
     public List<Room> rooms(){return rooms;}
+    public String roomName(int x,int y,int z){
+        int ax=Math.abs(x),f=y/10,b=Math.min(1,(ax-24)/15);
+        if(f==5)return "Верхняя мастерская";
+        return switch(use(f,x<0?-1:1,b,z<0?-1:1)){
+            case "reception" -> "Приёмная";case "registrar" -> "Канцелярия";case "cloakroom" -> "Гардероб";
+            case "guard" -> "Караульная";case "lecture" -> "Лекционный зал";case "seminar" -> "Семинарская";
+            case "history" -> "История магии";case "research" -> "Исследования";case "runes" -> "Кафедра рун";
+            case "alchemy" -> "Алхимия";case "practice" -> "Практикум";case "enchantment" -> "Зачарование";
+            case "faculty" -> "Преподаватели";case "office" -> "Кабинет магистра";case "maps" -> "Картография";
+            case "consultation" -> "Консультации";case "council" -> "Зал совета";case "meeting" -> "Зал собраний";
+            case "rector" -> "Ректорат";case "archive" -> "Архив";default -> "Академия";
+        };
+    }
     private int hash(int x,int y,int z){long n=seed+x*341873128712L+z*132897987541L+y*42317861L;n=(n^(n>>>33))*0xff51afd7ed558ccdL;return (int)(n^(n>>>33));}
     private static boolean between(int a,int lo,int hi){return a>=lo&&a<=hi;}
     private static int oct(int x,int z){int a=Math.abs(x),b=Math.abs(z);return Math.max(Math.max(a,b),(a+b+2)/2);}
@@ -172,7 +185,11 @@ public final class AcademyMainPlan {
             if((y==10||y==30||y==50)&&az==29)return Material.TRIM;
             if(y>=44&&y<=52&&d==0&&az==30)return Material.ROOF_TEAL;
         }
-        if(y==50&&ax<=10&&az<=10&&(ax==10||az==10||ax==az))return Material.TILE;
+        if(y==50&&ax<=12&&az<=12){
+            int d=ax*ax+az*az;
+            if(d>=96&&d<=130||d<=100&&(ax==az||ax==0||az==0))return Material.PURPLE_RUNE;
+        }
+        if(y==50&&ax<=70&&az<=29&&ax>=24)return floor(x,z);
         if(body(x,z)&&y<=50){
             if(ax<=23)return center(x,y,z);
             return wing(x,y,z);
@@ -184,6 +201,7 @@ public final class AcademyMainPlan {
             if(h>roof)return null;
             if(h>=roof-1)return (az%10==0||ax==0)?Material.TRIM:Material.ROOF_TEAL;
             if(ax==24||az==40){
+                if(ax==24&&az<=3&&h<=5)return null;
                 if(az==40){
                     int dy=h-27,r2=ax*ax+dy*dy;
                     if(r2<=100)return (ax==0||dy==0||Math.abs(ax)==Math.abs(dy))?Material.MULLION:r2>=73?Material.WINDOW_AMBER:Material.WINDOW_VIOLET;
@@ -193,35 +211,66 @@ public final class AcademyMainPlan {
                 if((ax==24?az%10==0:ax%8==0))return Material.TUFF;
                 return masonry(x,y,z);
             }
-            if(ax==19&&az%10==0&&h<=27)return Material.COLUMN;
-            if(az%10==0&&h>=26&&h<=roof-3&&Math.abs(h-(43-ax))<=1)return Material.TUFF;
-            if(h<=3&&ax<=3&&az<=3)return h==3&&ax<=1&&az<=1?Material.CHISELED:Material.TRIM;
-            if(h>=4&&h<=8&&ax+az<=Math.max(1,7-h))return Material.CRYSTAL;
+            if(ax>=18&&ax<=20&&az%10<=1&&h<=roof-2)return h%10==0||h==roof-2?Material.TRIM:ax==19?Material.COLUMN:Material.STONE_RIB;
+            if(az%10==0&&h>=27&&h<=roof-2&&Math.abs(h-(49-ax))<=2)return Material.STONE_RIB;
+            if(az%20==10&&ax==17&&h>=8&&h<=14)return Material.BANNER;
+            if(ax==17&&az%20==10&&h==5)return Material.ARCANE_LAMP;
+            if(h==1&&ax+az<=7&&Math.max(ax,az)<=5)return Material.TRIM;
+            if(h==2&&ax+az<=5&&Math.max(ax,az)<=4)return Material.STONE_RIB;
+            if(h==3&&ax+az<=3)return Material.CHISELED;
+            if(h==5&&ax==0&&az==0)return Material.ARCANE_TIP_DOWN;
+            if(h>=6&&h<=12){
+                int radius=h==6||h==12?0:h==7||h==11?1:2;
+                if(ax+az<=radius)return Material.ARCANE_CORE;
+            }
+            if(h==13&&ax==0&&az==0)return Material.ARCANE_TIP_UP;
+            if(h>=7&&h<=10){
+                int d=ax*ax+az*az;
+                if(d>=30&&d<=43&&h==8+(x>0?1:0))return Material.BRASS;
+                if(d>=64&&d<=83&&h==9+(z>0?1:0))return Material.BRASS;
+            }
+            if(h==1&&ax==5&&az==5)return Material.ARCANE_LAMP;
             if(h==1&&between(ax,11,15)&&az%10==5)return z>0?Material.BENCH_N:Material.BENCH_S;
             if(h==1&&ax==18&&az%20==10)return Material.SOUL_LIGHT;
             return null;
         }
-        if(y>50&&ax>=24&&ax<=70&&az<=29){
-            // Cross-gables add a second roof direction to each teaching wing.
-            int bayCenter=ax<39?31:46,du=Math.abs(ax-bayCenter);
-            if(du<=6&&az>=19&&az<=29){
-                int cross=65-du;
-                if(y<=cross&&y>=54){
-                    if(y>=cross-1)return az==29?Material.TUFF:Material.ROOF_TEAL;
-                    if(az==29){
-                        if(du<=2&&y>=56&&y<=61-du)return du==0?Material.MULLION:Material.GLASS;
-                        if(du==6||du==3||y==54)return Material.TUFF;
-                        return Material.BRICK;
-                    }
-                    if(du==6)return Material.BRICK;
-                }
-            }
-            int roof=53+(29-az)/2;
-            if(y==roof||y==roof-1)return ax%15==9?Material.TRIM:Material.ROOF_TEAL;
-            if((ax==70||ax==24)&&y<roof&&!(az<=3&&y<=54))return Material.BRICK;
-        }
+        if(y>50&&ax>=25&&ax<=70&&az<=29)return attic(x,y,z);
         // A small number of courtyard lanterns on decorated plinths.
         if(y<=3&&ax==10&&z>=55&&z<=65&&z%10==5)return y==3?Material.SOUL_LIGHT:y==2?Material.CHISELED:Material.TRIM;
+        return null;
+    }
+    private static int atticRoof(int ax,int az){
+        int base=54+(29-az)/2;
+        int center=ax<39?31:46,du=Math.abs(ax-center);
+        return du<=6&&az>=17&&ax<=53?Math.max(base,68-du):base;
+    }
+    private Material attic(int x,int y,int z){
+        int ax=Math.abs(x),az=Math.abs(z),h=y-50,roof=atticRoof(ax,az);
+        if(y>roof)return null;
+        if(y>=roof-1)return (ax%15==9||az==29)?Material.TRIM:Material.ROOF_TEAL;
+        if(az==29||ax==70){
+            int d=Math.abs(ax-(ax<39?31:46));
+            if(az==29&&d<=2&&h>=4&&h<=10-d)return d==0?Material.MULLION:Material.GLASS;
+            return h==1?Material.TUFF:Material.BRICK;
+        }
+        if(az==3&&ax<=54&&Math.floorMod(ax-24,15)==10&&h==3)return z>0?Material.ROOM_SIGN_N:Material.ROOM_SIGN_S;
+        if(az==4&&ax<=54){
+            int u=Math.floorMod(ax-24,15);
+            if(u==7&&h<=2)return door(z,h);
+            if(u>=6&&u<=8&&h==3)return Material.TUFF;
+            return Material.BRICK;
+        }
+        if(az>=5&&ax<=54&&(ax==39||ax==54))return Material.BRICK;
+        if(az<=3||ax>=55)return null;
+        int u=Math.floorMod(ax-24,15),v=az-4;
+        if(az>=27)return null;
+        if(h<=4&&u==2&&between(v,7,18)&&v%6<=3)return Material.BOOK_CASE;
+        if(h==1&&(u==5||u==10)&&between(v,8,18)&&v%5==3)return Material.TABLE;
+        if(h==1&&(u==5||u==10)&&between(v,8,18)&&v%5==4)return chair(-z);
+        if(h==2&&u==5&&v==13)return Material.ARCANE_ORRERY;
+        if(h==2&&u==10&&v==13)return Material.ARCANE_BOOKS;
+        if(h==1&&u==12&&v==20)return Material.ARCANE_LAMP;
+        if(h==3&&u==7&&v==20)return Material.ARCANE_DIAGRAM;
         return null;
     }
     private Material center(int x,int y,int z){
@@ -253,12 +302,15 @@ public final class AcademyMainPlan {
         }
         // Two-storey entrance and nave: columns and pointed transverse arch ribs, never solid partitions.
         if(y<30&&ax<=15){
-            if(y<25&&ax>=13&&ax<=15&&Math.floorMod(z+40,12)<=1)return y%10==1||y%10==8?Material.TUFF:Material.COLUMN;
-            if(y>=17&&y<=25&&Math.floorMod(z+40,12)==0&&ax<=13&&Math.abs(y-(25-ax/2))<=1)return Material.TUFF;
+            if(ax>=13&&ax<=15&&Math.floorMod(z+40,12)<=1)return y%10==1||y%10==8||y>=28?Material.TRIM:ax==14?Material.COLUMN:Material.STONE_RIB;
+            if(y>=21&&y<=29&&Math.floorMod(z+40,12)==0&&ax<=13&&Math.abs(y-(29-ax/2))<=1)return Material.STONE_RIB;
             if(y==1&&ax>=5&&ax<=10&&z>=29&&z<=36&&az%6==0)return z>0?Material.BENCH_N:Material.BENCH_S;
             if(y==1&&ax>=5&&ax<=10&&z<=-20&&az%6==0)return Material.BENCH_S;
             if(y<=2&&ax<=4&&az<=4)return y==1?Material.CHISELED:ax<=2&&az<=2?Material.TRIM:null;
-            if(y>=3&&y<=9&&ax<=2&&az<=2&&ax+az<=Math.max(0,8-y))return y<=4?Material.AMETHYST:Material.CRYSTAL;
+            if(y==4&&ax==0&&az==0)return Material.ARCANE_TIP_DOWN;
+            if(y>=5&&y<=7&&ax+az<=(y==5||y==7?0:1))return Material.ARCANE_CORE;
+            if(y==8&&ax==0&&az==0)return Material.ARCANE_TIP_UP;
+            if(y==6&&ax*ax+az*az>=12&&ax*ax+az*az<=20)return Material.BRASS;
             if(y==1&&ax==12&&az%12==6)return Material.SOUL_LIGHT;
             if(y>=10&&l==1&&!bridge&&ax==11&&z<=15&&z>=-33)return Material.FENCE;
             if(y>=10&&l==1&&az==3&&ax<=10)return Material.FENCE;
@@ -274,7 +326,8 @@ public final class AcademyMainPlan {
         }
         // Upper two storeys: two furnished galleries with a broad uninterrupted cross-axis.
         if(y>=30&&az>6){
-            if(ax==12&&az%10==0&&l<=8)return Material.COLUMN;
+            if(ax==12&&az%10==0)return l==1||l==9?Material.TRIM:Material.COLUMN;
+            if(l>=7&&az%10==0&&ax<=12&&Math.abs(l-(9-ax/5))<=1)return Material.STONE_RIB;
             if(l==9&&az%10==0)return Material.BEAM;
             if(l==1&&ax>=5&&ax<=9&&az%10==6)return Material.TABLE;
             if(l==1&&ax>=5&&ax<=9&&az%10==7)return chair(z);
@@ -300,7 +353,9 @@ public final class AcademyMainPlan {
             if(az==3&&ax<=54&&Math.floorMod(ax-24,15)==0&&l<=7)return Material.TUFF;
             if(l==8&&ax<=54&&Math.floorMod(ax-24,15)==0&&az<=3)return Material.BEAM;
             if(l==1&&az==3&&ax%15==4)return z>0?Material.BENCH_N:Material.BENCH_S;
+            if(l==3&&az==3&&ax<=54&&Math.floorMod(ax-24,15)==10)return z>0?Material.ROOM_SIGN_N:Material.ROOM_SIGN_S;
             if(l==4&&az==3&&ax==31)return z>0?Material.SOUL_WALL_N:Material.SOUL_WALL_S;
+            if(l==5&&az==3&&ax<=54&&Math.floorMod(ax-24,15)==4)return Material.ARCANE_LAMP;
             if(l==1&&ax==68&&az==12)return Material.SOUL_LIGHT;
             return null;
         }
@@ -314,6 +369,7 @@ public final class AcademyMainPlan {
         if(u==0||u==15||ax==54)return masonry(x,y,z);
         if(az>=27)return null;
         if(l==9&&(u==1||u==14||v%7==0))return Material.BEAM;
+        if((u==1||u==14)&&v%7==0&&l>=4)return l==8?Material.TRIM:Material.STONE_RIB;
         if(l==1&&u==7&&v==1)return null;
         return furnishings(use(f,x<0?-1:1,bay,z<0?-1:1),x,z,u,v,l);
     }
@@ -322,13 +378,15 @@ public final class AcademyMainPlan {
         boolean lecture=type.equals("lecture"),history=type.equals("history"),
             seminar=type.equals("seminar")||type.equals("consultation");
         if(lecture||history){
-            if(v==20&&between(u,3,12)&&between(l,3,6))return Material.BOARD;
+            if(v==20&&between(u,3,12)&&between(l,3,6))return u==3||u==12||l==3||l==6?Material.BEAM:Material.BOARD;
+            if(v==19&&l==5&&u==7)return Material.ARCANE_DIAGRAM;
             if(v==19&&l==1&&between(u,4,10))return Material.TRIM;
             if(v==19&&l==2&&u==7)return Material.LECTERN;
             if(v==18&&l==1&&u==3)return Material.TABLE;
             if(v==18&&l==2&&u==3)return Material.CANDLE_LIGHT;
             int row=history?4:3;
             if(l==1&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==3||u==4||u==10||u==11))return Material.TABLE;
+            if(l==2&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==4||u==11)&&v%2==0)return Material.ARCANE_BOOKS;
             if(l==1&&between(v,5,14)&&Math.floorMod(v-5,row)==0&&(u==3||u==4||u==10||u==11))return chair(z);
             if(l<=3&&u==1&&between(v,10,19)&&v%5<=2)return Material.BOOK_CASE;
             return null;
@@ -337,16 +395,31 @@ public final class AcademyMainPlan {
             if(l==1&&between(v,8,13)&&(u==6||u==7||u==8))return Material.TABLE;
             if(l==1&&between(v,8,13)&&v%2==0&&(u==5||u==9))return seatSide(x,u);
             if(l==2&&u==7&&v==8)return Material.CANDLE_LIGHT;
+            if(l==2&&u==7&&v==12)return Material.ARCANE_BOOKS;
             if(l==1&&u==7&&v==15)return chair(-z);
             if(l==1&&u==7&&v==19)return Material.LECTERN;
             if(l<=3&&u==1&&between(v,15,20))return Material.BOOK_CASE;
             return null;
         }
+        if(type.equals("research")){
+            if(l==1&&((u==3||u==11)&&between(v,6,18)&&v%4<=1||between(u,5,9)&&v==18))return Material.TABLE;
+            if(l==2&&u==3&&v==8||l==2&&u==11&&v==12)return Material.ARCANE_ORRERY;
+            if(l==2&&u==3&&v==12||l==2&&u==11&&v==8)return Material.ARCANE_BOOKS;
+            if(l==2&&u==7&&v==18)return Material.ARCANE_ORRERY;
+            if(l==1&&u==7&&v==10)return Material.CHISELED;
+            if(l==2&&u==7&&v==10)return Material.ARCANE_CORE;
+            if(l==1&&(u==3||u==11)&&v==10)return chair(z);
+            if(l<=4&&u==1&&between(v,9,20)&&v%6<=3)return Material.BOOK_CASE;
+            if(l==1&&u==12&&v==20)return Material.ARCANE_LAMP;
+            if(l==4&&u==7&&v==20)return Material.ARCANE_DIAGRAM;
+            return null;
+        }
         if(List.of("runes","alchemy","practice","enchantment").contains(type)){
             if(l==1&&(u==3||u==11)&&between(v,6,18)&&v%5<=1)return Material.TABLE;
-            if(l==2&&(u==3||u==11)&&between(v,6,18)&&v%5==0)return type.equals("alchemy")?Material.BREWING:type.equals("runes")?Material.AMETHYST:Material.UNLIT_CANDLE;
+            if(l==2&&(u==3||u==11)&&between(v,6,18)&&v%5==0)return type.equals("alchemy")?Material.BREWING:type.equals("runes")?Material.ARCANE_CORE:Material.ARCANE_ORRERY;
             if(l==1&&u==7&&v==18)return type.equals("alchemy")?Material.CAULDRON:type.equals("enchantment")?Material.ENCHANT:Material.CHISELED;
-            if(l==1&&u==7&&v==20)return Material.SOUL_LIGHT;
+            if(l==1&&u==7&&v==20)return Material.ARCANE_LAMP;
+            if(l==4&&u==7&&v==21)return Material.ARCANE_DIAGRAM;
             if(l<=3&&u==1&&between(v,9,20)&&v%6<=3)return Material.BOOK_CASE;
             return null;
         }
@@ -379,6 +452,9 @@ public final class AcademyMainPlan {
         if(l==1&&u==7&&v==14)return chair(-z);
         if(l==1&&(u==6||u==9)&&v==11)return chair(z);
         if(l==2&&u==5&&v==13)return Material.CANDLE_LIGHT;
+        if(l==2&&u==9&&v==13)return type.equals("maps")||type.equals("rector")?Material.ARCANE_ORRERY:Material.ARCANE_BOOKS;
+        if(l==4&&u==7&&v==20)return Material.ARCANE_DIAGRAM;
+        if(l==1&&u==12&&v==20)return Material.ARCANE_LAMP;
         if(l<=3&&(u==1||u==13)&&between(v,8,20)&&v%7<=3)return Material.BOOK_CASE;
         if(l==1&&u==3&&between(v,17,20))return Material.CABINET;
         if(l==1&&u==7&&v==19)return type.equals("rector")?Material.ENCHANT:Material.LECTERN;

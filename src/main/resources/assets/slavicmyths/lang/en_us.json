@@ -9539,5 +9539,14 @@
   "boss.slavicmyths.chernorizets.ritual": "Great Rite",
   "effect.slavicmyths.ritual_silence": "Ritual Silence",
   "effect.slavicmyths.ritual_mark": "Ritual Mark",
-  "effect.slavicmyths.nav_call": "Call of Nav"
+  "effect.slavicmyths.nav_call": "Call of Nav",
+  "block.slavicmyths.academy_arcane_core": "Arcane crystal segment",
+  "block.slavicmyths.academy_crystal_tip": "Arcane crystal tip",
+  "block.slavicmyths.academy_crystal_tip_down": "Inverted crystal tip",
+  "block.slavicmyths.academy_orrery": "Academy armillary sphere",
+  "block.slavicmyths.academy_book_stack": "Arcane folios",
+  "block.slavicmyths.academy_arcane_diagram": "Arcane diagram",
+  "block.slavicmyths.academy_caged_lamp": "Academy caged lamp",
+  "block.slavicmyths.academy_banner": "Academy heraldry",
+  "block.slavicmyths.academy_rune_tile": "Academy rune tile"
 }

@@ -69,6 +69,18 @@ public final class AcademyGenerationJobs {
         case WARDROBE_N_LOWER -> wardrobe(Direction.NORTH,DoubleBlockHalf.LOWER);case WARDROBE_N_UPPER -> wardrobe(Direction.NORTH,DoubleBlockHalf.UPPER);
         case WARDROBE_S_LOWER -> wardrobe(Direction.SOUTH,DoubleBlockHalf.LOWER);case WARDROBE_S_UPPER -> wardrobe(Direction.SOUTH,DoubleBlockHalf.UPPER);
         case BOOK_CASE -> Blocks.BOOKSHELF.defaultBlockState();
+        case ARCANE_CORE -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CORE.get().defaultBlockState();
+        case ARCANE_TIP_UP -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.TIP_UP.get().defaultBlockState();
+        case ARCANE_TIP_DOWN -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.TIP_DOWN.get().defaultBlockState();
+        case ARCANE_ORRERY -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ORRERY.get().defaultBlockState();
+        case ARCANE_BOOKS -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BOOKS.get().defaultBlockState();
+        case ARCANE_DIAGRAM -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.DIAGRAM.get().defaultBlockState();
+        case ARCANE_LAMP -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LAMP.get().defaultBlockState();
+        case PURPLE_RUNE -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.RUNE.get().defaultBlockState();
+        case STONE_RIB -> Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+        case ROOM_SIGN_N -> Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING,Direction.NORTH);
+        case ROOM_SIGN_S -> Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING,Direction.SOUTH);
+        case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
     private static boolean railJoin(AcademyMainPlan.Material m){return rail(m)||m==AcademyMainPlan.Material.COLUMN||m==AcademyMainPlan.Material.TUFF||m==AcademyMainPlan.Material.TRIM||m==AcademyMainPlan.Material.BRICK;}
@@ -113,8 +125,16 @@ public final class AcademyGenerationJobs {
                         else{int dx=x-origin.getX(),dy=y-origin.getY(),dz=z-origin.getZ();var m=plan.material(dx,dy,dz);
                             if(m!=null){var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
                                 if(phase==2){if(!w.getBlockState(pos).isAir())throw new IllegalStateException("Новое препятствие: "+pos.toShortString());
-                                    if(!w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;}
-                                else if(rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock){
+                                    if(!w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
+                                    if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SIGN_S)&&w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign){
+                                        String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
+                                        var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
+                                        if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
+                                        front=front.setMessage(3,Component.literal("Этаж "+(dy/10+1)));
+                                        sign.setText(front,true);sign.setChanged();
+                                    }
+                                }
+                                else if(rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock){
                                     var actual=w.getBlockState(pos);
                                     if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
                                 }

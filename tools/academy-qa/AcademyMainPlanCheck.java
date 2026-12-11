@@ -6,7 +6,7 @@ public final class AcademyMainPlanCheck {
     private static boolean stair(AcademyMainPlan.Material m){return m==STAIR_NORTH||m==STAIR_SOUTH||m==STAIR_EAST||m==STAIR_WEST;}
     private static boolean door(AcademyMainPlan.Material m){return m==DOOR_NORTH_LOWER||m==DOOR_NORTH_UPPER||m==DOOR_SOUTH_LOWER||m==DOOR_SOUTH_UPPER;}
     private static boolean free(AcademyMainPlan.Material m){return m==null||door(m);}
-    private static boolean ground(AcademyMainPlan.Material m){return m==FLOOR||m==DARK_TILE||m==TILE||m==TRIM||m==TUFF||m==CHISELED||m==LAND||m==BRICK||stair(m);}
+    private static boolean ground(AcademyMainPlan.Material m){return m==FLOOR||m==DARK_TILE||m==TILE||m==TRIM||m==TUFF||m==CHISELED||m==LAND||m==BRICK||m==PURPLE_RUNE||m==STONE_RIB||stair(m);}
     private static final int X=201,Z=151,Y=105,XS=100,ZS=75;
     private static int id(int x,int y,int z){return ((y*Z+z+ZS)*X+x+XS);}
     private static boolean inside(int x,int y,int z){return x>=-XS&&x<=XS&&z>=-ZS&&z<=ZS&&y>=0&&y<Y;}
@@ -69,6 +69,15 @@ public final class AcademyMainPlanCheck {
                 }
             }
             require(reachable(reached,0,51,8),"upper hall inaccessible");
+            for(int s:new int[]{-1,1})for(int h:new int[]{-1,1})for(int bay=0;bay<2;bay++){
+                int x=s*(31+15*bay),z=h*8;
+                require(reachable(reached,x,51,z),"inaccessible attic "+x+" "+z);
+                require(door(p.material(x,51,h*4)),"attic door");
+                require(p.material(s*(34+15*bay),53,h*3)==(h>0?ROOM_SIGN_N:ROOM_SIGN_S),"attic sign");
+            }
+            require(p.rooms().stream().anyMatch(room->room.use().equals("research")),"missing research room");
+            require(p.material(0,59,0)==ARCANE_CORE&&p.material(0,63,0)==ARCANE_TIP_UP,"missing suspended core");
+            require(p.material(14,29,20)!=null,"truncated nave pier");
             int rails=0;
             for(int y=1;y<Y;y++)for(int z=-ZS;z<=ZS;z++)for(int x=-XS;x<=XS;x++){
                 var m=at(vox,x,y,z);
@@ -80,7 +89,7 @@ public final class AcademyMainPlanCheck {
             }
             require(rails>=30,"no gallery guardrails");
             require(p.material(64,100,34)!=null&&p.material(64,1,44)!=null,"tower profile");
-            System.out.println("Academy V3 seed "+seed+": reachable rooms, towers and upper hall; "+reached.cardinality()+" walkable positions.");
+            System.out.println("Academy V4 seed "+seed+": reachable rooms, towers and upper hall; "+reached.cardinality()+" walkable positions.");
         }
     }
 }

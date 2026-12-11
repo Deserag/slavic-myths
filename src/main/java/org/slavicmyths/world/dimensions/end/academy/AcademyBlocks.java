@@ -1,0 +1,33 @@
+package org.slavicmyths.world.dimensions.end.academy;
+
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import org.slavicmyths.registry.ModBlocks;
+import org.slavicmyths.registry.ModItems;
+
+/** Decorative, non-reward academic fixtures. No boss behavior or special loot. */
+public final class AcademyBlocks {
+    public static final DeferredHolder<Block,Block> CORE=decor("academy_arcane_core",5);
+    public static final DeferredHolder<Block,Block> TIP_UP=decor("academy_crystal_tip",4);
+    public static final DeferredHolder<Block,Block> TIP_DOWN=decor("academy_crystal_tip_down",4);
+    public static final DeferredHolder<Block,Block> ORRERY=decor("academy_orrery",0);
+    public static final DeferredHolder<Block,Block> BOOKS=decor("academy_book_stack",0);
+    public static final DeferredHolder<Block,Block> DIAGRAM=decor("academy_arcane_diagram",0);
+    public static final DeferredHolder<Block,Block> LAMP=decor("academy_caged_lamp",7);
+    public static final DeferredHolder<Block,Block> BANNER=decor("academy_banner",0);
+    public static final DeferredHolder<Block,Block> RUNE=add("academy_rune_tile",false,0);
+    private static DeferredHolder<Block,Block> decor(String id,int light){return add(id,true,light);}
+    private static DeferredHolder<Block,Block> add(String id,boolean decorative,int light){
+        var b=ModBlocks.BLOCKS.register(id,()->{
+            var p=BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).strength(2).lightLevel(s->light);
+            if(decorative)p.noOcclusion().noCollission();
+            return new Block(p);
+        });
+        ModItems.ITEMS.register(id,()->new BlockItem(b.get(),new Item.Properties()));return b;
+    }
+    public static void init(){}
+    private AcademyBlocks(){}
+}
