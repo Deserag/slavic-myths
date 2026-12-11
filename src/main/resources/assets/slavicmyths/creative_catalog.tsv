@@ -3056,3 +3056,4 @@ mor_scale	resources	boss_material
 depth_pressure_crystal	resources	boss_material
 infected_prismarine	resources	boss_material
 sunken_kingdom_seal	resources	boss_token
+great_sky_whale_spawn_egg	mobs	end_fauna

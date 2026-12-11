@@ -6,7 +6,9 @@
   "mixins": [
     "EndBiomeSourceMixin",
     "EndPossibleBiomesMixin",
-    "EndNoiseGeneratorMixin"
+    "EndNoiseGeneratorMixin",
+    "WhaleCollisionMixin",
+    "WhaleSupportPacketMixin"
   ],
   "injectors": {
     "defaultRequire": 1

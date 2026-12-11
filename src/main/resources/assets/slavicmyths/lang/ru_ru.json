@@ -9624,5 +9624,21 @@
   "item.slavicmyths.mor_scale": "Моровая чешуя",
   "item.slavicmyths.depth_pressure_crystal": "Кристалл глубинного давления",
   "item.slavicmyths.infected_prismarine": "Заражённый призмарин",
-  "item.slavicmyths.sunken_kingdom_seal": "Печать затонувшего царства"
+  "item.slavicmyths.sunken_kingdom_seal": "Печать затонувшего царства",
+  "subtitles.slavicmyths.great_sky_whale.ambient": "Пение великого кита",
+  "subtitles.slavicmyths.great_sky_whale.warning": "Кит набирает воздух",
+  "subtitles.slavicmyths.great_sky_whale.song": "Звуковой удар кита",
+  "subtitles.slavicmyths.great_sky_whale.resonance": "Резонанс великого кита",
+  "subtitles.slavicmyths.great_sky_whale.fin": "Взмах плавника",
+  "subtitles.slavicmyths.great_sky_whale.tail": "Удар хвоста",
+  "subtitles.slavicmyths.great_sky_whale.breath": "Выдох кита",
+  "subtitles.slavicmyths.great_sky_whale.net": "Воздушный вихрь",
+  "subtitles.slavicmyths.great_sky_whale.roll": "Переворот кита",
+  "subtitles.slavicmyths.great_sky_whale.breach": "Кит прорывается сквозь воздух",
+  "subtitles.slavicmyths.great_sky_whale.teleport": "Пространственный переход кита",
+  "subtitles.slavicmyths.great_sky_whale.hurt": "Кит ранен",
+  "subtitles.slavicmyths.great_sky_whale.death": "Последняя песнь кита",
+  "entity.slavicmyths.great_sky_whale": "Великий небесный кит",
+  "item.slavicmyths.great_sky_whale_spawn_egg": "Яйцо призыва Великого небесного кита",
+  "effect.slavicmyths.whale_stun": "Оглушение"
 }

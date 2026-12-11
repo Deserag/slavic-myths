@@ -387,6 +387,55 @@ public final class LighthouseQaTests {
         });
     }
 
+    /** Generate fresh real End chunks, checking the biome source and placed terrain independently. */
+    @GameTest(template="empty",timeoutTicks=2400)
+    public static void nativeEightEndBiomes(GameTestHelper t){
+        var world=t.getLevel().getServer().getLevel(Level.END);
+        check(world!=null,"missing End dimension");
+        var generator=world.getChunkSource().getGenerator();
+        check(generator.getBiomeSource() instanceof EndGenerationContext.Access,"native End biome source hook");
+        var context=((EndGenerationContext.Access)generator.getBiomeSource()).slavicmyths$endContext();
+        check(context!=null&&context.biomes().size()==8,"all eight biome holders bound");
+        check(generator.getBiomeSource().possibleBiomes().containsAll(context.biomes()),"biomes visible to native feature sorter");
+        check(context.planAt(0,0).isEmpty()&&context.biomeAt(0,0).isEmpty(),"central island preserved");
+        var counts=new java.util.EnumMap<EndRegionLayout.Kind,Integer>(EndRegionLayout.Kind.class);
+        var randomState=world.getChunkSource().randomState();
+        for(int slot=0;slot<EndRegionLayout.ENTRY_SLOTS;slot++){
+            var region=EndRegionLayout.entryRegion(world.getSeed(),slot);
+            var expected=EndBiomeCatalog.ACTIVE.get(region.kind());
+            int samples=0;
+            // Small grid within the interior avoids biome interpolation at the footprint boundary.
+            for(int dx:new int[]{0,-16,16,-32,32})for(int dz:new int[]{0,-16,16,-32,32}){
+                if(samples>=2)continue;
+                int x=(region.centerX()+dx)&~3,z=(region.centerZ()+dz)&~3;
+                var plan=context.planAt(x,z).orElse(null);
+                if(plan==null||!region.equals(plan.region()))continue;
+                var column=plan.columnAt(x,z).orElse(null);
+                if(column==null)continue;
+                boolean interior=true;
+                for(int ox:new int[]{-8,8})for(int oz:new int[]{-8,8})
+                    if(context.biomeAt(x+ox,z+oz).filter(b->b.is(expected)).isEmpty())interior=false;
+                if(!interior)continue;
+                var chunk=world.getChunk(x>>4,z>>4);
+                if(org.slavicmyths.world.structures.WorldgenStructureGuard.hasReferences(chunk))continue;
+                int y=column.topY()-3;
+                while(y>column.bottomY()&&!column.solid(y))y--;
+                if(!column.solid(y))continue;
+                var at=new BlockPos(x,y,z);
+                check(world.getBiome(at).is(expected),"actual biome "+region.kind()+" at "+at+" got "+world.getBiome(at).unwrapKey());
+                var predicted=generator.getBaseColumn(x,z,world,randomState).getBlock(y);
+                check(!predicted.isAir()&&world.getBlockState(at).is(predicted.getBlock()),
+                    "actual terrain "+region.kind()+" at "+at+" expected "+predicted+" got "+world.getBlockState(at));
+                samples++;
+                System.out.println("END_BIOME_NATIVE_SAMPLE "+region.kind()+" slot="+slot+" at="+at+" block="+predicted);
+            }
+            if(samples>0)counts.merge(region.kind(),samples,Integer::sum);
+        }
+        check(counts.size()==8&&counts.values().stream().allMatch(n->n>=2),"native terrain samples for all eight "+counts);
+        System.out.println("END_BIOMES_NATIVE_PASS seed="+world.getSeed()+" samples="+counts);
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=2400)
     public static void nativeChernorizetsTemple(GameTestHelper t){
         var world=t.getLevel().getServer().getLevel(Level.END);
@@ -409,6 +458,10 @@ public final class LighthouseQaTests {
         check(!parsedOverworld.getReader().canRead()&&parsedOverworld.getContext().getCommand()!=null,"overworld temple command");
         var low=new ChernorizetsTemplePiece(new BlockPos(0,overworld.getMinBuildHeight()+4,0),576,overworld.getMinBuildHeight()+1);
         check(low.getBoundingBox().minY()==overworld.getMinBuildHeight()+1,"flat world foundation clips above bedrock");
+        for(var material:ObsidianRidgeRules.Material.values())
+            check(ChernorizetsTemplePiece.canReplaceNativeTerrain(ObsidianRidgeMaterials.state(material)), "temple ridge palette "+material);
+        for(var block:new Block[]{Blocks.BEDROCK,Blocks.END_PORTAL,Blocks.END_GATEWAY,Blocks.BARRIER,Blocks.CHEST,Blocks.STONE_BRICKS})
+            check(!ChernorizetsTemplePiece.canReplaceNativeTerrain(block.defaultBlockState()),"temple protected block "+block);
         var structure=(ChernorizetsTempleStructure)registered;
         var placement=StructureCandidates.placement(world,structure);check(placement!=null,"temple random spread");
         var generator=world.getChunkSource().getGenerator();
@@ -430,7 +483,7 @@ public final class LighthouseQaTests {
             }
             for(var p:new BlockPos[]{at.above(8),at.offset(0,4,22),at.offset(0,4,42),at.offset(0,4,35)}){
                 world.getChunk(p.getX()>>4,p.getZ()>>4);
-                check(world.isEmptyBlock(p),"temple clear entry "+p);
+                check(world.isEmptyBlock(p),"temple clear entry "+p+" relative="+p.subtract(at)+" actual="+world.getBlockState(p));
             }
             var roof=at.above(32);check(!world.isEmptyBlock(roof),"central roof");
             var crystal=at.offset(17,2,0);world.getChunk(crystal.getX()>>4,crystal.getZ()>>4);
