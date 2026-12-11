@@ -39,6 +39,11 @@ jobs:
         run: |
           javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyLibraryPreview.java
           java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyLibraryPreview build/academy-preview
+      - name: Render dormitory exterior, section and furnished floors
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyDormitoryPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyDormitoryPreview build/academy-preview
       - uses: actions/upload-artifact@v4
         if: github.ref_name == 'feature/academy'
         with:
