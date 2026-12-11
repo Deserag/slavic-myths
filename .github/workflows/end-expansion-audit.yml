@@ -27,7 +27,7 @@ jobs:
         if: github.ref_name == 'feature/academy'
         run: |
           mkdir -p build/academy-qa
-          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java tools/academy-qa/AcademyPlanPreview.java
+          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyUndergroundPlan.java tools/academy-qa/AcademyPlanPreview.java
           java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyPlanPreview build/academy-preview
       - name: Render training college and campus
         if: github.ref_name == 'feature/academy'
@@ -63,7 +63,7 @@ jobs:
         if: github.ref_name == 'feature/academy'
         run: |
           mkdir -p build/academy-qa
-          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java tools/academy-qa/AcademyMainPlanCheck.java
+          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyUndergroundPlan.java tools/academy-qa/AcademyMainPlanCheck.java
           java -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyMainPlanCheck
       - name: Academy campus and adaptive bridge contracts
         if: github.ref_name == 'feature/academy'
@@ -90,6 +90,11 @@ jobs:
         run: |
           javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyResearchCheck.java
           java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyResearchCheck
+      - name: Forbidden dungeon routes, furnishings and structural shell
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyUndergroundCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyUndergroundCheck
       - name: End resource graph
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
