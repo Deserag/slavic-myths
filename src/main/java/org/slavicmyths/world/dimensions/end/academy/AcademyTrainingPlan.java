@@ -8,7 +8,7 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
     private final long seed;
     public AcademyTrainingPlan(long seed){this.seed=seed;}
     private static boolean range(int n,int a,int b){return n>=a&&n<=b;}
-    private static boolean body(int x,int z){int a=Math.abs(x),q=Math.abs(z);return a<=34&&q<=30||a<=54&&q<=39;}
+    private static boolean body(int x,int z){int a=Math.abs(x),q=Math.abs(z);return a<=34&&q<=30||a>=35&&a<=54&&q<=39;}
     private int bottom(int x,int z){
         double r=Math.sqrt(x*x/(74.0*74.0)+z*z/(58.0*58.0));
         if(body(x,z))return -17-(int)(18*Math.max(0,1-r));
@@ -134,7 +134,7 @@ public final class AcademyTrainingPlan implements AcademyVoxelPlan {
         if(y>roof)return null;
         if(y>=roof-1)return a%9==0||q==39?TRIM:ROOF_TEAL;
         if(y==-10)return floor(x,z);
-        if(a==54||q==39){
+        if(a==54||q==39||a==35&&q>30){
             if(a==54&&q<=3&&y>=1&&y<=5)return null;
             if(a==54&&q<=5&&y>=6&&y<=9-q/2)return TUFF;
             if(y>0&&l>=3&&l<=7&&Math.abs(Math.floorMod(a==54?z+39:x+54,9)-4)<=(l>=6?7-l:2))return l==3?WINDOW_AMBER:GLASS;

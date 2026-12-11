@@ -46,6 +46,17 @@ public final class AcademyNativeQA {
         var persisted=new org.slavicmyths.worldgen.AcademyTestWorld.State();
         persisted.phase(org.slavicmyths.worldgen.AcademyTestWorld.COMPLETE);
         check(org.slavicmyths.worldgen.AcademyTestWorld.State.load(persisted.save(new net.minecraft.nbt.CompoundTag(),w.registryAccess())).phase()==org.slavicmyths.worldgen.AcademyTestWorld.COMPLETE,"academy saved phase");
+        var campus=new org.slavicmyths.world.dimensions.end.academy.AcademyCampusPlan(581L);
+        int cx=org.slavicmyths.world.dimensions.end.academy.AcademyCampusPlan.TRAINING_X,hy=campus.trainingHeight();
+        var dummy=origin.offset(7,0,2);
+        var lowerDummy=AcademyGenerationJobs.plannedState(campus,cx+20,hy+1,8);
+        var upperDummy=AcademyGenerationJobs.plannedState(campus,cx+20,hy+2,8);
+        w.setBlock(dummy.below(),Blocks.POLISHED_BLACKSTONE.defaultBlockState(),2);
+        check(w.setBlock(dummy,lowerDummy,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"training dummy placement");
+        check(w.getBlockState(dummy.above()).equals(upperDummy),"automatic upper dummy half");
+        var rack=origin.offset(7,0,4);
+        var rackState=AcademyGenerationJobs.plannedState(campus,cx+37,hy+1,-9);
+        check(w.setBlock(rack,rackState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"training weapon rack placement");
         var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
         for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000","slavicmyths dev generate academy","slavicmyths dev generate academy 5000 200 5000"}){
             var parsed=w.getServer().getCommands().getDispatcher().parse(command,src);
@@ -66,6 +77,8 @@ public final class AcademyNativeQA {
             check(w.getBlockState(crystal).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.CORE.get()),"registered arcane core");
             check(w.getBlockState(orrery).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.ORRERY.get()),"registered research instrument");
             check(w.getBlockState(rune).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.RUNE.get()),"registered rune tile");
+            check(w.getBlockState(dummy).equals(lowerDummy)&&w.getBlockState(dummy.above()).equals(upperDummy),"dummy survived");
+            check(w.getBlockState(rack).is(Furniture.get("blackwood_weapon_rack"))&&w.getBlockEntity(rack)!=null,"weapon rack tile");
             System.out.println("ACADEMY_NATIVE_FIXTURES_PASS connected rail, door, table tile, chair, room sign, crystal, orrery, rune tile, command");
             t.succeed();
         });
