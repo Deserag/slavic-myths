@@ -95,6 +95,11 @@ jobs:
         run: |
           javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyUndergroundCheck.java
           java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyUndergroundCheck
+      - name: Whole academy from the actual arrival point
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyWholeCampusCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyWholeCampusCheck
       - name: End resource graph
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
