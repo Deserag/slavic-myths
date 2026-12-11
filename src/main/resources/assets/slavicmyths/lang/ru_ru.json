@@ -9547,4 +9547,8 @@
 ,
   "entity.slavicmyths.mor_rusalka": "Моровая русалка",
   "item.slavicmyths.mor_rusalka_spawn_egg": "Яйцо призыва моровой русалки"
+,
+  "entity.slavicmyths.mor_abyss_lord": "Моровой владыка глубин",
+  "item.slavicmyths.mor_abyss_lord_spawn_egg": "Яйцо призыва Морового владыки глубин",
+  "boss.slavicmyths.abyss_pressure": "Давление глубин %s / 100"
 }

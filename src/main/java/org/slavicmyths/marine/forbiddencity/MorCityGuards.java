@@ -39,6 +39,7 @@ public final class MorCityGuards {
             mob.setUUID(java.util.UUID.nameUUIDFromBytes(("slavicmyths:forbidden_city:"+origin.asLong()+":"+i).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
             if(world.addFreshEntity(mob))count++;
         }
+        populateLord(world,origin,clip);
         return count+populateRusalki(world,origin,clip);
     }
     private static final int[][] RUSALKA_POSTS={
@@ -68,6 +69,16 @@ public final class MorCityGuards {
             if(world.addFreshEntity(mob))count++;
         }
         return count;
+    }
+    private static void populateLord(ServerLevelAccessor world,BlockPos origin,BoundingBox clip){
+        BlockPos at=origin.offset(0,1,-96);
+        if(!clip.isInside(at.offset(-3,0,-3))||!clip.isInside(at.offset(3,8,3)))return;
+        var boss=MorCityContent.LORD.get().create(world.getLevel());if(boss==null)return;
+        boss.moveTo(at.getX()+.5,at.getY(),at.getZ()+.5,0,0);
+        if(!world.noCollision(boss))return;
+        boss.bind(at);boss.setHealth(boss.getMaxHealth());
+        boss.setUUID(java.util.UUID.nameUUIDFromBytes(("slavicmyths:forbidden_city:lord:"+origin.asLong()).getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        world.addFreshEntity(boss);
     }
     private MorCityGuards(){}
 }

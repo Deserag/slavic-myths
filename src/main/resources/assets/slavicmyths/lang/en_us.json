@@ -9531,4 +9531,8 @@
 ,
   "entity.slavicmyths.mor_rusalka": "Mor Rusalka",
   "item.slavicmyths.mor_rusalka_spawn_egg": "Mor Rusalka Spawn Egg"
+,
+  "entity.slavicmyths.mor_abyss_lord": "Mor Lord of the Depths",
+  "item.slavicmyths.mor_abyss_lord_spawn_egg": "Mor Lord of the Depths Spawn Egg",
+  "boss.slavicmyths.abyss_pressure": "Depth Pressure %s / 100"
 }
