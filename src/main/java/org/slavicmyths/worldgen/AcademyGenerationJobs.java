@@ -120,7 +120,7 @@ if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SI
 String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
 if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
-front=front.setMessage(3,Component.literal(dz<=-136?"Алхимия":dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":"Этаж "+(dy/10+1)));
+front=front.setMessage(3,Component.literal(dz<=-136?"Алхимия":dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":dy<0?"Подземелья "+(-Math.floorDiv(dy,12)):"Этаж "+(dy/10+1)));
 sign.setText(front,true);sign.setChanged();
 }
     }
