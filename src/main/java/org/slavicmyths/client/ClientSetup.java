@@ -369,6 +369,7 @@ public final class ClientSetup {
 
         event.registerEntityRenderer(ModEntities.WEAPON_PROJECTILE.get(),WeaponProjectileRenderer::new);
 
+        event.registerEntityRenderer(org.slavicmyths.marine.forbiddencity.MorCityContent.LORD.get(), AbyssLordRenderer::new);
         WaterCreatureClientBindings.renderers(event);
 
         event.registerEntityRenderer(ModEntities.FLYING_BROOM.get(),FlightRenderer::new);
