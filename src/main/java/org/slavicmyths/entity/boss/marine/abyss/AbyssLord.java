@@ -42,8 +42,9 @@ public final class AbyssLord extends Monster {
     public void bind(BlockPos p){arena=p.immutable();}
     public BlockPos arena(){return arena==null?blockPosition():arena;}
     public Vec3 center(){return position().add(0,3.8,0);}
-    public boolean eligible(Player p){
-        if(p==null||!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;
+    public boolean eligible(Player p){return insideArena(p)&&!p.isCreative();}
+    boolean insideArena(Player p){
+        if(p==null||!p.isAlive()||p.isSpectator()||p.level()!=level())return false;
         Vec3 d=p.position().subtract(Vec3.atBottomCenterOf(arena()));
         return d.horizontalDistanceSqr()<=36*36&&d.y>=-8&&d.y<=45&&distanceToSqr(p)<=64*64;
     }
@@ -59,6 +60,7 @@ public final class AbyssLord extends Monster {
     }
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);refreshBar();bar.addPlayer(p);}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);bar.removePlayer(p);pressure.detach(p);}
+    void showHealth(ServerPlayer p){bar.addPlayer(p);}
     private void refreshBar(){bar.setName(getDisplayName());bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));bar.setVisible(isAlive());}
     @Override public void travel(Vec3 input){
         if(isEffectiveAi()&&isInWater()){move(MoverType.SELF,getDeltaMovement());setDeltaMovement(getDeltaMovement().scale(.84));}
@@ -67,14 +69,14 @@ public final class AbyssLord extends Monster {
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
         if(arena==null)arena=blockPosition();
-        refreshBar();
+        refreshBar();pressure.tick(w);
         int next=AbyssSkill.phase(getHealth(),getMaxHealth());
         if(next!=phase()){entityData.set(PHASE,next);combat.cancel();rest=32;playSound(net.minecraft.sounds.SoundEvents.ELDER_GUARDIAN_CURSE,1.3F,.7F);}
         Player target=null;double best=Double.MAX_VALUE;
         if(w.getDifficulty()!=Difficulty.PEACEFUL)for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){target=p;best=distanceToSqr(p);}
         setTarget(target);setNoGravity(isInWater());
-        if(target==null){combat.cancel();pressure.clear();setDeltaMovement(getDeltaMovement().scale(.6));return;}
-        pressure.tick(w);getLookControl().setLookAt(target,30,30);
+        if(target==null){combat.cancel();setDeltaMovement(getDeltaMovement().scale(.6));return;}
+        getLookControl().setLookAt(target,30,30);
         org.slavicmyths.entity.boss.marine.ai.MarineMovement.oceanFaceTarget(this,target);
         if(rest>0)rest--;else combat.tick(w,target);
         if(skill()!=AbyssSkill.NONE){setDeltaMovement(getDeltaMovement().scale(.45));getNavigation().stop();return;}

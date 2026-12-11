@@ -17,7 +17,7 @@ final class DepthPressure {
     private final AbyssLord boss;
     DepthPressure(AbyssLord boss){this.boss=boss;}
     private State attach(ServerPlayer p){
-        return states.computeIfAbsent(p.getUUID(),id->{var s=new State();s.bar.setProgress(0);s.bar.setName(label(0));s.bar.addPlayer(p);return s;});
+        return states.computeIfAbsent(p.getUUID(),id->{boss.showHealth(p);var s=new State();s.bar.setProgress(0);s.bar.setName(label(0));s.bar.addPlayer(p);return s;});
     }
     private static Component label(int n){return Component.translatable("boss.slavicmyths.abyss_pressure",n);}
     void add(Player p,int amount){
@@ -28,11 +28,12 @@ final class DepthPressure {
     private void update(State s){s.bar.setProgress(s.pressure/100F);s.bar.setName(label(s.pressure));}
     void tick(ServerLevel w){
         long now=w.getGameTime();
-        for(var p:w.players())if(boss.eligible(p))attach(p);
+        for(var p:w.players())if(boss.insideArena(p))attach(p);
         var iterator=states.entrySet().iterator();
         while(iterator.hasNext()){
             var e=iterator.next();var p=w.getServer().getPlayerList().getPlayer(e.getKey());var s=e.getValue();
-            if(p==null||!boss.eligible(p)){s.bar.removeAllPlayers();iterator.remove();continue;}
+            if(p==null||!boss.insideArena(p)){s.bar.removeAllPlayers();iterator.remove();continue;}
+            if(p.isCreative()){s.pressure=0;update(s);continue;}
             if(now%20!=0)continue;
             if(now-s.lastHit>=80)s.pressure=Math.max(0,s.pressure-5);
             int n=s.pressure;

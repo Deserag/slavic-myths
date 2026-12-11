@@ -44,6 +44,9 @@ final class AbyssCombat {
             for(int i=0;i<count;i++){double a=i*Math.PI*2/count+serial*.7;zones.add(mark.add(Math.cos(a)*5,((i%3)-1)*2,Math.sin(a)*5));}
             boss.publish(skill);boss.playSound(SoundEvents.CONDUIT_ACTIVATE,1.4F,.6F);return;
         }
+        var locked=focus==null?null:w.getEntity(focus);
+        if(!(locked instanceof Player victim)||!boss.eligible(victim)){cancel();return;}
+        p=victim;
         int tick=boss.skillTick(),t=tick-skill.warn;
         if(tick<skill.warn){if(tick%5==0)telegraph(w,skill);return;}
         if(t>=skill.active){if(tick>=skill.duration()){boss.publish(AbyssSkill.NONE);cooldown=Math.max(22,52-boss.phase()*6);zones.clear();}return;}
@@ -55,7 +58,7 @@ final class AbyssCombat {
             case VORTEX,MOR_VORTEX->{if(t%4==0)pull(w,mark,skill==AbyssSkill.VORTEX?10:16,.10);if(skill==AbyssSkill.MOR_VORTEX&&t%20==0)area(w,mark,16,skill,1,0);if(skill==AbyssSkill.VORTEX&&t==68)area(w,mark,10,skill,1,1.2);}
             case WHIP->{if(t%8==0)cone(w,12,-.15,skill,.45);}
             case GRAB,EXECUTION->{if(t<20&&t%4==0)pull(w,boss.center(),14,.22);if(t==20)area(w,boss.center(),7,skill,1,1.4);}
-            case TENTACLES,UPRISING->{if(t%16==0){for(Vec3 z:zones){particles(w,z,12,true);area(w,z,2.7,skill,1,.6);}}}
+            case TENTACLES,UPRISING->{if(t%4==0){for(int i=0;i<zones.size();i++){Vec3 z=zones.get(i);if(skill==AbyssSkill.UPRISING&&(t/8+i)%3!=0)continue;tentacle(w,z,t,i);if(t%16==0)area(w,z,2.7,skill,1,.6);}}}
             case SUMMON->{if(t==0)summon(w);}
             case GAZE->{if(t%4==0){var q=p.getEyePosition().subtract(boss.center()).normalize();heading=heading.lerp(q,.12).normalize();beam(w,heading,30,skill,t%12==0);}}
             case CONTAGION->{if(t%10==0)for(Vec3 z:zones){particles(w,z,18,true);if(t%20==0)area(w,z,5,skill,1,0);}}
@@ -104,6 +107,15 @@ final class AbyssCombat {
         var projectile=new ThrownTrident(w,boss,new ItemStack(Items.TRIDENT));projectile.setPos(start.x,start.y,start.z);projectile.pickup=AbstractArrow.Pickup.DISALLOWED;
         projectile.getPersistentData().putInt("AbyssSkill",s.ordinal());
         Vec3 d=p.getEyePosition().subtract(start);projectile.shoot(d.x,d.y+.04*d.length(),d.z,2.1F,2F);w.addFreshEntity(projectile);
+    }
+    private void tentacle(ServerLevel w,Vec3 p,int tick,int i){
+        // A visible rising and curling volume, bounded by walls. No terrain modification.
+        double height=3+Math.sin((tick+i*4)*.14)*1.5;
+        for(int j=0;j<=12;j++){double f=j/12D;Vec3 at=p.add(Math.sin(f*2+i)*f*1.6,height*f,Math.cos(f*2+i)*f*1.6);
+            if(!visible(w,p,at))break;
+            particles(w,at,2,true);
+            if(j%3==0)w.sendParticles(ParticleTypes.SMOKE,at.x,at.y,at.z,3,.18,.18,.18,.01);
+        }
     }
     private void ring(ServerLevel w,Vec3 p,double r,boolean red){for(int i=0;i<32;i++){double a=i*Math.PI/16;particles(w,p.add(Math.cos(a)*r,0,Math.sin(a)*r),1,red);}}
     private void particles(ServerLevel w,Vec3 p,int n,boolean red){w.sendParticles(new DustParticleOptions(red?new Vector3f(.85F,.035F,.10F):new Vector3f(.10F,.85F,.95F),1.25F),p.x,p.y,p.z,n,.18,.18,.18,.01);}
