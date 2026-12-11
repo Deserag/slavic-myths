@@ -1,0 +1,57 @@
+package org.slavicmyths.hellqa;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan;
+import org.slavicmyths.worldgen.AcademyGenerationJobs;
+import org.slavicmyths.furniture.Furniture;
+
+/** Actual registered block states, shape updates, and block entities in a disposable game-test world. */
+@GameTestHolder("slavicmyths_hellqa")
+@PrefixGameTestTemplate(false)
+public final class AcademyNativeQA {
+    private static void check(boolean yes,String message){if(!yes)throw new GameTestAssertException(message);}
+    private static void place(GameTestHelper t,AcademyMainPlan p,BlockPos target,int x,int y,int z){
+        var desired=AcademyGenerationJobs.plannedState(p,x,y,z);
+        var w=t.getLevel();
+        if(!w.getBlockState(target).equals(desired))check(w.setBlock(target,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"placement failed "+target);
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyFixtures(GameTestHelper t){
+        var w=t.getLevel();var p=new AcademyMainPlan(581L);
+        var origin=t.absolutePos(new BlockPos(2,2,2));
+        // Real gallery floor and connected brass fence.
+        var rail=origin;
+        for(int i=-1;i<=1;i++){place(t,p,rail.offset(i,-1,0),i,10,3);place(t,p,rail.offset(i,0,0),i,11,3);}
+        // Two halves of a generated dark-oak door, placed in the same order as the preview builder.
+        var door=origin.offset(0,0,4);
+        place(t,p,door.below(),31,0,4);place(t,p,door,31,1,4);place(t,p,door.above(),31,2,4);
+        // Actual table and usable chair from a generated lecture room.
+        var table=origin.offset(0,0,8);var chair=table.north();
+        place(t,p,table.below(),27,10,10);place(t,p,chair.below(),27,10,9);
+        place(t,p,table,27,11,10);place(t,p,chair,27,11,9);
+        var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
+        for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000"}){
+            var parsed=w.getServer().getCommands().getDispatcher().parse(command,src);
+            check(!parsed.getReader().canRead()&&parsed.getContext().getCommand()!=null,"academy command "+command);
+        }
+        t.runAfterDelay(3,()->{
+            var middle=w.getBlockState(rail);
+            check(middle.getBlock() instanceof FenceBlock,"missing brass fence");
+            check(middle.getValue(BlockStateProperties.WEST)&&middle.getValue(BlockStateProperties.EAST),"unconnected gallery fence");
+            var lower=w.getBlockState(door);var upper=w.getBlockState(door.above());
+            check(lower.is(Blocks.DARK_OAK_DOOR)&&upper.is(Blocks.DARK_OAK_DOOR),"missing door halves");
+            check(lower.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER&&upper.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER,"incorrect door halves");
+            check(lower.canSurvive(w,door)&&upper.canSurvive(w,door.above()),"unsupported door");
+            check(w.getBlockState(table).is(Furniture.get("blackwood_table"))&&w.getBlockEntity(table)!=null,"real table and tile entity");
+            check(w.getBlockState(chair).is(Furniture.get("blackwood_chair")),"real chair");
+            System.out.println("ACADEMY_NATIVE_FIXTURES_PASS connected rail, door, table tile, chair, command");
+            t.succeed();
+        });
+    }
+}

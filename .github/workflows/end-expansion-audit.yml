@@ -82,3 +82,6 @@ jobs:
       - name: Native End biome, structure and crystal smoke tests
         if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main' || github.ref_name == 'feature/end-whale-boss' || github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'feature/end-chernorizets'
         run: ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PlighthouseQaDir=work/end-lighthouse-qa/ci -PlighthouseQaSeed=20261024 --console=plain
+      - name: Academy native block placement smoke test
+        if: github.ref_name == 'feature/academy'
+        run: ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PacademyQaOnly -PlighthouseQaDir=work/academy-qa/ci -PlighthouseQaSeed=581 --console=plain

@@ -78,6 +78,11 @@ public final class AcademyGenerationJobs {
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,railJoin(plan.material(x-1,y,z)))
             .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,railJoin(plan.material(x+1,y,z)));
     }
+    /** Exact placement state used by native QA and by the bounded generation job's cached palette. */
+    public static BlockState plannedState(AcademyMainPlan plan,int x,int y,int z){
+        var m=plan.material(x,y,z);if(m==null)return Blocks.AIR.defaultBlockState();
+        var s=state(m);return rail(m)?railState(plan,x,y,z,s):s;
+    }
     private static final class Job {
         final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;
         final AcademyMainPlan plan;final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
