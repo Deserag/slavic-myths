@@ -75,7 +75,7 @@ public final class AcademyAlchemyPlan implements AcademyVoxelPlan {
             return null;
         }
         if(y>=next-1)return a%11==0||q==32?TRIM:ROOF_TEAL;
-        if(a==44||q==32||a==15&&y>roof(15,q)){
+        if(a==44||q==32||a==14&&y>roof(15,q)){
             if(q==32&&a<=5&&y>=1&&y<=9)return null;
             if(a==44&&q<=5&&y>=1&&y<=15&&l>=1&&l<=5)return null;
             int d=(q==32?Math.floorMod(a,11):Math.floorMod(q,11))-5;
@@ -89,7 +89,6 @@ public final class AcademyAlchemyPlan implements AcademyVoxelPlan {
         if(l==0&&y<=20)return floor(a,q);
         if(y>=30){
             if(a%11==0&&y>=roof-4)return BEAM;
-            if(a==15&&y>roof(15,q))return BRICK;
             return null;
         }
         if(q<=5){
