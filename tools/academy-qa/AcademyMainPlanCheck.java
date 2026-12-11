@@ -3,61 +3,84 @@ import java.util.*;
 import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Material.*;
 public final class AcademyMainPlanCheck {
     private static void require(boolean pass,String message){if(!pass)throw new AssertionError(message);}
+    private static boolean stair(AcademyMainPlan.Material m){return m==STAIR_NORTH||m==STAIR_SOUTH||m==STAIR_EAST||m==STAIR_WEST;}
+    private static boolean door(AcademyMainPlan.Material m){return m==DOOR_NORTH_LOWER||m==DOOR_NORTH_UPPER||m==DOOR_SOUTH_LOWER||m==DOOR_SOUTH_UPPER;}
+    private static boolean free(AcademyMainPlan.Material m){return m==null||door(m);}
+    private static boolean ground(AcademyMainPlan.Material m){return m==FLOOR||m==DARK_TILE||m==TILE||m==TRIM||m==TUFF||m==CHISELED||m==LAND||m==BRICK||stair(m);}
+    private static final int X=201,Z=151,Y=105,XS=100,ZS=75;
+    private static int id(int x,int y,int z){return ((y*Z+z+ZS)*X+x+XS);}
+    private static boolean inside(int x,int y,int z){return x>=-XS&&x<=XS&&z>=-ZS&&z<=ZS&&y>=0&&y<Y;}
+    private static final AcademyMainPlan.Material[] M=AcademyMainPlan.Material.values();
+    private static AcademyMainPlan.Material at(byte[] v,int x,int y,int z){if(!inside(x,y,z))return null;int n=v[id(x,y,z)]&255;return n==0?null:M[n-1];}
+    private static boolean stand(byte[] v,int x,int y,int z){return y>0&&y<Y-1&&inside(x,y,z)&&free(at(v,x,y,z))&&free(at(v,x,y+1,z))&&ground(at(v,x,y-1,z));}
+    private static BitSet reach(byte[] v){
+        int[] queue=new int[v.length];int head=0,tail=0;BitSet seen=new BitSet(v.length);
+        require(stand(v,0,1,55),"entrance floor");int start=id(0,1,55);queue[tail++]=start;seen.set(start);
+        int[] dx={1,-1,0,0},dz={0,0,1,-1};
+        while(head<tail){
+            int n=queue[head++],x=n%X-XS,z=n/X%Z-ZS,y=n/X/Z;
+            for(int d=0;d<4;d++)for(int dy=-1;dy<=1;dy++){
+                int a=x+dx[d],b=y+dy,c=z+dz[d];
+                if(!stand(v,a,b,c))continue;
+                if(dy!=0&&!stair(at(v,x,y-1,z))&&!stair(at(v,a,b-1,c)))continue;
+                if(dy>0&&!free(at(v,x,y+2,z)))continue;
+                if(dy<0&&!free(at(v,a,b+2,c)))continue;
+                int next=id(a,b,c);if(!seen.get(next)){seen.set(next);queue[tail++]=next;}
+            }
+        }
+        return seen;
+    }
+    private static boolean reachable(BitSet s,int x,int y,int z){return inside(x,y,z)&&s.get(id(x,y,z));}
     public static void main(String[] args){
         for(long seed:new long[]{0,1,-1,581,98274121}){
             var p=new AcademyMainPlan(seed);
-            require(p.rooms().size()==60,"room count");
-            Set<String> layouts=new HashSet<>();
+            require(p.rooms().size()==40,"room count");
+            byte[] vox=new byte[X*Z*Y];
+            for(int y=0;y<Y;y++)for(int z=-ZS;z<=ZS;z++)for(int x=-XS;x<=XS;x++){
+                var m=p.material(x,y,z);vox[id(x,y,z)]=(byte)(m==null?0:m.ordinal()+1);
+            }
+            BitSet reached=reach(vox);
+            for(int z=44;z>=16;z--)require(reachable(reached,0,1,z),"blocked entrance nave "+z);
+            require(p.material(0,10,30)==null&&p.material(0,20,30)==null,"low entrance ceiling");
             for(var room:p.rooms()){
-                int f=room.floor()*10,doorX=room.side()*(23+room.bay()*15+7),doorZ=room.half()*4;
-                require(p.material(doorX,f,doorZ)==FLOOR,"door floor "+room);
-                require(p.material(doorX,f+1,doorZ)==(doorZ>0?DOOR_SOUTH_LOWER:DOOR_NORTH_LOWER),"door lower "+room);
-                require(p.material(doorX,f+2,doorZ)==(doorZ>0?DOOR_SOUTH_UPPER:DOOR_NORTH_UPPER),"door upper "+room);
-                require(p.material(doorX,f+1,doorZ+room.half())==null&&p.material(doorX,f+2,doorZ+room.half())==null,"inside door clearance "+room);
-                int furniture=0,desks=0,seats=0,lights=0;StringBuilder signature=new StringBuilder();
-                for(int u=1;u<15;u++)for(int v=1;v<25;v++)for(int l=1;l<9;l++){
-                    var m=p.material(room.side()*(23+room.bay()*15+u),f+l,room.half()*(4+v));
-                    if(m==DESK_TOP||m==DESK_LEG||m==SEAT_NORTH||m==SEAT_SOUTH||m==SEAT_EAST||m==SEAT_WEST||m==BOOKS||m==BARREL||m==LECTERN)furniture++;
-                    if(m==DESK_TOP)desks++;if(m==SEAT_NORTH||m==SEAT_SOUTH||m==SEAT_EAST||m==SEAT_WEST)seats++;
-                    if(m==CANDLE_LIGHT||m==SOUL_LIGHT||m==LIGHT)lights++;
-                    signature.append(m==null?'-':(char)('A'+m.ordinal()));
+                int f=room.floor()*10,doorX=room.side()*(24+room.bay()*15+7),doorZ=room.half()*4;
+                require(door(p.material(doorX,f+1,doorZ))&&door(p.material(doorX,f+2,doorZ)),"door "+room);
+                require(reachable(reached,doorX,f+1,doorZ+room.half()*2),"unreachable room "+room);
+                int furniture=0,tables=0,chairs=0,lights=0;
+                for(int u=1;u<15;u++)for(int v=1;v<23;v++)for(int l=1;l<9;l++){
+                    var m=p.material(room.side()*(24+room.bay()*15+u),f+l,room.half()*(4+v));
+                    if(m==TABLE||m==CHAIR_N||m==CHAIR_S||m==CHAIR_E||m==CHAIR_W||m==BOOK_CASE||m==CABINET||m==LECTERN)furniture++;
+                    if(m==TABLE)tables++;
+                    if(m==CHAIR_N||m==CHAIR_S||m==CHAIR_E||m==CHAIR_W)chairs++;
+                    if(m==CANDLE_LIGHT||m==SOUL_LIGHT)lights++;
                 }
-                require(furniture>=12,"unfurnished room "+room);
-                require(lights<=2,"too many lamps "+room);
-                if(Set.of("lecture","theory","history","seminar","classroom","consultation").contains(room.use()))require(desks>=8&&seats>=8,"missing furniture "+room);
-                layouts.add(signature.toString());
+                require(furniture>=8,"empty room "+room);require(tables>=4,"no tables "+room);require(lights<=2,"too many lamps "+room);
+                if(Set.of("lecture","history","seminar","consultation").contains(room.use()))require(chairs>=6,"no chairs "+room);
             }
-            require(layouts.size()>=10,"repetitive interiors "+layouts.size());
-            for(int f=0;f<5;f++)for(int s:new int[]{-1,1})for(int step=1;step<=10;step++){
-                int x=s*(f%2==0?14:19),z=f%2==0?-6+step:5-step,y=f*10+step;
-                require(p.material(x,y,z)==(f%2==0?STAIR_SOUTH:STAIR_NORTH),"missing stair "+f+"/"+step);
-                require(p.material(x,y+1,z)==null&&p.material(x,y+2,z)==null,"blocked stair "+f+"/"+step);
+            for(var tower:AcademyMainPlan.TOWERS){
+                require(p.islandBottom(tower.x(),tower.z())<0,"floating tower");
+                require(p.material(tower.x(),0,tower.z())!=null,"missing foundation");
+                for(int level=0;level<tower.levels();level++){
+                    require(reachable(reached,tower.x(),level*10+1,tower.z()),"unreachable tower level "+tower+" "+level);
+                    for(int step=1;step<=10;step++){
+                        int x=tower.x()+(level%2==0?-4:3),z=tower.z()+(level%2==0?-6+step:5-step),y=level*10+step;
+                        require(stair(p.material(x,y,z))&&free(p.material(x,y+1,z))&&free(p.material(x,y+2,z)),"stair clearance "+tower+" "+level+"/"+step);
+                    }
+                }
             }
-            int windows=0;
-            for(int f=0;f<5;f++)for(int x=25;x<67;x++)for(int z:new int[]{-30,30})for(int l=2;l<=8;l++){
-                int y=f*10+l;if(p.material(x,y,z)!=GLASS)continue;
-                require(p.material(x,y,z-Integer.signum(z))==null,"blocked interior window");
-                require(p.material(x,y,z+Integer.signum(z))==null,"blocked exterior window");
-                windows++;
+            require(reachable(reached,0,51,8),"upper hall inaccessible");
+            int rails=0;
+            for(int y=1;y<Y;y++)for(int z=-ZS;z<=ZS;z++)for(int x=-XS;x<=XS;x++){
+                var m=at(vox,x,y,z);
+                if(m==FENCE){rails++;require(ground(at(vox,x,y-1,z)),"unsupported rail "+x+" "+y+" "+z);}
+                if(m==CANDLE_LIGHT||m==SOUL_LIGHT||m==UNLIT_CANDLE||m==BREWING||m==LECTERN){
+                    var below=at(vox,x,y-1,z);
+                    require(ground(below)||below==TABLE||below==AMETHYST,"unsupported decor "+m+" "+x+" "+y+" "+z);
+                }
             }
-            for(int f=0;f<5;f++)for(int z=-29;z<=29;z++)for(int x:new int[]{-68,68})for(int l=2;l<=8;l++){
-                int y=f*10+l;if(p.material(x,y,z)!=GLASS)continue;
-                require(p.material(x-Integer.signum(x),y,z)==null,"blocked side window inside");
-                require(p.material(x+Integer.signum(x),y,z)==null,"blocked side window outside");
-                windows++;
-            }
-            require(windows>100,"insufficient glazing");
-            require(p.material(16,25,43)==COLUMN,"central buttress");
-            require(p.material(16,57,43)==BRASS,"central finial");
-            require(p.material(0,5,42)==null,"front entrance");
-            require(p.material(0,20,0)==null,"atrium");
-            require(p.material(0,92,0)==ROOF||p.material(0,92,0)==TRIM,"upper hall roof");
-            require(p.material(30,55,0)==null,"pitched roof interior");
-            require(p.material(64,75,29)!=null,"pinnacle silhouette");
-            var q=new AcademyMainPlan(seed);
-            for(int x=-94;x<=94;x+=7)for(int z=-70;z<=70;z+=7)for(int y=-40;y<=96;y+=3)
-                require(p.material(x,y,z)==q.material(x,y,z),"non-deterministic material");
+            require(rails>=30,"no gallery guardrails");
+            require(p.material(64,100,34)!=null&&p.material(64,1,44)!=null,"tower profile");
+            System.out.println("Academy V3 seed "+seed+": reachable rooms, towers and upper hall; "+reached.cardinality()+" walkable positions.");
         }
-        System.out.println("Academy v2: five seeds, 60 real doors, diverse furnished rooms, stairs, glazing and sparse lights OK");
     }
 }

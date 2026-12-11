@@ -97,6 +97,7 @@ public final class AcademyMainPlan {
             boolean core=towerFoot(dx,dz,10),wall=core&&!towerFoot(dx,dz,9);
             int l=y%10;
             if(!core){
+                if(y<50&&l>=1&&l<=4&&a<=3&&dz*Integer.signum(t.z)<=-10)return null;
                 if(y<=roof&&((a>=10&&q<=2)||(q>=10&&a<=2)||(a==q&&a>=7))){
                     int reach=y<20?12:y<roof-10?11:10;
                     if(a<=reach&&q<=reach)return l==0||l==9?Material.TRIM:Material.TUFF;
@@ -174,6 +175,7 @@ public final class AcademyMainPlan {
             if(ax<=23)return center(x,y,z);
             return wing(x,y,z);
         }
+        if(y>=103&&y<=104&&x==0&&az==40)return y==104?Material.BRASS:Material.ROOF_TEAL;
         // Cathedral-like upper hall: tall enclosed nave, sloped teal roof, flying ribs and tracery.
         if(y>50&&ax<=24&&az<=40){
             int h=y-50,roof=52-ax;
@@ -204,7 +206,6 @@ public final class AcademyMainPlan {
             if(y==roof||y==roof-1)return ax%15==9?Material.TRIM:Material.ROOF_TEAL;
             if((ax==70||ax==24)&&y<roof&&!(az<=3&&y<=54))return Material.BRICK;
         }
-        if(y>=98&&y<=104&&x==0&&az==40)return y==104?Material.BRASS:Material.ROOF_TEAL;
         // A small number of courtyard lanterns on decorated plinths.
         if(y<=3&&ax==10&&z>=55&&z<=65&&z%10==5)return y==3?Material.SOUL_LIGHT:y==2?Material.CHISELED:Material.TRIM;
         return null;
@@ -245,9 +246,8 @@ public final class AcademyMainPlan {
             if(y<=2&&ax<=4&&az<=4)return y==1?Material.CHISELED:ax<=2&&az<=2?Material.TRIM:null;
             if(y>=3&&y<=9&&ax+az<=Math.max(0,8-y))return y<=4?Material.AMETHYST:Material.CRYSTAL;
             if(y==1&&ax==12&&az%12==6)return Material.SOUL_LIGHT;
-            if(y>10&&l==1&&!bridge&&ax==11&&z<=15&&z>=-33)return Material.FENCE;
-            if(y>10&&l==1&&z==4&&ax<=10)return Material.FENCE;
-            if(y>10&&l==1&&z==-4&&ax<=10)return Material.FENCE;
+            if(y>=10&&l==1&&!bridge&&ax==11&&z<=15&&z>=-33)return Material.FENCE;
+            if(y>=10&&l==1&&az==3&&ax<=10)return Material.FENCE;
             return null;
         }
         // Balcony edges, framed side recesses, service and reading alcoves.
@@ -341,7 +341,7 @@ public final class AcademyMainPlan {
             if(l==1&&between(u,5,8)&&v==13)return Material.TABLE;
             if(l==1&&u==6&&v==14)return chair(-z);
             if(l==2&&u==5&&v==13)return Material.CANDLE_LIGHT;
-            if(l<=2&&u==4&&between(v,17,20))return Material.CABINET;
+            if(l==1&&u==4&&between(v,17,20))return Material.CABINET;
             return null;
         }
         if(type.equals("cloakroom")||type.equals("guard")){
