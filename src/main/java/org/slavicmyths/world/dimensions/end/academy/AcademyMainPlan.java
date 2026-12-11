@@ -251,6 +251,11 @@ public final class AcademyMainPlan {
         int ax=Math.abs(x),az=Math.abs(z),h=y-50,roof=atticRoof(ax,az);
         if(y>roof)return null;
         if(y>=roof-1)return (ax%15==9||az==29)?Material.TRIM:Material.ROOF_TEAL;
+        // Seal the exposed gable cheeks where a raised cross-roof meets a lower roof.
+        if(ax>25&&roof-atticRoof(ax-1,az)>=3&&y>=atticRoof(ax-1,az)-1||
+           ax<70&&roof-atticRoof(ax+1,az)>=3&&y>=atticRoof(ax+1,az)-1||
+           az>0&&roof-atticRoof(ax,az-1)>=3&&y>=atticRoof(ax,az-1)-1)
+            return y==roof-2?Material.TRIM:Material.BRICK;
         if(az==29||ax==70){
             int d=Math.abs(ax-(ax<39?31:46));
             if(az==29&&d<=2&&h>=4&&h<=10-d)return d==0?Material.MULLION:Material.GLASS;
