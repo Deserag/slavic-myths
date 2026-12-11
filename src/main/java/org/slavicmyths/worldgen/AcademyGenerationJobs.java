@@ -129,6 +129,10 @@ sign.setText(front,true);sign.setChanged();
         if(actual.equals(desired)&&desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock&&desired.getValue(org.slavicmyths.furniture.TrainingDummyBlock.HALF)==DoubleBlockHalf.UPPER)return true;
         return actual.isAir()&&w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
     }
+    private static boolean fillWater(ServerLevel w,BlockPos pos,BlockState desired){
+        var actual=w.getBlockState(pos);
+        return actual.equals(desired)||(actual.isAir()||actual.is(Blocks.WATER))&&w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+    }
     private static boolean supportSensitive(AcademyMainPlan.Material m,BlockState desired){
         return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof FlowerPotBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
     }
@@ -169,7 +173,7 @@ sign.setText(front,true);sign.setChanged();
                                 if(!placeExpected(w,pos,desired))throw new IllegalStateException("Academy placement failed: "+pos.toShortString());
                                 writeSign(w,pos,plan,m,dx,dy,dz);
                             }else if(m==AcademyMainPlan.Material.WATER){
-                                if(!placeExpected(w,pos,desired))throw new IllegalStateException("Academy irrigation placement failed: "+pos.toShortString());
+                                if(!fillWater(w,pos,desired))throw new IllegalStateException("Academy irrigation placement failed: "+pos.toShortString());
                             }else if(supportSensitive(m,desired)){
                                 var actual=w.getBlockState(pos);
                                 if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Invalid academy fixture: "+pos.toShortString());
@@ -213,7 +217,7 @@ sign.setText(front,true);sign.setChanged();
                                 if(phase==2){if(m!=AcademyMainPlan.Material.WATER){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;
                                     writeSign(w,pos,plan,m,dx,dy,dz);}
                                 }
-                                else if(m==AcademyMainPlan.Material.WATER){if(!placeExpected(w,pos,desired))throw new IllegalStateException("Не удалось заполнить канал: "+pos.toShortString());changed++;}
+                                else if(m==AcademyMainPlan.Material.WATER){if(!fillWater(w,pos,desired))throw new IllegalStateException("Не удалось заполнить канал: "+pos.toShortString());changed++;}
                                 else if(supportSensitive(m,desired)){
                                     var actual=w.getBlockState(pos);
                                     if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
