@@ -6,14 +6,14 @@ import javax.imageio.ImageIO;
 import static org.slavicmyths.world.dimensions.end.academy.AcademyMainPlan.Material.*;
 /** Orthographic block-plan preview, without shaders, texture packs or imagined architecture. */
 public final class AcademyCampusPreview {
-    static final int X=AcademyCampusPlan.MAX_X,Z=AcademyCampusPlan.RZ,B=AcademyCampusPlan.BOTTOM,T=AcademyCampusPlan.TOP;
-    static final int W=1640,H=970;
+    static final int X=AcademyCampusPlan.MAX_X,Z=AcademyCampusPlan.RZ,ZMAX=AcademyCampusPlan.MAX_Z,B=AcademyCampusPlan.BOTTOM,T=AcademyCampusPlan.TOP;
+    static final int W=1900,H=1280;
     static final AcademyMainPlan.Material[] MATERIALS=AcademyMainPlan.Material.values();
-    static final byte[] voxels=new byte[(2*X+1)*(2*Z+1)*(T-B+1)];
-    static int idx(int x,int y,int z){return ((y-B)*(2*Z+1)+z+Z)*(2*X+1)+x+X;}
+    static final byte[] voxels=new byte[(2*X+1)*(Z+ZMAX+1)*(T-B+1)];
+    static int idx(int x,int y,int z){return ((y-B)*(Z+ZMAX+1)+z+Z)*(2*X+1)+x+X;}
     static AcademyMainPlan.Material at(int x,int y,int z,int cut){if(x<-X||x>X||z<-Z||z>cut||y<B||y>T)return null;int n=voxels[idx(x,y,z)]&255;return n==0?null:MATERIALS[n-1];}
     static Color color(AcademyMainPlan.Material m){return new Color(switch(m){
-        case LAND -> 0xaaa18a;case ROCK -> 0x37313e;case BRICK -> 0x504956;case TRIM,MULLION -> 0x302b39;case COLUMN -> 0x625e68;
+        case BED_N_FOOT,BED_N_HEAD,BED_S_FOOT,BED_S_HEAD -> 0x7d263c;case FURNACE -> 0x50505a;case LAND -> 0xaaa18a;case ROCK -> 0x37313e;case BRICK -> 0x504956;case TRIM,MULLION -> 0x302b39;case COLUMN -> 0x625e68;
         case TUFF -> 0x787781;case ROOF_TEAL -> 0x24494d;case GLASS -> 0x633f8d;case WINDOW_AMBER -> 0xb88a54;
         case WINDOW_VIOLET -> 0x9a55ac;case BRASS,FENCE -> 0x997546;case FLOOR -> 0x77727b;case DARK_TILE -> 0x43404d;case TILE -> 0x68567c;
         case AMETHYST,CRYSTAL,ARCANE_CORE,ARCANE_TIP_UP,ARCANE_TIP_DOWN -> 0xab71e1;case ARCANE_ORRERY,ARCANE_LAMP -> 0xb98d5c;case ARCANE_DIAGRAM,PURPLE_RUNE,BANNER -> 0x79539f;case STONE_RIB -> 0x4c4754;case ARCANE_BOOKS,ROOM_SIGN_N,ROOM_SIGN_S -> 0x8c694d;case SOUL_LIGHT,SOUL_WALL_N,SOUL_WALL_S -> 0x5ca7ac;
@@ -21,8 +21,8 @@ public final class AcademyCampusPreview {
         case LIBRARY_CASE -> 0x805a9b;case LIBRARY_ATLAS -> 0x496b66;case TARGET -> 0xd8b898;case DUMMY_N_LOWER,DUMMY_N_UPPER,DUMMY_S_LOWER,DUMMY_S_UPPER,WEAPON_RACK_N,WEAPON_RACK_S -> 0x987245;case TABLE,CHAIR_N,CHAIR_S,CHAIR_E,CHAIR_W,BENCH_N,BENCH_S,CABINET,CRATE,WOOD,BEAM,BARREL,LECTERN,WARDROBE_N_LOWER,WARDROBE_N_UPPER,WARDROBE_S_LOWER,WARDROBE_S_UPPER,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER -> 0x624b3d;
         default -> 0x454050;
     });}
-    static int sx(double x,double z){return (int)Math.round(W/2.0+(x-z)*2.15);}
-    static int sy(double x,double y,double z){return (int)Math.round(550+(x+z)*.95-y*3.0);}
+    static int sx(double x,double z){return (int)Math.round(W/2.0+(x-z)*1.75);}
+    static int sy(double x,double y,double z){return (int)Math.round(520+(x+z)*.95-y*3.0);}
     static void face(Graphics2D g,Color c,double shade,int x,int y,int z,int side){
         double[][] corners=switch(side){
             case 0 -> new double[][]{{x,y+1,z},{x+1,y+1,z},{x+1,y+1,z+1},{x,y+1,z+1}};
@@ -51,7 +51,7 @@ public final class AcademyCampusPreview {
         BufferedImage image=new BufferedImage(1000,780,BufferedImage.TYPE_INT_RGB);Graphics2D g=image.createGraphics();
         g.setColor(new Color(0x17141e));g.fillRect(0,0,1000,780);
         int y=floor*10;
-        for(int z=-Z;z<=Z;z++)for(int x=-X;x<=X;x++){
+        for(int z=-Z;z<=ZMAX;z++)for(int x=-X;x<=X;x++){
             var under=at(x,y,z,Z);var m=at(x,y+1,z,Z);
             if(under==null&&m==null)continue;
             g.setColor(m!=null?color(m):color(under).darker());g.fillRect(100+(x+X)*4,80+(z+Z)*4,4,4);
@@ -65,7 +65,7 @@ public final class AcademyCampusPreview {
             var m=p.material(x,y,z);voxels[idx(x,y,z)]=(byte)(m==null?0:m.ordinal()+1);
         }
         Path out=Path.of(args[0]);Files.createDirectories(out);
-        render(out.resolve("campus-exterior.png"),Z,"Academy campus / actual generated volumes");
+        render(out.resolve("campus-exterior.png"),ZMAX,"Academy campus / actual generated volumes");
         render(out.resolve("campus-section.png"),8,"Academy campus / cutaway");
         
     }
