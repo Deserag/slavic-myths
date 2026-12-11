@@ -50,7 +50,7 @@ final class AbyssCombat {
         int tick=boss.skillTick(),t=tick-skill.warn;
         if(tick<skill.warn){if(tick%5==0)telegraph(w,skill);return;}
         if(t>=skill.active){if(tick>=skill.duration()){boss.publish(AbyssSkill.NONE);cooldown=Math.max(22,52-boss.phase()*6);zones.clear();}return;}
-        if(t==0)boss.playSound(SoundEvents.TRIDENT_THUNDER,1.4F,.65F);
+        if(t==0)boss.playSound(SoundEvents.TRIDENT_THUNDER.value(),1.4F,.65F);
         switch(skill){
             case SWEEP->{if(t==0)cone(w,8,.1,skill,1.0);}
             case TRIDENTS,STORM->{int interval=skill==AbyssSkill.STORM?4:6;if(t%interval==0)shot(w,p,skill,t);}
@@ -62,7 +62,7 @@ final class AbyssCombat {
             case SUMMON->{if(t==0)summon(w);}
             case GAZE->{if(t%4==0){var q=p.getEyePosition().subtract(boss.center()).normalize();heading=heading.lerp(q,.12).normalize();beam(w,heading,30,skill,t%12==0);}}
             case CONTAGION->{if(t%10==0)for(Vec3 z:zones){particles(w,z,18,true);if(t%20==0)area(w,z,5,skill,1,0);}}
-            case HEART->{if(t==0){for(var victim:w.players())if(boss.eligible(victim)&&victim.position().distanceTo(boss.center())<=22&&visible(w,boss.center(),victim.getEyePosition())&&!safe(victim.position()))hit(victim,skill,1,1.5);}}
+            case HEART->{if(t==0){for(var target:w.players())if(boss.eligible(target)&&target.position().distanceTo(boss.center())<=22&&visible(w,boss.center(),target.getEyePosition())&&!safe(target.position()))hit(target,skill,1,1.5);}}
             default->{}
         }
     }
