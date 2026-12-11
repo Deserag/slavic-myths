@@ -34,6 +34,11 @@ jobs:
         run: |
           javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyCampusPreview.java
           java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyCampusPreview build/academy-preview
+      - name: Render library exterior, cutaway and six floor plans
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyLibraryPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyLibraryPreview build/academy-preview
       - uses: actions/upload-artifact@v4
         if: github.ref_name == 'feature/academy'
         with:

@@ -99,6 +99,11 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
                 int reach=y<20?4:y<40?3:2;
                 if(q<=34+reach)return y%10==0?TRIM:TUFF;
             }
+            // Corner finials rise directly from the wing buttresses, rather than floating over the eaves.
+            if(range(a,49,53)&&range(q,31,35)&&y<=64){
+                int rad=y<=48?2:y<=55?2:y<=60?1:0;
+                if(Math.abs(a-51)<=rad&&Math.abs(q-33)<=rad)return y==64?BRASS:y>=49?ROOF_TEAL:y%10==0?TRIM:STONE_RIB;
+            }
             // Spires are narrow, continuously supported from their bases, not inaccessible rooms.
             if(range(q,31,34)&&range(a,17,20)&&y<=64){
                 int rad=y<=48?3:y<=56?2:y<=61?1:0;
@@ -206,7 +211,8 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         if(y>=roof-1)return a%8==0||q==34?TRIM:ROOF_TEAL;
         if(y==-10)return floor(x,z);
         if(a==48||q==34||a==25&&q>30){
-            if(a==48&&q<=3&&y>=1&&y<=5)return null;
+            if(a==48&&q<=4&&y>=1&&y<=9-q/2)return null;
+            if(a==48&&q<=6&&y>=1&&y<=9&&q>=4)return TUFF;
             if(y>0&&y<50){
                 int d=q==34?Math.floorMod(a-25,12)-6:Math.floorMod(z+34,12)-6;
                 var m=glazing(d,l);if(m!=null&&!(a==25))return m;
