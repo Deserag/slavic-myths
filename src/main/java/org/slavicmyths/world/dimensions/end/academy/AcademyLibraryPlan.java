@@ -44,6 +44,14 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         }
         return false;
     }
+    private static boolean stairOpening(int a,int y,int z){
+        return Math.floorMod(y,10)==0&&stair(a,y,z)==null&&stairAir(a,y,z);
+    }
+    private static boolean stairGuard(int a,int y,int z){
+        int floor=y-1;
+        if(Math.floorMod(y,10)!=1||stair(a,floor,z)!=null||stairOpening(a,floor,z))return false;
+        return stairOpening(a-1,floor,z)||stairOpening(a+1,floor,z)||stairOpening(a,floor,z-1)||stairOpening(a,floor,z+1);
+    }
     private static String room(int f,int x,int z){
         boolean e=x>0,n=z<0;
         return switch(f){
@@ -230,6 +238,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         if(stairAir(a,y,z))return null;
         if(l==0)return floor(x,z);
         if(q<=5){
+            if(stairGuard(a,y,z))return FENCE;
             if(q==5&&a==34&&l==3)return z>0?ROOM_SIGN_N:ROOM_SIGN_S;
             if(q==5&&a==27&&l==1)return ARCANE_LAMP;
             if(l==8&&a%8==0)return BEAM;
