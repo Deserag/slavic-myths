@@ -1,7 +1,7 @@
 name: End expansion verification
 on:
   push:
-    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother, feature/end-chernorizets, feature/end-whale-boss]
+    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother, feature/end-chernorizets, feature/end-whale-boss, feature/academy]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,12 @@ jobs:
           python -m pip install Pillow numpy soundfile
           python tools/end_fauna/generate_assets.py build/fauna-offline
         if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main' || github.ref_name == 'feature/end-whale-boss'
+      - name: Academy main building geometry contracts
+        if: github.ref_name == 'feature/academy'
+        run: |
+          mkdir -p build/academy-qa
+          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java tools/refactoring/end/AcademyMainPlanCheck.java
+          java -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyMainPlanCheck
       - name: End resource graph
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
