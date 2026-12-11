@@ -31,7 +31,6 @@ public final class AcademyMainPlan {
     private static boolean body(int x,int z){return Math.abs(x)<=72&&Math.abs(z)<=44;}
     private static boolean atrium(int x,int z){return Math.abs(x)<=19&&Math.abs(z)<=21;}
     private static boolean flight(int x,int z){return between(Math.abs(x),20,22)&&between(z,-13,-4);}
-    private static boolean hallFlight(int x,int z){return Math.abs(x)<=2&&between(z,23,32);}
     public int islandBottom(int x,int z){
         double r=Math.sqrt(x*x/(90.0*90.0)+z*z/(66.0*66.0));
         if(body(x,z))return -7-(int)(24*Math.max(0,1-r));
@@ -47,20 +46,17 @@ public final class AcademyMainPlan {
             int f=y/STOREY, local=y%STOREY;
             if(flight(x,z)){
                 int step=z+14;
-                if(f<5&&local==step)return Material.STAIR_SOUTH;
+                if(y>=step&&y<=40+step&&(y-step)%STOREY==0)return Material.STAIR_SOUTH;
                 if(local==0&&y>0&&step>=7)return null;
                 if(local==0)return Material.FLOOR;
+                if(y>=step-1&&y<=39+step&&(y-step+1)%STOREY==0)return Material.TRIM;
                 return null;
-            }
-            if(hallFlight(x,z)&&y>=40){int step=z-22;
-                if(y==40+step)return Material.STAIR_SOUTH;
-                if(y==50&&step>=8)return null;
             }
             if(y==50)return Material.FLOOR;
             boolean exterior=ax==72||az==44;
             if(exterior){
                 if(z==44&&ax<=5&&y<=6)return null;
-                if(ax%12==0||az%11==0||local==0||local==9)return Material.TRIM;
+                if((az==44?ax%12==0:az%11==0)||local==0||local==9)return Material.TRIM;
                 if(local>=3&&local<=7&&(z==44||z==-44?ax%12>=4&&ax%12<=6:az%11>=4&&az%11<=6))return Material.GLASS;
                 return Material.BRICK;
             }
@@ -76,7 +72,7 @@ public final class AcademyMainPlan {
             if(y>10&&local==1&&((ax==20&&az<=21)||(az==22&&ax<=19))&&!flight(x,z)&&!(ax==20&&between(z,-3,2)))return Material.FENCE;
             if(ax<=23||az<=5){
                 if(local>=1&&local<=8&&ax==23&&Math.floorMod(z,12)==0)return Material.COLUMN;
-                if(local==5&&ax==22&&Math.floorMod(z,24)==0)return Material.LIGHT;
+                if(local==5&&ax==22&&Math.floorMod(z,36)==0)return Material.LIGHT;
                 return null;
             }
             int a=24+((ax-24)/16)*16, end=a+15;
@@ -88,7 +84,7 @@ public final class AcademyMainPlan {
             int bay=(ax-24)/16;
             String type=use(f,bay,z<0?-1:1);
             if(local==9)return Material.TRIM;
-            if(local==5&&u==1&&v%17==8)return Material.LIGHT;
+            if(local==5&&u==1&&v==17)return Material.LIGHT;
             if(local==1&&u==7&&v==3)return Material.CARPET;
             if(type.equals("lecture")||type.equals("theory")||type.equals("classroom")||type.equals("seminar")){
                 if(v==33&&between(u,3,12)&&between(local,3,6))return Material.BOARD;
@@ -117,13 +113,21 @@ public final class AcademyMainPlan {
             if(h==roof||h==roof-1)return Material.ROOF;
             if(ax==38||az==32){
                 if(z==32&&ax<=3&&h<=7)return null;
-                if(ax%10==0||az%8==0)return Material.COLUMN;
+                if((az==32?ax%10==0:az%8==0))return Material.COLUMN;
                 if(h>=6&&h<=22&&((z==32||z==-32)?ax%10>=3&&ax%10<=5:az%8>=2&&az%8<=4))return Material.GLASS;
                 return Material.BRICK;
             }
             if((ax==33&&az%12==0)|| (az==27&&ax%12==0))return Material.COLUMN;
+            // Two accessible side galleries. Each flight ascends south, with a landing at its top.
+            if(ax>=34&&ax<=36&&between(z,-20,-12)){
+                int step=z+21;
+                if(h==step||h==9+step)return Material.STAIR_SOUTH;
+                if(h==9&&step>=6)return null;
+                if(h==18&&step>=6)return null;
+                if(h==step-1||h==8+step)return Material.TRIM;
+            }
             if((h==9||h==18)&&((ax>=31&&ax<=37)||(az>=26&&az<=31)))return Material.FLOOR;
-            if((h==10||h==19)&&(ax==30||az==25)&&ax<=31&&az<=26)return Material.FENCE;
+            if((h==10||h==19)&&((ax==30&&az<=25)||(az==25&&ax<=30)))return Material.FENCE;
             if(h==1&&ax<=1&&az<=1)return Material.TRIM;
             if(h==2&&x==0&&z==0)return Material.CRYSTAL;
             if(h==5&&ax==32&&az%24==0)return Material.LIGHT;
@@ -132,7 +136,7 @@ public final class AcademyMainPlan {
         if(y>50&&ax<=72&&az<=44){
             int roof=51+(44-az)/4;
             if(ax>38&&y==roof)return Material.ROOF;
-            if(ax>38&&az==44&&y==51)return Material.TRIM;
+            if(ax>38&&(ax==72||ax==39)&&y<roof)return Material.BRICK;
         }
         return null;
     }
