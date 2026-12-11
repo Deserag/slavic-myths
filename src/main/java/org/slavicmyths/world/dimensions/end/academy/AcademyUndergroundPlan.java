@@ -54,7 +54,7 @@ public final class AcademyUndergroundPlan {
         int f=y-1;return Math.floorMod(y,12)==1&&stair(x,f,z)==null&&!opening(x,f,z)&&(opening(x-1,f,z)||opening(x+1,f,z)||opening(x,f,z-1)||opening(x,f,z+1));
     }
     public boolean surfaceOverride(int x,int y,int z){
-        return range(y,0,3)&&(entryLane(x,z)||y==1&&range(x,-31,-27)&&range(z,42,55)&&guard(x,y,z));
+        return range(y,0,3)&&(entryLane(x,z)&&(stair(x,y,z)!=null||stairAir(x,y,z))||y==1&&range(x,-31,-27)&&range(z,42,55)&&guard(x,y,z));
     }
     public AcademyMainPlan.Material surface(int x,int y,int z){
         if(guard(x,y,z))return FENCE;
