@@ -95,4 +95,34 @@ public final class AcademyNativeQA {
             t.succeed();
         });
     }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyAlchemyFixtures(GameTestHelper t){
+        var w=t.getLevel();
+        var p=new org.slavicmyths.world.dimensions.end.academy.AcademyAlchemyPlan(581L);
+        var plant=t.absolutePos(new BlockPos(2,2,2));
+        var planter=AcademyGenerationJobs.plannedState(p,52,1,7);
+        var pot=AcademyGenerationJobs.plannedState(p,52,2,7);
+        check(planter.is(Blocks.MOSS_BLOCK)&&pot.getBlock() instanceof FlowerPotBlock,"conservatory planter palette");
+        check(w.setBlock(plant.below(),planter,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"planter placement");
+        check(w.setBlock(plant,pot,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)&&pot.canSurvive(w,plant),"potted plant placement");
+        var channel=t.absolutePos(new BlockPos(6,2,6));
+        for(int i=0;i<2;i++){
+            var cell=channel.south(i);
+            w.setBlock(cell.below(),AcademyGenerationJobs.plannedState(p,70,0,6+i),2);
+            w.setBlock(cell.west(),AcademyGenerationJobs.plannedState(p,69,1,6+i),2);
+            w.setBlock(cell.east(),AcademyGenerationJobs.plannedState(p,71,1,6+i),2);
+        }
+        var cap=AcademyGenerationJobs.plannedState(p,70,1,5);
+        w.setBlock(channel.north(),cap,2);w.setBlock(channel.south(2),cap,2);
+        var water=AcademyGenerationJobs.plannedState(p,70,1,6);
+        check(water.is(Blocks.WATER)&&water.getFluidState().isSource(),"irrigation source palette");
+        w.setBlock(channel,water,3);w.setBlock(channel.south(),water,3);
+        t.runAfterDelay(12,()->{
+            check(w.getBlockState(plant).equals(pot),"potted plant survives");
+            check(w.getFluidState(channel).isSource()&&w.getFluidState(channel.south()).isSource(),"contained source water");
+            check(w.getFluidState(channel.east(2)).isEmpty()&&w.getFluidState(channel.west(2)).isEmpty(),"channel leakage");
+            t.succeed();
+        });
+    }
+
 }
