@@ -134,8 +134,20 @@ sign.setText(front,true);sign.setChanged();
         var actual=w.getBlockState(pos);
         return actual.equals(desired)||(actual.isAir()||actual.is(Blocks.WATER))&&w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
     }
+    private static boolean fixtureValid(ServerLevel w,BlockPos pos,BlockState desired){
+        var actual=w.getBlockState(pos);
+        if(!actual.equals(desired)||!actual.canSurvive(w,pos))return false;
+        if(actual.getBlock() instanceof BedBlock){
+            var facing=actual.getValue(BedBlock.FACING);
+            var part=actual.getValue(BedBlock.PART);
+            boolean foot=part==net.minecraft.world.level.block.state.properties.BedPart.FOOT;
+            var other=w.getBlockState(pos.relative(foot?facing:facing.getOpposite()));
+            return other.is(actual.getBlock())&&other.getValue(BedBlock.FACING)==facing&&other.getValue(BedBlock.PART)!=part;
+        }
+        return true;
+    }
     private static boolean supportSensitive(AcademyMainPlan.Material m,BlockState desired){
-        return rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof FlowerPotBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
+        return rail(m)||desired.getBlock() instanceof BedBlock||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof FlowerPotBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock||desired.getBlock() instanceof WallSignBlock||desired.getBlock() instanceof org.slavicmyths.furniture.TrainingDummyBlock;
     }
     private static BoundingBox bounds(BlockPos origin,boolean campus){
         if(campus)return new BoundingBox(origin.getX()+AcademyCampusPlan.MIN_X,origin.getY()+AcademyCampusPlan.BOTTOM,origin.getZ()+AcademyCampusPlan.MIN_Z,origin.getX()+AcademyCampusPlan.MAX_X,origin.getY()+AcademyCampusPlan.TOP,origin.getZ()+AcademyCampusPlan.MAX_Z);
@@ -177,7 +189,7 @@ sign.setText(front,true);sign.setChanged();
                                 if(!fillWater(w,pos,desired))throw new IllegalStateException("Academy irrigation placement failed: "+pos.toShortString());
                             }else if(supportSensitive(m,desired)){
                                 var actual=w.getBlockState(pos);
-                                if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Invalid academy fixture: "+pos.toShortString());
+                                if(!fixtureValid(w,pos,desired))throw new IllegalStateException("Invalid academy fixture: "+pos.toShortString());
                             }
                         }
             }
@@ -221,7 +233,7 @@ sign.setText(front,true);sign.setChanged();
                                 else if(m==AcademyMainPlan.Material.WATER){if(!fillWater(w,pos,desired))throw new IllegalStateException("Не удалось заполнить канал: "+pos.toShortString());changed++;}
                                 else if(supportSensitive(m,desired)){
                                     var actual=w.getBlockState(pos);
-                                    if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
+                                    if(!fixtureValid(w,pos,desired))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
                                 }
                             }}
                     }
