@@ -57,6 +57,14 @@ public final class AcademyNativeQA {
         var rack=origin.offset(7,0,4);
         var rackState=AcademyGenerationJobs.plannedState(campus,cx+37,hy+1,-9);
         check(w.setBlock(rack,rackState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"training weapon rack placement");
+        int lx=org.slavicmyths.world.dimensions.end.academy.AcademyCampusPlan.LIBRARY_X,ly=campus.libraryHeight();
+        var libraryShelf=origin.offset(7,0,6);var libraryCase=origin.offset(7,0,8);var libraryAtlas=origin.offset(7,0,10);
+        var shelfState=AcademyGenerationJobs.plannedState(campus,lx+26,ly+2,9);
+        var caseState=AcademyGenerationJobs.plannedState(campus,lx-33,ly-9,-30);
+        var atlasState=AcademyGenerationJobs.plannedState(campus,lx+36,ly+21,-16);
+        check(w.setBlock(libraryShelf,shelfState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"library shelf placement");
+        check(w.setBlock(libraryCase,caseState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"library display placement");
+        check(w.setBlock(libraryAtlas,atlasState,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE),"library atlas placement");
         var src=w.getServer().createCommandSourceStack().withLevel(w).withPermission(2);
         for(String command:new String[]{"slavicmyths dev generate academy_main","slavicmyths dev generate academy_main 5000 200 5000","slavicmyths dev generate academy","slavicmyths dev generate academy 5000 200 5000"}){
             var parsed=w.getServer().getCommands().getDispatcher().parse(command,src);
@@ -79,6 +87,10 @@ public final class AcademyNativeQA {
             check(w.getBlockState(rune).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.RUNE.get()),"registered rune tile");
             check(w.getBlockState(dummy).equals(lowerDummy)&&w.getBlockState(dummy.above()).equals(upperDummy),"dummy survived");
             check(w.getBlockState(rack).is(Furniture.get("blackwood_weapon_rack"))&&w.getBlockEntity(rack)!=null,"weapon rack tile");
+            check(w.getBlockState(libraryShelf).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_SHELF.get()),"library bookcase");
+            check(w.getBlockState(libraryShelf).getValue(RotatedPillarBlock.AXIS)==net.minecraft.core.Direction.Axis.X,"shelf axis");
+            check(w.getBlockState(libraryCase).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_CASE.get()),"library manuscript display");
+            check(w.getBlockState(libraryAtlas).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_ATLAS.get()),"library atlas");
             System.out.println("ACADEMY_NATIVE_FIXTURES_PASS connected rail, door, table tile, chair, room sign, crystal, orrery, rune tile, command");
             t.succeed();
         });

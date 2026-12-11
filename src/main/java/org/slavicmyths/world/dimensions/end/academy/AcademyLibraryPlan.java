@@ -145,7 +145,9 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
                 if(y>=51&&y<=56&&q%10>=3&&q%10<=6)return WINDOW_VIOLET;
                 return y%5==0?TRIM:BRICK;
             }
-            if(y==49)return null;
+            if(a==20&&q%12<=1)return y%5==0?TRIM:COLUMN;
+            if(q%12==0&&a<=20&&y>=roof-5)return STONE_RIB;
+            if(a==0&&q==0&&y<=73)return CHAIN;
             return null;
         }
         if(outside(a,q)){
@@ -155,6 +157,13 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
             int d=Math.floorMod(x+24,12)-6;
             var m=glazing(d,l);if(m!=null)return m;
             return d==-6||d==5?STONE_RIB:masonry(x,y,z);
+        }
+        // A hanging armillary hangs from the dome on a central chain, above the lower crystal plinth.
+        if(a==0&&q==0&&range(y,42,49))return CHAIN;
+        if(range(y,32,41)&&a+q<=(y==32||y==41?0:y==33||y==40?1:2))return y==32?ARCANE_TIP_DOWN:y==41?ARCANE_TIP_UP:ARCANE_CORE;
+        if(range(y,34,38)){
+            int d=a*a+q*q;
+            if(range(d,34,47)&&y==35+(x>0?1:0)||range(d,66,85)&&y==36+(z>0?1:0))return BRASS;
         }
         // Suspend the uninterrupted crystal and armillary rings inside the open shaft.
         if(y==5&&a==0&&q==0)return ARCANE_TIP_DOWN;
@@ -171,8 +180,7 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         if(y>=10&&l==1&&edge(a,q))return FENCE;
         // Vault supports remain continuous across the floors and are crowned by the dome.
         if(a==20&&q%12<=1)return l==1||l==9?TRIM:COLUMN;
-        if(y==49&&q%10==0&&a>=17)return STONE_RIB;
-        if(y==49&&a%8==0&&q>=18)return STONE_RIB;
+        if(y==49&&q%12==0&&a>=20)return STONE_RIB;
         if(y==1&&a+q<=4)return TRIM;
         if(y==2&&a+q<=2)return CHISELED;
         if(y>=10&&hole(a,q))return null;
