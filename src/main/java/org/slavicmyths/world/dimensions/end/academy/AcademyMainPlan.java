@@ -3,274 +3,371 @@ package org.slavicmyths.world.dimensions.end.academy;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Version two: articulated Gothic volumes and authored, usable room furniture. Local Y=0 is the plaza. */
+/** V3. Central nave, four independent inhabited towers and recessed academic wings.
+ * A single voxel query is shared by the preview renderer and geometry tests. */
 public final class AcademyMainPlan {
-    public static final int VERSION=2, RX=94, RZ=70, BOTTOM=-40, TOP=96;
-    public static final int FLOORS=5, STOREY=10;
+    public static final int VERSION=3,RX=100,RZ=75,BOTTOM=-44,TOP=104,FLOORS=5,STOREY=10;
     public enum Material {
-        ROCK,LAND,BRICK,TRIM,COLUMN,ROOF,GLASS,FLOOR,WOOD,BOOKS,DESK,SEAT,LECTERN,BARREL,BOARD,CARPET,LIGHT,
-        STAIR_SOUTH,STAIR_NORTH,FENCE,CRYSTAL, MULLION,DESK_LEG,DESK_TOP,SEAT_NORTH,SEAT_SOUTH,
-        SEAT_EAST,SEAT_WEST,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER,
-        DOOR_EAST_LOWER,DOOR_EAST_UPPER,DOOR_WEST_LOWER,DOOR_WEST_UPPER,
-        CANDLE_LIGHT,SOUL_LIGHT,SOUL_WALL_NORTH,SOUL_WALL_SOUTH,UNLIT_CANDLE,CHAIN,CAULDRON,BREWING,ENCHANT,AMETHYST,IRON_BARS,BRASS,CHISELED,STAIR_EAST,STAIR_WEST
+        ROCK,LAND,BRICK,TRIM,COLUMN,ROOF,GLASS,FLOOR,WOOD,BOOKS,LECTERN,BARREL,BOARD,
+        STAIR_SOUTH,STAIR_NORTH,FENCE,CRYSTAL,MULLION,DOOR_NORTH_LOWER,DOOR_NORTH_UPPER,DOOR_SOUTH_LOWER,DOOR_SOUTH_UPPER,
+        CANDLE_LIGHT,SOUL_LIGHT,UNLIT_CANDLE,CHAIN,CAULDRON,BREWING,ENCHANT,AMETHYST,IRON_BARS,BRASS,CHISELED,
+        STAIR_EAST,STAIR_WEST,TUFF,ROOF_TEAL,WINDOW_AMBER,WINDOW_VIOLET,TILE,DARK_TILE,BEAM,
+        TABLE,CHAIR_N,CHAIR_S,CHAIR_E,CHAIR_W,BENCH_N,BENCH_S,CABINET,CRATE,WARDROBE_N_LOWER,WARDROBE_N_UPPER,
+        WARDROBE_S_LOWER,WARDROBE_S_UPPER,BOOK_CASE,SOUL_WALL_N,SOUL_WALL_S
     }
     public record Room(int floor,int side,int bay,int half,int x0,int x1,int z0,int z1,String use){}
+    public record Tower(int x,int z,int levels,int roofTop){}
+    public static final List<Tower> TOWERS=List.of(new Tower(-64,34,8,102),new Tower(64,34,8,102),new Tower(-64,-34,7,90),new Tower(64,-34,7,90));
     private final long seed;
     private final List<Room> rooms;
     public AcademyMainPlan(long seed){
         this.seed=seed;var list=new ArrayList<Room>();
-        for(int f=0;f<FLOORS;f++)for(int s:new int[]{-1,1})for(int b=0;b<3;b++)for(int h:new int[]{-1,1}){
-            int a=23+b*15,c=a+15;
-            list.add(new Room(f,s,b,h,s>0?a:-c,s>0?c:-a,h<0?-30:4,h<0?-4:30,use(f,s,b,h)));
+        for(int f=0;f<FLOORS;f++)for(int s:new int[]{-1,1})for(int b=0;b<2;b++)for(int h:new int[]{-1,1}){
+            int a=24+b*15,c=a+15;
+            list.add(new Room(f,s,b,h,s>0?a:-c,s>0?c:-a,h<0?-28:4,h<0?-4:28,use(f,s,b,h)));
         }
         rooms=List.copyOf(list);
     }
     private static String use(int f,int s,int b,int h){return switch(f){
-        case 0 -> b==0?(h>0?"reception":"registrar"):b==1?(h<0?"guard":"cloakroom"):(s==h?"service":"records");
-        case 1 -> b==0?"lecture":b==1?(s==h?"theory":"seminar"):(s==h?"history":"classroom");
-        case 2 -> b==0?"practice":b==1?(h<0?"runes":"alchemy"):(s==h?"research":"enchantment");
-        case 3 -> b==0?"faculty":b==1?(h<0?"office":"seminar"):(s==h?"maps":"consultation");
-        default -> b==0?(h>0?"council":"meeting"):b==1?(s==h?"rector":"secretary"):"archive";
+        case 0 -> b==0?(h>0?"reception":"registrar"):(s==h?"cloakroom":"guard");
+        case 1 -> b==0?"lecture":s==h?"seminar":"history";
+        case 2 -> b==0?(s==h?"runes":"alchemy"):(h>0?"practice":"enchantment");
+        case 3 -> b==0?(h>0?"faculty":"office"):(s==h?"maps":"consultation");
+        default -> b==0?(h>0?"council":"meeting"):(s==h?"rector":"archive");
     };}
     public List<Room> rooms(){return rooms;}
     private int hash(int x,int y,int z){long n=seed+x*341873128712L+z*132897987541L+y*42317861L;n=(n^(n>>>33))*0xff51afd7ed558ccdL;return (int)(n^(n>>>33));}
-    private static boolean between(int v,int a,int b){return v>=a&&v<=b;}
-    private static boolean body(int x,int z){int a=Math.abs(x),q=Math.abs(z);return a<=23&&q<=42||a<=68&&q<=30;}
-    private static boolean atrium(int x,int z){return Math.abs(x)<=10&&Math.abs(z)<=12;}
-    private static boolean stairLane(int ax,int z,int flight){return between(ax,flight%2==0?13:18,flight%2==0?15:20)&&between(z,-5,4);}
-    private static int stairStep(int z,int flight){return flight%2==0?z+6:5-z;}
-    private static boolean isStairSpace(int ax,int z,int y){
-        for(int f=0;f<5;f++)if(stairLane(ax,z,f)){
-            int step=stairStep(z,f),at=f*10+step;
-            if(y>at&&y<=at+3)return true;
+    private static boolean between(int a,int lo,int hi){return a>=lo&&a<=hi;}
+    private static int oct(int x,int z){int a=Math.abs(x),b=Math.abs(z);return Math.max(Math.max(a,b),(a+b+2)/2);}
+    private static boolean towerFoot(int dx,int dz,int r){return Math.abs(dx)<=r&&Math.abs(dz)<=r&&Math.abs(dx)+Math.abs(dz)<=r+6;}
+    private static boolean body(int x,int z){int a=Math.abs(x),b=Math.abs(z);return (a<=23&&b<=44)||(a<=70&&b<=28);}
+    private static boolean occupied(int x,int z){
+        if(body(x,z))return true;
+        for(var t:TOWERS)if(towerFoot(x-t.x,z-t.z,12))return true;
+        return false;
+    }
+    public int islandBottom(int x,int z){
+        double r=Math.sqrt(x*x/10000.0+z*z/5625.0),edge=1+.025*Math.sin(Math.atan2(z,x)*7)+.018*Math.cos(Math.atan2(z,x)*11);
+        if(occupied(x,z))return -12-(int)(30*Math.max(0,1-r));
+        return r<=edge?-3-(int)(38*Math.pow(Math.max(0,1-r/edge),.72)):1;
+    }
+    private static Material door(int z,int l){return z>0?(l==1?Material.DOOR_SOUTH_LOWER:Material.DOOR_SOUTH_UPPER):(l==1?Material.DOOR_NORTH_LOWER:Material.DOOR_NORTH_UPPER);}
+    private static Material chair(int z){return z>0?Material.CHAIR_S:Material.CHAIR_N;}
+    private static Material seatSide(int x,int u){return (u<7)==(x>0)?Material.CHAIR_E:Material.CHAIR_W;}
+    private static Material floor(int x,int z){
+        int a=Math.abs(x),q=Math.abs(z);
+        if(a%10==0||q%10==0)return Material.TRIM;
+        if((a+q)%10==5&&a%5==0)return Material.CHISELED;
+        return ((a/5+q/5)&1)==0?Material.FLOOR:Material.DARK_TILE;
+    }
+    private Material masonry(int x,int y,int z){
+        int l=Math.floorMod(y,10);
+        if(l==0||l==9)return Material.TRIM;
+        if(l==1)return Material.TUFF;
+        return Math.floorMod(hash(x,y,z),71)==0?Material.CHISELED:Material.BRICK;
+    }
+    private static Material window(int d,int l){
+        int w=Math.abs(d);
+        if(l>=3&&l<=7&&w<=(l==7?0:l==6?1:2))return w==0&&l<=5?Material.MULLION:l==3?Material.WINDOW_AMBER:Material.GLASS;
+        if(l>=2&&l<=8&&w<=3&&w>=(l==8?0:l==7?1:l==6?2:3))return Material.TUFF;
+        return null;
+    }
+    /** Alternating parallel stair lanes. A flat landing joins both lanes at each storey. */
+    private static boolean lane(int x,int z,int f){return between(x,f%2==0?-5:2,f%2==0?-3:4)&&between(z,-5,4);}
+    private static int step(int z,int f){return f%2==0?z+6:5-z;}
+    private static boolean stairAir(int x,int y,int z,int levels){
+        for(int f=0;f<levels;f++)if(lane(x,z,f)){
+            int a=f*10+step(z,f);if(y>a&&y<=a+3)return true;
         }
         return false;
     }
-    private static Material door(int z,int local){return z>0?(local==1?Material.DOOR_SOUTH_LOWER:Material.DOOR_SOUTH_UPPER):(local==1?Material.DOOR_NORTH_LOWER:Material.DOOR_NORTH_UPPER);}
-    public int islandBottom(int x,int z){
-        double r=Math.sqrt(x*x/(94.0*94.0)+z*z/(70.0*70.0));
-        if(body(x,z))return -10-(int)(27*Math.max(0,1-r));
-        double edge=1+.025*Math.sin(Math.atan2(z,x)*7)+.018*Math.cos(Math.atan2(z,x)*11);
-        return r<=edge?-3-(int)(34*Math.pow(Math.max(0,1-r/edge),.72)):1;
+    private static Material stair(int x,int y,int z,int levels){
+        for(int f=0;f<levels;f++)if(lane(x,z,f)){
+            int at=f*10+step(z,f);
+            if(y==at)return f%2==0?Material.STAIR_SOUTH:Material.STAIR_NORTH;
+            if(y==at-1&&y%10!=0)return Material.TRIM;
+        }
+        return null;
     }
-    private Material rock(int x,int y,int z){return Math.floorMod(hash(x,y,z),13)==0?Material.BRICK:Material.ROCK;}
+    private Material tower(Tower t,int x,int y,int z){
+        int dx=x-t.x,dz=z-t.z,a=Math.abs(dx),q=Math.abs(dz),roof=t.levels*10;
+        if(!towerFoot(dx,dz,12))return null;
+        if(y<0)return null;
+        if(y<=roof){
+            boolean core=towerFoot(dx,dz,10),wall=core&&!towerFoot(dx,dz,9);
+            int l=y%10;
+            if(!core){
+                if(y<=roof&&((a>=10&&q<=2)||(q>=10&&a<=2)||(a==q&&a>=7))){
+                    int reach=y<20?12:y<roof-10?11:10;
+                    if(a<=reach&&q<=reach)return l==0||l==9?Material.TRIM:Material.TUFF;
+                }
+                if(y>0&&(l==0||l==9)&&towerFoot(dx,dz,11))return Material.TRIM;
+                return null;
+            }
+            if(wall){
+                // Passage on the inward face at every floor below the wing roof.
+                if(dz==-Integer.signum(t.z)*10&&a<=2&&y<50&&l>=1&&l<=4)return null;
+                if((a==10&&q<=3||q==10&&a<=3)&&l>=3&&l<=7){var m=window(a==10?dz:dx,l);if(m!=null)return m;}
+                if(a+q>=15||a==10&&q==4||q==10&&a==4)return l==0||l==9?Material.TRIM:Material.TUFF;
+                return masonry(x,y,z);
+            }
+            var st=stair(dx,y,dz,t.levels);if(st!=null)return st;
+            if(stairAir(dx,y,dz,t.levels))return null;
+            if(l==0)return floor(dx,dz);
+            if(l==9&&(a==8||q==8))return Material.BEAM;
+            // Keep the entire central aisle and both stair landings empty.
+            if(a<=5||between(dz,-6,5))return null;
+            if(l==1&&a==7&&q==7)return Material.TABLE;
+            if(l==1&&a==6&&q==7)return dx>0?Material.CHAIR_E:Material.CHAIR_W;
+            if(l==2&&a==7&&q==7)return Material.CANDLE_LIGHT;
+            if(l<=3&&a==8&&q==6)return Material.BOOK_CASE;
+            return null;
+        }
+        if(y>t.roofTop)return null;
+        int h=y-roof;
+        // Projecting octagonal crown rests on the full final floor, then narrows continuously.
+        int radius=Math.max(0,11-(h+1)/2);
+        if(h<=3){
+            if(towerFoot(dx,dz,11)&&!towerFoot(dx,dz,9))return h==1?Material.TRIM:h==3?Material.TUFF:Material.BRICK;
+            if(h==3&&towerFoot(dx,dz,11))return Material.ROOF_TEAL;
+            return null;
+        }
+        if(radius==0)return dx==0&&dz==0?(y==t.roofTop?Material.BRASS:Material.ROOF_TEAL):null;
+        if(!towerFoot(dx,dz,radius))return null;
+        if(!towerFoot(dx,dz,radius-1)||h%2==0)return h%6==0?Material.TRIM:Material.ROOF_TEAL;
+        return null;
+    }
+    private boolean towerCoreOrDetail(Tower t,int x,int z){return towerFoot(x-t.x,z-t.z,12);}
     public Material material(int x,int y,int z){
         int ax=Math.abs(x),az=Math.abs(z);
         if(ax>RX||az>RZ||y<BOTTOM||y>TOP)return null;
-        if(y<0){if(y<islandBottom(x,z))return null;return y==-1?Material.ROCK:rock(x,y,z);}
+        if(y<0){if(y<islandBottom(x,z))return null;return y==-1?Material.ROCK:Math.floorMod(hash(x,y,z),17)==0?Material.BRICK:Material.ROCK;}
         if(y==0&&islandBottom(x,z)<=0){
-            if(body(x,z))return Material.FLOOR;
-            return (ax<=9&&z>=42||az<=33&&ax<=72||az<=45&&ax<=26)?Material.TRIM:Material.LAND;
+            if(occupied(x,z))return floor(x,z);
+            return ax<=12&&z>=44||az<=30&&ax<=76?Material.TILE:Material.LAND;
         }
-        // Entrance portico: deep pointed arch, columns, cornice and stone landing.
-        if(z>=43&&z<=49&&ax<=12&&y<=18){
-            if(ax>=10&&ax<=12&&y<=15)return y%5==0?Material.TRIM:Material.COLUMN;
-            int rise=17-ax/2;
-            if(y==rise||y==rise-1)return Material.TRIM;
-            if(y==18&&ax<=9&&z<=45)return Material.ROOF;
+        // Towers are built from the island upward, not suspended on the cornice.
+        for(var t:TOWERS)if(towerCoreOrDetail(t,x,z)){
+            Material m=tower(t,x,y,z);
+            if(m!=null)return m;
+            if(towerFoot(x-t.x,z-t.z,10)&&y<=t.levels*10)return null;
         }
-        // Tall central entrance piers, tapered finials, deep cornices and roof balustrades.
-        if(ax>=15&&ax<=17&&az>=43&&az<=46&&y<=57){
-            int reach=y<12?4:y<34?3:y<49?2:1;
-            if(y<=49&&az<=42+reach)return y%10==0||y==49?Material.TRIM:Material.COLUMN;
-            if(y>=50&&ax==16&&az==43)return y==57?Material.BRASS:Material.ROOF;
+        // Broad entrance staircase and two-level archway, framed by carved columns.
+        if(z>=45&&z<=51&&ax<=14&&y<=21){
+            if(ax>=11&&ax<=13&&y<=16)return y%5==0?Material.TRIM:Material.TUFF;
+            int rise=19-ax/2;
+            if(y==rise||y==rise-1)return y==rise?Material.TRIM:Material.TUFF;
+            if(y==21&&ax<=14&&z<=49)return Material.ROOF_TEAL;
         }
-        if(y==51&&ax<=23&&az==42)return ax%4==0?Material.CHISELED:Material.FENCE;
-        if(y==52&&ax<=23&&az==42&&ax%4==0)return Material.TRIM;
-        if(y>=93&&y<=96&&x==0&&az==34)return y==96?Material.BRASS:Material.ROOF;
-        // Vertical buttresses with taper, projecting away from all principal window openings.
-        if(ax>=25&&ax<=68&&az>=31&&az<=34&&y<=54){
-            int d=(ax-23)%15,reach=y<15?4:y<34?3:y<49?2:1;
-            if((d<=1||d>=14)&&az<=30+reach)return y%10==0||y==49?Material.TRIM:Material.COLUMN;
-            if((y==10||y==30||y==50)&&az==31)return Material.TRIM;
+        if(ax>=19&&ax<=21&&az>=45&&az<=49&&y<=60){
+            int reach=y<18?5:y<38?4:y<54?3:2;
+            if(az<=44+reach)return y%10==0||y==54?Material.TRIM:Material.TUFF;
         }
-        if(ax>=69&&ax<=72&&az<=30&&y<=52){
-            int d=az%15,reach=y<18?4:y<39?3:2;
-            if(d<=1&&ax<=68+reach)return y%10==0?Material.TRIM:Material.COLUMN;
-            if((y==10||y==30||y==50)&&ax==69)return Material.TRIM;
+        // Deep, tapered buttresses on the wings; intermediate cornices are deliberately discontinuous.
+        if(ax>=24&&ax<=53&&az>=29&&az<=33&&y<=52){
+            int d=(ax-24)%15,reach=y<15?5:y<34?4:y<47?3:1;
+            if((d<=1||d>=14)&&az<=28+reach)return y%10==0?Material.TRIM:Material.TUFF;
+            if((y==10||y==30||y==50)&&az==29)return Material.TRIM;
+            if(y>=44&&y<=52&&d==0&&az==30)return Material.ROOF_TEAL;
         }
-        if(ax>=24&&ax<=27&&az>=31&&az<=42&&y<=54){
-            if(az%10<=1&&ax<=26)return y%10==0?Material.TRIM:Material.COLUMN;
-        }
-        // Stepped rooftop pinnacles: solid structural ornaments, not fake empty rooms.
-        if(y>=50){
-            int tx=Math.min(Math.abs(ax-64),Math.abs(ax-24)),tz=Math.abs(az-29);
-            int d=Math.max(tx,tz),height=ax>=44?76:86;
-            int radius=y<height-17?5:y<height-10?3:y<height-5?2:1;
-            if(d<=radius&&y<=height){
-                if(y==height)return Material.BRASS;
-                if(y>=height-17)return y==height-17||y==height-10?Material.TRIM:Material.ROOF;
-                return d==radius&&y%5==0?Material.TRIM:Material.COLUMN;
-            }
-        }
-        if(y==50&&ax<=26&&az<=34&&!body(x,z))return Material.FLOOR;
         if(body(x,z)&&y<=50){
-            int f=y/10,l=y%10;
-            for(int i=0;i<5;i++)if(stairLane(ax,z,i)){
-                int at=i*10+stairStep(z,i);
-                if(y==at)return i%2==0?Material.STAIR_SOUTH:Material.STAIR_NORTH;
-                if(y==at-1&&l!=0)return Material.TRIM;
-            }
-            if(isStairSpace(ax,z,y))return null;
-            boolean exterior=ax==68||az==30&&ax>23||az==42&&ax<=23||ax==23&&az>30;
-            if(exterior){
-                if(z==42&&ax<=6&&y<=10-(ax/2))return null;
-                if(az==42&&ax<=7&&y>=15&&y<=35&&l>=2&&l<=8){
-                    int dy=y-25;
-                    if(ax*ax+dy*dy<=64)return ax==0||dy==0?Material.MULLION:Material.GLASS;
-                }
-                if(l==0||l==9)return Material.TRIM;
-                int d=(az==30||az==42)?Math.floorMod(ax-23,15):Math.floorMod(z+30,15);
-                if(d==0||d==14)return Material.COLUMN;
-                // Pointed, tall recessed window. Interior side is reserved by the room layout.
-                int w=Math.abs(d-7);
-                if(l>=2&&l<=8&&w<=(l>=7?8-l:2))return w==0&&l!=8?Material.MULLION:Material.GLASS;
-                return Math.floorMod(hash(x,y,z),53)==0?Material.CHISELED:Material.BRICK;
-            }
-            if(l==0){
-                if(y>0&&y<40&&atrium(x,z))return null;
-                return Material.FLOOR;
-            }
-            if(atrium(x,z)&&y<40){
-                if(y<=3&&ax<=3&&az<=3){
-                    if(y==1)return Material.CHISELED;
-                    if(ax<=1&&az<=1)return y==3?Material.CRYSTAL:Material.TRIM;
-                }
-                if(y==1&&ax>=5&&ax<=8&&az==8)return z>0?Material.SEAT_NORTH:Material.SEAT_SOUTH;
-                if(y==1&&(ax==0||az==0))return Material.CARPET;
-                return null;
-            }
-            if(y<40&&l==1&&(ax==11&&az<=12||az==13&&ax<=10))return y==1?Material.TRIM:Material.FENCE;
-            if(ax<=23){
-                // Narrow gallery around the atrium and stair landings; front/back have furnished secondary rooms.
-                if(az<=15){
-                    if(l==1&&az<=2&&ax<=12)return Material.CARPET;
-                    if(ax==12&&az%12==0&&l<=8)return Material.COLUMN;
-                    return null;
-                }
-                if(az==16&&ax>4){if(ax==7||ax==8){if(l<=2)return door(z,l);if(l==3)return Material.TRIM;}return Material.BRICK;}
-                if(az>16&&ax>4){
-                    if(az>=41||ax==22&&az>30)return null;
-                    int v=az-16;
-                    if(ax==5&&l<=8)return Material.BRICK;
-                    if(ax==22&&az<=37&&l<=3&&v%7<=4)return Material.BOOKS;
-                    if(l==1&&ax>=9&&ax<=18&&v%9==4)return ax==9||ax==18?Material.DESK_LEG:Material.DESK_TOP;
-                    if(l==1&&ax>=10&&ax<=17&&v%9==5)return z>0?Material.SEAT_NORTH:Material.SEAT_SOUTH;
-                    if(l==1&&ax==21&&v==12)return Material.SOUL_LIGHT;
-                    return null;
-                }
-                if(l==1&&ax<=2)return Material.CARPET;
-                if(l==1&&ax==4&&az%12==0)return Material.CANDLE_LIGHT;
-                return null;
-            }
-            if(az<=3){
-                if(l==1&&az==0)return Material.CARPET;
-                if(l==1&&az==3&&ax%15==5)return Material.SEAT_NORTH;
-                if(l==4&&az==3&&ax%30==8)return z>0?Material.SOUL_WALL_NORTH:Material.SOUL_WALL_SOUTH;
-                return null;
-            }
-            int bay=Math.min(2,(ax-23)/15),u=(ax-23)-bay*15,v=az-4;
-            if(az==4){
-                if(u==7&&l<=2)return door(z,l);
-                if(u>=6&&u<=8&&l==3)return Material.TRIM;
-                return Material.BRICK;
-            }
-            if(u==0||u==15)return Material.BRICK;
-            // Do not back windows with a second wall, shelf, or board.
-            if(az>=29||ax>=67)return null;
-            String type=use(f,x<0?-1:1,bay,z<0?-1:1);
-            return furniture(type,x,z,u,v,l,f,bay);
+            if(ax<=23)return center(x,y,z);
+            return wing(x,y,z);
         }
-        // Central high hall: steep gabled roof with a stepped rose window and a genuine two-level nave.
-        if(y>50&&ax<=26&&az<=34){
-            int h=y-50,roof=42-ax;
+        // Cathedral-like upper hall: tall enclosed nave, sloped teal roof, flying ribs and tracery.
+        if(y>50&&ax<=24&&az<=40){
+            int h=y-50,roof=52-ax;
             if(h>roof)return null;
-            if(h>=roof-1)return ax%4==0?Material.TRIM:Material.ROOF;
-            if(ax==26||az==34){
-                if(az==34&&ax*ax+(h-23)*(h-23)<=64)return ax==0||h==23?Material.MULLION:Material.GLASS;
-                if(ax==26&&h>=4&&h<=12&&Math.abs(Math.floorMod(z+34,12)-6)<=1)return Material.GLASS;
-                if((az==34?ax%8==0:az%10==0))return Material.COLUMN;
-                return Material.BRICK;
+            if(h>=roof-1)return (az%10==0||ax==0)?Material.TRIM:Material.ROOF_TEAL;
+            if(ax==24||az==40){
+                if(az==40){
+                    int dy=h-27,r2=ax*ax+dy*dy;
+                    if(r2<=100)return (ax==0||dy==0||Math.abs(ax)==Math.abs(dy))?Material.MULLION:r2>=73?Material.WINDOW_AMBER:Material.WINDOW_VIOLET;
+                    if(r2<=130)return Material.TUFF;
+                }
+                if(ax==24&&h>=4&&h<=18){int d=Math.floorMod(z+40,16)-8;var m=window(d,(h+1)/2);if(m!=null)return m;}
+                if((ax==24?az%10==0:ax%8==0))return Material.TUFF;
+                return masonry(x,y,z);
             }
-            if(ax==23&&az%12==0)return Material.COLUMN;
-            if(between(ax,20,22)&&between(z,-20,-12)){
-                int step=z+21;
-                if(h==step)return Material.STAIR_SOUTH;
-                if(h>step&&h<=step+3)return null;
-                if(h==step-1)return Material.TRIM;
-            }
-            if(h==9&&((ax>=20&&ax<=25)||(az>=28&&az<=33)))return Material.FLOOR;
-            if(h==10&&((ax==19&&az<=27)||(az==27&&ax<=19)))return Material.FENCE;
-            if(h==1&&ax<=7&&az<=7&&(ax==7||az==7))return Material.CARPET;
-            if(h<=3&&ax<=2&&az<=2)return h==3&&ax<=1&&az<=1?Material.AMETHYST:Material.CHISELED;
-            if(h==1&&ax>=10&&ax<=15&&az%8==0)return Material.SEAT_NORTH;
-            if(h==1&&ax==18&&az%16==0)return Material.CANDLE_LIGHT;
+            if(ax==19&&az%10==0&&h<=27)return Material.COLUMN;
+            if(az%10==0&&h>=26&&h<=roof-3&&Math.abs(h-(43-ax))<=1)return Material.TUFF;
+            if(h==1&&ax<=10&&az<=10&&(ax==10||az==10||ax==az))return Material.TILE;
+            if(h<=3&&ax<=3&&az<=3)return h==3&&ax<=1&&az<=1?Material.CHISELED:Material.TRIM;
+            if(h>=4&&h<=8&&ax+az<=Math.max(1,7-h))return Material.CRYSTAL;
+            if(h==1&&between(ax,11,15)&&az%10==5)return z>0?Material.BENCH_N:Material.BENCH_S;
+            if(h==1&&ax==18&&az%20==10)return Material.SOUL_LIGHT;
             return null;
         }
-        // Wing roofs are pitched across their depth, with closed gable ends and overhanging eaves.
-        if(y>50&&ax>=27&&ax<=69&&az<=31){
-            int roof=52+(31-az)/2;
-            if(y==roof||y==roof-1)return ax%15==8?Material.TRIM:Material.ROOF;
-            if((ax==68||ax==27)&&y<roof)return Material.BRICK;
+        if(y>50&&ax>=24&&ax<=70&&az<=29){
+            // Wings have distinct pitched roofs; central corridor under them remains walkable.
+            int roof=53+(29-az)/2;
+            if(y==roof||y==roof-1)return ax%15==9?Material.TRIM:Material.ROOF_TEAL;
+            if((ax==70||ax==24)&&y<roof&&!(az<=3&&y<=54))return Material.BRICK;
         }
-        // Stone lamps on a low plinth outside, not a fully illuminated plaza.
-        if(y<=3&&ax==9&&z>=53&&z<=65&&z%12==5)return y==3?Material.SOUL_LIGHT:Material.TRIM;
+        if(y>=98&&y<=104&&x==0&&az==40)return y==104?Material.BRASS:Material.ROOF_TEAL;
+        // A small number of courtyard lanterns on decorated plinths.
+        if(y<=3&&ax==10&&z>=55&&z<=65&&z%10==5)return y==3?Material.SOUL_LIGHT:y==2?Material.CHISELED:Material.TRIM;
         return null;
     }
-    private Material furniture(String type,int x,int z,int u,int v,int l,int f,int bay){
-        if(l==1&&u==7&&v>=2&&v<=3)return Material.CARPET;
-        boolean lecture=type.equals("lecture"), theory=type.equals("theory")||type.equals("history"),
-            seminar=type.equals("seminar")||type.equals("classroom")||type.equals("consultation");
-        Material toward=z>0?Material.SEAT_SOUTH:Material.SEAT_NORTH;
-        if(lecture||theory){
-            if(v==21&&u>=3&&u<=12&&l>=3&&l<=6)return Material.BOARD;
-            if(l==1&&v==19&&u==7)return Material.LECTERN;
-            if(l==1&&v>=5&&v<=16&&Math.floorMod(v-5,lecture?3:4)==0&&between(u,2,12)&&u!=7&&u!=8)
-                return u==2||u==6||u==9||u==12?Material.DESK_LEG:Material.DESK_TOP;
-            if(l==1&&v>=4&&v<=15&&Math.floorMod(v-4,lecture?3:4)==0&&between(u,2,12)&&u!=7&&u!=8)return toward;
-            if(l==1&&v==18&&u==3)return Material.CANDLE_LIGHT;
+    private Material center(int x,int y,int z){
+        int ax=Math.abs(x),az=Math.abs(z),l=y%10;
+        boolean exterior=az==44||ax==23&&az>28;
+        if(exterior){
+            if(z==44&&ax<=8&&y<=15-ax/2)return null;
+            if(z==44&&ax<=10&&y<=18&&y>=16-ax/2)return Material.TUFF;
+            if(az==44&&ax<=9&&between(y,18,36)){
+                int dy=y-27,r2=ax*ax+dy*dy;
+                if(r2<=64)return (ax==0||dy==0||Math.abs(ax)==Math.abs(dy))?Material.MULLION:Material.GLASS;
+                if(r2<=100)return Material.TUFF;
+            }
+            if(ax==23&&az>28){var m=window(Math.floorMod(z+44,14)-7,l);if(m!=null)return m;}
+            if(az==44&&ax>=12&&ax<=18){var m=window(ax-15,l);if(m!=null)return m;}
+            if(ax==20||ax==23)return l==0||l==9?Material.TRIM:Material.TUFF;
+            return masonry(x,y,z);
+        }
+        // Internal stairs on both sides: same landing contract as the inhabited towers.
+        int sx=ax-16;
+        var st=stair(sx,y,z,5);if(ax>=11&&ax<=20&&st!=null)return st;
+        if(ax>=11&&ax<=20&&stairAir(sx,y,z,5))return null;
+        boolean nave=ax<=10&&between(z,-33,43);
+        boolean bridge=az<=3;
+        if(l==0){
+            if(y>0&&y<30&&nave&&!bridge)return null;
+            if(y>0&&y<30&&ax<=15&&z>=16&&z<=43)return null;
+            return floor(x,z);
+        }
+        // Two-storey entrance and nave: columns and pointed transverse arch ribs, never solid partitions.
+        if(y<30&&ax<=15){
+            if(y<25&&ax>=13&&ax<=15&&Math.floorMod(z+40,12)<=1)return y%10==1||y%10==8?Material.TUFF:Material.COLUMN;
+            if(y>=17&&y<=25&&Math.floorMod(z+40,12)==0&&ax<=13&&Math.abs(y-(25-ax/2))<=1)return Material.TUFF;
+            if(y==1&&ax>=5&&ax<=10&&z>=29&&z<=36&&az%6==0)return z>0?Material.BENCH_N:Material.BENCH_S;
+            if(y==1&&ax>=5&&ax<=10&&z<=-20&&az%6==0)return Material.BENCH_S;
+            if(y<=2&&ax<=4&&az<=4)return y==1?Material.CHISELED:ax<=2&&az<=2?Material.TRIM:null;
+            if(y>=3&&y<=9&&ax+az<=Math.max(0,8-y))return y<=4?Material.AMETHYST:Material.CRYSTAL;
+            if(y==1&&ax==12&&az%12==6)return Material.SOUL_LIGHT;
+            if(y>10&&l==1&&!bridge&&ax==11&&z<=15&&z>=-33)return Material.FENCE;
+            if(y>10&&l==1&&z==4&&ax<=10)return Material.FENCE;
+            if(y>10&&l==1&&z==-4&&ax<=10)return Material.FENCE;
+            return null;
+        }
+        // Balcony edges, framed side recesses, service and reading alcoves.
+        if(y<30&&l==1&&ax==16&&z>=16&&z<=43)return Material.FENCE;
+        if(ax>=17&&az>=10){
+            if(l<=3&&ax==21&&az%8<=4&&az<=38)return Material.BOOK_CASE;
+            if(l==1&&ax==19&&az%12==6)return Material.TABLE;
+            if(l==1&&ax==18&&az%12==6)return x>0?Material.CHAIR_E:Material.CHAIR_W;
+            if(l==2&&ax==19&&az%24==6)return Material.CANDLE_LIGHT;
+        }
+        // Upper two storeys: two furnished galleries with a broad uninterrupted cross-axis.
+        if(y>=30&&az>6){
+            if(ax==12&&az%10==0&&l<=8)return Material.COLUMN;
+            if(l==9&&az%10==0)return Material.BEAM;
+            if(l==1&&ax>=5&&ax<=9&&az%10==6)return Material.TABLE;
+            if(l==1&&ax>=5&&ax<=9&&az%10==7)return chair(z);
+            if(l==1&&ax==14&&az%20==10)return Material.SOUL_LIGHT;
+            if(l<=3&&ax==20&&az%7<=4&&az<=38)return Material.BOOK_CASE;
+        }
+        return null;
+    }
+    private Material wing(int x,int y,int z){
+        int ax=Math.abs(x),az=Math.abs(z),l=y%10,f=y/10;
+        if(az==28||ax==70){
+            // Direct corridor into the tower through the inward face, not a decorative blocked doorway.
+            if(az==28&&between(ax,61,67)&&l>=1&&l<=4)return null;
+            if(l==0||l==9)return Material.TRIM;
+            int d=az==28?Math.floorMod(ax-24,15)-7:Math.floorMod(z+28,14)-7;
+            var m=window(d,l);if(m!=null)return m;
+            if(d==7||d==-7)return Material.TUFF;
+            return masonry(x,y,z);
+        }
+        if(l==0)return floor(x,z);
+        if(az<=3||ax>=55){
+            // Corridor ribs and alcoves, while the central walking lane stays completely open.
+            if(az==3&&ax<=54&&Math.floorMod(ax-24,15)==0&&l<=7)return Material.TUFF;
+            if(l==8&&ax<=54&&Math.floorMod(ax-24,15)==0&&az<=3)return Material.BEAM;
+            if(l==1&&az==3&&ax%15==4)return z>0?Material.BENCH_N:Material.BENCH_S;
+            if(l==4&&az==3&&ax==31)return z>0?Material.SOUL_WALL_N:Material.SOUL_WALL_S;
+            if(l==1&&ax==68&&az==12)return Material.SOUL_LIGHT;
+            return null;
+        }
+        int bay=Math.min(1,(ax-24)/15),u=ax-24-bay*15,v=az-4;
+        if(az==4){
+            if(u==7&&l<=2)return door(z,l);
+            if(between(u,6,8)&&l==3)return Material.TUFF;
+            if((u==5||u==9)&&l<=3)return Material.TUFF;
+            return masonry(x,y,z);
+        }
+        if(u==0||u==15||ax==54)return masonry(x,y,z);
+        if(az>=27)return null;
+        if(l==9&&(u==1||u==14||v%7==0))return Material.BEAM;
+        if(l==1&&u==7&&v==1)return null;
+        return furnishings(use(f,x<0?-1:1,bay,z<0?-1:1),x,z,u,v,l);
+    }
+    private Material furnishings(String type,int x,int z,int u,int v,int l){
+        if(l==1&&u==7&&v<=3)return null;
+        boolean lecture=type.equals("lecture"),history=type.equals("history"),
+            seminar=type.equals("seminar")||type.equals("consultation");
+        if(lecture||history){
+            if(v==20&&between(u,3,12)&&between(l,3,6))return Material.BOARD;
+            if(v==19&&l==1&&between(u,4,10))return Material.TRIM;
+            if(v==19&&l==2&&u==7)return Material.LECTERN;
+            if(v==18&&l==1&&u==3)return Material.TABLE;
+            if(v==18&&l==2&&u==3)return Material.CANDLE_LIGHT;
+            int row=history?4:3;
+            if(l==1&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==3||u==4||u==10||u==11))return Material.TABLE;
+            if(l==1&&between(v,5,14)&&Math.floorMod(v-5,row)==0&&(u==3||u==4||u==10||u==11))return chair(z);
+            if(l<=3&&u==1&&between(v,10,19)&&v%5<=2)return Material.BOOK_CASE;
             return null;
         }
         if(seminar){
-            if(l==1&&between(v,7,17)&&(u==4||u==10))return v==7||v==17?Material.DESK_LEG:Material.DESK_TOP;
-            if(l==1&&between(v,8,16)&&v%2==0&&(u==3||u==5||u==9||u==11))return (u==3||u==9)==(x>0)?Material.SEAT_EAST:Material.SEAT_WEST;
-            if(l==1&&v==20&&u==7)return Material.LECTERN;
-            if(l<=4&&v>=18&&v<=22&&u==1)return Material.BOOKS;
-            if(l==2&&v==12&&u==4)return Material.CANDLE_LIGHT;
+            if(l==1&&between(v,8,13)&&(u==6||u==7||u==8))return Material.TABLE;
+            if(l==1&&between(v,8,13)&&v%2==0&&(u==5||u==9))return seatSide(x,u);
+            if(l==2&&u==7&&v==8)return Material.CANDLE_LIGHT;
+            if(l==1&&u==7&&v==15)return chair(-z);
+            if(l==1&&u==7&&v==19)return Material.LECTERN;
+            if(l<=3&&u==1&&between(v,15,20))return Material.BOOK_CASE;
             return null;
         }
-        if(type.equals("practice")||type.equals("runes")||type.equals("alchemy")||type.equals("research")||type.equals("enchantment")){
-            if(l==1&&(u==3||u==11)&&between(v,6,20)&&v%5<=2)return v%5==0?Material.DESK_LEG:Material.DESK_TOP;
-            if(l==2&&(u==3||u==11)&&between(v,6,20)&&v%5==0)return type.equals("alchemy")?Material.BREWING:type.equals("runes")?Material.AMETHYST:Material.UNLIT_CANDLE;
-            if(l==1&&u==7&&v==17)return type.equals("alchemy")?Material.CAULDRON:type.equals("enchantment")?Material.ENCHANT:Material.CHISELED;
-            if(l==1&&type.equals("practice")&&between(u,5,9)&&between(v,8,12)&&(u==5||u==9||v==8||v==12))return Material.CARPET;
-            if(l<=3&&u==1&&between(v,5,21)&&v%7<=4)return Material.BOOKS;
-            if(l==1&&u==7&&v==20)return Material.CANDLE_LIGHT;
+        if(List.of("runes","alchemy","practice","enchantment").contains(type)){
+            if(l==1&&(u==3||u==11)&&between(v,6,18)&&v%5<=1)return Material.TABLE;
+            if(l==2&&(u==3||u==11)&&between(v,6,18)&&v%5==0)return type.equals("alchemy")?Material.BREWING:type.equals("runes")?Material.AMETHYST:Material.UNLIT_CANDLE;
+            if(l==1&&u==7&&v==18)return type.equals("alchemy")?Material.CAULDRON:type.equals("enchantment")?Material.ENCHANT:Material.CHISELED;
+            if(l==1&&u==7&&v==20)return Material.SOUL_LIGHT;
+            if(l<=3&&u==1&&between(v,9,20)&&v%6<=3)return Material.BOOK_CASE;
             return null;
         }
-        if(type.equals("archive")||type.equals("records")||type.equals("service")||type.equals("cloakroom")||type.equals("guard")){
-            if(l<=3&&(u==2||u==6||u==12)&&v>=6&&v<=20&&v%7<=4)return type.equals("archive")||type.equals("records")?Material.BOOKS:Material.BARREL;
-            if(l==1&&u>=8&&u<=11&&v==5)return u==8||u==11?Material.DESK_LEG:Material.DESK_TOP;
-            if(l==1&&u==10&&v==4)return toward;
-            if(l==2&&u==8&&v==5)return Material.CANDLE_LIGHT;
+        if(type.equals("archive")||type.equals("registrar")){
+            if(l<=4&&(u==2||u==12)&&between(v,6,20)&&v%7<=4)return Material.BOOK_CASE;
+            if(l==1&&between(u,5,8)&&v==13)return Material.TABLE;
+            if(l==1&&u==6&&v==14)return chair(-z);
+            if(l==2&&u==5&&v==13)return Material.CANDLE_LIGHT;
+            if(l<=2&&u==4&&between(v,17,20))return Material.CABINET;
+            return null;
+        }
+        if(type.equals("cloakroom")||type.equals("guard")){
+            if((l==1||l==2)&&(u==2||u==12)&&between(v,6,18)&&v%3==0)return z>0?(l==1?Material.WARDROBE_N_LOWER:Material.WARDROBE_N_UPPER):(l==1?Material.WARDROBE_S_LOWER:Material.WARDROBE_S_UPPER);
+            if(l==1&&between(u,5,9)&&v==13)return Material.TABLE;
+            if(l==1&&u==7&&v==14)return chair(-z);
+            if(l==2&&u==5&&v==13)return Material.CANDLE_LIGHT;
+            if(l==1&&(u==3||u==11)&&v==20)return Material.CRATE;
             return null;
         }
         if(type.equals("council")||type.equals("meeting")||type.equals("faculty")){
-            if(l==1&&between(u,5,9)&&between(v,7,18))return (v==7||v==18)&&(u==5||u==9)?Material.DESK_LEG:Material.DESK_TOP;
-            if(l==1&&v%2==0&&between(v,8,16)&&(u==4||u==10))return (u==4)==(x>0)?Material.SEAT_EAST:Material.SEAT_WEST;
-            if(l==1&&u==7&&v==19)return z>0?Material.SEAT_NORTH:Material.SEAT_SOUTH;
-            if(l==2&&v==7&&u==5)return Material.CANDLE_LIGHT;
-            if(l<=3&&u==1&&v>=17&&v<=22)return Material.BOOKS;
+            if(l==1&&between(u,6,8)&&between(v,8,16))return Material.TABLE;
+            if(l==1&&between(v,8,16)&&v%2==0&&(u==5||u==9))return seatSide(x,u);
+            if(l==1&&u==7&&v==17)return chair(-z);
+            if(l==2&&u==7&&v==8)return Material.CANDLE_LIGHT;
+            if(l<=3&&u==1&&between(v,15,20))return Material.BOOK_CASE;
             return null;
         }
-        // Offices, rectorate, reception, and cartography have a counter or writing desk, seats, and storage.
-        if(l==1&&between(u,4,11)&&v==13)return u==4||u==11?Material.DESK_LEG:Material.DESK_TOP;
-        if(l==1&&u==7&&v==14)return z>0?Material.SEAT_NORTH:Material.SEAT_SOUTH;
-        if(l==1&&v==10&&(u==5||u==9))return toward;
-        if(l<=4&&(u==1||u==12)&&between(v,6,20)&&v%6<=3)return Material.BOOKS;
-        if(l==2&&v==13&&u==4)return Material.CANDLE_LIGHT;
-        if(l==1&&v==20&&u==7)return Material.LECTERN;
-        if(l==1&&v==20&&u==10)return type.equals("rector")?Material.ENCHANT:Material.BARREL;
+        // Reception, professor, rector and cartography suites: actual furniture, sideboards and decorated desk.
+        if(l==1&&between(u,5,10)&&v==13)return Material.TABLE;
+        if(l==1&&u==7&&v==14)return chair(-z);
+        if(l==1&&(u==6||u==9)&&v==11)return chair(z);
+        if(l==2&&u==5&&v==13)return Material.CANDLE_LIGHT;
+        if(l<=3&&(u==1||u==13)&&between(v,8,20)&&v%7<=3)return Material.BOOK_CASE;
+        if(l==1&&u==3&&between(v,17,20))return Material.CABINET;
+        if(l==1&&u==7&&v==19)return type.equals("rector")?Material.ENCHANT:Material.LECTERN;
         return null;
     }
 }

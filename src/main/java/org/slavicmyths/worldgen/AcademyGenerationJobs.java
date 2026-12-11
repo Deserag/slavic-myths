@@ -36,49 +36,48 @@ public final class AcademyGenerationJobs {
     }
     public static int control(CommandSourceStack s,boolean cancel){var j=ACTIVE.get(s.getLevel());if(j==null)return 0;if(cancel)j.finish(false,"Отменено.");else s.sendSuccess(()->Component.literal(j.progress()),false);return 1;}
     private static BlockState door(Direction facing,DoubleBlockHalf half){return Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING,facing).setValue(DoorBlock.HALF,half);}
-    private static BlockState seat(Direction facing){return Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,facing);}
+    private static BlockState furnishing(String id,Direction d){return org.slavicmyths.furniture.Furniture.get(id).defaultBlockState().setValue(HorizontalDirectionalBlock.FACING,d);}
+    private static BlockState wardrobe(Direction d,DoubleBlockHalf h){return furnishing("blackwood_wardrobe",d).setValue(org.slavicmyths.furniture.WardrobeBlock.HALF,h);}
+    private static BlockState stair(Direction d){return Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,d);}
     private static BlockState state(AcademyMainPlan.Material m){return switch(m){
         case ROCK -> Blocks.DEEPSLATE.defaultBlockState();case LAND -> Blocks.END_STONE.defaultBlockState();
         case BRICK -> Blocks.DEEPSLATE_BRICKS.defaultBlockState();case TRIM -> Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
         case COLUMN -> Blocks.POLISHED_BASALT.defaultBlockState();case ROOF -> Blocks.DEEPSLATE_TILES.defaultBlockState();
         case GLASS -> Blocks.PURPLE_STAINED_GLASS.defaultBlockState();case FLOOR -> Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-        case WOOD -> Blocks.DARK_OAK_PLANKS.defaultBlockState();case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
-        case DESK -> Blocks.DARK_OAK_PLANKS.defaultBlockState();case SEAT -> Blocks.DARK_OAK_STAIRS.defaultBlockState();
+        case WOOD,BEAM -> Blocks.DARK_OAK_PLANKS.defaultBlockState();case BOOKS -> Blocks.BOOKSHELF.defaultBlockState();
         case LECTERN -> Blocks.LECTERN.defaultBlockState();case BARREL -> Blocks.BARREL.defaultBlockState();
-        case BOARD -> Blocks.BLACK_CONCRETE.defaultBlockState();case CARPET -> Blocks.PURPLE_CARPET.defaultBlockState();
-        case LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();case CRYSTAL -> Blocks.AMETHYST_BLOCK.defaultBlockState();
-        case FENCE -> Blocks.DARK_OAK_FENCE.defaultBlockState();
-        case STAIR_SOUTH -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.SOUTH);
-        case STAIR_NORTH -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.NORTH);
-        case STAIR_EAST -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.EAST);
-        case STAIR_WEST -> Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING,Direction.WEST);
+        case BOARD -> Blocks.BLACK_CONCRETE.defaultBlockState();case CRYSTAL,AMETHYST -> Blocks.AMETHYST_BLOCK.defaultBlockState();
+        case FENCE -> org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.BRASS_FENCE.get().defaultBlockState();
+        case STAIR_SOUTH -> stair(Direction.SOUTH);case STAIR_NORTH -> stair(Direction.NORTH);case STAIR_EAST -> stair(Direction.EAST);case STAIR_WEST -> stair(Direction.WEST);
         case MULLION -> Blocks.POLISHED_BLACKSTONE.defaultBlockState();
-        case DESK_LEG -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
-        case DESK_TOP -> Blocks.DARK_OAK_SLAB.defaultBlockState().setValue(SlabBlock.TYPE,SlabType.TOP);
-        case SEAT_NORTH -> seat(Direction.NORTH);case SEAT_SOUTH -> seat(Direction.SOUTH);
-        case SEAT_EAST -> seat(Direction.EAST);case SEAT_WEST -> seat(Direction.WEST);
-        case DOOR_NORTH_LOWER -> door(Direction.NORTH,DoubleBlockHalf.LOWER);
-        case DOOR_NORTH_UPPER -> door(Direction.NORTH,DoubleBlockHalf.UPPER);
-        case DOOR_SOUTH_LOWER -> door(Direction.SOUTH,DoubleBlockHalf.LOWER);
-        case DOOR_SOUTH_UPPER -> door(Direction.SOUTH,DoubleBlockHalf.UPPER);
-        case DOOR_EAST_LOWER -> door(Direction.EAST,DoubleBlockHalf.LOWER);
-        case DOOR_EAST_UPPER -> door(Direction.EAST,DoubleBlockHalf.UPPER);
-        case DOOR_WEST_LOWER -> door(Direction.WEST,DoubleBlockHalf.LOWER);
-        case DOOR_WEST_UPPER -> door(Direction.WEST,DoubleBlockHalf.UPPER);
-        case CANDLE_LIGHT -> Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT,true);
-        case UNLIT_CANDLE -> Blocks.CANDLE.defaultBlockState();
-        case SOUL_LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();
-        case SOUL_WALL_NORTH -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.NORTH);
-        case SOUL_WALL_SOUTH -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.SOUTH);
-        case CHAIN -> Blocks.CHAIN.defaultBlockState();
-        case CAULDRON -> Blocks.CAULDRON.defaultBlockState();
-        case BREWING -> Blocks.BREWING_STAND.defaultBlockState();
-        case ENCHANT -> Blocks.ENCHANTING_TABLE.defaultBlockState();
-        case AMETHYST -> Blocks.AMETHYST_BLOCK.defaultBlockState();
-        case IRON_BARS -> Blocks.IRON_BARS.defaultBlockState();
-        case BRASS -> Blocks.WAXED_CUT_COPPER.defaultBlockState();
-        case CHISELED -> Blocks.CHISELED_DEEPSLATE.defaultBlockState();
+        case DOOR_NORTH_LOWER -> door(Direction.NORTH,DoubleBlockHalf.LOWER);case DOOR_NORTH_UPPER -> door(Direction.NORTH,DoubleBlockHalf.UPPER);
+        case DOOR_SOUTH_LOWER -> door(Direction.SOUTH,DoubleBlockHalf.LOWER);case DOOR_SOUTH_UPPER -> door(Direction.SOUTH,DoubleBlockHalf.UPPER);
+        case CANDLE_LIGHT -> Blocks.CANDLE.defaultBlockState().setValue(CandleBlock.LIT,true);case UNLIT_CANDLE -> Blocks.CANDLE.defaultBlockState();
+        case SOUL_LIGHT -> Blocks.SOUL_LANTERN.defaultBlockState();case SOUL_WALL_N -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.NORTH);
+        case SOUL_WALL_S -> Blocks.SOUL_WALL_TORCH.defaultBlockState().setValue(WallTorchBlock.FACING,Direction.SOUTH);
+        case CHAIN -> Blocks.CHAIN.defaultBlockState();case CAULDRON -> Blocks.CAULDRON.defaultBlockState();case BREWING -> Blocks.BREWING_STAND.defaultBlockState();
+        case ENCHANT -> Blocks.ENCHANTING_TABLE.defaultBlockState();case IRON_BARS -> Blocks.IRON_BARS.defaultBlockState();
+        case BRASS -> org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.BRASS.get().defaultBlockState();
+        case CHISELED -> Blocks.CHISELED_DEEPSLATE.defaultBlockState();case TUFF -> Blocks.POLISHED_TUFF.defaultBlockState();
+        case ROOF_TEAL -> Blocks.DARK_PRISMARINE.defaultBlockState();case WINDOW_AMBER -> Blocks.ORANGE_STAINED_GLASS.defaultBlockState();
+        case WINDOW_VIOLET -> Blocks.MAGENTA_STAINED_GLASS.defaultBlockState();case TILE -> org.slavicmyths.world.dimensions.end.StarObservatoryBlocks.TILE.get().defaultBlockState();
+        case DARK_TILE -> Blocks.DEEPSLATE_TILES.defaultBlockState();case TABLE -> furnishing("blackwood_table",Direction.NORTH);
+        case CHAIR_N -> furnishing("blackwood_chair",Direction.NORTH);case CHAIR_S -> furnishing("blackwood_chair",Direction.SOUTH);
+        case CHAIR_E -> furnishing("blackwood_chair",Direction.EAST);case CHAIR_W -> furnishing("blackwood_chair",Direction.WEST);
+        case BENCH_N -> furnishing("blackwood_bench",Direction.NORTH);case BENCH_S -> furnishing("blackwood_bench",Direction.SOUTH);
+        case CABINET -> furnishing("blackwood_bedside_cabinet",Direction.NORTH);case CRATE -> furnishing("wooden_crate",Direction.NORTH);
+        case WARDROBE_N_LOWER -> wardrobe(Direction.NORTH,DoubleBlockHalf.LOWER);case WARDROBE_N_UPPER -> wardrobe(Direction.NORTH,DoubleBlockHalf.UPPER);
+        case WARDROBE_S_LOWER -> wardrobe(Direction.SOUTH,DoubleBlockHalf.LOWER);case WARDROBE_S_UPPER -> wardrobe(Direction.SOUTH,DoubleBlockHalf.UPPER);
+        case BOOK_CASE -> Blocks.BOOKSHELF.defaultBlockState();
     };}
+    private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
+    private static boolean railJoin(AcademyMainPlan.Material m){return rail(m)||m==AcademyMainPlan.Material.COLUMN||m==AcademyMainPlan.Material.TUFF||m==AcademyMainPlan.Material.TRIM||m==AcademyMainPlan.Material.BRICK;}
+    private static BlockState railState(AcademyMainPlan plan,int x,int y,int z,BlockState s){
+        return s.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH,railJoin(plan.material(x,y,z-1)))
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH,railJoin(plan.material(x,y,z+1)))
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST,railJoin(plan.material(x-1,y,z)))
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST,railJoin(plan.material(x+1,y,z)));
+    }
     private static final class Job {
         final CommandSourceStack s;final ServerLevel w;final BlockPos origin;final BoundingBox box;
         final AcademyMainPlan plan;final UUID token=UUID.randomUUID();final List<ChunkPos> footprint=new ArrayList<>();
@@ -94,7 +93,7 @@ public final class AcademyGenerationJobs {
             plan=new AcademyMainPlan(w.getSeed()^origin.asLong());for(var m:AcademyMainPlan.Material.values())palette.put(m,state(m));
             SiteFootprint.appendChunks(box,footprint);chunks=new SiteChunks(w);y=box.minY();
         }
-        String progress(){return "Академия: "+(phase==0?"загрузка":phase==1?"проверка":"строительство")+" "+index+"/"+footprint.size()+", блоков: "+changed;}
+        String progress(){return "Академия: "+(phase==0?"загрузка":phase==1?"проверка":phase==2?"строительство":"проверка блоков")+" "+index+"/"+footprint.size()+", блоков: "+changed;}
         void step(){
             try{
                 if(w.getGameTime()>=nextNotice){nextNotice=w.getGameTime()+100;s.sendSuccess(()->Component.literal(progress()),false);}
@@ -106,14 +105,21 @@ public final class AcademyGenerationJobs {
                     if(x>=box.minX()&&x<=box.maxX()&&z>=box.minZ()&&z<=box.maxZ()){
                         pos.set(x,y,z);
                         if(phase==1){if(!w.getBlockState(pos).isAir()||w.getBlockEntity(pos)!=null)throw new IllegalStateException("Площадка не свободна: "+pos.toShortString());}
-                        else{var m=plan.material(x-origin.getX(),y-origin.getY(),z-origin.getZ());
-                            if(m!=null){if(!w.getBlockState(pos).isAir())throw new IllegalStateException("Новое препятствие: "+pos.toShortString());
-                                if(!w.setBlock(pos,palette.get(m),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;}}
+                        else{int dx=x-origin.getX(),dy=y-origin.getY(),dz=z-origin.getZ();var m=plan.material(dx,dy,dz);
+                            if(m!=null){var desired=palette.get(m);if(rail(m))desired=railState(plan,dx,dy,dz,desired);
+                                if(phase==2){if(!w.getBlockState(pos).isAir())throw new IllegalStateException("Новое препятствие: "+pos.toShortString());
+                                    if(!w.setBlock(pos,desired,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE))throw new IllegalStateException("Не удалось поставить блок: "+pos.toShortString());changed++;}
+                                else if(rail(m)||desired.getBlock() instanceof DoorBlock||desired.getBlock() instanceof org.slavicmyths.furniture.WardrobeBlock||desired.getBlock() instanceof CandleBlock||desired.getBlock() instanceof LanternBlock||desired.getBlock() instanceof WallTorchBlock){
+                                    var actual=w.getBlockState(pos);
+                                    if(!actual.equals(desired)||!actual.canSurvive(w,pos))throw new IllegalStateException("Некорректное состояние декора или двери: "+pos.toShortString());
+                                }
+                            }}
                     }
                     if(++y>box.maxY()){y=box.minY();if(++column==256){column=0;index++;}}
                 }
                 if(index==footprint.size()){
                     if(phase==1){if(!ManualStructureRecords.get(w).overlapping(box).isEmpty())throw new IllegalStateException("Площадка занята при проверке.");ManualStructureRecords.get(w).add(token,"construction",0,origin.offset(0,1,55),box);reserved=true;phase=2;index=0;}
+                    else if(phase==2){phase=3;index=0;}
                     else {ManualStructureRecords.get(w).replace(token,"site/academy_main",0,origin.offset(0,1,55),box);finish(true,"Главный корпус создан. Вход: "+origin.offset(0,1,55).toShortString());}
                 }
             }catch(RuntimeException e){finish(false,e.getMessage());}
