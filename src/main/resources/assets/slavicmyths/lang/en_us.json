@@ -9576,5 +9576,11 @@
   "slavicmyths.academy.occupied": "Passage occupied",
   "slavicmyths.academy.absorbed": "Energy absorbed",
   "slavicmyths.academy.travel": "Spatial transfer complete",
-  "slavicmyths.academy.portal_unavailable": "Charged frames, anchor and a safe exit are required"
+  "slavicmyths.academy.portal_unavailable": "Charged frames, anchor and a safe exit are required",
+  "entity.slavicmyths.academy_magister": "Supreme Magister",
+  "item.slavicmyths.academy_magister_spawn_egg": "Supreme Magister Spawn Egg",
+  "effect.slavicmyths.void_blight": "Void Blight",
+  "entity.slavicmyths.academy_magister.phase.1": "Supreme Instructor",
+  "entity.slavicmyths.academy_magister.phase.2": "Spreading Blight",
+  "entity.slavicmyths.academy_magister.phase.3": "Avatar of Twisted Knowledge"
 }

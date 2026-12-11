@@ -9592,5 +9592,11 @@
   "slavicmyths.academy.occupied": "Проход занят",
   "slavicmyths.academy.absorbed": "Энергия поглощена",
   "slavicmyths.academy.travel": "Пространственный переход выполнен",
-  "slavicmyths.academy.portal_unavailable": "Нужны заряженные рамы, якорь и свободный выход"
+  "slavicmyths.academy.portal_unavailable": "Нужны заряженные рамы, якорь и свободный выход",
+  "entity.slavicmyths.academy_magister": "Верховный магистр",
+  "item.slavicmyths.academy_magister_spawn_egg": "Яйцо призыва Верховного магистра",
+  "effect.slavicmyths.void_blight": "Мор пустоты",
+  "entity.slavicmyths.academy_magister.phase.1": "Верховный преподаватель",
+  "entity.slavicmyths.academy_magister.phase.2": "Распространение Мора",
+  "entity.slavicmyths.academy_magister.phase.3": "Аватар искажённого знания"
 }
