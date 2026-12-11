@@ -23,7 +23,7 @@ for i in ids:
 assert size(a/'textures/item/sea_relic_materials.png')==(32,32)
 assert size(a/'textures/gui/weapon_skills/sea_relic_atlas.png')==(128,64)
 import re
-abilities=re.findall(r'\b[A-Z_]+\(SeaRelicSpec\.([A-Z_]+),Action\.([A-Z_]+),"([a-z_]+)",(\d+)\)',(j/'SeaRelicAbility.java').read_text())
+abilities=re.findall(r'\b[A-Z_]+\(SeaRelicSpec\.([A-Z_]+),WeaponActionSpec\.([A-Z_]+),"([a-z_]+)",(\d+)\)',(j/'SeaRelicAbility.java').read_text())
 assert len(abilities)==26
 assert len({(w,act) for w,act,_,_ in abilities})==26
 assert len({i for _,_,i,_ in abilities})==26

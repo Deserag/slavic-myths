@@ -95,7 +95,7 @@ public final class SeaRelicSkills {
  }
  private static boolean volley(ServerPlayer p,ItemStack held){int made=0;for(int i=-2;i<=2;i++){WeaponProjectile shot=new WeaponProjectile(p.serverLevel(),p,held.copyWithCount(1),false,true);shot.configureSeaRelicVolley(14);shot.shootFromRotation(p,p.getXRot(),p.getYRot()+i*9F,0,2.3F,.1F);if(p.serverLevel().addFreshEntity(shot))made++;}return made>0;}
  public static void cast(ServerPlayer p,ItemStack held,SeaRelicSpec spec,WeaponInputHandler.Action action){
-  var a=SeaRelicAbility.find(spec,action);if(a==null||held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu)return;
+  var a=SeaRelicAbility.find(spec,action.spec());if(a==null||held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu)return;
   if(action.shifted()!=p.isShiftKeyDown()||ledger(p).getLong(a.key())>now(p))return;
   if((spec==SeaRelicSpec.FALLEN_OATH||spec==SeaRelicSpec.DEPTH_DEVOURER)&&!p.getOffhandItem().isEmpty())return;
   if(held.isDamageableItem()&&!p.hasInfiniteMaterials()&&held.getMaxDamage()-held.getDamageValue()<=1)return;
