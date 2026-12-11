@@ -174,6 +174,8 @@ public final class AcademyMainPlan {
             if(y==peak||y==peak-1)return z==45||z==51?Material.TRIM:Material.ROOF_TEAL;
             if((z==45||z==51)&&ax<=13&&y>inner+2&&y<peak-1)return Material.BRICK;
         }
+        if(z==45&&ax>=14&&ax<=16&&y>=24&&y<=35)return Material.BANNER;
+        if(z==45&&ax>=14&&ax<=16&&y==36)return Material.BRASS;
         if(ax>=19&&ax<=21&&az>=45&&az<=49&&y<=60){
             int reach=y<18?5:y<38?4:y<54?3:2;
             if(az<=44+reach)return y%10==0||y==54?Material.TRIM:Material.TUFF;
@@ -271,6 +273,7 @@ public final class AcademyMainPlan {
         if(h==2&&u==10&&v==13)return Material.ARCANE_BOOKS;
         if(h==1&&u==12&&v==20)return Material.ARCANE_LAMP;
         if(h==3&&u==7&&v==20)return Material.ARCANE_DIAGRAM;
+        if(v==21&&between(u,4,10)&&h<=4)return h==4?Material.BEAM:Material.BRICK;
         return null;
     }
     private Material center(int x,int y,int z){
@@ -385,9 +388,12 @@ public final class AcademyMainPlan {
             if(v==18&&l==1&&u==3)return Material.TABLE;
             if(v==18&&l==2&&u==3)return Material.CANDLE_LIGHT;
             int row=history?4:3;
-            if(l==1&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==3||u==4||u==10||u==11))return Material.TABLE;
-            if(l==2&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==4||u==11)&&v%2==0)return Material.ARCANE_BOOKS;
-            if(l==1&&between(v,5,14)&&Math.floorMod(v-5,row)==0&&(u==3||u==4||u==10||u==11))return chair(z);
+            boolean seatBank=between(u,2,5)||between(u,9,12);
+            int rise=!history&&v>=4&&v<=8&&seatBank?1:0;
+            if(rise==1&&l==1)return v==8? (z>0?Material.STAIR_NORTH:Material.STAIR_SOUTH):Material.WOOD;
+            if(l==1+rise&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==3||u==4||u==10||u==11))return Material.TABLE;
+            if(l==2+rise&&between(v,6,15)&&Math.floorMod(v-6,row)==0&&(u==4||u==11)&&v%2==0)return Material.ARCANE_BOOKS;
+            if(l==1+rise&&between(v,5,14)&&Math.floorMod(v-5,row)==0&&(u==3||u==4||u==10||u==11))return chair(z);
             if(l<=3&&u==1&&between(v,10,19)&&v%5<=2)return Material.BOOK_CASE;
             return null;
         }
@@ -412,6 +418,7 @@ public final class AcademyMainPlan {
             if(l<=4&&u==1&&between(v,9,20)&&v%6<=3)return Material.BOOK_CASE;
             if(l==1&&u==12&&v==20)return Material.ARCANE_LAMP;
             if(l==4&&u==7&&v==20)return Material.ARCANE_DIAGRAM;
+        if(v==21&&between(u,5,9)&&l<=5)return l==5?Material.BEAM:Material.BRICK;
             return null;
         }
         if(List.of("runes","alchemy","practice","enchantment").contains(type)){
@@ -420,6 +427,7 @@ public final class AcademyMainPlan {
             if(l==1&&u==7&&v==18)return type.equals("alchemy")?Material.CAULDRON:type.equals("enchantment")?Material.ENCHANT:Material.CHISELED;
             if(l==1&&u==7&&v==20)return Material.ARCANE_LAMP;
             if(l==4&&u==7&&v==21)return Material.ARCANE_DIAGRAM;
+            if(v==22&&between(u,5,9)&&l<=5)return l==5?Material.BEAM:Material.BRICK;
             if(l<=3&&u==1&&between(v,9,20)&&v%6<=3)return Material.BOOK_CASE;
             return null;
         }
@@ -447,7 +455,30 @@ public final class AcademyMainPlan {
             if(l<=3&&u==1&&between(v,15,20))return Material.BOOK_CASE;
             return null;
         }
-        // Reception, professor, rector and cartography suites: actual furniture, sideboards and decorated desk.
+        if(type.equals("maps")){
+            if(l==1&&between(u,4,10)&&between(v,10,12))return Material.TABLE;
+            if(l==2&&u==7&&v==11)return Material.ARCANE_ORRERY;
+            if(l==2&&(u==5||u==9)&&v==10)return Material.ARCANE_BOOKS;
+            if(l==1&&(u==5||u==9)&&v==9)return chair(z);
+            if(l<=4&&(u==1||u==13)&&between(v,6,19)&&v%7<=4)return Material.BOOK_CASE;
+            if(l==1&&u==7&&v==20)return Material.ARCANE_LAMP;
+            if(v==21&&between(u,3,11)&&l>=1&&l<=6)return l==6||u==3||u==11?Material.BEAM:Material.BRICK;
+            if(v==20&&between(u,5,9)&&l>=3&&l<=5)return Material.ARCANE_DIAGRAM;
+            return null;
+        }
+        if(type.equals("rector")){
+            if(l==1&&between(u,5,10)&&v==16)return Material.TABLE;
+            if(l==2&&u==6&&v==16)return Material.ARCANE_BOOKS;
+            if(l==2&&u==9&&v==16)return Material.ARCANE_ORRERY;
+            if(l==1&&u==7&&v==17)return chair(-z);
+            if(l==1&&(u==6||u==9)&&v==14)return chair(z);
+            if(l<=5&&(u==1||u==13)&&between(v,8,20)&&v%7<=4)return Material.BOOK_CASE;
+            if(l==1&&(u==3||u==11)&&v==20)return Material.ARCANE_LAMP;
+            if(l>=3&&l<=7&&v==22&&between(u,5,9))return Material.BANNER;
+            if(l==1&&u==3&&v==8)return Material.CABINET;
+            return null;
+        }
+        // Reception and professor suites: actual furniture, sideboards and decorated desk.
         if(l==1&&between(u,5,10)&&v==13)return Material.TABLE;
         if(l==1&&u==7&&v==14)return chair(-z);
         if(l==1&&(u==6||u==9)&&v==11)return chair(z);
