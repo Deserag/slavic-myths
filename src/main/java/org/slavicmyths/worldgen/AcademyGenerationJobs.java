@@ -99,6 +99,7 @@ public final class AcademyGenerationJobs {
         case FURNACE -> Blocks.FURNACE.defaultBlockState();case MOSS_PLANTER -> Blocks.MOSS_BLOCK.defaultBlockState();
         case POTTED_FERN -> Blocks.POTTED_FERN.defaultBlockState();case POTTED_WARPED_ROOTS -> Blocks.POTTED_WARPED_ROOTS.defaultBlockState();case POTTED_CRIMSON_ROOTS -> Blocks.POTTED_CRIMSON_ROOTS.defaultBlockState();
         case POTTED_ALLIUM -> Blocks.POTTED_ALLIUM.defaultBlockState();case POTTED_AZURE_BLUET -> Blocks.POTTED_AZURE_BLUET.defaultBlockState();case WATER -> Blocks.WATER.defaultBlockState();
+        case WINDOW_GREEN -> Blocks.LIME_STAINED_GLASS.defaultBlockState();case WINDOW_LIGHT -> Blocks.WHITE_STAINED_GLASS.defaultBlockState();case MAGMA -> Blocks.MAGMA_BLOCK.defaultBlockState();case BLUE_ICE -> Blocks.BLUE_ICE.defaultBlockState();
         case BANNER -> org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.BANNER.get().defaultBlockState();
     };}
     private static boolean rail(AcademyMainPlan.Material m){return m==AcademyMainPlan.Material.FENCE||m==AcademyMainPlan.Material.IRON_BARS;}
