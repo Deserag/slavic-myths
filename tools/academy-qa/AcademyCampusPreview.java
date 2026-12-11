@@ -11,7 +11,7 @@ public final class AcademyCampusPreview {
     static final AcademyMainPlan.Material[] MATERIALS=AcademyMainPlan.Material.values();
     static final byte[] voxels=new byte[(2*X+1)*(Z+ZMAX+1)*(T-B+1)];
     static int idx(int x,int y,int z){return ((y-B)*(Z+ZMAX+1)+z+Z)*(2*X+1)+x+X;}
-    static AcademyMainPlan.Material at(int x,int y,int z,int cut){if(x<-X||x>X||z<-Z||z>cut||y<B||y>T)return null;int n=voxels[idx(x,y,z)]&255;return n==0?null:MATERIALS[n-1];}
+    static AcademyMainPlan.Material at(int x,int y,int z,int cut){if(x<-X||x>X||z<-Z||z>Math.min(cut,ZMAX)||y<B||y>T)return null;int n=voxels[idx(x,y,z)]&255;return n==0?null:MATERIALS[n-1];}
     static Color color(AcademyMainPlan.Material m){return new Color(switch(m){
         case BED_N_FOOT,BED_N_HEAD,BED_S_FOOT,BED_S_HEAD -> 0x7d263c;case FURNACE -> 0x50505a;case MOSS_PLANTER -> 0x45513b;case POTTED_FERN,POTTED_WARPED_ROOTS -> 0x548c71;case POTTED_CRIMSON_ROOTS -> 0x922c59;case POTTED_ALLIUM,POTTED_AZURE_BLUET -> 0xc499d9;case WATER -> 0x385c8c;case LAND -> 0xaaa18a;case ROCK -> 0x37313e;case BRICK -> 0x504956;case TRIM,MULLION -> 0x302b39;case COLUMN -> 0x625e68;
         case TUFF -> 0x787781;case ROOF_TEAL -> 0x24494d;case GLASS -> 0x633f8d;case WINDOW_AMBER -> 0xb88a54;
@@ -52,7 +52,7 @@ public final class AcademyCampusPreview {
         g.setColor(new Color(0x17141e));g.fillRect(0,0,1000,780);
         int y=floor*10;
         for(int z=-Z;z<=ZMAX;z++)for(int x=-X;x<=X;x++){
-            var under=at(x,y,z,Z);var m=at(x,y+1,z,Z);
+            var under=at(x,y,z,ZMAX);var m=at(x,y+1,z,ZMAX);
             if(under==null&&m==null)continue;
             g.setColor(m!=null?color(m):color(under).darker());g.fillRect(100+(x+X)*4,80+(z+Z)*4,4,4);
         }
@@ -61,7 +61,7 @@ public final class AcademyCampusPreview {
         g.dispose();ImageIO.write(image,"png",path.toFile());
     }
     public static void main(String[] args)throws Exception{
-        var p=new AcademyCampusPlan(581);for(int y=B;y<=T;y++)for(int z=-Z;z<=Z;z++)for(int x=-X;x<=X;x++){
+        var p=new AcademyCampusPlan(581);for(int y=B;y<=T;y++)for(int z=-Z;z<=ZMAX;z++)for(int x=-X;x<=X;x++){
             var m=p.material(x,y,z);voxels[idx(x,y,z)]=(byte)(m==null?0:m.ordinal()+1);
         }
         Path out=Path.of(args[0]);Files.createDirectories(out);
