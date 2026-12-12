@@ -96,6 +96,7 @@ public final class BuyanIslandAuditServer {
                     need(server.getLevel(net.minecraft.world.level.Level.NETHER).getBlockState(anchorReturn).getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)==4,"physical gate preserves all anchor charges");
                     player.getAdvancements().save();
                     net.minecraft.nbt.NbtIo.writeCompressed(player.saveWithoutId(new net.minecraft.nbt.CompoundTag()),Path.of("claimant-player.nbt"));
+                    Files.writeString(Path.of("claimant-stone-ready.txt"),Long.toString(org.slavicmyths.rpg.PathData.data(player).getLong("BuyanReturnStoneReady")));
                     finish(server,null);
                 }
             }
@@ -154,9 +155,20 @@ public final class BuyanIslandAuditServer {
         need(BuyanGateTemple.submitOrders(legacy.createCommandSourceStack())==1,"legacy placeholder claim format accepts final quest");
         need(count(legacy,ModItems.BUYAN_RETURN_STONE.get())==1&&count(legacy,MarineAccessories.SEA_LORD_CROWN.get())==1&&count(legacy,ModItems.SEVEN_SEAS_STAFF.get())==1,"legacy player gains only missing new rewards");legacy.discard();
         var keep=world.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY);boolean previous=keep.get();keep.set(true,p.server);
-        p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);need(!p.isAlive(),"quest claimant dies through native damage");
+        // The embedded connection must acknowledge completed dimension changes,
+        // just as handleAcceptTeleportPacket does for a live client.
+        p.hasChangedDimension();
+        for(int i=0;i<p.getInventory().getContainerSize();i++)if(p.getInventory().getItem(i).is(ModItems.BUYAN_RETURN_STONE.get())){
+            var held=p.getMainHandItem();p.setItemInHand(InteractionHand.MAIN_HAND,p.getInventory().getItem(i));p.getInventory().setItem(i,held);break;
+        }
+        long stoneReady=world.getGameTime()+600;
+        need(p.getMainHandItem().getItem().use(world,p,InteractionHand.MAIN_HAND).getResult().consumesAction(),"claimant uses actual earned return stone before death");
+        need(org.slavicmyths.rpg.PathData.data(p).getLong("BuyanReturnStoneReady")==stoneReady,"actual stone starts exactly 600 ticks cooldown");
+        p.hasChangedDimension();p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);need(!p.isAlive(),"quest claimant dies through native damage");
         var respawned=p.server.getPlayerList().respawn(p,false,net.minecraft.world.entity.Entity.RemovalReason.KILLED);keep.set(previous,p.server);player=respawned;clients.add(respawned);
         need(respawned.getUUID().equals(p.getUUID())&&BuyanGateTravel.claimed(respawned),"actual PlayerList respawn preserves personal quest completion");
+        need(org.slavicmyths.rpg.PathData.data(respawned).getLong("BuyanReturnStoneReady")==stoneReady,"actual earned stone deadline survives PlayerList respawn");
+        need(respawned.getMainHandItem().getItem().use(respawned.serverLevel(),respawned,InteractionHand.MAIN_HAND).getResult()==net.minecraft.world.InteractionResult.FAIL,"actual death and respawn cannot bypass earned stone cooldown");
         for(int i=0;i<3;i++)respawned.getInventory().setItem(33+i,new ItemStack(all.get(i),2));respawned.teleportTo(world,prince.getX()+2,prince.getY(),prince.getZ(),java.util.Set.of(),0,0);
         need(BuyanGateTemple.submitOrders(respawned.createCommandSourceStack())==0,"actual respawn cannot claim rewards again with nine trophies");
         for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(respawned,item)==1,"actual respawn does not duplicate reward "+item);
@@ -189,6 +201,9 @@ public final class BuyanIslandAuditServer {
         need(true,"restart retains every native temple block");var tag=net.minecraft.nbt.NbtIo.readCompressed(Path.of("claimant-player.nbt"),net.minecraft.nbt.NbtAccounter.unlimitedHeap());
         var p=new ServerPlayer(server,world,new GameProfile(tag.getUUID("UUID"),"BuyanIslandQA"),ClientInformation.createDefault());p.connection=new BuyanSupportGameTests.Listener(p);p.load(tag);p.setGameMode(GameType.SURVIVAL);world.addNewPlayer(p);
         need(BuyanGateTravel.claimed(p)&&!BuyanGateTravel.canClaim(p),"native player reload after real restart retains personal claim");
+        long stoneReady=Long.parseLong(Files.readString(Path.of("claimant-stone-ready.txt")));
+        need(org.slavicmyths.rpg.PathData.data(p).getLong("BuyanReturnStoneReady")==stoneReady&&stoneReady>world.getGameTime(),"restart retains unexpired actual earned stone deadline");
+        need(p.getMainHandItem().getItem().use(world,p,InteractionHand.MAIN_HAND).getResult()==net.minecraft.world.InteractionResult.FAIL,"actual restart cannot bypass earned stone cooldown");
         for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(p,item)==1,"restart retains one personal reward "+item);
         var achievement=server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","buyan_marine_master"));need(achievement!=null&&p.getAdvancements().getOrStartProgress(achievement).isDone(),"restart retains marine master advancement");p.discard();finish(server,null);
     }
