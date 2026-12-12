@@ -9612,5 +9612,14 @@
   "entity.slavicmyths.academy_mentor.phase.3": "Воплощение войны",
   "entity.slavicmyths.academy_mentor.phase.4": "Абсолютный Мор",
   "slavicmyths.academy.mentor.charge": "Мор пустоты: %s/100",
-  "slavicmyths.academy.seal.mentor": "Печать Великого наставника активирована. Печати академии: %s/6"
+  "slavicmyths.academy.seal.mentor": "Печать Великого наставника активирована. Печати академии: %s/6",
+  "entity.slavicmyths.academy_bookworm": "Книжный червь — Пожиратель рукописей",
+  "item.slavicmyths.academy_bookworm_spawn_egg": "Яйцо призыва Книжного червя",
+  "entity.slavicmyths.academy_archive_book": "Ожившая книга архива",
+  "entity.slavicmyths.academy_bookworm.phase.1": "Оживший архив",
+  "entity.slavicmyths.academy_bookworm.phase.2": "Пожиратель рукописей",
+  "entity.slavicmyths.academy_bookworm.phase.3": "Живая библиотека",
+  "entity.slavicmyths.academy_bookworm.phase.4": "Полное слияние",
+  "slavicmyths.academy.bookworm.charge": "Насыщение архива: %s/100",
+  "slavicmyths.academy.seal.bookworm": "Печать библиотеки активирована. Печати академии: %s/6"
 }

@@ -9596,5 +9596,14 @@
   "entity.slavicmyths.academy_mentor.phase.3": "Embodiment of War",
   "entity.slavicmyths.academy_mentor.phase.4": "Absolute Blight",
   "slavicmyths.academy.mentor.charge": "Void Blight: %s/100",
-  "slavicmyths.academy.seal.mentor": "Great Mentor seal activated. Academy seals: %s/6"
+  "slavicmyths.academy.seal.mentor": "Great Mentor seal activated. Academy seals: %s/6",
+  "entity.slavicmyths.academy_bookworm": "Bookworm — Devourer of Manuscripts",
+  "item.slavicmyths.academy_bookworm_spawn_egg": "Bookworm Spawn Egg",
+  "entity.slavicmyths.academy_archive_book": "Animated Archive Book",
+  "entity.slavicmyths.academy_bookworm.phase.1": "Living Archive",
+  "entity.slavicmyths.academy_bookworm.phase.2": "Devourer of Manuscripts",
+  "entity.slavicmyths.academy_bookworm.phase.3": "Living Library",
+  "entity.slavicmyths.academy_bookworm.phase.4": "Complete Fusion",
+  "slavicmyths.academy.bookworm.charge": "Archive Saturation: %s/100",
+  "slavicmyths.academy.seal.bookworm": "Library seal activated. Academy seals: %s/6"
 }
