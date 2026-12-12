@@ -9631,4 +9631,21 @@
   "slavicmyths.academy.archalchemist.charge": "Накопление мора: %s/100",
   "slavicmyths.academy.archalchemist.overload": "Перегрузка: %s сек.",
   "slavicmyths.academy.seal.archalchemist": "Печать алхимии активирована. Печати академии: %s/6"
+,
+  "entity.slavicmyths.academy_dream_eater": "Пожирательница сновидений",
+  "entity.slavicmyths.academy_dream_mirror": "Зеркало кошмаров",
+  "item.slavicmyths.academy_dream_eater_spawn_egg": "Яйцо призыва Пожирательницы сновидений",
+  "entity.slavicmyths.academy_dream_eater.phase.1": "Колыбельная",
+  "entity.slavicmyths.academy_dream_eater.phase.2": "Беспокойный сон",
+  "entity.slavicmyths.academy_dream_eater.phase.3": "Бесконечный кошмар",
+  "slavicmyths.academy.dream_eater.charge": "Накопление мора: %s/100",
+  "slavicmyths.academy.dream_eater.overload": "Резонанс кошмара: %s сек.",
+  "slavicmyths.academy.seal.dream_eater": "Печать сновидений активирована. Печати академии: %s/6",
+  "effect.slavicmyths.drowsiness": "Сонливость",
+  "subtitles.slavicmyths.academy_dream.lullaby": "Колыбельная",
+  "subtitles.slavicmyths.academy_dream.dread": "Волна ужаса",
+  "subtitles.slavicmyths.academy_dream.mirror": "Звон зеркала",
+  "subtitles.slavicmyths.academy_dream.whisper": "Шёпот сна",
+  "subtitles.slavicmyths.academy_dream.phase": "Резонанс сна",
+  "subtitles.slavicmyths.academy_dream.end": "Тихий сон"
 }

@@ -9615,4 +9615,21 @@
   "slavicmyths.academy.archalchemist.charge": "Mor charge: %s/100",
   "slavicmyths.academy.archalchemist.overload": "Overload: %s s",
   "slavicmyths.academy.seal.archalchemist": "Alchemy seal activated. Academy seals: %s/6"
+,
+  "entity.slavicmyths.academy_dream_eater": "Dream Eater",
+  "entity.slavicmyths.academy_dream_mirror": "Nightmare Mirror",
+  "item.slavicmyths.academy_dream_eater_spawn_egg": "Dream Eater Spawn Egg",
+  "entity.slavicmyths.academy_dream_eater.phase.1": "Lullaby",
+  "entity.slavicmyths.academy_dream_eater.phase.2": "Restless Dream",
+  "entity.slavicmyths.academy_dream_eater.phase.3": "Endless Nightmare",
+  "slavicmyths.academy.dream_eater.charge": "Mor charge: %s/100",
+  "slavicmyths.academy.dream_eater.overload": "Nightmare resonance: %s s",
+  "slavicmyths.academy.seal.dream_eater": "Dream seal activated. Academy seals: %s/6",
+  "effect.slavicmyths.drowsiness": "Drowsiness",
+  "subtitles.slavicmyths.academy_dream.lullaby": "Lullaby",
+  "subtitles.slavicmyths.academy_dream.dread": "Wave of dread",
+  "subtitles.slavicmyths.academy_dream.mirror": "Mirror chime",
+  "subtitles.slavicmyths.academy_dream.whisper": "Dream whisper",
+  "subtitles.slavicmyths.academy_dream.phase": "Dream resonance",
+  "subtitles.slavicmyths.academy_dream.end": "Peaceful sleep"
 }

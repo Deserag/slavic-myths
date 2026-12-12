@@ -188,6 +188,7 @@ public final class ClientSetup {
         bus.addListener(MentorRenderer::register);
         bus.addListener(BookwormRenderer::register);
         bus.addListener(ArchalchemistRenderer::register);
+        bus.addListener(DreamEaterRenderer::register);
 
         bus.addListener(KuzyaClient::renderers);
 

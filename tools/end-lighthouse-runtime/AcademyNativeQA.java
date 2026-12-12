@@ -297,4 +297,23 @@ public final class AcademyNativeQA {
         check(org.slavicmyths.entity.boss.end.academy.ArchalchemistContent.EGG.get() instanceof net.minecraft.world.item.SpawnEggItem,"spawn egg");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyDreamEaterRegistrationAndDrowsiness(GameTestHelper t){
+        var w=t.getLevel();var boss=org.slavicmyths.entity.boss.end.academy.DreamEaterContent.TYPE.get().create(w);
+        check(boss!=null&&boss.getMaxHealth()==2400F&&boss.getHealth()==2400F,"dream eater health");
+        check(boss.getBbHeight()==7.7F&&boss.phase()==1,"same fixed model");
+        check(!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(org.slavicmyths.registry.ModEffects.DROWSINESS,80,2)),"sleep immunity");
+        boss.addCharge(99);check(!boss.consumeCharge(),"charge threshold");boss.addCharge(5);check(boss.consumeCharge()&&boss.overload()==300,"resonance");
+        boss.addCharge(10);check(boss.charge()==0,"no accumulation during resonance");
+        boss.bind(new BlockPos(100,70,100));var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putFloat("Health",800);tag.putInt("Phase",3);
+        var reload=org.slavicmyths.entity.boss.end.academy.DreamEaterContent.TYPE.get().create(w);reload.load(tag);
+        check(reload.phase()==3&&reload.getBbHeight()==boss.getBbHeight()&&reload.arena().equals(new BlockPos(100,70,100)),"same form and site persistence");
+        var target=net.minecraft.world.entity.EntityType.PIG.create(w);check(target!=null,"target");
+        for(int n=0;n<3;n++)check(org.slavicmyths.entity.boss.end.academy.Drowsiness.accumulate(target),"sleep accumulation");
+        var effect=target.getEffect(org.slavicmyths.registry.ModEffects.DROWSINESS);check(effect!=null&&effect.getAmplifier()==2&&effect.getDuration()==50,"short third-stage sleep");
+        check(!org.slavicmyths.entity.boss.end.academy.Drowsiness.accumulate(target),"sleep does not refresh");
+        check(org.slavicmyths.entity.boss.end.academy.DreamEaterContent.MIRROR.get().create(w)!=null,"destroyable mirror entity");
+        t.succeed();
+    }
 }
