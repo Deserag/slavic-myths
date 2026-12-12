@@ -69,5 +69,24 @@ gradle.beforeProject { p ->
         }
     }
 
+    def visualOutput=p.file("build/buyan-final-audit/visual-${new Date().format('yyyyMMdd-HHmmss')}")
+    p.neoForge.runs {
+        buyanVisualQa {
+            type='client'
+            gameDirectory=visualOutput
+            systemProperty 'buyan.visualAudit','true'
+            programArguments.addAll('--width','1600','--height','1000')
+            jvmArgument '-Xms512M'
+            jvmArgument '-Xmx3G'
+        }
+    }
+
+    p.tasks.matching {it.name=='runBuyanVisualQa'}.configureEach {
+        doFirst {
+            visualOutput.mkdirs()
+            new File(visualOutput,'options.txt').text='onboardAccessibility:false\nlang:ru_ru\nsoundCategory_master:0.1\nguiScale:3\n'
+        }
+    }
+
 }
 }

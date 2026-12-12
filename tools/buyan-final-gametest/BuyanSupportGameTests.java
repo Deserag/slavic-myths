@@ -364,4 +364,32 @@ public final class BuyanSupportGameTests {
         p.discard();h.succeed();
     }
 
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void susceptibleMarineBossReceivesShortControlWithoutDamage(GameTestHelper h) {
+        var p=player(h);p.setYRot(0);p.setXRot(0);
+        var boss=org.slavicmyths.marine.PharaohkaContent.LEADER.get().create(h.getLevel());
+        boss.setNoAi(true);boss.setNoGravity(true);boss.moveTo(p.position().add(0,0,8));h.getLevel().addFreshEntity(boss);
+        float hp=boss.getHealth();packet(p,Action.RIGHT_CLICK);packet(p,Action.SHIFT_LEFT_CLICK);
+        h.assertTrue(boss.hasEffect(ModEffects.SEVEN_SEAS_PRISON)&&boss.getEffect(ModEffects.SEVEN_SEAS_PRISON).getDuration()==40,"Susceptible boss prison must last 40 ticks");
+        h.assertTrue(boss.hasEffect(ModEffects.SEVEN_SEAS_SLOW)&&boss.getEffect(ModEffects.SEVEN_SEAS_SLOW).getAmplifier()==0&&boss.getEffect(ModEffects.SEVEN_SEAS_SLOW).getDuration()==160,"Susceptible boss tide must be 30% for 160 ticks");
+        h.assertTrue(boss.getHealth()==hp,"Boss control dealt damage");boss.discard();p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void prisonRangeAndTideWidthRejectOutsideTargets(GameTestHelper h) {
+        var p=player(h);p.setYRot(0);p.setXRot(0);
+        var far=EntityType.ZOMBIE.create(h.getLevel());far.setNoAi(true);far.moveTo(p.position().add(0,0,22));h.getLevel().addFreshEntity(far);
+        packet(p,Action.RIGHT_CLICK);h.assertTrue(!far.hasEffect(ModEffects.SEVEN_SEAS_PRISON)&&cooldown(p,"seven_seas_control",false)==0,"Prison exceeded 20 blocks");far.discard();
+        var inside=EntityType.ZOMBIE.create(h.getLevel());inside.setNoAi(true);inside.moveTo(p.position().add(3.5,0,10));h.getLevel().addFreshEntity(inside);
+        var outside=EntityType.ZOMBIE.create(h.getLevel());outside.setNoAi(true);outside.moveTo(p.position().add(4.5,0,10));h.getLevel().addFreshEntity(outside);
+        packet(p,Action.SHIFT_LEFT_CLICK);
+        h.assertTrue(inside.hasEffect(ModEffects.SEVEN_SEAS_SLOW)&&!outside.hasEffect(ModEffects.SEVEN_SEAS_SLOW),"Tide eight-block width violated");inside.discard();outside.discard();p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void staffCannotControlOrDamageAnotherPlayer(GameTestHelper h) {
+        var p=player(h);var ally=player(h);ally.moveTo(p.position().add(0,0,4));p.setYRot(0);p.setXRot(0);
+        float hp=ally.getHealth();packet(p,Action.RIGHT_CLICK);packet(p,Action.SHIFT_LEFT_CLICK);p.attack(ally);
+        h.assertTrue(!ally.hasEffect(ModEffects.SEVEN_SEAS_PRISON)&&!ally.hasEffect(ModEffects.SEVEN_SEAS_SLOW)&&ally.getHealth()==hp,"Support staff harmed or controlled another player");
+        ally.discard();p.discard();h.succeed();
+    }
+
 }

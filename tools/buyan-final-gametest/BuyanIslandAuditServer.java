@@ -49,6 +49,8 @@ public final class BuyanIslandAuditServer {
             if(System.nanoTime()-started>35L*60*1_000_000_000L)throw new AssertionError("Normal-world audit exceeded 35 minutes");
             if(player!=null&&!player.isRemoved())player.doTick();
             if(stage==0){
+                var automatic=BuyanState.get(world);
+                if(automatic.active){cx=automatic.centerX;cz=automatic.centerZ;need(true,"native natural Buyan generation reserved");stage=1;return;}
                 for(int trial=0;trial<8;trial++){
                     int i=candidate++;int x=(i%64-32)*512,z=(i/64-32)*512;
                     if(i>=4096)throw new AssertionError("No valid full ocean footprint found among 4096 deterministic candidates");
