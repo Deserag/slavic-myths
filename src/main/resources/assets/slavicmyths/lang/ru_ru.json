@@ -9816,5 +9816,18 @@
   "item.slavicmyths.end_dragon_bone": "Кость прародительницы",
   "item.slavicmyths.end_whale_resonance": "Резонансная пластина кита",
   "item.slavicmyths.end_star_core": "Звёздное ядро",
-  "item.slavicmyths.end_oblivion_seal": "Печать забвения"
+  "item.slavicmyths.end_oblivion_seal": "Печать забвения",
+  "item.slavicmyths.end_rift_rings": "Кольца разлома",
+  "item.slavicmyths.end_rift_rings.skill.0": "Разрез пространства",
+  "item.slavicmyths.end_rift_rings.skill.1": "Стягивание разлома",
+  "item.slavicmyths.end_rift_rings.skill.2": "Шаг сквозь пустоту",
+  "item.slavicmyths.end_rift_rings.skill.3": "Схлопывание",
+  "item.slavicmyths.end_void_gauntlet": "Длань пустоты",
+  "item.slavicmyths.end_void_gauntlet.skill.1": "Гравитационный захват",
+  "item.slavicmyths.end_void_gauntlet.skill.2": "Тяжесть пустоты",
+  "item.slavicmyths.end_void_gauntlet.skill.3": "Сокрушение",
+  "item.slavicmyths.end_heaven_wing": "Крыло небес",
+  "item.slavicmyths.end_heaven_wing.skill.1": "Режущий ветер",
+  "item.slavicmyths.end_heaven_wing.skill.2": "Восходящий поток",
+  "item.slavicmyths.end_heaven_wing.skill.3": "Небесный шквал"
 }

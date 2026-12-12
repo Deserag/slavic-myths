@@ -2,6 +2,7 @@ package org.slavicmyths.content.weapons.end;
 
 import java.util.*;
 import net.minecraft.core.Holder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.*;
 import net.minecraft.nbt.CompoundTag;
@@ -99,6 +100,16 @@ public final class EndWeaponSkills {
             for(var e:new ArrayList<>(t.getActiveEffects()))if(e.getEffect().value().getCategory()==MobEffectCategory.HARMFUL)removed|=t.removeEffect(e.getEffect());
         if(removed)ring(p,p.position().add(0,1,0),9,ParticleTypes.END_ROD);return removed;
     }
+    private static boolean step(ServerPlayer p,double range){
+        Vec3 start=p.position(),end=start,dir=p.getLookAngle();
+        for(double d=.5;d<=range;d+=.5){Vec3 candidate=start.add(dir.scale(d));BlockPos pos=BlockPos.containing(candidate);
+            if(!p.serverLevel().hasChunkAt(pos)||!p.serverLevel().getWorldBorder().isWithinBounds(pos)||!p.serverLevel().noCollision(p.getBoundingBox().move(candidate.subtract(start))))break;
+            end=candidate;
+        }
+        if(end.distanceToSqr(start)<1)return false;
+        ring(p,start.add(0,1,0),1.5,ParticleTypes.PORTAL);p.teleportTo(end.x,end.y,end.z);p.setDeltaMovement(Vec3.ZERO);p.hurtMarked=true;
+        ring(p,end.add(0,1,0),1.5,ParticleTypes.REVERSE_PORTAL);return true;
+    }
     private static boolean castSkill(ServerPlayer p,EndWeaponSpec s,Action a){
         Vec3 at=p.position().add(0,1,0);int slot=s.slot(a);
         return switch(s){
@@ -112,7 +123,7 @@ public final class EndWeaponSkills {
                 case 0->shot(p,32,28,ParticleTypes.END_ROD,null,0);
                 case 1->wave(p,at,8,35,ParticleTypes.FLASH,MobEffects.BLINDNESS,100,0);
                 case 2->wave(p,at,10,42,ParticleTypes.SMOKE,MobEffects.DARKNESS,140,0);
-                case 3->{buff(p,10,MobEffects.NIGHT_VISION,400,0,ParticleTypes.END_ROD);yield wave(p,at,10,62,ParticleTypes.END_ROD,MobEffects.GLOWING,200,0)||true;}
+                case 3->{buff(p,10,MobEffects.NIGHT_VISION,400,0,ParticleTypes.END_ROD);wave(p,at,10,62,ParticleTypes.END_ROD,MobEffects.GLOWING,200,0);yield true;}
                 default->false;
             };
             case GRIMOIRE->switch(slot){
@@ -153,6 +164,25 @@ public final class EndWeaponSkills {
                 case 1->healGroup(p,9,14F,false);
                 case 2->healGroup(p,12,26F,true);
                 case 3->buff(p,12,MobEffects.REGENERATION,260,1,ParticleTypes.HEART);
+                default->false;
+            };
+            case RINGS->switch(slot){
+                case 0->shot(p,34,26,ParticleTypes.REVERSE_PORTAL,null,0);
+                case 1->{var t=aim(p,24);yield t!=null&&wave(p,t.getBoundingBox().getCenter(),7,42,ParticleTypes.PORTAL,null,0,1.7);}
+                case 2->step(p,9);
+                case 3->{var t=aim(p,24);yield t!=null&&wave(p,t.getBoundingBox().getCenter(),9,87,ParticleTypes.REVERSE_PORTAL,MobEffects.WEAKNESS,100,1.4);}
+                default->false;
+            };
+            case GAUNTLET->switch(slot){
+                case 1->{var t=aim(p,14);if(t==null)yield false;boolean hit=hurt(p,t,48);if(hit)move(p,t,at,1.6);beam(p,t,ParticleTypes.PORTAL);yield hit;}
+                case 2->wave(p,at,7,45,ParticleTypes.REVERSE_PORTAL,MobEffects.MOVEMENT_SLOWDOWN,160,1);
+                case 3->wave(p,at,9,92,ParticleTypes.EXPLOSION,MobEffects.WEAKNESS,120,-1.7);
+                default->false;
+            };
+            case WING->switch(slot){
+                case 1->cleave(p,9,50,ParticleTypes.CLOUD,false);
+                case 2->{p.setDeltaMovement(p.getDeltaMovement().add(p.getLookAngle().multiply(.7,0,.7)).add(0,.95,0));p.hurtMarked=true;effect(p,MobEffects.SLOW_FALLING,160,0,p);ring(p,at,3,ParticleTypes.CLOUD);yield true;}
+                case 3->wave(p,at,13,68,ParticleTypes.CLOUD,MobEffects.WEAKNESS,100,-1.6);
                 default->false;
             };
             case CHOIR->switch(slot){

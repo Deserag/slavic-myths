@@ -101,7 +101,7 @@ public final class MotherDragon extends Monster implements NativeEncounterCombat
         if(passed()||skill()==Skill.TRANSFORM||!(level() instanceof ServerLevel w)||!(s.getEntity() instanceof ServerPlayer p)||!canBeHitBy(p)||!Float.isFinite(amount)||amount<=0)return false;
         if(home==null)home=blockPosition();
         boolean hit=super.hurt(s,amount*(1-MotherDragonRules.mitigation(phase())));
-        if(hit){boolean wasPassed=passed();if(!p.isCreative()){entityData.set(ACTIVE,true);setTarget(p);}updatePhase(w);if(!wasPassed&&passed()){org.slavicmyths.content.weapons.end.EndWeaponLoot.motherVictory(this,p);org.slavicmyths.entity.boss.end.koschei.KoscheiProgression.grantDragonFragment(p);}}
+        if(hit){boolean wasPassed=passed();if(!p.isCreative()){entityData.set(ACTIVE,true);setTarget(p);}updatePhase(w);if(!wasPassed&&passed()&&!p.isCreative()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)){org.slavicmyths.content.weapons.end.EndWeaponLoot.motherVictory(this,p);org.slavicmyths.entity.boss.end.koschei.KoscheiProgression.grantDragonFragment(p);}}
         return hit;
     }
     @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)finish(w);}

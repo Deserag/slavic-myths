@@ -23,8 +23,9 @@ public final class EndWeaponLoot {
     private static boolean eligible(ServerPlayer p,LivingEntity boss){return p!=null&&p.isAlive()&&!p.isCreative()&&!p.isSpectator()&&!(p instanceof FakePlayer)&&p.level()==boss.level();}
     @SubscribeEvent public static void drop(LivingDropsEvent event){
         var boss=event.getEntity();if(boss.level().isClientSide||boss.isAlive()||!boss.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
-        var player=event.getSource().getEntity() instanceof ServerPlayer p?p:boss.getKillCredit() instanceof ServerPlayer p?p:null;
+        var player=event.getSource().getEntity() instanceof ServerPlayer direct?direct:boss.getKillCredit() instanceof ServerPlayer credited?credited:null;
         if(!eligible(player,boss))return;
+        if(boss instanceof Koschei k&&!k.rewardEligible())return;
         Reward reward=boss instanceof Koschei?new Reward(EndWeaponSpec.KLADENETS,null,100):
             boss instanceof LighthouseGuardian?new Reward(EndWeaponSpec.LANTERN,"end_watcher_prism",35):
             boss instanceof Sirin?new Reward(EndWeaponSpec.GRIMOIRE,"end_dream_page",35):
@@ -40,7 +41,7 @@ public final class EndWeaponLoot {
     }
     public static void motherVictory(MotherDragon boss,ServerPlayer p){
         if(!eligible(p,boss)||!boss.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
-        give(p,new ItemStack(EndWeapons.material("end_dragon_bone"),2));
+        give(p,new ItemStack(EndWeapons.material("end_dragon_bone"),4));
         if(boss.getRandom().nextInt(100)<40)give(p,new ItemStack(EndWeapons.item(EndWeaponSpec.BONE)));
     }
     private static void give(ServerPlayer p,ItemStack stack){if(!p.addItem(stack))p.drop(stack,false);}

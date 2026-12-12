@@ -9800,5 +9800,18 @@
   "item.slavicmyths.end_dragon_bone": "Primordial dragon bone",
   "item.slavicmyths.end_whale_resonance": "Whale resonance plate",
   "item.slavicmyths.end_star_core": "Star core",
-  "item.slavicmyths.end_oblivion_seal": "Oblivion seal"
+  "item.slavicmyths.end_oblivion_seal": "Oblivion seal",
+  "item.slavicmyths.end_rift_rings": "Rift Rings",
+  "item.slavicmyths.end_rift_rings.skill.0": "Rift cut",
+  "item.slavicmyths.end_rift_rings.skill.1": "Rift pull",
+  "item.slavicmyths.end_rift_rings.skill.2": "Void step",
+  "item.slavicmyths.end_rift_rings.skill.3": "Collapse",
+  "item.slavicmyths.end_void_gauntlet": "Hand of the Void",
+  "item.slavicmyths.end_void_gauntlet.skill.1": "Gravity grip",
+  "item.slavicmyths.end_void_gauntlet.skill.2": "Weight of the Void",
+  "item.slavicmyths.end_void_gauntlet.skill.3": "Crushing blow",
+  "item.slavicmyths.end_heaven_wing": "Wing of the Heavens",
+  "item.slavicmyths.end_heaven_wing.skill.1": "Cutting wind",
+  "item.slavicmyths.end_heaven_wing.skill.2": "Updraft",
+  "item.slavicmyths.end_heaven_wing.skill.3": "Heavenly squall"
 }

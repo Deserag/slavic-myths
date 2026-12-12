@@ -42,6 +42,7 @@ public final class Koschei extends PathfinderMob {
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(AGE,0);b.define(BLOOD,0);b.define(AXE,new CompoundTag());}
     boolean ownsSummon(UUID id,int kind){return combat.ownsSummon(id,kind);}
+    public boolean rewardEligible(){return finalizing&&!preview;}
     public int phase(){return entityData.get(PHASE);}
     public KoscheiSkill skill(){return KoscheiSkill.byId(entityData.get(SKILL));}
     public int skillTick(){return entityData.get(AGE);}

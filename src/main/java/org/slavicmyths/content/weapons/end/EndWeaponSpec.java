@@ -15,7 +15,10 @@ public enum EndWeaponSpec implements WeaponDefinition {
     ASTROLABE("end_world_eye",30F,1F,2200,true,new int[]{18,180,300,520}),
     CHAIN("end_oblivion_chain",42F,1.25F,2500,false,new int[]{140,240,480}),
     CHALICE("end_living_star_chalice",0F,1F,0,true,new int[]{200,320,500,700}),
-    CHOIR("end_sphere_choir",0F,1F,0,true,new int[]{320,400,300,420});
+    CHOIR("end_sphere_choir",0F,1F,0,true,new int[]{320,400,300,420}),
+    RINGS("end_rift_rings",34F,1F,2400,true,new int[]{18,180,260,480}),
+    GAUNTLET("end_void_gauntlet",47F,1.4F,2600,false,new int[]{140,280,500}),
+    WING("end_heaven_wing",39F,1.65F,2400,false,new int[]{120,240,480});
     public final String id;
     public final float damage,speed;
     public final int durability;
