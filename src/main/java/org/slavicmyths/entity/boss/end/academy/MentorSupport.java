@@ -31,20 +31,20 @@ public final class MentorSupport extends PathfinderMob {
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Mentor b)||!b.isAlive()||!b.active()){discard();return;}
-        if(root()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(w.getEntity(target) instanceof Player p&&b.eligible(p)&&distanceToSqr(p)<9){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,9,false,false));if(tickCount==1&&p.hurt(damageSources().indirectMagic(this,b),15))VoidBlight.infect(p);}return;}
-        if(core()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(tickCount%40==0){w.sendParticles(ParticleTypes.PORTAL,getX(),getY()+.6,getZ(),40,2,.5,2,.15);for(var p:w.players())if(b.eligible(p)&&distanceToSqr(p)<49&&getSensing().hasLineOfSight(p)&&p.hurt(damageSources().indirectMagic(this,b),6))VoidBlight.infect(p);}return;}
+        if(root()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(w.getEntity(target) instanceof Player p&&b.eligible(p)&&distanceToSqr(p)<9){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,9,false,false));if(tickCount==1&&p.hurt(damageSources().indirectMagic(this,b),15))b.infect(p);}return;}
+        if(core()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(tickCount%40==0){w.sendParticles(ParticleTypes.PORTAL,getX(),getY()+.6,getZ(),40,2,.5,2,.15);for(var p:w.players())if(b.eligible(p)&&distanceToSqr(p)<49&&getSensing().hasLineOfSight(p)&&p.hurt(damageSources().indirectMagic(this,b),6))b.infect(p);}return;}
         if(!(b.getTarget() instanceof Player p)||!b.eligible(p)){discard();return;}
         double d=distanceToSqr(p);getLookControl().setLookAt(p,30,30);if(d>(kind()==3?144:kind()==1?16:6))getNavigation().moveTo(p,1.15);else getNavigation().stop();
         if(--delay<=0&&d<(kind()==3?576:kind()==1?25:9)&&getSensing().hasLineOfSight(p)){
             delay=kind()==2?40:kind()==3?32:22;
             if(kind()==3){Vec3 a=position().add(0,1.5,0),z=p.position().add(0,1,0);for(int i=0;i<18;i++){Vec3 v=a.lerp(z,i/18D);w.sendParticles(ParticleTypes.WITCH,v.x,v.y,v.z,1,0,0,0,0);}}
-            if(p.hurt(kind()==3?damageSources().indirectMagic(this,b):damageSources().mobAttack(this),kind()==2?22:kind()==1?16:kind()==3?12:14))VoidBlight.infect(p);
+            if(p.hurt(kind()==3?damageSources().indirectMagic(this,b):damageSources().mobAttack(this),kind()==2?22:kind()==1?16:kind()==3?12:14))b.infect(p);
         }
     }
     private static void spawn(ServerLevel w,Mentor b,EntityType<MentorSupport> type,Vec3 at,int k,Player p){if(!w.hasChunkAt(BlockPos.containing(at)))return;var m=type.create(w);if(m==null)return;m.moveTo(at.x,at.y,at.z,0,0);if(!w.noCollision(m,m.getBoundingBox()))return;m.bind(b,k,p);w.addFreshEntity(m);}
     private static void clear(ServerLevel w,Mentor b,EntityType<MentorSupport> type){for(var m:w.getEntitiesOfClass(MentorSupport.class,b.getBoundingBox().inflate(60),m->m.getType()==type&&b.getUUID().equals(m.owner)))m.discard();}
     static void students(ServerLevel w,Mentor b){clear(w,b,MentorContent.STUDENT.get());for(int i=0;i<4;i++){double a=i*Math.PI/2;spawn(w,b,MentorContent.STUDENT.get(),b.position().add(Math.cos(a)*4,0,Math.sin(a)*4),i,null);}}
-    static void root(ServerLevel w,Mentor b,Player p){clear(w,b,MentorContent.ROOT.get());spawn(w,b,MentorContent.ROOT.get(),p.position(),0,p);}
+    static void root(ServerLevel w,Mentor b,Player p){clear(w,b,MentorContent.ROOT.get());Vec3 to=b.position().subtract(p.position());Vec3 flat=new Vec3(to.x,0,to.z).normalize();if(flat.lengthSqr()<.01)flat=new Vec3(1,0,0);Vec3 at=p.position().add(flat.scale(1.05));if(w.hasChunkAt(BlockPos.containing(at))&&w.getBlockState(BlockPos.containing(at).below()).isFaceSturdy(w,BlockPos.containing(at).below(),net.minecraft.core.Direction.UP))spawn(w,b,MentorContent.ROOT.get(),at,0,p);}
     static void core(ServerLevel w,Mentor b){clear(w,b,MentorContent.CORE.get());spawn(w,b,MentorContent.CORE.get(),b.position().add(0,2,3),0,null);}
     @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);if(owner!=null)t.putUUID("Owner",owner);if(target!=null)t.putUUID("Target",target);t.putInt("Kind",kind());t.putInt("Life",life);}
     @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);owner=t.hasUUID("Owner")?t.getUUID("Owner"):null;target=t.hasUUID("Target")?t.getUUID("Target"):null;entityData.set(KIND,Math.clamp(t.getInt("Kind"),0,3));life=Math.clamp(t.getInt("Life"),1,600);}

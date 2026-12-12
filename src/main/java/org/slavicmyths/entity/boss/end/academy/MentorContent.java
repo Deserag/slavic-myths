@@ -15,6 +15,6 @@ public final class MentorContent {
     public static final DeferredHolder<EntityType<?>,EntityType<MentorSupport>> CORE=ModEntities.ENTITIES.register("academy_mentor_core",()->EntityType.Builder.of(MentorSupport::new,MobCategory.MONSTER).sized(1.25F,1.25F).clientTrackingRange(10).updateInterval(2).build("slavicmyths:academy_mentor_core"));
     public static final DeferredHolder<Item,Item> EGG=ModItems.ITEMS.register(ID+"_spawn_egg",()->new DeferredSpawnEggItem(TYPE,0x68263f,0xdc57fa,new Item.Properties()));
     public static void init(){}
-    public static void attributes(EntityAttributeCreationEvent e){e.put(TYPE.get(),Mentor.attributes().build());for(var t:new EntityType[]{STUDENT.get(),ROOT.get(),CORE.get()})e.put(t,MentorSupport.attributes().build());}
+    public static void attributes(EntityAttributeCreationEvent e){e.put(TYPE.get(),Mentor.attributes().build());e.put(STUDENT.get(),MentorSupport.attributes().build());e.put(ROOT.get(),MentorSupport.attributes().build());e.put(CORE.get(),MentorSupport.attributes().build());}
     private MentorContent(){}
 }

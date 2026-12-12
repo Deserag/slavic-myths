@@ -231,4 +231,30 @@ public final class AcademyNativeQA {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyMentorRegistrationAndCharge(GameTestHelper t){
+        var w=t.getLevel();var boss=org.slavicmyths.entity.boss.end.academy.MentorContent.TYPE.get().create(w);
+        check(boss!=null&&boss.getMaxHealth()==2800F&&boss.getHealth()==2800F,"mentor native HP");
+        var plague=org.slavicmyths.registry.ModEffects.VOID_BLIGHT;var ordinary=org.slavicmyths.registry.ModEffects.MOROVA_PLAGUE;
+        check(!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(plague,400,4))&&!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(ordinary,400,2)),"mentor disease immunity");
+        boss.addCharge(99);check(boss.charge()==99&&!boss.consumeCharge(),"charge below threshold");
+        boss.addCharge(8);check(boss.charge()==100&&boss.consumeCharge()&&boss.charge()==0&&!boss.consumeCharge(),"charge cap and one-time consumption");
+        boss.addCharge(77);var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putFloat("Health",600);
+        var reload=org.slavicmyths.entity.boss.end.academy.MentorContent.TYPE.get().create(w);reload.load(tag);
+        check(reload.charge()==77&&reload.phase()==3&&reload.form()==3,"phase and charge persistence");
+        var special=org.slavicmyths.entity.boss.end.academy.MentorSkill.ABSOLUTE;
+        try{
+            var publish=reload.getClass().getDeclaredMethod("publish",special.getClass(),int.class);publish.setAccessible(true);
+            publish.invoke(reload,special,50);check(reload.form()==4,"absolute Mor fourth form");
+            int old=reload.charge();reload.addCharge(10);check(reload.charge()==old,"no recharge during ultimate");
+            publish.invoke(reload,special,special.duration-1);check(reload.form()==3,"absolute Mor reversion");
+        }catch(ReflectiveOperationException ex){throw new AssertionError(ex);}
+        check(org.slavicmyths.entity.boss.end.academy.MentorSkill.values().length==24,"23 combat skills");
+        check(org.slavicmyths.entity.boss.end.academy.MentorSkill.phase(1961,2800)==1&&org.slavicmyths.entity.boss.end.academy.MentorSkill.phase(1960,2800)==2&&org.slavicmyths.entity.boss.end.academy.MentorSkill.phase(840,2800)==3,"mentor phase bounds");
+        var egg=org.slavicmyths.entity.boss.end.academy.MentorContent.EGG.get();
+        check(egg instanceof net.minecraft.world.item.SpawnEggItem&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(egg).toString().equals("slavicmyths:academy_mentor_spawn_egg"),"registered creative spawn egg");
+        check(org.slavicmyths.entity.boss.end.academy.MentorContent.STUDENT.get().create(w)!=null&&org.slavicmyths.entity.boss.end.academy.MentorContent.ROOT.get().create(w)!=null&&org.slavicmyths.entity.boss.end.academy.MentorContent.CORE.get().create(w)!=null,"mentor support registrations");
+        t.succeed();
+    }
+
 }

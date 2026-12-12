@@ -103,6 +103,9 @@ jobs:
       - name: Magister native rig resource contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_magister.py
+      - name: Mentor prototype source and corrected grip contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_mentor.py
       - name: Academy mechanisms resource contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_mechanisms.py

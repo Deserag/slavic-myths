@@ -55,6 +55,7 @@ public final class AcademyCampusCheck {
                 if(p.bridgeFloor(x+1)<f)require(p.material(x,f,0)==STAIR_WEST,"wrong west stair");
             }
             reached(seen,c,h+1,0,"duel arena");
+            for(int x=c-1;x<=c+1;x++)for(int z=-1;z<=1;z++){require(ground(p.material(x,h,z)),"mentor arena floor");for(int y=h+1;y<=h+6;y++)require(p.material(x,y,z)==null,"mentor native spawn obstructed");}
             reached(seen,c,h-9,0,"basement arena");
             for(int f=-1;f<=2;f++)for(int s:new int[]{-1,1})for(int z:new int[]{-1,1}){
                 int y=h+f*10+1,x=c+s*43;

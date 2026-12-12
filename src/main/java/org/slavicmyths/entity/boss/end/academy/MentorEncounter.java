@@ -24,7 +24,6 @@ public final class MentorEncounter {
         if(e.isCanceled()||!(e.getEntity() instanceof Mentor b)||!(b.level() instanceof ServerLevel w))return;
         var ledger=ledger(w);for(var site:ManualStructureRecords.get(w).entries()){
             if(!academy(site)||!center(w,site).equals(b.arena()))continue;String key=site.id().toString();
-            // Legacy residents had only the old Spawned flag; never credit unbound command/egg bosses on a new site.
             if(b.siteId()==null||!site.id().equals(b.siteId())||!ledger.residents.hasUUID(key)||!ledger.residents.getUUID(key).equals(b.getUUID()))continue;
             var progress=AcademyProgress.get(w);
             if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!b.eligible(player)){

@@ -46,10 +46,10 @@ final class MentorCombat {
         if(!b.eligible(p))return false;
         if(b.raging())damage*=1.2F;if(b.form()==4)damage*=1.35F;
         if(weapon==1&&p.isBlocking()){p.stopUsingItem();p.getCooldowns().addCooldown(Items.SHIELD,60);}
-        boolean ok=p.hurt(magical?b.damageSources().indirectMagic(b,b):b.damageSources().mobAttack(b),damage);
+        boolean ok=weapon==2&&!magical?b.spearDamage(p,damage):p.hurt(magical?b.damageSources().indirectMagic(b,b):b.damageSources().mobAttack(b),damage);
         if(!ok)return false;
         if(weapon>0)b.addCharge(weapon==1?5:4);
-        if(infect||skill==MentorSkill.AWAKENING||b.form()==4){var before=p.getEffect(ModEffects.VOID_BLIGHT);int prev=before==null?-1:before.getAmplifier();if(VoidBlight.infect(p)){b.addCharge(6);var after=p.getEffect(ModEffects.VOID_BLIGHT);if(prev>=0&&after!=null&&after.getAmplifier()>prev)b.addCharge(8);}}
+        if(infect||skill==MentorSkill.AWAKENING||b.form()==4)b.infect(p);
         return true;
     }
     private void area(ServerLevel w,Vec3 at,double radius,float damage,int weapon,boolean infection,boolean magical){
@@ -84,7 +84,7 @@ final class MentorCombat {
         if(b.phase()>=2&&now>=cooldown.getOrDefault(MentorSkill.MOR_EXECUTION,0L))for(Player v:players(w)){var infection=v.getEffect(ModEffects.VOID_BLIGHT);if(infection!=null&&infection.getAmplifier()>=4&&now>=executionCooldown.getOrDefault(v.getUUID(),0L)&&center(v).distanceToSqr(origin())<14*14){executionCooldown.put(v.getUUID(),now+600);begin(w,MentorSkill.MOR_EXECUTION,v);return;}}
         double dist=center(p).distanceTo(origin());boolean air=p.getY()>b.getY()+3||p.isFallFlying();
         var pool=new ArrayList<MentorSkill>();for(var s:MentorSkill.values()){
-            if(s==MentorSkill.NONE||s.charged()||s==MentorSkill.MOR_EXECUTION||s.phase>b.phase()||now<cooldown.getOrDefault(s,0L))continue;
+            if(s==MentorSkill.NONE||s.charged()||s==MentorSkill.MOR_EXECUTION||s.phase>b.phase()&&!(s==MentorSkill.THROW&&b.phase()==1&&air)||now<cooldown.getOrDefault(s,0L))continue;
             if(dist>s.reach&&s!=MentorSkill.STUDENTS&&s!=MentorSkill.RAGE)continue;
             int weight=s==last?1:s.phase==b.phase()?4:2;
             if(s==MentorSkill.PARRY)weight+=melee/3;
@@ -116,7 +116,7 @@ final class MentorCombat {
                 case STUDENTS->{if(at(.49))MentorSupport.students(w,b);}
                 case WHIRL->{if(q>.14&&q<.85){if(tick%5==0)shift(w,p,.22);if(tick%10==0)area(w,b.position(),7,18,1,true,false);}}
                 case TITAN->{if(at(.43))shift(w,p,Math.min(4,Math.max(0,b.distanceTo(p)-3)));if(at(.65))area(w,b.position(),4,55,1,true,false);for(int i=0;i<3;i++)if(at(.67+i*.1))wave(w,b.position(),6+i*5,2,25,true);}
-                case EXECUTION->{if(combo(0,2)||combo(1,2)){var inf=v.getEffect(ModEffects.VOID_BLIGHT);float d=40*(1+.1F*(inf==null?0:inf.getAmplifier()+1));arc(w,9,d,combo(0,2)?2:1,true,.35);}}
+                case EXECUTION->{if(combo(0,2)||combo(1,2)){var inf=v.getEffect(ModEffects.VOID_BLIGHT);float d=(combo(0,2)?18:22)*(1+.1F*(inf==null?0:inf.getAmplifier()+1));arc(w,9,d,combo(0,2)?2:1,true,.35);}}
                 case ARSENAL->{for(int i=0;i<8;i++)if(at(.42+i*.065))launch(p,true,false,20,.85);}
                 case RAGE->{if(at(.2))b.rage(w.getGameTime()+160);for(int i=1;i<4;i++)if(combo(i,4))arc(w,9,24,i%2==0?2:1,true,.15);}
                 case FINAL->{for(int i=0;i<12;i++)if(combo(i,12)){if(i%4==2)area(w,b.position(),7,35,1,true,false);else if(i%4==3)launch(p,false,true,22,1.25);else arc(w,9,18+i%3*5,i%2==0?2:1,true,.2);}if(at(.96))area(w,b.position(),14,60,0,true,true);}
@@ -128,10 +128,10 @@ final class MentorCombat {
                 case AWAKENING->{for(int i=1;i<7;i++)if(combo(i,7))arc(w,9,32*1.25F,i%2==0?1:2,true,.1);}
                 case EPICENTER->{for(int i=0;i<5;i++)if(at(.54+i*.085))wave(w,b.position(),(i+1)*4.8,2.2,30,true);}
                 case ABSOLUTE->{if(b.form()==4&&tick%20==0)area(w,b.position(),7,10,0,true,true);for(double f:new double[]{.22,.38,.49,.62,.82})if(at(f))arc(w,12,32,1,true,.1);if(at(.95))area(w,b.position(),18,65,0,true,true);}
-                case MOR_EXECUTION->{if(at(.15)){var inf=v.getEffect(ModEffects.VOID_BLIGHT);executing=inf!=null&&inf.getAmplifier()==4&&center(v).distanceToSqr(origin())<14*14&&visible(w,origin(),v);}if(executing&&q>.15&&q<.44&&tick%4==0)pull(w,v,14,.6);
+                case MOR_EXECUTION->{if(!v.getUUID().equals(victim)){executing=spearHit=maceHit=false;break;}if(at(.15)){var inf=v.getEffect(ModEffects.VOID_BLIGHT);executing=inf!=null&&inf.getAmplifier()==4&&center(v).distanceToSqr(origin())<14*14&&visible(w,origin(),v);}if(executing&&q>.15&&q<.44&&tick%4==0)pull(w,v,14,.6);
                     if(at(.31)&&executing){var inf=v.getEffect(ModEffects.VOID_BLIGHT);executing=inf!=null&&inf.getAmplifier()==4&&center(v).distanceToSqr(origin())<9*9&&visible(w,origin(),v);if(executing){spearHit=hit(v,30,2,false,false);if(spearHit){v.push(0,.65,0);v.hurtMarked=true;}}}
                     if(at(.75)&&spearHit&&center(v).distanceToSqr(origin())<9*9&&visible(w,origin(),v))maceHit=hit(v,45,1,false,false);
-                    if(at(.9)&&maceHit&&center(v).distanceToSqr(origin())<10*10&&hit(v,25,0,false,true)){v.removeEffect(ModEffects.VOID_BLIGHT);v.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,400,1));}}
+                    if(at(.9)&&maceHit&&center(v).distanceToSqr(origin())<10*10&&visible(w,origin(),v)&&hit(v,25,0,false,true)){v.removeEffect(ModEffects.VOID_BLIGHT);v.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,400,1));}}
                 default->{}
             }
             if(tick>=skill.duration){skill=MentorSkill.NONE;b.publish(skill,0);delay=b.raging()?5:10;}

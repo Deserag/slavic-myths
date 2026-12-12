@@ -26,7 +26,7 @@ public final class Mentor extends PathfinderMob {
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final ServerBossEvent morBar=new ServerBossEvent(Component.translatable("slavicmyths.academy.mentor.charge",0),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.NOTCHED_10);
     private final MentorCombat combat=new MentorCombat(this);
-    private BlockPos arena;private UUID siteId;private int rest=20;private long rageUntil;
+    private BlockPos arena;private UUID siteId;private int rest=20;private long rageUntil;private boolean piercing;
     public Mentor(EntityType<? extends Mentor> t,Level w){super(t,w);setPersistenceRequired();xpReward=180;setHealth(getMaxHealth());refreshBars();}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,30).add(Attributes.ARMOR_TOUGHNESS,14).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
@@ -44,6 +44,9 @@ public final class Mentor extends PathfinderMob {
     public int skillTick(){return entityData.get(TICK);}
     void publish(MentorSkill s,int t){entityData.set(SKILL,s.ordinal());entityData.set(TICK,t);entityData.set(FORM,s==MentorSkill.ABSOLUTE&&t>=Math.round(s.duration*.055F)&&t<Math.round(s.duration*.9271F)?4:phase());}
     public void addCharge(int n){if(n>0&&!skill().charged())entityData.set(CHARGE,Math.min(100,charge()+n));}
+    boolean piercing(){return piercing;}
+    boolean spearDamage(Player p,float damage){piercing=true;try{return p.hurt(damageSources().mobAttack(this),damage);}finally{piercing=false;}}
+    void infect(LivingEntity p){var before=p.getEffect(ModEffects.VOID_BLIGHT);int prev=before==null?-1:before.getAmplifier();if(VoidBlight.infect(p)){addCharge(6);var after=p.getEffect(ModEffects.VOID_BLIGHT);if(prev>=0&&after!=null&&after.getAmplifier()>prev)addCharge(8);}}
     public boolean consumeCharge(){if(charge()<100)return false;entityData.set(CHARGE,0);return true;}
     void rage(long until){rageUntil=until;}
     boolean raging(){return level().getGameTime()<rageUntil;}
@@ -75,7 +78,7 @@ public final class Mentor extends PathfinderMob {
         if(best>25&&d.y<5)getNavigation().moveTo(p,raging()?1.54:1.1);else getNavigation().stop();
     }
     @Override public void die(DamageSource s){combat.cancel();entityData.set(ACTIVE,false);bar.setVisible(false);bar.removeAllPlayers();morBar.setVisible(false);morBar.removeAllPlayers();super.die(s);}
-    @Override protected void tickDeath(){if(++deathTime==76&&!level().isClientSide&&!isRemoved()){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
+    @Override protected void tickDeath(){if(++deathTime>=76&&!level().isClientSide&&!isRemoved()){level().broadcastEntityEvent(this,(byte)60);remove(RemovalReason.KILLED);}}
     @Override public void addAdditionalSaveData(CompoundTag t){super.addAdditionalSaveData(t);if(arena!=null)t.putLong("Arena",arena.asLong());if(siteId!=null)t.putUUID("AcademySite",siteId);t.putInt("MorCharge",charge());}
     @Override public void readAdditionalSaveData(CompoundTag t){super.readAdditionalSaveData(t);arena=t.contains("Arena")?BlockPos.of(t.getLong("Arena")):null;siteId=t.hasUUID("AcademySite")?t.getUUID("AcademySite"):null;entityData.set(PHASE,MentorSkill.phase(getHealth(),getMaxHealth()));entityData.set(FORM,phase());entityData.set(CHARGE,Mth.clamp(t.getInt("MorCharge"),0,100));entityData.set(ACTIVE,false);}
 }

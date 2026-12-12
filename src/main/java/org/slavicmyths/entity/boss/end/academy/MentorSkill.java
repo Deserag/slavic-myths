@@ -23,7 +23,7 @@ public enum MentorSkill {
     AWAKENING("awakening",1,92,0,9),
     EPICENTER("epicenter",2,92,0,24),
     ABSOLUTE("absolute",3,344,0,24),
-    MOR_EXECUTION("morExecution",2,102,600,14);
+    MOR_EXECUTION("morExecution",2,102,0,14);
     public final String animation;public final int phase,duration,cooldown;public final double reach;
     MentorSkill(String animation,int phase,int duration,int cooldown,double reach){this.animation=animation;this.phase=phase;this.duration=duration;this.cooldown=cooldown;this.reach=reach;}
     public boolean charged(){return this==AWAKENING||this==EPICENTER||this==ABSOLUTE;}
