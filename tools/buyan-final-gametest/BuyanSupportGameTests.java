@@ -44,12 +44,13 @@ public final class BuyanSupportGameTests {
         @Override public io.netty.channel.Channel channel() { return channel; }
     }
     static final class Listener extends ServerGamePacketListenerImpl {
+        final java.util.List<net.minecraft.network.chat.Component> messages=new java.util.ArrayList<>();
         Listener(ServerPlayer player) {
             super(player.getServer(), new TestConnection(), player,
                     CommonListenerCookie.createInitial(player.getGameProfile(), false));
         }
-        @Override public void send(Packet<?> packet) {}
-        @Override public void send(Packet<?> packet, PacketSendListener listener) {}
+        @Override public void send(Packet<?> packet) { if(packet instanceof net.minecraft.network.protocol.game.ClientboundSystemChatPacket chat)messages.add(chat.content()); }
+        @Override public void send(Packet<?> packet, PacketSendListener listener) {send(packet);}
     }
     static ServerPlayer player(GameTestHelper helper) {
         var player=detachedPlayer(helper);
@@ -413,6 +414,57 @@ public final class BuyanSupportGameTests {
         world.setBlock(at,Blocks.CHEST.defaultBlockState(),2);
         h.assertTrue(!BuyanCityPlan.siteAvailable(world,site)&&world.getBlockEntity(at)!=null,"Protected container accepted or overwritten during reservation");
         world.setBlock(at,original,2);h.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownAddsTenPercentNativeAquaticDamage(GameTestHelper h) {
+        var p=player(h);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STICK));
+        var plain=EntityType.DROWNED.create(h.getLevel());plain.setNoAi(true);plain.moveTo(p.position().add(0,0,6));h.getLevel().addFreshEntity(plain);
+        float hp=plain.getHealth();plain.hurt(p.damageSources().playerAttack(p),4);float baseline=hp-plain.getHealth();plain.discard();crown(p,true);
+        h.runAfterDelay(2,()->{
+            var target=EntityType.DROWNED.create(h.getLevel());target.setNoAi(true);target.moveTo(p.position().add(0,0,6));h.getLevel().addFreshEntity(target);
+            float before=target.getHealth();target.hurt(p.damageSources().playerAttack(p),4);
+            h.assertTrue(baseline>0&&Math.abs((before-target.getHealth())-baseline*1.1F)<.002,"Crown native aquatic damage must increase ten percent");target.discard();p.discard();h.succeed();
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownClearsAndPreventsRealAbyssPressure(GameTestHelper h) throws Exception {
+        var p=player(h);var boss=org.slavicmyths.marine.forbiddencity.MorCityContent.LORD.get().create(h.getLevel());boss.setNoAi(true);boss.moveTo(p.position().add(0,0,8));h.getLevel().addFreshEntity(boss);
+        var field=boss.getClass().getDeclaredField("pressure");field.setAccessible(true);var pressure=field.get(boss);
+        var add=pressure.getClass().getDeclaredMethod("add",net.minecraft.world.entity.player.Player.class,int.class);add.setAccessible(true);
+        var states=pressure.getClass().getDeclaredField("states");states.setAccessible(true);add.invoke(pressure,p,80);
+        var state=((java.util.Map<?,?>)states.get(pressure)).get(p.getUUID());h.assertTrue(state!=null,"Pressure baseline not attached");
+        var value=state.getClass().getDeclaredField("pressure");value.setAccessible(true);h.assertTrue(value.getInt(state)==80,"Pressure baseline did not accumulate");
+        crown(p,true);add.invoke(pressure,p,80);h.assertTrue(value.getInt(state)==0,"Crown did not clear accumulated pressure");add.invoke(pressure,p,80);h.assertTrue(value.getInt(state)==0,"Crown allowed new pressure");boss.discard();p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void auraSharesAreaCooldownWithIceAndFireStaffs(GameTestHelper h) {
+        var p=player(h);long now=h.getLevel().getGameTime();packet(p,Action.SHIFT_RIGHT_CLICK);
+        h.assertTrue(cooldown(p,IndependentWeaponCooldowns.HEALING_STAFF,true)==now+900,"Aura area cooldown");
+        var items=java.util.List.of(ModItems.ICE_HEALING_STAFF.get(),ModItems.FIRE_HEALING_STAFF.get());
+        for(int i=0;i<items.size();i++){
+            final int index=i;
+            h.runAfterDelay(3+3*i,()->{
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(items.get(index)));packet(p,Action.SHIFT_RIGHT_CLICK);
+                h.assertTrue(!PathData.data(p).contains(org.slavicmyths.desert.HealingStaffItem.AREA),"Other healing staff bypassed aura area cooldown");
+                h.assertTrue(cooldown(p,IndependentWeaponCooldowns.HEALING_STAFF,true)==now+900,"Other staff overwrote shared deadline");
+                if(index==items.size()-1){p.discard();h.succeed();}
+            });
+        }
+    }
+
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void princeProgressMessagesCoverZeroThroughNine(GameTestHelper h) throws Exception {
+        var p=player(h);p.getInventory().clearContent();var method=BuyanGateTravel.class.getDeclaredMethod("trophies");method.setAccessible(true);
+        @SuppressWarnings("unchecked") var all=(java.util.List<net.minecraft.world.item.Item>)method.invoke(null);
+        var listener=(Listener)p.connection;
+        for(int count=0;count<=9;count++){
+            if(count>0)p.getInventory().setItem(count-1,new ItemStack(all.get(count-1)));
+            listener.messages.clear();BuyanGateTravel.describeOrders(p);
+            var progress=listener.messages.stream().map(net.minecraft.network.chat.Component::getContents).filter(c->c instanceof net.minecraft.network.chat.contents.TranslatableContents t&&t.getKey().equals("buyan.final.progress")).map(c->(net.minecraft.network.chat.contents.TranslatableContents)c).findFirst().orElseThrow();
+            h.assertTrue(progress.getArgs().length==2&&progress.getArgs()[0].equals(count)&&progress.getArgs()[1].equals(9),"Incorrect real progress message at "+count);
+        }
+        p.discard();h.succeed();
     }
 
 }

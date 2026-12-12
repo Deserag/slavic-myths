@@ -38,19 +38,24 @@ public final class BuyanIslandAuditServer {
     private static long started=System.nanoTime(), tickStart, samples, nanos, maximum;
     private static int cx,cz;
     private static ServerPlayer player;
+    private static final List<ServerPlayer> clients=new ArrayList<>(),travelers=new ArrayList<>();
     private static boolean done;
-    private static boolean enabled(){return Boolean.getBoolean("buyan.islandAudit");}
+    private static boolean enabled(){return Boolean.getBoolean("buyan.islandAudit")||Boolean.getBoolean("buyan.islandReload");}
     @SubscribeEvent public static void pre(ServerTickEvent.Pre e){if(enabled())tickStart=System.nanoTime();}
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         if(!enabled()||done)return;
         var server=e.getServer();var world=server.overworld();
         long elapsed=System.nanoTime()-tickStart;samples++;nanos+=elapsed;maximum=Math.max(maximum,elapsed);
         try {
+            if(Boolean.getBoolean("buyan.islandReload")){reload(server);return;}
             if(System.nanoTime()-started>35L*60*1_000_000_000L)throw new AssertionError("Normal-world audit exceeded 35 minutes");
-            if(player!=null&&!player.isRemoved())player.doTick();
+            for(var client:clients)if(!client.isRemoved())client.doTick();
             if(stage==0){
                 server.tickRateManager().setTickRate(200F);
                 var automatic=BuyanState.get(world);
+                if(!automatic.active&&!automatic.completedSites().isEmpty()){
+                    var existing=automatic.completedSites().getFirst();cx=existing.x();cz=existing.z();need(true,"native approved ocean preset completed island before player login");stage=1;return;
+                }
                 if(automatic.active){cx=automatic.centerX;cz=automatic.centerZ;need(true,"native natural Buyan generation reserved");stage=1;return;}
                 for(int trial=0;trial<8;trial++){
                     int i=candidate++;int x=(i%64-32)*512,z=(i/64-32)*512;
@@ -75,14 +80,28 @@ public final class BuyanIslandAuditServer {
                 if(princes.isEmpty()){if(++wait>2000)throw new AssertionError("Generated city did not produce its real prince");return;}
                 need(princes.size()==1,"exactly one genuine generated prince");
                 audit(world,princes.getFirst(),BuyanState.get(world).completedSites().getFirst());
-                finish(server,null);
+                stage=3;wait=0;
+            }else if(stage==3){
+                wait++;
+                var site=BuyanState.get(world).completedSites().getFirst();var layout=BuyanCityPlan.savedLayout(world,site);
+                if(wait==30)for(var traveler:travelers)traveler.teleportTo(world,layout.centerX()+.5,layout.centerY()+2,layout.centerZ()+.5,java.util.Set.of(),0,0);
+                if(wait==33){
+                    for(var traveler:travelers){
+                        var spawn=world.getSharedSpawnPos();
+                        need(traveler.serverLevel()==world&&Math.hypot(traveler.getX()-spawn.getX(),traveler.getZ()-spawn.getZ())<32,"physical gate returns traveler to world spawn "+traveler.getScoreboardName());
+                        need(world.noCollision(traveler)&&!world.containsAnyLiquid(traveler.getBoundingBox())&&traveler.fallDistance==0,"world spawn return safe "+traveler.getScoreboardName());
+                    }
+                    player.getAdvancements().save();
+                    net.minecraft.nbt.NbtIo.writeCompressed(player.saveWithoutId(new net.minecraft.nbt.CompoundTag()),Path.of("claimant-player.nbt"));
+                    finish(server,null);
+                }
             }
         }catch(Throwable failure){LogUtils.getLogger().error("BUYAN_ISLAND_AUDIT failed",failure);finish(server,failure.toString());}
     }
     private static void need(boolean value,String name){if(!value)throw new AssertionError(name);passed.add(name);LogUtils.getLogger().info("BUYAN_ISLAND_AUDIT PASS {}",name);}
     private static ServerPlayer player(ServerLevel world,Vec3 position,String name){
         var p=new ServerPlayer(world.getServer(),world,new GameProfile(UUID.randomUUID(),name),ClientInformation.createDefault());
-        p.connection=new BuyanSupportGameTests.Listener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(position);world.addNewPlayer(p);return p;
+        p.connection=new BuyanSupportGameTests.Listener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(position);world.addNewPlayer(p);clients.add(p);return p;
     }
     @SuppressWarnings("unchecked") private static List<Item> tokens()throws Exception{
         var m=BuyanGateTravel.class.getDeclaredMethod("trophies");m.setAccessible(true);return (List<Item>)m.invoke(null);
@@ -95,6 +114,12 @@ public final class BuyanIslandAuditServer {
         need(interact.isCanceled(),"survival prince interaction routes to quest");
         p.setShiftKeyDown(true);var trade=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,prince);NeoForge.EVENT_BUS.post(trade);
         need(!trade.isCanceled()&&!prince.getOffers().isEmpty(),"Shift interaction preserves native trading offers");p.setShiftKeyDown(false);
+        inventory(p,all,-1,2);p.teleportTo(prince.getX()+20,prince.getY(),prince.getZ());
+        need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"hand-in far from genuine prince refused");
+        var nether=p.server.getLevel(net.minecraft.world.level.Level.NETHER);p.teleportTo(nether,prince.getX(),80,prince.getZ(),java.util.Set.of(),0,0);
+        need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"hand-in from actual Nether refused");
+        for(Item item:all)need(count(p,item)==2,"remote refusal preserves "+item);
+        p.teleportTo(world,prince.getX()+2,prince.getY(),prince.getZ(),java.util.Set.of(),0,0);
         for(int absent=0;absent<9;absent++){
             inventory(p,all,absent,2);need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0&&!BuyanGateTemple.isBuilt(world,site),"missing trophy "+absent+" refuses before construction");
             for(int i=0;i<9;i++)if(i!=absent)need(count(p,all.get(i))==2,"missing "+absent+" preserves token "+i);
@@ -107,20 +132,49 @@ public final class BuyanIslandAuditServer {
         need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0&&!BuyanGateTemple.isBuilt(world,site)&&world.getBlockState(obstacle).is(Blocks.CHEST),"occupied genuine site refuses without temple");
         for(Item item:all)need(count(p,item)==2,"occupied site preserves "+item);world.setBlock(obstacle,Blocks.AIR.defaultBlockState(),2);
         for(var entity:world.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,new AABB(origin).inflate(18)))if(entity!=prince&&entity!=p)entity.teleportTo(origin.getX()+22,origin.getY()+2,origin.getZ()+22);
-        need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==1&&BuyanGateTemple.isBuilt(world,site),"genuine prince hand-in builds temple");
-        for(Item item:all)need(count(p,item)==1,"successful hand-in consumes exactly one "+item);
+        inventory(p,all,-1,2);for(int i=9;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.COBBLESTONE,64));for(int i=0;i<3;i++)p.getInventory().setItem(i,new ItemStack(all.get(i)));
+        need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==1&&BuyanGateTemple.isBuilt(world,site),"genuine prince hand-in builds temple using three freed token slots");
+        for(int i=0;i<9;i++)need(count(p,all.get(i))==(i<3?0:1),"successful hand-in consumes exactly one "+all.get(i));
+        var achievement=p.server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","buyan_marine_master"));
+        need(achievement!=null&&p.getAdvancements().getOrStartProgress(achievement).isDone(),"marine master achievement awarded by actual hand-in");
         for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(p,item)==1,"personal reward exactly once "+item);
         need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"repeat personal claim refused");
         var second=player(world,prince.position().add(2,0,1),"BuyanSecondQA");inventory(second,all,-1,2);
         need(BuyanGateTemple.submitOrders(second.createCommandSourceStack())==1,"second player claims existing shared temple");
         for(var entry:BuyanGateTemple.blueprint().entrySet())if(!world.getBlockState(origin.offset(entry.getKey())).equals(entry.getValue()))throw new AssertionError("Second claim modified temple "+entry.getKey());
         need(BuyanGateTravel.claimed(p)&&BuyanGateTravel.claimed(second),"claims recorded independently by UUID");second.discard();
+        var legacy=player(world,prince.position().add(2,0,2),"BuyanLegacyQA");inventory(legacy,all,-1,2);legacy.getInventory().setItem(10,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        var stateClass=java.util.Arrays.stream(BuyanGateTravel.class.getDeclaredClasses()).filter(c->c.getSimpleName().equals("State")).findFirst().orElseThrow();
+        var get=stateClass.getDeclaredMethod("get",ServerLevel.class);get.setAccessible(true);var state=get.invoke(null,world);var claims=stateClass.getDeclaredField("claims");claims.setAccessible(true);
+        ((net.minecraft.nbt.CompoundTag)claims.get(state)).putBoolean(legacy.getUUID()+":0",true);
+        need(BuyanGateTemple.submitOrders(legacy.createCommandSourceStack())==1,"legacy placeholder claim format accepts final quest");
+        need(count(legacy,ModItems.BUYAN_RETURN_STONE.get())==1&&count(legacy,MarineAccessories.SEA_LORD_CROWN.get())==1&&count(legacy,ModItems.SEVEN_SEAS_STAFF.get())==1,"legacy player gains only missing new rewards");legacy.discard();
+        var dimensions=java.util.List.of(net.minecraft.world.level.Level.OVERWORLD,net.minecraft.world.level.Level.NETHER,net.minecraft.world.level.Level.END);
+        for(int i=0;i<dimensions.size();i++){
+            var traveler=player(world,new Vec3(site.x()+1000,100,site.z()+1000),"BuyanTripQA"+i);var source=p.server.getLevel(dimensions.get(i));
+            need(source!=null,"native travel source dimension exists "+dimensions.get(i).location());traveler.teleportTo(source,site.x()+1000,100,site.z()+1000,java.util.Set.of(),0,0);
+            traveler.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+            var result=traveler.getMainHandItem().getItem().use(source,traveler,InteractionHand.MAIN_HAND);
+            need(result.getResult().consumesAction()&&traveler.serverLevel()==world&&traveler.blockPosition().distSqr(origin.offset(0,1,10))<4,"stone reaches built Buyan from "+dimensions.get(i).location());
+            need(world.noCollision(traveler)&&!world.containsAnyLiquid(traveler.getBoundingBox())&&traveler.fallDistance==0,"stone arrival safe from "+dimensions.get(i).location());
+            travelers.add(traveler);
+        }
+    }
+    private static void reload(MinecraftServer server)throws Exception{
+        var world=server.overworld();var sites=BuyanState.get(world).completedSites();need(sites.size()==1,"restart retains single completed island");var site=sites.getFirst();
+        need(BuyanGateTemple.isBuilt(world,site),"restart retains shared temple completion");var layout=BuyanCityPlan.savedLayout(world,site);var origin=new BlockPos(layout.centerX(),layout.centerY(),layout.centerZ());
+        for(var e:BuyanGateTemple.blueprint().entrySet())if(!world.getBlockState(origin.offset(e.getKey())).equals(e.getValue()))throw new AssertionError("Restart changed temple "+e.getKey());
+        need(true,"restart retains every native temple block");var tag=net.minecraft.nbt.NbtIo.readCompressed(Path.of("claimant-player.nbt"),net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+        var p=new ServerPlayer(server,world,new GameProfile(tag.getUUID("UUID"),"BuyanIslandQA"),ClientInformation.createDefault());p.connection=new BuyanSupportGameTests.Listener(p);p.load(tag);p.setGameMode(GameType.SURVIVAL);world.addNewPlayer(p);
+        need(BuyanGateTravel.claimed(p)&&!BuyanGateTravel.canClaim(p),"native player reload after real restart retains personal claim");
+        for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(p,item)==1,"restart retains one personal reward "+item);
+        var achievement=server.getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","buyan_marine_master"));need(achievement!=null&&p.getAdvancements().getOrStartProgress(achievement).isDone(),"restart retains marine master advancement");p.discard();finish(server,null);
     }
     private static void finish(MinecraftServer server,String error){
         done=true;
         try{
             var json=new com.google.gson.JsonObject();json.addProperty("passed",error==null);json.addProperty("checks",passed.size());json.addProperty("failure",error);json.addProperty("x",cx);json.addProperty("z",cz);json.addProperty("tickSamples",samples);json.addProperty("meanTickMs",nanos/(double)Math.max(1,samples)/1e6);json.addProperty("maxTickMs",maximum/1e6);var a=new com.google.gson.JsonArray();passed.forEach(a::add);json.add("passedChecks",a);
-            Path out=Path.of("island-audit-result.json");Files.writeString(out,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json));
+            Path out=Path.of(Boolean.getBoolean("buyan.islandReload")?"island-reload-result.json":"island-audit-result.json");Files.writeString(out,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(json));
         }catch(Exception failure){LogUtils.getLogger().error("Cannot save island audit result",failure);}
         server.halt(false);
     }

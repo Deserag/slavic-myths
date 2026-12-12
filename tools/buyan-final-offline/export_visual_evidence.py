@@ -1,5 +1,5 @@
 """Package native Minecraft frames for review; no generated or reconstructed scene imagery."""
-import base64
+import hashlib
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -19,8 +19,4 @@ for index, path in enumerate(frames):
         draw.text((x + 8, y + 6), path.name, fill='white')
 out = frames[0].parent / 'native-review-contact-sheet.png'
 sheet.save(out)
-encoded = base64.b64encode(out.read_bytes()).decode('ascii')
-print('BUYAN_NATIVE_CONTACT_BEGIN')
-for i in range(0, len(encoded), 2048):
-    print('BUYAN_NATIVE_CONTACT_DATA ' + encoded[i:i + 2048])
-print('BUYAN_NATIVE_CONTACT_END')
+print('Native review sheet:', out, 'sha256=', hashlib.sha256(out.read_bytes()).hexdigest())
