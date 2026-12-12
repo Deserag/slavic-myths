@@ -9644,4 +9644,9 @@
   "slavicmyths.academy.void_architect.stance.3": "Axe",
   "slavicmyths.academy.void_architect.stance.4": "Spear",
   "slavicmyths.academy.void_architect.stance.5": "Staff and book"
+,
+  "entity.slavicmyths.academy_mor_student_spirit": "Mor Student Spirit",
+  "entity.slavicmyths.academy_mor_student_zombie": "Mor Zombie Student",
+  "item.slavicmyths.academy_mor_student_spirit_spawn_egg": "Mor Student Spirit Spawn Egg",
+  "item.slavicmyths.academy_mor_student_zombie_spawn_egg": "Mor Zombie Student Spawn Egg"
 }

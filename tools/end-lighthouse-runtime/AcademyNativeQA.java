@@ -332,4 +332,19 @@ public final class AcademyNativeQA {
         check(reload.phase()==1&&reload.stance()==5&&reload.charge()==44&&reload.arena().equals(new BlockPos(100,70,100)),"stance persistence independent of health");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyMorStudentContracts(GameTestHelper t){
+        var w=t.getLevel();var spirit=org.slavicmyths.entity.boss.end.academy.MorStudentContent.SPIRIT.get().create(w);var zombie=org.slavicmyths.entity.boss.end.academy.MorStudentContent.ZOMBIE.get().create(w);
+        check(spirit!=null&&zombie!=null&&spirit.getMaxHealth()==50F&&zombie.getMaxHealth()==80F,"student health");
+        check(spirit.spirit()&&!spirit.tangible()&&!spirit.isPickable()&&!zombie.spirit()&&zombie.tangible(),"spirit default intangible");
+        check(!spirit.hurt(spirit.damageSources().magic(),10)&&spirit.getHealth()==50F,"intangible damage immunity");
+        check(!spirit.eligible(zombie)&&!zombie.eligible(spirit)&&!org.slavicmyths.entity.boss.end.academy.VoidBlight.infect(zombie),"same faction");
+        var pig=net.minecraft.world.entity.EntityType.PIG.create(w);check(pig!=null&&spirit.eligible(pig)&&zombie.eligible(pig),"all living enemy targeting");
+        check(org.slavicmyths.entity.boss.end.academy.MorStudent.weaponForRoll(70)==org.slavicmyths.registry.ModItems.PERUNITE_SWORD.get(),"perunite sword");
+        check(org.slavicmyths.entity.boss.end.academy.MorStudent.weaponForRoll(85)==org.slavicmyths.registry.ModItems.PERUNITE_AXE.get(),"perunite axe");
+        zombie.initialize();var tag=zombie.saveWithoutId(new net.minecraft.nbt.CompoundTag());var restored=org.slavicmyths.entity.boss.end.academy.MorStudentContent.ZOMBIE.get().create(w);restored.load(tag);restored.initialize();
+        check(restored.female()==zombie.female()&&net.minecraft.world.item.ItemStack.matches(restored.getMainHandItem(),zombie.getMainHandItem()),"gender and equipment persist");
+        t.succeed();
+    }
 }

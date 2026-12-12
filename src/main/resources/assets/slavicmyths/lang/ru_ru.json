@@ -9660,4 +9660,9 @@
   "slavicmyths.academy.void_architect.stance.3": "Топор",
   "slavicmyths.academy.void_architect.stance.4": "Копьё",
   "slavicmyths.academy.void_architect.stance.5": "Посох и книга"
+,
+  "entity.slavicmyths.academy_mor_student_spirit": "Моровой дух студента",
+  "entity.slavicmyths.academy_mor_student_zombie": "Моровой зомби-студент",
+  "item.slavicmyths.academy_mor_student_spirit_spawn_egg": "Яйцо призыва морового духа",
+  "item.slavicmyths.academy_mor_student_zombie_spawn_egg": "Яйцо призыва морового зомби"
 }

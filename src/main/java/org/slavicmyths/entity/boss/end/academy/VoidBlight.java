@@ -16,7 +16,7 @@ public final class VoidBlight extends MobEffect {
     public VoidBlight(){super(MobEffectCategory.HARMFUL,0x76214e);
         addAttributeModifier(Attributes.MOVEMENT_SPEED,ResourceLocation.fromNamespaceAndPath("slavicmyths","void_blight_slow"),AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL,a->-.05*Math.min(5,a+1));}
     public static boolean infect(LivingEntity e){
-        if(e.level().isClientSide||(e instanceof Magister||e instanceof Mentor||e instanceof MentorSupport||e instanceof Bookworm||e instanceof ArchiveBook||e instanceof Archalchemist||e instanceof DreamEater||e instanceof DreamMirror||e instanceof VoidArchitect))return false;
+        if(e.level().isClientSide||AcademyMorFaction.member(e))return false;
         var old=e.getEffect(ModEffects.VOID_BLIGHT);
         e.removeEffect(ModEffects.MOROVA_PLAGUE);
         return e.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,400,old==null?0:Math.min(4,old.getAmplifier()+1)));
