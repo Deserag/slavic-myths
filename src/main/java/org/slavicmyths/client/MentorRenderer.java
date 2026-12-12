@@ -110,5 +110,5 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
     @Override public boolean shouldRender(Mentor e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(7,7,7));}
     @Override public ResourceLocation getTextureLocation(Mentor e){return ATLAS;}
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
-    public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MentorContent.TYPE.get(),MentorRenderer::new);}
+    public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(MentorContent.TYPE.get(),MentorRenderer::new);e.registerEntityRenderer(MentorContent.STUDENT.get(),MentorSupportRenderer::new);e.registerEntityRenderer(MentorContent.ROOT.get(),MentorSupportRenderer::new);e.registerEntityRenderer(MentorContent.CORE.get(),MentorSupportRenderer::new);}
 }

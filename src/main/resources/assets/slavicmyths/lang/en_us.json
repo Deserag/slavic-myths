@@ -9585,5 +9585,16 @@
   "entity.slavicmyths.academy_magister.phase.3": "Avatar of Twisted Knowledge",
   "entity.slavicmyths.academy_magister_folio": "Animated Folio",
   "entity.slavicmyths.academy_magister_echo": "Twisted Reflection",
-  "slavicmyths.academy.seal.magister": "Supreme Magister seal activated. Academy seals: %s/6"
+  "slavicmyths.academy.seal.magister": "Supreme Magister seal activated. Academy seals: %s/6",
+  "entity.slavicmyths.academy_mentor": "Great Mentor",
+  "item.slavicmyths.academy_mentor_spawn_egg": "Great Mentor Spawn Egg",
+  "entity.slavicmyths.academy_mentor_student": "Corrupted Student",
+  "entity.slavicmyths.academy_mentor_root": "Blight Root",
+  "entity.slavicmyths.academy_mentor_core": "Blight Core",
+  "entity.slavicmyths.academy_mentor.phase.1": "Weapon Master",
+  "entity.slavicmyths.academy_mentor.phase.2": "Corrupted Warrior",
+  "entity.slavicmyths.academy_mentor.phase.3": "Embodiment of War",
+  "entity.slavicmyths.academy_mentor.phase.4": "Absolute Blight",
+  "slavicmyths.academy.mentor.charge": "Void Blight: %s/100",
+  "slavicmyths.academy.seal.mentor": "Great Mentor seal activated. Academy seals: %s/6"
 }

@@ -9601,5 +9601,16 @@
   "entity.slavicmyths.academy_magister.phase.3": "Аватар искажённого знания",
   "entity.slavicmyths.academy_magister_folio": "Оживший фолиант",
   "entity.slavicmyths.academy_magister_echo": "Искажённое отражение",
-  "slavicmyths.academy.seal.magister": "Печать Верховного магистра активирована. Печати академии: %s/6"
+  "slavicmyths.academy.seal.magister": "Печать Верховного магистра активирована. Печати академии: %s/6",
+  "entity.slavicmyths.academy_mentor": "Великий наставник",
+  "item.slavicmyths.academy_mentor_spawn_egg": "Яйцо призыва Великого наставника",
+  "entity.slavicmyths.academy_mentor_student": "Заражённый ученик",
+  "entity.slavicmyths.academy_mentor_root": "Моровой корень",
+  "entity.slavicmyths.academy_mentor_core": "Моровое ядро",
+  "entity.slavicmyths.academy_mentor.phase.1": "Мастер оружия",
+  "entity.slavicmyths.academy_mentor.phase.2": "Заражённый воитель",
+  "entity.slavicmyths.academy_mentor.phase.3": "Воплощение войны",
+  "entity.slavicmyths.academy_mentor.phase.4": "Абсолютный Мор",
+  "slavicmyths.academy.mentor.charge": "Мор пустоты: %s/100",
+  "slavicmyths.academy.seal.mentor": "Печать Великого наставника активирована. Печати академии: %s/6"
 }

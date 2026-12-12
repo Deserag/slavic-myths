@@ -185,6 +185,7 @@ public final class ClientSetup {
         bus.addListener(KoscheiMinionRenderer::layers);
         bus.addListener(StargazerRenderer::register);
         bus.addListener(MagisterRenderer::register);
+        bus.addListener(MentorRenderer::register);
 
         bus.addListener(KuzyaClient::renderers);
 
