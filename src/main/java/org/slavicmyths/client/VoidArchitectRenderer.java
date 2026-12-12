@@ -14,9 +14,18 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.entity.boss.end.academy.*;
 public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,PlayerModel<VoidArchitect>> {
     private static final ResourceLocation SKIN=id("textures/entity/academy/void_architect.png"),WHITE=id("textures/entity/academy/magister_white.png");
-    public VoidArchitectRenderer(EntityRendererProvider.Context c){super(c,new DirectorModel(c),.5F);addLayer(new ArsenalLayer(this));}
+    private final ArsenalLayer arsenal;
+    public VoidArchitectRenderer(EntityRendererProvider.Context c){super(c,new DirectorModel(c),.5F);arsenal=new ArsenalLayer(this);addLayer(arsenal);}
     @Override public ResourceLocation getTextureLocation(VoidArchitect e){return SKIN;}
     @Override public boolean shouldRender(VoidArchitect e,Frustum f,double x,double y,double z){return x*x+y*y+z*z<144*144&&f.isVisible(e.getBoundingBox().inflate(5,4,5));}
+    @Override public void render(VoidArchitect e,float yaw,float partial,PoseStack p,MultiBufferSource buffers,int light){
+        super.render(e,yaw,partial,p,buffers,light);
+        var data=e.flight().getList("Weapons",10);if(data.isEmpty()||e.isInvisible())return;
+        var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var layer=arsenal;
+        double x=Mth.lerp((double)partial,e.xo,e.getX()),y=Mth.lerp((double)partial,e.yo,e.getY()),z=Mth.lerp((double)partial,e.zo,e.getZ());
+        for(int i=0;i<data.size();i++){var tag=data.getCompound(i);float vx=(float)tag.getDouble("VX"),vy=(float)tag.getDouble("VY"),vz=(float)tag.getDouble("VZ");p.pushPose();p.translate(tag.getDouble("X")-x+vx*partial,tag.getDouble("Y")-y+vy*partial,tag.getDouble("Z")-z+vz*partial);
+            float len=Mth.sqrt(vx*vx+vy*vy+vz*vz);if(len>.001F)p.mulPose(new org.joml.Quaternionf().rotationTo(0,-1,0,vx/len,vy/len,vz/len));layer.weapon(p,v,tag.getInt("Weapon"),tag.getBoolean("Left"),light);p.popPose();}
+    }
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
     private static final class DirectorModel extends PlayerModel<VoidArchitect>{
         DirectorModel(EntityRendererProvider.Context c){super(c.bakeLayer(ModelLayers.PLAYER),false);}
@@ -58,19 +67,20 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             }
         }
         private void set(PoseStack p,VertexConsumer v,int type,int light){if(type==0||type==5){p.pushPose();p.translate(-.14,0,0);weapon(p,v,type,false,light);p.popPose();p.pushPose();p.translate(.14,0,0);weapon(p,v,type,true,light);p.popPose();}else weapon(p,v,type,false,light);}
+        private boolean flying(VoidArchitect e,int type,boolean left){var data=e.flight().getList("Weapons",10);for(int i=0;i<data.size();i++){var t=data.getCompound(i);if(t.getInt("Weapon")==type&&t.getBoolean("Left")==left)return true;}return false;}
         @Override public void render(PoseStack p,MultiBufferSource buffers,int light,VoidArchitect e,float limb,float amount,float partial,float time,float yaw,float pitch){
-            if(e.isInvisible())return;var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float t=(e.tickCount+partial),q=e.skill()==VoidArchitectSkill.SWITCH?Mth.clamp((e.skillTick()+partial)/40F,0,1):1;
+            if(e.isInvisible())return;var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float t=(e.level().getGameTime()%100000+partial),q=e.skill()==VoidArchitectSkill.SWITCH?Mth.clamp((e.skillTick()+partial)/40F,0,1):1;
             // Independent, opposite-rotating organic ring and arsenal. All coordinates in player-model space.
             p.pushPose();p.translate(0,.70,.42);p.mulPose(Axis.ZP.rotationDegrees(t*2.1F));for(int i=0;i<72;i++){double a=i*Math.PI/36;float r=1.04F+.045F*Mth.sin(t*.06F+i*.9F),x=(float)Math.cos(a)*r,y=(float)Math.sin(a)*r;p.pushPose();p.translate(x,y,0);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));box(p,v,0,0,0,.16F,.14F,.12F,BLACK,light);box(p,v,0,-.025F,-.066F,.11F,.035F,.027F,MOR,light);if(i%6==0)box(p,v,0,0,-.083F,.07F,.08F,.035F,GLOW,15728880);p.popPose();}p.popPose();
+            p.pushPose();p.translate(0,.70,.64);p.mulPose(Axis.ZP.rotationDegrees(-t*1.26F));for(int i=0;i<96;i++){double a=i*Math.PI/48;float x=(float)Math.cos(a)*1.78F,y=(float)Math.sin(a)*1.78F;p.pushPose();p.translate(x,y,0);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));box(p,v,0,0,0,.13F,.034F,.035F,BLACK,light);if(i%8==0)box(p,v,0,0,-.025F,.07F,.025F,.02F,MOR,light);p.popPose();}p.popPose();
             for(int i=0;i<6;i++){
                 double a=t*-.022+i*Math.PI/3;float x=(float)Math.cos(a)*1.78F,y=.70F+(float)Math.sin(a)*1.78F,z=.66F;
                 p.pushPose();p.translate(x,y,z);box(p,v,0,0,.02F,.16F,.16F,.08F,MOR,light);p.popPose();
                 if(e.skill()==VoidArchitectSkill.SWITCH){float k=i==e.stance()?q:i==e.previousStance()?1-q:0;if(k>0){x=Mth.lerp(k,x,-.38F);y=Mth.lerp(k,y,.72F);z=Mth.lerp(k,z,-.18F);}}
                 else if(i==e.stance())continue;
-                if(e.skill()==VoidArchitectSkill.ARSENAL){float a0=24+i*8;float k=Mth.clamp((e.skillTick()+partial-a0)/12F,0,1);z-=Mth.sin(k*Mth.PI)*2.5F;}
-                p.pushPose();p.translate(x,y,z);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));p.scale(.78F,.78F,.78F);set(p,v,i,light);p.popPose();
+                p.pushPose();p.translate(x,y,z);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));p.scale(.78F,.78F,.78F);if(i==0||i==5){if(!flying(e,i,false)){p.pushPose();p.translate(-.14,0,0);weapon(p,v,i,false,light);p.popPose();}if(!flying(e,i,true)){p.pushPose();p.translate(.14,0,0);weapon(p,v,i,true,light);p.popPose();}}else if(!flying(e,i,false))weapon(p,v,i,false,light);p.popPose();
             }
-            if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));weapon(p,v,e.stance(),true,light);p.popPose();}}
+            if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
             float spread=e.skill()==VoidArchitectSkill.WINGS?1.25F:.78F;for(int sign:new int[]{-1,1}){
                 p.pushPose();p.translate(sign*.23,.33,.15);p.mulPose(Axis.YP.rotationDegrees(sign*(30+Mth.sin(t*.08F)*9)*spread));
                 for(int feather=0;feather<18;feather++){float k=feather/17F,x=sign*(.08F+k*1.04F),y=-.12F-k*.44F,tipx=x+sign*(.40F+.28F*k),tipy=y+.60F+.42F*(1-k);segment(p,v,sign*.04F,.12F,0,x,y,.12F,.09F,BLACK,light);segment(p,v,x,y,.12F,tipx,tipy,.18F,.10F,BLACK,light);segment(p,v,x,y+.05F,.06F,tipx,tipy-.12F,.13F,.025F,MOR,light);if(feather%5==0)box(p,v,x,y,.055F,.07F,.07F,.025F,GLOW,15728880);}

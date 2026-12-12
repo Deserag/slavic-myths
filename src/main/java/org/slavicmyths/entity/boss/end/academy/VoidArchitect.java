@@ -23,6 +23,9 @@ public final class VoidArchitect extends PathfinderMob {
     public static final float HP=5000;
     private static final EntityDataAccessor<Integer> STANCE=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT),PREVIOUS=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT),SKILL=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT),CHARGE=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT),OVERLOAD=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<CompoundTag> FLIGHT=SynchedEntityData.defineId(VoidArchitect.class,EntityDataSerializers.COMPOUND_TAG);
+    public CompoundTag flight(){return entityData.get(FLIGHT);}
+    void publishFlight(CompoundTag t){entityData.set(FLIGHT,t);}
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final ServerBossEvent morBar=new ServerBossEvent(Component.translatable("slavicmyths.academy.void_architect.charge",0),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.NOTCHED_10);
     private final VoidArchitectCombat combat=new VoidArchitectCombat(this);
@@ -31,7 +34,7 @@ public final class VoidArchitect extends PathfinderMob {
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.26).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,24).add(Attributes.ARMOR_TOUGHNESS,10).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
     @Override protected void registerGoals(){}
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STANCE,0);b.define(PREVIOUS,0);b.define(SKILL,0);b.define(AGE,0);b.define(CHARGE,0);b.define(OVERLOAD,0);b.define(ACTIVE,false);}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(STANCE,0);b.define(PREVIOUS,0);b.define(SKILL,0);b.define(AGE,0);b.define(CHARGE,0);b.define(OVERLOAD,0);b.define(ACTIVE,false);b.define(FLIGHT,new CompoundTag());}
     public int stance(){return entityData.get(STANCE);}
     public int previousStance(){return entityData.get(PREVIOUS);}
     public int phase(){return 1;}
