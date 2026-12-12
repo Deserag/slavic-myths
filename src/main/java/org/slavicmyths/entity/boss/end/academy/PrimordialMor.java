@@ -36,7 +36,8 @@ public final class PrimordialMor extends PathfinderMob {
     void publish(PrimordialMorSkill s,int t){entityData.set(SKILL,s.ordinal());entityData.set(AGE,t);}
     public void addCharge(int n){if(n>0&&skill()!=PrimordialMorSkill.SPLIT)entityData.set(CHARGE,Math.min(100,charge()+n));}
     public int nextThreshold(){return PrimordialMorSkill.nextThreshold(charge(),half());}
-    void finishMajor(PrimordialMorSkill s){if(s==PrimordialMorSkill.INFECTION)entityData.set(HALF,true);if(s==PrimordialMorSkill.SPLIT){entityData.set(CHARGE,0);entityData.set(HALF,false);}}
+    void beginMajor(PrimordialMorSkill s){if(s==PrimordialMorSkill.INFECTION)entityData.set(HALF,true);}
+    void finishMajor(PrimordialMorSkill s){if(s==PrimordialMorSkill.SPLIT){entityData.set(CHARGE,0);entityData.set(HALF,false);}}
     public void bind(BlockPos p){arena=p.immutable();} void bindSite(UUID id,BlockPos p){site=id;bind(p);} public UUID siteId(){return site;}
     public BlockPos arena(){return arena==null?blockPosition():arena;} Vec3 home(){return Vec3.atBottomCenterOf(arena());}
     public boolean unlocked(){return site==null||level() instanceof ServerLevel w&&AcademyProgress.get(w).complete(site);}

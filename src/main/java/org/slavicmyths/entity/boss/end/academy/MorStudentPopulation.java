@@ -28,5 +28,13 @@ public final class MorStudentPopulation {
         }
     }
     public static boolean summon(ServerLevel w,LivingEntity owner,Vec3 at,boolean spirit,int life){if(!w.hasChunkAt(BlockPos.containing(at)))return false;var m=(spirit?MorStudentContent.SPIRIT:MorStudentContent.ZOMBIE).get().create(w);if(m==null)return false;m.moveTo(at.x,at.y,at.z,0,0);if(!w.noCollision(m,m.getBoundingBox()))return false;m.bindSummon(owner,life);return w.addFreshEntity(m);}
+    @SubscribeEvent public static void excludeNaturalUnderground(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e){
+        if(!(e.getLevel().getLevel() instanceof ServerLevel w)||e.getSpawnType()!=net.minecraft.world.entity.MobSpawnType.NATURAL)return;
+        var pos=e.getEntity().blockPosition();var box=new net.minecraft.world.level.levelgen.structure.BoundingBox(pos.getX(),pos.getY(),pos.getZ(),pos.getX(),pos.getY(),pos.getZ());
+        for(var site:ManualStructureRecords.get(w).overlapping(box)){if(!site.family().equals("site/academy")&&!site.family().equals("site/academy_main"))continue;
+            BlockPos rel=pos.subtract(site.arrival().offset(0,-1,-55));
+            if(new AcademyUndergroundPlan(0).contains(rel.getX(),rel.getY(),rel.getZ())){e.setResult(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL);return;}
+        }
+    }
     private MorStudentPopulation(){}
 }

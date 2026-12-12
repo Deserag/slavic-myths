@@ -15,7 +15,7 @@ final class PrimordialMorCombat {
     private PrimordialMorSkill skill=PrimordialMorSkill.IDLE;private int age,rest=40;private long nextDefend,nextTrail;private Vec3 mark=Vec3.ZERO;private final Vec3[] marks=new Vec3[6];
     private record Zone(Vec3 at,double radius,long end){}
     PrimordialMorCombat(PrimordialMor b){this.b=b;}
-    void cancel(ServerLevel w){skill=PrimordialMorSkill.IDLE;age=0;rest=40;zones.clear();struck.clear();for(UUID id:summons){var e=w.getEntity(id);if(e!=null)e.discard();}summons.clear();b.publish(skill,0);}
+    void cancel(ServerLevel w){skill=PrimordialMorSkill.IDLE;age=0;rest=40;nextDefend=w.getGameTime()+40;zones.clear();struck.clear();for(UUID id:summons){var e=w.getEntity(id);if(e!=null)e.discard();}summons.clear();b.publish(skill,0);}
     private static Vec3 center(LivingEntity e){return e.position().add(0,Math.min(e.getBbHeight()*.6,2),0);}
     private Vec3 source(){return b.position().add(0,2,0);}
     private List<LivingEntity> enemies(ServerLevel w){return w.getEntitiesOfClass(LivingEntity.class,b.getBoundingBox().inflate(46,12,46),b::eligible);}
@@ -32,7 +32,7 @@ final class PrimordialMorCombat {
         if(now%20==0)for(var e:victims){for(var z:zones)if(center(e).distanceToSqr(z.at)<z.radius*z.radius&&visible(w,z.at.add(0,.5,0),center(e))){hit(e,3,true);break;}}
         summons.removeIf(id->{var e=w.getEntity(id);return e==null||!e.isAlive();});}
     private void summon(ServerLevel w,boolean spirits){int n=Math.min(3,6-summons.size());for(int i=0;i<n;i++){for(int k=0;k<8;k++){double a=(i*2.1+k*.78);Vec3 at=floor(b.position().add(Math.cos(a)*7,0,Math.sin(a)*7));if(!b.inHall(at,2)||!w.hasChunkAt(BlockPos.containing(at)))continue;var m=(spirits?MorStudentContent.SPIRIT:MorStudentContent.ZOMBIE).get().create(w);if(m==null)break;m.moveTo(at.x,at.y,at.z,0,0);if(!w.noCollision(m,m.getBoundingBox())||!w.getBlockState(BlockPos.containing(at).below()).isFaceSturdy(w,BlockPos.containing(at).below(),net.minecraft.core.Direction.UP))continue;m.bindSummon(b,500);if(w.addFreshEntity(m)){summons.add(m.getUUID());break;}}}}
-    private void begin(ServerLevel w,LivingEntity t,PrimordialMorSkill s){skill=s;age=0;mark=center(t);for(int i=0;i<6;i++)marks[i]=floor(mark.add(Math.cos(i*Math.PI/3)*4,0,Math.sin(i*Math.PI/3)*4));struck.clear();b.setDeltaMovement(Vec3.ZERO);b.publish(s,0);cooldown.put(s,w.getGameTime()+s.cooldown);b.playSound(s.major()?SoundEvents.WARDEN_ROAR:SoundEvents.RAVAGER_ROAR,1.3F,s.major()?.55F:.7F);}
+    private void begin(ServerLevel w,LivingEntity t,PrimordialMorSkill s){skill=s;age=0;b.beginMajor(s);mark=center(t);for(int i=0;i<6;i++)marks[i]=floor(mark.add(Math.cos(i*Math.PI/3)*4,0,Math.sin(i*Math.PI/3)*4));struck.clear();b.setDeltaMovement(Vec3.ZERO);b.publish(s,0);cooldown.put(s,w.getGameTime()+s.cooldown);b.playSound(s.major()?SoundEvents.WARDEN_ROAR:SoundEvents.RAVAGER_ROAR,1.3F,s.major()?.55F:.7F);}
     private void choose(ServerLevel w,LivingEntity t){int threshold=b.nextThreshold();if(threshold>0){begin(w,t,threshold==50?PrimordialMorSkill.INFECTION:PrimordialMorSkill.SPLIT);return;}double d=b.distanceTo(t);var list=new ArrayList<PrimordialMorSkill>();long now=w.getGameTime();for(var s:PrimordialMorSkill.values()){if(s==PrimordialMorSkill.IDLE||s==PrimordialMorSkill.DEATH||s.major()||now<cooldown.getOrDefault(s,0L))continue;if((s==PrimordialMorSkill.PAW||s==PrimordialMorSkill.CRUSH||s==PrimordialMorSkill.TAIL||s==PrimordialMorSkill.BITES||s==PrimordialMorSkill.GRAB)&&d>12)continue;if((s==PrimordialMorSkill.SPIRITS||s==PrimordialMorSkill.ZOMBIES)&&summons.size()>=6)continue;list.add(s);}if(!list.isEmpty())begin(w,t,list.get(b.getRandom().nextInt(list.size())));else rest=15;}
     void tick(ServerLevel w,LivingEntity t){hazards(w);if(skill==PrimordialMorSkill.IDLE){if(rest>0){rest--;if(!b.inHall(b.position(),7))return;if(rest<20&&b.distanceTo(t)>8)b.step(w,t.position(),.10);else b.setDeltaMovement(Vec3.ZERO);if(!b.half()&&b.charge()>=50||b.charge()>=100)return;if(w.getGameTime()>=nextDefend&&rest>12&&b.distanceTo(t)<6&&visible(w,source(),center(t))){nextDefend=w.getGameTime()+40;area(w,source(),6,8,false,0,false);}return;}if(b.distanceTo(t)>9)b.step(w,t.position(),.12);choose(w,t);return;}
         b.publish(skill,++age);Vec3 a=source(),z=center(t);if(age<=28&&age%5==0){if(skill==PrimordialMorSkill.GROWTH||skill==PrimordialMorSkill.INFECTION||skill==PrimordialMorSkill.SPLIT)for(var m:marks)ring(w,m,3,true);else ring(w,floor(b.position()),skill==PrimordialMorSkill.TAIL?11:8,true);}
@@ -51,7 +51,7 @@ final class PrimordialMorCombat {
             case SPLIT->{if(age>=35&&age<=115){for(int i=0;i<6;i++){Vec3 f=fragment(b,i,age);if(age%5==0)dot(w,f,false);if(age==55+i*9)area(w,f,3.8,10,true,.15,true);}}}
             default->{}
         }
-        if(age>=skill.duration){b.finishMajor(skill);rest=skill.recovery;skill=PrimordialMorSkill.IDLE;age=0;b.setDeltaMovement(Vec3.ZERO);b.publish(skill,0);}
+        if(age>=skill.duration){b.finishMajor(skill);rest=skill.recovery;nextDefend=w.getGameTime()+40;skill=PrimordialMorSkill.IDLE;age=0;b.setDeltaMovement(Vec3.ZERO);b.publish(skill,0);}
     }
     static Vec3 fragment(PrimordialMor b,int i,int age){double spread=Math.sin(Math.PI*Math.clamp((age-25)/105D,0,1))*10,a=i*Math.PI/3+age*.012;return b.position().add(Math.cos(a)*spread,1.5+(i%2),Math.sin(a)*spread);}
 }
