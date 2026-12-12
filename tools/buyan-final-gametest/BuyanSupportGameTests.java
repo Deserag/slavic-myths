@@ -467,4 +467,48 @@ public final class BuyanSupportGameTests {
         p.discard();h.succeed();
     }
 
+    private static Object helmsmanCombat(net.minecraft.world.entity.LivingEntity boss)throws Exception{
+        var field=boss.getClass().getDeclaredField("combat");field.setAccessible(true);return field.get(boss);
+    }
+    private static void beginHelmsman(Object combat,net.minecraft.world.entity.LivingEntity target,String skill)throws Exception{
+        var kind=Class.forName("org.slavicmyths.marine.cursedship.boss.HelmsmanSkill");
+        @SuppressWarnings({"rawtypes","unchecked"}) var value=Enum.valueOf((Class)kind,skill);
+        var begin=combat.getClass().getDeclaredMethod("begin",kind,net.minecraft.world.entity.LivingEntity.class,org.slavicmyths.ships.FirstShipEntity.class);begin.setAccessible(true);begin.invoke(combat,value,target,null);
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void crownRejectsEntireDeadSeaCurseButNotOrdinaryVortex(GameTestHelper h)throws Exception{
+        var normal=player(h);var crowned=player(h);crowned.moveTo(normal.position().add(2,0,0));crown(crowned,true);
+        var boss=org.slavicmyths.marine.cursedship.boss.HelmsmenContent.NAVIGATOR.get().create(h.getLevel());boss.setNoAi(true);boss.moveTo(normal.position().add(0,0,8));h.getLevel().addFreshEntity(boss);
+        var combat=helmsmanCombat(boss);beginHelmsman(combat,normal,"DEAD_SEA");normal.moveTo(normal.position().add(1,0,0));
+        var age=combat.getClass().getDeclaredField("age");age.setAccessible(true);age.setInt(combat,30);
+        var execute=combat.getClass().getDeclaredMethod("execute",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.ships.FirstShipEntity.class,net.minecraft.world.entity.LivingEntity.class);execute.setAccessible(true);
+        float plainHp=normal.getHealth(),crownHp=crowned.getHealth();execute.invoke(combat,h.getLevel(),null,normal);
+        h.assertTrue(normal.getHealth()<plainHp&&normal.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Real Dead Sea curse baseline did not execute");
+        h.assertTrue(crowned.getHealth()==crownHp&&!crowned.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)&&crowned.getDeltaMovement().lengthSqr()==0,"Crown allowed curse damage, slow or pull");
+        beginHelmsman(combat,normal,"VORTEX");age.setInt(combat,30);execute.invoke(combat,h.getLevel(),null,normal);
+        h.assertTrue(crowned.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Crown incorrectly grants immunity to ordinary vortex");boss.discard();normal.discard();crowned.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void staffRejectsControlImmuneCreature(GameTestHelper h){
+        var p=player(h);p.setYRot(0);p.setXRot(0);
+        var type=net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","winter_owl"));
+        var target=(net.minecraft.world.entity.LivingEntity)type.create(h.getLevel());if(target instanceof net.minecraft.world.entity.Mob mob)mob.setNoAi(true);
+        target.moveTo(p.position().add(0,0,8));h.getLevel().addFreshEntity(target);
+        h.assertTrue(target.getType().is(org.slavicmyths.combat.CombatTargeting.CONTROL_IMMUNE),"Fixture creature missing actual control-immunity tag");float hp=target.getHealth();
+        packet(p,Action.RIGHT_CLICK);packet(p,Action.SHIFT_LEFT_CLICK);
+        h.assertTrue(!target.hasEffect(ModEffects.SEVEN_SEAS_PRISON)&&!target.hasEffect(ModEffects.SEVEN_SEAS_SLOW)&&target.getHealth()==hp,"Support staff controlled or damaged protected creature");target.discard();p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void susceptibleBossScriptContinuesDuringPrison(GameTestHelper h)throws Exception{
+        var p=player(h);p.setYRot(0);p.setXRot(0);
+        var boss=org.slavicmyths.marine.cursedship.boss.HelmsmenContent.NAVIGATOR.get().create(h.getLevel());boss.moveTo(p.position().add(0,0,8));boss.setTarget(p);h.getLevel().addFreshEntity(boss);
+        var combat=helmsmanCombat(boss);beginHelmsman(combat,p,"SOULS");packet(p,Action.RIGHT_CLICK);
+        h.assertTrue(boss.hasEffect(ModEffects.SEVEN_SEAS_PRISON),"Prison missed scripted susceptible boss");
+        var age=combat.getClass().getDeclaredField("age");age.setAccessible(true);var skill=combat.getClass().getDeclaredField("skill");skill.setAccessible(true);
+        h.runAfterDelay(3,()->{
+            try{h.assertTrue(age.getInt(combat)>=2&&skill.get(combat).toString().equals("SOULS")&&!boss.isNoAi(),"Prison froze or replaced boss script");}catch(IllegalAccessException e){throw new RuntimeException(e);}
+            boss.discard();p.discard();h.succeed();
+        });
+    }
+
 }

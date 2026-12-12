@@ -58,6 +58,16 @@ public final class WeaponHudCatalogOffline {
     private static List<Skill> legacy(String id, CompoundTag tag, long now, WeaponHudCatalog.Flags flags,
             ToLongFunction<String> frost, ToLongFunction<String> night) {
         var skills = new ArrayList<Skill>();
+        int endSlots=switch(id){
+            case "end_kladenets","end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"->3;
+            case "end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"->4;
+            default->0;
+        };
+        if(endSlots>0){
+            String[] labels={"L","R","S+L","S+R"};
+            for(int index=endSlots==3?1:0;index<4;index++)skills.add(new Skill(id+"_skill_"+index,labels[index],tag.getLong("EndWeapon_"+id+"_"+index)-now));
+            return skills;
+        }
         String[] relic = switch(id) {
             case "captain_sabre" -> new String[]{"parry","boarding","last_order"};
             case "dead_crew_hook" -> new String[]{"chain","chain_sweep","grapple"};

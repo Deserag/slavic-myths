@@ -4,7 +4,7 @@ import hashlib,json,re,sys,zipfile
 from PIL import Image
 R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';A=RES/'assets/slavicmyths'
 PROCESSED=R/'build/resources/main'; EFFECTIVE=PROCESSED/'assets/slavicmyths'
-GENERATORS=('badlandsRewardResources','sand-king-resources','hala-resources','indrik-resources','lamya-resources','lost-oasis-resources')
+GENERATORS=('badlandsRewardResources','sand-king-resources','hala-resources','indrik-resources','lamya-resources','lost-oasis-resources','sirin-guard-resources')
 WOOD_FAMILIES=('ice_pine','frost_willow','date_palm','tamarisk','baobab','marula')
 WOOD_SUFFIXES=('log','wood','stripped_log','stripped_wood','planks','leaves','sapling','stairs','slab','fence','fence_gate','door','trapdoor','pressure_plate','button','sign','wall_sign','hanging_sign','wall_hanging_sign')
 SAVANNA_PLANTS=('wild_aloe','red_grass','elephant_grass','thorn_bush','kiwano','wild_sorghum')
@@ -34,6 +34,10 @@ def verify_transformed_source(rel,source,output,generated):
         for family in ('hala','indrik','lamya') if filename!='sounds.json' else ('lamya',):
             fragment=R/'tools'/family/filename
             if fragment.is_file(): allowed.update(read_json(fragment))
+        sirin_fragment=(R/'build/generated/sirin-guard-resources/sirin_sound_fragment.json'
+            if filename=='sounds.json' else RES/'assets/slavicmyths_sirin/lang'/filename)
+        assert sirin_fragment.is_file(),('missing declared Sirin merge fragment',str(sirin_fragment))
+        allowed.update(read_json(sirin_fragment))
         winter_keys=set()
         if filename!='sounds.json':
             winter_keys={f'block.slavicmyths.{f}_{suffix}' for f in WOOD_FAMILIES for suffix in WOOD_SUFFIXES}
