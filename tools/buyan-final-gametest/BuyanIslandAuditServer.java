@@ -41,6 +41,7 @@ public final class BuyanIslandAuditServer {
     private static ServerPlayer player;
     private static final List<ServerPlayer> clients=new ArrayList<>(),travelers=new ArrayList<>();
     private static boolean done;
+    private static volatile String checkpoint="startup";
     private static boolean enabled(){return Boolean.getBoolean("buyan.islandAudit")||Boolean.getBoolean("buyan.islandReload");}
     @SubscribeEvent public static void pre(ServerTickEvent.Pre e){if(enabled())tickStart=System.nanoTime();}
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
@@ -80,6 +81,14 @@ public final class BuyanIslandAuditServer {
                 var princes=world.getEntitiesOfClass(Villager.class,new AABB(cx-400,-64,cz-400,cx+400,320,cz+400),v->"knyaz".equals(v.getData(VillageRoles.BUYAN_ROLE)));
                 if(princes.isEmpty()){if(++wait>2000)throw new AssertionError("Generated city did not produce its real prince");return;}
                 need(princes.size()==1,"exactly one genuine generated prince");
+                Thread watchdog=new Thread(()->{
+                    try{Thread.sleep(180_000);}catch(InterruptedException ignored){return;}
+                    if(done||stage!=2)return;
+                    StringBuilder dump=new StringBuilder("Isolated Buyan audit stalled at "+checkpoint+"\n");
+                    Thread.getAllStackTraces().forEach((thread,stack)->{dump.append("\n").append(thread.getName()).append(" ").append(thread.getState()).append("\n");for(var frame:stack)dump.append("  ").append(frame).append("\n");});
+                    try{Files.writeString(Path.of("island-thread-dump.txt"),dump);}catch(Exception ignored){}
+                    System.err.println(dump);System.exit(2);
+                },"Buyan isolated scenario watchdog");watchdog.setDaemon(true);watchdog.start();
                 audit(world,princes.getFirst(),BuyanState.get(world).completedSites().getFirst());
                 stage=3;wait=0;
             }else if(stage==3){
@@ -165,7 +174,8 @@ public final class BuyanIslandAuditServer {
         long stoneReady=world.getGameTime()+600;
         need(p.getMainHandItem().getItem().use(world,p,InteractionHand.MAIN_HAND).getResult().consumesAction(),"claimant uses actual earned return stone before death");
         need(org.slavicmyths.rpg.PathData.data(p).getLong("BuyanReturnStoneReady")==stoneReady,"actual stone starts exactly 600 ticks cooldown");
-        p.hasChangedDimension();p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);need(!p.isAlive(),"quest claimant dies through native damage");
+        checkpoint="native claimant death";p.hasChangedDimension();p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);need(!p.isAlive(),"quest claimant dies through native damage");
+        checkpoint="PlayerList.respawn";
         var respawned=p.server.getPlayerList().respawn(p,false,net.minecraft.world.entity.Entity.RemovalReason.KILLED);keep.set(previous,p.server);player=respawned;clients.add(respawned);
         need(respawned.getUUID().equals(p.getUUID())&&BuyanGateTravel.claimed(respawned),"actual PlayerList respawn preserves personal quest completion");
         need(org.slavicmyths.rpg.PathData.data(respawned).getLong("BuyanReturnStoneReady")==stoneReady,"actual earned stone deadline survives PlayerList respawn");
@@ -175,6 +185,7 @@ public final class BuyanIslandAuditServer {
         for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(respawned,item)==1,"actual respawn does not duplicate reward "+item);
         var dimensions=java.util.List.of(net.minecraft.world.level.Level.OVERWORLD,net.minecraft.world.level.Level.NETHER,net.minecraft.world.level.Level.END);
         for(int i=0;i<dimensions.size();i++){
+            checkpoint="traveler "+i+" dimension "+dimensions.get(i).location();
             var traveler=player(world,new Vec3(site.x()+1000,100,site.z()+1000),"BuyanTripQA"+i);var source=p.server.getLevel(dimensions.get(i));
             need(source!=null,"native travel source dimension exists "+dimensions.get(i).location());traveler.teleportTo(source,site.x()+1000,100,site.z()+1000,java.util.Set.of(),0,0);
             traveler.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));

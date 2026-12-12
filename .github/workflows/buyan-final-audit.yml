@@ -84,6 +84,7 @@ jobs:
             build/buyan-final-audit/island-*/server/island-*-result.json
             build/buyan-final-audit/island-*/server/logs/
             build/buyan-final-audit/island-*/server/crash-reports/
+            build/buyan-final-audit/island-*/server/island-thread-dump.txt
           if-no-files-found: warn
           retention-days: 14
 
