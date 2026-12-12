@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
       - uses: gradle/actions/setup-gradle@v4
       - name: Static Buyan resource verification
         run: python tools/verify_buyan_final.py

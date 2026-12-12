@@ -1,6 +1,6 @@
 // Opt-in QA only. No desktop/client automation and no user worlds.
-gradle.projectsEvaluated {
-    def p = gradle.rootProject
+gradle.beforeProject { p ->
+    p.plugins.withId('net.neoforged.moddev') {
     def output = p.file("build/buyan-final-audit/game-${new Date().format('yyyyMMdd-HHmmss')}")
     p.sourceSets {
         buyanFinalOffline {
@@ -33,7 +33,7 @@ gradle.projectsEvaluated {
     p.sourceSets.buyanFinalQa.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
     p.sourceSets.buyanFinalQa.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
     p.tasks.named('compileBuyanFinalQaJava') { dependsOn 'classes' }
-    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.buyanFinalQa)
+    p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.buyanFinalQa)
     p.neoForge.runs {
         buyanFinalQa {
             type = 'gameTestServer'
@@ -50,4 +50,5 @@ gradle.projectsEvaluated {
             new File(directory, 'eula.txt').text = 'eula=true\n'
         }
     }
+}
 }
