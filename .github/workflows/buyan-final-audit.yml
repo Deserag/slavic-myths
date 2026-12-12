@@ -109,6 +109,8 @@ jobs:
           chmod +x gradlew
           xvfb-run -a -s '-screen 0 1600x1000x24' ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanVisualQa --console=plain
           python -c "import glob; p=glob.glob('build/buyan-final-audit/visual-*/screenshots/buyan-*.png'); print(p); assert len(p)==7,p"
+      - name: Verify actual client disconnect and world reopen
+        run: python -c "import glob,json; p=glob.glob('build/buyan-final-audit/visual-*/visual-lifecycle-result.json'); assert len(p)==1,p; r=json.load(open(p[0])); print(r); assert r['passed'],r"
       - name: Export native frame review sheet
         run: python tools/buyan-final-offline/export_visual_evidence.py
       - uses: actions/upload-artifact@v4
@@ -120,5 +122,6 @@ jobs:
             build/buyan-final-audit/visual-*/logs/
             build/buyan-final-audit/visual-*/crash-reports/
             build/buyan-final-audit/visual-*/visual-audit-completed.txt
+            build/buyan-final-audit/visual-*/visual-lifecycle-result.json
           if-no-files-found: warn
           retention-days: 14

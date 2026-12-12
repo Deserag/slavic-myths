@@ -35,7 +35,12 @@ import top.theillusivec4.curios.api.CuriosApi;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class BuyanVisualAuditClient {
     private static boolean opened,configured;
-    private static int ticks;
+    private static int ticks,reopenStage,reopenTicks;
+    private static String worldName;
+    private static volatile boolean snapshotReady;
+    private static float savedHealth,savedMaximum,reopenedHealth;
+    private static long reopenedAuraEnd;
+    private static final java.util.Map<String,Long> deadlines=new java.util.LinkedHashMap<>();
     private static volatile String capture;
     private static long started=System.nanoTime();
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
@@ -47,10 +52,12 @@ public final class BuyanVisualAuditClient {
             mc.options.guiScale().set(3);
             var rules=new GameRules();rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             var settings=new LevelSettings("Buyan visual QA",GameType.SURVIVAL,false,Difficulty.NORMAL,false,rules,WorldDataConfiguration.DEFAULT);
-            mc.createWorldOpenFlows().createFreshLevel("buyan-visual-"+UUID.randomUUID(),settings,new WorldOptions(0,false,false),
+            worldName="buyan-visual-"+UUID.randomUUID();
+            mc.createWorldOpenFlows().createFreshLevel(worldName,settings,new WorldOptions(0,false,false),
                 registry->registry.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),mc.screen);
             return;
         }
+        if(reopenStage>0){reopen(mc);return;}
         if(mc.player==null||mc.level==null||mc.getSingleplayerServer()==null)return;
         if(!configured){
             configured=true;var id=mc.player.getUUID();
@@ -80,9 +87,46 @@ public final class BuyanVisualAuditClient {
         if(ticks==320){mc.gui.getChat().clearMessages(true);mc.setScreen(inventory(mc,ticks==80));}
         if(ticks==340)capture="buyan-07-inventory-equipped-crown.png";
         if(ticks==420){
-            try{Files.writeString(mc.gameDirectory.toPath().resolve("visual-audit-completed.txt"),"Native client rendered seven scenes; images require visual review.\n");}catch(Exception e){throw new RuntimeException(e);}
-            mc.stop();
+            reopenStage=1;var id=mc.player.getUUID();
+            mc.getSingleplayerServer().execute(()->{
+                var p=mc.getSingleplayerServer().getPlayerList().getPlayer(id);savedHealth=p.getHealth();savedMaximum=p.getMaxHealth();
+                for(String ledger:java.util.List.of(org.slavicmyths.combat.IndependentWeaponCooldowns.HEALING_STAFF,"seven_seas_control"))for(boolean alternate:new boolean[]{false,true}){
+                    String key=org.slavicmyths.combat.IndependentWeaponCooldowns.key(ledger,alternate);deadlines.put(key,org.slavicmyths.rpg.PathData.data(p).getLong(key));
+                }
+                snapshotReady=true;
+            });
         }
+    }
+    private static void reopen(Minecraft mc){
+        if(reopenStage==1&&snapshotReady){mc.disconnect(new TitleScreen());reopenStage=2;return;}
+        if(reopenStage==2&&mc.screen instanceof TitleScreen){reopenStage=3;reopenTicks=0;mc.createWorldOpenFlows().openWorld(worldName,()->finish(mc,"Native world reopen cancelled"));return;}
+        if(mc.player==null||mc.level==null||mc.getSingleplayerServer()==null)return;
+        if(reopenStage==3&&++reopenTicks==40){
+            reopenStage=30;var id=mc.player.getUUID();
+            mc.getSingleplayerServer().execute(()->{
+                try{
+                    var p=mc.getSingleplayerServer().getPlayerList().getPlayer(id);
+                    if(Math.abs(p.getMaxHealth()-savedMaximum)>.001||p.getHealth()+.001<savedHealth)throw new AssertionError("Reconnect lost crown maximum or saved health");
+                    for(var e:deadlines.entrySet())if(org.slavicmyths.rpg.PathData.data(p).getLong(e.getKey())!=e.getValue())throw new AssertionError("Reconnect changed cooldown "+e.getKey());
+                    reopenedHealth=p.getHealth();reopenedAuraEnd=org.slavicmyths.rpg.PathData.data(p).getLong("SevenSeasAuraEnd");mc.execute(()->{action(mc,Action.SHIFT_RIGHT_CLICK);reopenStage=4;reopenTicks=0;});
+                }catch(Throwable failure){mc.execute(()->finish(mc,failure.toString()));}
+            });
+        }else if(reopenStage==4&&++reopenTicks==10){
+            reopenStage=40;var id=mc.player.getUUID();mc.getSingleplayerServer().execute(()->{
+                var p=mc.getSingleplayerServer().getPlayerList().getPlayer(id);
+                String key=org.slavicmyths.combat.IndependentWeaponCooldowns.key(org.slavicmyths.combat.IndependentWeaponCooldowns.HEALING_STAFF,true);
+                var data=org.slavicmyths.rpg.PathData.data(p);String error=data.getLong("SevenSeasAuraEnd")<=reopenedAuraEnd&&data.getLong(key)==deadlines.get(key)?null:"Actual client packet bypassed aura cooldown after reconnect";
+                mc.execute(()->finish(mc,error));
+            });
+        }
+    }
+    private static void finish(Minecraft mc,String failure){
+        try{
+            var result=new com.google.gson.JsonObject();result.addProperty("passed",failure==null);result.addProperty("failure",failure);result.addProperty("savedHealth",savedHealth);result.addProperty("reopenedHealth",reopenedHealth);result.addProperty("maximumHealth",savedMaximum);result.addProperty("preservedCooldowns",deadlines.size());
+            Files.writeString(mc.gameDirectory.toPath().resolve("visual-lifecycle-result.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(result));
+            Files.writeString(mc.gameDirectory.toPath().resolve("visual-audit-completed.txt"),"Native frames and real integrated client disconnect/world reopen completed.\n");
+        }catch(Exception e){throw new RuntimeException(e);}
+        mc.stop();
     }
     private static InventoryScreen inventory(Minecraft mc,boolean crown){
         return new InventoryScreen(mc.player){
