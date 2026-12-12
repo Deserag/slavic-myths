@@ -25,8 +25,8 @@ public final class MarineAnchorRenderer {
    var animation=iterator.next();var owner=mc.level.getEntity(animation.value.owner());double elapsed=mc.level.getGameTime()-animation.started;
    if(owner==null||elapsed>14){iterator.remove();continue;}
    Vec3 origin=owner.getEyePosition().add(0,-.45,0).add(owner.getLookAngle().cross(new Vec3(0,1,0)).normalize().scale(.35));double phase=elapsed<=7?elapsed/7:(14-elapsed)/7;Vec3 head=origin.lerp(animation.value.end(),Math.clamp(phase,0,1));
-   pose.pushPose();pose.translate(head.x-camera.x,head.y-camera.y,head.z-camera.z);pose.scale(.4F,-.4F,.4F);MODELS.render("anchor",pose,out,0xF000F0,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);pose.popPose();
-   Vec3 end=head.add(0,.5,0),delta=end.subtract(origin);int count=Math.min(100,(int)(delta.length()/.12));if(count<1)continue;
+   pose.pushPose();pose.translate(head.x-camera.x,head.y-camera.y,head.z-camera.z);MODELS.render("anchor",pose,out,0xF000F0,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);pose.popPose();
+   Vec3 end=head.add(0,5.75/16.0,0),delta=end.subtract(origin);int count=Math.min(100,(int)(delta.length()/.12));if(count<1)continue;
    var rotation=new org.joml.Quaternionf().rotationTo(new org.joml.Vector3f(0,1,0),new org.joml.Vector3f((float)delta.x,(float)delta.y,(float)delta.z).normalize());
    for(int i=0;i<=count;i++){Vec3 point=origin.lerp(end,i/(double)count);pose.pushPose();pose.translate(point.x-camera.x,point.y-camera.y,point.z-camera.z);pose.mulPose(rotation);if(i%2==1)pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90));LINK.render(pose,out.getBuffer(RenderType.entityCutoutNoCull(MarineWeaponModels.WHITE)),0xF000F0,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,0xff43545e);pose.popPose();}
   }
