@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WSD",
+    "GPG",
+    " OS"
+  ],
+  "key": {
+    "W": {
+      "item": "slavicmyths:end_whale_resonance"
+    },
+    "S": {
+      "item": "slavicmyths:end_star_core"
+    },
+    "D": {
+      "item": "slavicmyths:end_dream_page"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "O": {
+      "item": "slavicmyths:end_oblivion_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_sphere_choir",
+    "count": 1
+  }
+}
