@@ -10,7 +10,7 @@
     "teal": "minecraft:block/prismarine",
     "red": "minecraft:block/redstone_block",
     "light": "minecraft:block/sea_lantern",
-    "paper": "minecraft:block/smooth_sandstone",
+    "paper": "minecraft:block/sandstone_top",
     "black": "minecraft:block/black_concrete",
     "particle": "minecraft:block/amethyst_block"
   },

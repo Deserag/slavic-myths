@@ -5,7 +5,7 @@
     "armor": "minecraft:block/oxidized_copper",
     "belly": "minecraft:block/calcite",
     "lip": "minecraft:block/red_nether_bricks",
-    "fang": "minecraft:block/bone_block",
+    "fang": "minecraft:block/bone_block_side",
     "eye": "minecraft:block/gold_block",
     "fin": "minecraft:block/prismarine"
   },

@@ -4,10 +4,10 @@
     "back": "minecraft:block/moss_block",
     "skin": "minecraft:block/green_terracotta",
     "flank": "minecraft:block/mossy_cobblestone",
-    "belly": "minecraft:block/smooth_sandstone",
+    "belly": "minecraft:block/sandstone_top",
     "jaw": "minecraft:block/mud_bricks",
     "gum": "minecraft:block/red_terracotta",
-    "tooth": "minecraft:block/bone_block",
+    "tooth": "minecraft:block/bone_block_side",
     "iris": "minecraft:block/gold_block",
     "eye": "minecraft:block/black_concrete"
   },

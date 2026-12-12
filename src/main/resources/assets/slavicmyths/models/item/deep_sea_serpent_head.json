@@ -2,7 +2,7 @@
   "textures": {
     "skin": "minecraft:block/dark_prismarine",
     "lip": "minecraft:block/oxidized_copper",
-    "teeth": "minecraft:block/bone_block",
+    "teeth": "minecraft:block/bone_block_side",
     "eye": "minecraft:block/gold_block"
   },
   "elements": [

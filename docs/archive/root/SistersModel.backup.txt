@@ -45,7 +45,7 @@ public class SistersModel extends EntityModel<SisterBoss> {
         p.addOrReplaceChild("box_" + java.util.UUID.randomUUID().toString().substring(0, 8), 
             CubeListBuilder.create().texOffs(u, v).addBox(x, y, z, w, h, d), PartPose.ZERO);
     }
-<<<<<<< HEAD
+[Archived source fragment: HEAD]
 
     private static PartDefinition part(PartDefinition p, String name, float x, float y, float z) {
         return p.addOrReplaceChild(name, CubeListBuilder.create(), PartPose.offset(x, y, z));
@@ -62,7 +62,7 @@ public class SistersModel extends EntityModel<SisterBoss> {
             buildTryaseya(root, head);
         } else {
             buildGneteya(root, head);
-=======
+[Archived alternate source fragment]
     private static void buildTryaseya(PartDefinition rig) {
         PartDefinition body=rig.addOrReplaceChild("body",CubeListBuilder.create()
                 .texOffs(16,0).addBox(-4,4,-3.5F,8,9,7)
@@ -207,7 +207,7 @@ public class SistersModel extends EntityModel<SisterBoss> {
             case SisterBoss.FEVER,SisterBoss.FLASH,SisterBoss.SPIRITS,SisterBoss.ZONE -> {rightArm.xRot=-.8F*wind;leftArm.xRot=-.3F*wind;}
             case SisterBoss.EVADE -> {body.yRot=.45F*Mth.sin(wind*Mth.PI);}
             default -> {}
->>>>>>> e61c9af700994cb8db79b73d5dc5f25fc0459eee
+[End of archived alternatives: e61c9af700994cb8db79b73d5dc5f25fc0459eee]
         }
 
         return LayerDefinition.create(mesh, ATLAS, ATLAS);
