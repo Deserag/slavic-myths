@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:perunite_chest"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:alatyr_chest",
+    "count": 1
+  }
+}

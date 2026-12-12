@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:iron_bound_chest"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:perunite_chest",
+    "count": 1
+  }
+}

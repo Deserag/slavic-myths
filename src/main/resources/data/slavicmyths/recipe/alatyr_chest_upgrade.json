@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    },
+    {
+      "item": "slavicmyths:alatyr_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:alatyr_chest_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    },
+    {
+      "item": "slavicmyths:perunite"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:perunite_chest_upgrade",
+    "count": 1
+  }
+}

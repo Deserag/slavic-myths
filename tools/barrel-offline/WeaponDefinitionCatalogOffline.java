@@ -3,13 +3,14 @@ import java.util.Set;
 
 /** Locks down the old full weapon membership predicate, independently of client classes. */
 public final class WeaponDefinitionCatalogOffline {
+    private static final Set<String> END_IDS=Set.of("end_kladenets","end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing","end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings");
     private static final Set<String> LEGACY_IDS = Set.of("ice_captain_axes","snow_wanderer_hammers","ice_queen_spear_staff","absolute_silence_sword","silence_blades","northern_beast_claws","ice_sword","ice_axe","ice_mace","ice_halberd","ice_scythe","winter_hunt_bow","ice_crossbow","gneteya_great_hammer","abyss_staff","ancient_carolingian_sword","ancient_chekan","ancient_spear","ashen_greatsword","ataman_flail","battle_axe","berdysh","bone_arrow","bone_knife","butchering_knife","carved_staff","chekan","chud_multitool_axe","club","diamond_flail","diamond_spear","diamond_sulitsa","diamond_throwing_knife","empowered_infernal_bow","finist_bow","flail","gift_ilya_shield","gold_flail","gold_spear","gold_sulitsa","gold_throwing_knife","heavy_bow","infernal_bow","iron_spear","iron_sulitsa","iron_throwing_knife","karachun_scythe","likho_staff","lomeya_hammer","lomeya_hammer_offhand","mace","morovoy_staff","morozko_staff","mytar_shackled_sickle","mytar_sickle","navya_ostroga","netherite_flail","netherite_spear","netherite_sulitsa","netherite_throwing_knife","neveya_scythe","nightingale_dagger","nine_mor_axe","nine_mor_shield","nine_mor_spear","noon_sickle","perunite_axe","perunite_flail","perunite_mace","perunite_shield","perunite_spear","perunite_sulitsa","perunite_sword","perunite_throwing_knife","pharaohka_trident","poloz_whip","pool_spear","restored_carolingian_sword","restored_spear","retainer_shield","ritual_knife","serpent_crossbow","shadow_throwing_knife","short_bow","silver_dagger","silver_flail","silver_mace","silver_spear","silver_sulitsa","silver_sword","silver_throwing_knife","spear","stone_flail","stone_mace","stone_sulitsa","stone_throwing_knife","storm_anchor","storm_harpoon","storm_staff","three_breath_crossbow","thunder_axe","thunder_spear","trophy_kalin_sabre","tugarin_sword","veles_staff","victor_spear","volcanic_heart_flail","ward_shield","wooden_mace","zhara_axe","zhara_flail","zhara_spear","zhara_sulitsa","zhara_sword","zhara_throwing_knife","zhelva_shield");
-    private static boolean legacy(String id) { return "weapons".equals(java.util.Optional.ofNullable(org.slavicmyths.registry.CreativeCatalog.entry(id)).map(org.slavicmyths.registry.CreativeCatalog.Entry::tab).orElse("")) || LEGACY_IDS.contains(id) || java.util.Arrays.stream(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.values()).anyMatch(k -> k.id.equals(id)) || java.util.Arrays.stream(org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec.values()).anyMatch(k -> k.id.equals(id)) || id.equals("steppe_veles_staff") || (org.slavicmyths.content.weapons.desert.DesertWeaponSpec.byId(id)!=null) || id.equals("ice_healing_staff") || id.equals("fire_healing_staff"); }
+    private static boolean legacy(String id) { return "weapons".equals(java.util.Optional.ofNullable(org.slavicmyths.registry.CreativeCatalog.entry(id)).map(org.slavicmyths.registry.CreativeCatalog.Entry::tab).orElse("")) || END_IDS.contains(id) || LEGACY_IDS.contains(id) || java.util.Arrays.stream(org.slavicmyths.content.weapons.badlands.BadlandsWeaponSpec.values()).anyMatch(k -> k.id.equals(id)) || java.util.Arrays.stream(org.slavicmyths.content.weapons.steppe.SteppeWeaponSpec.values()).anyMatch(k -> k.id.equals(id)) || id.equals("steppe_veles_staff") || (org.slavicmyths.content.weapons.desert.DesertWeaponSpec.byId(id)!=null) || id.equals("ice_healing_staff") || id.equals("fire_healing_staff"); }
     public static void main(String[] args) {
         for(String id:WeaponHudCatalog.ids())if(!WeaponDefinitionCatalog.contains(id))throw new AssertionError("Orphan weapon HUD definition: "+id);
         var candidates=new java.util.TreeSet<String>();
         candidates.addAll(org.slavicmyths.registry.CreativeCatalog.entries().keySet());
-        candidates.addAll(LEGACY_IDS);candidates.addAll(WeaponDefinitionCatalog.ids());
+        candidates.addAll(END_IDS);candidates.addAll(LEGACY_IDS);candidates.addAll(WeaponDefinitionCatalog.ids());
         for(int i=0;i<1000;i++)candidates.add("unknown_weapon_"+i);
         long checks=0;
         for(String id:candidates) {
@@ -69,7 +70,12 @@ public final class WeaponDefinitionCatalogOffline {
                 ||WeaponDefinitionCatalog.find(shortBow.id()).definition()!=shortBow
                 ||WeaponDefinitionCatalog.find(heavyBow.id()).definition()!=heavyBow)throw new AssertionError("Field bow profiles");
         checks++;
-        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=172)
+        for(String id:END_IDS){
+            var entry=WeaponDefinitionCatalog.find(id);
+            if(entry==null||entry.definition()==null||!entry.family().name().equals("END")||entry.definition().rarity()!=org.slavicmyths.combat.definitions.WeaponDefinition.Rarity.EPIC)throw new AssertionError("Integrated End definition ownership: "+id);
+            checks++;
+        }
+        if(baseIds.size()!=21||WeaponDefinitionCatalog.entries().values().stream().filter(e->e.definition()!=null).count()!=172+END_IDS.size())
             throw new AssertionError("Typed definition coverage");
         checks++;
         System.out.println("Weapon definition catalog PASS: "+WeaponDefinitionCatalog.ids().size()+" declared IDs, "+checks+" membership and metadata assertions");

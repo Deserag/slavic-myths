@@ -1,0 +1,133 @@
+name: Buyan final quest audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/slavicmyths/buyan/**'
+      - 'src/main/java/org/slavicmyths/content/accessories/marine/**'
+      - 'src/main/java/org/slavicmyths/content/weapons/marine/**'
+      - 'tools/buyan-final-*/**'
+      - 'tools/buyan-final-gametest.gradle'
+      - 'tools/verify_buyan_final.py'
+      - '.github/workflows/buyan-final-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Static Buyan resource verification
+        run: python tools/verify_buyan_final.py
+      - name: Production build
+        id: production
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle clean build --console=plain
+      - name: Focused existing regression suites
+        run: ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle verifyBuyanFinalOffline --console=plain
+      - name: Isolated headless GameTests
+        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
+        run: ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanFinalQa --console=plain
+      - name: Preserve logs and production JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buyan-final-audit
+          path: |
+            build/buyan-final-audit/
+            build/reports/
+            build/libs/slavicmyths-*.jar
+          if-no-files-found: warn
+          retention-days: 14
+
+  island:
+    if: contains(github.event.head_commit.message, '[island-audit]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Generate approved ocean preset and audit genuine prince
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle -PbuyanIslandPreset -PbuyanIslandDirectory=build/buyan-final-audit/island-full/server runBuyanIslandQa --console=plain
+          python -c "import glob,json; p=glob.glob('build/buyan-final-audit/island-*/server/island-audit-result.json'); assert len(p)==1,p; r=json.load(open(p[0])); print(json.dumps(r,ensure_ascii=False,indent=2)); assert r['passed'],r"
+      - name: Restart same isolated world and verify saved progress
+        run: |
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle -PbuyanIslandDirectory=build/buyan-final-audit/island-full/server runBuyanIslandReloadQa --console=plain
+          python -c "import json; r=json.load(open('build/buyan-final-audit/island-full/server/island-reload-result.json')); print(json.dumps(r,indent=2)); assert r['passed'],r"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buyan-island-audit
+          path: |
+            build/buyan-final-audit/island-*/server/island-*-result.json
+            build/buyan-final-audit/island-*/server/logs/
+            build/buyan-final-audit/island-*/server/crash-reports/
+            build/buyan-final-audit/island-*/server/island-thread-dump.txt
+          if-no-files-found: warn
+          retention-days: 14
+
+  visual:
+    if: contains(github.event.head_commit.message, '[visual-audit]') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    env:
+      LIBGL_ALWAYS_SOFTWARE: 'true'
+      ALSOFT_DRIVERS: 'null'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Native client screenshots without desktop input
+        run: |
+          chmod +x gradlew
+          xvfb-run -a -s '-screen 0 1600x1000x24' ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle -PbuyanVisualDirectory=build/buyan-final-audit/visual-full -PbuyanVisualSeparateJvm runBuyanVisualQa --console=plain
+          python -c "import glob; p=glob.glob('build/buyan-final-audit/visual-*/screenshots/buyan-*.png'); print(p); assert len(p)==7,p"
+          cp build/buyan-final-audit/visual-full/logs/latest.log build/buyan-final-audit/visual-full/logs/first-client.log
+      - name: Reconnect a second native client JVM to the same saved world
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle -PbuyanVisualDirectory=build/buyan-final-audit/visual-full runBuyanVisualReloadQa --console=plain
+      - name: Verify actual client disconnect and world reopen
+        run: python -c "import glob,json; p=glob.glob('build/buyan-final-audit/visual-*/visual-lifecycle-result.json'); assert len(p)==1,p; r=json.load(open(p[0])); print(r); assert r['passed'],r"
+      - name: Export native frame review sheet
+        run: python tools/buyan-final-offline/export_visual_evidence.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buyan-native-client-frames
+          path: |
+            build/buyan-final-audit/visual-*/screenshots/
+            build/buyan-final-audit/visual-*/logs/
+            build/buyan-final-audit/visual-*/crash-reports/
+            build/buyan-final-audit/visual-*/visual-audit-completed.txt
+            build/buyan-final-audit/visual-*/visual-lifecycle-result.json
+            build/buyan-final-audit/visual-*/visual-checkpoint.json
+          if-no-files-found: warn
+          retention-days: 14

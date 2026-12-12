@@ -58,6 +58,32 @@ public final class WeaponHudCatalogOffline {
     private static List<Skill> legacy(String id, CompoundTag tag, long now, WeaponHudCatalog.Flags flags,
             ToLongFunction<String> frost, ToLongFunction<String> night) {
         var skills = new ArrayList<Skill>();
+        int endSlots=switch(id){
+            case "end_kladenets","end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"->3;
+            case "end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"->4;
+            default->0;
+        };
+        if(endSlots>0){
+            String[] labels={"L","R","S+L","S+R"};
+            for(int index=endSlots==3?1:0;index<4;index++)skills.add(new Skill(id+"_skill_"+index,labels[index],tag.getLong("EndWeapon_"+id+"_"+index)-now));
+            return skills;
+        }
+        String[] relic = switch(id) {
+            case "captain_sabre" -> new String[]{"parry","boarding","last_order"};
+            case "dead_crew_hook" -> new String[]{"chain","chain_sweep","grapple"};
+            case "lost_soul_harpoon" -> new String[]{"harpoon_throw","harpoon_volley","harpoon_vortex"};
+            case "lost_soul_lantern" -> new String[]{"soul_shot","soul_volley","soul_step","lament"};
+            case "fallen_oath" -> new String[]{"cross_cut","spectral_dash","dead_sea_oath"};
+            case "mor_abyss_hand" -> new String[]{"tentacle_grab","tentacle_eruption","abyss_heart"};
+            case "sunken_scepter" -> new String[]{"mor_bolt","abyss_beam","mor_summon","mor_storm"};
+            case "depth_devourer" -> new String[]{"floor_wave","depth_execution","abyss_uprising"};
+            default -> null;
+        };
+        if(relic!=null) {
+            String[] labels=relic.length==4?new String[]{"L","R","S+L","S+R"}:new String[]{"R","S+L","S+R"};
+            for(int i=0;i<relic.length;i++)skills.add(new Skill("sea_relic_"+relic[i],labels[i],tag.getLong("SeaRelic_"+relic[i])-now));
+            return skills;
+        }
         for(var badlands:BadlandsLegacy.values())if(badlands.id.equals(id)) {
             for(int i=0;i<badlands.skills.length;i++)skills.add(new Skill(badlands.icon(i),badlands.keyLabel(i),
                     badlands==BadlandsLegacy.BOW||badlands==BadlandsLegacy.CROSSBOW?VANILLA:tag.getLong(badlands.key(i))-now));
@@ -87,7 +113,10 @@ public final class WeaponHudCatalogOffline {
             return skills;
         }
 switch(id) {
-            case "steppe_veles_staff" -> skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
+            case "steppe_veles_staff" -> {
+                skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
+                skills.add(new Skill("veles_staff_steppe_guardians","S+L",VANILLA));
+            }
 
             case "scorpion_double_sting" -> {
                 skills.add(new Skill("scorpion_double_strike","R",tag.getLong(org.slavicmyths.content.weapons.desert.DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))-now));

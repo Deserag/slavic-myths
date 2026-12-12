@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    {
+      "item": "minecraft:obsidian"
+    },
+    {
+      "item": "minecraft:obsidian"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:celestial_chest_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,37 @@
+// Optional init script. Test code and worlds stay outside production outputs.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def stamp = new Date().format('yyyyMMdd-HHmmss')
+    def output = p.file("build/world-load-qa/gradle-${stamp}")
+    def head = p.providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
+    p.sourceSets {
+        worldLoadQa {
+            java.srcDir 'tools/world-load-qa'
+            resources.srcDir 'tools/world-load-qa-resources'
+        }
+    }
+    p.sourceSets.worldLoadQa.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.worldLoadQa.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    p.tasks.named('compileWorldLoadQaJava') { dependsOn 'classes' }
+    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.worldLoadQa)
+    p.neoForge.runs {
+        worldLoadQa {
+            type = 'gameTestServer'
+            gameDirectory = new File(output, 'server')
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_loadqa'
+            systemProperty 'slavicmyths.loadqa.output', output.absolutePath
+            systemProperty 'slavicmyths.loadqa.head', head
+            jvmArgument '-Xms512M'
+            jvmArgument '-Xmx2G'
+        }
+    }
+    p.tasks.matching { it.name == 'runWorldLoadQa' }.configureEach {
+        doFirst {
+            def server = new File(output, 'server')
+            server.mkdirs()
+            new File(server, 'eula.txt').text = 'eula=true\n'
+            new File(output, 'head.txt').text = head + '\n'
+        }
+    }
+}

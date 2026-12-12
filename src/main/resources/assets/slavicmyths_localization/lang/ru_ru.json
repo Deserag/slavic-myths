@@ -478,5 +478,13 @@
   "znakharstvo.slavicmyths.coating.limits.dynamic": "%s попаданий или %s мин.",
   "znakharstvo.slavicmyths.coating.tooltip": "%s: %s ударов, %s сек.",
   "znakharstvo.slavicmyths.staff.charges": "Заряды: %s/%s",
-  "znakharstvo.slavicmyths.staff.use": "ПКМ: применить. Заряд в другой руке: заправить."
+  "znakharstvo.slavicmyths.staff.use": "ПКМ: применить. Заряд в другой руке: заправить.",
+  "buyan.city.site_occupied": "Площадка будущего города Буяна занята существующей постройкой. Выберите другое место.",
+  "subtitles.slavicmyths.tryaseya_hurt": "Трясея ранена",
+  "subtitles.slavicmyths.tryaseya_impact": "Удар Трясеи",
+  "subtitles.slavicmyths.tryaseya_enrage": "Трясея впадает в ярость",
+  "subtitles.slavicmyths.tryaseya_death": "Трясея погибает",
+  "subtitles.slavicmyths.tryaseya_ambient": "Трясея издаёт звук",
+  "subtitles.slavicmyths.tryaseya_cast": "Трясея творит заклинание",
+  "subtitles.block.glass.break": "Стекло разбивается"
 }

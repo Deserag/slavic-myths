@@ -4,7 +4,7 @@ import hashlib,json,re,sys,zipfile
 from PIL import Image
 R=Path(__file__).resolve().parents[1];RES=R/'src/main/resources';A=RES/'assets/slavicmyths'
 PROCESSED=R/'build/resources/main'; EFFECTIVE=PROCESSED/'assets/slavicmyths'
-GENERATORS=('badlandsRewardResources','sand-king-resources','hala-resources','indrik-resources','lamya-resources','lost-oasis-resources')
+GENERATORS=('badlandsRewardResources','sand-king-resources','hala-resources','indrik-resources','lamya-resources','lost-oasis-resources','sirin-guard-resources')
 WOOD_FAMILIES=('ice_pine','frost_willow','date_palm','tamarisk','baobab','marula')
 WOOD_SUFFIXES=('log','wood','stripped_log','stripped_wood','planks','leaves','sapling','stairs','slab','fence','fence_gate','door','trapdoor','pressure_plate','button','sign','wall_sign','hanging_sign','wall_hanging_sign')
 SAVANNA_PLANTS=('wild_aloe','red_grass','elephant_grass','thorn_bush','kiwano','wild_sorghum')
@@ -34,6 +34,10 @@ def verify_transformed_source(rel,source,output,generated):
         for family in ('hala','indrik','lamya') if filename!='sounds.json' else ('lamya',):
             fragment=R/'tools'/family/filename
             if fragment.is_file(): allowed.update(read_json(fragment))
+        sirin_fragment=(R/'build/generated/sirin-guard-resources/sirin_sound_fragment.json'
+            if filename=='sounds.json' else RES/'assets/slavicmyths_sirin/lang'/filename)
+        assert sirin_fragment.is_file(),('missing declared Sirin merge fragment',str(sirin_fragment))
+        allowed.update(read_json(sirin_fragment))
         winter_keys=set()
         if filename!='sounds.json':
             winter_keys={f'block.slavicmyths.{f}_{suffix}' for f in WOOD_FAMILIES for suffix in WOOD_SUFFIXES}
@@ -81,7 +85,13 @@ def main():
         folder=R/'build/generated'/name
         assert folder.is_dir(),('expected generator output missing',name)
         for path in folder.rglob('*'):
-            if path.is_file(): generated.setdefault(path.relative_to(folder).as_posix(),[]).append(path)
+            if path.is_file():
+                rel=path.relative_to(folder).as_posix()
+                if name=='sirin-guard-resources' and rel=='sirin_sound_fragment.json':
+                    # processResources consumes this exact merge input and explicitly excludes it.
+                    assert not (PROCESSED/rel).exists(),('merge fragment leaked into resources',rel)
+                    continue
+                generated.setdefault(rel,[]).append(path)
     transformed={}
     for p in RES.rglob('*.json'):json.loads(p.read_text(encoding='utf-8'));json_count+=1
     for p in A.rglob('*.png'):
@@ -113,18 +123,25 @@ def main():
                 for value in data:block_refs(value)
         block_refs(json.loads(p.read_text()))
     for language in ['ru_ru','en_us']:
-        lang=read_json(EFFECTIVE/'lang'/(language+'.json'))
+        lang={}
+        # Minecraft loads language keys from every resource namespace, including
+        # the shipped slavicmyths_localization and advancement language carriers.
+        for carrier in sorted((PROCESSED/'assets').glob('*/lang/'+language+'.json')):
+            lang.update(read_json(carrier))
         for line in (A/'creative_catalog.tsv').read_text(encoding='utf-8').splitlines():
             if not line or line.startswith('#'):continue
             fields=line.split('\t')
             assert len(fields)==3 and fields[1] in ['slavicmyths','resources','farming','food','tools','armor','decor','magic','mobs','weapons','accessories','heads','furniture','hidden'] and fields[2],('invalid creative catalogue row',line)
             id=fields[0]
-            assert any(prefix+'slavicmyths.'+id in lang for prefix in ['item.','block.']),('translation',language,id)
+            assert any(isinstance(lang.get(prefix+'slavicmyths.'+id),str) and lang[prefix+'slavicmyths.'+id] for prefix in ['item.','block.']),('translation',language,id)
             assert (EFFECTIVE/'models/item'/(id+'.json')).is_file(),('catalogue model',id)
     assert json.loads((RES/'pack.mcmeta').read_text())['pack']['pack_format']==34
     assert not (RES/'META-INF/mods.toml').exists()
     with zipfile.ZipFile(jar) as archive:
         names=archive.namelist();assert len(names)==len(set(names)),'duplicate JAR entries'
+        assert 'sirin_sound_fragment.json' not in names,'merge fragment leaked into production JAR'
+        qa_classes=('BuyanSupportGameTests','BuyanTrophyGameTests','BuyanIslandAuditServer','BuyanVisualAuditClient','BuyanBlueprintOffline')
+        assert not any(name.startswith('data/slavicmyths_buyan_final/') or any('/'+test+'.class' in name or '/'+test+'$' in name for test in qa_classes) for name in names),'Buyan QA fixture leaked into production JAR'
         metadata=archive.read('META-INF/neoforge.mods.toml').decode('utf-8');assert 'modId="slavicmyths"' in metadata and 'version="'+version+'"' in metadata
         for path in RES.rglob('*'):
             if not path.is_file():continue

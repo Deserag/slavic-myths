@@ -161,7 +161,8 @@ public final class BuyanGateTravel {
         if(at.getY()<=w.getMinBuildHeight()||at.getY()+2>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(at))return false;
         w.getChunk(at.getX()>>4,at.getZ()>>4);
         AABB box=p.getBoundingBox().move(v.x-p.getX(),v.y-p.getY(),v.z-p.getZ());
-        if(!w.noCollision(p,box)||!w.getFluidState(at).isEmpty()||!w.getFluidState(at.above()).isEmpty())return false;
+        if(!w.noCollision(p,box)||w.containsAnyLiquid(box)
+            ||!w.getFluidState(at).isEmpty()||!w.getFluidState(at.above()).isEmpty())return false;
         var below=w.getBlockState(at.below());
         return below.isFaceSturdy(w,at.below(),net.minecraft.core.Direction.UP)
             &&!below.is(Blocks.MAGMA_BLOCK)&&!below.is(Blocks.CAMPFIRE)&&!below.is(Blocks.SOUL_CAMPFIRE)

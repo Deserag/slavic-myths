@@ -219,11 +219,20 @@ public final class BuyanGateTemple {
     public static int submitOrders(CommandSourceStack source){return execute(source,true);}
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event) {
         if(event.getHand()!=InteractionHand.MAIN_HAND||!(event.getEntity() instanceof ServerPlayer player)
-            ||player.isSpectator()||player.isShiftKeyDown()||!(event.getTarget() instanceof Villager villager)
+            ||player.isSpectator()||!(event.getTarget() instanceof Villager villager)
             ||!"knyaz".equals(villager.getData(VillageRoles.BUYAN_ROLE)))return;
         if(player.serverLevel().dimension()!=Level.OVERWORLD)return;
         var site=nearest(player.serverLevel(),villager.getX(),villager.getZ());
         if(site==null||!onIsland(site,villager.getX(),villager.getZ()))return;
+        if(player.isShiftKeyDown()){
+            // Vanilla Villager refuses secondary use. Preserve its own pricing,
+            // statistics and menu setup while routing the prince's trade gesture.
+            player.setShiftKeyDown(false);
+            try{event.setCancellationResult(villager.mobInteract(player,event.getHand()));}
+            finally{player.setShiftKeyDown(true);}
+            event.setCanceled(true);
+            return;
+        }
         player.sendSystemMessage(Component.translatable("buyan.final.prince").withStyle(ChatFormatting.GOLD));
         BuyanGateTravel.describeOrders(player);
         if(!BuyanGateTravel.claimed(player))
