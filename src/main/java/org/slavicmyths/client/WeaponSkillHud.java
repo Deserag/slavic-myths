@@ -27,7 +27,11 @@ public final class WeaponSkillHud {
         "abyss_staff_vortex", skillTexture("abyss_staff_vortex"),
         "storm_anchor_slam", skillTexture("storm_anchor_slam"),
         "pharaohka_trident_wave", skillTexture("pharaohka_trident_wave"),
-        "storm_harpoon_tether", skillTexture("storm_harpoon_tether")
+        "storm_harpoon_tether", skillTexture("storm_harpoon_tether"),
+        "seven_seas_heal", skillTexture("seven_seas_heal"),
+        "seven_seas_prison", skillTexture("seven_seas_prison"),
+        "seven_seas_tide", skillTexture("seven_seas_tide"),
+        "seven_seas_aura", skillTexture("seven_seas_aura")
     );
     // Approved group 2 art: four Morozko, two Karachun, two Neveya abilities.
     private static final Map<String, ResourceLocation> GROUP_TWO_ICONS = Map.of(

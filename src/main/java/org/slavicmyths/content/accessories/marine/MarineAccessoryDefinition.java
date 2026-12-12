@@ -11,7 +11,8 @@ public enum MarineAccessoryDefinition {
     STORM_BRACELET("storm_bracelet", "charm"),
     TAILWIND_FEATHER("tailwind_feather", "charm"),
     TSAR_PIKE_BELT("tsar_pike_belt", "belt"),
-    ZHELVA_AMULET("zhelva_amulet", "charm");
+    ZHELVA_AMULET("zhelva_amulet", "charm"),
+    SEA_LORD_CROWN("sea_lord_crown", "head");
 
     public static final Map<String, String> SLOTS = Arrays.stream(values())
         .collect(Collectors.toUnmodifiableMap(MarineAccessoryDefinition::itemId, MarineAccessoryDefinition::slot));

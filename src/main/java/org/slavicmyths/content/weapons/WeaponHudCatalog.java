@@ -89,6 +89,11 @@ public final class WeaponHudCatalog {
                 MarineWeaponSpec.TRIDENT, MarineWeaponSpec.HARPOON, MarineWeaponSpec.SHIELD)) {
             add(result, definition.id, MarineWeaponHud.slots(definition));
         }
+        add(result,org.slavicmyths.content.weapons.marine.MarineSupportSpec.SEVEN_SEAS.id(),List.of(
+                slot("seven_seas_heal","L",INDEPENDENT,IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,false)),
+                slot("seven_seas_prison","R",INDEPENDENT,IndependentCooldownState.key(IndependentCooldownState.SEVEN_SEAS_CONTROL,false)),
+                slot("seven_seas_tide","S+L",INDEPENDENT,IndependentCooldownState.key(IndependentCooldownState.SEVEN_SEAS_CONTROL,true)),
+                slot("seven_seas_aura","S+R",INDEPENDENT,IndependentCooldownState.key(IndependentCooldownState.HEALING_STAFF,true))));
         for(var spec:org.slavicmyths.content.weapons.marine.SeaRelicSpec.values())add(result,spec.id,org.slavicmyths.content.weapons.marine.SeaRelicAbility.hud(spec));
         add(result, NativeWeaponSpec.MOROZKO_STAFF.id(), List.of(slot("morozko_staff_bolt", "L", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_BOLT),
                 slot("morozko_staff_stream", "R", FROST, org.slavicmyths.combat.cooldowns.WeaponCooldownKeys.FROST_STREAM),

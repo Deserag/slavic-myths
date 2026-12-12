@@ -22,7 +22,9 @@ final class DepthPressure {
     private static Component label(int n){return Component.translatable("boss.slavicmyths.abyss_pressure",n);}
     void add(Player p,int amount){
         if(!(p instanceof ServerPlayer player)||!boss.eligible(p))return;
-        var s=attach(player);s.pressure=Math.min(100,s.pressure+amount);s.lastHit=boss.level().getGameTime();
+        var s=attach(player);
+        if(org.slavicmyths.content.accessories.marine.SeaLordCrownEffects.wears(player)){s.pressure=0;update(s);return;}
+        s.pressure=Math.min(100,s.pressure+amount);s.lastHit=boss.level().getGameTime();
         update(s);
     }
     private void update(State s){s.bar.setProgress(s.pressure/100F);s.bar.setName(label(s.pressure));}
@@ -33,7 +35,7 @@ final class DepthPressure {
         while(iterator.hasNext()){
             var e=iterator.next();var p=w.getServer().getPlayerList().getPlayer(e.getKey());var s=e.getValue();
             if(p==null||!boss.insideArena(p)){s.bar.removeAllPlayers();iterator.remove();continue;}
-            if(p.isCreative()){s.pressure=0;update(s);continue;}
+            if(p.isCreative()||org.slavicmyths.content.accessories.marine.SeaLordCrownEffects.wears(p)){s.pressure=0;update(s);continue;}
             if(now%20!=0)continue;
             if(now-s.lastHit>=80)s.pressure=Math.max(0,s.pressure-5);
             int n=s.pressure;
@@ -43,7 +45,7 @@ final class DepthPressure {
             update(s);
         }
     }
-    float damageMultiplier(Player p){var s=states.get(p.getUUID());return s!=null&&s.pressure>=60?1.15F:1F;}
+    float damageMultiplier(Player p){if(org.slavicmyths.content.accessories.marine.SeaLordCrownEffects.wears(p))return 1F;var s=states.get(p.getUUID());return s!=null&&s.pressure>=60?1.15F:1F;}
     void detach(ServerPlayer p){var s=states.remove(p.getUUID());if(s!=null)s.bar.removeAllPlayers();}
     void clear(){for(var s:states.values())s.bar.removeAllPlayers();states.clear();}
 }

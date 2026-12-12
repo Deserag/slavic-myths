@@ -1,0 +1,23 @@
+{
+  "parent": "slavicmyths:conquer_seas",
+  "display": {
+    "icon": {
+      "id": "slavicmyths:sea_lord_crown"
+    },
+    "title": {
+      "translate": "advancements.slavicmyths.buyan_marine_master.title"
+    },
+    "description": {
+      "translate": "advancements.slavicmyths.buyan_marine_master.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "complete": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

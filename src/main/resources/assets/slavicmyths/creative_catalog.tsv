@@ -1323,6 +1323,7 @@ pharaohka_trident	weapons	legendary_ocean
 zhelva_shield	weapons	legendary_ocean
 storm_anchor	weapons	legendary_ocean
 abyss_staff	weapons	legendary_ocean
+seven_seas_staff	weapons	legendary_ocean
 storm_harpoon	weapons	legendary_ocean
 tide_ring	accessories	marine_accessories
 abyss_necklace	accessories	marine_accessories
@@ -1330,6 +1331,7 @@ storm_bracelet	accessories	marine_accessories
 tailwind_feather	accessories	marine_accessories
 tsar_pike_belt	accessories	marine_accessories
 zhelva_amulet	accessories	marine_accessories
+sea_lord_crown	accessories	marine_accessories
 buyan_return_stone	magic	marine_artifacts
 marine_compass	magic	marine_artifacts
 depths_lantern	magic	marine_artifacts

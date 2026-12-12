@@ -42,6 +42,7 @@ public final class MarineAccessories {
     public static final DeferredHolder<Item, Item> TAILWIND_FEATHER = register(MarineAccessoryDefinition.TAILWIND_FEATHER.itemId());
     public static final DeferredHolder<Item, Item> TSAR_PIKE_BELT = register(MarineAccessoryDefinition.TSAR_PIKE_BELT.itemId());
     public static final DeferredHolder<Item, Item> ZHELVA_AMULET = register(MarineAccessoryDefinition.ZHELVA_AMULET.itemId());
+    public static final DeferredHolder<Item, Item> SEA_LORD_CROWN = register(MarineAccessoryDefinition.SEA_LORD_CROWN.itemId());
 
 
 
@@ -69,9 +70,13 @@ public final class MarineAccessories {
 
     private static final class Wearable extends Item implements ICurioItem {
         private final String slot;
+        private final boolean legendary;
         private Wearable(String name, String slot) {
-            super(new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
-            this.slot = slot;
+            super(new Item.Properties().stacksTo(1).rarity(name.equals("sea_lord_crown")?Rarity.EPIC:Rarity.RARE));
+            this.slot = slot;this.legendary=name.equals("sea_lord_crown");
+        }
+        @Override public Component getName(ItemStack stack){
+            return legendary?Component.translatable(getDescriptionId()).withStyle(ChatFormatting.GOLD):super.getName(stack);
         }
         @Override public boolean canEquip(SlotContext context, ItemStack stack) {
             return context.identifier().equals(slot);

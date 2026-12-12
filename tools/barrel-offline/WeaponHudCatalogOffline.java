@@ -145,6 +145,14 @@ switch(id) {
                 skills.add(new Skill(id.equals("ice_healing_staff")?"ice_heal_self":"fire_heal_self","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,false,now)));
                 skills.add(new Skill(id.equals("ice_healing_staff")?"ice_heal_area":"fire_heal_area","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,shared,true,now)));
             }
+            case "seven_seas_staff" -> {
+                String heal=org.slavicmyths.combat.cooldowns.IndependentCooldownState.HEALING_STAFF;
+                String control=org.slavicmyths.combat.cooldowns.IndependentCooldownState.SEVEN_SEAS_CONTROL;
+                skills.add(new Skill("seven_seas_heal","L",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,heal,false,now)));
+                skills.add(new Skill("seven_seas_prison","R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,control,false,now)));
+                skills.add(new Skill("seven_seas_tide","S+L",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,control,true,now)));
+                skills.add(new Skill("seven_seas_aura","S+R",org.slavicmyths.combat.cooldowns.IndependentCooldownState.remaining(tag,heal,true,now)));
+            }
             case "abyss_staff" -> {
                 skills.add(new Skill("abyss_staff_shot","R",tag.getLong(org.slavicmyths.content.weapons.marine.MarineWeaponState.cooldownKey("staffShot"))-now));
                 skills.add(new Skill("abyss_staff_bubble","S+L",tag.getLong(org.slavicmyths.content.weapons.marine.MarineWeaponState.cooldownKey("bubble"))-now));

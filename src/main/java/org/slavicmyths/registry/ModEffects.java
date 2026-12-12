@@ -12,6 +12,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 /** Existing effect IDs/colors and the original non-linear curse penalties. */
 public final class ModEffects {
  public static final DeferredRegister<MobEffect> EFFECTS=DeferredRegister.create(Registries.MOB_EFFECT,"slavicmyths");
+ public static final DeferredHolder<MobEffect,MobEffect> SEVEN_SEAS_PRISON=EFFECTS.register("seven_seas_prison",org.slavicmyths.content.weapons.marine.SevenSeasStaff.PrisonEffect::new);
+ public static final DeferredHolder<MobEffect,MobEffect> SEVEN_SEAS_SLOW=EFFECTS.register("seven_seas_slow",org.slavicmyths.content.weapons.marine.SevenSeasStaff.TideEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> DUNGEON_GUARDIAN=EFFECTS.register("dungeon_guardian",()->new MobEffect(MobEffectCategory.BENEFICIAL,0xB69555){});
  public static final DeferredHolder<MobEffect,MobEffect> CURSE=EFFECTS.register("kurgan_curse",CurseEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> ILL_FATE=EFFECTS.register("durnaya_dolya",()->new MobEffect(MobEffectCategory.HARMFUL,0x6C3233){});

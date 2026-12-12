@@ -8,7 +8,7 @@ final class CommandPathPolicy {
     /** Deterministic migration; only confirmed equivalent handlers are folded together. */
     static String canonical(String old) {
         String p=old.trim();
-        // Creative-only prince action is explicitly gated by its handler, not operator permission.
+        // Survival prince action is validated server-side, independently of operator permission.
         if(p.equals("slavicmyths buyan")||p.equals("slavicmyths buyan submit_orders"))return p;
         if(p.equals("netherboss")||p.startsWith("netherboss "))return "slavicmyths dev nether boss"+p.substring("netherboss".length());
         if(p.equals("slavicmyths_ores_count"))return "slavicmyths dev nether ores count";

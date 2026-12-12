@@ -123,7 +123,7 @@ final class HelmsmanCombat {
             case HARPOON,HOOK -> {if(age==14&&spear==null)launch(t,skill==HelmsmanSkill.HOOK);}
             case VOLLEY -> {if(age==18)volley(w,t,mob.enraged()?9:5);}
             case SOULS -> {if(age==18||age==24||age==30)bolt(w,t,10,0);}
-            case VORTEX,DEAD_SEA -> {if(age>=20&&age%10==0){Vec3 z=zone(ship);particles(w,z,20);for(var e:near(w,z,5)){pull(e,z,.25);e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,25,1));if(skill==HelmsmanSkill.DEAD_SEA&&age%30==0)damage(e,14);}}}
+            case VORTEX,DEAD_SEA -> {if(age>=20&&age%10==0){Vec3 z=zone(ship);particles(w,z,20);for(var e:near(w,z,5)){pull(e,z,.25);if(skill!=HelmsmanSkill.DEAD_SEA||!org.slavicmyths.content.accessories.marine.SeaLordCrownEffects.wears(e))e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN,25,1));if(skill==HelmsmanSkill.DEAD_SEA&&age%30==0)damage(e,14);}}}
             case RAIN,BOARDING -> {Vec3 z=zone(ship);if(age<=40&&age%5==0)particles(w,z,12);if(age==42)area(w,z,4,22,false);if(skill==HelmsmanSkill.BOARDING&&age==15)area(w,mob.position(),4,18,true);}
             case SHIFT -> {if(age==13&&ship!=null){particles(w,mob.position(),25);mob.deck.shift(ship,t);particles(w,mob.position(),25);}}
             case WARD,OATH -> {if(age==15){var other=mob.partner();if(other!=null){other.combat.protectedTicks=120;if(skill==HelmsmanSkill.OATH)protectedTicks=120;}}}

@@ -29,3 +29,7 @@
 Существующий остров; все восемь условий; повторное подношение; прерванное строительство; выдача награды ровно один раз; два игрока с различными точками отправления; обычный вход без камня; игрок-строитель без записи возврата; кровать/якорь и отсутствие/разрушение точки возрождения; рестарт и повторный вход; изменившийся исходный ландшафт; отсутствие циклического переноса; смерть и самостоятельный уход; отсутствие перезаписи точки при использовании камня на Буяне.
 
 На данном этапе это проектное описание, а не реализация. Геометрия, предметы, будущие испытания и runtime-проверки ещё не завершены.
+
+
+## Final survival quest (2026-12-12)
+The former creative-only hand-in is replaced with nine existing sea victory tokens/seals: Pharaohka, Deep Sea Serpent, Ocean Zmey, Stratim, Tsar Pike, Zhelva, Captain, Navigator and Sunken Kingdom. The temple is built once; each real survival player hands in the full set once and receives the return stone, crown and staff (legacy stone claims keep their stone). The gate returns to the player's current respawn point, not the departure position. See `docs/implementation/buyan-final/STATUS.md`.

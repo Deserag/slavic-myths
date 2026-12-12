@@ -194,7 +194,7 @@ public final class BuyanGateTemple {
         if(world.dimension()!=Level.OVERWORLD){source.sendFailure(Component.literal("Буян находится в обычном мире."));return 0;}
         double x=source.getPosition().x,z=source.getPosition().z;
         if(orders){
-            if(!(source.getEntity() instanceof ServerPlayer p)||!p.isCreative())return 0;
+            if(!(source.getEntity() instanceof ServerPlayer p))return 0;
             var prince=world.getEntitiesOfClass(Villager.class,p.getBoundingBox().inflate(6),
                 v->v.isAlive()&&"knyaz".equals(v.getData(VillageRoles.BUYAN_ROLE))&&v.distanceToSqr(p)<=36)
                 .stream().min(Comparator.comparingDouble(v->v.distanceToSqr(p))).orElse(null);
@@ -203,29 +203,33 @@ public final class BuyanGateTemple {
         }
         BuyanState.Site site=nearest(world,x,z);
         if(site==null||orders&&!onIsland(site,x,z)){source.sendFailure(Component.literal("Готовый город Буяна не найден."));return 0;}
+        ServerPlayer claimant=orders?(ServerPlayer)source.getEntity():null;
+        if(claimant!=null&&!BuyanGateTravel.canClaim(claimant))return 0;
         if(isBuilt(world,site)){
-            if(source.getEntity() instanceof ServerPlayer player && BuyanGateTravel.claim(player,site))return 1;
+            if(claimant!=null)return BuyanGateTravel.claim(claimant,site)?1:0;
             source.sendFailure(Component.literal("Храм Врат уже построен."));return 0;
         }
         String error=build(world,site);
         if(error!=null){source.sendFailure(Component.literal(error));return 0;}
-        if(source.getEntity() instanceof ServerPlayer player)BuyanGateTravel.claim(player,site);
+        if(claimant!=null&&!BuyanGateTravel.claim(claimant,site))return 0;
         source.sendSuccess(()->Component.literal("Храм Врат мироздания возведён на центральной площади Буяна."),true);
         return 1;
     }
     public static int generate(CommandSourceStack source){return execute(source,false);}
-    public static int submitCreativeOrders(CommandSourceStack source){return execute(source,true);}
+    public static int submitOrders(CommandSourceStack source){return execute(source,true);}
     @SubscribeEvent public static void interact(PlayerInteractEvent.EntityInteract event) {
         if(event.getHand()!=InteractionHand.MAIN_HAND||!(event.getEntity() instanceof ServerPlayer player)
-            ||!player.isCreative()||player.isShiftKeyDown()||!(event.getTarget() instanceof Villager villager)
+            ||player.isSpectator()||player.isShiftKeyDown()||!(event.getTarget() instanceof Villager villager)
             ||!"knyaz".equals(villager.getData(VillageRoles.BUYAN_ROLE)))return;
         if(player.serverLevel().dimension()!=Level.OVERWORLD)return;
         var site=nearest(player.serverLevel(),villager.getX(),villager.getZ());
         if(site==null||!onIsland(site,villager.getX(),villager.getZ()))return;
-        player.sendSystemMessage(Component.literal("Князь Буяна: "));
-        player.sendSystemMessage(Component.literal("[Сдать заказы]").withStyle(s->s.withColor(ChatFormatting.GOLD)
-            .withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/slavicmyths buyan submit_orders"))));
-        player.sendSystemMessage(Component.literal("Shift + ПКМ — обычная торговля.").withStyle(ChatFormatting.GRAY));
+        player.sendSystemMessage(Component.translatable("buyan.final.prince").withStyle(ChatFormatting.GOLD));
+        BuyanGateTravel.describeOrders(player);
+        if(!BuyanGateTravel.claimed(player))
+            player.sendSystemMessage(Component.translatable("buyan.final.submit").withStyle(s->s.withColor(ChatFormatting.GOLD)
+                .withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,"/slavicmyths buyan submit_orders"))));
+        player.sendSystemMessage(Component.translatable("buyan.final.trade").withStyle(ChatFormatting.GRAY));
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }

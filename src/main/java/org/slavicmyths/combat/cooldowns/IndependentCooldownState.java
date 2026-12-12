@@ -18,6 +18,7 @@ public final class IndependentCooldownState {
     public static final String HARPOON = "storm_harpoon";
     public static final String SHADOW_KNIFE = "shadow_throwing_knife";
     public static final String HEALING_STAFF = "healing_staff";
+    public static final String SEVEN_SEAS_CONTROL = "seven_seas_control";
     public static final String HALA_STAFF = "hala_solar_staff";
 
     private record Keys(String normal, String alternate) {

@@ -16,6 +16,7 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(Registries.ITEM, SlavicMyths.MOD_ID);
     public static final DeferredHolder<Item, Item> BUYAN_RETURN_STONE = ITEMS.register("buyan_return_stone", org.slavicmyths.buyan.BuyanGateTravel.ReturnStone::new);
+    public static final DeferredHolder<Item, Item> SEVEN_SEAS_STAFF = ITEMS.register("seven_seas_staff", org.slavicmyths.content.weapons.marine.SevenSeasStaff::new);
     public static final DeferredHolder<Item, Item> SILENCE_BLADES = ITEMS.register("silence_blades", () -> new org.slavicmyths.content.weapons.winter.WinterMeleeItem(org.slavicmyths.content.weapons.winter.WinterMeleeItem.Kind.BLADES));
     public static final DeferredHolder<Item, Item> NORTHERN_BEAST_CLAWS = ITEMS.register("northern_beast_claws", () -> new org.slavicmyths.content.weapons.winter.WinterMeleeItem(org.slavicmyths.content.weapons.winter.WinterMeleeItem.Kind.CLAWS));
     public static final DeferredHolder<Item, Item> ICE_SWORD = ITEMS.register("ice_sword", () -> new org.slavicmyths.content.weapons.winter.WinterMeleeItem(org.slavicmyths.content.weapons.winter.WinterMeleeItem.Kind.SWORD));

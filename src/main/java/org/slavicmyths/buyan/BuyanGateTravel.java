@@ -1,6 +1,8 @@
 package org.slavicmyths.buyan;
 
 import java.util.Comparator;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -31,6 +33,9 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slavicmyths.registry.ModItems;
+import org.slavicmyths.marine.MarineRewards;
+import org.slavicmyths.content.weapons.marine.SeaRelicMaterials;
+import org.slavicmyths.content.accessories.marine.MarineAccessories;
 
 /** Server-owned travel and reward state, independent of the temple blueprint. */
 @EventBusSubscriber(modid="slavicmyths")
@@ -55,21 +60,79 @@ public final class BuyanGateTravel {
         void clear(ServerPlayer p){String id=p.getUUID().toString();if(trips.contains(id)){trips.remove(id);setDirty();}}
     }
 
-    /** Returns true only after delivery. Existing built temples can claim once as well. */
-    static boolean claim(ServerPlayer p,BuyanState.Site site) {
-        State s=State.get(p.server.overworld());
-        String key=p.getUUID()+":"+site.x()+":"+site.z();
-        if(s.claims.getBoolean(key)){
-            p.displayClientMessage(Component.translatableWithFallback("buyan.gate.claimed","Камень возвращения уже получен."),false);
-            return false;
+    private static String finalKey(ServerPlayer p){return "final:"+p.getUUID();}
+    private static boolean eligible(ServerPlayer p){
+        return p.isAlive()&&!p.isCreative()&&!p.isSpectator()
+            &&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer);
+    }
+    static boolean claimed(ServerPlayer p){return State.get(p.server.overworld()).claims.getBoolean(finalKey(p));}
+    private static List<Item> trophies(){
+        return List.of(MarineRewards.PHARAOHKA_TOKEN.get(),MarineRewards.DEEP_SERPENT_TOKEN.get(),
+            MarineRewards.OCEAN_ZMEY_TOKEN.get(),MarineRewards.STRATIM_TOKEN.get(),
+            MarineRewards.TSAR_PIKE_TOKEN.get(),MarineRewards.ZHELVA_TOKEN.get(),
+            SeaRelicMaterials.item("captain_seal"),SeaRelicMaterials.item("navigator_seal"),
+            SeaRelicMaterials.item("sunken_kingdom_seal"));
+    }
+    private static int tokenSlot(ServerPlayer p,Item token){
+        var inv=p.getInventory();
+        int found=-1;
+        for(int i=0;i<inv.getContainerSize();i++)if(inv.getItem(i).is(token)){
+            if(i<36&&inv.getItem(i).getCount()==1)return i;
+            if(found<0)found=i;
         }
-        ItemStack stone=new ItemStack(ModItems.BUYAN_RETURN_STONE.get());
-        if(!p.getInventory().add(stone)){
-            p.displayClientMessage(Component.translatableWithFallback("buyan.gate.inventory_full","Освободите место в инвентаре и снова сдайте заказы."),false);
-            return false;
+        return found;
+    }
+    static void describeOrders(ServerPlayer p){
+        if(claimed(p)){p.sendSystemMessage(Component.translatable("buyan.final.claimed"));return;}
+        var all=trophies();int count=0;
+        for(Item token:all)if(tokenSlot(p,token)>=0)count++;
+        p.sendSystemMessage(Component.translatable("buyan.final.progress",count,all.size()));
+        for(Item token:all){
+            boolean present=tokenSlot(p,token)>=0;
+            p.sendSystemMessage(Component.literal(present?"[+] ":"[-] ")
+                .append(new ItemStack(token).getHoverName()).withStyle(present?ChatFormatting.GREEN:ChatFormatting.GRAY));
         }
-        s.claims.putBoolean(key,true);s.setDirty();
-        p.sendSystemMessage(Component.translatableWithFallback("buyan.gate.reward","Получена награда: Камень возвращения на Буян.").withStyle(ChatFormatting.GOLD));
+    }
+    private record ClaimPlan(List<Integer> slots,List<ItemStack> rewards){}
+    private static ClaimPlan plan(ServerPlayer p){
+        if(!eligible(p)){p.sendSystemMessage(Component.translatable("buyan.final.survival"));return null;}
+        State state=State.get(p.server.overworld());
+        if(state.claims.getBoolean(finalKey(p))){p.sendSystemMessage(Component.translatable("buyan.final.claimed"));return null;}
+        var inv=p.getInventory();var slots=new ArrayList<Integer>();
+        for(Item token:trophies()){
+            int slot=tokenSlot(p,token);
+            if(slot<0){p.sendSystemMessage(Component.translatable("buyan.final.missing"));describeOrders(p);return null;}
+            slots.add(slot);
+        }
+        // Old creative placeholder claims granted only the stone, not the new quest rewards.
+        boolean oldStone=state.claims.getAllKeys().stream()
+            .anyMatch(k->k.startsWith(p.getUUID()+":")&&state.claims.getBoolean(k));
+        var rewards=new ArrayList<ItemStack>();
+        if(!oldStone)rewards.add(new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        rewards.add(new ItemStack(MarineAccessories.SEA_LORD_CROWN.get()));
+        rewards.add(new ItemStack(ModItems.SEVEN_SEAS_STAFF.get()));
+        int free=0;
+        for(int i=0;i<36;i++)if(inv.getItem(i).isEmpty()
+            ||slots.contains(i)&&inv.getItem(i).getCount()==1)free++;
+        if(free<rewards.size()){p.sendSystemMessage(Component.translatable("buyan.final.inventory_full",rewards.size()));return null;}
+        return new ClaimPlan(List.copyOf(slots),List.copyOf(rewards));
+    }
+    static boolean canClaim(ServerPlayer p){return plan(p)!=null;}
+    /** Server thread transaction. No tokens taken until placement and capacity preflight succeed. */
+    static boolean claim(ServerPlayer p,BuyanState.Site site){
+        if(!BuyanGateTemple.isBuilt(p.server.overworld(),site))return false;
+        ClaimPlan plan=plan(p);
+        if(plan==null)return false;
+        var inv=p.getInventory();
+        for(int slot:plan.slots())inv.getItem(slot).shrink(1);
+        for(ItemStack reward:plan.rewards()){
+            for(int i=0;i<36;i++)if(inv.getItem(i).isEmpty()){inv.setItem(i,reward);break;}
+        }
+        inv.setChanged();
+        State state=State.get(p.server.overworld());
+        state.claims.putBoolean(finalKey(p),true);state.setDirty();
+        org.slavicmyths.progression.Knowledge.award(p,"buyan_marine_master");
+        p.sendSystemMessage(Component.translatable("buyan.final.reward").withStyle(ChatFormatting.GOLD));
         return true;
     }
 
@@ -130,27 +193,13 @@ public final class BuyanGateTravel {
         BlockPos o=origin(w,site);
         Vec3 dest=Vec3.atBottomCenterOf(o.offset(0,1,10));
         if(!safe(w,p,dest)){message(p,"Площадка прибытия занята.");return false;}
-        CompoundTag trip=new CompoundTag();
-        trip.putString("Dimension",p.serverLevel().dimension().location().toString());
-        trip.putDouble("X",p.getX());trip.putDouble("Y",p.getY());trip.putDouble("Z",p.getZ());
-        trip.putFloat("Yaw",p.getYRot());trip.putFloat("Pitch",p.getXRot());
-        trip.putInt("SiteX",site.x());trip.putInt("SiteZ",site.z());
         if(!move(p,w,dest,180,0))return false;
-        state.trip(p,trip);
-        message(p,"Вы прибыли на Буян. Врата вернут вас в исходное место.");
+        state.clear(p);
+        p.displayClientMessage(Component.translatable("buyan.final.arrived"),true);
         return true;
     }
     private static void message(ServerPlayer p,String text){p.displayClientMessage(Component.literal(text),true);}
     private static void leave(ServerPlayer p,BuyanState.Site site,State state){
-        CompoundTag trip=state.trip(p);
-        if(trip.contains("Dimension")&&trip.getInt("SiteX")==site.x()&&trip.getInt("SiteZ")==site.z()){
-            ResourceLocation id=ResourceLocation.tryParse(trip.getString("Dimension"));
-            ServerLevel target=id==null?null:p.server.getLevel(ResourceKey.create(Registries.DIMENSION,id));
-            Vec3 dest=target==null?null:safeNear(target,p,new Vec3(trip.getDouble("X"),trip.getDouble("Y"),trip.getDouble("Z")));
-            if(dest==null){message(p,"Исходное место недоступно. Точка возврата сохранена.");return;}
-            if(move(p,target,dest,trip.getFloat("Yaw"),trip.getFloat("Pitch"))){state.clear(p);message(p,"Вы вернулись в исходное место.");}
-            return;
-        }
         // Native living-player respawn lookup preserves the bed/anchor and does not consume an anchor charge.
         DimensionTransition spawn=p.findRespawnPositionAndUseSpawnBlock(true,DimensionTransition.DO_NOTHING);
         Vec3 dest=safeNear(spawn.newLevel(),p,spawn.pos());
@@ -160,11 +209,6 @@ public final class BuyanGateTravel {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator())return;
         ServerLevel w=p.server.overworld();State state=State.get(w);
-        CompoundTag trip=state.trip(p);
-        if(trip.contains("Dimension")){
-            BuyanState.Site recorded=builtSite(w,trip.getInt("SiteX"),trip.getInt("SiteZ"));
-            if(recorded==null||!onIsland(p,recorded))state.clear(p);
-        }
         if(!p.serverLevel().dimension().equals(Level.OVERWORLD))return;
         for(var site:BuyanState.get(w).completedSites()){
             if(Math.abs(p.getX()-site.x())>24||Math.abs(p.getZ()-site.z())>24||!BuyanGateTemple.isBuilt(w,site))continue;
@@ -187,7 +231,7 @@ public final class BuyanGateTravel {
             return Component.translatableWithFallback(getDescriptionId(),"Камень возвращения на Буян").withStyle(ChatFormatting.GOLD);
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,java.util.List<Component> lines,TooltipFlag flags){
-            lines.add(Component.translatableWithFallback("item.slavicmyths.buyan_return_stone.desc","ПКМ: перемещение на Буян. Врата возвращают в исходную точку.").withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatableWithFallback("item.slavicmyths.buyan_return_stone.desc","ПКМ: перемещение на Буян. Врата возвращают к вашей точке возрождения.").withStyle(ChatFormatting.AQUA));
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             ItemStack stack=player.getItemInHand(hand);
