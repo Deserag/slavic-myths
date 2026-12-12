@@ -37,6 +37,7 @@ public final class BuyanIslandAuditServer {
     private static int candidate, stage, wait;
     private static long started=System.nanoTime(), tickStart, samples, nanos, maximum;
     private static int cx,cz;
+    private static BlockPos bedReturn,anchorReturn;
     private static ServerPlayer player;
     private static final List<ServerPlayer> clients=new ArrayList<>(),travelers=new ArrayList<>();
     private static boolean done;
@@ -86,11 +87,13 @@ public final class BuyanIslandAuditServer {
                 var site=BuyanState.get(world).completedSites().getFirst();var layout=BuyanCityPlan.savedLayout(world,site);
                 if(wait==30)for(var traveler:travelers)traveler.teleportTo(world,layout.centerX()+.5,layout.centerY()+2,layout.centerZ()+.5,java.util.Set.of(),0,0);
                 if(wait==33){
-                    for(var traveler:travelers){
-                        var spawn=world.getSharedSpawnPos();
-                        need(traveler.serverLevel()==world&&Math.hypot(traveler.getX()-spawn.getX(),traveler.getZ()-spawn.getZ())<32,"physical gate returns traveler to world spawn "+traveler.getScoreboardName());
-                        need(world.noCollision(traveler)&&!world.containsAnyLiquid(traveler.getBoundingBox())&&traveler.fallDistance==0,"world spawn return safe "+traveler.getScoreboardName());
+                    for(int i=0;i<travelers.size();i++){
+                        var traveler=travelers.get(i);var target=i==2?server.getLevel(net.minecraft.world.level.Level.NETHER):world;
+                        var spawn=i==0?world.getSharedSpawnPos():i==1?bedReturn:anchorReturn;
+                        need(traveler.serverLevel()==target&&Math.hypot(traveler.getX()-spawn.getX(),traveler.getZ()-spawn.getZ())<(i==0?32:5),"physical gate returns traveler to "+(i==0?"world spawn":i==1?"bed":"charged anchor"));
+                        need(target.noCollision(traveler)&&!target.containsAnyLiquid(traveler.getBoundingBox())&&traveler.fallDistance==0,"physical gate return safe "+traveler.getScoreboardName());
                     }
+                    need(server.getLevel(net.minecraft.world.level.Level.NETHER).getBlockState(anchorReturn).getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)==4,"physical gate preserves all anchor charges");
                     player.getAdvancements().save();
                     net.minecraft.nbt.NbtIo.writeCompressed(player.saveWithoutId(new net.minecraft.nbt.CompoundTag()),Path.of("claimant-player.nbt"));
                     finish(server,null);
@@ -113,7 +116,8 @@ public final class BuyanIslandAuditServer {
         var interact=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,prince);NeoForge.EVENT_BUS.post(interact);
         need(interact.isCanceled(),"survival prince interaction routes to quest");
         p.setShiftKeyDown(true);var trade=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,prince);NeoForge.EVENT_BUS.post(trade);
-        need(!trade.isCanceled()&&!prince.getOffers().isEmpty(),"Shift interaction preserves native trading offers");p.setShiftKeyDown(false);
+        need(!trade.isCanceled()&&!prince.getOffers().isEmpty(),"Shift interaction preserves native trading offers");
+        p.interactOn(prince,InteractionHand.MAIN_HAND);need(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"Shift interaction opens actual native merchant menu");p.closeContainer();p.setShiftKeyDown(false);
         inventory(p,all,-1,2);p.teleportTo(prince.getX()+20,prince.getY(),prince.getZ());
         need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"hand-in far from genuine prince refused");
         var nether=p.server.getLevel(net.minecraft.world.level.Level.NETHER);p.teleportTo(nether,prince.getX(),80,prince.getZ(),java.util.Set.of(),0,0);
@@ -149,6 +153,13 @@ public final class BuyanIslandAuditServer {
         ((net.minecraft.nbt.CompoundTag)claims.get(state)).putBoolean(legacy.getUUID()+":0",true);
         need(BuyanGateTemple.submitOrders(legacy.createCommandSourceStack())==1,"legacy placeholder claim format accepts final quest");
         need(count(legacy,ModItems.BUYAN_RETURN_STONE.get())==1&&count(legacy,MarineAccessories.SEA_LORD_CROWN.get())==1&&count(legacy,ModItems.SEVEN_SEAS_STAFF.get())==1,"legacy player gains only missing new rewards");legacy.discard();
+        var keep=world.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY);boolean previous=keep.get();keep.set(true,p.server);
+        p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);need(!p.isAlive(),"quest claimant dies through native damage");
+        var respawned=p.server.getPlayerList().respawn(p,false,net.minecraft.world.entity.Entity.RemovalReason.KILLED);keep.set(previous,p.server);player=respawned;clients.add(respawned);
+        need(respawned.getUUID().equals(p.getUUID())&&BuyanGateTravel.claimed(respawned),"actual PlayerList respawn preserves personal quest completion");
+        for(int i=0;i<3;i++)respawned.getInventory().setItem(33+i,new ItemStack(all.get(i),2));respawned.teleportTo(world,prince.getX()+2,prince.getY(),prince.getZ(),java.util.Set.of(),0,0);
+        need(BuyanGateTemple.submitOrders(respawned.createCommandSourceStack())==0,"actual respawn cannot claim rewards again with nine trophies");
+        for(Item item:List.of(ModItems.BUYAN_RETURN_STONE.get(),MarineAccessories.SEA_LORD_CROWN.get(),ModItems.SEVEN_SEAS_STAFF.get()))need(count(respawned,item)==1,"actual respawn does not duplicate reward "+item);
         var dimensions=java.util.List.of(net.minecraft.world.level.Level.OVERWORLD,net.minecraft.world.level.Level.NETHER,net.minecraft.world.level.Level.END);
         for(int i=0;i<dimensions.size();i++){
             var traveler=player(world,new Vec3(site.x()+1000,100,site.z()+1000),"BuyanTripQA"+i);var source=p.server.getLevel(dimensions.get(i));
@@ -157,6 +168,17 @@ public final class BuyanIslandAuditServer {
             var result=traveler.getMainHandItem().getItem().use(source,traveler,InteractionHand.MAIN_HAND);
             need(result.getResult().consumesAction()&&traveler.serverLevel()==world&&traveler.blockPosition().distSqr(origin.offset(0,1,10))<4,"stone reaches built Buyan from "+dimensions.get(i).location());
             need(world.noCollision(traveler)&&!world.containsAnyLiquid(traveler.getBoundingBox())&&traveler.fallDistance==0,"stone arrival safe from "+dimensions.get(i).location());
+            if(i==1){
+                bedReturn=new BlockPos(site.x()+1000,101,site.z()+1000);
+                for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)world.setBlock(bedReturn.offset(x,-1,z),Blocks.STONE.defaultBlockState(),2);
+                var foot=Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING,net.minecraft.core.Direction.SOUTH);
+                world.setBlock(bedReturn,foot,2);world.setBlock(bedReturn.south(),foot.setValue(net.minecraft.world.level.block.BedBlock.PART,net.minecraft.world.level.block.state.properties.BedPart.HEAD),2);
+                traveler.setRespawnPosition(net.minecraft.world.level.Level.OVERWORLD,bedReturn.south(),0,false,false);
+            }else if(i==2){
+                anchorReturn=new BlockPos(site.x()+1100,80,site.z()+1100);var target=p.server.getLevel(net.minecraft.world.level.Level.NETHER);
+                for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)for(int y=-1;y<5;y++)target.setBlock(anchorReturn.offset(x,y,z),(y==-1?Blocks.STONE:Blocks.AIR).defaultBlockState(),2);
+                target.setBlock(anchorReturn,Blocks.RESPAWN_ANCHOR.defaultBlockState().setValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE,4),2);traveler.setRespawnPosition(net.minecraft.world.level.Level.NETHER,anchorReturn,0,false,false);
+            }
             travelers.add(traveler);
         }
     }

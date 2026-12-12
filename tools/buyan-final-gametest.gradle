@@ -48,6 +48,7 @@ gradle.beforeProject { p ->
         doFirst {
             def directory = new File(output, 'server'); directory.mkdirs()
             new File(directory, 'eula.txt').text = 'eula=true\n'
+            new File(directory,'server.properties').createNewFile()
         }
     }
     def islandOutput=p.file(p.findProperty('buyanIslandDirectory')?:"build/buyan-final-audit/island-${new Date().format('yyyyMMdd-HHmmss')}/server")
