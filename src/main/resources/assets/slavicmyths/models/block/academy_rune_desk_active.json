@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:block/academy_rune_desk",
+  "textures": {
+    "energy": "minecraft:block/amethyst_block",
+    "accent": "minecraft:block/magenta_concrete"
+  }
+}

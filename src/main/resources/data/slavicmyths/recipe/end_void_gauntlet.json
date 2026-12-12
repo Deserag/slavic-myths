@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "OBO",
+    "SNS",
+    " N "
+  ],
+  "key": {
+    "O": {
+      "item": "slavicmyths:end_oblivion_seal"
+    },
+    "B": {
+      "item": "slavicmyths:end_dragon_bone"
+    },
+    "S": {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_void_gauntlet",
+    "count": 1
+  }
+}

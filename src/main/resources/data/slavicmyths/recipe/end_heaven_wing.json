@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DWW",
+    "PSW",
+    " G "
+  ],
+  "key": {
+    "D": {
+      "item": "slavicmyths:end_dream_page"
+    },
+    "W": {
+      "item": "slavicmyths:end_whale_resonance"
+    },
+    "P": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "S": {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_heaven_wing",
+    "count": 1
+  }
+}

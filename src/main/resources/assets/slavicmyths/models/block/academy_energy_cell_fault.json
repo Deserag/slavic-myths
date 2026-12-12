@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:block/academy_energy_cell",
+  "textures": {
+    "energy": "minecraft:block/redstone_block",
+    "accent": "minecraft:block/magma"
+  }
+}

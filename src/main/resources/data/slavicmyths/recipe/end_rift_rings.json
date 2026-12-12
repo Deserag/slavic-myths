@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PSP",
+    "E E",
+    "SDS"
+  ],
+  "key": {
+    "P": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "S": {
+      "item": "slavicmyths:end_crystal_shard"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "D": {
+      "item": "slavicmyths:end_dream_page"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_rift_rings",
+    "count": 1
+  }
+}

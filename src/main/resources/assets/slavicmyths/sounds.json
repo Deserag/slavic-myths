@@ -11089,4 +11089,14 @@
       }
     ]
   }
+,
+  "academy_dream.lullaby": {"subtitle":"subtitles.slavicmyths.academy_dream.lullaby","sounds":[{"name":"slavicmyths:academy_dream/lullaby","attenuation_distance":48}]},
+  "academy_dream.dread": {"subtitle":"subtitles.slavicmyths.academy_dream.dread","sounds":[{"name":"slavicmyths:academy_dream/dread","attenuation_distance":48}]},
+  "academy_dream.mirror": {"subtitle":"subtitles.slavicmyths.academy_dream.mirror","sounds":[{"name":"slavicmyths:academy_dream/mirror","attenuation_distance":48}]},
+  "academy_dream.whisper": {"subtitle":"subtitles.slavicmyths.academy_dream.whisper","sounds":[{"name":"slavicmyths:academy_dream/whisper","attenuation_distance":48}]},
+  "academy_dream.phase": {"subtitle":"subtitles.slavicmyths.academy_dream.phase","sounds":[{"name":"slavicmyths:academy_dream/phase","attenuation_distance":48}]},
+  "academy_dream.end": {"subtitle":"subtitles.slavicmyths.academy_dream.end","sounds":[{"name":"slavicmyths:academy_dream/end","attenuation_distance":48}]},
+  "academy_dream.music_1": {"sounds":[{"name":"slavicmyths:academy_dream/music_1","stream":true}]},
+  "academy_dream.music_2": {"sounds":[{"name":"slavicmyths:academy_dream/music_2","stream":true}]},
+  "academy_dream.music_3": {"sounds":[{"name":"slavicmyths:academy_dream/music_3","stream":true}]}
 }

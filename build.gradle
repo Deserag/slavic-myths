@@ -222,3 +222,5 @@ apply from: 'gradle/cursed-helmsmen-assets.gradle'
 
 // Koschei approved Python rig; deterministic client resources.
 apply from: 'gradle/koschei-assets.gradle'
+
+apply from: 'gradle/dream-eater-assets.gradle'

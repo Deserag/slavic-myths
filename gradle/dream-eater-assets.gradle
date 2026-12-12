@@ -1,0 +1,13 @@
+def dreamRoot = layout.buildDirectory.dir('generated/dream-eater-resources')
+def dreamPython = providers.environmentVariable('SAND_KING_PYTHON').orElse(System.getProperty('os.name').toLowerCase().contains('win') ? 'python' : 'python3')
+def dreamAssets = tasks.register('generateDreamEaterAssets', Exec) {
+    inputs.file('tools/academy-qa/generate_dream_audio.py')
+    inputs.property('pythonExecutable', dreamPython)
+    outputs.dir(dreamRoot)
+    workingDir rootProject.projectDir
+    commandLine dreamPython.get(), 'tools/academy-qa/generate_dream_audio.py', dreamRoot.get().asFile.absolutePath
+}
+tasks.named('processResources') {
+    dependsOn dreamAssets
+    from(dreamRoot)
+}

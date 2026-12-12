@@ -832,7 +832,6 @@ mor_oak_planks	decor	mor
 mor_oak_leaves	decor	mor
 mor_birch_log	decor	mor
 mor_growth	decor	mor
-
 blank_rune_4	magic	runes_IV
 rune_unbreakable_iv	magic	runes_IV
 rune_perun_rage_iv	magic	runes_IV
@@ -842,7 +841,6 @@ rune_miner_iv	magic	runes_IV
 rune_excavator_iv	magic	runes_IV
 rune_farmer_iv	magic	runes_IV
 rune_lumberjack_iv	magic	runes_IV
-
 tugarin_head	heads	trophy_heads
 skim_head	heads	trophy_heads
 cursed_volkolak_head	heads	trophy_heads
@@ -889,7 +887,6 @@ traveler_charm	accessories	offhand
 hunter_charm	accessories	use
 obereg_ohotnika	accessories	use
 amulet_two_winters	accessories	inventory/use
-
 silver_block	resources	metals
 chud_mining_lantern	tools	chud_tools
 chud_master_pickaxe	tools	chud_tools
@@ -1246,7 +1243,6 @@ posad_test_proof	resources	boss_material
 posad_test_receipt	resources	boss_material
 extinguished_flame_guardian_spawn_egg	mobs	miniboss
 defiled_spring_keeper_spawn_egg	mobs	miniboss
-
 crimson_pepper	food	ingredients
 idolishche_poganoe_spawn_egg	mobs	boss
 bauk_wool	resources	boss_material
@@ -1318,12 +1314,10 @@ rune_storm	magic	marine_runes
 abyss_elixir	magic	consumables
 storm_tincture	magic	consumables
 tsar_pike_meat	food	seafood
-
 pharaohka_trident	weapons	legendary_ocean
 zhelva_shield	weapons	legendary_ocean
 storm_anchor	weapons	legendary_ocean
 abyss_staff	weapons	legendary_ocean
-seven_seas_staff	weapons	legendary_ocean
 storm_harpoon	weapons	legendary_ocean
 tide_ring	accessories	marine_accessories
 abyss_necklace	accessories	marine_accessories
@@ -1331,13 +1325,11 @@ storm_bracelet	accessories	marine_accessories
 tailwind_feather	accessories	marine_accessories
 tsar_pike_belt	accessories	marine_accessories
 zhelva_amulet	accessories	marine_accessories
-sea_lord_crown	accessories	marine_accessories
 buyan_return_stone	magic	marine_artifacts
 marine_compass	magic	marine_artifacts
 depths_lantern	magic	marine_artifacts
 breathing_bowl	magic	marine_artifacts
 storm_harpoon_ammo	hidden	legacy_alias
-
 mytar_sickle	weapons	mytar
 mytar_shackled_sickle	weapons	mytar
 mytar_chain	resources	mytar
@@ -3034,8 +3026,44 @@ carved_blackwood_planks_border	decor	woodcarving_planks_border
 carved_grove_planks_border	decor	woodcarving_planks_border
 carved_deadbog_rotten_planks_border	decor	woodcarving_planks_border
 carved_deadbog_vined_planks_border	decor	woodcarving_planks_border
-
 chernorizets_spawn_egg	mobs	chernorizets_temple
+great_sky_whale_spawn_egg	mobs	end_fauna
+academy_arcane_core	decor	lost_academy
+academy_crystal_tip	decor	lost_academy
+academy_crystal_tip_down	decor	lost_academy
+academy_orrery	decor	lost_academy
+academy_book_stack	decor	lost_academy
+academy_arcane_diagram	decor	lost_academy
+academy_caged_lamp	decor	lost_academy
+academy_banner	decor	lost_academy
+academy_rune_tile	decor	lost_academy
+academy_library_shelf	decor	lost_academy
+academy_library_display	decor	lost_academy
+academy_library_atlas	decor	lost_academy
+academy_energy_core	decor	lost_academy
+academy_conduit	decor	lost_academy
+academy_energy_cell	decor	lost_academy
+academy_activator	decor	lost_academy
+academy_seal	decor	lost_academy
+academy_anchor	decor	lost_academy
+academy_portal_frame	decor	lost_academy
+academy_element_altar	decor	lost_academy
+academy_rune_desk	decor	lost_academy
+academy_cultivator	decor	lost_academy
+academy_reactor	decor	lost_academy
+academy_containment	decor	lost_academy
+academy_absorber	decor	lost_academy
+academy_magister_spawn_egg	mobs	lost_academy
+academy_mentor_spawn_egg	mobs	lost_academy
+academy_bookworm_spawn_egg	mobs	lost_academy
+academy_archalchemist_spawn_egg	mobs	lost_academy
+academy_dream_eater_spawn_egg	mobs	lost_academy
+academy_void_architect_spawn_egg	mobs	lost_academy
+academy_mor_student_spirit_spawn_egg	mobs	lost_academy
+academy_mor_student_zombie_spawn_egg	mobs	lost_academy
+academy_primordial_mor_spawn_egg	mobs	lost_academy
+seven_seas_staff	weapons	legendary_ocean
+sea_lord_crown	accessories	marine_accessories
 captain_sabre	weapons	legendary_ocean
 dead_crew_hook	weapons	legendary_ocean
 lost_soul_harpoon	weapons	legendary_ocean
@@ -3058,7 +3086,24 @@ mor_scale	resources	boss_material
 depth_pressure_crystal	resources	boss_material
 infected_prismarine	resources	boss_material
 sunken_kingdom_seal	resources	boss_token
-great_sky_whale_spawn_egg	mobs	end_fauna
+end_kladenets	weapons	legendary_end
+end_watcher_lantern	weapons	legendary_end
+end_dream_grimoire	weapons	legendary_end
+end_primordial_bone	weapons	legendary_end
+end_whale_resonator	weapons	legendary_end
+end_world_eye	weapons	legendary_end
+end_oblivion_chain	weapons	legendary_end
+end_living_star_chalice	weapons	legendary_end
+end_sphere_choir	weapons	legendary_end
+end_watcher_prism	resources	end_boss_material
+end_dream_page	resources	end_boss_material
+end_dragon_bone	resources	end_boss_material
+end_whale_resonance	resources	end_boss_material
+end_star_core	resources	end_boss_material
+end_oblivion_seal	resources	end_boss_material
+end_rift_rings	weapons	legendary_end
+end_void_gauntlet	weapons	legendary_end
+end_heaven_wing	weapons	legendary_end
 iron_bound_chest	furniture	three_worlds_storage
 iron_bound_chest_upgrade	furniture	three_worlds_storage
 perunite_chest	furniture	three_worlds_storage

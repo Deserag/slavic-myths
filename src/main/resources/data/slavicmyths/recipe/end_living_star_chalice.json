@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PSP",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "P": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "S": {
+      "item": "slavicmyths:end_star_core"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "D": {
+      "item": "slavicmyths:end_dragon_bone"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_living_star_chalice",
+    "count": 1
+  }
+}

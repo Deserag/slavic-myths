@@ -1,7 +1,8 @@
 allprojects { afterEvaluate {
  sourceSets { lighthouseQa {
   java.srcDirs 'tools/hell-qa-runtime','tools/end-lighthouse-runtime'
-  java.include 'HellQaMod.java','LighthouseQaTests.java','GuardianNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  if (project.hasProperty('academyQaOnly')) java.include 'HellQaMod.java','AcademyNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  else java.include 'HellQaMod.java','LighthouseQaTests.java','GuardianNativeQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
   resources.srcDir 'tools/hell-qa-runtime-resources'
  } }
  sourceSets.lighthouseQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
