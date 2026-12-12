@@ -1,0 +1,30 @@
+name: Academy rewards QA
+on:
+  push:
+    branches: [feature/academy-rewards]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python tools/academy-qa/verify_assets.py
+      - name: Verify independent reward metadata
+        run: |
+          J=src/main/java/org/slavicmyths
+          mkdir -p build/academy-qa
+          javac -encoding UTF-8 -d build/academy-qa "$J/combat/definitions/WeaponDefinition.java" "$J/content/weapons/WeaponHudSlot.java" "$J/content/weapons/academy/AcademyRewardMode.java" "$J/content/weapons/academy/AcademyWeaponSpec.java" tools/academy-qa/AcademyRewardModeOffline.java
+          java -cp build/academy-qa AcademyRewardModeOffline
+      - name: Compile NeoForge
+        run: chmod +x gradlew && ./gradlew --no-daemon compileJava --console=plain
