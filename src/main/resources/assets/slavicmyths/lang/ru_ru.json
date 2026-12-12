@@ -9622,4 +9622,13 @@
   "entity.slavicmyths.academy_bookworm.phase.4": "Полное слияние",
   "slavicmyths.academy.bookworm.charge": "Насыщение архива: %s/100",
   "slavicmyths.academy.seal.bookworm": "Печать библиотеки активирована. Печати академии: %s/6"
+,
+  "entity.slavicmyths.academy_archalchemist": "Архалхимик",
+  "item.slavicmyths.academy_archalchemist_spawn_egg": "Яйцо призыва Архалхимика",
+  "entity.slavicmyths.academy_archalchemist.phase.1": "Архалхимик",
+  "entity.slavicmyths.academy_archalchemist.phase.2": "Неконтролируемая мутация",
+  "entity.slavicmyths.academy_archalchemist.phase.3": "Алхимическая химера",
+  "slavicmyths.academy.archalchemist.charge": "Накопление мора: %s/100",
+  "slavicmyths.academy.archalchemist.overload": "Перегрузка: %s сек.",
+  "slavicmyths.academy.seal.archalchemist": "Печать алхимии активирована. Печати академии: %s/6"
 }

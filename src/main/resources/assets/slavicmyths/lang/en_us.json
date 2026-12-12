@@ -9606,4 +9606,13 @@
   "entity.slavicmyths.academy_bookworm.phase.4": "Complete Fusion",
   "slavicmyths.academy.bookworm.charge": "Archive Saturation: %s/100",
   "slavicmyths.academy.seal.bookworm": "Library seal activated. Academy seals: %s/6"
+,
+  "entity.slavicmyths.academy_archalchemist": "Archalchemist",
+  "item.slavicmyths.academy_archalchemist_spawn_egg": "Archalchemist Spawn Egg",
+  "entity.slavicmyths.academy_archalchemist.phase.1": "Archalchemist",
+  "entity.slavicmyths.academy_archalchemist.phase.2": "Uncontrolled Mutation",
+  "entity.slavicmyths.academy_archalchemist.phase.3": "Alchemical Chimera",
+  "slavicmyths.academy.archalchemist.charge": "Mor charge: %s/100",
+  "slavicmyths.academy.archalchemist.overload": "Overload: %s s",
+  "slavicmyths.academy.seal.archalchemist": "Alchemy seal activated. Academy seals: %s/6"
 }

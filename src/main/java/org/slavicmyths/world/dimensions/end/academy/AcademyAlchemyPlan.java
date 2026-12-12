@@ -112,6 +112,8 @@ public final class AcademyAlchemyPlan implements AcademyVoxelPlan {
             return null;
         }
         if(q>=31)return null;
+        // Clear central combat space of the forbidden laboratory; retain perimeter equipment and access.
+        if(x<0&&z<0&&y>=-9&&y<=-1&&a>=9&&a<=28&&q>=7&&q<=30)return null;
         if(l==9&&(a==8||a==29||q%8==0))return BEAM;
         if(a==8||a==29){
             if(l<=4&&between(q,10,28)&&q%6<=3)return (f==-1||f==0)&&x>0?BARREL:LIBRARY_SHELF_Z;

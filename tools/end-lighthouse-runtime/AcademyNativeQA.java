@@ -279,4 +279,22 @@ public final class AcademyNativeQA {
         t.succeed();
     }
 
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyArchalchemistRegistrationAndPersistence(GameTestHelper t){
+        var w=t.getLevel();var boss=org.slavicmyths.entity.boss.end.academy.ArchalchemistContent.TYPE.get().create(w);
+        check(boss!=null&&boss.getMaxHealth()==3000F&&boss.getHealth()==3000F,"archalchemist HP");
+        check(boss.phase()==1&&!boss.instinct(),"human first phase");
+        check(!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(org.slavicmyths.registry.ModEffects.VOID_BLIGHT,400,4)),"void blight immunity");
+        var skill=org.slavicmyths.entity.boss.end.academy.ArchalchemistSkill.class;
+        check(org.slavicmyths.entity.boss.end.academy.ArchalchemistSkill.phase(2401,3000)==1&&org.slavicmyths.entity.boss.end.academy.ArchalchemistSkill.phase(2400,3000)==2&&org.slavicmyths.entity.boss.end.academy.ArchalchemistSkill.phase(1500,3000)==3,"20/30/50 phase bounds");
+        boss.addCharge(99);check(!boss.consumeCharge(),"charge threshold");boss.addCharge(3);check(boss.charge()==100&&boss.consumeCharge()&&boss.overload()==240,"first overload");
+        boss.addCharge(25);check(boss.charge()==0&&!boss.consumeCharge(),"no charging during overload");
+        boss.bind(new BlockPos(100,70,100));var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putFloat("Health",1400);tag.putInt("Form",3);tag.putInt("Overload",0);tag.putInt("MorCharge",73);
+        var reload=org.slavicmyths.entity.boss.end.academy.ArchalchemistContent.TYPE.get().create(w);reload.load(tag);
+        check(reload.phase()==3&&reload.instinct()&&reload.charge()==73&&reload.arena().equals(new BlockPos(100,70,100)),"third phase and charge persistence");
+        check(reload.getBbWidth()>boss.getBbWidth(),"phase-dependent collision bounds");
+        check(org.slavicmyths.entity.boss.end.academy.ArchalchemistContent.EGG.get() instanceof net.minecraft.world.item.SpawnEggItem,"spawn egg");
+        t.succeed();
+    }
 }
