@@ -108,7 +108,7 @@ public final class SevenSeasStaff extends Item implements WeaponInputHandler {
             double a=2*Math.PI*i/32;
             p.serverLevel().sendParticles(ParticleTypes.BUBBLE_POP,p.getX()+AURA_RADIUS*Math.cos(a),p.getY()+.25,p.getZ()+AURA_RADIUS*Math.sin(a),1,.05,.12,.05,0);
         }
-        p.serverLevel().sendParticles(ParticleTypes.HEART,p.getX(),p.getY()+1,p.getZ(),3,.4,.4,.01);
+        p.serverLevel().sendParticles(ParticleTypes.HEART,p.getX(),p.getY()+1,p.getZ(),3,.4,.4,.4,.01);
     }
     private static void clearAura(ServerPlayer p){
         var d=PathData.data(p);d.remove(AURA_END);d.remove(AURA_NEXT);d.remove(AURA_DIM);
