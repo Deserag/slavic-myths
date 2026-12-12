@@ -181,8 +181,9 @@ public final class BuyanSupportGameTests {
         recipient.setHealth(1); recipient.heal(8);
         h.assertTrue(Math.abs(recipient.getHealth()-11.4F)<.002,"Auras stack or disappear on weapon swap");
         recipient.setHealth(1);
-        h.runAfterDelay(60,()->{
-            h.assertTrue(Math.abs(recipient.getHealth()-2.3F)<.002,"Pulse duplicated or disappeared on weapon swap");
+        h.runAfterDelay(59,()->h.assertTrue(Math.abs(recipient.getHealth()-1)<.002,"Aura pulsed before 60 ticks"));
+        h.runAfterDelay(61,()->{
+            h.assertTrue(Math.abs(recipient.getHealth()-2.3F)<.002,"Pulse duplicated or disappeared on weapon swap, health="+recipient.getHealth()+", now="+h.getLevel().getGameTime()+", next="+PathData.data(a).getLong("SevenSeasAuraNext"));
             a.discard(); b.discard(); recipient.discard(); board.removePlayerTeam(team); h.succeed();
         });
     }
@@ -255,7 +256,8 @@ public final class BuyanSupportGameTests {
     @GameTest(template="empty", timeoutTicks=100)
     public static void templeBuildWritesNativeBlueprint(GameTestHelper h) {
         var origin=plaza(h);
-        h.assertTrue(BuyanGateTemple.placeAt(h.getLevel(),origin)==null,"Clear plaza rejected");
+        var error=BuyanGateTemple.placeAt(h.getLevel(),origin);
+        h.assertTrue(error==null,"Clear plaza rejected: "+error);
         var blueprint=BuyanGateTemple.blueprint();
         for(var e:blueprint.entrySet())h.assertTrue(h.getLevel().getBlockState(origin.offset(e.getKey())).equals(e.getValue()),"Native temple differs at "+e.getKey());
         h.assertTrue(BuyanGateTemple.placeAt(h.getLevel(),origin)!=null,"Existing temple rebuilt");
@@ -271,7 +273,7 @@ public final class BuyanSupportGameTests {
         for(int x=-16;x<=16;x++)for(int z=-16;z<=16;z++)if(BuyanGateTemple.inside(x,z)) {
             h.assertTrue(h.getLevel().getBlockState(origin.offset(x,0,z)).equals(BuyanGateTemple.plaza(x,z)),"Failure changed plaza");
             for(int y=1;y<=33;y++)if(!origin.offset(x,y,z).equals(obstacle))
-                h.assertTrue(h.getLevel().getBlockState(origin.offset(x,y,z)).isAir(),"Failure partially placed temple");
+                h.assertTrue(h.getLevel().getBlockState(origin.offset(x,y,z)).isAir(),"Failure partially placed temple at "+origin.offset(x,y,z)+" block="+h.getLevel().getBlockState(origin.offset(x,y,z)));
         }
         h.succeed();
     }
@@ -321,6 +323,44 @@ public final class BuyanSupportGameTests {
                 p.discard();h.succeed();
             });
         });
+    }
+
+    private static void leaveThroughNativeReturn(ServerPlayer p) throws Exception {
+        var state=java.util.Arrays.stream(BuyanGateTravel.class.getDeclaredClasses()).filter(c->c.getSimpleName().equals("State")).findFirst().orElseThrow();
+        var get=state.getDeclaredMethod("get",net.minecraft.server.level.ServerLevel.class);get.setAccessible(true);
+        var leave=BuyanGateTravel.class.getDeclaredMethod("leave",ServerPlayer.class,BuyanState.Site.class,state);leave.setAccessible(true);
+        leave.invoke(null,p,null,get.invoke(null,p.server.overworld()));
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void gateReturnUsesNativeBedRespawn(GameTestHelper h) throws Exception {
+        var p=player(h);var bed=h.absolutePos(new BlockPos(25,2,25));
+        for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)h.getLevel().setBlock(bed.offset(x,-1,z),Blocks.STONE.defaultBlockState(),2);
+        var foot=Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING,net.minecraft.core.Direction.SOUTH);
+        h.getLevel().setBlock(bed,foot,2);
+        h.getLevel().setBlock(bed.south(),foot.setValue(net.minecraft.world.level.block.BedBlock.PART,net.minecraft.world.level.block.state.properties.BedPart.HEAD),2);
+        p.setRespawnPosition(net.minecraft.world.level.Level.OVERWORLD,bed.south(),0,false,false);
+        leaveThroughNativeReturn(p);
+        h.assertTrue(p.blockPosition().distSqr(bed)<25,"Return did not use bed spawn");
+        h.assertTrue(h.getLevel().getBlockState(bed).is(Blocks.RED_BED)&&h.getLevel().getBlockState(bed.south()).is(Blocks.RED_BED),"Return destroyed bed");
+        h.assertTrue(h.getLevel().noCollision(p)&&!h.getLevel().containsAnyLiquid(p.getBoundingBox()),"Bed return unsafe");
+        h.assertTrue(p.fallDistance==0&&p.getDeltaMovement().lengthSqr()==0,"Return retained falling motion");
+        p.discard();h.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void gateReturnUsesAnchorWithoutConsumingCharge(GameTestHelper h) throws Exception {
+        var p=player(h);var nether=p.server.getLevel(net.minecraft.world.level.Level.NETHER);
+        h.assertTrue(nether!=null,"Native test server has no Nether level");
+        var anchor=new BlockPos(h.absolutePos(BlockPos.ZERO).getX(),80,h.absolutePos(BlockPos.ZERO).getZ());
+        for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)for(int y=-1;y<5;y++)
+            nether.setBlock(anchor.offset(x,y,z),(y==-1?Blocks.STONE:Blocks.AIR).defaultBlockState(),2);
+        nether.setBlock(anchor,Blocks.RESPAWN_ANCHOR.defaultBlockState().setValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE,4),2);
+        p.setRespawnPosition(net.minecraft.world.level.Level.NETHER,anchor,0,false,false);
+        leaveThroughNativeReturn(p);
+        h.assertTrue(p.serverLevel()==nether&&p.blockPosition().distSqr(anchor)<25,"Return did not use charged Nether anchor");
+        h.assertTrue(nether.getBlockState(anchor).getValue(net.minecraft.world.level.block.RespawnAnchorBlock.CHARGE)==4,"Return consumed anchor charge");
+        h.assertTrue(nether.noCollision(p)&&!nether.containsAnyLiquid(p.getBoundingBox()),"Anchor return unsafe");
+        p.discard();h.succeed();
     }
 
 }
