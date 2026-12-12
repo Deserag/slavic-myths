@@ -65,7 +65,7 @@ public final class BuyanIslandAuditServer {
                 var site=terrain.completedSites().getFirst();
                 if(!nature.finishedAt(site)||BuyanCityPlan.savedLayout(world,site)==null)return;
                 need(BuyanCityHousing.hasBuilt(world,site)&&BuyanTerem.hasBuilt(world,site),"native city, housing and prince palace built");
-                player=player(world,new Vec3(cx+.5,site.waterLevel()+100,cz+.5),"BuyanIslandQA");stage=2;
+                player=player(world,Vec3.atBottomCenterOf(BuyanTerem.princeHome(world,site)).add(3,0,0),"BuyanIslandQA");stage=2;
             }else if(stage==2){
                 var princes=world.getEntitiesOfClass(Villager.class,new AABB(cx-400,-64,cz-400,cx+400,320,cz+400),v->"knyaz".equals(v.getData(VillageRoles.BUYAN_ROLE)));
                 if(princes.isEmpty()){if(++wait>2000)throw new AssertionError("Generated city did not produce its real prince");return;}

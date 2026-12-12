@@ -65,6 +65,7 @@ public final class BuyanSupportGameTests {
                 new GameProfile(UUID.randomUUID(), "BuyanQA"+UUID.randomUUID().toString().substring(0,8)), ClientInformation.createDefault());
         player.connection = new Listener(player);
         player.setGameMode(GameType.SURVIVAL);
+        player.getFoodData().setFoodLevel(17);
         player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3))));
         player.setNoGravity(true);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SEVEN_SEAS_STAFF.get()));
