@@ -12,21 +12,21 @@ import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
 /** Exact pre-migration slot ordering, labels, modes and cooldown arithmetic, including overflow. */
 public final class WeaponHudCatalogOffline {
     private enum BadlandsLegacy {
-        SWORD("badlands_sword","����������� ���",0,16,1.6F,1400,"������"),
-        AXE("badlands_axe","����������� �����",0,22,1F,1400,"������ ����"),
-        SPEAR("badlands_spear","����������� �����",0,17,1.3F,1400,"������ �����"),
-        BERDYSH("badlands_berdysh","����������� ������",0,20,1.05F,1400,"������� ������"),
-        MACE("badlands_mace","����������� ������",0,23,.85F,1400,"���� �� �����"),
-        SCYTHE("badlands_scythe","����������� ����",0,18,1.25F,1400,"�����"),
-        BOW("badlands_bow","����������� ���",0,0,0,1400,"���������� �������"),
-        CROSSBOW("badlands_crossbow","����������� ���������",0,0,0,1400,"������ ����"),
-        HORN("badlands_wind_horn","����� ������ ������",1,22,1.2F,1800,"���� �����","����� �����"),
-        TONGS("badlands_gold_tongs","������ ��������� �����",1,24,1.05F,1900,"������� ������","������� ����"),
-        HEART("badlands_clay_heart","������ ����� �����",2,0,0,2400,"����� ��������","�������� ����������","����� �����","���������� ��������"),
-        GREAT_BOW("badlands_great_bow","������� ��� ������ �����",2,0,0,2400,"�������� �����","�������� ����","���������� ������","��������� ���������"),
-        FURNACE("badlands_aspid_furnace","���� ������",2,0,0,2400,"���������� ���������","������� ������","������ �������","����������� �������"),
-        GAUNTLETS("badlands_malachite_gauntlets","����������� ��������",2,0,0,2400,"������� ������","���������� �����","������ ��� �����","������ ��� �����"),
-        CROWN("badlands_copper_crown","������ �����",2,0,0,2400,"������ ����","���� ����","��������� ����������","������ ����������� �������");
+        SWORD("badlands_sword","Малахитовый меч",0,16,1.6F,1400,"Размах"),
+        AXE("badlands_axe","Малахитовый топор",0,22,1F,1400,"Тяжёлый удар"),
+        SPEAR("badlands_spear","Малахитовое копьё",0,17,1.3F,1400,"Бросок копья"),
+        BERDYSH("badlands_berdysh","Малахитовый бердыш",0,20,1.05F,1400,"Широкий размах"),
+        MACE("badlands_mace","Малахитовая булава",0,23,.85F,1400,"Удар по земле"),
+        SCYTHE("badlands_scythe","Малахитовая коса",0,18,1.25F,1400,"Жатва"),
+        BOW("badlands_bow","Малахитовый лук",0,0,0,1400,"Прицельный выстрел"),
+        CROSSBOW("badlands_crossbow","Малахитовый самострел",0,0,0,1400,"Тяжёлый болт"),
+        HORN("badlands_wind_horn","Рожок буйных ветров",1,22,1.2F,1800,"Глас ветра","Песнь небес"),
+        TONGS("badlands_gold_tongs","Златые кузнечные клещи",1,24,1.05F,1900,"Золотой капкан","Золотая жила"),
+        HEART("badlands_clay_heart","Сердце живой глины",2,0,0,2400,"Кулак Иванушки","Глиняное погребение","Живая глина","Воплощение Иванушки"),
+        GREAT_BOW("badlands_great_bow","Великий лук гиблой земли",2,0,0,2400,"Каменное копьё","Ядовитое жало","Пронзающая смерть","Проклятие Василиска"),
+        FURNACE("badlands_aspid_furnace","Горн Аспида",2,0,0,2400,"Раскалённый самородок","Дыхание Аспида","Медная картечь","Пробуждение горнила"),
+        GAUNTLETS("badlands_malachite_gauntlets","Малахитовые рукавицы",2,0,0,2400,"Парящие молоты","Магическая кирка","Власть над водой","Власть над огнём"),
+        CROWN("badlands_copper_crown","Медный венец",2,0,0,2400,"Рудный залп","Шипы недр","Магнитное притяжение","Призыв малахитовых големов");
         public final String id,name;public final int rank,durability;public final float damage,speed;public final String[] skills;
         BadlandsLegacy(String id,String name,int rank,float damage,float speed,int durability,String... skills){this.id=id;this.name=name;this.rank=rank;this.damage=damage;this.speed=speed;this.durability=durability;this.skills=skills;}
         public int cooldown(int slot) {

@@ -246,4 +246,81 @@ public final class BuyanSupportGameTests {
         for(int i=0;i<3;i++)h.assertTrue(p.getInventory().getItem(i).getCount()==1,"Preflight consumed tokens");
         p.discard();h.succeed();
     }
+    private static BlockPos plaza(GameTestHelper h) {
+        BlockPos origin=h.absolutePos(new BlockPos(23,2,23));
+        for(int x=-16;x<=16;x++)for(int z=-16;z<=16;z++)if(BuyanGateTemple.inside(x,z))
+            h.getLevel().setBlock(origin.offset(x,0,z),BuyanGateTemple.plaza(x,z),2);
+        return origin;
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void templeBuildWritesNativeBlueprint(GameTestHelper h) {
+        var origin=plaza(h);
+        h.assertTrue(BuyanGateTemple.placeAt(h.getLevel(),origin)==null,"Clear plaza rejected");
+        var blueprint=BuyanGateTemple.blueprint();
+        for(var e:blueprint.entrySet())h.assertTrue(h.getLevel().getBlockState(origin.offset(e.getKey())).equals(e.getValue()),"Native temple differs at "+e.getKey());
+        h.assertTrue(BuyanGateTemple.placeAt(h.getLevel(),origin)!=null,"Existing temple rebuilt");
+        for(var e:blueprint.entrySet())h.assertTrue(h.getLevel().getBlockState(origin.offset(e.getKey())).equals(e.getValue()),"Rejected rebuild changed blocks");
+        h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void templeOccupiedInteriorFailsWithoutWrites(GameTestHelper h) {
+        var origin=plaza(h);var obstacle=origin.offset(0,12,0);
+        h.getLevel().setBlock(obstacle,Blocks.CHEST.defaultBlockState(),2);
+        h.assertTrue(BuyanGateTemple.placeAt(h.getLevel(),origin)!=null,"Occupied interior accepted");
+        h.assertTrue(h.getLevel().getBlockState(obstacle).is(Blocks.CHEST),"Failure removed obstacle");
+        for(int x=-16;x<=16;x++)for(int z=-16;z<=16;z++)if(BuyanGateTemple.inside(x,z)) {
+            h.assertTrue(h.getLevel().getBlockState(origin.offset(x,0,z)).equals(BuyanGateTemple.plaza(x,z)),"Failure changed plaza");
+            for(int y=1;y<=33;y++)if(!origin.offset(x,y,z).equals(obstacle))
+                h.assertTrue(h.getLevel().getBlockState(origin.offset(x,y,z)).isAir(),"Failure partially placed temple");
+        }
+        h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void remoteHandInCannotConsumeTrophies(GameTestHelper h) throws Exception {
+        var p=player(h);p.getInventory().clearContent();
+        var method=BuyanGateTravel.class.getDeclaredMethod("trophies");method.setAccessible(true);
+        @SuppressWarnings("unchecked") var tokens=(java.util.List<net.minecraft.world.item.Item>)method.invoke(null);
+        for(int i=0;i<9;i++)p.getInventory().setItem(i,new ItemStack(tokens.get(i),2));
+        h.assertTrue(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"Hand-in without nearby prince accepted");
+        for(int i=0;i<9;i++)h.assertTrue(p.getInventory().getItem(i).getCount()==2,"Remote failure consumed trophy");
+        p.discard();h.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void stonePersistentCooldownRejectsReplacementAndNativeReload(GameTestHelper h) {
+        var p=player(h);long ready=h.getLevel().getGameTime()+600;
+        PathData.data(p).putLong("BuyanReturnStoneReady",ready);
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        var before=p.position();var result=p.getMainHandItem().getItem().use(h.getLevel(),p,InteractionHand.MAIN_HAND);
+        h.assertTrue(result.getResult()==net.minecraft.world.InteractionResult.FAIL&&p.position().equals(before),"Persistent cooldown allowed stone use");
+        p.getCooldowns().removeCooldown(ModItems.BUYAN_RETURN_STONE.get());
+        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        h.assertTrue(p.getMainHandItem().getItem().use(h.getLevel(),p,InteractionHand.MAIN_HAND).getResult()==net.minecraft.world.InteractionResult.FAIL,"Replacement bypassed ledger");
+        var tag=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());var restored=detachedPlayer(h);restored.load(tag);
+        restored.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        h.assertTrue(PathData.data(restored).getLong("BuyanReturnStoneReady")==ready,"Native save/load lost stone deadline");
+        h.assertTrue(restored.getMainHandItem().getItem().use(h.getLevel(),restored,InteractionHand.MAIN_HAND).getResult()==net.minecraft.world.InteractionResult.FAIL,"Native reload bypassed deadline");
+        restored.discard();p.discard();h.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void crownWaterBreathingSwimAndPotionCoexist(GameTestHelper h) {
+        var p=player(h);crown(p,true);
+        var at=p.blockPosition();
+        for(int x=-1;x<=1;x++)for(int z=-1;z<=1;z++)for(int y=0;y<3;y++)h.getLevel().setBlock(at.offset(x,y,z),Blocks.WATER.defaultBlockState(),2);
+        p.setAirSupply(3);
+        h.runAfterDelay(5,()->{
+            h.assertTrue(p.getAirSupply()>=p.getMaxAirSupply()-1,"Crown did not replenish underwater air");
+            h.assertTrue(Math.abs(p.getAttributeValue(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED)-1.2)<.001,"Crown swim multiplier");
+            h.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION),"Crown underwater vision absent");
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION,1200,0));
+            crown(p,false);
+            h.runAfterDelay(3,()->{
+                h.assertTrue(p.hasEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION)&&p.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION).getDuration()>1000,"Removing crown removed potion vision");
+                h.assertTrue(Math.abs(p.getAttributeValue(net.neoforged.neoforge.common.NeoForgeMod.SWIM_SPEED)-1)<.001,"Swim bonus survived removal");
+                p.discard();h.succeed();
+            });
+        });
+    }
+
 }

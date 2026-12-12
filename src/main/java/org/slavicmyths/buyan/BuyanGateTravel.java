@@ -190,11 +190,11 @@ public final class BuyanGateTravel {
     private static boolean arrive(ServerPlayer p){
         ServerLevel w=p.server.overworld();State state=State.get(w);
         BuyanState.Site site=nearest(w,p);
-        if(site==null){message(p,"����� ���������� ��� �� ���������.");return false;}
-        if(onIsland(p,site)){message(p,"�� ��� �� �����.");return false;}
+        if(site==null){message(p,"Врата мироздания ещё не построены.");return false;}
+        if(onIsland(p,site)){message(p,"Вы уже на Буяне.");return false;}
         BlockPos o=origin(w,site);
         Vec3 dest=Vec3.atBottomCenterOf(o.offset(0,1,10));
-        if(!safe(w,p,dest)){message(p,"�������� �������� ������.");return false;}
+        if(!safe(w,p,dest)){message(p,"Площадка прибытия занята.");return false;}
         if(!move(p,w,dest,180,0))return false;
         state.clear(p);
         p.displayClientMessage(Component.translatable("buyan.final.arrived"),true);
@@ -205,8 +205,8 @@ public final class BuyanGateTravel {
         // Native living-player respawn lookup preserves the bed/anchor and does not consume an anchor charge.
         DimensionTransition spawn=p.findRespawnPositionAndUseSpawnBlock(true,DimensionTransition.DO_NOTHING);
         Vec3 dest=safeNear(spawn.newLevel(),p,spawn.pos());
-        if(dest==null){message(p,"���������� ����� ����������� ����������.");return;}
-        if(move(p,spawn.newLevel(),dest,spawn.yRot(),spawn.xRot())){state.clear(p);message(p,"�� ���������� �� ����� �����������.");}
+        if(dest==null){message(p,"Безопасная точка возрождения недоступна.");return;}
+        if(move(p,spawn.newLevel(),dest,spawn.yRot(),spawn.xRot())){state.clear(p);message(p,"Вы возвращены на точку возрождения.");}
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
         if(!(event.getEntity() instanceof ServerPlayer p)||!p.isAlive()||p.isSpectator())return;
@@ -230,10 +230,10 @@ public final class BuyanGateTravel {
     public static final class ReturnStone extends Item {
         public ReturnStone(){super(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));}
         @Override public Component getName(ItemStack stack){
-            return Component.translatableWithFallback(getDescriptionId(),"������ ����������� �� ����").withStyle(ChatFormatting.GOLD);
+            return Component.translatableWithFallback(getDescriptionId(),"Камень возвращения на Буян").withStyle(ChatFormatting.GOLD);
         }
         @Override public void appendHoverText(ItemStack stack,TooltipContext context,java.util.List<Component> lines,TooltipFlag flags){
-            lines.add(Component.translatableWithFallback("item.slavicmyths.buyan_return_stone.desc","���: ����������� �� ����. ����� ���������� � ����� ����� �����������.").withStyle(ChatFormatting.AQUA));
+            lines.add(Component.translatableWithFallback("item.slavicmyths.buyan_return_stone.desc","ПКМ: перемещение на Буян. Врата возвращают к вашей точке возрождения.").withStyle(ChatFormatting.AQUA));
         }
         @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
             ItemStack stack=player.getItemInHand(hand);

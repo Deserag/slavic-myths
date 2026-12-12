@@ -30,11 +30,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Static Buyan resource verification
         run: python tools/verify_buyan_final.py
-      - name: Production build and focused existing regression suites
+      - name: Production build
+        id: production
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle clean build verifyBuyanFinalOffline --console=plain
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle clean build --console=plain
+      - name: Focused existing regression suites
+        run: ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle verifyBuyanFinalOffline --console=plain
       - name: Isolated headless GameTests
+        if: ${{ !cancelled() && steps.production.outcome == 'success' }}
         run: ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanFinalQa --console=plain
       - name: Preserve logs and production JAR
         if: always()
