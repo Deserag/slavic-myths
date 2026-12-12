@@ -40,7 +40,7 @@ public final class BookwormEncounter {
         for(var site:ManualStructureRecords.get(w).entries()){
             if(!academy(site)||AcademyProgress.get(w).has(site.id(),AcademyProgress.Seal.LIBRARIAN))continue;
             BlockPos center=center(w,site);Vec3 home=Vec3.atBottomCenterOf(center);
-            if(w.players().stream().noneMatch(p->p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&p.position().distanceToSqr(home)<24*24)||!w.hasChunkAt(center)||!w.hasChunkAt(center.offset(8,0,0)))continue;
+            if(w.players().stream().noneMatch(p->p.isAlive()&&!p.isSpectator()&&p.position().distanceToSqr(home)<24*24)||!w.hasChunkAt(center)||!w.hasChunkAt(center.offset(8,0,0)))continue;
             var ledger=ledger(w);
             if(ledger.spawned.getBoolean(site.id().toString()))continue;
             var b=BookwormContent.TYPE.get().create(w);if(b==null)continue;b.moveTo(home.x+8,home.y,home.z,0,0);

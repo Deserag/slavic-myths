@@ -56,6 +56,7 @@ public final class MorStudent extends Monster {
     @Override public void aiStep(){super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;initialize();
         if(owner!=null&&(w.getGameTime()>=expires||!(w.getEntity(owner) instanceof LivingEntity e)||!e.isAlive())){discard();return;}
         if(w.getDifficulty()==Difficulty.PEACEFUL){discard();return;}
+        if(owner==null&&site!=null&&home!=null&&w.getGameTime()%20==0&&org.slavicmyths.worldgen.ManualStructureRecords.get(w).entries().stream().anyMatch(a->a.id().equals(site)&&getY()<a.arrival().getY()-1&&Math.abs(getX()-a.arrival().getX())<=65&&Math.abs(getZ()-(a.arrival().getZ()-55))<=60)){discard();return;}
         if(home!=null&&position().distanceToSqr(Vec3.atCenterOf(home))>48*48){discard();return;}
         setNoGravity(spirit());if(--scan<=0){scan=10;LivingEntity next=w.getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(24,12,24),this::eligible).stream().filter(this::hasLineOfSight).min(java.util.Comparator.comparingDouble(this::distanceToSqr)).orElse(null);setTarget(next);}
         LivingEntity p=getTarget();if(!eligible(p)){setTarget(null);p=null;}

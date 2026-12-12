@@ -9665,4 +9665,9 @@
   "entity.slavicmyths.academy_mor_student_zombie": "Моровой зомби-студент",
   "item.slavicmyths.academy_mor_student_spirit_spawn_egg": "Яйцо призыва морового духа",
   "item.slavicmyths.academy_mor_student_zombie_spawn_egg": "Яйцо призыва морового зомби"
+,
+  "entity.slavicmyths.academy_primordial_mor": "Первородное порождение мора",
+  "item.slavicmyths.academy_primordial_mor_spawn_egg": "Яйцо призыва Первородного порождения мора",
+  "slavicmyths.academy.primordial_mor.charge": "Распространение мора: %s/100",
+  "slavicmyths.academy.primordial_mor.victory": "Первородное порождение мора повержено. Затерянная академия очищена."
 }

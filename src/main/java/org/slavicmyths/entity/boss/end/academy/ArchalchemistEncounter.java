@@ -40,7 +40,7 @@ public final class ArchalchemistEncounter {
         for(var site:ManualStructureRecords.get(w).entries()){
             if(!academy(site)||AcademyProgress.get(w).has(site.id(),AcademyProgress.Seal.ALCHEMIST))continue;
             BlockPos center=center(w,site);Vec3 home=Vec3.atBottomCenterOf(center);
-            if(w.players().stream().noneMatch(p->p.isAlive()&&!p.isSpectator()&&!p.isCreative()&&p.position().distanceToSqr(home)<18*18)||!w.hasChunkAt(center))continue;
+            if(w.players().stream().noneMatch(p->p.isAlive()&&!p.isSpectator()&&p.position().distanceToSqr(home)<18*18)||!w.hasChunkAt(center))continue;
             var ledger=ledger(w);
             if(ledger.spawned.getBoolean(site.id().toString()))continue;
             var b=ArchalchemistContent.TYPE.get().create(w);if(b==null)continue;b.moveTo(home.x,home.y,home.z,0,0);

@@ -6,7 +6,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 public final class AcademyMorFaction {
     public static final TagKey<EntityType<?>> MEMBERS=TagKey.create(Registries.ENTITY_TYPE,ResourceLocation.fromNamespaceAndPath("slavicmyths","academy_mor_faction"));
-    public static boolean member(Entity e){return e!=null&&(e.getType().is(MEMBERS)||e instanceof MorStudent||e instanceof Magister||e instanceof Mentor||e instanceof MentorSupport||e instanceof Bookworm||e instanceof ArchiveBook||e instanceof Archalchemist||e instanceof DreamEater||e instanceof DreamMirror||e instanceof VoidArchitect||e.getTags().contains("slavicmyths_archalchemist_experiment"));}
+    public static boolean member(Entity e){return e!=null&&(e.getType().is(MEMBERS)||e instanceof PrimordialMor||e instanceof MorStudent||e instanceof Magister||e instanceof Mentor||e instanceof MentorSupport||e instanceof Bookworm||e instanceof ArchiveBook||e instanceof Archalchemist||e instanceof DreamEater||e instanceof DreamMirror||e instanceof VoidArchitect||e.getTags().contains("slavicmyths_archalchemist_experiment"));}
     public static boolean enemy(LivingEntity e){return e!=null&&e.isAlive()&&!e.isSpectator()&&!(e instanceof Player p&&p.isCreative())&&!member(e);}
     private AcademyMorFaction(){}
 }

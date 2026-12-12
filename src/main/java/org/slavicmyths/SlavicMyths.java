@@ -102,6 +102,7 @@ public final class SlavicMyths {
         org.slavicmyths.entity.boss.end.academy.DreamEaterContent.init();
         org.slavicmyths.entity.boss.end.academy.VoidArchitectContent.init();
         org.slavicmyths.entity.boss.end.academy.MorStudentContent.init();
+        org.slavicmyths.entity.boss.end.academy.PrimordialMorContent.init();
         bus.addListener(org.slavicmyths.entity.boss.end.stargazer.StargazerContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.academy.MagisterContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.academy.MentorContent::attributes);
@@ -110,6 +111,7 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.entity.boss.end.academy.DreamEaterContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.academy.VoidArchitectContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.academy.MorStudentContent::attributes);
+        bus.addListener(org.slavicmyths.entity.boss.end.academy.PrimordialMorContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.lighthouse.GuardianContent::attributes);
         bus.addListener(org.slavicmyths.entity.boss.end.whale.WhaleContent::attributes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(org.slavicmyths.entity.boss.end.whale.WhalePopulation::tick);

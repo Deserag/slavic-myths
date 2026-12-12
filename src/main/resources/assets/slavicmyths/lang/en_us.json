@@ -9649,4 +9649,9 @@
   "entity.slavicmyths.academy_mor_student_zombie": "Mor Zombie Student",
   "item.slavicmyths.academy_mor_student_spirit_spawn_egg": "Mor Student Spirit Spawn Egg",
   "item.slavicmyths.academy_mor_student_zombie_spawn_egg": "Mor Zombie Student Spawn Egg"
+,
+  "entity.slavicmyths.academy_primordial_mor": "Primordial Mor",
+  "item.slavicmyths.academy_primordial_mor_spawn_egg": "Primordial Mor Spawn Egg",
+  "slavicmyths.academy.primordial_mor.charge": "Mor propagation: %s/100",
+  "slavicmyths.academy.primordial_mor.victory": "Primordial Mor defeated. Lost Academy cleared."
 }

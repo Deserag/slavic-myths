@@ -347,4 +347,18 @@ public final class AcademyNativeQA {
         check(restored.female()==zombie.female()&&net.minecraft.world.item.ItemStack.matches(restored.getMainHandItem(),zombie.getMainHandItem()),"gender and equipment persist");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyPrimordialMorContracts(GameTestHelper t){
+        var b=org.slavicmyths.entity.boss.end.academy.PrimordialMorContent.TYPE.get().create(t.getLevel());
+        check(b!=null&&b.getHealth()==6000F&&b.getMaxHealth()==6000F,"final boss health");
+        b.addCharge(49);check(b.nextThreshold()==0,"no early major");b.addCharge(1);check(b.nextThreshold()==50,"half threshold");
+        var tag=b.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putBoolean("Half",true);tag.putInt("Charge",50);
+        b.load(tag);check(b.half()&&b.charge()==50&&b.nextThreshold()==0,"half does not reset or repeat");b.addCharge(50);check(b.nextThreshold()==100,"full threshold");
+        check(org.slavicmyths.entity.boss.end.academy.PrimordialMorSkill.nextThreshold(0,false)==0,"new cycle");
+        check(!org.slavicmyths.entity.boss.end.academy.VoidBlight.infect(b),"mor immunity");
+        check(org.slavicmyths.entity.boss.end.academy.PrimordialMorSkill.CRUSH.damage==28&&org.slavicmyths.entity.boss.end.academy.PrimordialMorSkill.CRUSH.recovery==80,"heavy attack recovery");
+        check(org.slavicmyths.entity.boss.end.academy.PrimordialMorContent.EGG.get() instanceof net.minecraft.world.item.SpawnEggItem,"spawn egg");
+        t.succeed();
+    }
 }

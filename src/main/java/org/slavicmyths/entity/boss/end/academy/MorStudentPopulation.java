@@ -14,13 +14,13 @@ import org.slavicmyths.world.dimensions.end.academy.*;
 public final class MorStudentPopulation {
     @SubscribeEvent public static void tick(LevelTickEvent.Post e){
         if(!(e.getLevel() instanceof ServerLevel w)||w.getDifficulty()==Difficulty.PEACEFUL||w.getGameTime()%200!=0)return;
-        for(var p:w.players()){if(!p.isAlive()||p.isCreative()||p.isSpectator())continue;
+        for(var p:w.players()){if(!p.isAlive()||p.isSpectator())continue;
             var at=p.blockPosition();var bounds=new net.minecraft.world.level.levelgen.structure.BoundingBox(at.getX()-24,at.getY()-10,at.getZ()-24,at.getX()+24,at.getY()+10,at.getZ()+24);
             for(var site:ManualStructureRecords.get(w).overlapping(bounds)){
                 if(!site.family().equals("site/academy")||!site.bounds().isInside(at)||w.getEntitiesOfClass(MorStudent.class,p.getBoundingBox().inflate(40,12,40),s->!s.summoned()).size()>=6)continue;
                 BlockPos origin=site.arrival().offset(0,-1,-55);var plan=new AcademyCampusPlan(w.getSeed()^origin.asLong());var rng=w.getRandom();
                 for(int i=0;i<24;i++){int dx=rng.nextInt(41)-20,dz=rng.nextInt(41)-20;if(dx*dx+dz*dz<100)continue;
-                    BlockPos base=at.offset(dx,0,dz);for(int dy=-3;dy<=3;dy++){BlockPos pos=base.offset(0,dy,0);if(!site.bounds().isInside(pos)||!w.hasChunkAt(pos))continue;BlockPos rel=pos.subtract(origin);var floor=plan.material(rel.getX(),rel.getY()-1,rel.getZ());if(floor!=AcademyMainPlan.Material.FLOOR&&floor!=AcademyMainPlan.Material.DARK_TILE&&floor!=AcademyMainPlan.Material.PURPLE_RUNE&&floor!=AcademyMainPlan.Material.WOOD)continue;
+                    BlockPos base=at.offset(dx,0,dz);for(int dy=-3;dy<=3;dy++){BlockPos pos=base.offset(0,dy,0);if(!site.bounds().isInside(pos)||!w.hasChunkAt(pos))continue;BlockPos rel=pos.subtract(origin);if(rel.getY()<0&&Math.abs(rel.getX())<=65&&Math.abs(rel.getZ())<=60)continue;var floor=plan.material(rel.getX(),rel.getY()-1,rel.getZ());if(floor!=AcademyMainPlan.Material.FLOOR&&floor!=AcademyMainPlan.Material.DARK_TILE&&floor!=AcademyMainPlan.Material.PURPLE_RUNE&&floor!=AcademyMainPlan.Material.WOOD&&floor!=AcademyMainPlan.Material.TRIM&&floor!=AcademyMainPlan.Material.TILE)continue;
                         if(!w.getBlockState(pos.below()).isFaceSturdy(w,pos.below(),net.minecraft.core.Direction.UP)||!w.getBlockState(pos).isAir()||!w.getBlockState(pos.above()).isAir())continue;
                         var m=(rng.nextBoolean()?MorStudentContent.SPIRIT:MorStudentContent.ZOMBIE).get().create(w);if(m==null)continue;Vec3 v=Vec3.atBottomCenterOf(pos);m.moveTo(v.x,v.y,v.z,0,0);if(!w.noCollision(m,m.getBoundingBox()))continue;m.bind(site.id(),pos);m.initialize();if(w.addFreshEntity(m)){i=24;break;}}
                 }break;

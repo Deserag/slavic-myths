@@ -113,6 +113,8 @@ jobs:
         run: python tools/academy-qa/verify_archalchemist.py
       - name: Dream Eater approved rig contract
         run: python tools/academy-qa/verify_dream_eater.py
+      - name: Primordial Mor rig contract
+        run: python tools/academy-qa/verify_primordial_mor.py
       - name: Academy mechanisms resource contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_mechanisms.py
