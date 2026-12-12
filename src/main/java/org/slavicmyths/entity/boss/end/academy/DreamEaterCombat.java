@@ -30,8 +30,8 @@ final class DreamEaterCombat {
     private void ring(ServerLevel w,Vec3 at,double r,boolean dark){for(int i=0;i<48;i++){double a=i*Math.PI/24;dot(w,at.add(Math.cos(a)*r,0,Math.sin(a)*r),dark);}}
     private void pulse(ServerLevel w,boolean fear,boolean mor,int time){
         double r=time*.55;Vec3 at=b.position().add(0,2,0);if(time%3==0){ring(w,at,r,fear);ring(w,at.add(0,3,0),r,fear);}
-        for(Player p:players(w)){double d=p.position().distanceTo(b.position());if(Math.abs(d-r)>1.1||struck.contains(p.getUUID())||!visible(w,b,at,center(p)))continue;struck.add(p.getUUID());
-            if(hit(b,p,fear?17:10,mor)){if(fear){p.addEffect(new MobEffectInstance(ModEffects.DISORIENTATION,100,0));p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));}else Drowsiness.accumulate(p);}}
+        for(Player p:players(w)){double d=center(p).subtract(at).horizontalDistance();if(Math.abs(center(p).y-at.y)>5||Math.abs(d-r)>1.1||struck.contains(p.getUUID())||!visible(w,b,at,center(p)))continue;struck.add(p.getUUID());
+            if(hit(b,p,fear?17:10,mor)){if(fear){p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS,45,0));p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,120,0));Vec3 away=p.position().subtract(b.position());away=new Vec3(away.x,0,away.z).normalize().scale(.8);p.push(away.x,.22,away.z);p.hurtMarked=true;}else Drowsiness.accumulate(p);}}
     }
     private void choose(ServerLevel w,Player p){long now=w.getGameTime();var options=new ArrayList<DreamEaterSkill>();for(var s:DreamEaterSkill.values())if(s.attack()&&s.phase<=b.phase()&&now>=cooldown.getOrDefault(s,0L)){int weight=s==last?1:s.phase==b.phase()?4:2;if(p.getY()>b.getY()+5||p.isFallFlying())weight+=s==DreamEaterSkill.MIRROR||s==DreamEaterSkill.SHOTS||s==DreamEaterSkill.THREADS||s==DreamEaterSkill.BOOK?4:0;for(int i=0;i<weight;i++)options.add(s);}
         if(options.isEmpty()){delay=10;return;}skill=options.get(b.getRandom().nextInt(options.size()));last=skill;age=0;target=p.getUUID();struck.clear();cooldown.put(skill,now+skill.cooldown);b.publish(skill,0);
@@ -40,7 +40,7 @@ final class DreamEaterCombat {
     void tick(ServerLevel w,Player p){
         if(skill==DreamEaterSkill.IDLE){if(--delay<=0)choose(w,p);if(skill==DreamEaterSkill.IDLE)return;}
         Player v=w.getEntity(target) instanceof Player x&&b.eligible(x)?x:null;if(v==null){skill=DreamEaterSkill.IDLE;delay=12;b.publish(skill,0);return;}b.face(v);b.publish(skill,++age);
-        Vec3 source=b.position().add(0,4,0),to=center(v);
+        Vec3 source=b.position().add(0,4,0),to=center(v);if(skill==DreamEaterSkill.BOOK||skill==DreamEaterSkill.DARKNESS)source=b.position().add(new Vec3(-35D/16,62D/16,10D/16).yRot(-b.getYRot()*net.minecraft.util.Mth.DEG_TO_RAD));
         switch(skill){
             case BOOK,DARKNESS->{if(age<24&&age%4==0)line(w,source,to,true);if(age==24&&visible(w,b,source,to)&&hit(b,v,skill==DreamEaterSkill.BOOK?18:12,true)){v.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,140,1));v.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));Drowsiness.accumulate(v);}}
             case SONG,FEAR->{if(age==20)struck.clear();if(age>=20&&age<78)pulse(w,skill==DreamEaterSkill.FEAR,b.phase()>=2,age-20);}

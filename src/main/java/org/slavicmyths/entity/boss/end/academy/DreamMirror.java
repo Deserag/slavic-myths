@@ -26,7 +26,7 @@ public final class DreamMirror extends PathfinderMob {
     @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
     @Override public void aiStep(){super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;setNoGravity(true);setDeltaMovement(Vec3.ZERO);
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof DreamEater b)||!b.isAlive()||!b.active()||!(w.getEntity(target) instanceof Player p)||!b.eligible(p)){discard();return;}
-        Vec3 a=position().add(0,.95,0),z=DreamEaterCombat.center(p),d=z.subtract(a);setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=getYRot();
+        Vec3 a=position().add(0,.95,0),z=DreamEaterCombat.center(p),d=z.subtract(a);if(mode()==2&&d.length()>3){Vec3 step=d.normalize().scale(.12),next=position().add(step);if(b.inArena(next)&&w.hasChunkAt(BlockPos.containing(next))&&w.noCollision(this,getBoundingBox().move(step)))setDeltaMovement(step);}setYRot((float)Math.toDegrees(Math.atan2(-d.x,d.z)));yBodyRot=getYRot();
         if(flash()>0)entityData.set(FLASH,flash()-1);
         int cycle=Math.floorMod(tickCount+slot*11,mode()==0?60:46);
         if(cycle>=18&&cycle<30&&cycle%3==0){entityData.set(FLASH,8);DreamEaterCombat.line(w,a,a.add(d.normalize().scale(Math.min(3,d.length()))),false);}
