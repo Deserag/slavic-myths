@@ -161,6 +161,7 @@ public final class BuyanIslandAuditServer {
         for(int i=0;i<p.getInventory().getContainerSize();i++)if(p.getInventory().getItem(i).is(ModItems.BUYAN_RETURN_STONE.get())){
             var held=p.getMainHandItem();p.setItemInHand(InteractionHand.MAIN_HAND,p.getInventory().getItem(i));p.getInventory().setItem(i,held);break;
         }
+        p.teleportTo(site.x()+1000,100,site.z()+1000);
         long stoneReady=world.getGameTime()+600;
         need(p.getMainHandItem().getItem().use(world,p,InteractionHand.MAIN_HAND).getResult().consumesAction(),"claimant uses actual earned return stone before death");
         need(org.slavicmyths.rpg.PathData.data(p).getLong("BuyanReturnStoneReady")==stoneReady,"actual stone starts exactly 600 ticks cooldown");
