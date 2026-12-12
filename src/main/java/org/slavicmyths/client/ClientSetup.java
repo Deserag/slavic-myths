@@ -205,6 +205,7 @@ public final class ClientSetup {
         bus.addListener(SnowArmorModel::register);
         bus.addListener(SteppeArmorModel::register);
         bus.addListener(RegionalArmorModel::register);
+        bus.addListener(AcademyArmorClient::register);
 
         bus.addListener(ClientSetup::navigationKeys);
 
@@ -260,6 +261,7 @@ public final class ClientSetup {
 
             FieldBowClient.properties();FinistClient.properties();
             SteppeWeaponClient.properties();
+            AcademyArmorClient.properties();
             BadlandsWeaponClient.properties();
             for(var item:new net.minecraft.world.item.Item[]{ModItems.WINTER_HUNT_BOW.get(),ModItems.ICE_CROSSBOW.get(),ModItems.MIRAGE_BOW.get()}){
                 net.minecraft.client.renderer.item.ItemProperties.register(item,net.minecraft.resources.ResourceLocation.withDefaultNamespace("pulling"),(stack,level,entity,seed)->entity!=null&&entity.isUsingItem()&&entity.getUseItem()==stack&&(!(item instanceof net.minecraft.world.item.CrossbowItem)||!net.minecraft.world.item.CrossbowItem.isCharged(stack))?1:0);

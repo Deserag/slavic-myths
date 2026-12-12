@@ -43,9 +43,10 @@ public final class AcademyRewardState {
   var d=ledger(p);long n=now(p);
   if(AcademyRewards.spec(p.getMainHandItem())==AcademyWeaponSpec.RING){
    if(d.getLong(RING_SWITCH)>n)return;var m=AcademyRewardMode.nextRing(ring(p),p.getRandom().nextInt(5));
-   d.putInt("Ring",AcademyRewardMode.RING_MODES.indexOf(m));d.putLong(RING_SWITCH,n+AcademyRewardMode.RING_SWITCH_TICKS);sync(p,p.getMainHandItem(),m);
+   p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.slavicmyths.academy.form."+m.name().toLowerCase(java.util.Locale.ROOT)),true);d.putInt("Ring",AcademyRewardMode.RING_MODES.indexOf(m));d.putLong(RING_SWITCH,n+AcademyRewardMode.RING_SWITCH_TICKS);sync(p,p.getMainHandItem(),m);
   }else if(AcademyRewards.full(p)){
    if(d.getLong(ARMOR_SWITCH)>n)return;d.putBoolean("Devourer",!d.getBoolean("Devourer"));d.putLong(ARMOR_SWITCH,n+AcademyRewardMode.ARMOR_SWITCH_TICKS);
+   p.displayClientMessage(net.minecraft.network.chat.Component.translatable("message.slavicmyths.academy.form."+armor(p).name().toLowerCase(java.util.Locale.ROOT)),true);
    for(var slot:SLOTS)sync(p,p.getItemBySlot(slot),armor(p));
    if(armor(p)==AcademyRewardMode.DEVOURER){AcademyRewardSummons.clearCreator(p);flight(p,false);}
   }
