@@ -85,7 +85,13 @@ def main():
         folder=R/'build/generated'/name
         assert folder.is_dir(),('expected generator output missing',name)
         for path in folder.rglob('*'):
-            if path.is_file(): generated.setdefault(path.relative_to(folder).as_posix(),[]).append(path)
+            if path.is_file():
+                rel=path.relative_to(folder).as_posix()
+                if name=='sirin-guard-resources' and rel=='sirin_sound_fragment.json':
+                    # processResources consumes this exact merge input and explicitly excludes it.
+                    assert not (PROCESSED/rel).exists(),('merge fragment leaked into resources',rel)
+                    continue
+                generated.setdefault(rel,[]).append(path)
     transformed={}
     for p in RES.rglob('*.json'):json.loads(p.read_text(encoding='utf-8'));json_count+=1
     for p in A.rglob('*.png'):
@@ -133,6 +139,7 @@ def main():
     assert not (RES/'META-INF/mods.toml').exists()
     with zipfile.ZipFile(jar) as archive:
         names=archive.namelist();assert len(names)==len(set(names)),'duplicate JAR entries'
+        assert 'sirin_sound_fragment.json' not in names,'merge fragment leaked into production JAR'
         metadata=archive.read('META-INF/neoforge.mods.toml').decode('utf-8');assert 'modId="slavicmyths"' in metadata and 'version="'+version+'"' in metadata
         for path in RES.rglob('*'):
             if not path.is_file():continue

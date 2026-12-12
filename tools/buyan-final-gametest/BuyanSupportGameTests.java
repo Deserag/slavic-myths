@@ -475,10 +475,11 @@ public final class BuyanSupportGameTests {
         @SuppressWarnings({"rawtypes","unchecked"}) var value=Enum.valueOf((Class)kind,skill);
         var begin=combat.getClass().getDeclaredMethod("begin",kind,net.minecraft.world.entity.LivingEntity.class,org.slavicmyths.ships.FirstShipEntity.class);begin.setAccessible(true);begin.invoke(combat,value,target,null);
     }
-    @GameTest(template="empty", timeoutTicks=100)
+    @GameTest(template="empty", timeoutTicks=160)
     public static void crownRejectsEntireDeadSeaCurseButNotOrdinaryVortex(GameTestHelper h)throws Exception{
         var normal=player(h);var crowned=player(h);crowned.moveTo(normal.position().add(2,0,0));crown(crowned,true);
         var boss=org.slavicmyths.marine.cursedship.boss.HelmsmenContent.NAVIGATOR.get().create(h.getLevel());boss.setNoAi(true);boss.moveTo(normal.position().add(0,0,8));h.getLevel().addFreshEntity(boss);
+        h.runAfterDelay(65,()->{try{
         var combat=helmsmanCombat(boss);beginHelmsman(combat,normal,"DEAD_SEA");normal.moveTo(normal.position().add(1,0,0));
         var age=combat.getClass().getDeclaredField("age");age.setAccessible(true);age.setInt(combat,30);
         var execute=combat.getClass().getDeclaredMethod("execute",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.ships.FirstShipEntity.class,net.minecraft.world.entity.LivingEntity.class);execute.setAccessible(true);
@@ -487,6 +488,7 @@ public final class BuyanSupportGameTests {
         h.assertTrue(crowned.getHealth()==crownHp&&!crowned.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)&&crowned.getDeltaMovement().lengthSqr()==0,"Crown allowed curse damage, slow or pull");
         beginHelmsman(combat,normal,"VORTEX");age.setInt(combat,30);execute.invoke(combat,h.getLevel(),null,normal);
         h.assertTrue(crowned.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Crown incorrectly grants immunity to ordinary vortex");boss.discard();normal.discard();crowned.discard();h.succeed();
+        }catch(Exception failure){throw new RuntimeException(failure);}});
     }
     @GameTest(template="empty", timeoutTicks=80)
     public static void staffRejectsControlImmuneCreature(GameTestHelper h){
@@ -509,6 +511,28 @@ public final class BuyanSupportGameTests {
             try{h.assertTrue(age.getInt(combat)>=2&&skill.get(combat).toString().equals("SOULS")&&!boss.isNoAi(),"Prison froze or replaced boss script");}catch(IllegalAccessException e){throw new RuntimeException(e);}
             boss.discard();p.discard();h.succeed();
         });
+    }
+
+    private static void assertWorldSpawnReturn(GameTestHelper h,ServerPlayer p,String reason){
+        var spawn=h.getLevel().getSharedSpawnPos();
+        h.assertTrue(p.serverLevel()==h.getLevel()&&Math.hypot(p.getX()-spawn.getX(),p.getZ()-spawn.getZ())<32,reason);
+        h.assertTrue(h.getLevel().noCollision(p)&&!h.getLevel().containsAnyLiquid(p.getBoundingBox())&&p.fallDistance==0,"Fallback spawn is unsafe");
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void destroyedBedFallsBackToWorldSpawn(GameTestHelper h)throws Exception{
+        var p=player(h);var bed=h.absolutePos(new BlockPos(25,2,25));
+        h.getLevel().setBlock(bed,Blocks.AIR.defaultBlockState(),2);h.getLevel().setBlock(bed.south(),Blocks.AIR.defaultBlockState(),2);
+        p.setRespawnPosition(net.minecraft.world.level.Level.OVERWORLD,bed,0,false,false);leaveThroughNativeReturn(p);
+        assertWorldSpawnReturn(h,p,"Destroyed bed did not fall back to world spawn");p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void blockedBedFallsBackWithoutSuffocation(GameTestHelper h)throws Exception{
+        var p=player(h);var bed=h.absolutePos(new BlockPos(25,2,25));
+        for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)for(int y=-1;y<5;y++)h.getLevel().setBlock(bed.offset(x,y,z),Blocks.STONE.defaultBlockState(),2);
+        var foot=Blocks.RED_BED.defaultBlockState().setValue(net.minecraft.world.level.block.BedBlock.FACING,net.minecraft.core.Direction.SOUTH);
+        h.getLevel().setBlock(bed,foot,2);h.getLevel().setBlock(bed.south(),foot.setValue(net.minecraft.world.level.block.BedBlock.PART,net.minecraft.world.level.block.state.properties.BedPart.HEAD),2);
+        p.setRespawnPosition(net.minecraft.world.level.Level.OVERWORLD,bed.south(),0,false,false);leaveThroughNativeReturn(p);
+        assertWorldSpawnReturn(h,p,"Blocked bed did not fall back to world spawn");h.assertTrue(h.getLevel().getBlockState(bed).is(Blocks.RED_BED),"Fallback destroyed blocked bed");p.discard();h.succeed();
     }
 
 }
