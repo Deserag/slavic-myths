@@ -50,6 +50,18 @@ public final class BuyanVisualAuditClient {
         if(!opened&&mc.screen instanceof TitleScreen){
             opened=true;mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(.1D);
             mc.options.guiScale().set(3);
+            if(Boolean.getBoolean("buyan.visualReload")){
+                try{
+                    var saved=com.google.gson.JsonParser.parseString(Files.readString(mc.gameDirectory.toPath().resolve("visual-checkpoint.json"))).getAsJsonObject();
+                    worldName=saved.get("worldName").getAsString();savedHealth=saved.get("savedHealth").getAsFloat();savedMaximum=saved.get("maximumHealth").getAsFloat();
+                    saved.getAsJsonObject("deadlines").entrySet().forEach(e->deadlines.put(e.getKey(),e.getValue().getAsLong()));
+                    if(saved.get("clientRoutedActions").getAsInt()!=4||deadlines.size()!=4)throw new AssertionError("Incomplete native client action checkpoint");
+                    for(Action action:Action.values())routedActions.add(action);
+                    configured=true;reopenStage=3;reopenTicks=0;
+                    mc.createWorldOpenFlows().openWorld(worldName,()->finish(mc,"Native world reopen cancelled"));
+                }catch(Throwable failure){finish(mc,failure.toString());}
+                return;
+            }
             var rules=new GameRules();rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
             var settings=new LevelSettings("Buyan visual QA",GameType.SURVIVAL,false,Difficulty.NORMAL,false,rules,WorldDataConfiguration.DEFAULT);
             worldName="buyan-visual-"+UUID.randomUUID();
@@ -90,6 +102,7 @@ public final class BuyanVisualAuditClient {
         if(ticks==285)capture="buyan-06-blessing.png";
         if(ticks==320){mc.gui.getChat().clearMessages(true);mc.setScreen(inventory(mc,ticks==80));}
         if(ticks==340)capture="buyan-07-inventory-equipped-crown.png";
+        if(ticks==380)mc.setScreen(null);
         if(ticks==420){
             reopenStage=1;var id=mc.player.getUUID();
             mc.getSingleplayerServer().execute(()->{
@@ -102,7 +115,20 @@ public final class BuyanVisualAuditClient {
         }
     }
     private static void reopen(Minecraft mc){
-        if(reopenStage==1&&snapshotReady){reopenStage=11;java.util.concurrent.CompletableFuture.runAsync(()->mc.execute(()->{System.out.println("BUYAN_CLIENT_REOPEN disconnect");mc.disconnect(new TitleScreen());reopenStage=2;}));return;}
+        if(reopenStage==1&&snapshotReady){
+            if(Boolean.getBoolean("buyan.visualSeparateJvm")){
+                reopenStage=11;
+                try{
+                    var saved=new com.google.gson.JsonObject();saved.addProperty("worldName",worldName);saved.addProperty("savedHealth",savedHealth);saved.addProperty("maximumHealth",savedMaximum);
+                    var values=new com.google.gson.JsonObject();deadlines.forEach(values::addProperty);saved.add("deadlines",values);saved.addProperty("clientRoutedActions",routedActions.size());
+                    if(routedActions.size()!=4||deadlines.size()!=4)throw new AssertionError("Incomplete native client action checkpoint");
+                    Files.writeString(mc.gameDirectory.toPath().resolve("visual-checkpoint.json"),saved.toString());
+                    System.out.println("BUYAN_CLIENT_REOPEN closing first native client JVM");mc.stop();
+                }catch(Throwable failure){finish(mc,failure.toString());}
+                return;
+            }
+            reopenStage=11;java.util.concurrent.CompletableFuture.runAsync(()->mc.execute(()->{System.out.println("BUYAN_CLIENT_REOPEN disconnect");mc.disconnect(new TitleScreen());reopenStage=2;}));return;
+        }
         if(reopenStage==2&&mc.screen instanceof TitleScreen){reopenStage=12;java.util.concurrent.CompletableFuture.runAsync(()->mc.execute(()->{System.out.println("BUYAN_CLIENT_REOPEN open "+worldName);reopenStage=3;reopenTicks=0;mc.createWorldOpenFlows().openWorld(worldName,()->finish(mc,"Native world reopen cancelled"));}));return;}
         if(mc.player==null||mc.level==null||mc.getSingleplayerServer()==null)return;
         if(reopenStage==3&&++reopenTicks==40){
