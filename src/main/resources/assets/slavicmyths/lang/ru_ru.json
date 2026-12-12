@@ -9661,5 +9661,6 @@
   "buyan.final.reward": "Поручение завершено! Получено наследие морского владыки.",
   "buyan.final.arrived": "Вы прибыли на Буян. Врата возвращают к вашей точке возрождения.",
   "advancements.slavicmyths.buyan_marine_master.title": "Наследие морского владыки",
-  "advancements.slavicmyths.buyan_marine_master.description": "Передайте князю Буяна все девять морских знаков победы и получите награды."
+  "advancements.slavicmyths.buyan_marine_master.description": "Передайте князю Буяна все девять морских знаков победы и получите награды.",
+  "buyan.final.keep_tokens": "Сохраните по одному знаку каждого вида для поручения. Обычная торговля за монеты расходует знаки."
 }

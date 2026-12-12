@@ -45,8 +45,11 @@ public final class SeaLordCrownEffects {
     }
     private static void apply(ServerPlayer p,boolean active){
         var health=p.getAttribute(Attributes.MAX_HEALTH);
-        MarineAccessoryEffects.modifier(health,HEALTH,active,.15);
-        if(!active&&p.isAlive()&&p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
+        if(health!=null){
+            // Persist the maximum-health modifier so vanilla loads saved HP against the correct maximum.
+            if(active&&health.getModifier(HEALTH)==null)health.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(HEALTH,.15,net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            if(!active&&health.getModifier(HEALTH)!=null){health.removeModifier(HEALTH);if(p.isAlive()&&p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());}
+        }
         MarineAccessoryEffects.modifier(p.getAttribute(NeoForgeMod.SWIM_SPEED),SWIM,active,.20);
         boolean submerged=active&&p.isEyeInFluid(FluidTags.WATER);
         if(submerged)p.setAirSupply(p.getMaxAirSupply());
@@ -55,8 +58,8 @@ public final class SeaLordCrownEffects {
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
         if(e.getEntity() instanceof ServerPlayer p)apply(p,wears(p));
     }
-    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){
-        if(e.getEntity() instanceof ServerPlayer p)apply(p,false);
+    @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){
+        if(e.getEntity() instanceof ServerPlayer p)apply(p,wears(p));
     }
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){
         if(e.getEntity() instanceof ServerPlayer p)apply(p,wears(p));

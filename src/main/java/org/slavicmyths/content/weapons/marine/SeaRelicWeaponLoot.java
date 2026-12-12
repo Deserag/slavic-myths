@@ -29,7 +29,8 @@ public final class SeaRelicWeaponLoot {
  }
  @SubscribeEvent public static void drop(LivingDropsEvent event){
   var boss=event.getEntity();if(boss.level().isClientSide||boss.isAlive()||!boss.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
-  if(!(event.getSource().getEntity() instanceof ServerPlayer p)||p.isCreative()||p.isSpectator()||p.level()!=boss.level())return;
+  ServerPlayer p=event.getSource().getEntity() instanceof ServerPlayer direct?direct:boss.getKillCredit() instanceof ServerPlayer credited?credited:null;
+  if(p==null||p.isCreative()||p.isSpectator()||p instanceof net.neoforged.neoforge.common.util.FakePlayer||p.level()!=boss.level())return;
   Pool pool=boss instanceof Helmsman h?(h.navigator()?Pool.NAVIGATOR:Pool.CAPTAIN):boss instanceof AbyssLord?Pool.ABYSS:null;
   if(pool==null)return;
   switch(pool){

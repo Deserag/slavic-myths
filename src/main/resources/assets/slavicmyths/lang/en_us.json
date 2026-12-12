@@ -9645,5 +9645,6 @@
   "buyan.final.reward": "Quest complete! You have received the Legacy of the Sea Lord.",
   "buyan.final.arrived": "You have arrived at Buyan. The gate returns you to your respawn point.",
   "advancements.slavicmyths.buyan_marine_master.title": "Legacy of the Sea Lord",
-  "advancements.slavicmyths.buyan_marine_master.description": "Give the Prince of Buyan all nine sea victory tokens and claim your rewards."
+  "advancements.slavicmyths.buyan_marine_master.description": "Give the Prince of Buyan all nine sea victory tokens and claim your rewards.",
+  "buyan.final.keep_tokens": "Keep one of each token for the quest. Ordinary coin trades consume victory tokens."
 }

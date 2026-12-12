@@ -41,7 +41,7 @@ import org.slavicmyths.content.accessories.marine.MarineAccessories;
 @EventBusSubscriber(modid="slavicmyths")
 public final class BuyanGateTravel {
     private static final String SAVE="slavicmyths_buyan_gate_travel_v1";
-    private static final String RETRY="SlavicBuyanGateRetry";
+    private static final String RETRY="SlavicBuyanGateRetry", STONE_READY="BuyanReturnStoneReady";
     private BuyanGateTravel(){}
 
     private static final class State extends SavedData {
@@ -87,6 +87,7 @@ public final class BuyanGateTravel {
         var all=trophies();int count=0;
         for(Item token:all)if(tokenSlot(p,token)>=0)count++;
         p.sendSystemMessage(Component.translatable("buyan.final.progress",count,all.size()));
+        p.sendSystemMessage(Component.translatable("buyan.final.keep_tokens").withStyle(ChatFormatting.YELLOW));
         for(Item token:all){
             boolean present=tokenSlot(p,token)>=0;
             p.sendSystemMessage(Component.literal(present?"[+] ":"[-] ")
@@ -189,7 +190,7 @@ public final class BuyanGateTravel {
         ServerLevel w=p.server.overworld();State state=State.get(w);
         BuyanState.Site site=nearest(w,p);
         if(site==null){message(p,"Врата мироздания ещё не построены.");return false;}
-        if(onIsland(p,site)){message(p,"Вы уже на Буяне. Точка возврата не изменена.");return false;}
+        if(onIsland(p,site)){message(p,"Вы уже на Буяне.");return false;}
         BlockPos o=origin(w,site);
         Vec3 dest=Vec3.atBottomCenterOf(o.offset(0,1,10));
         if(!safe(w,p,dest)){message(p,"Площадка прибытия занята.");return false;}
@@ -237,7 +238,11 @@ public final class BuyanGateTravel {
             ItemStack stack=player.getItemInHand(hand);
             if(player.getCooldowns().isOnCooldown(this))return InteractionResultHolder.fail(stack);
             if(player instanceof ServerPlayer p){
+                long now=p.server.overworld().getGameTime();
+                long remaining=org.slavicmyths.rpg.PathData.data(p).getLong(STONE_READY)-now;
+                if(remaining>0){p.getCooldowns().addCooldown(this,(int)Math.min(600L,remaining));return InteractionResultHolder.fail(stack);}
                 if(!arrive(p))return InteractionResultHolder.fail(stack);
+                org.slavicmyths.rpg.PathData.data(p).putLong(STONE_READY,now+600);
                 p.getCooldowns().addCooldown(this,600);
             }
             return InteractionResultHolder.sidedSuccess(stack,level.isClientSide);

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
@@ -48,6 +49,15 @@ public final class SevenSeasStaff extends Item implements WeaponInputHandler {
         return t!=p&&t.isAlive()&&!(t instanceof Player)&&!t.isSpectator()
             &&CombatTargeting.canControl(p,t)&&CombatTargeting.isHostileTo(p,t)&&p.hasLineOfSight(t);
     }
+    private static LivingEntity aim(ServerPlayer p,double range){
+        Vec3 eye=p.getEyePosition(),end=eye.add(p.getLookAngle().scale(range));
+        LivingEntity best=null;double distance=range*range;
+        for(var target:p.serverLevel().getEntitiesOfClass(LivingEntity.class,new AABB(eye,end).inflate(1),e->legal(p,e))){
+            var hit=target.getBoundingBox().inflate(.4).clip(eye,end);
+            if(hit.isPresent()&&eye.distanceToSqr(hit.get())<distance){best=target;distance=eye.distanceToSqr(hit.get());}
+        }
+        return best;
+    }
     private static boolean resistant(LivingEntity e){return e.getType().is(CombatTargeting.BOSS)||CombatTargeting.controlResistant(e);}
     private static boolean auraActive(ServerPlayer p,long time){
         var data=PathData.data(p);
@@ -72,7 +82,7 @@ public final class SevenSeasStaff extends Item implements WeaponInputHandler {
                 p.serverLevel().sendParticles(ParticleTypes.HEART,p.getX(),p.getY()+1,p.getZ(),10,.4,.6,.4,.02);
             }
             case RIGHT_CLICK -> {
-                var target=MarineWeaponAbilities.aim(p,20);
+                var target=aim(p,20);
                 if(target==null||!legal(p,target)||!target.addEffect(new MobEffectInstance(ModEffects.SEVEN_SEAS_PRISON,resistant(target)?40:100,0),p))return;
                 duration=PRISON_CD;
             }
@@ -121,12 +131,15 @@ public final class SevenSeasStaff extends Item implements WeaponInputHandler {
         if(n%10==0)ring(p);
         if(n<d.getLong(AURA_NEXT))return;
         d.putLong(AURA_NEXT,n+PULSE_TICKS);
-        for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(AURA_RADIUS),e->ally(p,e))){
-            var state=t.getPersistentData();
-            if(state.getLong(PULSE)>n)continue;
-            state.putLong(PULSE,n+PULSE_TICKS);
-            if(t.getHealth()<t.getMaxHealth())t.heal(1F);
-        }
+        pulse(p,n);
+        for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,p.getBoundingBox().inflate(AURA_RADIUS),e->e!=p&&ally(p,e)))pulse(t,n);
+    }
+    private static void pulse(LivingEntity t,long n){
+        if(t.getHealth()>=t.getMaxHealth())return;
+        var state=t.getPersistentData();
+        if(state.getLong(PULSE)>n)return;
+        state.putLong(PULSE,n+PULSE_TICKS);
+        t.heal(1F);
     }
     @SubscribeEvent public static void heal(LivingHealEvent event){
         LivingEntity t=event.getEntity();if(!(t.level() instanceof ServerLevel w)||event.getAmount()<=0)return;
