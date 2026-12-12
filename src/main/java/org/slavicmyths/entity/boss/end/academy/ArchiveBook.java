@@ -32,7 +32,7 @@ public final class ArchiveBook extends PathfinderMob {
         if(!(w.getEntity(target) instanceof Player p)||!b.eligible(p)){discard();return;}
         age++;Vec3 at=position(),to=BookwormCombat.center(p),desired=home==null?at:home;
         if(mode()==TURRET){desired=desired.add(0,Math.sin(age*.12+slot)*.3,0);if(age>18&&Math.floorMod(age+slot*7,32)==0&&BookwormCombat.visible(w,b,at,p))b.fireBook(at,p);}
-        else if(mode()==CAGE){double a=slot*Math.PI/4+age*.065,r=Math.max(1.6,5-age*.035);desired=(home==null?at:home).add(Math.cos(a)*r,Math.sin(slot)*.4,Math.sin(a)*r);if(age%20==0&&to.distanceToSqr(at)<4&&BookwormCombat.visible(w,b,at,p))b.bookHit(p,9);}
+        else if(mode()==CAGE){double a=slot*Math.PI/4+age*.065,r=Math.max(1.6,5-age*.035);desired=(home==null?at:home).add(Math.cos(a)*r,Math.sin(slot)*.4,Math.sin(a)*r);if(age%10==0&&to.distanceToSqr(at)<4&&BookwormCombat.visible(w,b,at,p)){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,15,2));if(age%20==0)b.bookHit(p,9);}}
         else if(age>12+slot*5){
             Vec3 d=to.subtract(at);if(d.length()<1.25&&BookwormCombat.visible(w,b,at,p)){b.bookHit(p,mode()==SHELF?18:16);discard();return;}desired=to;
         }
@@ -47,6 +47,7 @@ public final class ArchiveBook extends PathfinderMob {
             for(var p:w.players())if(b.eligible(p)&&distanceToSqr(p)<4&&BookwormCombat.visible(w,b,position(),p))b.bookHit(p,8);
         }super.die(s);
     }
+    static boolean cageIntact(ServerLevel w,Bookworm b){return w.getEntitiesOfClass(ArchiveBook.class,b.getBoundingBox().inflate(100),x->b.getUUID().equals(x.owner)&&x.mode()==CAGE&&x.isAlive()).size()>=3;}
     static void summon(ServerLevel w,Bookworm b,Player p,int mode,int count){
         var old=w.getEntitiesOfClass(ArchiveBook.class,b.getBoundingBox().inflate(100),x->b.getUUID().equals(x.owner)&&x.isAlive());int available=Math.max(0,8-old.size());count=Math.min(count,available);
         Vec3 anchor=p.position().add(0,mode==CAGE?1.4:3,0);

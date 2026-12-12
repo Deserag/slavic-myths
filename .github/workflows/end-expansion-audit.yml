@@ -106,6 +106,9 @@ jobs:
       - name: Mentor prototype source and corrected grip contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_mentor.py
+      - name: Bookworm approved source geometry contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_bookworm.py
       - name: Academy mechanisms resource contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_mechanisms.py

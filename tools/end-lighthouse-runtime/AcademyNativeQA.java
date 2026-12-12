@@ -257,4 +257,26 @@ public final class AcademyNativeQA {
         t.succeed();
     }
 
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyBookwormRegistrationPoseAndCharge(GameTestHelper t){
+        var w=t.getLevel();var boss=org.slavicmyths.entity.boss.end.academy.BookwormContent.TYPE.get().create(w);
+        check(boss!=null&&boss.getMaxHealth()==2600F&&boss.getHealth()==2600F,"bookworm HP");
+        check(boss.isMultipartEntity()&&boss.getParts().length==14,"head plus thirteen damageable body sections");
+        var plague=org.slavicmyths.registry.ModEffects.VOID_BLIGHT;
+        check(!boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(plague,400,4)),"bookworm immunity");
+        boss.addCharge(99);check(!boss.consumeCharge(),"charge must reach 100");boss.addCharge(2);check(boss.charge()==100&&boss.consumeCharge()&&boss.charge()==0,"single charge consumption");
+        boss.addCharge(71);boss.bind(new BlockPos(100,70,100));var tag=boss.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putFloat("Health",600);
+        var reload=org.slavicmyths.entity.boss.end.academy.BookwormContent.TYPE.get().create(w);reload.load(tag);
+        check(reload.charge()==71&&reload.phase()==3&&reload.arena().equals(new BlockPos(100,70,100)),"site pose and charge persistence");
+        var skill=org.slavicmyths.entity.boss.end.academy.BookwormSkill.FUSION;
+        try{var publish=reload.getClass().getDeclaredMethod("publish",skill.getClass(),int.class);publish.setAccessible(true);publish.invoke(reload,skill,100);check(reload.form()==4,"charged fusion form");int c=reload.charge();reload.addCharge(10);check(c==reload.charge(),"no recharge during fusion");publish.invoke(reload,org.slavicmyths.entity.boss.end.academy.BookwormSkill.IDLE,0);check(reload.form()==3,"normal form restored");}catch(ReflectiveOperationException ex){throw new AssertionError(ex);}
+        for(var s:org.slavicmyths.entity.boss.end.academy.BookwormSkill.values())for(int k=0;k<=10;k++){
+            var p=org.slavicmyths.entity.boss.end.academy.BookwormPose.compute(s,s.duration*k/10D,new net.minecraft.world.phys.Vec3(4,0,6),new net.minecraft.world.phys.Vec3(4,0,6),new net.minecraft.world.phys.Vec3(0,1,0),0);
+            check(p.body().length==14&&p.legs().length==13,"pose parts");
+            for(int n=0;n<p.body().length;n++){var f=p.body()[n];check(Double.isFinite(f.o().x)&&Math.abs(f.x().length()-1)<.01&&Math.abs(f.y().length()-1)<.01&&Math.abs(f.z().length()-1)<.01&&Math.abs(f.x().dot(f.z()))<.01,"rigid orthonormal frame");if(n>0)check(f.o().distanceTo(p.body()[n-1].o())<=(n==1?2.02:1.51),"fixed arc distance bounds");}
+        }
+        check(org.slavicmyths.entity.boss.end.academy.BookwormContent.EGG.get() instanceof net.minecraft.world.item.SpawnEggItem&&org.slavicmyths.entity.boss.end.academy.BookwormContent.BOOK.get().create(w)!=null,"spawn egg and destructible book registration");
+        t.succeed();
+    }
+
 }

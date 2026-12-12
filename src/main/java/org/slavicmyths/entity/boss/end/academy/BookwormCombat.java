@@ -19,10 +19,10 @@ final class BookwormCombat {
     private final Map<UUID,Long> contact=new HashMap<>();
     private record Shot(Vec3 pos,Vec3 v,UUID target,int life){}
     private record Patch(Vec3 at,long expires){}
-    private int delay=20,age,stage=-1,hiddenTicks;private boolean cageFollow;private UUID target;
+    private int delay=20,age,stage=-1,hiddenTicks;private boolean cageFollow;private UUID target,grabbed;private long grabUntil;
     private BookwormSkill current=BookwormSkill.IDLE,last=BookwormSkill.IDLE;
     BookwormCombat(Bookworm b){this.b=b;}
-    void cancel(){if(current.attack()||b.skill().attack())b.publish(BookwormSkill.IDLE,0);current=BookwormSkill.IDLE;delay=20;age=0;stage=-1;hiddenTicks=0;cageFollow=false;shots.clear();patches.clear();contact.clear();}
+    void cancel(){if(current.attack()||b.skill().attack())b.publish(BookwormSkill.IDLE,0);current=BookwormSkill.IDLE;delay=20;age=0;stage=-1;hiddenTicks=0;cageFollow=false;shots.clear();patches.clear();contact.clear();grabbed=null;grabUntil=0;}
     private List<Player> players(ServerLevel w){return w.players().stream().filter(b::eligible).map(p->(Player)p).toList();}
     static Vec3 center(Player p){return p.position().add(0,p.getBbHeight()*.5,0);}
     private static boolean loaded(ServerLevel w,BlockPos p){return w.hasChunkAt(p)&&!w.isOutsideBuildHeight(p);}
@@ -68,7 +68,7 @@ final class BookwormCombat {
         }
     }
     private void begin(ServerLevel w,BookwormSkill s,Player p){
-        current=s;last=s;age=0;stage=-1;hiddenTicks=0;contact.clear();target=p.getUUID();aim(w,p,s==BookwormSkill.FUSION?BookwormSkill.BURROW:s);b.publish(s,0);
+        current=s;last=s;age=0;stage=-1;hiddenTicks=0;contact.clear();grabbed=null;target=p.getUUID();aim(w,p,s==BookwormSkill.FUSION?BookwormSkill.BURROW:s);b.publish(s,0);
         cooldown.put(s,w.getGameTime()+s.cooldown);b.playSound(SoundEvents.AMETHYST_BLOCK_CHIME,1.1F,.65F);
     }
     private void finish(){current=BookwormSkill.IDLE;age=0;delay=35;stage=-1;hiddenTicks=0;b.publish(BookwormSkill.IDLE,0);}
@@ -89,8 +89,9 @@ final class BookwormCombat {
             ring(w,mark,3,WARN);ring(w,entry,1.7,WARN);
             for(int i=0;i<12;i++){Vec3 at=entry.add((b.getRandom().nextDouble()-.5)*3,b.getRandom().nextDouble()*2,(b.getRandom().nextDouble()-.5)*3);dot(w,at,WARN);}
         }
-        if(u<.27||u>.94)return;
+        if(u<.44||u>.83)return;
         var pose=b.pose(0);long now=w.getGameTime();
+        if(mode==BookwormSkill.GRAB&&grabbed!=null&&now<grabUntil&&w.getEntity(grabbed) instanceof Player held&&b.eligible(held)){Vec3 at=b.origin().add(pose.body()[0].o());if(b.exposedAt(at)&&visible(w,b,at,held)&&center(held).distanceToSqr(at)<16){Vec3 d=at.subtract(center(held)).normalize().scale(.35);held.push(d.x,Math.clamp(d.y,-.2,.35),d.z);held.hurtMarked=true;}else grabbed=null;}
         for(Player p:players(w)){
             if(now<contact.getOrDefault(p.getUUID(),0L))continue;
             for(int i=0;i<BookwormPose.PARTS;i++){Vec3 at=b.origin().add(pose.body()[i].o());double r=BookwormPose.radius(i)+(i==0?1.2:.5);
@@ -99,7 +100,7 @@ final class BookwormCombat {
                 if(hit(p,damage,i==0?6:4,true,false)){
                     contact.put(p.getUUID(),now+32);
                     Vec3 d=at.subtract(center(p)).normalize();
-                    if(mode==BookwormSkill.GRAB&&i==0){p.push(d.x*.8,.7,d.z*.8);p.hurtMarked=true;}
+                    if(mode==BookwormSkill.GRAB&&i==0){grabbed=p.getUUID();grabUntil=now+15;p.push(d.x*.8,.7,d.z*.8);p.hurtMarked=true;}
                     else{p.push(-d.x*.6,mode==BookwormSkill.CEILING?-.8:.45,-d.z*.6);p.hurtMarked=true;}
                 }break;
             }
@@ -123,12 +124,12 @@ final class BookwormCombat {
             case SWARM->{if(age==16)ArchiveBook.summon(w,b,v,ArchiveBook.SWARM,8);}
             case SHELVES->{if(age==18)ArchiveBook.summon(w,b,v,ArchiveBook.SHELF,8);}
             case CAGE->{if(age==16)ArchiveBook.summon(w,b,v,ArchiveBook.CAGE,8);if(age>30&&age%10==0)ring(w,mark,Math.max(1.5,5-3*q),WARN);
-                if(age==90&&center(v).distanceToSqr(mark.add(0,1,0))<9){hit(v,18,4,true,true);cageFollow=true;}}
+                if(age==90&&center(v).distanceToSqr(mark.add(0,1,0))<9&&ArchiveBook.cageIntact(w,b)){hit(v,18,4,true,true);cageFollow=true;}}
             case PAGES->{if(age<52&&age%5==1)for(int i=0;i<6;i++){double a=i*Math.PI/3;ring(w,mark.add(Math.cos(a)*3,0,Math.sin(a)*3),1.7,WARN);}
                 if(age==52)for(int i=0;i<6;i++){double a=i*Math.PI/3;Vec3 at=mark.add(Math.cos(a)*3,0,Math.sin(a)*3);area(w,at,1.7,22,4,true);if(patches.size()<18)patches.add(new Patch(at,now+80));}}
             case SWEEP->{if(age>18&&age%4==0){var pose=b.pose(0);for(Player player:players(w)){if(now<contact.getOrDefault(player.getUUID(),0L))continue;for(int i=0;i<BookwormPose.PARTS;i++){Vec3 at=b.origin().add(pose.body()[i].o());double r=BookwormPose.radius(i)+.7;if(b.exposedAt(at)&&center(player).distanceToSqr(at)<r*r&&visible(w,b,at,player)){if(hit(player,26,6,true,false))contact.put(player.getUUID(),now+25);break;}}}}}
             case TRAIL->{if(age%15==0){var pose=b.pose(0);for(int i=1;i<BookwormPose.PARTS;i+=3){Vec3 at=b.origin().add(pose.body()[i].o());if(b.exposedAt(at)&&patches.size()<24)patches.add(new Patch(at.add(0,-.7,0),now+100));}}}
-            case CORE->{if(age<50&&age%5==1)ring(w,mark,5,WARN);if(age==50||age==72||age==94){area(w,mark,5,24,6,true);}}
+            case CORE->{var pose=b.pose(0);if(age<50&&age%5==1)for(int i=1;i<BookwormPose.PARTS;i+=3){Vec3 at=b.origin().add(pose.body()[i].o());if(b.exposedAt(at))ring(w,at,4,WARN);}if(age==50||age==72||age==94){var struck=new HashSet<UUID>();for(int i=1;i<BookwormPose.PARTS;i+=3){Vec3 at=b.origin().add(pose.body()[i].o());if(!b.exposedAt(at))continue;ring(w,at,4,MOR);for(Player player:players(w))if(center(player).distanceToSqr(at)<16&&visible(w,b,at,player)&&struck.add(player.getUUID()))hit(player,24,6,true,true);}}}
             default->{}
         }
         if(age>=current.duration)finish();

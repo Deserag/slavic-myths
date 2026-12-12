@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.slavicmyths.entity.boss.end.academy.*;
-/** Rigid hierarchy port of the approved cuboid prototype. Grip and staff share the hand transform. */
+/** Exact approved mesh, block-unit frame transforms shared with native multipart hitboxes. */
 public final class BookwormRenderer extends EntityRenderer<Bookworm>{
     private static final ResourceLocation RIG=id("academy/bookworm_rig.json"),ATLAS=id("textures/entity/academy/magister_materials.png");
     private static final int[][] CORNERS={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}};
@@ -80,7 +80,7 @@ public final class BookwormRenderer extends EntityRenderer<Bookworm>{
         pose.pushPose();pose.translate(0,.35,0);pose.mulPose(Axis.YP.rotationDegrees(-e.getYRot()));pose.mulPose(Axis.XP.rotationDegrees(e.mode()==ArchiveBook.TURRET?15:35));
         draw(nodes.get(ids.get("book0")),BookwormPose.identity(net.minecraft.world.phys.Vec3.ZERO),1,0,1,pose,buffers.getBuffer(RenderType.entityCutoutNoCull(ATLAS)),light);pose.popPose();
     }
-    @Override public boolean shouldRender(Bookworm e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(36,80,36));}
+    @Override public boolean shouldRender(Bookworm e,Frustum f,double x,double y,double z){return x*x+y*y+z*z<160*160&&f.isVisible(e.getBoundingBox().inflate(36,80,36));}
     @Override public ResourceLocation getTextureLocation(Bookworm e){return ATLAS;}
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(BookwormContent.TYPE.get(),BookwormRenderer::new);e.registerEntityRenderer(BookwormContent.BOOK.get(),ArchiveBookRenderer::new);}

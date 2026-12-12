@@ -59,7 +59,7 @@ public final class Bookworm extends PathfinderMob {
     boolean bookHit(Player p,float damage){return combat.hit(p,damage,4,true,true);}
     void infect(LivingEntity p){var old=p.getEffect(ModEffects.VOID_BLIGHT);int prev=old==null?-1:old.getAmplifier();if(VoidBlight.infect(p)){addCharge(8);var now=p.getEffect(ModEffects.VOID_BLIGHT);if(prev>=0&&now!=null&&now.getAmplifier()>prev)addCharge(4);}}
     boolean eligible(Player p){if(!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;Vec3 d=p.position().subtract(origin());return Math.abs(d.x)<=23&&Math.abs(d.z)<=29&&Math.abs(d.x)+Math.abs(d.z)<=47&&d.y>=-1&&d.y<=72;}
-    boolean exposedAt(Vec3 p){if(!(level() instanceof ServerLevel w))return true;BlockPos at=BlockPos.containing(p);return w.hasChunkAt(at)&&!w.isOutsideBuildHeight(at)&&w.getBlockState(at).getCollisionShape(w,at).isEmpty();}
+    boolean exposedAt(Vec3 p){if(!(level() instanceof ServerLevel w))return true;Vec3 local=p.subtract(origin());double x=Math.abs(local.x),z=Math.abs(local.z);if(local.y<0||x>24||z>30||x+z>48)return false;double roof=siteId==null?74:51+24*Math.sqrt(Math.max(0,1-x*x/576-z*z/900));if(local.y>roof)return false;BlockPos at=BlockPos.containing(p);return w.hasChunkAt(at)&&!w.isOutsideBuildHeight(at)&&w.getBlockState(at).getCollisionShape(w,at).isEmpty();}
     @Override public boolean canBeAffected(MobEffectInstance e){return !e.is(ModEffects.VOID_BLIGHT)&&!e.is(ModEffects.MOROVA_PLAGUE)&&super.canBeAffected(e);}
     @Override public boolean isPickable(){return false;}
     @Override public boolean isPushable(){return false;}

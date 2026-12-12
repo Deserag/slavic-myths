@@ -55,6 +55,8 @@ public final class AcademyLibraryCheck {
                 if(p.libraryBridgeFloor(x+1)<f)require(p.material(x,f,0)==STAIR_WEST,"wrong west stair");
             }
             reached(seen,c-10,h+1,0,"rotunda ground");
+            reached(seen,c+8,h+1,0,"bookworm native spawn");
+            require(ground(p.material(c+8,h,0))&&p.material(c+8,h+1,0)==null&&p.material(c+8,h+2,0)==null,"bookworm native spawn obstructed");
             reached(seen,c,h-9,0,"basement archive");
             for(int f=-1;f<=4;f++)for(int s:new int[]{-1,1})for(int z:new int[]{-1,1}){
                 int y=h+f*10+1,x=c+s*31;

@@ -33,6 +33,8 @@ public final class BookwormPose {
         var points=new ArrayList<Vec3>();for(int i=0;i<p.size()-1;i++)for(int j=0;j<20;j++)points.add(cat(p.get(Math.max(0,i-1)),p.get(i),p.get(i+1),p.get(Math.min(p.size()-1,i+2)),j/20D));points.add(p.getLast());
         double[] distance=new double[points.size()];for(int i=1;i<distance.length;i++)distance[i]=distance[i-1]+points.get(i).distanceTo(points.get(i-1));return new Path(points,distance,distance[distance.length-1]);
     }
+    private static double distanceAt(Path p,int index){return p.distance[Math.min(p.distance.length-1,index*20)];}
+    private static double lerp(double a,double b,double q){return a+(b-a)*sm(q);}
     public static double radius(int index){return index==0?1.6:1.32*(1-.57*Math.pow((index-1)/12D,1.65));}
     public static Frame identity(Vec3 p){return new Frame(p,new Vec3(1,0,0),new Vec3(0,1,0),new Vec3(0,0,1));}
     /** All positions are relative to the stationary arena anchor. The exit and target are locked by the server. */
@@ -46,8 +48,16 @@ public final class BookwormPose {
             Vec3 side=new Vec3(-n.z,0,n.x);if(side.lengthSqr()<.1)side=new Vec3(1,0,0);
             Vec3 approach=entry.subtract(n.scale(19)),emerge=entry.add(n.scale(2.4));
             Vec3 end=mark.add(0,1.4,0),away=end.subtract(emerge).normalize();if(away.lengthSqr()<.01)away=n;
-            pts.add(approach.subtract(side.scale(7)));pts.add(entry.subtract(n.scale(12)).subtract(side.scale(4)));pts.add(entry.subtract(n.scale(4)));pts.add(entry);pts.add(emerge);pts.add(end);pts.add(end.add(away.scale(5)).add(0,1,0));pts.add(end.add(away.scale(9)).add(side.scale(4)));
-            Path p=path(pts);d=p.total*sm(u);return frames(p,d,skill,mode,t,u,q);
+            // Enter the attack from a complete rigid idle curve, then re-form that curve during recovery.
+            // Every section travels the same sampled line at a fixed arc-distance behind the head.
+            for(int i=0;i<=22;i++){double v=i/22D;pts.add(new Vec3(8+Math.sin(v*6.4)*3,1.48+3*sm((v-.61)/.39),-16+v*24));}
+            int start=pts.size()-1;
+            pts.add(approach.subtract(side.scale(7)));pts.add(entry.subtract(n.scale(12)).subtract(side.scale(4)));pts.add(entry.subtract(n.scale(4)));int hidden=pts.size()-1;
+            pts.add(entry);int mouth=pts.size()-1;pts.add(emerge);pts.add(end);int strike=pts.size()-1;pts.add(end.add(away.scale(5)).add(0,1,0));pts.add(end.add(away.scale(9)).add(side.scale(4)));
+            for(int i=0;i<=22;i++){double v=i/22D;pts.add(new Vec3(8+Math.sin(v*6.4)*3,1.48+3*sm((v-.61)/.39),-16+v*24));}
+            Path p=path(pts);double a=distanceAt(p,start),h=distanceAt(p,hidden),m=distanceAt(p,mouth),k=distanceAt(p,strike);
+            d=u<.28?lerp(a,h,u/.28):u<.44?lerp(h,m,(u-.28)/.16):u<.72?lerp(m,k,(u-.44)/.28):lerp(k,p.total,(u-.72)/.28);
+            return frames(p,d,skill,mode,t,u,q);
         }
         if(mode==BookwormSkill.SWEEP){for(int i=0;i<=26;i++){double a=-Math.PI*.9+i*.25;pts.add(mark.add(Math.cos(a)*8,1.55+Math.sin(a*2)*.3,Math.sin(a)*8));}Path p=path(pts);return frames(p,20+q*Math.max(0,p.total-20),skill,mode,t,u,q);}
         for(int i=0;i<=22;i++){double v=i/22D,z=-16+v*24,x=8+Math.sin(v*6.4+t*.9)*(mode==BookwormSkill.MOVE?4:3),y=1.48+Math.sin(v*4+t*2)*.13+3*sm((v-.61)/.39);
