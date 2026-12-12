@@ -1,7 +1,7 @@
 name: End expansion verification
 on:
   push:
-    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother, feature/end-chernorizets, feature/end-whale-boss]
+    branches: [main, feature/end-expansion, fix/end-seamless-islands, feature/end-fauna, feature/end-dragon-mother, feature/end-chernorizets, feature/end-whale-boss, feature/academy]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,101 @@ jobs:
           python -m pip install Pillow numpy soundfile
           python tools/end_fauna/generate_assets.py build/fauna-offline
         if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main' || github.ref_name == 'feature/end-whale-boss'
+      - name: Render actual academy geometry
+        if: github.ref_name == 'feature/academy'
+        run: |
+          mkdir -p build/academy-qa
+          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyUndergroundPlan.java tools/academy-qa/AcademyPlanPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyPlanPreview build/academy-preview
+      - name: Render training college and campus
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyCampusPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyCampusPreview build/academy-preview
+      - name: Render library exterior, cutaway and six floor plans
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyLibraryPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyLibraryPreview build/academy-preview
+      - name: Render dormitory exterior, section and furnished floors
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyDormitoryPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyDormitoryPreview build/academy-preview
+      - name: Render alchemy exterior, cutaway and furnished floors
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyAlchemyPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyAlchemyPreview build/academy-preview
+      - name: Render four research towers and furnished floors
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyResearchPreview.java
+          java -Djava.awt.headless=true -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyResearchPreview build/academy-preview
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'feature/academy'
+        with:
+          name: academy-block-preview
+          path: build/academy-preview/*.png
+      - name: Academy main building geometry contracts
+        if: github.ref_name == 'feature/academy'
+        run: |
+          mkdir -p build/academy-qa
+          javac -d build/academy-qa src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyMainPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyVoxelPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyTrainingPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyCampusPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyLibraryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyDormitoryPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyAlchemyPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyResearchPlan.java src/main/java/org/slavicmyths/world/dimensions/end/academy/AcademyUndergroundPlan.java tools/academy-qa/AcademyMainPlanCheck.java
+          java -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyMainPlanCheck
+      - name: Academy campus and adaptive bridge contracts
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyCampusCheck.java
+          java -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyCampusCheck
+      - name: Academy library and whole-campus routes
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyLibraryCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyLibraryCheck
+      - name: Furnished dormitory and southern bridge contracts
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyDormitoryCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyDormitoryCheck
+      - name: Alchemy rooms, greenhouse floors and northern bridge
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyAlchemyCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyAlchemyCheck
+      - name: Research tower disciplines and connected routes
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyResearchCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyResearchCheck
+      - name: Forbidden dungeon routes, furnishings and structural shell
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyUndergroundCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyUndergroundCheck
+      - name: Whole academy from the actual arrival point
+        if: github.ref_name == 'feature/academy'
+        run: |
+          javac -cp build/academy-qa -d build/academy-qa tools/academy-qa/AcademyWholeCampusCheck.java
+          java -Xmx1g -cp build/academy-qa org.slavicmyths.world.dimensions.end.academy.AcademyWholeCampusCheck
+      - name: Magister native rig resource contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_magister.py
+      - name: Mentor prototype source and corrected grip contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_mentor.py
+      - name: Bookworm approved source geometry contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_bookworm.py
+      - name: Archalchemist three approved rig contracts
+        run: python tools/academy-qa/verify_archalchemist.py
+      - name: Dream Eater approved rig contract
+        run: python tools/academy-qa/verify_dream_eater.py
+      - name: Primordial Mor rig contract
+        run: python tools/academy-qa/verify_primordial_mor.py
+      - name: Academy mechanisms resource contracts
+        if: github.ref_name == 'feature/academy'
+        run: python tools/academy-qa/verify_mechanisms.py
       - name: End resource graph
         run: python tools/refactoring/end/verify_assets.py
       - name: All eight End biome geometry contracts
@@ -65,3 +160,6 @@ jobs:
       - name: Native End biome, structure and crystal smoke tests
         if: github.ref_name == 'feature/end-fauna' || github.ref_name == 'main' || github.ref_name == 'feature/end-whale-boss' || github.ref_name == 'feature/end-dragon-mother' || github.ref_name == 'feature/end-chernorizets'
         run: ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PlighthouseQaDir=work/end-lighthouse-qa/ci -PlighthouseQaSeed=20261024 --console=plain
+      - name: Academy native block placement smoke test
+        if: github.ref_name == 'feature/academy'
+        run: ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PacademyQaOnly -PlighthouseQaDir=work/academy-qa/ci -PlighthouseQaSeed=581 --console=plain

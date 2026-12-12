@@ -184,6 +184,14 @@ public final class ClientSetup {
         bus.addListener(KoscheiMinionRenderer::register);
         bus.addListener(KoscheiMinionRenderer::layers);
         bus.addListener(StargazerRenderer::register);
+        bus.addListener(MagisterRenderer::register);
+        bus.addListener(MentorRenderer::register);
+        bus.addListener(BookwormRenderer::register);
+        bus.addListener(ArchalchemistRenderer::register);
+        bus.addListener(DreamEaterRenderer::register);
+        bus.addListener(VoidArchitectRenderer::register);
+        bus.addListener(MorStudentRenderer::register);
+        bus.addListener(PrimordialMorRenderer::register);
 
         bus.addListener(KuzyaClient::renderers);
 

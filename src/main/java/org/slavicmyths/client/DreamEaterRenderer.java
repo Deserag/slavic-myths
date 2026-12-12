@@ -1,0 +1,91 @@
+package org.slavicmyths.client;
+import com.google.gson.*;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.*;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.slavicmyths.entity.boss.end.academy.*;
+
+public final class DreamEaterRenderer extends EntityRenderer<DreamEater>{
+    private static final ResourceLocation RIG=id("academy/dream_eater_rig.json"),WHITE=id("textures/entity/academy/magister_white.png");
+    private static final int[][] CORNERS={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}},FACES={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}},NORMALS={{0,0,-1},{0,0,1},{-1,0,0},{1,0,0},{0,-1,0},{0,1,0}};
+    private record Vertex(float x,float y,float z,float nx,float ny,float nz,float r,float g,float b,float glow){}
+    private record Node(String name,int parent,Vector3f pivot,List<Vertex> vertices){}
+    private final List<List<Node>> forms=new ArrayList<>(3);
+    private static float rad(float n){return n*Mth.DEG_TO_RAD;}
+    private static float num(JsonArray a,int i){return a.get(i).getAsFloat();}
+    private static Vector3f vec(JsonArray a){return new Vector3f(num(a,0),num(a,1),num(a,2));}
+    public DreamEaterRenderer(EntityRendererProvider.Context ctx){
+        super(ctx);shadowRadius=1.1F;
+        try(var in=Minecraft.getInstance().getResourceManager().open(RIG);var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){
+            var models=JsonParser.parseReader(reader).getAsJsonArray();
+            int[] counts={4986};if(models.size()!=1)throw new IllegalStateException("DreamEater forms");
+            for(int f=0;f<1;f++){var model=models.get(f).getAsJsonObject();var nodes=new ArrayList<Node>();for(var g:model.getAsJsonArray("groups")){var n=g.getAsJsonObject();nodes.add(new Node(n.get("n").getAsString(),n.get("p").getAsInt(),vec(n.getAsJsonArray("o")),new ArrayList<>()));}
+                var parts=model.getAsJsonArray("parts");if(parts.size()!=counts[f])throw new IllegalStateException("DreamEater rig count "+f);
+                for(var entry:parts){var p=entry.getAsJsonArray();var out=nodes.get(p.get(0).getAsInt()).vertices;float x=num(p,1),y=num(p,2),z=num(p,3),w=num(p,4)/2,h=num(p,5)/2,d=num(p,6)/2,r=num(p,10),g=num(p,11),b=num(p,12),e=num(p,13);
+                    Matrix4f m=new Matrix4f().rotateZ(rad(num(p,9))).rotateY(rad(num(p,8))).rotateX(rad(num(p,7)));
+                    for(int i=0;i<6;i++){int[] n=NORMALS[i];Vector3f normal=m.transformDirection(new Vector3f(n[0],n[1],n[2]));float shade=i==4?.75F:i==5?1:.92F;for(int k:FACES[i]){int[] c=CORNERS[k];Vector3f v=m.transformPosition(new Vector3f(c[0]*w,c[1]*h,c[2]*d)).add(x,y,z);out.add(new Vertex(v.x,v.y,v.z,normal.x,normal.y,normal.z,r*shade,g*shade,b*shade,e));}}}
+                forms.add(nodes);
+            }
+        }catch(Exception e){throw new IllegalStateException("Cannot load approved DreamEater rig",e);}
+    }
+    private static Vector3f angles(String n,DreamEater e,float ticks,float walk,float hit,float swing,float q){
+        float t=ticks/20F,amp=1+(e.phase()-1)*.28F+(e.overload()>0?.5F:0),x=0,y=0,z=0;
+        var s=e.skill();float ts=(e.skillTick())/20F;
+        int j=0;int end=n.length(),i=end;while(i>0&&Character.isDigit(n.charAt(i-1)))i--;if(i<end)j=Integer.parseInt(n.substring(i));
+        switch(n){
+            case "body"->{x=Mth.sin(t*1.1F)*.7F;z=Mth.sin(t*.9F)*.8F;}
+            case "head"->{x=Mth.sin(t*.7F)*.8F;y=Mth.sin(t*.6F)*3;}
+            case "halo"->{y=Mth.sin(t*.53F)*2;z=Mth.sin(t*.4F)*1.5F;}
+            case "upperL"->z=hit*7;
+            case "upperR"->z=-hit*9;
+            case "foreL"->x=-hit*12;
+            case "foreR"->x=-hit*10;
+            case "handL"->x=Mth.sin(t*1.6F)*2;
+            case "handR"->x=Mth.sin(t*1.3F)*2;
+            case "book"->{x=12+Mth.sin(t*.8F)*4;y=Mth.sin(t*.6F)*8;}
+            case "charm"->z=Mth.sin(t*1.4F)*7;
+            default->{
+                if(n.startsWith("hair")||n.startsWith("backhair")){x=Mth.sin(t*1.2F+j*.45F)*2*amp;y=Mth.sin(t*.8F+j*.2F)*1.4F;}
+                else if(n.startsWith("skirt")||n.startsWith("drape")||n.startsWith("hem")){x=Mth.sin(t*1.1F+j*.35F)*.9F*amp;z=Mth.cos(t*.9F+j*.45F)*1.3F*amp;}
+                else if(n.startsWith("sleeve")){x=Mth.sin(t*1.2F+j*.35F)*2.1F;z=Mth.sin(t*.9F+j*.42F)*1.8F;}
+                else if(n.startsWith("ribbon")){x=Mth.sin(t*.9F+j)*5*amp;y=Mth.cos(t*.8F+j)*6*amp;z=Mth.sin(t*1.3F+j)*3*amp;}
+                else if(n.startsWith("sigil"))y=Mth.sin(t*.8F+j)*3;
+                else if(n.startsWith("eye"))y=Mth.sin(t*.6F+j)*.5F;
+            }
+        }
+        if(s==DreamEaterSkill.SONG||s==DreamEaterSkill.FEAR||s==DreamEaterSkill.RESONANCE){if(n.equals("halo"))z=Mth.sin(ts*3)*6;if(n.equals("head"))x=-hit*9;}
+        if(s==DreamEaterSkill.MIRROR||s==DreamEaterSkill.SHOTS){if(n.equals("foreR"))x=-hit*18;if(n.equals("charm")){y=ts*14;z=Mth.sin(ts*5)*12;}}
+        if((s==DreamEaterSkill.BOOK||s==DreamEaterSkill.DARKNESS)&&n.equals("book")){x=-15*hit;y=hit*15;}
+        if(s==DreamEaterSkill.THREADS&&(n.equals("upperR")||n.equals("upperL"))){x=-hit*24;z=n.endsWith("R")?-hit*10:hit*10;}
+        if(s==DreamEaterSkill.DEATH&&n.equals("body")){x=Math.min(22,ts*6);z=Math.min(12,ts*3);}
+        return new Vector3f(x,y,z);
+    }
+    @Override public void render(DreamEater e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
+        if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==DreamEaterSkill.IDLE?0:Mth.sin(q*Mth.PI),swing=hit;
+            float walk=Mth.sin(t*.55F)*Math.min(32F,(float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*175F+1.5F);
+            pose.pushPose();pose.translate(0,Mth.sin(t*.0625F)*.0875F-(e.skill()==DreamEaterSkill.DEATH?q*1.05F:0),0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
+            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var mats=new Matrix4f[nodes.size()];
+            Vector3f p=new Vector3f(),normal=new Vector3f();float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
+            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);var a=angles(n.name,e,t,walk,hit,swing,q);var m=new Matrix4f().translation(n.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);if(n.parent>=0)m=new Matrix4f(mats[n.parent]).mul(m);mats[j]=m;
+                for(var v:n.vertices){m.transformPosition(p.set(v.x,v.y,v.z));m.transformDirection(normal.set(v.nx,v.ny,v.nz));float k=v.glow>0?boost:1;
+                    out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*k),Math.min(1,v.g*k),Math.min(1,v.b*k),1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow>0?15728880:light).setNormal(pose.last(),normal.x,normal.y,normal.z);}
+            }pose.popPose();
+        }super.render(e,yaw,partial,pose,buffers,light);
+    }
+    @Override public boolean shouldRender(DreamEater e,Frustum f,double x,double y,double z){return x*x+y*y+z*z<144*144&&f.isVisible(e.getBoundingBox().inflate(5,2,6));}
+    @Override public ResourceLocation getTextureLocation(DreamEater e){return WHITE;}
+    private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
+    public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(DreamEaterContent.TYPE.get(),DreamEaterRenderer::new);e.registerEntityRenderer(DreamEaterContent.MIRROR.get(),DreamMirrorRenderer::new);}
+}

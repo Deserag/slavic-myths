@@ -8,6 +8,15 @@ import net.minecraft.core.registries.Registries;
 
 public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, "slavicmyths");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_LULLABY=sound("academy_dream.lullaby");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_DREAD=sound("academy_dream.dread");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_MIRROR=sound("academy_dream.mirror");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_WHISPER=sound("academy_dream.whisper");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_PHASE=sound("academy_dream.phase");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_END=sound("academy_dream.end");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_MUSIC_1=sound("academy_dream.music_1");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_MUSIC_2=sound("academy_dream.music_2");
+    public static final DeferredHolder<SoundEvent,SoundEvent> DREAM_MUSIC_3=sound("academy_dream.music_3");
     public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_GROWL=sound("basilisk_growl");
     public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_VENOM=sound("basilisk_venom");
     public static final DeferredHolder<SoundEvent,SoundEvent> BASILISK_SCREAM=sound("basilisk_scream");

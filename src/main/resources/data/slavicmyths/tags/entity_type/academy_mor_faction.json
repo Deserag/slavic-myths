@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "slavicmyths:academy_mor_student_spirit",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_mor_student_zombie",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_void_architect",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_dream_eater",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_dream_mirror",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_archalchemist",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:academy_bookworm",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:morovoy_raven",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:morovoy_fire_zmey",
+      "required": false
+    },
+    {
+      "id": "slavicmyths:morova_deva",
+      "required": false
+    }
+  ]
+}

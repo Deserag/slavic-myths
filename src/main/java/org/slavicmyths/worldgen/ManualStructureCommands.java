@@ -13,6 +13,8 @@ public final class ManualStructureCommands {
   for(String id:ids)tree.add(Commands.literal("locate").requires(s->s.hasPermission(2)).then(Commands.literal("structure").then(Commands.literal("slavicmyths:"+id).executes(c->OnDemandStructures.locate(c.getSource(),id)))));
 
   for(String id:StructureFamilies.LARGE_SITE_IDS)tree.add(Commands.literal("locate").requires(s->s.hasPermission(2)).then(Commands.literal("structure").then(Commands.literal("slavicmyths:"+id).executes(c->LargeSiteJobs.locate(c.getSource(),id)))));
+  var academy=Commands.literal("academy_main").executes(c->AcademyGenerationJobs.start(c.getSource(),AcademyGenerationJobs.defaultOrigin(c.getSource()))).then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c->AcademyGenerationJobs.start(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"))));
+  var campus=Commands.literal("academy").executes(c->AcademyGenerationJobs.startCampus(c.getSource(),AcademyGenerationJobs.defaultOrigin(c.getSource()))).then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos()).executes(c->AcademyGenerationJobs.startCampus(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"))));
   var lighthouse=Commands.literal("great_lighthouse")
     .executes(c->LighthouseGenerationJobs.start(c.getSource(),LighthouseGenerationJobs.defaultOrigin(c.getSource())))
     .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
@@ -51,10 +53,6 @@ public final class ManualStructureCommands {
         .executes(c->LighthouseGenerationJobs.startDragon(c.getSource(),LighthouseGenerationJobs.dragonOrigin(c.getSource()),true))
         .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
             .executes(c->LighthouseGenerationJobs.startDragon(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
-  var forbidden=Commands.literal("forbidden_city")
-    .executes(ctx->ForbiddenCityGenerationJobs.start(ctx.getSource(),net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition())))
-    .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
-        .executes(ctx->ForbiddenCityGenerationJobs.start(ctx.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(ctx,"center"))));
   var temple=Commands.literal("chernorizets_temple")
     .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),LighthouseGenerationJobs.templeOrigin(c.getSource()),false))
     .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
@@ -63,7 +61,11 @@ public final class ManualStructureCommands {
         .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),LighthouseGenerationJobs.templeOrigin(c.getSource()),true))
         .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
             .executes(c->LighthouseGenerationJobs.startTemple(c.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(c,"center"),true))));
-  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory).then(palace).then(dragon).then(koschei).then(temple).then(forbidden))));
+  var forbidden=Commands.literal("forbidden_city")
+    .executes(ctx->ForbiddenCityGenerationJobs.start(ctx.getSource(),net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition())))
+    .then(Commands.argument("center",net.minecraft.commands.arguments.coordinates.BlockPosArgument.blockPos())
+        .executes(ctx->ForbiddenCityGenerationJobs.start(ctx.getSource(),net.minecraft.commands.arguments.coordinates.BlockPosArgument.getBlockPos(ctx,"center"))));
+  tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("generate").then(lighthouse).then(observatory).then(palace).then(dragon).then(koschei).then(temple).then(forbidden).then(academy).then(campus))));
   tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev").requires(s->s.hasPermission(2)).then(Commands.literal("spawn").then(Commands.literal("koschei").executes(c->org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawn(c.getSource())).then(Commands.argument("phase",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,4)).executes(c->org.slavicmyths.entity.boss.end.koschei.KoscheiCommands.spawn(c.getSource(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c,"phase"))))))));
   var generate=Commands.literal("generate").requires(s->s.hasPermission(2));
   var kurgan=Commands.literal("kurgan");var camps=Commands.literal("bandit_camp");

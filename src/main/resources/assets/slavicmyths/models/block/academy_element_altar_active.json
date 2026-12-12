@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:block/academy_element_altar",
+  "textures": {
+    "energy": "minecraft:block/magma",
+    "accent": "minecraft:block/magenta_concrete"
+  }
+}
