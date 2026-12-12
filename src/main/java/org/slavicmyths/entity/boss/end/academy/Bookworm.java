@@ -60,6 +60,7 @@ public final class Bookworm extends PathfinderMob {
     void infect(LivingEntity p){var old=p.getEffect(ModEffects.VOID_BLIGHT);int prev=old==null?-1:old.getAmplifier();if(VoidBlight.infect(p)){addCharge(8);var now=p.getEffect(ModEffects.VOID_BLIGHT);if(prev>=0&&now!=null&&now.getAmplifier()>prev)addCharge(4);}}
     boolean eligible(Player p){if(!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;Vec3 d=p.position().subtract(origin());return Math.abs(d.x)<=23&&Math.abs(d.z)<=29&&Math.abs(d.x)+Math.abs(d.z)<=47&&d.y>=-1&&d.y<=72;}
     boolean exposedAt(Vec3 p){if(!(level() instanceof ServerLevel w))return true;Vec3 local=p.subtract(origin());double x=Math.abs(local.x),z=Math.abs(local.z);if(local.y<0||x>24||z>30||x+z>48)return false;double roof=siteId==null?74:51+24*Math.sqrt(Math.max(0,1-x*x/576-z*z/900));if(local.y>roof)return false;BlockPos at=BlockPos.containing(p);return w.hasChunkAt(at)&&!w.isOutsideBuildHeight(at)&&w.getBlockState(at).getCollisionShape(w,at).isEmpty();}
+    private boolean sectionExposed(BookwormPose.Frame f,double r){Vec3 at=origin().add(f.o());if(exposedAt(at))return true;for(Vec3 axis:new Vec3[]{f.x(),f.y(),f.z()})if(exposedAt(at.add(axis.scale(r*.65)))||exposedAt(at.subtract(axis.scale(r*.65))))return true;return false;}
     @Override public boolean canBeAffected(MobEffectInstance e){return !e.is(ModEffects.VOID_BLIGHT)&&!e.is(ModEffects.MOROVA_PLAGUE)&&super.canBeAffected(e);}
     @Override public boolean isPickable(){return false;}
     @Override public boolean isPushable(){return false;}
@@ -80,13 +81,13 @@ public final class Bookworm extends PathfinderMob {
     private void updateSections(){
         if(sections[0]==null)return;var pose=pose(0);int mask=0;
         for(int i=0;i<sections.length;i++){Vec3 at=origin().add(pose.body()[i].o());double r=BookwormPose.radius(i);sections[i].setPos(at.x,at.y-r*.65,at.z);
-            if(level().isClientSide?exposed(i):exposedAt(at))mask|=1<<i;}
+            if(level().isClientSide?exposed(i):sectionExposed(pose.body()[i],r))mask|=1<<i;}
         if(!level().isClientSide)entityData.set(VISIBLE,mask);
     }
     @Override public void tick(){
         super.tick();setDeltaMovement(Vec3.ZERO);setNoGravity(true);noPhysics=true;
         if(level().isClientSide){updateSections();return;}if(!(level() instanceof ServerLevel w))return;
-        if(!bound)bind(blockPosition());if(!isAlive()){updateSections();return;}if(isNoAi()){updateSections();return;}
+        if(!bound)bind(blockPosition());Vec3 anchor=siteId==null?origin():origin().add(8,0,0);if(position().distanceToSqr(anchor)>.01)setPos(anchor.x,anchor.y,anchor.z);if(!isAlive()){updateSections();return;}if(isNoAi()){updateSections();return;}
         int next=BookwormSkill.phase(getHealth(),getMaxHealth());if(next!=phase()){entityData.set(PHASE,next);if(skill()!=BookwormSkill.FUSION){combat.cancel();rest=20;}w.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,getX(),getY()+2,getZ(),60,2,2,2,.15);}
         Player p=null;double best=Double.MAX_VALUE;if(w.getDifficulty()!=Difficulty.PEACEFUL)for(var candidate:w.players())if(eligible(candidate)&&candidate.position().distanceToSqr(origin())<best){p=candidate;best=candidate.position().distanceToSqr(origin());}
         setTarget(p);entityData.set(ACTIVE,p!=null);

@@ -12,14 +12,22 @@ public final class BookwormPose {
         public Frame local(Vec3 pivot,Vec3 r){return new Frame(point(pivot.subtract(rotate(pivot,r))),vector(rotate(new Vec3(1,0,0),r)),vector(rotate(new Vec3(0,1,0),r)),vector(rotate(new Vec3(0,0,1),r)));}
     }
     public record Pose(Frame[] body,Frame jaw,Frame[][] legs){}
-    private record Path(List<Vec3> points,double[] distance,double total){
+    private record Path(List<Vec3> points,double[] distance,double total,Vec3[] sides){
         Vec3 sample(double d){
             int n=points.size();if(d<=0)return points.getFirst().add(points.get(1).subtract(points.getFirst()).normalize().scale(d));
             if(d>=total)return points.getLast().add(points.getLast().subtract(points.get(n-2)).normalize().scale(d-total));
             int a=0,b=n-1;while(b-a>1){int m=(a+b)/2;if(distance[m]<d)a=m;else b=m;}
             return points.get(a).lerp(points.get(b),(d-distance[a])/Math.max(1e-8,distance[b]-distance[a]));
         }
-        Frame frame(double d){Vec3 p=sample(d),z=sample(d+.10).subtract(sample(d-.10)).normalize();if(z.lengthSqr()<.001)z=new Vec3(0,0,1);Vec3 ref=Math.abs(z.y)>.98?new Vec3(0,0,z.z>=0?1:-1):new Vec3(0,1,0);Vec3 x=ref.cross(z).normalize();if(x.lengthSqr()<.001)x=new Vec3(1,0,0);return new Frame(p,x,z.cross(x).normalize(),z);}
+        Frame frame(double d){
+            Vec3 p=sample(d),z=sample(d+.10).subtract(sample(d-.10)).normalize();
+            if(z.lengthSqr()<.001)z=new Vec3(0,0,1);
+            int i=Arrays.binarySearch(distance,Math.clamp(d,0,total));if(i<0)i=Math.max(0,-i-2);
+            Vec3 x=sides[i];if(i+1<sides.length)x=x.lerp(sides[i+1],Math.clamp((d-distance[i])/Math.max(1e-8,distance[i+1]-distance[i]),0,1));
+            x=x.subtract(z.scale(x.dot(z))).normalize();
+            if(x.lengthSqr()<.001)x=(Math.abs(z.y)>.98?new Vec3(0,0,1):new Vec3(0,1,0)).cross(z).normalize();
+            return new Frame(p,x,z.cross(x).normalize(),z);
+        }
     }
     static double sm(double q){q=Math.clamp(q,0,1);return q*q*(3-2*q);}
     static Vec3 rotate(Vec3 v,Vec3 r){
@@ -31,7 +39,16 @@ public final class BookwormPose {
     private static Vec3 cat(Vec3 a,Vec3 b,Vec3 c,Vec3 d,double u){return b.scale(2).add(c.subtract(a).scale(u)).add(a.scale(2).subtract(b.scale(5)).add(c.scale(4)).subtract(d).scale(u*u)).add(a.scale(-1).add(b.scale(3)).subtract(c.scale(3)).add(d).scale(u*u*u)).scale(.5);}
     private static Path path(List<Vec3> p){
         var points=new ArrayList<Vec3>();for(int i=0;i<p.size()-1;i++)for(int j=0;j<20;j++)points.add(cat(p.get(Math.max(0,i-1)),p.get(i),p.get(i+1),p.get(Math.min(p.size()-1,i+2)),j/20D));points.add(p.getLast());
-        double[] distance=new double[points.size()];for(int i=1;i<distance.length;i++)distance[i]=distance[i-1]+points.get(i).distanceTo(points.get(i-1));return new Path(points,distance,distance[distance.length-1]);
+        double[] distance=new double[points.size()];Vec3[] sides=new Vec3[points.size()];Vec3 side=new Vec3(1,0,0);
+        for(int i=0;i<distance.length;i++){
+            if(i>0)distance[i]=distance[i-1]+points.get(i).distanceTo(points.get(i-1));
+            Vec3 tangent=points.get(Math.min(points.size()-1,i+1)).subtract(points.get(Math.max(0,i-1))).normalize();
+            if(tangent.lengthSqr()<.001)tangent=new Vec3(0,0,1);
+            side=side.subtract(tangent.scale(side.dot(tangent))).normalize();
+            if(side.lengthSqr()<.001)side=(Math.abs(tangent.y)>.98?new Vec3(0,0,1):new Vec3(0,1,0)).cross(tangent).normalize();
+            sides[i]=side;
+        }
+        return new Path(points,distance,distance[distance.length-1],sides);
     }
     private static double distanceAt(Path p,int index){return p.distance[Math.min(p.distance.length-1,index*20)];}
     private static double lerp(double a,double b,double q){return a+(b-a)*sm(q);}

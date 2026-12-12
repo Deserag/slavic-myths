@@ -27,7 +27,7 @@ public final class ArchiveBook extends PathfinderMob {
     @Override protected boolean shouldDespawnInPeaceful(){return false;}
     @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
     @Override public void aiStep(){
-        super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
+        super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||isNoAi())return;
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Bookworm b)||!b.isAlive()||!b.active()){discard();return;}
         if(!(w.getEntity(target) instanceof Player p)||!b.eligible(p)){discard();return;}
         age++;Vec3 at=position(),to=BookwormCombat.center(p),desired=home==null?at:home;

@@ -49,7 +49,7 @@ public final class BookwormMusic {
         if(mc.level!=world||mc.player==null){for(var t:tracks){t.gain=0;t.fading=true;}tracks.clear();world=mc.level;boss=null;clock=0;duck=1;}
         if(mc.player==null||world==null||mc.isPaused())return;
         if(++clock%8==1||boss==null||!boss.isAlive()||!boss.active()){
-            boss=mc.player.isSpectator()?null:world.getEntitiesOfClass(Bookworm.class,mc.player.getBoundingBox().inflate(48),b->b.isAlive()&&b.active()&&b.distanceToSqr(mc.player)<48*48).stream().min(Comparator.comparingDouble(b->b.distanceToSqr(mc.player))).orElse(null);
+            boss=mc.player.isSpectator()?null:world.getEntitiesOfClass(Bookworm.class,mc.player.getBoundingBox().inflate(90),b->b.isAlive()&&b.active()&&b.distanceToSqr(mc.player)<90*90).stream().min(Comparator.comparingDouble(b->b.distanceToSqr(mc.player))).orElse(null);
         }
         var live=tracks.stream().filter(t->!t.fading).findFirst().orElse(null);
         if(boss==null){if(live!=null)live.fading=true;}

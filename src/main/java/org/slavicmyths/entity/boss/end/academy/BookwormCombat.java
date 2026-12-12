@@ -33,12 +33,21 @@ final class BookwormCombat {
             if(solid(w,at)){BlockPos out=at.relative(d.getOpposite());if(!solid(w,out)&&loaded(w,out))return new Surface(out,d.getOpposite());break;}}
         return null;
     }
+    private Surface shelf(ServerLevel w,BlockPos mark){
+        Surface best=null;double dist=Double.MAX_VALUE;int floor=Math.clamp(Math.floorDiv(mark.getY()-b.arena().getY(),10),0,4)*10;
+        for(int side:new int[]{-1,1})for(int x=-19;x<=19;x++)for(int y=floor;y<=floor+5;y++){
+            BlockPos at=b.arena().offset(x,y,side*22);if(!loaded(w,at)||!w.getBlockState(at).is(org.slavicmyths.world.dimensions.end.academy.AcademyBlocks.LIBRARY_SHELF.get()))continue;
+            Direction normal=side>0?Direction.NORTH:Direction.SOUTH;BlockPos out=at.relative(normal);
+            double d=out.distSqr(mark);if(d<dist&&loaded(w,out)&&!solid(w,out)){dist=d;best=new Surface(out,normal);}
+        }return best;
+    }
     private void aim(ServerLevel w,Player p,BookwormSkill mode){
         BlockPos at=p.blockPosition();Surface s=null;
         if(mode==BookwormSkill.CEILING)s=surface(w,at.above(2),Direction.UP,74);
         else if(mode==BookwormSkill.WALL||mode==BookwormSkill.SHELVES){
+            if(mode==BookwormSkill.SHELVES)s=shelf(w,at);
             // Search actual library masonry/bookshelves, not a fictional wall at a fixed coordinate.
-            int start=b.getRandom().nextInt(4);for(int i=0;i<4;i++){Direction d=Direction.from2DDataValue((start+i)%4);Surface a=surface(w,at.above(),d,28);if(a!=null&&a.entry.distManhattan(at)>=4){s=a;break;}}
+            int start=b.getRandom().nextInt(4);for(int i=0;s==null&&i<4;i++){Direction d=Direction.from2DDataValue((start+i)%4);Surface a=surface(w,at.above(),d,28);if(a!=null&&a.entry.distManhattan(at)>=4){s=a;break;}}
         }
         if(s==null)s=surface(w,at,Direction.DOWN,30);
         if(s==null)s=new Surface(at,Direction.UP);
@@ -125,7 +134,7 @@ final class BookwormCombat {
             case SHELVES->{if(age==18)ArchiveBook.summon(w,b,v,ArchiveBook.SHELF,8);}
             case CAGE->{if(age==16)ArchiveBook.summon(w,b,v,ArchiveBook.CAGE,8);if(age>30&&age%10==0)ring(w,mark,Math.max(1.5,5-3*q),WARN);
                 if(age==90&&center(v).distanceToSqr(mark.add(0,1,0))<9&&ArchiveBook.cageIntact(w,b)){hit(v,18,4,true,true);cageFollow=true;}}
-            case PAGES->{if(age<52&&age%5==1)for(int i=0;i<6;i++){double a=i*Math.PI/3;ring(w,mark.add(Math.cos(a)*3,0,Math.sin(a)*3),1.7,WARN);}
+            case PAGES->{if(age<52&&age%5==1)for(int i=0;i<6;i++){double a=i*Math.PI/3;Vec3 page=mark.add(Math.cos(a)*3,0,Math.sin(a)*3);ring(w,page,1.7,WARN);if(loaded(w,BlockPos.containing(page)))w.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER)),page.x,page.y+.2,page.z,3,.6,.05,.6,.01);}
                 if(age==52)for(int i=0;i<6;i++){double a=i*Math.PI/3;Vec3 at=mark.add(Math.cos(a)*3,0,Math.sin(a)*3);area(w,at,1.7,22,4,true);if(patches.size()<18)patches.add(new Patch(at,now+80));}}
             case SWEEP->{if(age>18&&age%4==0){var pose=b.pose(0);for(Player player:players(w)){if(now<contact.getOrDefault(player.getUUID(),0L))continue;for(int i=0;i<BookwormPose.PARTS;i++){Vec3 at=b.origin().add(pose.body()[i].o());double r=BookwormPose.radius(i)+.7;if(b.exposedAt(at)&&center(player).distanceToSqr(at)<r*r&&visible(w,b,at,player)){if(hit(player,26,6,true,false))contact.put(player.getUUID(),now+25);break;}}}}}
             case TRAIL->{if(age%15==0){var pose=b.pose(0);for(int i=1;i<BookwormPose.PARTS;i+=3){Vec3 at=b.origin().add(pose.body()[i].o());if(b.exposedAt(at)&&patches.size()<24)patches.add(new Patch(at.add(0,-.7,0),now+100));}}}
