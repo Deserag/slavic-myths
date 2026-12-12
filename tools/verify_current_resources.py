@@ -140,6 +140,8 @@ def main():
     with zipfile.ZipFile(jar) as archive:
         names=archive.namelist();assert len(names)==len(set(names)),'duplicate JAR entries'
         assert 'sirin_sound_fragment.json' not in names,'merge fragment leaked into production JAR'
+        qa_classes=('BuyanSupportGameTests','BuyanTrophyGameTests','BuyanIslandAuditServer','BuyanVisualAuditClient','BuyanBlueprintOffline')
+        assert not any(name.startswith('data/slavicmyths_buyan_final/') or any('/'+test+'.class' in name or '/'+test+'$' in name for test in qa_classes) for name in names),'Buyan QA fixture leaked into production JAR'
         metadata=archive.read('META-INF/neoforge.mods.toml').decode('utf-8');assert 'modId="slavicmyths"' in metadata and 'version="'+version+'"' in metadata
         for path in RES.rglob('*'):
             if not path.is_file():continue

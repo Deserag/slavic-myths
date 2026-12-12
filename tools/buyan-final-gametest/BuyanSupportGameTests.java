@@ -535,4 +535,29 @@ public final class BuyanSupportGameTests {
         assertWorldSpawnReturn(h,p,"Blocked bed did not fall back to world spawn");h.assertTrue(h.getLevel().getBlockState(bed).is(Blocks.RED_BED),"Fallback destroyed blocked bed");p.discard();h.succeed();
     }
 
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownCoexistsWithFullMarineArmorCharmAndPotion(GameTestHelper h){
+        var p=player(h);var armor=org.slavicmyths.content.armor.marine.MarineArmor.HELMET.get();
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(armor));
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(org.slavicmyths.content.armor.marine.MarineArmor.CHESTPLATE.get()));
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(org.slavicmyths.content.armor.marine.MarineArmor.LEGGINGS.get()));
+        p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(org.slavicmyths.content.armor.marine.MarineArmor.BOOTS.get()));
+        var charm=CuriosApi.getCuriosInventory(p).orElseThrow().getCurios().get("charm");
+        h.assertTrue(charm!=null,"Missing native charm slot");charm.getStacks().setStackInSlot(0,new ItemStack(MarineAccessories.ZHELVA_AMULET.get()));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION,2400));
+        h.runAfterDelay(3,()->{
+            float base=p.getMaxHealth();double baseArmor=p.getAttributeValue(Attributes.ARMOR);
+            h.assertTrue(Math.abs(base-36)<.001,"Marine full set +16 health missing");
+            h.assertTrue(p.getAttribute(Attributes.ARMOR).getModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","zhelva_amulet_armor"))!=null,"Other accessory not active");
+            crown(p,true);h.runAfterDelay(3,()->{
+                h.assertTrue(Math.abs(p.getMaxHealth()-base*1.15)<.001,"Crown conflicts with marine set health");
+                h.assertTrue(p.getAttributeValue(Attributes.ARMOR)==baseArmor&&p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(armor),"Crown replaced armor or charm bonus");
+                crown(p,false);h.runAfterDelay(3,()->{
+                    h.assertTrue(Math.abs(p.getMaxHealth()-base)<.001&&p.getAttributeValue(Attributes.ARMOR)==baseArmor,"Crown removal changed other equipment modifiers");
+                    h.assertTrue(p.getEffect(net.minecraft.world.effect.MobEffects.NIGHT_VISION).getDuration()>2300,"Crown removed potion");p.discard();h.succeed();
+                });
+            });
+        });
+    }
+
 }
