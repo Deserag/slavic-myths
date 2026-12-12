@@ -1,5 +1,7 @@
 """Original procedural score and abstract voice-like sound design. No recordings, external samples, or note blocks."""
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -47,7 +49,18 @@ def wet(y,amount=.30,loop=False):
 def save(name,y,peak=.76):
     y=np.tanh(y*.9)
     y=y*peak/max(float(np.max(np.abs(y))),.001)
-    sf.write(OUT/(name+".ogg"),y.astype(np.float32),SR,format="OGG",subtype="VORBIS")
+    args = (OUT / (name + ".ogg"), y.astype(np.float32), SR)
+    options = dict(format="OGG", subtype="VORBIS")
+    if sys.platform != "win32":
+        sf.write(*args, **options)
+        return
+    # The native Vorbis encoder can exhaust the Windows Python main thread stack.
+    previous_stack = threading.stack_size(8 * 1024 * 1024)
+    try:
+        with ThreadPoolExecutor(max_workers=1) as encoder:
+            encoder.submit(sf.write, *args, **options).result()
+    finally:
+        threading.stack_size(previous_stack)
 # Three different arrangements of the same original motif.
 melody=[69,72,76,74,72,69,67,64,65,69,72,71,69,67,64,65,67,71,74,72,69,72,67,64,65,69,71,67,64,67,65,64]
 for phase,step in enumerate([1.18,.99,.86],1):

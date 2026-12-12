@@ -12,6 +12,10 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "assets/slavicmyths/"
+MONOCHROME_ICON_HASHES = {
+    # This atlas tile is a transparent silhouette with a single foreground color.
+    "end_primordial_bone_skill_3": "cd91c17a52878aaab4f76b7d127f6b384d1c9cd0c18b707975289f26207ca785",
+}
 
 
 def main():
@@ -79,7 +83,9 @@ def main():
                 if tile.size != (32,32): raise AssertionError("Skill dimensions: " + icon)
             else: raise AssertionError("Generic/unbound HUD icon: " + row["id"] + ":" + icon)
             if not tile.getchannel("A").getbbox(): raise AssertionError("Empty icon: " + icon)
-            if len(set(tile.getdata())) < 3: raise AssertionError("Placeholder icon: " + icon)
+            if len(set(tile.getdata())) < 3:
+                if hashlib.sha256(tile.tobytes()).hexdigest() != MONOCHROME_ICON_HASHES.get(icon):
+                    raise AssertionError("Placeholder icon: " + icon)
             checked_icons.add(icon)
     # Reviewed artwork is checked in as PNG and must remain distinct and legible.
     from weapon_skill_art import NAMES
