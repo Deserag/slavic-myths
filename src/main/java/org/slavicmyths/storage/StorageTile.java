@@ -28,6 +28,7 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
     private int viewers;
     private boolean loading;
     private final List<ItemStack> sackOverflow = new ArrayList<>();
+    public boolean hasViewers() { return viewers > 0; }
  public StorageTile(BlockPos p,BlockState s){super(Household.TYPE.get(),p,s);kind=((StorageBlock)s.getBlock()).kind;items=NonNullList.withSize(kind.capacity,ItemStack.EMPTY);}
  public AABB getRenderBoundingBox(){return new AABB(worldPosition).inflate(kind.multi()?1.1:.1);}
     @Override
@@ -87,7 +88,16 @@ public class StorageTile extends BlockEntity implements Container,MenuProvider {
  public AbstractContainerMenu createMenu(int id,Inventory inv,Player p){return kind==Kind.SACK?new SackMenu(id,inv,worldPosition,this):kind==Kind.CHEST?ChestMenu.threeRows(id,inv,this):new BarrelMenu(id,inv,this);}
  public static class BarrelMenu extends ChestMenu {public BarrelMenu(int id,Inventory inv,StorageTile tile){super(MenuType.GENERIC_9x1,id,inv,tile,1);for(int i=0;i<9;i++){Slot old=slots.get(i);Slot s=new Slot(tile,i,old.x,old.y){public boolean mayPlace(ItemStack stack){return tile.canPlaceItem(getContainerSlot(),stack);}};s.index=i;slots.set(i,s);}}}
  public void startOpen(Player p){if(kind==Kind.CHEST&&!p.isSpectator()){viewers++;setChanged();}}public void stopOpen(Player p){if(kind==Kind.CHEST&&!p.isSpectator()){viewers=Math.max(0,viewers-1);setChanged();}}
- @Override public void setChanged(){super.setChanged();if(!loading&&level!=null&&!level.isClientSide){derived();level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);}}
+ @Override public void setChanged(){super.setChanged();if(!loading&&level!=null&&!level.isClientSide){derived();level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);updateComparators();}}
+    private void updateComparators() {
+        StorageBlock block = (StorageBlock) getBlockState().getBlock();
+        for (int part : block.parts()) {
+            BlockPos pos = block.position(getBlockState(), worldPosition, part);
+            if (level.getBlockState(pos).is(block)) {
+                level.updateNeighbourForOutputSignal(pos, block);
+            }
+        }
+    }
  public void derived(){if(level==null||level.isClientSide)return;StorageBlock b=(StorageBlock)getBlockState().getBlock();BlockState s=level.getBlockState(worldPosition);if(!s.is(b))return;
   if(kind==Kind.SACK){int fill=Math.min(5,items.stream().mapToInt(ItemStack::getCount).sum()/64);s=s.setValue(StorageBlock.FILL,fill);}
   if(kind==Kind.BARREL)s=s.setValue(StorageBlock.BREWING,fermentation.active());

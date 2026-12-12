@@ -307,6 +307,11 @@
     "slavicmyths:sandstone_stool",
     "slavicmyths:sandstone_bench",
     "slavicmyths:sandstone_table",
-    "slavicmyths:sandstone_shelf"
+    "slavicmyths:sandstone_shelf",
+    "slavicmyths:iron_bound_chest",
+    "slavicmyths:perunite_chest",
+    "slavicmyths:alatyr_chest",
+    "slavicmyths:peklo_chest",
+    "slavicmyths:celestial_chest"
   ]
 }

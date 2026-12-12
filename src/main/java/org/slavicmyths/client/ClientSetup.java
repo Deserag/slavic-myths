@@ -25,6 +25,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 public final class ClientSetup {
 
     public static void registerModListeners(net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener(org.slavicmyths.client.screens.storage.ImprovedStorageRenderer::registerModels);
 
         bus.addListener(org.slavicmyths.ships.client.RaftClient::renderers);
         bus.addListener(org.slavicmyths.badlands.kingdom.MalachiteGuardClient::renderers);
@@ -347,6 +348,8 @@ public final class ClientSetup {
         org.slavicmyths.client.HusbandryRenderer.register(event);
 
         event.registerBlockEntityRenderer(org.slavicmyths.storage.Household.TYPE.get(),StorageDisplay::new);
+        event.registerBlockEntityRenderer(org.slavicmyths.systems.storage.ImprovedStorage.TILE.get(),
+                org.slavicmyths.client.screens.storage.ImprovedStorageRenderer::new);
 
         event.registerBlockEntityRenderer(org.slavicmyths.brewing.Brewing.TYPE.get(),BrewDisplay::new);
 
@@ -409,6 +412,8 @@ public final class ClientSetup {
         event.register(org.slavicmyths.village.SettlementMenu.TYPE.get(),SettlementScreen::new);
 
         event.register(org.slavicmyths.storage.SackMenu.TYPE.get(),SackScreen::new);
+        event.register(org.slavicmyths.systems.storage.ImprovedStorage.MENU.get(),
+                org.slavicmyths.client.screens.storage.ImprovedStorageScreen::new);
         event.register(org.slavicmyths.ships.ShipyardMenu.TYPE.get(),org.slavicmyths.ships.client.ShipyardScreen::new);
 
             event.<org.slavicmyths.rpg.RpgMenu,net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<org.slavicmyths.rpg.RpgMenu>>register(org.slavicmyths.rpg.RpgMenu.TYPE.get(),(menu,inventory,title)->menu.anvil?new RuneAnvilScreen(menu,inventory,title):new RpgScreen(menu,inventory,title));

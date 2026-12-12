@@ -1,3 +1,18 @@
+// Storage operations use real ItemStacks without launching a game or entering the production JAR.
+if (project.hasProperty('storageOverhaulOfflineCheck')) {
+    sourceSets { storageOverhaulOffline { java.srcDir 'tools/storage-overhaul-tests' } }
+    sourceSets.storageOverhaulOffline.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.storageOverhaulOffline.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.register('verifyStorageOperationsOffline', JavaExec) {
+        dependsOn 'storageOverhaulOfflineClasses'
+        classpath = sourceSets.storageOverhaulOffline.runtimeClasspath
+        mainClass = 'org.slavicmyths.systems.storage.StorageOperationsOffline'
+    }
+    tasks.register('verifyStorageOverhaulResources', Exec) {
+        commandLine 'python', 'tools/verify_storage_overhaul.py'
+    }
+}
+
 // Explicit owner-authorized disposable #278 fixture; no tests in the production JAR.
 if (project.hasProperty('accessories278Check')) {
     sourceSets { accessories278Check { java.srcDir 'tools/accessories278-tests'; resources.srcDir 'tools/accessories278-test-resources' } }

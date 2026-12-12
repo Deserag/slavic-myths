@@ -44,5 +44,15 @@ public class StorageBlock extends HorizontalDirectionalBlock implements EntityBl
  public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){VoxelShape sh=switch(kind){case SACK->{double lo=(9-s.getValue(FILL))/2.0;yield box(lo,0,lo,16-lo,5+s.getValue(FILL)*2,16-lo);}case BASKET->box(2,0,2,14,11,14);case LARGE,CRATE->box(1,0,1,15,11,15);case CHEST->box(1,0,1,15,11,15);case BARREL->box(1,0,1,15,16,15);case WALL->Shapes.or(box(0,7,10,16,9,16),box(2,2,13,4,7,16),box(12,2,13,14,7,16));case SHELF->Shapes.or(box(1,0,3,3,part(s)==0?16:13,14),box(13,0,3,15,part(s)==0?16:13,14),box(1,part(s)==0?5:7,3,15,part(s)==0?7:9,14));case DRY->Shapes.or(box(part(s)%2==0?1:13,0,6,part(s)%2==0?3:15,16,10),box(0,part(s)<2?2:12,6,16,part(s)<2?4:14,10));case HAY->{double height=s.getValue(LEVEL)==1?9:s.getValue(LEVEL)==2?14:s.getValue(LEVEL)==3?22:29;double top=Math.max(0,Math.min(16,height-part(s)/2*16));yield top==0?Shapes.empty():box(2,0,2,14,top,14);}};
   int turns=s.getValue(FACING)==Direction.NORTH?0:s.getValue(FACING)==Direction.EAST?1:s.getValue(FACING)==Direction.SOUTH?2:3;for(int i=0;i<turns;i++){final VoxelShape[]n={Shapes.empty()};sh.forAllBoxes((a,b,z,d,e,f)->n[0]=Shapes.or(n[0],Shapes.box(1-f,b,a,1-z,e,d)));sh=n[0];}return sh;}
  public BlockState rotate(BlockState s,Rotation r){return s.setValue(FACING,r.rotate(s.getValue(FACING)));}public BlockState mirror(BlockState s,Mirror m){return rotate(s,m.getRotation(s.getValue(FACING)));}
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return kind.capacity > 0;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        StorageTile storage = tile(level, pos, state);
+        return storage == null ? 0 : net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromContainer(storage);
+    }
  public int getFlammability(BlockState s,BlockGetter w,BlockPos p,Direction d){return kind==Kind.HAY?60:kind==Kind.SACK?40:20;}public int getFireSpreadSpeed(BlockState s,BlockGetter w,BlockPos p,Direction d){return kind==Kind.HAY?60:5;}
 }

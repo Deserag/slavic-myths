@@ -35,6 +35,7 @@ public final class SlavicMyths {
         org.slavicmyths.textile.Textiles.init(bus);
         org.slavicmyths.kitchen.KitchenII.init(bus);
         org.slavicmyths.storage.Household.init();
+        org.slavicmyths.systems.storage.ImprovedStorage.init(bus);
         org.slavicmyths.brewing.Brewing.init(bus);
         org.slavicmyths.znakharstvo.ZnakharContent.init();
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,org.slavicmyths.znakharstvo.ZnakharDolls.CONFIG,"slavicmyths-znakharstvo.toml");
