@@ -58,6 +58,11 @@ public final class AcademyAlchemyCheck {
                 }
                 require(furniture>=12,"empty laboratory "+f+" "+side+" "+sign);
             }
+            reached(seen,-19,h-9,c-19,"archalchemist arena");
+            for(int x=-26;x<=-12;x++)for(int z=c-27;z<=c-11;z++){
+                require(AcademyLibraryCheck.ground(p.material(x,h-10,z)),"archalchemist arena floor");
+                for(int y=h-9;y<=h-2;y++)require(p.material(x,y,z)==null,"archalchemist arena headroom");
+            }
             reached(seen,0,h-9,c+16,"reactor chamber");
             require(p.material(0,h-5,c+21)==ARCANE_CORE,"missing reactor core");
             for(int side:new int[]{-1,1})for(int f=0;f<=1;f++){

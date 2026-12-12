@@ -109,6 +109,8 @@ jobs:
       - name: Bookworm approved source geometry contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_bookworm.py
+      - name: Archalchemist three approved rig contracts
+        run: python tools/academy-qa/verify_archalchemist.py
       - name: Academy mechanisms resource contracts
         if: github.ref_name == 'feature/academy'
         run: python tools/academy-qa/verify_mechanisms.py

@@ -30,7 +30,7 @@ final class ArchalchemistCombat {
     private List<? extends Player> players(ServerLevel w){return w.players().stream().filter(b::eligible).toList();}
     static Vec3 center(LivingEntity p){return p.position().add(0,p.getBbHeight()*.5,0);}
     private static boolean loaded(ServerLevel w,Vec3 v){BlockPos p=BlockPos.containing(v);return w.hasChunkAt(p)&&!w.isOutsideBuildHeight(p);}
-    private Vec3 clip(ServerLevel w,Vec3 a,Vec3 z){if(!loaded(w,a)||!loaded(w,z))return a;return w.clip(new ClipContext(a,z,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,b)).getLocation();}
+    private Vec3 clip(ServerLevel w,Vec3 a,Vec3 z){Vec3 d=z.subtract(a);int n=Math.max(1,(int)Math.ceil(d.length()/2));for(int i=0;i<=n;i++)if(!loaded(w,a.add(d.scale(i/(double)n))))return a.add(d.scale(Math.max(0,i-1)/(double)n));return w.clip(new ClipContext(a,z,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,b)).getLocation();}
     private boolean visible(ServerLevel w,Vec3 at,LivingEntity p){Vec3 to=center(p);return clip(w,at,to).distanceToSqr(to)<.12;}
     private DustParticleOptions color(ArchalchemistSkill kind){Vector3f c=switch(kind){case MOR->new Vector3f(.76F,.25F,.98F);case SLOW->new Vector3f(.35F,.76F,.93F);case BLAST->new Vector3f(1,.39F,.2F);case HEAL->new Vector3f(1,.52F,.72F);case STRENGTH->new Vector3f(1,.34F,.3F);default->new Vector3f(.55F,.85F,.22F);};return new DustParticleOptions(c,1.25F);}
     private void dust(ServerLevel w,Vec3 at,ArchalchemistSkill kind,int n){if(loaded(w,at))w.sendParticles(color(kind),at.x,at.y,at.z,n,.18,.18,.18,.01);}
@@ -56,7 +56,7 @@ final class ArchalchemistCombat {
             if(s.kind==ArchalchemistSkill.THROW)w.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.IRON_NUGGET)),s.at.x,s.at.y,s.at.z,2,.05,.05,.05,0);
             else{w.sendParticles(new ItemParticleOption(ParticleTypes.ITEM,new ItemStack(Items.GLASS_BOTTLE)),s.at.x,s.at.y,s.at.z,1,0,0,0,0);dust(w,s.at,s.kind,2);}
             if(victim!=null&&s.kind==ArchalchemistSkill.THROW){hit(victim,20,false,true);shots.remove(i);}
-            else if(victim!=null||stop.distanceToSqr(end)>.0001||s.life==1){impact(w,stop,s.kind);shots.remove(i);}
+            else if(victim!=null||stop.distanceToSqr(end)>.0001||s.life==1){impact(w,stop.distanceToSqr(end)>.0001&&victim==null?stop.subtract(s.v.normalize().scale(.05)):stop,s.kind);shots.remove(i);}
             else shots.set(i,new Shot(end,s.v.add(0,s.kind==ArchalchemistSkill.THROW?0:-.035,0),s.kind,s.life-1));
         }
     }
@@ -67,16 +67,16 @@ final class ArchalchemistCombat {
             }}
             if(center(b).distanceToSqr(at)<=z.radius*z.radius&&visible(w,at,b)){if(z.kind==ArchalchemistSkill.HEAL){float cap=b.phase()==1?b.getMaxHealth():b.getMaxHealth()*(b.phase()==2?.8F:.5F);if(b.getHealth()<cap)b.heal(Math.min(5,cap-b.getHealth()));}else if(z.kind==ArchalchemistSkill.STRENGTH)b.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST,45,0));}
         }}
-    private void summon(ServerLevel w,Player p){long now=w.getGameTime();nextSummon=now+300;for(int i=0;i<4&&minions.size()<4;i++){double a=i*Math.PI/2;Vec3 pos=b.position().add(Math.cos(a)*3,0,Math.sin(a)*3);if(!loaded(w,pos)||!b.inArena(pos))continue;var m=EntityType.ENDERMITE.create(w);if(m==null)continue;m.moveTo(pos.x,pos.y,pos.z,0,0);if(!w.noCollision(m,m.getBoundingBox()))continue;m.addTag("slavicmyths_archalchemist_experiment");m.setTarget(p);if(w.addFreshEntity(m))minions.put(m.getUUID(),now+200);}}
+    private void summon(ServerLevel w,Player p){long now=w.getGameTime();nextSummon=now+300;for(int i=0;i<4&&minions.size()<4;i++){double a=i*Math.PI/2;Vec3 pos=b.position().add(Math.cos(a)*3,0,Math.sin(a)*3);if(!loaded(w,pos)||!b.inArena(pos))continue;var m=EntityType.ENDERMITE.create(w);if(m==null)continue;m.moveTo(pos.x,pos.y,pos.z,0,0);if(!w.noCollision(m,m.getBoundingBox()))continue;m.addTag("slavicmyths_archalchemist_experiment");m.getPersistentData().putUUID("ArchalchemistOwner",b.getUUID());m.getPersistentData().putLong("ArchalchemistExpiry",now+200);m.setTarget(p);if(w.addFreshEntity(m))minions.put(m.getUUID(),now+200);}}
     private void minions(ServerLevel w){long now=w.getGameTime();for(var it=minions.entrySet().iterator();it.hasNext();){var e=it.next();Entity m=w.getEntity(e.getKey());if(m==null||!m.isAlive()||now>=e.getValue()){if(m!=null)m.discard();it.remove();}}}
     private void choose(ServerLevel w,Player p){
         double dist=b.distanceTo(p);long now=w.getGameTime();var rng=b.getRandom();ArchalchemistSkill s;
         if(b.phase()==1||b.phase()==2&&!b.instinct()){
             if(dist<5)s=b.phase()==1?(rng.nextBoolean()?ArchalchemistSkill.GLOVE:ArchalchemistSkill.RETREAT):(rng.nextBoolean()?ArchalchemistSkill.SLASH:ArchalchemistSkill.RETREAT);
             else if(!b.hasLineOfSight(p)){b.approach(w,p,false,1);delay=10;return;}
-            else if(now>=nextBuff&&rng.nextInt(20)==0){s=rng.nextBoolean()?ArchalchemistSkill.HEAL:ArchalchemistSkill.STRENGTH;nextBuff=now+360;}
+            else if(b.phase()==1&&now>=nextBuff&&rng.nextInt(20)==0){s=rng.nextBoolean()?ArchalchemistSkill.HEAL:ArchalchemistSkill.STRENGTH;nextBuff=now+360;}
             else if(now>=nextSummon&&rng.nextInt(9)==0)s=ArchalchemistSkill.SUMMON;
-            else if(b.phase()==2&&rng.nextBoolean())s=ArchalchemistSkill.THROW;
+            else if(b.phase()==2)s=ArchalchemistSkill.THROW;
             else {ArchalchemistSkill[] a={ArchalchemistSkill.POISON,ArchalchemistSkill.POISON,ArchalchemistSkill.MOR,ArchalchemistSkill.SLOW,ArchalchemistSkill.BLAST};s=a[rng.nextInt(a.length)];}
         }else if(p.getY()>b.getY()+2||p.isFallFlying())s=ArchalchemistSkill.JUMP;
         else if(dist>5)s=rng.nextBoolean()?ArchalchemistSkill.RUSH:ArchalchemistSkill.CHASE;

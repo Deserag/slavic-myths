@@ -48,6 +48,10 @@ public final class ArchalchemistEncounter {
             b.bindSite(site.id(),center);if(w.addFreshEntity(b)){ledger.spawned.putBoolean(site.id().toString(),true);ledger.residents.putUUID(site.id().toString(),b.getUUID());ledger.setDirty();}
         }
     }
+    @SubscribeEvent public static void expireExperiment(net.neoforged.neoforge.event.tick.EntityTickEvent.Post e){
+        if(!(e.getEntity() instanceof net.minecraft.world.entity.monster.Endermite m)||!(m.level() instanceof ServerLevel w)||!m.getTags().contains("slavicmyths_archalchemist_experiment"))return;
+        var data=m.getPersistentData();if(!data.hasUUID("ArchalchemistOwner")||w.getGameTime()>=data.getLong("ArchalchemistExpiry")||!(w.getEntity(data.getUUID("ArchalchemistOwner")) instanceof Archalchemist owner)||!owner.isAlive()||!owner.active()||owner.phase()==3)m.discard();
+    }
     static final class Ledger extends SavedData{
         final CompoundTag spawned=new CompoundTag(),residents=new CompoundTag();static Ledger load(CompoundTag t){var l=new Ledger();l.spawned.merge(t.getCompound("Spawned"));l.residents.merge(t.getCompound("Residents"));return l;}
         @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider p){t.put("Spawned",spawned.copy());t.put("Residents",residents.copy());return t;}

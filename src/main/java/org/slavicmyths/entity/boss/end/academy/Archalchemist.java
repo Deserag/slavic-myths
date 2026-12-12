@@ -72,7 +72,7 @@ public final class Archalchemist extends PathfinderMob {
         Vec3 d=p.position().subtract(position());Vec3 flat=new Vec3(d.x,0,d.z);if(flat.lengthSqr()<.01){getNavigation().stop();return;}
         if(retreat){Vec3 away=flat.normalize().scale(-5);for(int i=0;i<3;i++){Vec3 move=i==0?away:new Vec3(-away.z,0,away.x).scale(i==1?1:-1);Vec3 at=position().add(move);if(inArena(at)&&w.hasChunkAt(BlockPos.containing(at))&&getNavigation().moveTo(at.x,at.y,at.z,speed))return;}getNavigation().stop();}
         else if(inArena(p.position()))getNavigation().moveTo(p,speed);
-        else getNavigation().stop();
+        else{Vec3 h=home(),to=p.position();double dx=to.x-h.x,dz=to.z-h.z;if(siteId!=null){dx=Math.clamp(dx,-7,7);dz=Math.clamp(dz,-9,9);}else{double len=Math.hypot(dx,dz);if(len>28){dx*=28/len;dz*=28/len;}}Vec3 at=h.add(dx,0,dz);if(w.hasChunkAt(BlockPos.containing(at)))getNavigation().moveTo(at.x,at.y,at.z,speed);else getNavigation().stop();}
     }
     private void shift(ServerLevel w,int n){combat.cancel(w);getNavigation().stop();setDeltaMovement(Vec3.ZERO);entityData.set(PHASE,n);entityData.set(OVERLOAD,0);stats();transition=ArchalchemistSkill.TRANSFORM.duration;publish(ArchalchemistSkill.TRANSFORM,0);modeTime=0;
         if(!w.noCollision(this,getBoundingBox())&&w.hasChunkAt(arena())&&w.noCollision(this,getBoundingBox().move(home().subtract(position()))))teleportTo(home().x,home().y,home().z);
