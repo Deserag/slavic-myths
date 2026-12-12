@@ -50,5 +50,24 @@ gradle.beforeProject { p ->
             new File(directory, 'eula.txt').text = 'eula=true\n'
         }
     }
+    def islandOutput=p.file("build/buyan-final-audit/island-${new Date().format('yyyyMMdd-HHmmss')}/server")
+    p.neoForge.runs {
+        buyanIslandQa {
+            type='server'
+            gameDirectory=islandOutput
+            systemProperty 'buyan.islandAudit','true'
+            programArgument '--nogui'
+            jvmArgument '-Xms512M'
+            jvmArgument '-Xmx4G'
+        }
+    }
+    p.tasks.matching {it.name=='runBuyanIslandQa'}.configureEach {
+        doFirst {
+            islandOutput.mkdirs()
+            new File(islandOutput,'eula.txt').text='eula=true\n'
+            new File(islandOutput,'server.properties').text='online-mode=false\nlevel-seed=0\nlevel-name=buyan-isolated-world\nview-distance=3\nsimulation-distance=3\nmax-tick-time=-1\npause-when-empty-seconds=-1\nspawn-protection=0\n'
+        }
+    }
+
 }
 }

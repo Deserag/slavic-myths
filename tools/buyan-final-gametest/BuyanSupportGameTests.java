@@ -43,7 +43,7 @@ public final class BuyanSupportGameTests {
         TestConnection() { super(PacketFlow.SERVERBOUND); NetworkRegistry.configureMockConnection(this); }
         @Override public io.netty.channel.Channel channel() { return channel; }
     }
-    private static final class Listener extends ServerGamePacketListenerImpl {
+    static final class Listener extends ServerGamePacketListenerImpl {
         Listener(ServerPlayer player) {
             super(player.getServer(), new TestConnection(), player,
                     CommonListenerCookie.createInitial(player.getGameProfile(), false));

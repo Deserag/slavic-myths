@@ -51,3 +51,33 @@ jobs:
             build/libs/slavicmyths-*.jar
           if-no-files-found: warn
           retention-days: 14
+
+  island:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Generate genuine island and audit prince in disposable normal world
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanIslandQa --console=plain
+          python -c "import glob,json; p=glob.glob('build/buyan-final-audit/island-*/server/island-audit-result.json'); assert len(p)==1,p; r=json.load(open(p[0])); print(json.dumps(r,ensure_ascii=False,indent=2)); assert r['passed'],r"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buyan-island-audit
+          path: |
+            build/buyan-final-audit/island-*/server/island-audit-result.json
+            build/buyan-final-audit/island-*/server/logs/
+            build/buyan-final-audit/island-*/server/crash-reports/
+          if-no-files-found: warn
+          retention-days: 14
