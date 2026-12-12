@@ -25,7 +25,7 @@ final class MentorCombat {
     MentorCombat(Mentor b){this.b=b;}
     boolean casting(){return skill!=MentorSkill.NONE;}
     boolean lockFacing(){return casting()&&skill!=MentorSkill.BREATH&&skill!=MentorSkill.WHIRL&&tick>skill.duration*.35F;}
-    void cancel(){skill=MentorSkill.NONE;tick=0;delay=12;bolts.clear();livingUntil=0;b.publish(skill,0);}
+    void cancel(){skill=MentorSkill.NONE;tick=0;delay=12;bolts.clear();livingUntil=0;b.livingBlight(false);b.publish(skill,0);}
     void observe(DamageSource s){if(s.getEntity() instanceof Player p){if(s.getDirectEntity()!=p)ranged=Math.min(20,ranged+2);else if(s.is(net.minecraft.world.damagesource.DamageTypes.MAGIC)||s.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC))magic=Math.min(20,magic+2);else melee=Math.min(20,melee+2);}}
     boolean parry(DamageSource s){
         if(skill!=MentorSkill.PARRY||tick<skill.duration*.15F||tick>skill.duration*.65F||s.getSourcePosition()==null)return false;
@@ -97,10 +97,11 @@ final class MentorCombat {
     }
     void tick(ServerLevel w,Player p){
         advance(w);
-        if(w.getGameTime()<livingUntil&&w.getGameTime()%15==0)arc(w,15,18,0,true,-.4);
+        b.livingBlight(w.getGameTime()<livingUntil);
+        if(b.livingBlight()&&w.getGameTime()%15==0)arc(w,15,18,0,true,-.4);
         if(!casting()){if(--delay<=0)choose(w,p);if(!casting())return;}
         if(w.getGameTime()%40==0){melee=Math.max(0,melee-1);ranged=Math.max(0,ranged-1);magic=Math.max(0,magic-1);}
-        int steps=b.raging()&&w.getGameTime()%4==0?2:1;
+        int steps=b.raging()&&!skill.charged()&&w.getGameTime()%4==0?2:1;
         for(int step=0;step<steps&&casting();step++){
             b.publish(skill,++tick);float q=tick/(float)skill.duration;
             if(tick%5==1&&q<.45F){if(skill==MentorSkill.THRUST||skill==MentorSkill.THROW||skill==MentorSkill.BREATH)line(w,origin(),aim,WARN);else ring(w,skill==MentorSkill.ROOTS?mark:b.position(),Math.min(12,skill.reach),WARN);}

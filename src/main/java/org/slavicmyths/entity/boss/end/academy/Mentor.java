@@ -23,6 +23,7 @@ public final class Mentor extends PathfinderMob {
     public static final float HP=2800;
     private static final EntityDataAccessor<Integer> PHASE=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.INT),FORM=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.INT),SKILL=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.INT),TICK=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.INT),CHARGE=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> LIVING=SynchedEntityData.defineId(Mentor.class,EntityDataSerializers.BOOLEAN);
     private final CreatureBossBar bar=new CreatureBossBar(this,getDisplayName(),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.PROGRESS);
     private final ServerBossEvent morBar=new ServerBossEvent(Component.translatable("slavicmyths.academy.mentor.charge",0),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.NOTCHED_10);
     private final MentorCombat combat=new MentorCombat(this);
@@ -31,7 +32,7 @@ public final class Mentor extends PathfinderMob {
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.ATTACK_DAMAGE,32).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,30).add(Attributes.ARMOR_TOUGHNESS,14).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
     @Override protected void registerGoals(){}
-    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(FORM,1);b.define(SKILL,0);b.define(TICK,0);b.define(CHARGE,0);b.define(ACTIVE,false);}
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(FORM,1);b.define(SKILL,0);b.define(TICK,0);b.define(CHARGE,0);b.define(ACTIVE,false);b.define(LIVING,false);}
     public void bind(BlockPos p){arena=p.immutable();}
     void bindSite(UUID id,BlockPos p){siteId=id;bind(p);}
     public UUID siteId(){return siteId;}
@@ -40,6 +41,8 @@ public final class Mentor extends PathfinderMob {
     public int form(){return entityData.get(FORM);}
     public int charge(){return entityData.get(CHARGE);}
     public boolean active(){return entityData.get(ACTIVE);}
+    public boolean livingBlight(){return entityData.get(LIVING);}
+    void livingBlight(boolean active){entityData.set(LIVING,active);}
     public MentorSkill skill(){return MentorSkill.byId(entityData.get(SKILL));}
     public int skillTick(){return entityData.get(TICK);}
     void publish(MentorSkill s,int t){entityData.set(SKILL,s.ordinal());entityData.set(TICK,t);entityData.set(FORM,s==MentorSkill.ABSOLUTE&&t>=Math.round(s.duration*.055F)&&t<Math.round(s.duration*.9271F)?4:phase());}

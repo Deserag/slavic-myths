@@ -87,7 +87,7 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
             if(name.equals("whirl")&&node.equals("root")){float w=Mth.clamp((q-.14F)/.71F,0,1);rot.y=w*720;tr.z=Mth.sin(w*Mth.PI)*6;}
             if(node.startsWith("cape")){int k=node.charAt(4)-'0',z=node.length()>5?node.charAt(6)-'0':0;rot.set(Mth.sin(age*4-k*.38F-z*.9F)*(3+z*1.6F)+intensity*(z==0?-8:-4)+fall*10,Mth.sin(age*2+k)*1.5F,Mth.sin(age*3+k*.7F-z*.5F)*2.5F+(k-3)*(z==0?5:1.2F));}
             if(node.startsWith("chain")){int k=node.charAt(5)-'0';rot.set(Mth.sin(age*5-k*.6F)*(4+intensity*6),0,Mth.sin(age*3-k*.5F)*(4+intensity*3));}
-            if(node.startsWith("tendril")){int k=node.charAt(7)-'0',z=node.charAt(9)-'0';float active=Set.of("living","absolute","breath","morgrab").contains(name)?1:0;int sign=k%2==0?-1:1;
+            if(node.startsWith("tendril")){int k=node.charAt(7)-'0',z=node.charAt(9)-'0';float active=e.livingBlight()||name.equals("living")||name.equals("absolute")||name.equals("breath")||name.equals("morgrab")?1:0;int sign=k%2==0?-1:1;
                 rot.set(Mth.sin(age*(3+active*2)+k*.8F-z*.7F)*(5+active*13),Mth.sin(age*2+k-z*.5F)*7+active*sign*(z==0?-18:10),Mth.sin(age*3+k*.5F-z*.6F)*(5+active*8)+fall*14);}
             var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
             m.translate(n.pivot.x+tr.x,n.pivot.y+tr.y,n.pivot.z+tr.z).rotateZ(rad(rot.z)).rotateY(rad(rot.y)).rotateX(rad(rot.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);

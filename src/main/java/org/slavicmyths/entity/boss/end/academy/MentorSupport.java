@@ -31,7 +31,7 @@ public final class MentorSupport extends PathfinderMob {
     @Override public void aiStep(){
         super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Mentor b)||!b.isAlive()||!b.active()){discard();return;}
-        if(root()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(w.getEntity(target) instanceof Player p&&b.eligible(p)&&distanceToSqr(p)<9){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,9,false,false));if(tickCount==1&&p.hurt(damageSources().indirectMagic(this,b),15))b.infect(p);}return;}
+        if(root()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(w.getEntity(target) instanceof Player p&&b.eligible(p)&&distanceToSqr(p)<9){p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,8,9,false,false));if(delay==0){delay=1;if(p.hurt(damageSources().indirectMagic(this,b),15))b.infect(p);}}return;}
         if(core()){getNavigation().stop();setDeltaMovement(Vec3.ZERO);if(tickCount%40==0){w.sendParticles(ParticleTypes.PORTAL,getX(),getY()+.6,getZ(),40,2,.5,2,.15);for(var p:w.players())if(b.eligible(p)&&distanceToSqr(p)<49&&getSensing().hasLineOfSight(p)&&p.hurt(damageSources().indirectMagic(this,b),6))b.infect(p);}return;}
         if(!(b.getTarget() instanceof Player p)||!b.eligible(p)){discard();return;}
         double d=distanceToSqr(p);getLookControl().setLookAt(p,30,30);if(d>(kind()==3?144:kind()==1?16:6))getNavigation().moveTo(p,1.15);else getNavigation().stop();
