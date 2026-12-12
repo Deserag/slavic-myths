@@ -84,7 +84,7 @@ gradle.beforeProject { p ->
     p.tasks.matching {it.name=='runBuyanVisualQa'}.configureEach {
         doFirst {
             visualOutput.mkdirs()
-            new File(visualOutput,'options.txt').text='onboardAccessibility:false\nlang:ru_ru\nsoundCategory_master:0.1\nguiScale:3\n'
+            new File(visualOutput,'options.txt').text='onboardAccessibility:false\ntutorialStep:none\nlang:ru_ru\nsoundCategory_master:0.1\nguiScale:3\n'
         }
     }
 

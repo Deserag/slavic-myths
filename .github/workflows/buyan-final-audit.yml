@@ -105,6 +105,8 @@ jobs:
           chmod +x gradlew
           xvfb-run -a -s '-screen 0 1600x1000x24' ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanVisualQa --console=plain
           python -c "import glob; p=glob.glob('build/buyan-final-audit/visual-*/screenshots/buyan-*.png'); print(p); assert len(p)==7,p"
+      - name: Export native frame review sheet
+        run: python tools/buyan-final-offline/export_visual_evidence.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

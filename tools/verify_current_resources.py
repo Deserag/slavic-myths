@@ -113,13 +113,17 @@ def main():
                 for value in data:block_refs(value)
         block_refs(json.loads(p.read_text()))
     for language in ['ru_ru','en_us']:
-        lang=read_json(EFFECTIVE/'lang'/(language+'.json'))
+        lang={}
+        # Minecraft loads language keys from every resource namespace, including
+        # the shipped slavicmyths_localization and advancement language carriers.
+        for carrier in sorted((PROCESSED/'assets').glob('*/lang/'+language+'.json')):
+            lang.update(read_json(carrier))
         for line in (A/'creative_catalog.tsv').read_text(encoding='utf-8').splitlines():
             if not line or line.startswith('#'):continue
             fields=line.split('\t')
             assert len(fields)==3 and fields[1] in ['slavicmyths','resources','farming','food','tools','armor','decor','magic','mobs','weapons','accessories','heads','furniture','hidden'] and fields[2],('invalid creative catalogue row',line)
             id=fields[0]
-            assert any(prefix+'slavicmyths.'+id in lang for prefix in ['item.','block.']),('translation',language,id)
+            assert any(isinstance(lang.get(prefix+'slavicmyths.'+id),str) and lang[prefix+'slavicmyths.'+id] for prefix in ['item.','block.']),('translation',language,id)
             assert (EFFECTIVE/'models/item'/(id+'.json')).is_file(),('catalogue model',id)
     assert json.loads((RES/'pack.mcmeta').read_text())['pack']['pack_format']==34
     assert not (RES/'META-INF/mods.toml').exists()

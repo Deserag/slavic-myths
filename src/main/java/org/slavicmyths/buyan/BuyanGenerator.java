@@ -127,6 +127,10 @@ public final class BuyanGenerator {
             source.sendFailure(Component.literal("В этой акватории уже есть завершённое основание Буяна."));
             return 0;
         }
+        if (!BuyanCityPlan.siteAvailable(world,new BuyanState.Site(cx,cz,radius,waterLevel))) {
+            source.sendFailure(Component.translatable("buyan.city.site_occupied"));
+            return 0;
+        }
         state.begin(cx, cz, radius, waterLevel);
         source.sendSuccess(() -> Component.literal(
             "Буян: запущена ПОЛНАЯ генерация. Центр X=" + cx + " Z=" + cz

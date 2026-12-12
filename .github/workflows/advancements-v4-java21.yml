@@ -18,8 +18,10 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch immutable advancement compatibility baseline
-        run: git fetch --no-tags --depth=1 origin 67881e4d4ed8812b8d77bbc59c7b2236516b0488
+      - name: Fetch immutable advancement compatibility baselines
+        run: |
+          git fetch --no-tags --depth=1 origin 67881e4d4ed8812b8d77bbc59c7b2236516b0488
+          git fetch --no-tags --depth=1 origin efa04507168f1c8747892a7065e96bb1d6e6b590
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

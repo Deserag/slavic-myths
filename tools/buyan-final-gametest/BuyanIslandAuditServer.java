@@ -49,6 +49,7 @@ public final class BuyanIslandAuditServer {
             if(System.nanoTime()-started>35L*60*1_000_000_000L)throw new AssertionError("Normal-world audit exceeded 35 minutes");
             if(player!=null&&!player.isRemoved())player.doTick();
             if(stage==0){
+                server.tickRateManager().setTickRate(200F);
                 var automatic=BuyanState.get(world);
                 if(automatic.active){cx=automatic.centerX;cz=automatic.centerZ;need(true,"native natural Buyan generation reserved");stage=1;return;}
                 for(int trial=0;trial<8;trial++){
@@ -65,7 +66,8 @@ public final class BuyanIslandAuditServer {
                 if(server.getTickCount()%1200==0)LogUtils.getLogger().info("BUYAN_ISLAND_AUDIT progress terrain={}:{} nature={}:{} averageMs={}",terrain.chunkIndex,terrain.columnIndex,nature.chunkIndex,nature.columnIndex,nanos/(double)samples/1e6);
                 if(terrain.active||nature.active||terrain.completedSites().isEmpty())return;
                 var site=terrain.completedSites().getFirst();
-                if(!nature.finishedAt(site)||BuyanCityPlan.savedLayout(world,site)==null)return;
+                if(!nature.finishedAt(site))return;
+                need(BuyanCityPlan.savedLayout(world,site)!=null,"native generation includes city masterplan");
                 need(BuyanCityHousing.hasBuilt(world,site)&&BuyanTerem.hasBuilt(world,site),"native city, housing and prince palace built");
                 player=player(world,Vec3.atBottomCenterOf(BuyanTerem.princeHome(world,site)).add(3,0,0),"BuyanIslandQA");stage=2;
             }else if(stage==2){

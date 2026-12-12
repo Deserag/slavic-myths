@@ -162,6 +162,14 @@ public final class BuyanCityPlan {
         }
     }
 
+    /** Check the intended city before reserving an island; never overwrite another structure. */
+    static boolean siteAvailable(ServerLevel world, BuyanState.Site site) {
+        Layout layout=calculate(world,site);
+        Plan plan=new Plan(world,site,layout);
+        plan.build();
+        return plan.geometryCheck()&&plan.preflight();
+    }
+
     static boolean hasBuilt(ServerLevel world, BuyanState.Site site) {
         return Record.get(world).built.containsKey(key(site));
     }

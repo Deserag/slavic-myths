@@ -46,7 +46,7 @@ public final class BuyanVisualAuditClient {
             opened=true;mc.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(.1D);
             mc.options.guiScale().set(3);
             var rules=new GameRules();rules.getRule(GameRules.RULE_DOMOBSPAWNING).set(false,null);
-            var settings=new LevelSettings("Buyan visual QA",GameType.CREATIVE,false,Difficulty.NORMAL,false,rules,WorldDataConfiguration.DEFAULT);
+            var settings=new LevelSettings("Buyan visual QA",GameType.SURVIVAL,false,Difficulty.NORMAL,false,rules,WorldDataConfiguration.DEFAULT);
             mc.createWorldOpenFlows().createFreshLevel("buyan-visual-"+UUID.randomUUID(),settings,new WorldOptions(0,false,false),
                 registry->registry.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),mc.screen);
             return;
@@ -65,7 +65,7 @@ public final class BuyanVisualAuditClient {
             });
         }
         ticks++;
-        if(ticks==80){mc.player.setYRot(0);mc.player.setXRot(0);mc.setScreen(new InventoryScreen(mc.player));}
+        if(ticks==80){mc.player.setYRot(0);mc.player.setXRot(0);mc.gui.getChat().clearMessages(true);mc.setScreen(inventory(mc,ticks==80));}
         if(ticks==110)capture="buyan-01-inventory.png";
         if(ticks==140){mc.setScreen(null);mc.player.setYRot(0);mc.player.setXRot(0);}
         if(ticks==170)capture="buyan-02-staff-hud.png";
@@ -77,12 +77,19 @@ public final class BuyanVisualAuditClient {
         if(ticks==255)capture="buyan-05-binding-tide.png";
         if(ticks==280)action(mc,Action.SHIFT_RIGHT_CLICK);
         if(ticks==285)capture="buyan-06-blessing.png";
-        if(ticks==320){mc.setScreen(new InventoryScreen(mc.player));}
+        if(ticks==320){mc.gui.getChat().clearMessages(true);mc.setScreen(inventory(mc,ticks==80));}
         if(ticks==340)capture="buyan-07-inventory-equipped-crown.png";
         if(ticks==420){
             try{Files.writeString(mc.gameDirectory.toPath().resolve("visual-audit-completed.txt"),"Native client rendered seven scenes; images require visual review.\n");}catch(Exception e){throw new RuntimeException(e);}
             mc.stop();
         }
+    }
+    private static InventoryScreen inventory(Minecraft mc,boolean crown){
+        return new InventoryScreen(mc.player){
+            @Override public void render(net.minecraft.client.gui.GuiGraphics graphics,int mouseX,int mouseY,float partial){
+                super.render(graphics,leftPos+8+(crown?18:0)+8,topPos+142+8,partial);
+            }
+        };
     }
     private static void action(Minecraft mc,Action action){
         mc.player.connection.send(new ServerboundPlayerCommandPacket(mc.player,action.shifted()?ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY:ServerboundPlayerCommandPacket.Action.RELEASE_SHIFT_KEY));

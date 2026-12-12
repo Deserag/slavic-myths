@@ -392,4 +392,27 @@ public final class BuyanSupportGameTests {
         ally.discard();p.discard();h.succeed();
     }
 
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void stoneDeadlineSurvivesActualDeathAndNativeClone(GameTestHelper h) {
+        var p=player(h);long ready=h.getLevel().getGameTime()+600;PathData.data(p).putLong("BuyanReturnStoneReady",ready);
+        p.hurt(p.damageSources().genericKill(),Float.MAX_VALUE);h.assertTrue(!p.isAlive(),"Test player did not die through native damage");
+        var replacement=detachedPlayer(h);replacement.setUUID(p.getUUID());replacement.restoreFrom(p,false);
+        replacement.setHealth(replacement.getMaxHealth());replacement.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(ModItems.BUYAN_RETURN_STONE.get()));
+        h.assertTrue(PathData.data(replacement).getLong("BuyanReturnStoneReady")==ready,"Death/clone reset stone deadline");
+        h.assertTrue(replacement.getMainHandItem().getItem().use(h.getLevel(),replacement,InteractionHand.MAIN_HAND).getResult()==net.minecraft.world.InteractionResult.FAIL,"Death/clone bypassed stone deadline");
+        replacement.discard();p.discard();h.succeed();
+    }
+
+    @GameTest(template="empty", timeoutTicks=200)
+    public static void cityReservationRejectsProtectedConstructionBeforeTerrain(GameTestHelper h) {
+        var world=h.getLevel();var site=new BuyanState.Site(0,0,350,63);var layout=BuyanCityPlan.calculate(world,site);
+        var at=new BlockPos(layout.centerX(),layout.centerY(),layout.centerZ());
+        h.assertTrue(BuyanCityPlan.siteAvailable(world,site),"Empty future city reservation rejected");
+        var original=world.getBlockState(at);world.setBlock(at,Blocks.COBBLED_DEEPSLATE.defaultBlockState(),2);
+        h.assertTrue(!BuyanCityPlan.siteAvailable(world,site)&&world.getBlockState(at).is(Blocks.COBBLED_DEEPSLATE),"Protected masonry accepted or overwritten during reservation");
+        world.setBlock(at,Blocks.CHEST.defaultBlockState(),2);
+        h.assertTrue(!BuyanCityPlan.siteAvailable(world,site)&&world.getBlockEntity(at)!=null,"Protected container accepted or overwritten during reservation");
+        world.setBlock(at,original,2);h.succeed();
+    }
+
 }
