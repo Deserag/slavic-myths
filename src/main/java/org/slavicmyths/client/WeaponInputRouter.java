@@ -37,7 +37,7 @@ public final class WeaponInputRouter {
         // A weapon can preserve ordinary melee or held right-click by opting out
         // of interception for that individual action only.
         var held = mc.player.getMainHandItem();
-        if (!LegendaryAbilityLookup.supports(held, action.spec())
+        if (!(held.isEmpty()&&mc.player.getOffhandItem().isEmpty()&&org.slavicmyths.content.weapons.academy.AcademyRewards.full(mc.player)) && !LegendaryAbilityLookup.supports(held, action.spec())
                 && (!(held.getItem() instanceof WeaponInputHandler handler)
                     || !handler.intercepts(held, action, mc.hitResult == null
                         ? net.minecraft.world.phys.HitResult.Type.MISS : mc.hitResult.getType()))) return;

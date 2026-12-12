@@ -152,6 +152,14 @@ public final class WeaponSkillHud {
             drawSlot(g,mc,new Skill("zhelva_shield_perfect_guard","",
                     shieldTag.getLong("MarineGuardReady")-mc.level.getGameTime()),offhand,x,y,0);
         }
+        var academy=org.slavicmyths.content.weapons.academy.AcademyRewards.active(mc.player);
+        if(academy!=null){
+            if(stack.isEmpty())stack=mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+            var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();long clock=mc.level.getGameTime();var g=event.getGuiGraphics();int x=6,y=g.guiHeight()-44;String[] keys={"L","R","S+L","S+R"};
+            for(int i=0;i<4;i++){var skill=academy.skill(i);drawSlot(g,mc,new Skill("academy/"+skill.icon(),keys[i],data.getLong(skill.key())-clock),stack,x,y,0);x+=22;}
+            if(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)||org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/armor_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)?"AcademyArmorSwitch":"AcademyRingSwitch")-clock),stack,x,y,0);
+            return;
+        }
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
         if(!id.getNamespace().equals("slavicmyths"))return;
         var tag=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();
@@ -219,6 +227,7 @@ public final class WeaponSkillHud {
     private static final java.util.List<String> SEA_RELIC_ICONS=java.util.List.of("sea_relic_parry","sea_relic_boarding","sea_relic_last_order","sea_relic_chain","sea_relic_chain_sweep","sea_relic_grapple","sea_relic_harpoon_throw","sea_relic_harpoon_volley","sea_relic_harpoon_vortex","sea_relic_soul_shot","sea_relic_soul_volley","sea_relic_soul_step","sea_relic_lament","sea_relic_cross_cut","sea_relic_spectral_dash","sea_relic_dead_sea_oath","sea_relic_tentacle_grab","sea_relic_tentacle_eruption","sea_relic_abyss_heart","sea_relic_mor_bolt","sea_relic_abyss_beam","sea_relic_mor_summon","sea_relic_mor_storm","sea_relic_floor_wave","sea_relic_depth_execution","sea_relic_abyss_uprising");
     private static final java.util.List<String> END_ICONS=java.util.List.of("end_kladenets_skill_1","end_kladenets_skill_2","end_kladenets_skill_3","end_watcher_lantern_skill_0","end_watcher_lantern_skill_1","end_watcher_lantern_skill_2","end_watcher_lantern_skill_3","end_dream_grimoire_skill_0","end_dream_grimoire_skill_1","end_dream_grimoire_skill_2","end_dream_grimoire_skill_3","end_primordial_bone_skill_1","end_primordial_bone_skill_2","end_primordial_bone_skill_3","end_whale_resonator_skill_0","end_whale_resonator_skill_1","end_whale_resonator_skill_2","end_whale_resonator_skill_3","end_world_eye_skill_0","end_world_eye_skill_1","end_world_eye_skill_2","end_world_eye_skill_3","end_oblivion_chain_skill_1","end_oblivion_chain_skill_2","end_oblivion_chain_skill_3","end_living_star_chalice_skill_0","end_living_star_chalice_skill_1","end_living_star_chalice_skill_2","end_living_star_chalice_skill_3","end_sphere_choir_skill_0","end_sphere_choir_skill_1","end_sphere_choir_skill_2","end_sphere_choir_skill_3","end_rift_rings_skill_0","end_rift_rings_skill_1","end_rift_rings_skill_2","end_rift_rings_skill_3","end_void_gauntlet_skill_1","end_void_gauntlet_skill_2","end_void_gauntlet_skill_3","end_heaven_wing_skill_1","end_heaven_wing_skill_2","end_heaven_wing_skill_3");
     private static void icon(GuiGraphics g,String kind,int x,int y){
+        if(kind.startsWith("academy/")){g.blit(skillTexture(kind),x,y,16,16,0F,0F,32,32,32,32);return;}
         int end=END_ICONS.indexOf(kind);
         if(end>=0){g.blit(skillTexture("end_relic_atlas"),x,y,(float)(end%8*16),(float)(end/8*16),16,16,128,128);return;}
         int sea=SEA_RELIC_ICONS.indexOf(kind);

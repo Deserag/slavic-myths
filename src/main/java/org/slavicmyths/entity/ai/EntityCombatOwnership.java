@@ -9,6 +9,7 @@ public final class EntityCombatOwnership {
     private EntityCombatOwnership() {}
     private static final String[] SUMMON_OWNER_KEYS={"IdolOwner","KartausBoss174","greyWolfActor"};
     public static java.util.UUID affiliation(LivingEntity e){
+        if(e.getPersistentData().hasUUID("AcademyRewardOwner"))return e.getPersistentData().getUUID("AcademyRewardOwner");
         if(e.getPersistentData().hasUUID("SeaRelicSummonOwner"))return e.getPersistentData().getUUID("SeaRelicSummonOwner");
         if(e.getPersistentData().hasUUID("MilitiaAccessoryOwner"))return e.getPersistentData().getUUID("MilitiaAccessoryOwner");
         if(e.getPersistentData().hasUUID("MageSummonOwner"))return e.getPersistentData().getUUID("MageSummonOwner");
@@ -28,6 +29,7 @@ public final class EntityCombatOwnership {
         return org.slavicmyths.kalin.KalinParty.owner(e);
     }
     public static java.util.UUID playerOwner(LivingEntity e){
+        if(e.getPersistentData().hasUUID("AcademyRewardOwner"))return e.getPersistentData().getUUID("AcademyRewardOwner");
         if(e.getPersistentData().hasUUID("SeaRelicSummonOwner"))return e.getPersistentData().getUUID("SeaRelicSummonOwner");
         if(e.getPersistentData().hasUUID("MilitiaAccessoryOwner"))return e.getPersistentData().getUUID("MilitiaAccessoryOwner");
         if(e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return e.getPersistentData().getUUID("BadlandsPlayerOwner");
