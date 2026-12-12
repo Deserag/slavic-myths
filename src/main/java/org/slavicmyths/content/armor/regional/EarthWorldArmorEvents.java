@@ -41,12 +41,12 @@ public final class EarthWorldArmorEvents {
     public static boolean active(ServerPlayer p){return full(p,EARTH_WORLD)&&p.getPersistentData().getLong(UNTIL)>now(p);}
     public static boolean granted(ServerPlayer p){return p.getPersistentData().getBoolean(LEASE)&&!p.getPersistentData().getBoolean(BASE);}
     private static boolean piece(LivingEntity p,EquipmentSlot slot){return worn(p,EARTH_WORLD,slot);}
-    private static boolean otherFlight(ServerPlayer p){return SistersArmorEvents.runeFlight(p)||SistersArmor.full(p);}
+    private static boolean otherFlight(ServerPlayer p){return SistersArmorEvents.runeFlight(p)||SistersArmor.full(p)||org.slavicmyths.content.weapons.academy.AcademyRewardState.creatorFlight(p);}
     private static void flight(ServerPlayer p,boolean enabled){
         var state=p.getPersistentData();var a=p.getAbilities();
         if(enabled&&!p.isCreative()&&!p.isSpectator()){
             if(!state.getBoolean(LEASE)){
-                state.putBoolean(BASE,a.mayfly&&!otherFlight(p)&&!state.getBoolean("Sisters25FlightGranted"));
+                state.putBoolean(BASE,a.mayfly&&!otherFlight(p)&&!state.getBoolean("Sisters25FlightGranted")&&!org.slavicmyths.content.weapons.academy.AcademyRewardState.granted(p));
                 state.putBoolean(LEASE,true);
             }
             if(!a.mayfly){a.mayfly=true;p.onUpdateAbilities();}

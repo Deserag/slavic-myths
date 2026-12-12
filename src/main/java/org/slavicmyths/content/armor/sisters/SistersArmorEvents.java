@@ -40,7 +40,7 @@ public final class SistersArmorEvents {
             if(granted) {
                 player.getPersistentData().remove(GRANTED);
                 if(!player.isCreative()&&!player.isSpectator()) {
-                    player.getAbilities().mayfly=runeFlight(player)||org.slavicmyths.content.armor.regional.EarthWorldArmorEvents.active(player);if(!player.getAbilities().mayfly)player.getAbilities().flying=false;
+                    player.getAbilities().mayfly=runeFlight(player)||org.slavicmyths.content.armor.regional.EarthWorldArmorEvents.active(player)||org.slavicmyths.content.weapons.academy.AcademyRewardState.creatorFlight(player);if(!player.getAbilities().mayfly)player.getAbilities().flying=false;
                     player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,100,0,false,false,true));
                     player.onUpdateAbilities();
                 }

@@ -49,6 +49,7 @@ public final class WeaponDefinitionCatalog {
         add(sorted,org.slavicmyths.content.weapons.marine.MarineSupportSpec.values());
         add(sorted,NativeWeaponSpec.values());
         add(sorted,org.slavicmyths.content.weapons.end.EndWeaponSpec.values());
+        add(sorted,org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.values());
         long unclassified=sorted.values().stream().filter(entry->entry.definition()==null && entry.role()==Role.WEAPON).count();
         if(unclassified!=0)throw new IllegalStateException("Unclassified weapon entries: "+unclassified);
         return Collections.unmodifiableMap(new LinkedHashMap<>(sorted));

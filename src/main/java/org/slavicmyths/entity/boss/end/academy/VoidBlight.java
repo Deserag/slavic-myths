@@ -18,6 +18,7 @@ public final class VoidBlight extends MobEffect {
     public static boolean infect(LivingEntity e){
         if(e.level().isClientSide||AcademyMorFaction.member(e))return false;
         var old=e.getEffect(ModEffects.VOID_BLIGHT);
+        org.slavicmyths.content.weapons.academy.AcademyMor.clear(e);
         e.removeEffect(ModEffects.MOROVA_PLAGUE);
         return e.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,400,old==null?0:Math.min(4,old.getAmplifier()+1)));
     }
@@ -26,7 +27,7 @@ public final class VoidBlight extends MobEffect {
         if(e.level().isClientSide)return true;
         var data=e.getPersistentData();long now=e.level().getGameTime(),next=data.getLong("VoidBlightPulse");
         if(next==0||next>now+40)data.putLong("VoidBlightPulse",now+40);
-        else if(now>=next){data.putLong("VoidBlightPulse",now+40);data.putBoolean("VoidBlightPulsing",true);try{e.hurt(e.damageSources().magic(),Math.min(5,amplifier+1));}finally{data.remove("VoidBlightPulsing");}}
+        else if(now>=next){data.putLong("VoidBlightPulse",now+40);data.putBoolean("VoidBlightPulsing",true);try{e.hurt(e.damageSources().magic(),Math.min(5,amplifier+1)*org.slavicmyths.content.weapons.academy.AcademyMor.pulseMultiplier(e));}finally{data.remove("VoidBlightPulsing");}}
         if(e.hasEffect(ModEffects.MOROVA_PLAGUE))e.removeEffect(ModEffects.MOROVA_PLAGUE);
         return true;
     }
@@ -36,8 +37,8 @@ public final class VoidBlight extends MobEffect {
     @SubscribeEvent public static void damage(LivingIncomingDamageEvent e){
         var b=e.getEntity().getEffect(ModEffects.VOID_BLIGHT);if(b!=null&&!e.getEntity().level().isClientSide&&!e.getEntity().getPersistentData().getBoolean("VoidBlightPulsing")&&(e.getSource().is(DamageTypes.MAGIC)||e.getSource().is(DamageTypes.INDIRECT_MAGIC)))e.setAmount(e.getAmount()*(1+.05F*Math.min(5,b.getAmplifier()+1)));
     }
-    @SubscribeEvent public static void expired(MobEffectEvent.Expired e){if(e.getEffectInstance().is(ModEffects.VOID_BLIGHT))e.getEntity().getPersistentData().remove("VoidBlightPulse");}
-    @SubscribeEvent public static void removed(MobEffectEvent.Remove e){if(ModEffects.VOID_BLIGHT.equals(e.getEffect()))e.getEntity().getPersistentData().remove("VoidBlightPulse");}
+    @SubscribeEvent public static void expired(MobEffectEvent.Expired e){if(e.getEffectInstance().is(ModEffects.VOID_BLIGHT)){e.getEntity().getPersistentData().remove("VoidBlightPulse");org.slavicmyths.content.weapons.academy.AcademyMor.clear(e.getEntity());}}
+    @SubscribeEvent public static void removed(MobEffectEvent.Remove e){if(ModEffects.VOID_BLIGHT.equals(e.getEffect())){e.getEntity().getPersistentData().remove("VoidBlightPulse");org.slavicmyths.content.weapons.academy.AcademyMor.clear(e.getEntity());}}
     @SubscribeEvent public static void milkTick(LivingEntityUseItemEvent.Tick e){
         if(e.getEntity().level().isClientSide||!e.getItem().is(Items.MILK_BUCKET))return;
         var data=e.getEntity().getPersistentData();var b=e.getEntity().getEffect(ModEffects.VOID_BLIGHT);

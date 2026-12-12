@@ -36,11 +36,11 @@ def main():
     hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
     individual = dict(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("([^"\n]+)"\)', hud))
     atlas = {}
-    for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas")]:
+    for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas"), ("END_ICONS", "end_relic_atlas"), ("SEA_RELIC_ICONS", "sea_relic_atlas"), ("ACADEMY_ICONS", "academy_atlas")]:
         match = re.search(name + r"\s*=\s*java.util.List.of\((.*?)\);", hud, re.S)
         if not match: raise AssertionError("Atlas route not found: " + name)
         for index, icon in enumerate(re.findall(r'"([^"]+)"', match[1])):
-            atlas[icon] = (file, index)
+            atlas[("academy/" if name == "ACADEMY_ICONS" else "") + icon] = (file, index)
     checked_models, checked_textures, checked_icons = set(), set(), set()
     def png(path):
         raw = read(path)
@@ -69,9 +69,11 @@ def main():
             if icon in atlas:
                 file, index = atlas[icon]
                 im = png(PREFIX + "textures/gui/weapon_skills/" + file + ".png")
-                if im.size != (128, 64): raise AssertionError("Atlas dimensions: " + file)
-                x,y = index % 8 * 16, index // 8 * 16
-                tile = im.crop((x,y,x+16,y+16))
+                size = {"academy_atlas": (256,224), "sea_relic_atlas": (256,128), "end_relic_atlas": (128,128)}.get(file,(128,64))
+                if im.size != size: raise AssertionError("Atlas dimensions: " + file)
+                side = size[0] // 8
+                x,y = index % 8 * side, index // 8 * side
+                tile = im.crop((x,y,x+side,y+side))
             elif icon in individual or icon.startswith("badlands_"):
                 tile = png(PREFIX + "textures/gui/weapon_skills/" + individual.get(icon, icon) + ".png")
                 if tile.size != (32,32): raise AssertionError("Skill dimensions: " + icon)

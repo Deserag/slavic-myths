@@ -27,7 +27,7 @@ public final class MorStudent extends Monster {
     public MorStudent(EntityType<? extends MorStudent> t,Level w){super(t,w);xpReward=8;}
     public boolean spirit(){return getType()==MorStudentContent.SPIRIT.get();}
     public boolean female(){return entityData.get(FEMALE);}
-    public boolean tangible(){return !spirit()||entityData.get(SOLID);}
+    public boolean tangible(){return !spirit()||entityData.get(SOLID)||org.slavicmyths.content.weapons.academy.AcademyRewardSummons.owned(this);}
     public int attack(){return entityData.get(ATTACK);}
     public int attackAge(){return entityData.get(AGE);}
     public UUID site(){return site;}
@@ -44,7 +44,7 @@ public final class MorStudent extends Monster {
     @Override public boolean isPickable(){return tangible()&&super.isPickable();}
     @Override public boolean isPushable(){return tangible()&&super.isPushable();}
     @Override public boolean hurt(DamageSource s,float a){
-        if(AcademyMorFaction.member(s.getEntity())||AcademyMorFaction.member(s.getDirectEntity()))return false;
+        if(!org.slavicmyths.content.weapons.academy.AcademyRewardSummons.owned(this)&&(AcademyMorFaction.member(s.getEntity())||AcademyMorFaction.member(s.getDirectEntity())))return false;
         if(!tangible()&&s.getEntity() instanceof LivingEntity e&&distanceToSqr(e)<=9)entityData.set(SOLID,true);
         if(!tangible()&&!s.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))return false;
         return super.hurt(s,a);
