@@ -20,17 +20,17 @@ png(a/'textures/item/sea_lord_crown.png',32)
 png(a/'textures/item/seven_seas_staff_palette.png',16)
 for k in ('heal','prison','tide','aura'): png(a/f'textures/gui/weapon_skills/seven_seas_{k}.png',32)
 for k in ('prison','slow'): png(a/f'textures/mob_effect/seven_seas_{k}.png',18)
-model=json.loads((a/'models/item/seven_seas_staff.json').read_text())
+model=json.loads((a/'models/item/seven_seas_staff.json').read_text(encoding='utf-8'))
 assert len(model['elements'])>=60
 for e in model['elements']:
     assert all(-16<=x<y<=32 for x,y in zip(e['from'],e['to']))
     assert len(e['faces'])==6
-assert 'slavicmyths:sea_lord_crown' in json.loads((d/'curios/tags/item/head.json').read_text())['values']
-rows=(a/'creative_catalog.tsv').read_text().splitlines()
+assert 'slavicmyths:sea_lord_crown' in json.loads((d/'curios/tags/item/head.json').read_text(encoding='utf-8'))['values']
+rows=(a/'creative_catalog.tsv').read_text(encoding='utf-8').splitlines()
 assert rows.count('sea_lord_crown\taccessories\tmarine_accessories')==1
 assert rows.count('seven_seas_staff\tweapons\tlegendary_ocean')==1
 for lang in ('ru_ru','en_us'):
-    v=json.loads((a/f'lang/{lang}.json').read_text())
+    v=json.loads((a/f'lang/{lang}.json').read_text(encoding='utf-8'))
     for k in ('item.slavicmyths.sea_lord_crown','item.slavicmyths.seven_seas_staff','buyan.final.progress','advancements.slavicmyths.buyan_marine_master.title'): assert k in v
-assert json.loads((d/'slavicmyths/advancement/buyan_marine_master.json').read_text())['criteria']['complete']['trigger']=='minecraft:impossible'
+assert json.loads((d/'slavicmyths/advancement/buyan_marine_master.json').read_text(encoding='utf-8'))['criteria']['complete']['trigger']=='minecraft:impossible'
 print('Buyan final static resource checks passed')

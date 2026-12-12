@@ -1,0 +1,53 @@
+// Opt-in QA only. No desktop/client automation and no user worlds.
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    def output = p.file("build/buyan-final-audit/game-${new Date().format('yyyyMMdd-HHmmss')}")
+    p.sourceSets {
+        buyanFinalOffline {
+            java.srcDirs 'tools/barrel-offline', 'tools/refactoring', 'tools/buyan-final-offline'
+            java.include 'WeaponDefinitionCatalogOffline.java', 'WeaponHudCatalogOffline.java',
+                    'MarineAccessoryDefinitionOffline.java', 'IndependentCooldownStateOffline.java', 'BuyanBlueprintOffline.java'
+        }
+        buyanFinalQa {
+            java.srcDir 'tools/buyan-final-gametest'
+            resources.srcDir 'tools/buyan-final-gametest-resources'
+        }
+    }
+    p.sourceSets.buyanFinalOffline.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.buyanFinalOffline.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    def offline = [
+        'verifyBuyanWeaponCatalog': 'org.slavicmyths.content.weapons.WeaponDefinitionCatalogOffline',
+        'verifyBuyanHudCatalog': 'org.slavicmyths.content.weapons.WeaponHudCatalogOffline',
+        'verifyBuyanAccessoryCatalog': 'org.slavicmyths.refactoring.MarineAccessoryDefinitionOffline',
+        'verifyBuyanCooldownState': 'org.slavicmyths.combat.cooldowns.IndependentCooldownStateOffline',
+        'verifyBuyanBlueprint': 'org.slavicmyths.buyan.BuyanBlueprintOffline'
+    ]
+    offline.each { name, entry ->
+        p.tasks.register(name, JavaExec) {
+            dependsOn 'buyanFinalOfflineClasses'
+            classpath = p.sourceSets.buyanFinalOffline.runtimeClasspath
+            mainClass = entry
+        }
+    }
+    p.tasks.register('verifyBuyanFinalOffline') { dependsOn offline.keySet() }
+    p.sourceSets.buyanFinalQa.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.buyanFinalQa.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    p.tasks.named('compileBuyanFinalQaJava') { dependsOn 'classes' }
+    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.buyanFinalQa)
+    p.neoForge.runs {
+        buyanFinalQa {
+            type = 'gameTestServer'
+            gameDirectory = new File(output, 'server')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_buyan_final'
+            programArgument '--nogui'
+            jvmArgument '-Xms512M'
+            jvmArgument '-Xmx2G'
+        }
+    }
+    p.tasks.matching { it.name == 'runBuyanFinalQa' }.configureEach {
+        doFirst {
+            def directory = new File(output, 'server'); directory.mkdirs()
+            new File(directory, 'eula.txt').text = 'eula=true\n'
+        }
+    }
+}

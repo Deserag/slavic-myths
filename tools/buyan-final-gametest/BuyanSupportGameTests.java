@@ -1,0 +1,249 @@
+package org.slavicmyths.buyan;
+
+import com.mojang.authlib.GameProfile;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import org.slavicmyths.combat.IndependentWeaponCooldowns;
+import org.slavicmyths.combat.WeaponInputHandler.Action;
+import org.slavicmyths.combat.WeaponInputNetwork;
+import org.slavicmyths.content.accessories.marine.MarineAccessories;
+import org.slavicmyths.registry.ModEffects;
+import org.slavicmyths.registry.ModItems;
+import org.slavicmyths.rpg.PathData;
+import top.theillusivec4.curios.api.CuriosApi;
+
+/** Real registered payload dispatch. Tests are excluded from production. */
+@GameTestHolder("slavicmyths_buyan_final")
+@PrefixGameTestTemplate(false)
+public final class BuyanSupportGameTests {
+    private static final class TestConnection extends Connection {
+        private final io.netty.channel.embedded.EmbeddedChannel channel = new io.netty.channel.embedded.EmbeddedChannel();
+        TestConnection() { super(PacketFlow.SERVERBOUND); NetworkRegistry.configureMockConnection(this); }
+        @Override public io.netty.channel.Channel channel() { return channel; }
+    }
+    private static final class Listener extends ServerGamePacketListenerImpl {
+        Listener(ServerPlayer player) {
+            super(player.getServer(), new TestConnection(), player,
+                    CommonListenerCookie.createInitial(player.getGameProfile(), false));
+        }
+        @Override public void send(Packet<?> packet) {}
+        @Override public void send(Packet<?> packet, PacketSendListener listener) {}
+    }
+    static ServerPlayer player(GameTestHelper helper) {
+        var player=detachedPlayer(helper);
+        helper.getLevel().addNewPlayer(player);
+        // ServerPlayer#doTick normally comes from the live network listener; this
+        // embedded listener intentionally has no user connection or desktop client.
+        helper.onEachTick(() -> { if (!player.isRemoved()) player.doTick(); });
+        return player;
+    }
+    private static ServerPlayer detachedPlayer(GameTestHelper helper) {
+        var world = helper.getLevel();
+        var player = new ServerPlayer(world.getServer(), world,
+                new GameProfile(UUID.randomUUID(), "BuyanQA"+UUID.randomUUID().toString().substring(0,8)), ClientInformation.createDefault());
+        player.connection = new Listener(player);
+        player.setGameMode(GameType.SURVIVAL);
+        player.moveTo(Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(3, 2, 3))));
+        player.setNoGravity(true);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SEVEN_SEAS_STAFF.get()));
+        return player;
+    }
+    private static void packet(ServerPlayer player, Action action) {
+        player.setShiftKeyDown(action.shifted());
+        NetworkRegistry.handleModdedPayload(player.connection,
+                new ServerboundCustomPayloadPacket(new WeaponInputNetwork.Input(action.id())));
+    }
+    private static long cooldown(ServerPlayer player, String name, boolean alternate) {
+        return PathData.data(player).getLong(IndependentWeaponCooldowns.key(name, alternate));
+    }
+    private static void crown(ServerPlayer player, boolean equipped) {
+        var inventory = CuriosApi.getCuriosInventory(player).orElseThrow();
+        var head = inventory.getCurios().get("head");
+        if (head == null) throw new AssertionError("Missing Curios head slot");
+        head.getStacks().setStackInSlot(0, equipped ? new ItemStack(MarineAccessories.SEA_LORD_CROWN.get()) : ItemStack.EMPTY);
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void selfHealingPacketAndStackSwap(GameTestHelper h) {
+        var p = player(h); p.setHealth(2);
+        long now = h.getLevel().getGameTime(); packet(p, Action.LEFT_CLICK);
+        h.assertTrue(Math.abs(p.getHealth()-10) < .001, "LMB packet must heal eight HP");
+        h.assertTrue(cooldown(p, IndependentWeaponCooldowns.HEALING_STAFF, false) == now+300, "300 tick cooldown");
+        p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SEVEN_SEAS_STAFF.get()));
+        h.runAfterDelay(3, () -> {
+            packet(p, Action.LEFT_CLICK);
+            h.assertTrue(Math.abs(p.getHealth()-10) < .001, "Replacing staff bypassed cooldown");
+            p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.FIRE_HEALING_STAFF.get()));
+            packet(p, Action.RIGHT_CLICK);
+            h.assertTrue(Math.abs(p.getHealth()-10) < .001, "Fire staff bypassed shared cooldown");
+            p.discard(); h.succeed();
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void fullHealthDoesNotSpendHealingCooldown(GameTestHelper h) {
+        var p = player(h); p.setHealth(p.getMaxHealth()); packet(p, Action.LEFT_CLICK);
+        h.assertTrue(cooldown(p, IndependentWeaponCooldowns.HEALING_STAFF, false) == 0, "Full HP spent skill cooldown");
+        p.discard(); h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownOnlyWorksInHeadAndRemovesModifiers(GameTestHelper h) {
+        var p = player(h); float base = p.getMaxHealth();
+        p.getInventory().setItem(10, new ItemStack(MarineAccessories.SEA_LORD_CROWN.get()));
+        h.runAfterDelay(2, () -> {
+            h.assertTrue(Math.abs(p.getMaxHealth()-base) < .001, "Inventory crown grants health");
+            crown(p, true);
+            h.runAfterDelay(2, () -> {
+                h.assertTrue(Math.abs(p.getMaxHealth()-base*1.15F) < .001, "Crown health multiplier");
+                crown(p, false);
+                h.runAfterDelay(2, () -> {
+                    h.assertTrue(Math.abs(p.getMaxHealth()-base) < .001, "Crown modifier not removed");
+                    p.discard(); h.succeed();
+                });
+            });
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownAndAuraHealElevenPointSix(GameTestHelper h) {
+        var p = player(h); crown(p, true);
+        h.runAfterDelay(2, () -> {
+            packet(p, Action.SHIFT_RIGHT_CLICK);
+            p.setHealth(1); packet(p, Action.LEFT_CLICK);
+            h.assertTrue(Math.abs(p.getHealth()-12.6F) < .002, "8 * (1 + .15 + .30) = 11.6 HP");
+            p.discard(); h.succeed();
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void prisonAndTidePacketsAreIndependentAndHarmless(GameTestHelper h) {
+        var p = player(h); p.setYRot(0); p.setXRot(0);
+        var zombie = EntityType.ZOMBIE.create(h.getLevel()); zombie.setNoAi(true); zombie.setNoGravity(true);
+        zombie.moveTo(p.position().add(0, 0, 8)); h.getLevel().addFreshEntity(zombie);
+        float hp = zombie.getHealth(); long now = h.getLevel().getGameTime();
+        packet(p, Action.RIGHT_CLICK);
+        h.assertTrue(zombie.hasEffect(ModEffects.SEVEN_SEAS_PRISON), "RMB packet missed ordinary enemy");
+        h.assertTrue(zombie.getEffect(ModEffects.SEVEN_SEAS_PRISON).getDuration() == 100, "Prison duration");
+        h.assertTrue(cooldown(p, "seven_seas_control", false) == now+500, "Prison cooldown");
+        packet(p, Action.SHIFT_LEFT_CLICK);
+        h.assertTrue(zombie.hasEffect(ModEffects.SEVEN_SEAS_SLOW), "Shift+LMB packet blocked by prison cooldown");
+        h.assertTrue(zombie.getEffect(ModEffects.SEVEN_SEAS_SLOW).getAmplifier() == 1, "Ordinary enemy slow must be 60%");
+        h.assertTrue(zombie.getEffect(ModEffects.SEVEN_SEAS_SLOW).getDuration() == 160, "Tide duration");
+        h.assertTrue(cooldown(p, "seven_seas_control", true) == now+400, "Tide cooldown");
+        h.assertTrue(zombie.getHealth() == hp, "Support skills dealt damage");
+        zombie.discard(); p.discard(); h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void prisonRejectsWallAndPeacefulTarget(GameTestHelper h) {
+        var p = player(h); p.setYRot(0); p.setXRot(0);
+        var zombie = EntityType.ZOMBIE.create(h.getLevel()); zombie.setNoAi(true);
+        zombie.moveTo(p.position().add(0,0,8)); h.getLevel().addFreshEntity(zombie);
+        for (int y=0;y<4;y++) h.getLevel().setBlock(p.blockPosition().offset(0,y,4),Blocks.STONE.defaultBlockState(),3);
+        packet(p, Action.RIGHT_CLICK);
+        h.assertTrue(!zombie.hasEffect(ModEffects.SEVEN_SEAS_PRISON), "Prison crossed a solid wall");
+        h.assertTrue(cooldown(p,"seven_seas_control",false)==0, "Blocked prison spent cooldown");
+        for (int y=0;y<4;y++) h.getLevel().setBlock(p.blockPosition().offset(0,y,4),Blocks.AIR.defaultBlockState(),3);
+        zombie.discard();
+        var peaceful=EntityType.COW.create(h.getLevel()); peaceful.setNoAi(true);
+        peaceful.moveTo(p.position().add(0,0,8)); h.getLevel().addFreshEntity(peaceful);
+        var second=player(h); second.setYRot(0); second.setXRot(0); packet(second,Action.RIGHT_CLICK);
+        h.assertTrue(!peaceful.hasEffect(ModEffects.SEVEN_SEAS_PRISON),"Prison controlled a peaceful animal");
+        h.assertTrue(cooldown(second,"seven_seas_control",false)==0,"Rejected animal spent cooldown");
+        peaceful.discard(); second.discard(); p.discard(); h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=100)
+    public static void auraPersistsAfterWeaponChangeAndDoesNotStack(GameTestHelper h) {
+        var a = player(h); var b = player(h); var recipient = player(h);
+        a.setPos(a.position().add(1,0,0)); b.setPos(b.position().add(-1,0,0));
+        var board = h.getLevel().getScoreboard(); var team = board.addPlayerTeam("buyan_qa_"+UUID.randomUUID().toString().substring(0,8));
+        for (var p : new ServerPlayer[]{a,b,recipient}) board.addPlayerToTeam(p.getScoreboardName(),team);
+        packet(a, Action.SHIFT_RIGHT_CLICK); packet(b, Action.SHIFT_RIGHT_CLICK);
+        a.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STICK));
+        b.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.STICK));
+        recipient.setHealth(1); recipient.heal(8);
+        h.assertTrue(Math.abs(recipient.getHealth()-11.4F)<.002,"Auras stack or disappear on weapon swap");
+        recipient.setHealth(1);
+        h.runAfterDelay(60,()->{
+            h.assertTrue(Math.abs(recipient.getHealth()-2.3F)<.002,"Pulse duplicated or disappeared on weapon swap");
+            a.discard(); b.discard(); recipient.discard(); board.removePlayerTeam(team); h.succeed();
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void normalMeleeNeverDamages(GameTestHelper h) {
+        var p=player(h); var zombie=EntityType.ZOMBIE.create(h.getLevel()); zombie.setNoAi(true);
+        zombie.moveTo(p.position().add(0,0,1)); h.getLevel().addFreshEntity(zombie);
+        float before=zombie.getHealth(); p.attack(zombie);
+        h.assertTrue(zombie.getHealth()==before,"Ordinary attack with support staff dealt damage");
+        zombie.discard(); p.discard(); h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=80)
+    public static void crownNativePlayerSaveLoadPreservesHealth(GameTestHelper h) {
+        var p=player(h); crown(p,true);
+        h.runAfterDelay(2,()->{
+            p.setHealth(p.getMaxHealth()-.25F); float expected=p.getHealth(),maximum=p.getMaxHealth();
+            var tag=p.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            var restored=detachedPlayer(h); restored.load(tag);
+            h.assertTrue(Math.abs(restored.getMaxHealth()-maximum)<.001,"Permanent crown maximum not loaded");
+            h.assertTrue(Math.abs(restored.getHealth()-expected)<.001,"Native load clamped saved crown health");
+            restored.discard(); p.discard(); h.succeed();
+        });
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void respawnSafetyRejectsFluidAtBodyEdge(GameTestHelper h) throws Exception {
+        var p=player(h); var feet=h.absolutePos(new BlockPos(3,2,3));
+        h.getLevel().setBlock(feet.below(),Blocks.STONE.defaultBlockState(),3);
+        h.getLevel().setBlock(feet,Blocks.AIR.defaultBlockState(),3);
+        h.getLevel().setBlock(feet.above(),Blocks.AIR.defaultBlockState(),3);
+        h.getLevel().setBlock(feet.east(),Blocks.WATER.defaultBlockState(),3);
+        Vec3 target=new Vec3(feet.getX()+.9,feet.getY(),feet.getZ()+.5);
+        var safe=BuyanGateTravel.class.getDeclaredMethod("safe",net.minecraft.server.level.ServerLevel.class,ServerPlayer.class,Vec3.class);
+        safe.setAccessible(true);
+        h.assertTrue(!(boolean)safe.invoke(null,h.getLevel(),p,target),"Body intersects adjacent water despite dry feet column");
+        h.getLevel().setBlock(feet.east(),Blocks.LAVA.defaultBlockState(),3);
+        h.assertTrue(!(boolean)safe.invoke(null,h.getLevel(),p,target),"Body intersects adjacent lava");
+        h.getLevel().setBlock(feet.east(),Blocks.AIR.defaultBlockState(),3);
+        h.assertTrue((boolean)safe.invoke(null,h.getLevel(),p,target),"Dry supported destination rejected");
+        p.discard();h.succeed();
+    }
+    @GameTest(template="empty", timeoutTicks=60)
+    public static void handInPreflightDistinctTokensAndFreedSlots(GameTestHelper h) throws Exception {
+        var p=player(h);p.getInventory().clearContent();
+        var method=BuyanGateTravel.class.getDeclaredMethod("trophies");method.setAccessible(true);
+        @SuppressWarnings("unchecked") var tokens=(java.util.List<net.minecraft.world.item.Item>)method.invoke(null);
+        h.assertTrue(tokens.size()==9&&tokens.stream().distinct().count()==9,"Nine distinct trophy identities");
+        for(int absent=0;absent<9;absent++){
+            p.getInventory().clearContent();
+            for(int i=0;i<9;i++)if(i!=absent)p.getInventory().setItem(i,new ItemStack(tokens.get(i),2));
+            h.assertTrue(!BuyanGateTravel.canClaim(p),"Missing token accepted at index "+absent);
+            for(int i=0;i<9;i++)if(i!=absent)h.assertTrue(p.getInventory().getItem(i).getCount()==2,"Failure consumed a token");
+        }
+        p.getInventory().clearContent();p.getInventory().setItem(0,new ItemStack(tokens.getFirst(),9));
+        h.assertTrue(!BuyanGateTravel.canClaim(p)&&p.getInventory().getItem(0).getCount()==9,"Nine identical tokens accepted/consumed");
+        for(int i=0;i<36;i++)p.getInventory().setItem(i,new ItemStack(Items.COBBLESTONE,64));
+        for(int i=0;i<9;i++)p.getInventory().setItem(i,new ItemStack(tokens.get(i),2));
+        h.assertTrue(!BuyanGateTravel.canClaim(p),"Full inventory accepted without three reward slots");
+        for(int i=0;i<9;i++)h.assertTrue(p.getInventory().getItem(i).getCount()==2,"Capacity failure consumed tokens");
+        for(int i=0;i<3;i++)p.getInventory().setItem(i,new ItemStack(tokens.get(i)));
+        h.assertTrue(BuyanGateTravel.canClaim(p),"Slots freed by consumed trophies were ignored");
+        for(int i=0;i<3;i++)h.assertTrue(p.getInventory().getItem(i).getCount()==1,"Preflight consumed tokens");
+        p.discard();h.succeed();
+    }
+}

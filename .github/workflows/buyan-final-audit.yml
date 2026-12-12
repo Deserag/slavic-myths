@@ -1,0 +1,48 @@
+name: Buyan final quest audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/main/java/org/slavicmyths/buyan/**'
+      - 'src/main/java/org/slavicmyths/content/accessories/marine/**'
+      - 'src/main/java/org/slavicmyths/content/weapons/marine/**'
+      - 'tools/buyan-final-*/**'
+      - 'tools/buyan-final-gametest.gradle'
+      - 'tools/verify_buyan_final.py'
+      - '.github/workflows/buyan-final-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Static Buyan resource verification
+        run: python tools/verify_buyan_final.py
+      - name: Production build and focused existing regression suites
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle clean build verifyBuyanFinalOffline --console=plain
+      - name: Isolated headless GameTests
+        run: ./gradlew --no-daemon -I tools/buyan-final-gametest.gradle runBuyanFinalQa --console=plain
+      - name: Preserve logs and production JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buyan-final-audit
+          path: |
+            build/buyan-final-audit/
+            build/reports/
+            build/libs/slavicmyths-*.jar
+          if-no-files-found: warn
+          retention-days: 14

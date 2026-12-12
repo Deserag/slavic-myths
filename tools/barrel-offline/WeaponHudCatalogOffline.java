@@ -12,21 +12,21 @@ import org.slavicmyths.content.weapons.winter.WinterWeaponSpec;
 /** Exact pre-migration slot ordering, labels, modes and cooldown arithmetic, including overflow. */
 public final class WeaponHudCatalogOffline {
     private enum BadlandsLegacy {
-        SWORD("badlands_sword","Малахитовый меч",0,16,1.6F,1400,"Размах"),
-        AXE("badlands_axe","Малахитовый топор",0,22,1F,1400,"Тяжёлый удар"),
-        SPEAR("badlands_spear","Малахитовое копьё",0,17,1.3F,1400,"Бросок копья"),
-        BERDYSH("badlands_berdysh","Малахитовый бердыш",0,20,1.05F,1400,"Широкий размах"),
-        MACE("badlands_mace","Малахитовая булава",0,23,.85F,1400,"Удар по земле"),
-        SCYTHE("badlands_scythe","Малахитовая коса",0,18,1.25F,1400,"Жатва"),
-        BOW("badlands_bow","Малахитовый лук",0,0,0,1400,"Прицельный выстрел"),
-        CROSSBOW("badlands_crossbow","Малахитовый самострел",0,0,0,1400,"Тяжёлый болт"),
-        HORN("badlands_wind_horn","Рожок буйных ветров",1,22,1.2F,1800,"Глас ветра","Песнь небес"),
-        TONGS("badlands_gold_tongs","Златые кузнечные клещи",1,24,1.05F,1900,"Золотой капкан","Золотая жила"),
-        HEART("badlands_clay_heart","Сердце живой глины",2,0,0,2400,"Кулак Иванушки","Глиняное погребение","Живая глина","Воплощение Иванушки"),
-        GREAT_BOW("badlands_great_bow","Великий лук гиблой земли",2,0,0,2400,"Каменное копьё","Ядовитое жало","Пронзающая смерть","Проклятие Василиска"),
-        FURNACE("badlands_aspid_furnace","Горн Аспида",2,0,0,2400,"Раскалённый самородок","Дыхание Аспида","Медная картечь","Пробуждение горнила"),
-        GAUNTLETS("badlands_malachite_gauntlets","Малахитовые рукавицы",2,0,0,2400,"Парящие молоты","Магическая кирка","Власть над водой","Власть над огнём"),
-        CROWN("badlands_copper_crown","Медный венец",2,0,0,2400,"Рудный залп","Шипы недр","Магнитное притяжение","Призыв малахитовых големов");
+        SWORD("badlands_sword","����������� ���",0,16,1.6F,1400,"������"),
+        AXE("badlands_axe","����������� �����",0,22,1F,1400,"������ ����"),
+        SPEAR("badlands_spear","����������� �����",0,17,1.3F,1400,"������ �����"),
+        BERDYSH("badlands_berdysh","����������� ������",0,20,1.05F,1400,"������� ������"),
+        MACE("badlands_mace","����������� ������",0,23,.85F,1400,"���� �� �����"),
+        SCYTHE("badlands_scythe","����������� ����",0,18,1.25F,1400,"�����"),
+        BOW("badlands_bow","����������� ���",0,0,0,1400,"���������� �������"),
+        CROSSBOW("badlands_crossbow","����������� ���������",0,0,0,1400,"������ ����"),
+        HORN("badlands_wind_horn","����� ������ ������",1,22,1.2F,1800,"���� �����","����� �����"),
+        TONGS("badlands_gold_tongs","������ ��������� �����",1,24,1.05F,1900,"������� ������","������� ����"),
+        HEART("badlands_clay_heart","������ ����� �����",2,0,0,2400,"����� ��������","�������� ����������","����� �����","���������� ��������"),
+        GREAT_BOW("badlands_great_bow","������� ��� ������ �����",2,0,0,2400,"�������� �����","�������� ����","���������� ������","��������� ���������"),
+        FURNACE("badlands_aspid_furnace","���� ������",2,0,0,2400,"���������� ���������","������� ������","������ �������","����������� �������"),
+        GAUNTLETS("badlands_malachite_gauntlets","����������� ��������",2,0,0,2400,"������� ������","���������� �����","������ ��� �����","������ ��� �����"),
+        CROWN("badlands_copper_crown","������ �����",2,0,0,2400,"������ ����","���� ����","��������� ����������","������ ����������� �������");
         public final String id,name;public final int rank,durability;public final float damage,speed;public final String[] skills;
         BadlandsLegacy(String id,String name,int rank,float damage,float speed,int durability,String... skills){this.id=id;this.name=name;this.rank=rank;this.damage=damage;this.speed=speed;this.durability=durability;this.skills=skills;}
         public int cooldown(int slot) {
@@ -58,6 +58,22 @@ public final class WeaponHudCatalogOffline {
     private static List<Skill> legacy(String id, CompoundTag tag, long now, WeaponHudCatalog.Flags flags,
             ToLongFunction<String> frost, ToLongFunction<String> night) {
         var skills = new ArrayList<Skill>();
+        String[] relic = switch(id) {
+            case "captain_sabre" -> new String[]{"parry","boarding","last_order"};
+            case "dead_crew_hook" -> new String[]{"chain","chain_sweep","grapple"};
+            case "lost_soul_harpoon" -> new String[]{"harpoon_throw","harpoon_volley","harpoon_vortex"};
+            case "lost_soul_lantern" -> new String[]{"soul_shot","soul_volley","soul_step","lament"};
+            case "fallen_oath" -> new String[]{"cross_cut","spectral_dash","dead_sea_oath"};
+            case "mor_abyss_hand" -> new String[]{"tentacle_grab","tentacle_eruption","abyss_heart"};
+            case "sunken_scepter" -> new String[]{"mor_bolt","abyss_beam","mor_summon","mor_storm"};
+            case "depth_devourer" -> new String[]{"floor_wave","depth_execution","abyss_uprising"};
+            default -> null;
+        };
+        if(relic!=null) {
+            String[] labels=relic.length==4?new String[]{"L","R","S+L","S+R"}:new String[]{"R","S+L","S+R"};
+            for(int i=0;i<relic.length;i++)skills.add(new Skill("sea_relic_"+relic[i],labels[i],tag.getLong("SeaRelic_"+relic[i])-now));
+            return skills;
+        }
         for(var badlands:BadlandsLegacy.values())if(badlands.id.equals(id)) {
             for(int i=0;i<badlands.skills.length;i++)skills.add(new Skill(badlands.icon(i),badlands.keyLabel(i),
                     badlands==BadlandsLegacy.BOW||badlands==BadlandsLegacy.CROSSBOW?VANILLA:tag.getLong(badlands.key(i))-now));
@@ -87,7 +103,10 @@ public final class WeaponHudCatalogOffline {
             return skills;
         }
 switch(id) {
-            case "steppe_veles_staff" -> skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
+            case "steppe_veles_staff" -> {
+                skills.add(new Skill("veles_staff_forest_guardian","R",VANILLA));
+                skills.add(new Skill("veles_staff_steppe_guardians","S+L",VANILLA));
+            }
 
             case "scorpion_double_sting" -> {
                 skills.add(new Skill("scorpion_double_strike","R",tag.getLong(org.slavicmyths.content.weapons.desert.DesertWeaponSpec.cooldownKey("scorpion_double_sting",1))-now));
