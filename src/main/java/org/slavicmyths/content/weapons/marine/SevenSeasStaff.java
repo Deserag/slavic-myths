@@ -46,7 +46,7 @@ public final class SevenSeasStaff extends Item implements WeaponInputHandler {
     private static long now(ServerPlayer p){return p.serverLevel().getGameTime();}
     private static boolean legal(ServerPlayer p,LivingEntity t){
         return t!=p&&t.isAlive()&&!(t instanceof Player)&&!t.isSpectator()
-            &&CombatTargeting.canControl(p,t)&&CombatTargeting.isEnemy(p,t,CombatTargeting.Context.CONTROL)&&p.hasLineOfSight(t);
+            &&CombatTargeting.canControl(p,t)&&CombatTargeting.isHostileTo(p,t)&&p.hasLineOfSight(t);
     }
     private static boolean resistant(LivingEntity e){return e.getType().is(CombatTargeting.BOSS)||CombatTargeting.controlResistant(e);}
     private static boolean auraActive(ServerPlayer p,long time){
