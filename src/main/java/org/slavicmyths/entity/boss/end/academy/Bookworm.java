@@ -55,6 +55,8 @@ public final class Bookworm extends PathfinderMob {
     void aim(BlockPos m,BlockPos e,net.minecraft.core.Direction d){entityData.set(MARK,m.immutable());entityData.set(ENTRY,e.immutable());entityData.set(DIRECTION,d.get3DDataValue());}
     public void addCharge(int n){if(n>0&&skill()!=BookwormSkill.FUSION)entityData.set(CHARGE,Math.min(100,charge()+n));}
     public boolean consumeCharge(){if(charge()<100)return false;entityData.set(CHARGE,0);return true;}
+    void fireBook(Vec3 at,Player p){combat.fire(at,p);}
+    boolean bookHit(Player p,float damage){return combat.hit(p,damage,4,true,true);}
     void infect(LivingEntity p){var old=p.getEffect(ModEffects.VOID_BLIGHT);int prev=old==null?-1:old.getAmplifier();if(VoidBlight.infect(p)){addCharge(8);var now=p.getEffect(ModEffects.VOID_BLIGHT);if(prev>=0&&now!=null&&now.getAmplifier()>prev)addCharge(4);}}
     boolean eligible(Player p){if(!p.isAlive()||p.isCreative()||p.isSpectator()||p.level()!=level())return false;Vec3 d=p.position().subtract(origin());return Math.abs(d.x)<=23&&Math.abs(d.z)<=29&&Math.abs(d.x)+Math.abs(d.z)<=47&&d.y>=-1&&d.y<=72;}
     boolean exposedAt(Vec3 p){if(!(level() instanceof ServerLevel w))return true;BlockPos at=BlockPos.containing(p);return w.hasChunkAt(at)&&!w.isOutsideBuildHeight(at)&&w.getBlockState(at).getCollisionShape(w,at).isEmpty();}
