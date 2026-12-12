@@ -58,6 +58,20 @@ public final class WeaponHudCatalogOffline {
     private static List<Skill> legacy(String id, CompoundTag tag, long now, WeaponHudCatalog.Flags flags,
             ToLongFunction<String> frost, ToLongFunction<String> night) {
         var skills = new ArrayList<Skill>();
+        String[] academy = switch(id) {
+            case "academy_dream_grimoire" -> new String[]{"dream_moon_bolt","dream_mirror","dream_lullaby","dream_nightmare"};
+            case "academy_reality_tome" -> new String[]{"reality_rune_bolt","reality_rune_ring","reality_elements","reality_rift"};
+            case "academy_mentor_bracers" -> new String[]{"mentor_fist","mentor_shock","mentor_counter","mentor_rage"};
+            case "academy_archive_quill" -> new String[]{"archive_quill","archive_books","archive_cage","archive_pages"};
+            case "academy_alchemist_gauntlet" -> new String[]{"alchemy_flask","alchemy_cloud","alchemy_acid","alchemy_mix"};
+            case "academy_arsenal_ring" -> new String[]{"ring_dagger_daggers","ring_dagger_dagger_combo","ring_dagger_backstab","ring_dagger_dagger_throw"};
+            default -> null;
+        };
+        if(academy!=null){
+            String[] labels={"L","R","S+L","S+R"};
+            for(int i=0;i<4;i++)skills.add(new Skill("academy/"+academy[i],labels[i],tag.getLong("AcademyReward_"+academy[i])-now));
+            return skills;
+        }
         int endSlots=switch(id){
             case "end_kladenets","end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"->3;
             case "end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"->4;

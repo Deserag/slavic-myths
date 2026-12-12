@@ -28,12 +28,16 @@ public final class WeaponInputNetwork {
                 context.enqueueWork(() -> {
                     if (!(context.player() instanceof ServerPlayer player)
                             || !player.isAlive() || player.isSpectator()) return;
+                    if(payload.action()==4){org.slavicmyths.content.weapons.academy.AcademyRewardState.switchMode(player);return;}
                     WeaponInputHandler.Action action =
                             WeaponInputHandler.Action.fromId(payload.action());
                     if (!validInputState(player, action)) return;
                     if (player.hasEffect(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.SILENCE)) return;
                     ItemStack held = player.getMainHandItem();
-                    if (held.isEmpty()) return;
+                    if (held.isEmpty()) {
+                        if(org.slavicmyths.content.weapons.academy.AcademyRewards.full(player)&&player.getOffhandItem().isEmpty()&&org.slavicmyths.rpg.PathData.ready(player,"weapon_input_request_"+action.id(),2))org.slavicmyths.content.weapons.academy.AcademyRewardCombat.cast(player,action);
+                        return;
+                    }
                     if (LegendaryExtraSkills.supports(held, action)) {
                         if (org.slavicmyths.rpg.PathData.ready(player, "weapon_input_request_"+action.id(), 2))
                             LegendaryExtraSkills.cast(player, held, action);

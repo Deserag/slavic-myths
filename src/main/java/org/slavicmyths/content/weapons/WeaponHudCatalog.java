@@ -65,6 +65,7 @@ public final class WeaponHudCatalog {
     private static Map<String, Entry> build() {
         var result = new LinkedHashMap<String, Entry>();
         for(var spec:org.slavicmyths.content.weapons.end.EndWeaponSpec.values())add(result,spec.id(),spec.hud());
+        for(var spec:org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.values())add(result,spec.id(),spec.initial.hud());
         for (var definition : BadlandsWeaponSpec.values()) {
             add(result, definition.id, BadlandsWeaponHud.slots(definition));
         }
