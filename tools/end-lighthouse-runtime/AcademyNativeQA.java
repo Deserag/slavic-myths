@@ -316,4 +316,20 @@ public final class AcademyNativeQA {
         check(org.slavicmyths.entity.boss.end.academy.DreamEaterContent.MIRROR.get().create(w)!=null,"destroyable mirror entity");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyVoidArchitectContracts(GameTestHelper t){
+        var b=org.slavicmyths.entity.boss.end.academy.VoidArchitectContent.TYPE.get().create(t.getLevel());
+        check(b!=null&&b.getMaxHealth()==5000F&&b.getHealth()==5000F,"architect health");
+        check(b.getBbWidth()==.6F&&b.getBbHeight()==1.8F&&b.phase()==1,"vanilla player dimensions");
+        var skills=org.slavicmyths.entity.boss.end.academy.VoidArchitectSkill.values();
+        check(java.util.Arrays.stream(skills).filter(s->s.attack()).count()==24,"24 attacks");
+        for(int i=0;i<6;i++){final int stance=i;check(java.util.Arrays.stream(skills).filter(s->s.stance==stance).count()==3,"three skills per stance");for(int r=0;r<5;r++)check(org.slavicmyths.entity.boss.end.academy.VoidArchitectSkill.nextStance(i,r)!=i,"no consecutive identical stance");}
+        check(org.slavicmyths.entity.boss.end.academy.VoidArchitectSkill.SWITCH.duration==40,"two second change");
+        b.addCharge(99);check(!b.consumeCharge(),"charge threshold");b.addCharge(5);check(b.consumeCharge()&&b.overload()==120,"major attack lock");
+        b.bind(new BlockPos(100,70,100));var tag=b.saveWithoutId(new net.minecraft.nbt.CompoundTag());tag.putInt("Stance",5);tag.putFloat("Health",1500);tag.putInt("MorCharge",44);
+        var reload=org.slavicmyths.entity.boss.end.academy.VoidArchitectContent.TYPE.get().create(t.getLevel());reload.load(tag);
+        check(reload.phase()==1&&reload.stance()==5&&reload.charge()==44&&reload.arena().equals(new BlockPos(100,70,100)),"stance persistence independent of health");
+        t.succeed();
+    }
 }

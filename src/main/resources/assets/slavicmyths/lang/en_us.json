@@ -9632,4 +9632,16 @@
   "subtitles.slavicmyths.academy_dream.whisper": "Dream whisper",
   "subtitles.slavicmyths.academy_dream.phase": "Dream resonance",
   "subtitles.slavicmyths.academy_dream.end": "Peaceful sleep"
+,
+  "entity.slavicmyths.academy_void_architect": "Void Architect",
+  "item.slavicmyths.academy_void_architect_spawn_egg": "Void Architect Spawn Egg",
+  "slavicmyths.academy.void_architect.charge": "Mor charge: %s/100",
+  "slavicmyths.academy.void_architect.overload": "Mor will: %s s",
+  "slavicmyths.academy.seal.void_architect": "Space seal activated. Academy seals: %s/6",
+  "slavicmyths.academy.void_architect.stance.0": "Twin daggers",
+  "slavicmyths.academy.void_architect.stance.1": "Longsword",
+  "slavicmyths.academy.void_architect.stance.2": "Hammer",
+  "slavicmyths.academy.void_architect.stance.3": "Axe",
+  "slavicmyths.academy.void_architect.stance.4": "Spear",
+  "slavicmyths.academy.void_architect.stance.5": "Staff and book"
 }

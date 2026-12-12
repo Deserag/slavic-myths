@@ -9648,4 +9648,16 @@
   "subtitles.slavicmyths.academy_dream.whisper": "Шёпот сна",
   "subtitles.slavicmyths.academy_dream.phase": "Резонанс сна",
   "subtitles.slavicmyths.academy_dream.end": "Тихий сон"
+,
+  "entity.slavicmyths.academy_void_architect": "Архитектор пустоты",
+  "item.slavicmyths.academy_void_architect_spawn_egg": "Яйцо призыва Архитектора пустоты",
+  "slavicmyths.academy.void_architect.charge": "Накопление мора: %s/100",
+  "slavicmyths.academy.void_architect.overload": "Воля мора: %s сек.",
+  "slavicmyths.academy.seal.void_architect": "Печать пространства активирована. Печати академии: %s/6",
+  "slavicmyths.academy.void_architect.stance.0": "Парные кинжалы",
+  "slavicmyths.academy.void_architect.stance.1": "Длинный меч",
+  "slavicmyths.academy.void_architect.stance.2": "Молот",
+  "slavicmyths.academy.void_architect.stance.3": "Топор",
+  "slavicmyths.academy.void_architect.stance.4": "Копьё",
+  "slavicmyths.academy.void_architect.stance.5": "Посох и книга"
 }

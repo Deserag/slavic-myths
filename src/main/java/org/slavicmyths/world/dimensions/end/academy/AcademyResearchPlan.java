@@ -93,6 +93,7 @@ public final class AcademyResearchPlan implements AcademyVoxelPlan {
         }
         if(y>=top)return null;
         if(guard(x,y,z))return FENCE;
+        if(kind==Kind.SPACE&&f==6&&a<=15&&q<=15&&l>=1&&l<=7)return null;
         if(q<=6){
             if(l==1&&x==-16&&q==5)return ARCANE_LAMP;
             if(l==1&&x==-10&&q==5)return BENCH_N;
