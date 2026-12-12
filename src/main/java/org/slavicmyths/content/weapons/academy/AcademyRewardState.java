@@ -90,7 +90,7 @@ public final class AcademyRewardState {
  }
  @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){if(e.getEntity() instanceof ServerPlayer p){if(p.getPersistentData().getBoolean("AcademyLanding")&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL)){e.setNewDamage(0);p.getPersistentData().remove("AcademyLanding");}else if(AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.DEVOURER&&!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))e.setNewDamage(e.getNewDamage()*.8F);}}
  @SubscribeEvent public static void immunity(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable e){if(e.getEntity() instanceof ServerPlayer p&&AcademyRewards.full(p)&&(e.getEffectInstance().is(ModEffects.VOID_BLIGHT)||e.getEffectInstance().is(ModEffects.MOROVA_PLAGUE)))e.setResult(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable.Result.DO_NOT_APPLY);}
- @SubscribeEvent public static void equipment(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent e){if(e.getEntity() instanceof ServerPlayer p&&!AcademyRewards.full(p)){flight(p,false);AcademyRewardSummons.clearCreator(p);}}
+ @SubscribeEvent public static void equipment(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent e){if(e.getEntity() instanceof ServerPlayer p&&!AcademyRewards.full(p)&&granted(p))flight(p,false);}
  @SubscribeEvent public static void death(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p){flight(p,false);p.getPersistentData().remove("AcademyLanding");AcademyRewardSummons.clearCreator(p);}}
  private AcademyRewardState(){}
 }

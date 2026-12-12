@@ -27,7 +27,7 @@ public final class AcademyRewards {
  static {
   for(var spec:AcademyWeaponSpec.values())WEAPONS.put(spec,ModItems.ITEMS.register(spec.id(),()->new Relic(spec)));
   for(var type:List.of(ArmorItem.Type.HELMET,ArmorItem.Type.CHESTPLATE,ArmorItem.Type.LEGGINGS,ArmorItem.Type.BOOTS))
-   ARMOR.put(type,ModItems.ITEMS.register("academy_primordial_"+type.getName(),()->new Piece(type)));
+   ARMOR.put(type,ModItems.ITEMS.register("academy_primordial_"+type.name().toLowerCase(Locale.ROOT),()->new Piece(type)));
  }
  public static void init(){}
  public static Item item(AcademyWeaponSpec spec){return WEAPONS.get(spec).get();}
