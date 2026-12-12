@@ -218,7 +218,7 @@ print("PASS: sixteen badlands accessories, six recipes and approved sprite asset
 
 # Marine audit only replaces the six existing inventory textures.
 marine_src=equipment_source_text(pathlib.Path("src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessories.java"), encoding="utf-8")
-marine_specs={"tide_ring":"ring","abyss_necklace":"necklace","storm_bracelet":"charm","tailwind_feather":"charm","tsar_pike_belt":"belt","zhelva_amulet":"charm"}
+marine_specs={"tide_ring":"ring","abyss_necklace":"necklace","storm_bracelet":"charm","tailwind_feather":"charm","tsar_pike_belt":"belt","zhelva_amulet":"charm","sea_lord_crown":"head"}
 marine_def=equipment_source_text(pathlib.Path("src/main/java/org/slavicmyths/content/accessories/marine/MarineAccessoryDefinition.java"), encoding="utf-8")
 marine_definitions={name:(item,slot) for name,item,slot in re.findall(r'^\s*(\w+)\("([^"]+)", "([^"]+)"\)',marine_def,re.M)}
 registered=set(re.findall(r'register\(MarineAccessoryDefinition\.(\w+)\.itemId\(\)\)',marine_src))
@@ -228,17 +228,18 @@ pixels=set()
 for item,slot in marine_specs.items():
     assert f'"{item}", "{slot}"' in marine_def,item
     assert catalog.count(item+"\taccessories\tmarine_accessories")==1,item
-    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/ocean/"+item,item
-    with Image.open(assets/f"textures/item/ocean/{item}.png") as sprite:
+    texture = item if item=="sea_lord_crown" else "ocean/"+item
+    assert read(assets/f"models/item/{item}.json")["textures"]["layer0"]=="slavicmyths:item/"+texture,item
+    with Image.open(assets/f"textures/item/{texture}.png") as sprite:
         assert sprite.size==(32,32),item
         sprite.verify()
-    with Image.open(assets/f"textures/item/ocean/{item}.png") as sprite:
+    with Image.open(assets/f"textures/item/{texture}.png") as sprite:
         sprite=sprite.convert("RGBA")
         assert sprite.getchannel("A").getextrema()==(0,255),item
         assert sprite.getchannel("A").getbbox(),item
         pixels.add(sprite.tobytes())
-assert len(pixels)==6
-print("PASS: six redesigned marine inventory icons and original model references.")
+assert len(pixels)==7
+print("PASS: seven marine inventory icons and model references.")
 
 # Three approved Nether boss rune inventory assets and installation definitions.
 rune_ids=("navya_roots","unpaid_debt","beast_hunger")

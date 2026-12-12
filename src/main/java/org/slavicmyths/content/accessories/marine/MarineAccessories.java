@@ -31,7 +31,7 @@ import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
-/** Six Curios-only rewards; inventory and hand alone never enable a passive effect. */
+/** Seven Curios-only rewards; inventory and hand alone never enable a passive effect. */
 @EventBusSubscriber(modid = "slavicmyths")
 public final class MarineAccessories {
     private static final Map<String, String> SLOTS = MarineAccessoryDefinition.SLOTS;

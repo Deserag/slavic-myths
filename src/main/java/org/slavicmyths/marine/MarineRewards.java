@@ -75,14 +75,9 @@ public final class MarineRewards {
         event.getDrops().add(new ItemEntity(
             boss.level(), boss.getX(), boss.getY() + 0.8, boss.getZ(),
             new ItemStack(material, count)));
-        var killer=event.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer direct
-            ?direct:boss.getKillCredit() instanceof net.minecraft.server.level.ServerPlayer credited?credited:null;
-        if(killer!=null&&!killer.isCreative()&&!killer.isSpectator()
-            &&!(killer instanceof net.neoforged.neoforge.common.util.FakePlayer)
-            &&boss.level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)){
-            var proof=new ItemEntity(boss.level(),boss.getX(),boss.getY()+0.8,boss.getZ(),new ItemStack(token));
-            proof.setDefaultPickUpDelay();event.getDrops().add(proof);
-        }
+        event.getDrops().add(new ItemEntity(
+            boss.level(), boss.getX(), boss.getY() + 0.8, boss.getZ(),
+            new ItemStack(token)));
     }
 
     private MarineRewards() {}
