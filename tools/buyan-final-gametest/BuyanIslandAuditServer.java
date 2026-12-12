@@ -115,9 +115,9 @@ public final class BuyanIslandAuditServer {
         var p=player;var all=tokens();p.teleportTo(prince.getX()+2,prince.getY(),prince.getZ());
         var interact=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,prince);NeoForge.EVENT_BUS.post(interact);
         need(interact.isCanceled(),"survival prince interaction routes to quest");
-        p.setShiftKeyDown(true);var trade=new PlayerInteractEvent.EntityInteract(p,InteractionHand.MAIN_HAND,prince);NeoForge.EVENT_BUS.post(trade);
-        need(!trade.isCanceled()&&!prince.getOffers().isEmpty(),"Shift interaction preserves native trading offers");
-        p.interactOn(prince,InteractionHand.MAIN_HAND);need(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu,"Shift interaction opens actual native merchant menu");p.closeContainer();p.setShiftKeyDown(false);
+        p.setShiftKeyDown(true);p.interactOn(prince,InteractionHand.MAIN_HAND);
+        need(!prince.getOffers().isEmpty(),"Shift interaction preserves native trading offers");
+        need(p.containerMenu instanceof net.minecraft.world.inventory.MerchantMenu&&p.isShiftKeyDown(),"Shift interaction opens actual native merchant menu and preserves sneak");p.closeContainer();p.setShiftKeyDown(false);
         inventory(p,all,-1,2);p.teleportTo(prince.getX()+20,prince.getY(),prince.getZ());
         need(BuyanGateTemple.submitOrders(p.createCommandSourceStack())==0,"hand-in far from genuine prince refused");
         var nether=p.server.getLevel(net.minecraft.world.level.Level.NETHER);p.teleportTo(nether,prince.getX(),80,prince.getZ(),java.util.Set.of(),0,0);
