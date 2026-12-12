@@ -141,7 +141,10 @@ public final class BuyanVisualAuditClient {
         };
     }
     private static void action(Minecraft mc,Action action){
+        mc.options.keyShift.setDown(action.shifted());
+        mc.player.input.shiftKeyDown=action.shifted();
         mc.player.setShiftKeyDown(action.shifted());
+        if(mc.player.isShiftKeyDown()!=action.shifted())throw new AssertionError("Fixture client shift state mismatch");
         mc.player.connection.send(new ServerboundPlayerCommandPacket(mc.player,action.shifted()?ServerboundPlayerCommandPacket.Action.PRESS_SHIFT_KEY:ServerboundPlayerCommandPacket.Action.RELEASE_SHIFT_KEY));
         boolean left=action==Action.LEFT_CLICK||action==Action.SHIFT_LEFT_CLICK;
         var event=new net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered(left?0:1,left?mc.options.keyAttack:mc.options.keyUse,InteractionHand.MAIN_HAND);

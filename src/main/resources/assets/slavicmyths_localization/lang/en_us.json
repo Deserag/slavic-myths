@@ -495,5 +495,12 @@
   "znakharstvo.slavicmyths.coating.tooltip": "%s: %s hits, %s sec.",
   "znakharstvo.slavicmyths.staff.charges": "Charges: %s/%s",
   "znakharstvo.slavicmyths.staff.use": "RMB: use. Charge in the other hand: refill.",
-  "buyan.city.site_occupied": "An existing structure occupies the future Buyan city. Choose another site."
+  "buyan.city.site_occupied": "An existing structure occupies the future Buyan city. Choose another site.",
+  "subtitles.slavicmyths.tryaseya_hurt": "Tryaseya hurts",
+  "subtitles.slavicmyths.tryaseya_impact": "Tryaseya strikes",
+  "subtitles.slavicmyths.tryaseya_enrage": "Tryaseya enrages",
+  "subtitles.slavicmyths.tryaseya_death": "Tryaseya dies",
+  "subtitles.slavicmyths.tryaseya_ambient": "Tryaseya makes a sound",
+  "subtitles.slavicmyths.tryaseya_cast": "Tryaseya casts a spell",
+  "subtitles.block.glass.break": "Glass breaks"
 }
