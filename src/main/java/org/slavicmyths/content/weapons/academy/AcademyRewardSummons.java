@@ -27,7 +27,7 @@ public final class AcademyRewardSummons {
  public static void clearCreator(ServerPlayer p){for(var m:p.serverLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(64),x->owned(x)&&x.getPersistentData().getUUID(OWNER).equals(p.getUUID())&&x.getPersistentData().getString("AcademySummonMode").equals("CREATOR")))m.discard();}
  @SubscribeEvent public static void tick(EntityTickEvent.Post e){
   if(!(e.getEntity() instanceof Mob m)||!owned(m)||!(m.level() instanceof ServerLevel w))return;
-  var d=m.getPersistentData();var p=w.getServer().getPlayerList().getPlayer(d.getUUID(OWNER));String mode=d.getString("AcademySummonMode");
+  var d=m.getPersistentData();var p=w.getServer().getPlayerList().getPlayer(d.getUUID(OWNER));String mode=d.getString("AcademySummonMode");if(!mode.equals("DREAM")&&!mode.equals("ARCHIVE")&&!mode.equals("CREATOR")){m.discard();return;}
   if(p==null||!p.isAlive()||p.isSpectator()||p.level()!=w||w.getGameTime()>=d.getLong("AcademySummonEnd")||m.distanceToSqr(p)>4096||mode.equals("CREATOR")&&(!AcademyRewards.full(p)||AcademyRewardState.armor(p)!=AcademyRewardMode.CREATOR)){m.discard();return;}
   boolean fly=d.getBoolean("AcademySummonFly");m.setNoAi(true);m.setNoGravity(fly);m.setRemainingFireTicks(0);
   LivingEntity t=p.getLastHurtMob();if(t==null||!AcademyRewardCombat.enemy(p,t)||m.distanceToSqr(t)>576)t=w.getEntitiesOfClass(LivingEntity.class,m.getBoundingBox().inflate(18),x->AcademyRewardCombat.enemy(p,x)&&CombatTargeting.isHostileTo(p,x)).stream().min(java.util.Comparator.comparingDouble(m::distanceToSqr)).orElse(null);
@@ -35,7 +35,7 @@ public final class AcademyRewardSummons {
   if(dist>(fly?5:2)){Vec3 step=delta.normalize().scale(.24);if(!fly)step=step.multiply(1,0,1);m.move(MoverType.SELF,step);m.setYRot((float)Math.toDegrees(Math.atan2(-step.x,step.z)));}else m.setDeltaMovement(Vec3.ZERO);
   if(t!=null&&dist<(fly?12:3)&&m.hasLineOfSight(t)&&w.getGameTime()>=d.getLong("AcademySummonAttack")){
    d.putLong("AcademySummonAttack",w.getGameTime()+30);m.swing(net.minecraft.world.InteractionHand.MAIN_HAND);AcademyRewardCombat.line(p,m.getBoundingBox().getCenter(),t.getBoundingBox().getCenter());
-   if(AcademyRewardCombat.hit(p,t,mode.equals("ARCHIVE")?10:12)&&mode.equals("DREAM"))Drowsiness.accumulate(t);
+   if(AcademyRewardCombat.hit(p,t,mode.equals("ARCHIVE")?10:12,AcademyRewardMode.valueOf(mode))&&mode.equals("DREAM"))Drowsiness.accumulate(t);
   }
  }
  @SubscribeEvent public static void drops(LivingDropsEvent e){if(owned(e.getEntity()))e.getDrops().clear();}

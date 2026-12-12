@@ -36,6 +36,11 @@ public enum AcademyRewardMode {
     public String itemId(){return itemId;}
     public List<Skill> skills(){return skills;}
     public Skill skill(int slot){return skills.get(slot);}
+    public List<org.slavicmyths.content.weapons.WeaponHudSlot> hud(){
+        var out=new java.util.ArrayList<org.slavicmyths.content.weapons.WeaponHudSlot>(4);String[] labels={"L","R","S+L","S+R"};
+        for(int i=0;i<4;i++){var skill=skill(i);out.add(org.slavicmyths.content.weapons.WeaponHudSlot.slot("academy/"+skill.icon(),labels[i],org.slavicmyths.content.weapons.WeaponHudSlot.Kind.KEY,skill.key()));}
+        return List.copyOf(out);
+    }
     public static AcademyRewardMode initial(String id){
         return Arrays.stream(values()).filter(m->m.itemId.equals(id)).findFirst().orElse(null);
     }

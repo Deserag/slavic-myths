@@ -56,14 +56,26 @@ public final class AcademyRewardState {
   var old=a.getModifier(id);if(old!=null&&old.amount()==value)return;
   a.removeModifier(id);if(value!=0)a.addTransientModifier(new AttributeModifier(id,value,AttributeModifier.Operation.ADD_VALUE));
  }
+ public static boolean creatorFlight(ServerPlayer p){return p.isAlive()&&!p.isSpectator()&&AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.CREATOR;}
+ public static boolean granted(ServerPlayer p){return p.getPersistentData().getBoolean("AcademyFlightGranted");}
+ private static boolean otherFlight(ServerPlayer p){return org.slavicmyths.content.armor.sisters.SistersArmorEvents.runeFlight(p)||org.slavicmyths.content.armor.sisters.SistersArmor.full(p)||org.slavicmyths.content.armor.regional.EarthWorldArmorEvents.active(p);}
  private static void flight(ServerPlayer p,boolean allowed){
-  var d=p.getPersistentData();var a=p.getAbilities();if(p.isCreative()||p.isSpectator()){d.remove("AcademyFlightGranted");return;}
-  if(allowed&&!a.mayfly){d.putBoolean("AcademyFlightGranted",true);a.mayfly=true;p.onUpdateAbilities();}
-  if(!allowed&&d.getBoolean("AcademyFlightGranted")){d.remove("AcademyFlightGranted");a.mayfly=false;a.flying=false;p.fallDistance=0;p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING,200,0,false,false));p.onUpdateAbilities();}
+  var d=p.getPersistentData();var a=p.getAbilities();
+  if(p.isCreative()||p.isSpectator()){d.remove("AcademyFlightGranted");d.remove("AcademyLanding");return;}
+  if(allowed){d.remove("AcademyLanding");if(!a.mayfly||otherFlight(p)){d.putBoolean("AcademyFlightGranted",true);if(!a.mayfly){a.mayfly=true;p.onUpdateAbilities();}}return;}
+  if(d.getBoolean("AcademyFlightGranted")){
+   d.remove("AcademyFlightGranted");a.mayfly=otherFlight(p);
+   if(!a.mayfly){if(a.flying||!p.onGround())d.putBoolean("AcademyLanding",true);a.flying=false;p.fallDistance=0;}
+   p.onUpdateAbilities();
+  }
+  if(d.getBoolean("AcademyLanding")){
+   if(p.onGround()||!p.isAlive()||a.flying||p.isInWaterOrBubble()||p.isFallFlying())d.remove("AcademyLanding");
+   else p.fallDistance=0;
+  }
  }
  @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
   if(!(e.getEntity() instanceof ServerPlayer p))return;
-  boolean full=p.isAlive()&&AcademyRewards.full(p),dev=full&&armor(p)==AcademyRewardMode.DEVOURER;
+  boolean full=p.isAlive()&&!p.isSpectator()&&AcademyRewards.full(p),dev=full&&armor(p)==AcademyRewardMode.DEVOURER;
   attribute(p,Attributes.MAX_HEALTH,"health",full?(dev?40:20):0);
   attribute(p,Attributes.ARMOR,"armor",dev?8:0);
   attribute(p,Attributes.ARMOR_TOUGHNESS,"toughness",dev?6:0);
@@ -76,6 +88,9 @@ public final class AcademyRewardState {
    if(full)for(var slot:SLOTS)sync(p,p.getItemBySlot(slot),armor(p));
   }
  }
- @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){if(e.getEntity() instanceof ServerPlayer p&&AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.DEVOURER&&!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))e.setNewDamage(e.getNewDamage()*.8F);}
+ @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){if(e.getEntity() instanceof ServerPlayer p){if(p.getPersistentData().getBoolean("AcademyLanding")&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL)){e.setNewDamage(0);p.getPersistentData().remove("AcademyLanding");}else if(AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.DEVOURER&&!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))e.setNewDamage(e.getNewDamage()*.8F);}}
+ @SubscribeEvent public static void immunity(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable e){if(e.getEntity() instanceof ServerPlayer p&&AcademyRewards.full(p)&&(e.getEffectInstance().is(ModEffects.VOID_BLIGHT)||e.getEffectInstance().is(ModEffects.MOROVA_PLAGUE)))e.setResult(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable.Result.DO_NOT_APPLY);}
+ @SubscribeEvent public static void equipment(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent e){if(e.getEntity() instanceof ServerPlayer p&&!AcademyRewards.full(p)){flight(p,false);AcademyRewardSummons.clearCreator(p);}}
+ @SubscribeEvent public static void death(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p){flight(p,false);p.getPersistentData().remove("AcademyLanding");AcademyRewardSummons.clearCreator(p);}}
  private AcademyRewardState(){}
 }

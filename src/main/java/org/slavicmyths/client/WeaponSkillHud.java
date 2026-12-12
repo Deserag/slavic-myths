@@ -155,8 +155,8 @@ public final class WeaponSkillHud {
         var academy=org.slavicmyths.content.weapons.academy.AcademyRewards.active(mc.player);
         if(academy!=null){
             if(stack.isEmpty())stack=mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
-            var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();long clock=mc.level.getGameTime();var g=event.getGuiGraphics();int x=6,y=g.guiHeight()-44;String[] keys={"L","R","S+L","S+R"};
-            for(int i=0;i<4;i++){var skill=academy.skill(i);drawSlot(g,mc,new Skill("academy/"+skill.icon(),keys[i],data.getLong(skill.key())-clock),stack,x,y,0);x+=22;}
+            var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();long clock=mc.level.getGameTime();var g=event.getGuiGraphics();int x=6,y=g.guiHeight()-44;
+            for(var skill:academy.hud()){drawSlot(g,mc,new Skill(skill.icon(),skill.label(),skill.cooldown().remaining(data::getLong,clock,FrostClient::skillRemaining,NightClient::skillRemaining)),stack,x,y,0);x+=22;}
             if(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)||org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/armor_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)?"AcademyArmorSwitch":"AcademyRingSwitch")-clock),stack,x,y,0);
             return;
         }

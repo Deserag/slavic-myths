@@ -49,11 +49,11 @@ public final class AcademyRewards {
  public static final class Relic extends Item implements WeaponInputHandler {
   final AcademyWeaponSpec spec;
   Relic(AcademyWeaponSpec s){super(new Properties().durability(s.durability).rarity(Rarity.EPIC).attributes(MaceItem.attributes(s.damage,1.3F)));spec=s;}
-  @Override public Component getName(ItemStack stack){return Component.translatable(getDescriptionId()).withStyle(ChatFormatting.GOLD);}
+  @Override public Component getName(ItemStack stack){return Component.translatable(getDescriptionId()).withStyle(style->style.withColor(net.minecraft.network.chat.TextColor.fromRgb(0xAA55FF)));}
   @Override public boolean intercepts(Action action){return true;}
   @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action action){AcademyRewardCombat.cast(p,action);}
   @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
-   for(var a:Action.values())lines.add(Component.literal(a.spec().tooltipLabel+" — ").append(Component.translatable("skill.slavicmyths.academy."+mode(s,spec.initial).skill(a.ordinal()).icon())).withStyle(ChatFormatting.AQUA));
+   tooltipSkills(lines,mode(s,spec.initial));if(spec==AcademyWeaponSpec.RING)lines.add(Component.translatable("item.slavicmyths.academy_arsenal_ring.switch").withStyle(ChatFormatting.GRAY));
   }
  }
  public static final class Piece extends ArmorItem {
@@ -63,7 +63,8 @@ public final class AcademyRewards {
    var form=mode(stack,AcademyRewardMode.CREATOR);
    return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/armor/academy/"+(form==AcademyRewardMode.DEVOURER?"devourer":"creator")+"_layer_"+(inner?"2":"1")+".png");
   }
-  @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){lines.add(Component.translatable("item.slavicmyths.academy_primordial.set").withStyle(ChatFormatting.AQUA));}
+  @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){lines.add(Component.translatable("item.slavicmyths.academy_primordial.set").withStyle(ChatFormatting.AQUA));if(getType()==Type.CHESTPLATE)tooltipSkills(lines,mode(s,AcademyRewardMode.CREATOR));}
  }
+ private static void tooltipSkills(List<Component> lines,AcademyRewardMode mode){for(var a:WeaponInputHandler.Action.values()){var skill=mode.skill(a.ordinal());String key="skill.slavicmyths.academy."+skill.icon();lines.add(Component.literal(a.spec().tooltipLabel+" — ").append(Component.translatable(key)).append(": ").append(Component.translatable(key+".desc")).withStyle(ChatFormatting.AQUA));lines.add(Component.translatable("tooltip.slavicmyths.academy.cooldown",skill.cooldownTicks()/20F).withStyle(ChatFormatting.GRAY));}}
  private AcademyRewards(){}
 }

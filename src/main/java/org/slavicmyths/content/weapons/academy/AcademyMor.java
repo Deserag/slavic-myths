@@ -21,11 +21,11 @@ public final class AcademyMor {
  public static boolean infect(ServerPlayer p,LivingEntity t){
   if(t.level().isClientSide||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.AREA)||AcademyMorFaction.member(t))return false;
   long now=t.level().getGameTime();var d=t.getPersistentData();if(d.getLong("AcademyMorNext")>now)return false;
-  int tier=tier(p);var old=t.getEffect(ModEffects.VOID_BLIGHT);int amp=old==null?0:Math.min(4,old.getAmplifier()+1);
+  int tier=tier(p);var old=t.getEffect(ModEffects.VOID_BLIGHT);if(old!=null&&old.isInfiniteDuration())return false;int amp=old==null?0:Math.min(4,old.getAmplifier()+1);
   if(tier>0&&p.getRandom().nextFloat()<tier*.10F)amp=Math.min(4,amp+1);
   int duration=400+(int)Math.round(200*tier/3.0);if(old!=null)duration=Math.max(duration,old.getDuration());
   if(!t.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,duration,amp),p))return false;
-  t.removeEffect(ModEffects.MOROVA_PLAGUE);d.putLong("AcademyMorNext",now+20);d.putInt("AcademyMorTier",tier);d.putUUID("AcademyMorOwner",p.getUUID());return true;
+  t.removeEffect(ModEffects.MOROVA_PLAGUE);d.putLong("AcademyMorNext",now+20);d.putInt("AcademyMorTier",Math.max(tier,old==null?0:d.getInt("AcademyMorTier")));d.putUUID("AcademyMorOwner",p.getUUID());return true;
  }
  public static float pulseMultiplier(LivingEntity target){return 1F+Math.clamp(target.getPersistentData().getInt("AcademyMorTier"),0,3)/6F;}
  public static float damageMultiplier(ServerPlayer p,LivingEntity target){return target.hasEffect(ModEffects.VOID_BLIGHT)?1F+tier(p)*.05F:1F;}
