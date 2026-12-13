@@ -123,15 +123,15 @@ public final class NavyaMesh {
                 // A branching ancient tree, not a rectangular humanoid trunk.
                 m.box("root","body",0,-25,0,-10,-25,-8,20,42,16,"bark");
                 m.box("body","trunk_base",0,19,1,-15,-8,-12,30,24,24,"bark");
-                m.box("body","burl_left",-12,-4,1,-7,-13,-9,12,27,18,"bark");
+                m.box("body","burl_left",-12,-4,1,(-7)+0.043F,(-13)+0.086F,(-9)+0.129F,12,27,18,"bark");
                 m.box("body","burl_right",12,4,3,-3,-12,-8,9,25,16,"bark");
                 m.box("body","held_trunk",0,-16,-28,-36,-5,-5,72,10,10,"bark");
                 m.box("body","buttress_left",-12,8,0,-5,-16,-9,7,32,18,"bark");
                 m.box("body","buttress_right",12,8,1,-2,-13,-8,7,30,16,"bark");
                 // The same complete skull subtree is used by the placed trophy.
                 m.box("body","face",0,-3,-12,-9,-11,-2,18,22,14,"dark");
-                m.box("face","occiput",0,-3,10,-8,-8,-2,16,18,7,"bark");
-                m.box("face","brow",0,-9,-3,-10,-2,-2,20,4,4,"bone_dark");
+                m.box("face","occiput",0,-3,10,(-8)+0.035F,(-8)+0.07F,(-2)+0.105F,16,18,7,"bark");
+                m.box("face","brow",0,-9,-3,(-10)+0.043F,(-2)+0.086F,(-2)+0.129F,20,4,4,"bone_dark");
                 m.box("face","nose_root",0,-3,-4,-2,-3,-2,4,9,4,"bark");
                 m.box("face","jaw",0,7,-1,-8,0,-5,16,5,11,"bone_dark");
                 m.box("jaw","chin_root",0,4,1,-3,0,-3,6,7,6,"root");
@@ -141,24 +141,24 @@ public final class NavyaMesh {
                     m.box("face","twig_"+s,side*8,-8,3,side>0?0:-9,-3,-2,9,5,5,"bark");
                     m.box("twig_"+s,"twig_fork_"+s,side*7,-3,0,-1,-9,-1,3,11,3,"root");
                     m.box("face","eye_"+s,side*5,-4,-4.5F,-2,0,-1,4,2,2,"violet");
-                    m.box("body","arm_"+s,side*17,-23,1,-5,0,-5,10,25+(side<0?5:0),10,"bark");
-                    m.box("arm_"+s,"shoulder_plate_"+s,side*2,0,-3,-5,-3,-2,10,8,4,"bone_dark");
+                    m.box("body","arm_"+s,side*17,-23,1,(-5)+side*0.039F,(0)+0.078F,(-5)+0.117F,10,25+(side<0?5:0),10,"bark");
+                    m.box("arm_"+s,"shoulder_plate_"+s,side*2,0,-3,(-5)+side*0.043F,(-3)+0.086F,(-2)+0.129F,10,8,4,"bone_dark");
                     m.box("arm_"+s,"forearm_"+s,side*2,23,0,-4,0,-4,8,26,8,"root");
-                    for(int i=0;i<3;i++)m.box("forearm_"+s,"finger_"+s+i,(i-1)*4,23,-2,-1,0,-2,2,10-i,4,"root");
+                    for(int i=0;i<3;i++)m.box("forearm_"+s,"finger_"+s+i,(i-1)*4,23,-2,(-1)+side*0.035F,(0)+0.07F,(-2)+0.105F,2,10-i,4,"root");
                     for(int back=0;back<2;back++) {
                         String leg="leg_"+s+back;
-                        m.box("body",leg,side*10,27,back==0?-6:7,-4,0,-5,8,20,10,"root");
-                        m.box(leg,"ground_root_"+s+back,side*2,17,-1,side<0?-13:0,0,-4,13,4,9,"bark");
+                        m.box("body",leg,side*10,27,back==0?-6:7,(-4)+side*0.043F+back*0.061F,(0)+0.086F+back*0.093F,(-5)+0.129F+back*0.141F,8,20,10,"root");
+                        m.box(leg,"ground_root_"+s+back,side*2,17,-1,(side<0?-13:0)+side*0.035F+back*0.061F,(0)+0.07F+back*0.093F,(-4)+0.105F+back*0.141F,13,4,9,"bark");
                     }
                     m.box("body","crown_"+s,side*7,-22,1,-4,-25,-4,8,28,8,"bark");
                     m.box("crown_"+s,"fork_"+s,side*3,-17,0,side>0?0:-14,-3,-3,14,5,6,"bark");
-                    m.box("fork_"+s,"antler_"+s,side*10,-3,1,-2,-13,-2,4,14+(side<0?5:0),4,"root");
+                    m.box("fork_"+s,"antler_"+s,side*10,-3,1,(-2)+side*0.031F,(-13)+0.062F,(-2)+0.093F,4,14+(side<0?5:0),4,"root");
                     m.box("body","core_frame_"+s,side*5,14,-10,-2,-9,-2,4,16,4,"bone_dark");
                 }
                 m.box("body","core",0,13,-11,-2,-7,-1,4,14,2,"ember");
                 m.box("core","vein_left",-2,-2,0,-6,-1,-.5F,6,2,1,"red");
-                m.box("core","vein_right",2,3,0,0,-1,-.5F,5,2,1,"violet");
-                m.box("body","back_ridge",0,-8,8,-4,-17,-1,8,30,5,"bark");
+                m.box("core","vein_right",2,3,0,(0)+0.027F,(-1)+0.054F,(-.5F)+0.081F,5,2,1,"violet");
+                m.box("body","back_ridge",0,-8,8,(-4)+0.027F,(-17)+0.054F,(-1)+0.081F,8,30,5,"bark");
             }
         }
         var rig=m.bake();
