@@ -146,6 +146,10 @@ def main():
         for path in RES.rglob('*'):
             if not path.is_file():continue
             rel=path.relative_to(RES).as_posix(); output=PROCESSED/rel
+            if rel=='assets/slavicmyths/models/item/winter_mesh/README.txt':
+                # processResources excludes this authoring note from the distribution.
+                assert not output.exists() and rel not in names,('authoring note leaked into production',rel)
+                continue
             assert output.is_file(),('authored source missing from processed output',rel)
             reason=verify_transformed_source(rel,path,output,generated)
             if reason:transformed[rel]=reason
