@@ -68,6 +68,7 @@ public final class NavyaMesh {
                 for(int i=0;i<5;i++)m.box("body","rag_"+i,(i-2)*2,11,i%2==0?-2:1,-1,0,-.5F,2,6+i%3,1,"cloth");
             }
             case ROOTLING -> {
+                // Sub-pixel offsets separate coincident bark/limb faces without changing UV sizes or joint pivots.
                 m.box("root","body",0,2,0,-4.5F,-10,-3.5F,9,18,7,"bark");
                 m.box("body","face",0,-4,-3.5F,-3,-3,-.8F,6,8,1,"dark");
                 m.box("face","brow",0,-3,-.8F,-3.5F,-.5F,-.5F,7,1,1,"bark");
@@ -77,15 +78,15 @@ public final class NavyaMesh {
                     m.box("face","eye_"+n,side*1.5F,-1,-1,-.5F,0,-.3F,1,1,1,"red");
                     m.box("body","arm_"+n,side*5,-7,0,-1.5F,0,-1.5F,3,12,3,"bark");
                     m.box("arm_"+n,"elbow_"+n,0,10,-1,-2,0,-1,4,4,3,"root");
-                    m.box("arm_"+n,"forearm_"+n,0,11,0,-1.5F,0,-1.5F,3,10,3,"root");
-                    for(int i=0;i<3;i++)m.box("forearm_"+n,"finger_"+n+i,(i-1)*1.5F,9,-1,-.5F,0,-.5F,1,5+i%2,1,"root");
-                    m.box("body","leg_"+n,side*2.5F,7,0,-1.5F,0,-1.5F,3,7,3,"root");
-                    m.box("leg_"+n,"knee_"+n,0,7,0,-1.5F,0,-1.5F,3,6,3,"root");
+                    m.box("arm_"+n,"forearm_"+n,0,11,0,-1.471F,.058F,-1.413F,3,10,3,"root");
+                    for(int i=0;i<3;i++)m.box("forearm_"+n,"finger_"+n+i,(i-1)*1.5F,9,-1,-.442F,.116F,-.326F,1,5+i%2,1,"root");
+                    m.box("body","leg_"+n,side*2.5F,7,0,-1.468F,.064F,-1.404F,3,7,3,"root");
+                    m.box("leg_"+n,"knee_"+n,0,7,0,-1.465F,.070F,-1.395F,3,6,3,"root");
                     m.box("knee_"+n,"foot_"+n,0,5,-1,-2,0,-3,4,2,5,"root");
-                    m.box("body","bark_ridge_"+n,side*3.5F,-8,-2,-1,-1,-1,2,15,2,"bark");
+                    m.box("body","bark_ridge_"+n,side*3.5F,-8,-2,-.977F,-.954F,-.931F,2,15,2,"bark");
                 }
                 m.box("body","shoulder_branch",-4,-8,0,-1,-5,-1,2,8,2,"bark");
-                m.box("shoulder_branch","fork",0,-3,0,0,-1,-1,6,2,2,"root");
+                m.box("shoulder_branch","fork",0,-3,0,.035F,-.930F,-.895F,6,2,2,"root");
                 m.box("body","back_root",0,0,3,-2,-6,-1,4,13,2,"root");
             }
             case CRAWLER -> {
