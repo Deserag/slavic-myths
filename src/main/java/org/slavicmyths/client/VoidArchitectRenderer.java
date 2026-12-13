@@ -79,9 +79,12 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
                 box(p,v,0,0,.02F,.16F,.28F,.12F,BLACK,light);
                 box(p,v,0,-.03F,-.055F,.042F,.15F,.02F,MOR,light);
                 p.popPose();
-                if(e.skill()==VoidArchitectSkill.SWITCH){float k=i==e.stance()?q:i==e.previousStance()?1-q:0;if(k>0){x=Mth.lerp(k,x,-.38F);y=Mth.lerp(k,y,.72F);z=Mth.lerp(k,z,-.18F);}}
-                else if(i==e.stance())continue;
-                p.pushPose();p.translate(x,y,z);p.mulPose(Axis.ZP.rotationDegrees(side*(24+slot*9)));p.scale(.68F,.68F,.68F);if(i==0||i==5){if(!flying(e,i,false)){p.pushPose();p.translate(-.14,0,0);weapon(p,v,i,false,light);p.popPose();}if(!flying(e,i,true)){p.pushPose();p.translate(.14,0,0);weapon(p,v,i,true,light);p.popPose();}}else if(!flying(e,i,false))weapon(p,v,i,false,light);p.popPose();
+                boolean switching=e.skill()==VoidArchitectSkill.SWITCH;
+                if(!switching&&i==e.stance())continue;
+                float mix=switching?(i==e.stance()?q:i==e.previousStance()?1-q:0):0;
+                mix=mix*mix*(3-2*mix);
+                renderDockedWeapon(p,v,e,i,false,x,y,z,side*(24+slot*9),mix,light);
+                if(i==0||i==5)renderDockedWeapon(p,v,e,i,true,x,y,z,side*(24+slot*9),mix,light);
             }
             if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
             for(int side:new int[]{-1,1})renderWing(p,v,light,side,t,e.skill()==VoidArchitectSkill.WINGS);
@@ -91,6 +94,28 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             p.popPose();
         }
 
+        private void renderDockedWeapon(PoseStack pose,VertexConsumer out,VoidArchitect e,int type,boolean left,float x,float y,float z,float dockAngle,float mix,int light){
+            if(flying(e,type,left))return;
+            var dockRotation=new org.joml.Quaternionf().rotationZ(dockAngle*Mth.DEG_TO_RAD);
+            var position=new org.joml.Vector3f(x,y,z);
+            if(type==0||type==5)position.add(dockRotation.transform(new org.joml.Vector3f((left?.14F:-.14F)*.68F,0,0)));
+            if(mix>0){
+                // Derive the target from the same animated hand transform used for held weapons.
+                var handPose=new PoseStack();
+                var arm=left?getParentModel().leftArm:getParentModel().rightArm;
+                arm.translateAndRotate(handPose);
+                handPose.translate(0,.65,-.10);
+                handPose.mulPose(Axis.XP.rotationDegrees(-85));
+                var hand=handPose.last().pose();
+                position.lerp(hand.getTranslation(new org.joml.Vector3f()),mix);
+                dockRotation.slerp(new org.joml.Quaternionf().setFromUnnormalized(hand),mix);
+            }
+            float size=Mth.lerp(mix,.68F,1F);
+            pose.pushPose();pose.translate(position.x,position.y,position.z);
+            pose.mulPose(dockRotation);pose.scale(size,size,size);
+            weapon(pose,out,type,left,light);pose.popPose();
+        }
+
         private void renderSeal(PoseStack pose,VertexConsumer out,int light,float age){
             pose.pushPose();
             pose.translate(0,-.52F,1.45F);
@@ -98,11 +123,11 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             int segments=28;
             for(int i=0;i<segments;i++){
                 float a=i*Mth.TWO_PI/segments,b=((i+1)%segments)*Mth.TWO_PI/segments;
-                sealFace(pose,out,light,GOLD,a,b,1.19F,1.08F,-.06F,-.06F,0,0,-1);
-                sealFace(pose,out,light,EDGE,b,a,1.19F,1.08F,.06F,.06F,0,0,1);
+                sealFace(pose,out,light,GOLD,b,a,1.19F,1.08F,-.06F,-.06F,0,0,-1);
+                sealFace(pose,out,light,EDGE,a,b,1.19F,1.08F,.06F,.06F,0,0,1);
                 float mid=(i+.5F)*Mth.TWO_PI/segments;
-                sealFace(pose,out,light,BLACK,b,a,1.19F,1.19F,-.06F,.06F,Mth.cos(mid),Mth.sin(mid),0);
-                sealFace(pose,out,light,MOR,a,b,1.08F,1.08F,-.06F,.06F,-Mth.cos(mid),-Mth.sin(mid),0);
+                sealFace(pose,out,light,BLACK,a,b,1.19F,1.19F,-.06F,.06F,Mth.cos(mid),Mth.sin(mid),0);
+                sealFace(pose,out,light,MOR,b,a,1.08F,1.08F,-.06F,.06F,-Mth.cos(mid),-Mth.sin(mid),0);
                 if(i%7==0){
                     pose.pushPose();
                     pose.translate(Mth.cos(a)*1.135F,Mth.sin(a)*1.135F,0);
