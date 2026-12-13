@@ -11,13 +11,18 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Mob;
 import org.slavicmyths.client.MobMotion;
+import org.slavicmyths.entity.boss.nether.cinder.CinderMob;
+import org.slavicmyths.entity.boss.nether.cinder.rules.CinderActionRules;
+import org.slavicmyths.entity.boss.nether.islands.IslandsMob;
+import org.slavicmyths.burningislands.MagmaCombat;
+import org.slavicmyths.entity.boss.nether.ritual.NetherRetainer;
 import org.slavicmyths.entity.boss.nether.navya.NavyaMob;
 import org.slavicmyths.losthalls.HallsMob;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Four independent rigs share the same allocation-free pose math and immutable mesh arrays.
+/** Independent rigs share the same allocation-free pose math and immutable mesh arrays.
  * Mesh vertices use 16 pixels/block, Y up, Z forward. Each repeated node references one mesh.
  * This is not hardware instancing: every visible node still submits its own vertices. */
 public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
@@ -25,11 +30,15 @@ public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
         EKHOVIK("ekhovik",548,.72F),
         GRIBOSHMYG("griboshmyg",308,.36F),
         NAVKA("navka",488,.35F),
-        CRAWLER("bone_crawler",592,.65F);
+        CRAWLER("bone_crawler",592,.65F),
+        GULOKRYL("gulokryl",236,.24F),
+        SALAMANDER("heat_salamander",336,.55F),
+        PEKELNIK("pekelnik",528,.55F),
+        RETAINER("nether_retainer",336,.35F);
         final String id; final int triangles; final float shadow;
         Species(String id,int triangles,float shadow){this.id=id;this.triangles=triangles;this.shadow=shadow;}
     }
-    private enum Role { NONE,ROOT,HEAD,NECK,JAW,LEG,KNEE,FOOT,CREST,RESONATOR,CAP,FUNGUS,SKIRT,HAIR,RAG,ARM,FOREARM,HAND,CHARGE,TAIL }
+    private enum Role { NONE,ROOT,HEAD,NECK,JAW,LEG,KNEE,FOOT,CREST,RESONATOR,CAP,FUNGUS,SKIRT,HAIR,RAG,ARM,FOREARM,HAND,CHARGE,TAIL,WING,WINGTIP,EAR }
     private record Node(float[] mesh, float x,float y,float z,float rx,float ry,float rz,
                         float sx,float sy,float sz, Role role,int side,int index,int[] children){}
     private final Species species;
@@ -40,6 +49,7 @@ public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
     private static final float PI=(float)Math.PI,DEG=PI/180F;
     private float age,walk,move,cast,wind,hurt,death,look,lookPitch;
     private int mode;
+    private boolean sitting,gliding;
 
     public NetherFaunaModel(Species species){
         this.species=species;
@@ -113,7 +123,11 @@ public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
         hurt=e.hurtTime>0?sin((e.hurtTime-partial)*1.1F)*unit(e.hurtTime/10F):0;
         look=-Math.clamp(yaw,-15F,15F)*DEG*(1-death);
         lookPitch=Math.clamp(pitch,-7.5F,7.5F)*DEG*(1-death);
-        mode=0;cast=0;wind=0;
+        mode=0;cast=0;wind=0;sitting=false;gliding=false;
+        if(e instanceof HallsMob halls&&species==Species.GULOKRYL){
+            sitting=halls.isOrderedToSit();
+            gliding=!sitting&&!halls.onGround()&&halls.getDeltaMovement().horizontalDistanceSqr()>.025;
+        }
         if(death>0)return;
         if(e instanceof HallsMob halls){
             if(halls.cast()!=0){
@@ -124,6 +138,19 @@ public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
                 mode=4;cast=12-halls.feedPulse()+partial;
                 wind=sin(unit(cast/12F)*PI);
             }
+        }else if(e instanceof CinderMob cinder&&cinder.action()!=CinderMob.Action.IDLE){
+            var action=cinder.action();
+            mode=switch(action){case CLAW->1;case COAL->2;default->0;};
+            cast=cinder.actionTime(partial);
+            wind=MobMotion.envelope(cast,CinderActionRules.windup(action),CinderActionRules.duration(action));
+        }else if(e instanceof IslandsMob islands&&islands.action()!=MagmaCombat.Action.IDLE){
+            var action=islands.action();
+            mode=action==MagmaCombat.Action.WARN?4:1;
+            cast=islands.actionTime(partial);
+            wind=MobMotion.envelope(cast,action.release,action.duration);
+        }else if(e instanceof NetherRetainer retainer){
+            float swing=retainer.getAttackAnim(partial);
+            if(swing>0){mode=1;cast=swing*10F;wind=MobMotion.envelope(cast,5,10);}
         }else if(e instanceof NavyaMob navya&&navya.action()!=NavyaMob.Action.IDLE){
             var action=navya.action();
             mode=switch(action){case MELEE->1;case SHOT->2;case DASH->3;default->0;};
@@ -153,38 +180,48 @@ public final class NetherFaunaModel<T extends Mob> extends EntityModel<T> {
         float step=sin(phase)*move,up=Math.max(0,-step);
         switch(n.role){
             case ROOT -> {
-                y+=switch(species){case NAVKA->.55F*sin(age*2.1F);case GRIBOSHMYG->Math.abs(sin(walk*2.4F))*.3F*move;default->.13F*sin(walk*1.4F)*move;};
+                y+=switch(species){case NAVKA->.55F*sin(age*2.1F);case GRIBOSHMYG->Math.abs(sin(walk*2.4F))*.3F*move;case GULOKRYL->sitting?0:.25F*sin(age*5F)*(1-death);case SALAMANDER,PEKELNIK,RETAINER->Math.abs(step)*.15F;default->.13F*sin(walk*1.4F)*move;};
                 y-=death*(species==Species.NAVKA?5:2);rz+=.055F*hurt;
-                rx+=(species==Species.EKHOVIK&&mode==3?.18F*wind:0)+death*.48F;
+                rx+=(species==Species.EKHOVIK&&mode==3?.18F*wind:species==Species.SALAMANDER?-.09F*wind:0)+death*.48F;
             }
             case HEAD -> {
                 ry+=look;
                 rx+=lookPitch+(species==Species.EKHOVIK?-.12F*wind:species==Species.CRAWLER&&mode==2?-.20F*wind:0);
                 if(species==Species.GRIBOSHMYG&&mode==4)rx+=.12F*wind;
+                if(species==Species.SALAMANDER||species==Species.GULOKRYL)rx-=(species==Species.SALAMANDER?.12F:.18F)*wind;
             }
             case NECK -> rx+=.16F*wind;
-            case JAW -> rx+=(species==Species.CRAWLER?(mode==1?.62F:mode==2?.32F:0):mode==2?.53F:mode==4?.22F:.08F)*wind;
+            case JAW -> rx+=(species==Species.SALAMANDER?.52F:species==Species.CRAWLER?(mode==1?.62F:mode==2?.32F:0):mode==2?.53F:mode==4?.22F:.08F)*wind;
             case LEG -> {
-                rx+=step*(species==Species.GRIBOSHMYG?.35F:species==Species.CRAWLER?.11F:.26F);
+                rx+=step*(species==Species.GRIBOSHMYG?.35F:species==Species.CRAWLER?.11F:species==Species.SALAMANDER?.24F:species==Species.PEKELNIK||species==Species.RETAINER?.36F:.26F);
                 if(species==Species.CRAWLER){rz+=side*(-.15F*up+(i==0&&mode==1?.10F*wind:0));ry+=side*step*.13F;}
             }
             case KNEE -> {rx+=up*.27F;if(species==Species.CRAWLER)rz+=side*.12F*up;}
             case FOOT -> {rx-=step*.14F;if(species==Species.CRAWLER)rz+=side*.03F*up;}
-            case CREST -> rx+=.035F*sin(age*3+i)*wind;
+            case CREST -> rx+=(species==Species.SALAMANDER?.025F*sin(age*4+i):.035F*sin(age*3+i))*wind;
             case RESONATOR -> rz+=side*.12F*wind;
             case CAP -> {rz+=.035F*sin(age*4)+.06F*move*sin(age*7);rx+=.12F*wind;}
             case FUNGUS -> rz+=side*.07F*sin(age*5+i)*move;
             case SKIRT -> rx+=.06F*sin(age*2.3F)+.09F*move;
             case HAIR -> {rx+=.045F*sin(age*2+i)+.08F*move;rz+=side*.035F*sin(age*1.9F+i);}
-            case RAG -> {rx+=.06F*sin(age*2.3F+i+side)+.10F*move;rz+=side*.03F*sin(age*2+i);}
-            case ARM -> {rx+=(side==1?(mode==2?-1.40F:mode==1?-1.16F:0):-.35F)*wind;rz+=side*.12F*wind;}
-            case FOREARM -> rx-=(side==1&&mode==2?.55F:.20F)*wind;
-            case HAND -> rx+=.08F*wind;
+            case RAG -> {rx+=(species==Species.RETAINER?.07F:.06F)*sin(age*2.3F+i+side)+.10F*move;rz+=side*.03F*sin(age*2+i);}
+            case ARM -> {
+                if(species==Species.PEKELNIK||species==Species.RETAINER){rx-=step*.24F+(side==1?(mode==2?1.45F:1.15F):.48F)*wind;rz+=side*.10F*wind;}
+                else {rx+=(side==1?(mode==2?-1.40F:mode==1?-1.16F:0):-.35F)*wind;rz+=side*.12F*wind;}
+            }
+            case FOREARM -> rx-=(species==Species.PEKELNIK||species==Species.RETAINER?(side==1?.55F:.24F):side==1&&mode==2?.55F:.20F)*wind;
+            case HAND -> rx+=(species==Species.PEKELNIK||species==Species.RETAINER?-.12F:.08F)*wind;
             case CHARGE -> {
                 if(mode!=2||cast<=0||cast>=20)return;
                 float k=.20F+.80F*wind;sx*=k;sy*=k;sz*=k;
             }
-            case TAIL -> ry+=.12F*sin(walk*.7F+i)*move;
+            case TAIL -> {
+                if(species==Species.SALAMANDER||species==Species.GULOKRYL){rx+=(species==Species.SALAMANDER?.18F:.10F)*sin(age*3-i*.8F)*(move+.12F);ry+=.16F*sin(walk*.7F-i*.8F)*move;}
+                else ry+=.12F*sin(walk*.7F+i)*move;
+            }
+            case WING -> {rz+=side*(sitting?-1.05F:gliding?.08F:.54F*sin(age*8F)*(1-death));rx+=side*.12F*wind;}
+            case WINGTIP -> rz+=side*(sitting?-.50F:gliding?.06F:.32F*sin(age*8F-.75F)*(1-death));
+            case EAR -> rx+=.06F*sin(age*2.5F+side)*(1-death);
             default -> {}
         }
         pose.pushPose();pose.translate(x,y,z);

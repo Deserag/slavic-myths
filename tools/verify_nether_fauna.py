@@ -1,9 +1,9 @@
-"""Offline structural QA for the four shared-renderer Nether fauna rigs."""
+"""Offline structural QA for the shared-renderer Nether fauna rigs."""
 import collections,json,math,struct,zlib
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 assets=root/'src/main/resources/assets/slavicmyths'
-expected={'ekhovik':(548,9,27),'griboshmyg':(308,7,19),'navka':(488,12,20),'bone_crawler':(592,10,36)}
+expected={'ekhovik':(548,9,27),'griboshmyg':(308,7,19),'navka':(488,12,20),'bone_crawler':(592,10,36),'gulokryl':(236,7,11),'heat_salamander':(336,8,18),'pekelnik':(528,12,26),'nether_retainer':(336,11,18)}
 for id,(budget,unique,instances) in expected.items():
     rig=json.loads((assets/f'nether_fauna_rigs/{id}.json').read_text(encoding='utf-8'))
     assert rig['id']==id and len(rig['meshes'])==unique
@@ -49,4 +49,9 @@ h=(root/'src/main/java/org/slavicmyths/losthalls/client/HallsClient.java').read_
 n=(root/'src/main/java/org/slavicmyths/navya/NavyaClient.java').read_text()
 assert all(x in h for x in ('Species.EKHOVIK','Species.GRIBOSHMYG','case SHEPTUN->','case OSKOLNIK->'))
 assert all(x in n for x in ('Species.NAVKA','Species.CRAWLER','default->new org.slavicmyths.navya.client.NavyaRenderer'))
+assert 'Species.GULOKRYL' in h
+assert 'Species.SALAMANDER' in (root/'src/main/java/org/slavicmyths/burningislands/client/IslandsClient.java').read_text()
+assert 'Species.PEKELNIK' in (root/'src/main/java/org/slavicmyths/blackcinder/client/CinderClient.java').read_text()
+assert 'Species.RETAINER' in (root/'src/main/java/org/slavicmyths/client/NetherRetainerRenderer.java').read_text()
+assert (assets/'textures/entity/nether_fauna/nether_retainer_shadow.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
 print('NETHER_FAUNA_STATIC_PASS')
