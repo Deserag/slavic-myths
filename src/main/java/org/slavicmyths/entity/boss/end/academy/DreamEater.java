@@ -41,9 +41,11 @@ public final class DreamEater extends PathfinderMob {
     }
     @Override public void tick(){
         super.tick();
-        var side=new Vec3(1.38,1.77,0).yRot(-yBodyRot*Mth.DEG_TO_RAD);
-        skirtEdges[0].setPos(getX()+side.x,getY()+side.y,getZ()+side.z);
-        skirtEdges[1].setPos(getX()-side.x,getY()+side.y,getZ()-side.z);
+        float drift=DreamEaterVisualPose.drift(getX()-xo,getZ()-zo);
+        for(int i=0;i<skirtEdges.length;i++){
+            Vec3 offset=DreamEaterVisualPose.skirtEdge(i==0,tickCount,drift,hurtTime,phase(),overload(),yBodyRot);
+            skirtEdges[i].setPos(getX()+offset.x,getY()+offset.y,getZ()+offset.z);
+        }
     }
 
     public static final class SkirtEdge extends net.neoforged.neoforge.entity.PartEntity<DreamEater> {
