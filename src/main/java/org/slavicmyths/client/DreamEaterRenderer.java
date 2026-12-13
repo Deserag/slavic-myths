@@ -23,6 +23,10 @@ public final class DreamEaterRenderer extends EntityRenderer<DreamEater>{
     private record Vertex(float x,float y,float z,float nx,float ny,float nz,float r,float g,float b,float glow){}
     private record Node(String name,int parent,Vector3f pivot,List<Vertex> vertices){}
     private final List<List<Node>> forms=new ArrayList<>(3);
+    private final Matrix4f[] matrices;
+    private final Vector3f point=new Vector3f(),normal=new Vector3f();
+    private final Matrix4f inverseJoint=new Matrix4f();
+    private final Vector3f modelCamera=new Vector3f(),jointCamera=new Vector3f();
     private static float rad(float n){return n*Mth.DEG_TO_RAD;}
     private static float num(JsonArray a,int i){return a.get(i).getAsFloat();}
     private static Vector3f vec(JsonArray a){return new Vector3f(num(a,0),num(a,1),num(a,2));}
@@ -39,6 +43,8 @@ public final class DreamEaterRenderer extends EntityRenderer<DreamEater>{
                 forms.add(nodes);
             }
         }catch(Exception e){throw new IllegalStateException("Cannot load approved DreamEater rig",e);}
+        matrices=new Matrix4f[forms.getFirst().size()];
+        Arrays.setAll(matrices,i -> new Matrix4f());
     }
     private static Vector3f angles(String n,DreamEater e,float ticks,float drift,float hit,float cast,float q){
         float t=ticks/20F,amp=1+(e.phase()-1)*.28F+(e.overload()>0?.5F:0),x=0,y=0,z=0;
@@ -109,12 +115,42 @@ public final class DreamEaterRenderer extends EntityRenderer<DreamEater>{
             float blend=Math.min(windup,recovery);
             float cast=skill.attack()?blend*blend*(3-2*blend):0;
             float drift=Mth.clamp((float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*5F,0,1);
-            pose.pushPose();pose.translate(0,Mth.sin(t*.0625F)*.0875F-(e.skill()==DreamEaterSkill.DEATH?q*1.05F:0),0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
-            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var mats=new Matrix4f[nodes.size()];
-            Vector3f p=new Vector3f(),normal=new Vector3f();float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
-            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);var a=angles(n.name,e,t,drift,hit,cast,q);var m=new Matrix4f().translation(n.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);if(n.parent>=0)m=new Matrix4f(mats[n.parent]).mul(m);mats[j]=m;
-                for(var v:n.vertices){m.transformPosition(p.set(v.x,v.y,v.z));m.transformDirection(normal.set(v.nx,v.ny,v.nz));float k=v.glow>0?boost:1;
-                    out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*k),Math.min(1,v.g*k),Math.min(1,v.b*k),1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow>0?15728880:light).setNormal(pose.last(),normal.x,normal.y,normal.z);}
+            float hover=Mth.sin(t*.0625F)*.0875F-(skill==DreamEaterSkill.DEATH?q*1.05F:0);
+            var view=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            modelCamera.set((float)(view.x-Mth.lerp((double)partial,e.xo,e.getX())),
+                (float)(view.y-Mth.lerp((double)partial,e.yo,e.getY()))-hover,
+                (float)(view.z-Mth.lerp((double)partial,e.zo,e.getZ()))).rotateY(rad(yaw)).mul(16);
+            pose.pushPose();pose.translate(0,hover,0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
+            var out=buffers.getBuffer(RenderType.entityCutout(WHITE));
+            var transform=pose.last();
+            float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
+            for(int j=0;j<nodes.size();j++){
+                var node=nodes.get(j);
+                var a=angles(node.name,e,t,drift,hit,cast,q);
+                var matrix=matrices[j];
+                if(node.parent>=0)matrix.set(matrices[node.parent]);else matrix.identity();
+                matrix.translate(node.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x))
+                    .translate(-node.pivot.x,-node.pivot.y,-node.pivot.z);
+                inverseJoint.set(matrix).invert().transformPosition(jointCamera.set(modelCamera));
+                for(int face=0;face<node.vertices.size();face+=4){
+                    var first=node.vertices.get(face);
+                    // Skip the same opaque back faces that the cutout rasterizer would reject.
+                    float side=(jointCamera.x-first.x)*first.nx+(jointCamera.y-first.y)*first.ny+(jointCamera.z-first.z)*first.nz;
+                    if(side<-.002F)continue;
+                    matrix.transformDirection(normal.set(first.nx,first.ny,first.nz));
+                    float intensity=first.glow>0?boost:1F;
+                    float red=Math.min(1F,first.r*intensity);
+                    float green=Math.min(1F,first.g*intensity);
+                    float blue=Math.min(1F,first.b*intensity);
+                    int packedLight=first.glow>0?15728880:light;
+                    for(int corner=0;corner<4;corner++){
+                        var vertex=node.vertices.get(face+corner);
+                        matrix.transformPosition(point.set(vertex.x,vertex.y,vertex.z));
+                        out.addVertex(transform.pose(),point.x,point.y,point.z).setColor(red,green,blue,1F)
+                            .setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight)
+                            .setNormal(transform,normal.x,normal.y,normal.z);
+                    }
+                }
             }pose.popPose();
         }super.render(e,yaw,partial,pose,buffers,light);
     }
