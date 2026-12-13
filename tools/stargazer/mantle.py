@@ -19,7 +19,9 @@ def refine(rig):
     for name in sorted(hands):
         box = palms[name]
         x, y, z = bones[name]['pivot']
-        center = [x, y-2.6, z]
+        # The sword's rest rotation turns its shaft along X through the wrist pivot.
+        # Keep a closed blocky gauntlet centered on that line, not below it.
+        center = [x, y, z] if name == 'upper_r_hand' else [x, y-2.6, z]
         cubes.append(dict(box, center=center, pivot=center, size=[5.7, 5.3, 5.1], rotation=[0, 0, 0]))
 
     def box(bone, x, y, z, width, height, depth, color):
@@ -29,16 +31,19 @@ def refine(rig):
 
     parent = 'mantle'
     for i, (top, width, height, depth) in enumerate((
-        (63, 23, 12, 4), (52, 26, 13, 3.8), (40, 30, 14, 3.4), (27, 33, 15, 3),
+        (63, 23, 12.5, 3.4), (52, 26, 13.5, 3.2), (40, 30, 14.5, 3.0), (27, 33, 15, 2.8),
     )):
         name = f'mantle_fold_{i}'
-        z = 10.1+i*3.2
+        z = 10.1+i*1.95
         y = top-height/2
-        bones[name] = dict(parent=parent, pivot=[0, top, z], rotation=[-6, 0, 0])
-        box(name, 0, y, z, width, height, depth, 'clothblue')
+        bones[name] = dict(parent=parent, pivot=[0, top, z], rotation=[-2.8, 0, 0])
+        # Each fold has a broad center and a stepped, thinner lateral silhouette.
+        # Small overlap keeps the curved mantle closed while its hinges move.
+        box(name, 0, y, z, width*.76, height, depth, 'clothblue')
         for side in (-1, 1):
-            box(name, side*(width/2-.6), y-.7, z+.35, 1.4, height+.1, depth-.4, 'clothmid')
-            box(name, side*(width/2-1.6), y, z+depth/2+.1, .58, height-.4, .44, 'goldshadow')
+            box(name, side*width*.414, y-.15, z-.18, width*.18, height-.3, depth*.78, 'clothmid')
+            box(name, side*(width/2-.7), y-.35, z-.27, 1.15, height-.65, depth*.66, 'clothblue')
+            box(name, side*(width/2-1.6), y, z+depth*.39+.12, .58, height-.6, .38, 'goldshadow')
         for stitch in range(7):
             x = (stitch-3)*width*.115
             box(name, x, y+1.4*math.sin(stitch*1.35+i), z+depth/2+.16,
