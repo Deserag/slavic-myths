@@ -40,51 +40,85 @@ public final class DreamEaterRenderer extends EntityRenderer<DreamEater>{
             }
         }catch(Exception e){throw new IllegalStateException("Cannot load approved DreamEater rig",e);}
     }
-    private static Vector3f angles(String n,DreamEater e,float ticks,float walk,float hit,float swing,float q){
+    private static Vector3f angles(String n,DreamEater e,float ticks,float drift,float hit,float cast,float q){
         float t=ticks/20F,amp=1+(e.phase()-1)*.28F+(e.overload()>0?.5F:0),x=0,y=0,z=0;
         var s=e.skill();float ts=(e.skillTick())/20F;
         int j=0;int end=n.length(),i=end;while(i>0&&Character.isDigit(n.charAt(i-1)))i--;if(i<end)j=Integer.parseInt(n.substring(i));
         switch(n){
-            case "body"->{x=Mth.sin(t*1.1F)*.7F;z=Mth.sin(t*.9F)*.8F;}
-            case "head"->{x=Mth.sin(t*.7F)*.8F;y=Mth.sin(t*.6F)*3;}
+            case "body"->{x=Mth.sin(t*1.1F)*1.5F+drift*4;z=Mth.sin(t*.9F)*1.4F;}
+            case "head"->{x=Mth.sin(t*.7F)*2F-e.getXRot()*.4F;
+                y=Mth.sin(t*.6F)*3-Mth.clamp(Mth.wrapDegrees(e.getYHeadRot()-e.yBodyRot),-30F,30F);}
             case "halo"->{y=Mth.sin(t*.53F)*2;z=Mth.sin(t*.4F)*1.5F;}
-            case "upperL"->z=hit*7;
-            case "upperR"->z=-hit*9;
-            case "foreL"->x=-hit*12;
-            case "foreR"->x=-hit*10;
+            case "upperL"->{z=hit*7+Mth.sin(t*1.45F)*3;x=drift*5;}
+            case "upperR"->{z=-hit*9+Mth.sin(t*1.48F+1.6F)*3;x=drift*4;}
+            case "foreL"->{x=-hit*12+Mth.sin(t*1.3F+.6F)*4;y=drift*4;}
+            case "foreR"->{x=-hit*10+Mth.sin(t*1.25F+1.4F)*4;y=-drift*4;}
             case "handL"->x=Mth.sin(t*1.6F)*2;
             case "handR"->x=Mth.sin(t*1.3F)*2;
             case "book"->{x=12+Mth.sin(t*.8F)*4;y=Mth.sin(t*.6F)*8;}
             case "charm"->z=Mth.sin(t*1.4F)*7;
             default->{
                 if(n.startsWith("hair")||n.startsWith("backhair")){x=Mth.sin(t*1.2F+j*.45F)*2*amp;y=Mth.sin(t*.8F+j*.2F)*1.4F;}
-                else if(n.startsWith("skirt")||n.startsWith("drape")||n.startsWith("hem")){x=Mth.sin(t*1.1F+j*.35F)*.9F*amp;z=Mth.cos(t*.9F+j*.45F)*1.3F*amp;}
+                else if(n.startsWith("skirt")||n.startsWith("drape")||n.startsWith("hem")){x=Mth.sin(t*1.1F+j*.35F)*.9F*amp+drift*3.4F;z=Mth.cos(t*.9F+j*.45F)*1.3F*amp;}
                 else if(n.startsWith("sleeve")){x=Mth.sin(t*1.2F+j*.35F)*2.1F;z=Mth.sin(t*.9F+j*.42F)*1.8F;}
                 else if(n.startsWith("ribbon")){x=Mth.sin(t*.9F+j)*5*amp;y=Mth.cos(t*.8F+j)*6*amp;z=Mth.sin(t*1.3F+j)*3*amp;}
                 else if(n.startsWith("sigil"))y=Mth.sin(t*.8F+j)*3;
                 else if(n.startsWith("eye"))y=Mth.sin(t*.6F+j)*.5F;
             }
         }
-        if(s==DreamEaterSkill.SONG||s==DreamEaterSkill.FEAR||s==DreamEaterSkill.RESONANCE){if(n.equals("halo"))z=Mth.sin(ts*3)*6;if(n.equals("head"))x=-hit*9;}
-        if(s==DreamEaterSkill.MIRROR||s==DreamEaterSkill.SHOTS){if(n.equals("foreR"))x=-hit*18;if(n.equals("charm")){y=ts*14;z=Mth.sin(ts*5)*12;}}
-        if((s==DreamEaterSkill.BOOK||s==DreamEaterSkill.DARKNESS)&&n.equals("book")){x=-15*hit;y=hit*15;}
-        if(s==DreamEaterSkill.THREADS&&(n.equals("upperR")||n.equals("upperL"))){x=-hit*24;z=n.endsWith("R")?-hit*10:hit*10;}
+        float side=n.endsWith("L")?1:-1;
+        switch(s){
+            case BOOK,DARKNESS -> {
+                if(n.equals("upperL")){x-=cast*19;z+=cast*22;}
+                if(n.equals("foreL")){x-=cast*24;y-=cast*15;}
+                if(n.equals("handL"))z+=cast*16;
+                if(n.equals("book")){x-=cast*15;y+=cast*15;}
+                if(n.equals("upperR"))x+=cast*12;
+            }
+            case SONG,FEAR,RESONANCE -> {
+                if(n.equals("upperL")||n.equals("upperR")){x-=cast*24;z+=side*cast*22;}
+                if(n.equals("foreL")||n.equals("foreR")){x-=cast*19;y+=side*cast*13;}
+                if(n.equals("head"))x-=cast*9;
+                if(n.equals("halo"))z+=Mth.sin(ts*3)*6*cast;
+            }
+            case MIRROR,SHOTS,NIGHTMARE -> {
+                if(n.equals("upperR")){x-=cast*23;z-=cast*29;}
+                if(n.equals("foreR")){x-=cast*23;y+=cast*14;}
+                if(n.equals("handR"))z-=cast*18;
+                if(n.equals("charm")){y+=ts*14*cast;z+=Mth.sin(ts*5)*12*cast;}
+                if(s==DreamEaterSkill.NIGHTMARE&&n.equals("upperL"))x-=cast*23;
+            }
+            case THREADS -> {
+                if(n.equals("upperR")||n.equals("upperL")){x-=cast*30;z+=side*cast*14;}
+                if(n.equals("foreR")||n.equals("foreL")){x-=cast*(16+5*Mth.sin(ts*8+side));y+=side*cast*12;}
+                if(n.equals("handR")||n.equals("handL"))z+=side*cast*15;
+            }
+            default -> {}
+        }
+        if(e.hurtTime>0 && n.equals("body"))x+=Mth.sin(Mth.PI*e.hurtTime/10F)*5;
         if(s==DreamEaterSkill.DEATH&&n.equals("body")){x=Math.min(22,ts*6);z=Math.min(12,ts*3);}
         return new Vector3f(x,y,z);
     }
     @Override public void render(DreamEater e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
-        if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==DreamEaterSkill.IDLE?0:Mth.sin(q*Mth.PI),swing=hit;
-            float walk=Mth.sin(t*.55F)*Math.min(32F,(float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*175F+1.5F);
+        if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==DreamEaterSkill.IDLE?0:Mth.sin(q*Mth.PI);
+            var skill=e.skill();
+            float age=e.skillTick()+partial;
+            int impact=switch(skill){case SONG,FEAR->20;case MIRROR,SHOTS->22;case THREADS->15;case NIGHTMARE,RESONANCE->25;default->24;};
+            float windup=Mth.clamp(age/impact,0F,1F);
+            float recovery=Mth.clamp((skill.duration-age)/Math.max(1F,skill.duration-impact),0F,1F);
+            float blend=Math.min(windup,recovery);
+            float cast=skill.attack()?blend*blend*(3-2*blend):0;
+            float drift=Mth.clamp((float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*5F,0,1);
             pose.pushPose();pose.translate(0,Mth.sin(t*.0625F)*.0875F-(e.skill()==DreamEaterSkill.DEATH?q*1.05F:0),0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
             var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var mats=new Matrix4f[nodes.size()];
             Vector3f p=new Vector3f(),normal=new Vector3f();float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
-            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);var a=angles(n.name,e,t,walk,hit,swing,q);var m=new Matrix4f().translation(n.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);if(n.parent>=0)m=new Matrix4f(mats[n.parent]).mul(m);mats[j]=m;
+            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);var a=angles(n.name,e,t,drift,hit,cast,q);var m=new Matrix4f().translation(n.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);if(n.parent>=0)m=new Matrix4f(mats[n.parent]).mul(m);mats[j]=m;
                 for(var v:n.vertices){m.transformPosition(p.set(v.x,v.y,v.z));m.transformDirection(normal.set(v.nx,v.ny,v.nz));float k=v.glow>0?boost:1;
                     out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*k),Math.min(1,v.g*k),Math.min(1,v.b*k),1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow>0?15728880:light).setNormal(pose.last(),normal.x,normal.y,normal.z);}
             }pose.popPose();
         }super.render(e,yaw,partial,pose,buffers,light);
     }
-    @Override public boolean shouldRender(DreamEater e,Frustum f,double x,double y,double z){return x*x+y*y+z*z<144*144&&f.isVisible(e.getBoundingBox().inflate(5,2,6));}
+    @Override public boolean shouldRender(DreamEater e,Frustum f,double x,double y,double z){return e.distanceToSqr(x,y,z)<144*144&&f.isVisible(e.getBoundingBox().inflate(5,2,6));}
     @Override public ResourceLocation getTextureLocation(DreamEater e){return WHITE;}
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(DreamEaterContent.TYPE.get(),DreamEaterRenderer::new);e.registerEntityRenderer(DreamEaterContent.MIRROR.get(),DreamMirrorRenderer::new);}

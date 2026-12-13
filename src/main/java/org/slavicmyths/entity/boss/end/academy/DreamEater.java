@@ -28,9 +28,36 @@ public final class DreamEater extends PathfinderMob {
     private final ServerBossEvent morBar=new ServerBossEvent(Component.translatable("slavicmyths.academy.dream_eater.charge",0),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.NOTCHED_10);
     private final DreamEaterCombat combat=new DreamEaterCombat(this);
     private BlockPos arena;private UUID siteId;private int rest=20;
-    public DreamEater(EntityType<? extends DreamEater> t,Level w){super(t,w);setPersistenceRequired();setNoGravity(true);xpReward=180;setHealth(getMaxHealth());refreshBars();}
+    public DreamEater(EntityType<? extends DreamEater> t,Level w){super(t,w);setId(ENTITY_COUNTER.getAndAdd(skirtEdges.length+1)+1);setPersistenceRequired();setNoGravity(true);xpReward=180;setHealth(getMaxHealth());refreshBars();}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.26).add(Attributes.ATTACK_DAMAGE,22).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,18).add(Attributes.ARMOR_TOUGHNESS,10).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
+    private final SkirtEdge[] skirtEdges={new SkirtEdge(this),new SkirtEdge(this)};
+
+    @Override public boolean isMultipartEntity(){return true;}
+    @Override public SkirtEdge[] getParts(){return skirtEdges;}
+    @Override public void setId(int id){
+        super.setId(id);
+        if(skirtEdges!=null)for(int i=0;i<skirtEdges.length;i++)skirtEdges[i].setId(id+i+1);
+    }
+    @Override public void tick(){
+        super.tick();
+        var side=new Vec3(1.38,1.77,0).yRot(-yBodyRot*Mth.DEG_TO_RAD);
+        skirtEdges[0].setPos(getX()+side.x,getY()+side.y,getZ()+side.z);
+        skirtEdges[1].setPos(getX()-side.x,getY()+side.y,getZ()-side.z);
+    }
+
+    public static final class SkirtEdge extends net.neoforged.neoforge.entity.PartEntity<DreamEater> {
+        private SkirtEdge(DreamEater owner){super(owner);refreshDimensions();}
+        @Override public EntityDimensions getDimensions(Pose pose){return EntityDimensions.scalable(.34F,.89F);}
+        @Override public boolean isPickable(){return getParent().isAlive();}
+        @Override public boolean is(Entity other){return other==this||other==getParent();}
+        @Override public boolean hurt(DamageSource source,float amount){return isPickable()&&getParent().hurt(source,amount);}
+        @Override public boolean shouldBeSaved(){return false;}
+        @Override protected void defineSynchedData(SynchedEntityData.Builder builder){}
+        @Override protected void readAdditionalSaveData(CompoundTag tag){}
+        @Override protected void addAdditionalSaveData(CompoundTag tag){}
+    }
+
     @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(AGE,0);b.define(CHARGE,0);b.define(OVERLOAD,0);b.define(ACTIVE,false);}
     public int phase(){return entityData.get(PHASE);}
