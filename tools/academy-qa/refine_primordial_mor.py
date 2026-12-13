@@ -5,6 +5,61 @@ import sys
 from pathlib import Path
 
 
+def consolidate_core(original, refined, body_id):
+    """Replace interior non-glowing lattice runs with dark solid core strips.
+    This is an intentional visual simplification, not a proof of total occlusion.
+    Outer shell, emissive voxels, joints and all other bones are retained.
+    """
+    before = [p for p in original if p[0] == body_id]
+    body = [p for p in refined if p[0] == body_id]
+    assert len(before) == len(body) and all(a[4:] == b[4:] for a,b in zip(before,body))
+    runs = []
+    for step, origin in ((544,(0,256,128)), (608,(432,512,64))):
+        cells = {}
+        for i,p in enumerate(before):
+            c = tuple(round(v*100) for v in p[1:4])
+            if all(4.5 < v < 6.2 for v in p[4:7]) and p[7:10] == [0,0,0] and tuple(v % step for v in c) == origin:
+                cells[c] = i
+        rows = {}
+        for c,i in cells.items():
+            if before[i][13] != 0:
+                continue
+            if all(tuple(v + (sign*step if k==axis else 0) for k,v in enumerate(c)) in cells for axis in range(3) for sign in (-1,1)):
+                rows.setdefault(c[1:],[]).append((c[0],i))
+        for row in rows.values():
+            run = []
+            for x,i in sorted(row):
+                if run and x-run[-1][0] != step:
+                    if len(run)>1:
+                        runs.append(run)
+                    run=[]
+                run.append((x,i))
+            if len(run)>1:
+                runs.append(run)
+    removed=set()
+    merged=[]
+    for run in runs:
+        parts=[body[i] for _,i in run]
+        removed.update(id(p) for p in parts)
+        lo=[min(p[k]-p[k+3]/2 for p in parts) for k in (1,2,3)]
+        hi=[max(p[k]+p[k+3]/2 for p in parts) for k in (1,2,3)]
+        darkest=min(parts,key=lambda p: sum(p[10:13]))
+        merged.append([body_id,*[(a+b)/2 for a,b in zip(lo,hi)],*[b-a for a,b in zip(lo,hi)],0,0,0,*darkest[10:14]])
+    result=[]
+    for p in [p for p in refined if id(p) not in removed]+merged:
+        if p[0]==body_id and p[7:10]==[0,0,0] and p[5]<=9 and p[6]<=9:
+            p=list(p)
+            a=max(0,1-abs(p[3]-19)/16)
+            b=max(0,1-abs(p[3]+23.5)/15)
+            belly=max(0,min(1,(43-p[2])/24))
+            k=1-.16*max(a,b)*belly
+            p[1]*=k
+            p[4]*=k
+        result.append(p)
+    print(f"Mor core: {len(removed)} lattice cells replaced with {len(merged)} strips")
+    return result
+
+
 def refine(model):
     names = [g["n"] for g in model["groups"]]
     result = []
@@ -58,6 +113,7 @@ def refine(model):
         piece(sign*(2.5+8.8*taper),.9*taper,-2.1,.7,1.1+2.2*taper,4.7,(.56,.23,.62),1)
         if i%2==0:
             piece(-sign*(2+8*taper),2*taper,1.5,2.2+2*taper,2.4,4.4,(.62,.55,.49),angle=16)
+    result = consolidate_core(model["parts"], result, names.index("body"))
     model["parts"] = result
     print(f"Primordial Mor: {removed} proven internal or exact duplicate cuboids; {len(result)} rebuilt cuboids")
 
