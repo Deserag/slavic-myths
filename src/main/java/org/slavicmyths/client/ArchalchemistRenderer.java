@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Matrix4f;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.slavicmyths.entity.boss.end.academy.*;
 
@@ -27,16 +28,9 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
     private record Vertex(float x,float y,float z,float nx,float ny,float nz,float r,float g,float b,float glow){}
     private record Node(String name,int parent,Vector3f pivot,List<Vertex> vertices){}
     private final List<List<Node>> forms=new ArrayList<>(3);
-    private final Map<Archalchemist,OrbitPose> orbits=new WeakHashMap<>();
-    private static final class OrbitPose {
-        private final float[] loads=new float[FLASKS.length];
-        private float time=-1;
-        void approach(ArchalchemistSkill selected,float target,float age){
-            float delta=Mth.clamp(age-time,0F,2F)*.26F;
-            time=age;
-            for(int i=0;i<loads.length;i++)loads[i]=Mth.approach(loads[i],selected==FLASKS[i]?target:0,delta);
-        }
-    }
+    private final Matrix4f[][] matrices=new Matrix4f[3][];
+    private final Vector3f point=new Vector3f(),normal=new Vector3f(),rotation=new Vector3f(),load=new Vector3f();
+    private final Quaternionf jointRotation=new Quaternionf(),aimRotation=new Quaternionf(),localAim=new Quaternionf();
     private static float rad(float n){return n*Mth.DEG_TO_RAD;}
     private static float num(JsonArray a,int i){return a.get(i).getAsFloat();}
     private static Vector3f vec(JsonArray a){return new Vector3f(num(a,0),num(a,1),num(a,2));}
@@ -51,16 +45,18 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
                     Matrix4f m=new Matrix4f().rotateZ(rad(num(p,9))).rotateY(rad(num(p,8))).rotateX(rad(num(p,7)));
                     for(int i=0;i<6;i++){int[] n=NORMALS[i];Vector3f normal=m.transformDirection(new Vector3f(n[0],n[1],n[2]));float shade=i==4?.75F:i==5?1:.92F;for(int k:FACES[i]){int[] c=CORNERS[k];Vector3f v=m.transformPosition(new Vector3f(c[0]*w,c[1]*h,c[2]*d)).add(x,y,z);out.add(new Vertex(v.x,v.y,v.z,normal.x,normal.y,normal.z,r*shade,g*shade,b*shade,e));}}}
                 forms.add(nodes);
+                matrices[f]=new Matrix4f[nodes.size()];
+                Arrays.setAll(matrices[f],ignored -> new Matrix4f());
             }
         }catch(Exception e){throw new IllegalStateException("Cannot load approved Archalchemist rig",e);}
     }
-    private static Vector3f angles(String n,Archalchemist e,float t,float walk,float lateral,float hit,float swing,float q,float aim){
+    private static Vector3f angles(String n,Archalchemist e,float t,float walk,float lateral,float hit,float swing,float q,float aim,Vector3f out){
         var s=e.skill();float breath=Mth.sin(t*.10F),phase=e.phase();float x=0,y=0,z=0;
         switch(n){
             case "root"->{if(s==ArchalchemistSkill.DEATH)z=Math.min(75,q*100);if(s==ArchalchemistSkill.TRANSFORM)z=Mth.sin(t*1.4F)*3;}
             case "body"->{x=breath*.8F;z=Mth.sin(t*.065F)*.8F;if(s==ArchalchemistSkill.TRANSFORM){x+=Mth.sin(t*1.5F)*3;z+=Mth.sin(t*1.1F)*4;}if(s==ArchalchemistSkill.JUMP||s==ArchalchemistSkill.SMASH)x-=hit*15;if(s==ArchalchemistSkill.RUSH||s==ArchalchemistSkill.CHASE)x+=10;}
             case "head"->{x=breath;y=Mth.sin(t*.045F)*3;if(s==ArchalchemistSkill.BITE||s==ArchalchemistSkill.GRAB)x-=hit*14;if(s==ArchalchemistSkill.TRANSFORM)x-=hit*18;}
-            case "leftUpper"->{x=-6+walk*.35F;z=8;if(s.flask()||s==ArchalchemistSkill.THROW){x=Mth.lerp(aim,x,-80);z=Mth.lerp(aim,z,0);}if(s==ArchalchemistSkill.SLASH||s==ArchalchemistSkill.FRENZY){x-=swing*55;z-=swing*30;}if(s==ArchalchemistSkill.GRAB)x-=hit*48;}
+            case "leftUpper"->{x=-6+walk*.35F;z=8;if(s.flask()||s==ArchalchemistSkill.THROW){x=Mth.lerp(aim,x,ArchalchemistMuzzle.UPPER_PITCH);z=Mth.lerp(aim,z,0);}if(s==ArchalchemistSkill.SLASH||s==ArchalchemistSkill.FRENZY){x-=swing*55;z-=swing*30;}if(s==ArchalchemistSkill.GRAB)x-=hit*48;}
             case "rightUpper"->{x=4-walk*.35F;z=-9;if(s==ArchalchemistSkill.GLOVE||s==ArchalchemistSkill.SUMMON){x-=hit*35;z-=hit*27;}if(s==ArchalchemistSkill.SLASH||s==ArchalchemistSkill.FRENZY||s==ArchalchemistSkill.UPPERCUT){x-=swing*54;z+=swing*30;}}
             case "leftFore"->{x=-4;if(s.flask()||s==ArchalchemistSkill.THROW)x=Mth.lerp(aim,x,-10-e.barrelPitch()+e.barrelKick()*8);}
             case "rightFore"->{x=-8;if(s==ArchalchemistSkill.GLOVE||s==ArchalchemistSkill.SUMMON)x-=hit*28;}
@@ -73,7 +69,8 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
             default->{if(n.startsWith("tail")){int j=Integer.parseInt(n.substring(4));y=Mth.sin(t*.1F-j*.5F)*2;if(s==ArchalchemistSkill.TAIL)y+=Mth.sin(q*6.28F-j*.2F)*12*hit;}
                 else if(n.startsWith("front")||n.startsWith("rear")){float sign=n.startsWith("frontL")||n.startsWith("rearR")?1:-1;float w=walk*sign;x=n.endsWith("Upper")?w:-Math.max(0,w*.6F);if(n.startsWith("front")){if(s==ArchalchemistSkill.CLAW||s==ArchalchemistSkill.FRENZY||s==ArchalchemistSkill.UPPERCUT){float a=n.startsWith("frontR")?swing:Math.max(0,-Mth.sin(q*12.56F));x+=n.endsWith("Upper")?-45*a:25*a;}if(s==ArchalchemistSkill.SMASH||s==ArchalchemistSkill.JUMP)x+=n.endsWith("Upper")?-40*hit:25*hit;}}}
         }
-        return new Vector3f(x,y,z);
+        if(n.equals("body")){x*=1-aim;z*=1-aim;}
+        return out.set(x,y,z);
     }
     @Override public void render(Archalchemist e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!e.isInvisible()){var nodes=forms.get(Math.clamp(e.phase(),1,3)-1);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==ArchalchemistSkill.IDLE?0:Mth.sin(q*Mth.PI),swing=e.skill()==ArchalchemistSkill.FRENZY?Math.abs(Mth.sin(q*4*Mth.PI)):hit;
@@ -96,17 +93,25 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
                 walk*=Mth.cos(stride);
             }
             pose.pushPose();if(e.skill()==ArchalchemistSkill.DEATH)pose.translate(0,q*.45,0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
-            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var mats=new Matrix4f[nodes.size()];
-            Vector3f p=new Vector3f(),normal=new Vector3f();float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
-            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);var a=angles(n.name,e,t,walk,lateral,hit,swing,q,transfer);var m=new Matrix4f().translation(n.pivot).rotateZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);if(n.parent>=0)m=new Matrix4f(mats[n.parent]).mul(m);mats[j]=m;
+            var out=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));var mats=matrices[Math.clamp(e.phase(),1,3)-1];
+            Vector3f p=point;float boost=e.overload()>0?1.18F:1F+e.charge()*.001F;
+            aimRotation.rotationY(rad(yaw-e.barrelBearing())).rotateX(rad(-90-e.barrelPitch()));
+            for(int j=0;j<nodes.size();j++){
+                var n=nodes.get(j);var a=angles(n.name,e,t,walk,lateral,hit,swing,q,transfer,rotation);
+                jointRotation.rotationZ(rad(a.z)).rotateY(rad(a.y)).rotateX(rad(a.x));
+                if(n.name.equals("leftFore")&&transfer>0&&n.parent>=0){
+                    localAim.setFromUnnormalized(mats[n.parent]).invert().mul(aimRotation);
+                    jointRotation.slerp(localAim,transfer);
+                }
+                var m=mats[j];
+                if(n.parent>=0)m.set(mats[n.parent]);else m.identity();
+                m.translate(n.pivot).rotate(jointRotation).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
                 for(var v:n.vertices){m.transformPosition(p.set(v.x,v.y,v.z));m.transformDirection(normal.set(v.nx,v.ny,v.nz));float k=v.glow>0?boost:1;
                     out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*k),Math.min(1,v.g*k),Math.min(1,v.b*k),1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow>0?15728880:light).setNormal(pose.last(),normal.x,normal.y,normal.z);}
             }
             if(skill!=ArchalchemistSkill.DEATH||q<.75F){
-                var orbit=orbits.computeIfAbsent(e,ignored -> new OrbitPose());
-                orbit.approach(skill,transfer,t);
                 renderSeal(pose,out,light,t,e.phase());
-                renderArsenal(e,pose,out,nodes,mats,t,yaw,transfer,orbit,light);
+                if(e.phase()<3)renderArsenal(e,pose,out,nodes,mats,t,transfer,light);
             }
             pose.popPose();
         }super.render(e,yaw,partial,pose,buffers,light);
@@ -141,38 +146,46 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
         pose.popPose();
     }
 
-    private static void renderArsenal(Archalchemist e,PoseStack pose,VertexConsumer out,List<Node> nodes,Matrix4f[] matrices,float tick,float yaw,float transfer,OrbitPose orbit,int light){
-        var load=new Vector3f(-10.4F,e.phase()==1?23.2F:30.4F,12.4F);
-        for(int j=0;j<nodes.size();j++)if(nodes.get(j).name.equals("leftFore")){
-            var local=new Vector3f(nodes.get(j).pivot).add(0,-8,0);
-            matrices[j].transformPosition(local,load);
-            var orientation=new org.joml.Quaternionf().setFromUnnormalized(matrices[j]);
-            var muzzle=orientation.transform(new Vector3f(0,-9.25F,0)).add(load);
-            // The firing endpoint matches the world origin used by aimedShot.
-            var launchOrigin=new Vector3f(-10.4F,e.phase()==1?23.2F:30.4F,13.6F)
-                .rotateY(rad(yaw-e.barrelOriginBearing()));
-            muzzle.lerp(launchOrigin,transfer);
-            orientation.slerp(new org.joml.Quaternionf().rotationY(rad(yaw-e.barrelBearing())).rotateX(rad(-90-e.barrelPitch())),transfer);
-            load.set(orientation.transform(new Vector3f(0,8F,0))).add(muzzle);
-            pose.pushPose();
-            pose.translate(muzzle.x,muzzle.y,muzzle.z);
-            pose.mulPose(orientation);
-            box(pose,out,0,7.65F,0,5.6F,6.6F,5.5F,0x392c39,light);
-            box(pose,out,0,4.25F,0,3.6F,6.8F,3.7F,0x73544d,light);
-            box(pose,out,0,.75F,0,4.3F,1.25F,4.3F,0x231e27,light);
-            box(pose,out,0,.08F,0,2.4F,.16F,2.4F,0x100c16,light);
-            pose.popPose();
-            break;
-        }
+    private void renderArsenal(Archalchemist e,PoseStack pose,VertexConsumer out,List<Node> nodes,Matrix4f[] matrices,float tick,float transfer,int light){
+        int fore=-1;
+        for(int j=0;j<nodes.size();j++)if(nodes.get(j).name.equals("leftFore")){fore=j;break;}
+        if(fore<0)return;
+        var pivot=nodes.get(fore).pivot;
+        float size=ArchalchemistMuzzle.scale(e.phase()),reach=ArchalchemistMuzzle.length(e.phase());
+        // Both the forearm and the launcher use the SAME joint matrix. No free-floating muzzle.
+        matrices[fore].transformPosition(load.set(pivot.x,pivot.y-8F*size,pivot.z));
+        pose.pushPose();
+        pose.mulPose(matrices[fore]);
+        pose.translate(pivot.x,pivot.y-reach,pivot.z);
+        pose.scale(size,size,size);
+        box(pose,out,0,7.65F,0,5.6F,6.6F,5.5F,0x392c39,light);
+        box(pose,out,0,4.25F,0,3.6F,6.8F,3.7F,0x73544d,light);
+        box(pose,out,0,.75F,0,4.3F,1.25F,4.3F,0x231e27,light);
+        box(pose,out,0,.08F,0,2.4F,.16F,2.4F,0x100c16,light);
+        pose.popPose();
         for(int i=0;i<FLASKS.length;i++){
             float angle=tick*.022F+i*Mth.TWO_PI/FLASKS.length;
-            float radius=e.phase()==3?37F:27F;
-            float mix=orbit.loads[i];
+            float radius=27F*size;
+            float mix=e.skill()==FLASKS[i]?transfer:0;
             float x=Mth.lerp(mix,radius*Mth.cos(angle),load.x);
-            float y=Mth.lerp(mix,31+4*Mth.sin(angle*2),load.y);
+            float y=Mth.lerp(mix,31*size+4*Mth.sin(angle*2),load.y);
             float z=Mth.lerp(mix,radius*Mth.sin(angle)*.76F,load.z);
-            box(pose,out,x,y,z,3.1F,4.3F,3.1F,FLASK_COLORS[i],light);
-            box(pose,out,x,y+2.55F,z,1.6F,1.05F,1.6F,0x897260,light);
+            pose.pushPose();
+            pose.translate(x,y,z);
+            if(i==6){
+                // Phase II uses a metal dart rather than a fictitious seventh potion.
+                pose.mulPose(Axis.YP.rotation(angle));
+                box(pose,out,0,0,0,.85F,5.4F,.85F,0x756b76,light);
+                box(pose,out,0,2.1F,0,1.6F,1.5F,1.6F,0xb6a7a5,light);
+                box(pose,out,0,-2.1F,0,2.2F,.8F,1.1F,0x765076,light);
+            }else{
+                float w=i==3?3.8F:i==2?2.1F:3.1F, h=i==2?5.5F:i==3?3.5F:4.3F;
+                box(pose,out,0,0,0,w,h,w,FLASK_COLORS[i],light);
+                box(pose,out,0,h*.5F+.4F,0,1.45F,.8F,1.45F,0x897260,light);
+                box(pose,out,0,-h*.5F+.35F,0,w+.18F,.7F,w+.18F,0x3c303d,light);
+                box(pose,out,0,0,-w*.5F-.055F,w*.56F,1.15F,.10F,0xc0ad9b,light);
+            }
+            pose.popPose();
         }
     }
 
