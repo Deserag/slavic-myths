@@ -14,6 +14,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.losthalls.*;
+import org.slavicmyths.client.fauna.NetherFaunaRenderer;
+import org.slavicmyths.client.fauna.NetherFaunaModel.Species;
 
 public final class HallsClient {
  public static ResourceLocation texture(String id){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/lost_halls/"+id+".png");}
@@ -30,6 +32,6 @@ public final class HallsClient {
   @Override public ResourceLocation getTextureLocation(HallsMob e){return OskolnikDeepModel.ATLAS;}
   @Override protected float getFlipDegrees(HallsMob e){return 0;}
  }
- @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){HallsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->switch(k){case SHEPTUN->new SheptunRenderer(c);case OSKOLNIK->new OskolnikRenderer(c);default->new Renderer(c,k);}));e.registerEntityRenderer(PostenMob.TYPE.get(),PostenRenderer::new);e.registerEntityRenderer(ShadowDecoy.TYPE.get(),ShadowDecoyRenderer::new);e.registerEntityRenderer(HallsBolt.TYPE.get(),c->new ThrownItemRenderer<>(c,.65F,true));}
+ @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){HallsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->switch(k){case SHEPTUN->new SheptunRenderer(c);case OSKOLNIK->new OskolnikRenderer(c);case EKHOVIK->new NetherFaunaRenderer<HallsMob>(c,Species.EKHOVIK);case GRIBOSHMYG->new NetherFaunaRenderer<HallsMob>(c,Species.GRIBOSHMYG);default->new Renderer(c,k);}));e.registerEntityRenderer(PostenMob.TYPE.get(),PostenRenderer::new);e.registerEntityRenderer(ShadowDecoy.TYPE.get(),ShadowDecoyRenderer::new);e.registerEntityRenderer(HallsBolt.TYPE.get(),c->new ThrownItemRenderer<>(c,.65F,true));}
  private HallsClient(){}
 }
