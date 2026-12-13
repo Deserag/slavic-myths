@@ -19,9 +19,9 @@ def refine(rig):
     for name in sorted(hands):
         box = palms[name]
         x, y, z = bones[name]['pivot']
-        # The sword's rest rotation turns its shaft along X through the wrist pivot.
-        # Keep a closed blocky gauntlet centered on that line, not below it.
-        center = [x, y, z] if name == 'upper_r_hand' else [x, y-2.6, z]
+        # The sword's rest rotation turns its shaft along X through the weapon pivot.
+        # Center the closed gauntlet on the actual shaft; the wrist is a separate joint.
+        center = list(bones['sword']['pivot']) if name == 'upper_r_hand' else [x, y-2.6, z]
         cubes.append(dict(box, center=center, pivot=center, size=[5.7, 5.3, 5.1], rotation=[0, 0, 0]))
 
     def box(bone, x, y, z, width, height, depth, color):
