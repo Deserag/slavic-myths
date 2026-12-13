@@ -46,8 +46,8 @@ final class ArchalchemistCombat {
     }
     private Shot aimedShot(Player p,ArchalchemistSkill kind){Vec3 forward=p.position().subtract(b.position());Vec3 h=new Vec3(forward.x,0,forward.z).normalize(),side=new Vec3(h.z,0,-h.x);Vec3 at=b.position().add(0,b.phase()==1?1.45:1.9,0).add(side.scale(-.65)).add(h.scale(.85));
         boolean helpful=kind==ArchalchemistSkill.HEAL||kind==ArchalchemistSkill.STRENGTH;Vec3 to=helpful?b.position().add(h.scale(3)).add(0,.3,0):center(p);double d=at.distanceTo(to);int flight=Math.clamp((int)(d/.85),8,24);
-        Vec3 v=to.subtract(at).scale(1D/flight).add(0,kind==ArchalchemistSkill.THROW?0:.035*(flight-1)/2,0);
-        return new Shot(at,v,kind,flight+12);
+        var aim=ArchalchemistMuzzle.aim(ArchalchemistMuzzle.elbow(b.position(),b.phase(),b.yBodyRot),to,b.phase(),flight,kind==ArchalchemistSkill.THROW?0:.035,h);
+        return new Shot(aim.origin(),aim.velocity(),kind,flight+12);
     }
     private void projectiles(ServerLevel w){
         for(int i=shots.size()-1;i>=0;i--){Shot s=shots.get(i);if(s.life<=0){shots.remove(i);continue;}Vec3 end=s.at.add(s.v);if(!loaded(w,end)){shots.remove(i);continue;}Vec3 stop=clip(w,s.at,end);double nearest=s.at.distanceToSqr(stop);Player victim=null;boolean helpful=s.kind==ArchalchemistSkill.HEAL||s.kind==ArchalchemistSkill.STRENGTH;
