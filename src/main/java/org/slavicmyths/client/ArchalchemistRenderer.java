@@ -102,6 +102,8 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
                 if(n.name.equals("leftFore")&&transfer>0&&n.parent>=0){
                     localAim.setFromUnnormalized(mats[n.parent]).invert().mul(aimRotation);
                     jointRotation.slerp(localAim,transfer);
+                    float kick=Mth.sin(Mth.PI*Mth.clamp((e.skillTick()+partial-18F)/6F,0,1))*5F;
+                    jointRotation.rotateX(rad(kick*transfer));
                 }
                 var m=mats[j];
                 if(n.parent>=0)m.set(mats[n.parent]);else m.identity();
@@ -155,8 +157,9 @@ public final class ArchalchemistRenderer extends EntityRenderer<Archalchemist>{
         // Both the forearm and the launcher use the SAME joint matrix. No free-floating muzzle.
         matrices[fore].transformPosition(load.set(pivot.x,pivot.y-8F*size,pivot.z));
         pose.pushPose();
-        pose.mulPose(matrices[fore]);
-        pose.translate(pivot.x,pivot.y-reach,pivot.z);
+        matrices[fore].transformPosition(point.set(pivot.x,pivot.y-reach,pivot.z));
+        pose.translate(point.x,point.y,point.z);
+        pose.mulPose(jointRotation.setFromUnnormalized(matrices[fore]));
         pose.scale(size,size,size);
         box(pose,out,0,7.65F,0,5.6F,6.6F,5.5F,0x392c39,light);
         box(pose,out,0,4.25F,0,3.6F,6.8F,3.7F,0x73544d,light);
