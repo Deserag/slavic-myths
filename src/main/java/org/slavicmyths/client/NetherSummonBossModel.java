@@ -16,7 +16,7 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
     private final java.util.List<ModelPart> cloth=new java.util.ArrayList<>(),hairMotion=new java.util.ArrayList<>(),ornaments=new java.util.ArrayList<>();
     private ModelPart leftForearm,rightForearm,leftHand,rightHand,leftShin,rightShin;
     private final boolean morova;
-    private final java.util.List<ModelPart> hem=new java.util.ArrayList<>();
+    private final java.util.List<ModelPart> hem=new java.util.ArrayList<>(),ribbons=new java.util.ArrayList<>();
     public float opacity=1;
     public NetherSummonBossModel(boolean morova) {
         this.morova=morova;
@@ -116,6 +116,13 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
         ModelPart detail_19=geometry.part(128,256);geometry.attach(part_dress,detail_19);cloth.add(detail_19);
         geometry.box(detail_19,0,160,3F,14.558F,4.5F,2F,6.369F,0.7F);
         for(int side:new int[]{-1,1}){
+            ModelPart ribbon=geometry.part(128,256);geometry.attach(part_body,ribbon);ribbon.setPos(side*4.65F,-3.6F,2.95F);ribbon.zRot=side*.16F;ribbons.add(ribbon);
+            geometry.box(ribbon,0,96,-.55F,0,-.24F,1.1F,10.8F,.48F);
+            ModelPart ribbonTip=geometry.part(128,256);geometry.attach(ribbon,ribbonTip);ribbonTip.setPos(0,10.55F,.02F);ribbons.add(ribbonTip);
+            geometry.box(ribbonTip,0,96,-.45F,0,-.2F,.9F,side<0?8.7F:6.4F,.4F);
+            ModelPart crownBranch=geometry.part(128,256);geometry.attach(part_hair,crownBranch);crownBranch.setPos(side*3.65F,-3.65F,-1.85F);crownBranch.zRot=side*.27F;
+            geometry.box(crownBranch,0,128,-.42F,-4.5F,-.42F,.84F,4.6F,.84F);
+            geometry.box(crownBranch,0,128,side<0?-.98F:.32F,-4.05F,-.36F,.66F,1.5F,.72F);
             ModelPart pendant=geometry.part(128,256);geometry.attach(part_body,pendant);pendant.setPos(side*2.35F,-2.7F,-4.55F);ornaments.add(pendant);
             geometry.box(pendant,0,128,-.42F,0,-.22F,.84F,1.1F,.44F);
             geometry.box(pendant,0,96,-.24F,1.12F,-.18F,.48F,1.35F,.36F);
@@ -184,7 +191,7 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
         geometry.box(part_right_leg,0,64,-2.7F,4F,-5F,6F,4F,9F);
         rightShin=geometry.part(128,256);rightShin.setPos(0F,12F,0F);geometry.attach(part_right_leg,rightShin);
         geometry.box(rightShin,0,0,-2.9F,0F,-5.5F,6.4F,7F,9.8F);
-        ModelPart part_cape=geometry.part(128,256);part_cape.setPos(0F,-12F,5F);geometry.attach(root,part_cape);
+        ModelPart part_cape=geometry.part(128,256);part_cape.setPos(0F,-2F,5F);geometry.attach(part_body,part_cape);
         ModelPart detail_24=geometry.part(128,256);geometry.attach(part_cape,detail_24);cloth.add(detail_24);
         geometry.box(detail_24,0,128,-8.7F,-2F,0.5F,17.4F,4F,1.5F);
         ModelPart detail_25=geometry.part(128,256);geometry.attach(part_cape,detail_25);cloth.add(detail_25);
@@ -243,6 +250,7 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
             head.xRot-=morova?.22F:.12F;
         }
         for(int i=0;i<cloth.size();i++){var part=cloth.get(i);part.xRot=(morova?.05F:.035F)*Mth.sin(age*.09F+i*.8F);part.zRot=.025F*Mth.sin(age*.08F+i);}
+        for(int i=0;i<ribbons.size();i++){var part=ribbons.get(i);part.xRot+=.045F*Mth.sin(age*.12F-i*.7F)+.07F*stride;part.zRot+=.035F*Mth.sin(age*.1F+i*.9F);}
         for(int i=0;i<hem.size();i++){var part=hem.get(i);part.xRot=.022F*Mth.sin(age*.11F+i*.72F)+.032F*stride;part.zRot=.009F*Mth.sin(age*.1F+i);}
         for(int i=0;i<hairMotion.size();i++){var part=hairMotion.get(i);part.xRot=.018F*Mth.sin(age*.06F+i);part.zRot=.012F*Mth.sin(age*.07F+i);}
         for(int i=0;i<ornaments.size();i++)ornaments.get(i).zRot=morova?0:.012F*Mth.sin(age*.09F+i);
@@ -251,7 +259,7 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
         leftHand.xRot=rightHand.xRot=morova?.06F*Mth.sin(age*.13F):0;
         if(leftShin!=null){leftShin.xRot=Math.max(0,-leftLeg.xRot)*.35F;rightShin.xRot=Math.max(0,-rightLeg.xRot)*.35F;}
         if(e.action()!=0){
-            float progress=Mth.clamp(e.actionFrame()/(e.action()==8?36F:30F),0,1);progress=progress*progress*(3-2*progress);
+            float progress=Mth.clamp((e.actionFrame()+Mth.clamp(age-e.tickCount,0F,1F))/(e.action()==8?36F:30F),0,1);progress=progress*progress*(3-2*progress);
             switch(e.action()){
                 case 1 -> {leftArm.xRot=-1.25F*progress;rightArm.xRot=-1.25F*progress;head.xRot-=.35F*progress;}
                 case 2 -> {rightArm.xRot=-2.6F*progress;leftArm.xRot=-.55F*progress;body.yRot=.35F*progress;}
@@ -265,9 +273,20 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
             }
         }
         int contact=e.action()==8?36:30;
-        if(e.action()!=0&&e.actionFrame()>=contact){
-            float recovery=1-Mth.clamp((e.actionFrame()-contact)/12F,0,1);recovery=recovery*recovery*(3-2*recovery);
-            leftArm.xRot*=recovery;rightArm.xRot*=recovery;leftArm.zRot*=recovery;rightArm.zRot*=recovery;leftForearm.xRot*=recovery;rightForearm.xRot*=recovery;body.yRot*=recovery;
+        float frame=e.actionFrame()+Mth.clamp(age-e.tickCount,0F,1F);
+        if(e.action()!=0&&frame>contact-5F){
+            float strike=Mth.clamp((frame-(contact-5F))/5F,0F,1F);strike=strike*strike*(3-2*strike);
+            if(e.action()==2||e.action()==8){
+                rightForearm.xRot=Mth.lerp(strike,rightForearm.xRot,.25F);
+                rightArm.xRot=Mth.lerp(strike,rightArm.xRot,.85F);
+                leftArm.xRot=Mth.lerp(strike,leftArm.xRot,-.3F);body.xRot=Mth.lerp(strike,body.xRot,.25F);
+            }else if(e.action()==1||e.action()==3){
+                rightArm.xRot=Mth.lerp(strike,rightArm.xRot,-.9F);leftArm.xRot=Mth.lerp(strike,leftArm.xRot,-.9F);leftArm.zRot=Mth.lerp(strike,leftArm.zRot,-.8F);
+            }
+        }
+        if(e.action()!=0&&frame>=contact){
+            float recovery=1-Mth.clamp((frame-contact)/12F,0,1);recovery=recovery*recovery*(3-2*recovery);
+            leftArm.xRot*=recovery;rightArm.xRot*=recovery;leftArm.zRot*=recovery;rightArm.zRot*=recovery;leftForearm.xRot*=recovery;rightForearm.xRot*=recovery;body.yRot*=recovery;body.xRot*=recovery;
             if(e.action()==2||e.action()==8){rightForearm.xRot=.25F*recovery;rightArm.xRot=.85F*recovery;leftArm.xRot=-.3F*recovery;body.xRot=.25F*recovery;}
             else if(e.action()==1||e.action()==3){rightArm.xRot=-.9F*recovery;leftArm.xRot=-.9F*recovery;leftArm.zRot=-.8F*recovery;}
         }
