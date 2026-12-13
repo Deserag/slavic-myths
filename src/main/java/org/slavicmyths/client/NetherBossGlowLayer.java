@@ -13,10 +13,10 @@ import org.slavicmyths.entity.boss.nether.ritual.NetherSummonBoss;
 public final class NetherBossGlowLayer extends RenderLayer<NetherSummonBoss,NetherSummonBossModel> {
  public NetherBossGlowLayer(RenderLayerParent<NetherSummonBoss,NetherSummonBossModel> parent){super(parent);}
  @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,NetherSummonBoss boss,float walk,float amount,float partial,float age,float yaw,float pitch){
-  if(getParentModel().renderingCopy||boss.isInvisible())return;
+  if(boss.isMorova()||getParentModel().renderingCopy||boss.isInvisible())return;
   var texture=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/"+(boss.isMorova()?"morova_bride":"trizna_flaming_prince")+"_glow.png");
   float opacity=getParentModel().opacity;getParentModel().opacity=opacity*(boss.phase()==1?.35F:boss.phase()==2?.65F:1F);
-  getParentModel().renderToBuffer(pose,buffers.getBuffer(RenderType.eyes(texture)),15728880,OverlayTexture.NO_OVERLAY,0xffffffff);
-  getParentModel().opacity=opacity;
+  try{getParentModel().renderToBuffer(pose,buffers.getBuffer(RenderType.eyes(texture)),15728880,OverlayTexture.NO_OVERLAY,0xffffffff);}
+  finally{getParentModel().opacity=opacity;}
  }
 }
