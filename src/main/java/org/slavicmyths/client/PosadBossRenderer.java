@@ -20,7 +20,7 @@ public final class PosadBossRenderer extends MobRenderer<PosadBoss,PosadBossMode
     @Override public ResourceLocation getTextureLocation(PosadBoss entity) { return entity.kind() == PosadBoss.Kind.BAUK ? BAUK_TEXTURE : MYTAR_TEXTURE; }
     @Override protected void scale(PosadBoss entity, PoseStack pose, float partialTick) { pose.scale(1F, 1F, 1F); }
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(ModEntities.CURSED_MYTAR.get(), context -> new PosadBossRenderer(context, false));
+        event.registerEntityRenderer(ModEntities.CURSED_MYTAR.get(), MytarRenderer::new);
         event.registerEntityRenderer(ModEntities.BAUK.get(), context -> new PosadBossRenderer(context, true));
     }
     @Override protected boolean shouldShowName(PosadBoss boss) { return false; }
