@@ -98,8 +98,8 @@ public final class PosadResidentModel extends HumanoidModel<PosadResidentEntity>
             .texOffs(0, 0).addBox(-3.55F, -10.1F, -3.55F, 7.1F, 1.5F, 7.1F), PartPose.ZERO);
         head.addOrReplaceChild("mushroom_hood", CubeListBuilder.create().texOffs(0, 16)
             .addBox(-4.15F, -8.75F, -4.15F, 8.3F, 1.1F, 8.3F)
-            .texOffs(0, 32).addBox(-4.15F, -7.75F, -4.25F, .75F, 4.2F, .9F)
-            .texOffs(0, 32).addBox(3.4F, -7.75F, -4.25F, .75F, 4.2F, .9F), PartPose.ZERO);
+            .texOffs(0, 32).addBox(-4.186F, -7.822F, -4.358F, 0.75F, 4.2F, 0.9F)
+            .texOffs(0, 32).addBox(3.439F, -7.672F, -4.133F, 0.75F, 4.2F, 0.9F), PartPose.ZERO);
         head.addOrReplaceChild("herbalist_hood", CubeListBuilder.create().texOffs(0, 32)
             .addBox(-4.1F, -8.85F, -4.1F, 8.2F, 1.2F, 8.2F)
             .texOffs(0, 40).addBox(-4.05F, -7.75F, -4.3F, .7F, 4.6F, .85F)
