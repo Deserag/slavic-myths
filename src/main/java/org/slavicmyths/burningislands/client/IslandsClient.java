@@ -21,6 +21,6 @@ public final class IslandsClient {
   @Override protected float getFlipDegrees(IslandsMob e){return 0;}
  }
  public static ResourceLocation texture(IslandsContent.Kind k,boolean glow){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/burning_islands/"+IslandsContent.id(k)+(glow?"_glow":"")+".png");}
- @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){IslandsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->new Renderer(c,k)));}
+ @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){IslandsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->k==IslandsContent.Kind.SLAG_CRAB?new SlagCrabRenderer(c):new Renderer(c,k)));}
  private IslandsClient(){}
 }
