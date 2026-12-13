@@ -44,7 +44,7 @@ public final class MotherBoneConstruct extends Entity{
         if(owner==null||!(w.getEntity(owner) instanceof MotherDragon mother)||!mother.fighting()||age()>=life()){discard();return;}
         entityData.set(AGE,age()+1);
     }
-    @Override public boolean shouldBeSaved(){return false;}
-    @Override protected void readAdditionalSaveData(CompoundTag n){discard();}
+    @Override public boolean shouldBeSaved(){return org.slavicmyths.worldgen.GalleryExhibits.contains(this)&&super.shouldBeSaved();}
+    @Override protected void readAdditionalSaveData(CompoundTag n){if(!org.slavicmyths.worldgen.GalleryExhibits.contains(this))discard();}
     @Override protected void addAdditionalSaveData(CompoundTag n){}
 }

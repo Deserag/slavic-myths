@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_end",
+  "features": ["slavicmyths:end_natural_homes"],
+  "step": "top_layer_modification"
+}

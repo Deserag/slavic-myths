@@ -74,14 +74,16 @@ def build(rig):
                 stride=math.sin(t*2*math.pi/duration)
                 put('leg_-1','rotation',t,[17*stride,0,0]);put('leg_1','rotation',t,[-17*stride,0,0])
                 put('root','position',t,[0,.55*abs(stride),0])
-            # Cloth lags the torso by one to four ticks; folds are independent, not a rigid cape.
+            # Linked folds trail the shoulders, with a delayed motion towards the hem.
             strength=math.sin(math.pi*t/duration)**2
             turn=float((poses[p0]['body']*(1-f)+poses[p1]['body']*f)[1])
-            put('mantle','rotation',t,[-5*strength,turn*.10,1.8*strength*math.sin(t*.19)])
-            for i in range(7):
-                for k in range(4):
-                    wave=math.sin((t-k*1.6)*.25+i*.42)
-                    put(f'cape_{i}_fold_{k}','rotation',t,[strength*(1.1+k*.35)*wave,turn*.012*strength,strength*.5*wave])
+            moving=name in ('walk','dash','hover')
+            put('mantle','rotation',t,[-(8 if moving else 4)*strength,turn*.11,0])
+            for k in range(4):
+                wave=math.sin((t-k*1.8)*.21)
+                put(f'mantle_fold_{k}','rotation',t,[
+                    strength*((-2.4 if moving else -1.3)+(.7+k*.4)*wave),
+                    turn*.018*strength,strength*.46*wave])
             for i in range(8):put(f'panel_{i}','rotation',t,[strength*2*math.cos(i*math.pi/4+t*.15),0,strength*.7*math.sin(t*.2+i)])
             for i in range(5):
                 phase=i*2*math.pi/5+(2*math.pi*t/duration if name in ('walk','hover') else t*.085)

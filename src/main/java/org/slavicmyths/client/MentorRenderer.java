@@ -16,7 +16,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.slavicmyths.entity.boss.end.academy.*;
-/** Rigid hierarchy port of the approved cuboid prototype. Grip and staff share the hand transform. */
+/** Articulated Mentor rig with weapons attached to the corresponding hands. */
 public final class MentorRenderer extends EntityRenderer<Mentor>{
     private static final ResourceLocation RIG=id("academy/mentor_rig.json"),ATLAS=id("textures/entity/academy/magister_materials.png");
     private static final int[][] CORNERS={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}};
@@ -57,6 +57,9 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
     }
     private void animate(Mentor e,float partial){
         float age=(e.tickCount+partial)/20F,speed=e.walkAnimation.speed(partial),walk=e.walkAnimation.position(partial);
+        float bodyYaw=Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot);
+        float headYaw=Mth.rotLerp(partial,e.yHeadRotO,e.yHeadRot);
+        float lookYaw=Mth.clamp(-Mth.wrapDegrees(headYaw-bodyYaw),-52F,52F);
         var skill=e.skill();String name=e.deathTime>0?"death":skill!=MentorSkill.NONE?skill.animation:speed>.045?"walk":"idle";
         var s=animation.getAsJsonObject("S").getAsJsonObject(name);
         float q=e.deathTime>0?Mth.clamp((e.deathTime+partial)/76F,0,1):skill==MentorSkill.NONE?0:Mth.clamp((e.skillTick()+partial)/skill.duration,0,1);
@@ -72,7 +75,6 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
             var rot=l.r.lerp(r.r,t);var tr=l.tr.lerp(r.tr,t);
             if(name.equals("idle")){
                 if(node.equals("body"))rot.x=Mth.sin(age*2)*.7F;
-                if(node.equals("head"))rot.y=Mth.sin(age)*3;
                 if(node.equals("upperR"))rot.x=Mth.sin(age*1.6F)*2;
                 if(node.equals("upperL"))rot.x=Mth.sin(age*1.6F+1)*2;
             }
@@ -84,6 +86,9 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
                     case "handR"->{rot.x=w*9;rot.z=-70;}case "handL"->{rot.x=-w*14;rot.z=-22;}case "root"->tr.y=Math.abs(w)*1.1F;
                 }
             }
+            if(node.equals("head") && e.deathTime==0)rot.y+=lookYaw*(skill==MentorSkill.NONE?1F:.35F);
+            // The spear tilts around the center of the palm, which keeps the shaft clear of the forearm.
+            if(node.equals("spear"))rot.x+=27F;
             if(name.equals("whirl")&&node.equals("root")){float w=Mth.clamp((q-.14F)/.71F,0,1);rot.y=w*720;tr.z=Mth.sin(w*Mth.PI)*6;}
             if(node.startsWith("cape")){int k=node.charAt(4)-'0',z=node.length()>5?node.charAt(6)-'0':0;rot.set(Mth.sin(age*4-k*.38F-z*.9F)*(3+z*1.6F)+intensity*(z==0?-8:-4)+fall*10,Mth.sin(age*2+k)*1.5F,Mth.sin(age*3+k*.7F-z*.5F)*2.5F+(k-3)*(z==0?5:1.2F));}
             if(node.startsWith("chain")){int k=node.charAt(5)-'0';rot.set(Mth.sin(age*5-k*.6F)*(4+intensity*6),0,Mth.sin(age*3-k*.5F)*(4+intensity*3));}

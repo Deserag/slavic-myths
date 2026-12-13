@@ -20,7 +20,7 @@ public final class RitualSpirit extends Monster {
     public boolean mirror(){return entityData.get(MIRROR);}
     public void bind(Chernorizets boss,boolean mirror){owner=boss.getUUID();entityData.set(MIRROR,mirror);}
     public boolean ownedBy(Chernorizets boss){return boss.getUUID().equals(owner);}
-    @Override public boolean shouldBeSaved(){return false;}
+    @Override public boolean shouldBeSaved(){return org.slavicmyths.worldgen.GalleryExhibits.contains(this)&&super.shouldBeSaved();}
     @Override public void aiStep(){super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof Chernorizets boss)||!boss.fighting()){discard();return;}
         var p=boss.targetPlayer(w);if(p==null){setDeltaMovement(Vec3.ZERO);return;}

@@ -70,26 +70,80 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
         private boolean flying(VoidArchitect e,int type,boolean left){var data=e.flight().getList("Weapons",10);for(int i=0;i<data.size();i++){var t=data.getCompound(i);if(t.getInt("Weapon")==type&&t.getBoolean("Left")==left)return true;}return false;}
         @Override public void render(PoseStack p,MultiBufferSource buffers,int light,VoidArchitect e,float limb,float amount,float partial,float time,float yaw,float pitch){
             if(e.isInvisible())return;var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float t=(e.level().getGameTime()%100000+partial),q=e.skill()==VoidArchitectSkill.SWITCH?Mth.clamp((e.skillTick()+partial)/40F,0,1):1;
-            // Independent, opposite-rotating organic ring and arsenal. All coordinates in player-model space.
-            p.pushPose();p.translate(0,.70,.42);p.mulPose(Axis.ZP.rotationDegrees(t*2.1F));for(int i=0;i<72;i++){double a=i*Math.PI/36;float r=1.04F+.045F*Mth.sin(t*.06F+i*.9F),x=(float)Math.cos(a)*r,y=(float)Math.sin(a)*r;p.pushPose();p.translate(x,y,0);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));box(p,v,0,0,0,.16F,.14F,.12F,BLACK,light);box(p,v,0,-.025F,-.066F,.11F,.035F,.027F,MOR,light);if(i%6==0)box(p,v,0,0,-.083F,.07F,.08F,.035F,GLOW,15728880);p.popPose();}p.popPose();
-            p.pushPose();p.translate(0,.70,.64);p.mulPose(Axis.ZP.rotationDegrees(-t*1.26F));for(int i=0;i<96;i++){double a=i*Math.PI/48;float x=(float)Math.cos(a)*1.78F,y=(float)Math.sin(a)*1.78F;p.pushPose();p.translate(x,y,0);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));box(p,v,0,0,0,.13F,.034F,.035F,BLACK,light);if(i%8==0)box(p,v,0,0,-.025F,.07F,.025F,.02F,MOR,light);p.popPose();}p.popPose();
+            renderSeal(p,v,light,t);
+            // Dock the arsenal behind the shoulders, leaving the central silhouette open.
             for(int i=0;i<6;i++){
-                double a=t*-.022+i*Math.PI/3;float x=(float)Math.cos(a)*1.78F,y=.70F+(float)Math.sin(a)*1.78F,z=.66F;
-                p.pushPose();p.translate(x,y,z);box(p,v,0,0,.02F,.16F,.16F,.08F,MOR,light);p.popPose();
+                int side=i<3?-1:1, slot=i%3;
+                float x=side*(.66F+slot*.38F),y=.08F+slot*.37F+.045F*Mth.sin(t*.05F+i),z=.53F+slot*.15F;
+                p.pushPose();p.translate(x,y,z);
+                box(p,v,0,0,.02F,.16F,.28F,.12F,BLACK,light);
+                box(p,v,0,-.03F,-.055F,.042F,.15F,.02F,MOR,light);
+                p.popPose();
                 if(e.skill()==VoidArchitectSkill.SWITCH){float k=i==e.stance()?q:i==e.previousStance()?1-q:0;if(k>0){x=Mth.lerp(k,x,-.38F);y=Mth.lerp(k,y,.72F);z=Mth.lerp(k,z,-.18F);}}
                 else if(i==e.stance())continue;
-                p.pushPose();p.translate(x,y,z);p.mulPose(Axis.ZP.rotationDegrees((float)Math.toDegrees(a)+90));p.scale(.78F,.78F,.78F);if(i==0||i==5){if(!flying(e,i,false)){p.pushPose();p.translate(-.14,0,0);weapon(p,v,i,false,light);p.popPose();}if(!flying(e,i,true)){p.pushPose();p.translate(.14,0,0);weapon(p,v,i,true,light);p.popPose();}}else if(!flying(e,i,false))weapon(p,v,i,false,light);p.popPose();
+                p.pushPose();p.translate(x,y,z);p.mulPose(Axis.ZP.rotationDegrees(side*(24+slot*9)));p.scale(.68F,.68F,.68F);if(i==0||i==5){if(!flying(e,i,false)){p.pushPose();p.translate(-.14,0,0);weapon(p,v,i,false,light);p.popPose();}if(!flying(e,i,true)){p.pushPose();p.translate(.14,0,0);weapon(p,v,i,true,light);p.popPose();}}else if(!flying(e,i,false))weapon(p,v,i,false,light);p.popPose();
             }
             if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
-            float spread=e.skill()==VoidArchitectSkill.WINGS?1.25F:.78F;for(int sign:new int[]{-1,1}){
-                p.pushPose();p.translate(sign*.23,.33,.15);p.mulPose(Axis.YP.rotationDegrees(sign*(30+Mth.sin(t*.08F)*9)*spread));
-                for(int feather=0;feather<18;feather++){float k=feather/17F,x=sign*(.08F+k*1.04F),y=-.12F-k*.44F,tipx=x+sign*(.40F+.28F*k),tipy=y+.60F+.42F*(1-k);segment(p,v,sign*.04F,.12F,0,x,y,.12F,.09F,BLACK,light);segment(p,v,x,y,.12F,tipx,tipy,.18F,.10F,BLACK,light);segment(p,v,x,y+.05F,.06F,tipx,tipy-.12F,.13F,.025F,MOR,light);if(feather%5==0)box(p,v,x,y,.055F,.07F,.07F,.025F,GLOW,15728880);}
-                p.popPose();
-            }
+            for(int side:new int[]{-1,1})renderWing(p,v,light,side,t,e.skill()==VoidArchitectSkill.WINGS);
             // Tendrils branch from the corrupted forearm; anchored to its animation.
             p.pushPose();getParentModel().rightArm.translateAndRotate(p);p.translate(0,.42,0);
             for(int j=0;j<5;j++){float x=0,y=0,z=0;for(int i=1;i<=16;i++){float k=i/16F,nx=-k*(.35F+j*.105F)+.07F*Mth.sin(t*.10F+i*.4F+j),ny=k*(.55F+j*.12F)+.18F*Mth.sin(k*4+j),nz=.22F*Mth.sin(k*5+t*.07F+j);float thick=.10F*(1-k)+.025F;segment(p,v,x,y,z,nx,ny,nz,thick,BLACK,light);if(i%3==0)box(p,v,nx,ny,nz,thick*.65F,thick*.65F,thick*.65F,GLOW,15728880);x=nx;y=ny;z=nz;}}
             p.popPose();
+        }
+
+        private void renderSeal(PoseStack pose,VertexConsumer out,int light,float age){
+            pose.pushPose();
+            pose.translate(0,-.52F,1.45F);
+            pose.mulPose(Axis.ZP.rotationDegrees(age*.38F));
+            int segments=28;
+            for(int i=0;i<segments;i++){
+                float a=i*Mth.TWO_PI/segments,b=((i+1)%segments)*Mth.TWO_PI/segments;
+                sealFace(pose,out,light,GOLD,a,b,1.19F,1.08F,-.06F,-.06F,0,0,-1);
+                sealFace(pose,out,light,EDGE,b,a,1.19F,1.08F,.06F,.06F,0,0,1);
+                float mid=(i+.5F)*Mth.TWO_PI/segments;
+                sealFace(pose,out,light,BLACK,b,a,1.19F,1.19F,-.06F,.06F,Mth.cos(mid),Mth.sin(mid),0);
+                sealFace(pose,out,light,MOR,a,b,1.08F,1.08F,-.06F,.06F,-Mth.cos(mid),-Mth.sin(mid),0);
+                if(i%7==0){
+                    pose.pushPose();
+                    pose.translate(Mth.cos(a)*1.135F,Mth.sin(a)*1.135F,0);
+                    pose.mulPose(Axis.ZP.rotation(a+Mth.PI*.25F));
+                    box(pose,out,0,0,0,.19F,.19F,.17F,GLOW,15728880);
+                    pose.popPose();
+                }
+            }
+            pose.popPose();
+        }
+
+        private void sealFace(PoseStack pose,VertexConsumer out,int light,int color,float a,float b,float outer,float inner,float front,float back,float nx,float ny,float nz){
+            sealVertex(pose,out,light,color,a,outer,front,nx,ny,nz);
+            sealVertex(pose,out,light,color,b,outer,front,nx,ny,nz);
+            sealVertex(pose,out,light,color,b,inner,back,nx,ny,nz);
+            sealVertex(pose,out,light,color,a,inner,back,nx,ny,nz);
+        }
+
+        private void sealVertex(PoseStack pose,VertexConsumer out,int light,int color,float angle,float radius,float z,float nx,float ny,float nz){
+            out.addVertex(pose.last().pose(),Mth.cos(angle)*radius,Mth.sin(angle)*radius,z)
+                .setColor((color>>16)&255,(color>>8)&255,color&255,255)
+                .setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
+                .setNormal(pose.last(),nx,ny,nz);
+        }
+
+        private void renderWing(PoseStack pose,VertexConsumer out,int light,int side,float age,boolean striking){
+            pose.pushPose();
+            pose.translate(side*.20F,.35F,.18F);
+            pose.mulPose(Axis.YP.rotationDegrees(side*((striking?10:29)+Mth.sin(age*.055F)*4)));
+            segment(pose,out,0,0,0,side*.54F,-.46F,.14F,.19F,BLACK,light);
+            segment(pose,out,side*.54F,-.46F,.14F,side*1.18F,-.85F,.28F,.16F,BLACK,light);
+            segment(pose,out,side*1.18F,-.85F,.28F,side*1.73F,-1.03F,.32F,.09F,EDGE,light);
+            for(int i=0;i<5;i++){
+                float root=side*(.30F+i*.23F),top=-.26F-i*.13F,depth=.10F+i*.043F;
+                float elbow=side*(.44F+i*.29F),bottom=.19F+i*.10F;
+                float tip=elbow+side*.24F;
+                segment(pose,out,root,top,depth,elbow,bottom,depth+.12F,.13F-i*.013F,BLACK,light);
+                segment(pose,out,elbow,bottom,depth+.12F,tip,bottom+.32F,depth+.20F,.065F,EDGE,light);
+                segment(pose,out,root,top+.11F,depth-.08F,elbow,bottom-.08F,depth+.04F,.022F,MOR,light);
+            }
+            pose.popPose();
         }
     }
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(VoidArchitectContent.TYPE.get(),VoidArchitectRenderer::new);}

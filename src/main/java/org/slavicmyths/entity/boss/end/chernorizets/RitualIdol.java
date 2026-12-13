@@ -45,8 +45,8 @@ public final class RitualIdol extends Entity {
         state(READY);var p=boss.targetPlayer(w);if(p!=null)request(boss,p,false);
         
     }
-    @Override public boolean shouldBeSaved(){return false;}
-    @Override protected void readAdditionalSaveData(CompoundTag n){discard();}
+    @Override public boolean shouldBeSaved(){return org.slavicmyths.worldgen.GalleryExhibits.contains(this)&&super.shouldBeSaved();}
+    @Override protected void readAdditionalSaveData(CompoundTag n){if(!org.slavicmyths.worldgen.GalleryExhibits.contains(this))discard();}
     @Override protected void addAdditionalSaveData(CompoundTag n){}
     void afterStrike(){cooldown=110+slot()*7;}
 }

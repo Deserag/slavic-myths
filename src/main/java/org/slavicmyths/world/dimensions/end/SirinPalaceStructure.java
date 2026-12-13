@@ -38,6 +38,7 @@ public final class SirinPalaceStructure extends Structure {
         }
         var origin=new BlockPos(x,y,z);
         var piece=new SirinPalacePiece(origin,c.random().nextLong());
+        if(EndNaturalHomesLayout.overlaps(c.seed(),piece.getBoundingBox()))return Optional.empty();
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
     }

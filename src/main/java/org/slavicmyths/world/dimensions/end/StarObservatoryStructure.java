@@ -52,6 +52,7 @@ public final class StarObservatoryStructure extends Structure {
                 if(!clearColumn(c,plan,x,y,z,dx,dz))return Optional.empty();
             var origin=new BlockPos(x,y,z);
             var piece=new StarObservatoryPiece(origin,seed);
+            if(EndNaturalHomesLayout.overlaps(c.seed(),piece.getBoundingBox()))return Optional.empty();
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))
                 return reject(StructureCoverageService.Rejection.WORLD_BOUNDS,"references",0);
             if(!StructureCandidates.clearAccepted(c,c.chunkPos(),id->StructureCandidates.vanilla(id,"end_city")?1:

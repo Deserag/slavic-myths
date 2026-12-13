@@ -9991,5 +9991,7 @@
   "skill.slavicmyths.academy.armor_devourer_tentacles.desc": "Прорыв щупалец: 30 урона и удержание.",
   "skill.slavicmyths.academy.armor_devourer_maw.desc": "48 урона, притягивание и восстановление 12 HP.",
   "skill.slavicmyths.academy.armor_devourer_infection.desc": "Заражённая область радиусом 8 блоков на 8 сек.; 8 урона в секунду.",
-  "tooltip.slavicmyths.academy.cooldown": "Перезарядка: %s сек."
+  "tooltip.slavicmyths.academy.cooldown": "Перезарядка: %s сек.",
+  "slavicmyths.academy.test_world.peaceful": "На мирной сложности боссы Академии не появляются. Выберите лёгкую сложность или выше для проверки арен.",
+  "slavicmyths.academy.test_world.encounters": "Боссы Академии появляются при приближении к их аренам. В творческом режиме их можно осмотреть, а бой проверяется в режиме выживания."
 }

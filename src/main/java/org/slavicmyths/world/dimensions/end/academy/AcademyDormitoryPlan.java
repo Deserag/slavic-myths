@@ -157,7 +157,7 @@ public final class AcademyDormitoryPlan implements AcademyVoxelPlan {
         // Open refectory, long tables and a service counter. Central route stays unobstructed.
         if(y==1&&between(a,6,14)&&between(q,7,23)&&q%8<=1)return TABLE;
         if(y==1&&between(a,6,14)&&between(q,6,24)&&(q%8==2||q%8==7))return z>0?BENCH_N:BENCH_S;
-        if(y==2&&(a==7||a==13)&&between(q,8,24)&&q%8==0)return CANDLE_LIGHT;
+        if(y==2&&(a==7||a==13)&&between(q,8,23)&&q%8==0)return CANDLE_LIGHT;
         if(y==1&&between(a,6,15)&&z==27)return TABLE;
         if(y==2&&a%4==0&&a>=8&&z==27)return ARCANE_BOOKS;
         if(a==18&&q%10==0&&y<=roof(a,q)-3)return y%10==0?TRIM:COLUMN;

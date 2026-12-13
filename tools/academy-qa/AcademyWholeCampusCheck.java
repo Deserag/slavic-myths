@@ -18,7 +18,11 @@ public final class AcademyWholeCampusCheck {
             for(int d=0;d<4;d++)for(int dy=-1;dy<=1;dy++){
                 int a=x+dx[d],b=y+dy,c=z+dz[d];
                 if(!stand(v,a,b,c))continue;
-                if(dy!=0&&!AcademyLibraryCheck.stair(at(v,x,y-1,z))&&!AcademyLibraryCheck.stair(at(v,a,b-1,c)))continue;
+                if(dy!=0){
+                    int uphillX=dy*dx[d],uphillZ=dy*dz[d];
+                    var uphill=uphillX>0?STAIR_EAST:uphillX<0?STAIR_WEST:uphillZ>0?STAIR_SOUTH:STAIR_NORTH;
+                    if((dy>0?at(v,a,b-1,c):at(v,x,y-1,z))!=uphill)continue;
+                }
                 if(dy>0&&!AcademyLibraryCheck.free(at(v,x,y+2,z)))continue;
                 if(dy<0&&!AcademyLibraryCheck.free(at(v,a,b+2,c)))continue;
                 int next=id(a,b,c);if(!seen.get(next)){seen.set(next);queue[tail++]=next;}
@@ -56,6 +60,8 @@ public final class AcademyWholeCampusCheck {
             reached(seen,c,h-9,0,"library archive");
             for(int f=-1;f<=4;f++)for(int side:new int[]{-1,1})for(int sign:new int[]{-1,1}){
                 reached(seen,c+side*31,h+f*10+1,sign*8,"library room");rooms++;
+                for(int aisle:new int[]{12,20,28})
+                    reached(seen,c+side*26,h+f*10+1,sign*aisle,"library shelf aisle");
             }
             c=AcademyCampusPlan.DORM_Z;h=p.dormHeight();
             reached(seen,0,h+1,c,"refectory");

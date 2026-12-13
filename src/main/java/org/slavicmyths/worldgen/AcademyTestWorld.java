@@ -5,13 +5,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import com.mojang.logging.LogUtils;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.flat.FlatLayerInfo;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 /** Only the exact Academy superflat template opts into one automatic pre-login campus build.
@@ -39,6 +43,16 @@ public final class AcademyTestWorld {
         @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){tag.putInt("Phase",phase);return tag;}
     }
     private static State state(ServerLevel level){return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(State::new,(tag,registries)->State.load(tag)),KEY);}
+    @SubscribeEvent
+    public static void explainEncounters(PlayerEvent.PlayerLoggedInEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        ServerLevel level = player.getServer().overworld();
+        if (!isAcademyPreset(level) || state(level).phase() != COMPLETE) return;
+        String message = level.getDifficulty() == Difficulty.PEACEFUL
+                ? "slavicmyths.academy.test_world.peaceful"
+                : "slavicmyths.academy.test_world.encounters";
+        player.sendSystemMessage(Component.translatable(message));
+    }
     @SubscribeEvent public static void beforePlayers(ServerStartedEvent e){
         var level=e.getServer().overworld();
         if(!isAcademyPreset(level))return;

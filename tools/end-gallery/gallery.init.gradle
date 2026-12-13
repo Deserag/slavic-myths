@@ -1,0 +1,27 @@
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    p.sourceSets { mergeSafety {
+        java.srcDir 'tools/tests/ships/client-safety/java'
+        java.srcDir 'tools/end-gallery'
+        resources.srcDir 'tools/tests/ships/client-safety/resources'
+    } }
+    p.sourceSets.mergeSafety.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.mergeSafety.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    def safety = p.neoForge.mods.create('ship_client_safety')
+    safety.sourceSet(p.sourceSets.mergeSafety)
+    def client = p.neoForge.runs.client
+    client.loadedMods.set([p.neoForge.mods.slavicmyths, safety])
+    def dimensions = p.hasProperty('dimensionGallery')
+    client.systemProperty 'slavicmyths.dimensionGallery', dimensions.toString()
+    def bossVisuals = p.hasProperty('bossVisuals')
+    client.systemProperty 'slavicmyths.academyStageTwo', p.hasProperty('academyStageTwo').toString()
+    client.systemProperty 'slavicmyths.bossVisuals', bossVisuals.toString()
+    client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals).toString()
+    client.systemProperty 'slavicmyths.endGalleryNatural', p.hasProperty('endGalleryNatural') ? 'true' : 'false'
+    client.gameDirectory = p.file(p.property('endGalleryDir'))
+    client.systemProperty 'shipqa.isolated', 'true'
+    client.systemProperty 'shipqa.visible', 'true'
+    client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery', '--width', '960', '--height', '540'
+    client.jvmArgument '-Xmx2400M'
+    client.jvmArgument '-XX:ActiveProcessorCount=4'
+}

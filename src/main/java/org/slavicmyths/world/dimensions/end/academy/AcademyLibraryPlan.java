@@ -27,8 +27,10 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
     }
     private static AcademyMainPlan.Material door(int z,int l){return z>0?(l==1?DOOR_SOUTH_LOWER:DOOR_SOUTH_UPPER):(l==1?DOOR_NORTH_LOWER:DOOR_NORTH_UPPER);}
     private static AcademyMainPlan.Material chair(int z){return z>0?CHAIR_S:CHAIR_N;}
-    private static boolean lane(int a,int z,int f){return range(a,f%2==0?37:43,f%2==0?39:45)&&range(z,-5,4);}
-    private static int step(int z,int f){return f%2==0?z+6:5-z;}
+    private static boolean lane(int a,int z,int f){
+        return f%2==0 ? range(a,37,39)&&range(z,-4,5) : range(a,43,45)&&range(z,-5,4);
+    }
+    private static int step(int z,int f){return f%2==0?z+5:5-z;}
     private static AcademyMainPlan.Material stair(int a,int y,int z){
         for(int f=0;f<5;f++)if(lane(a,z,f)){
             int at=-10+f*10+step(z,f);
@@ -252,12 +254,12 @@ public final class AcademyLibraryPlan implements AcademyVoxelPlan {
         // Framed ceiling and bookcase alcoves. Walls are kept clear immediately behind glazing.
         if(l==9&&(a==26||a==46||q%8==0))return BEAM;
         if((a==26||a==46)&&q%8==0&&l>=4)return l==8?TRIM:STONE_RIB;
-        if(a==26&&q>=8&&q<=29&&q%8<=5&&l<=6)return l==6?BEAM:l==1?WOOD:LIBRARY_SHELF_X;
+        if(a==26&&q>=8&&q<=29&&q%8<=5&&q%8!=4&&l<=6)return l==6?BEAM:l==1?WOOD:LIBRARY_SHELF_X;
         if(a==46&&q>=9&&q<=30&&q%8<=5&&l<=5)return l==5?BEAM:BOOK_CASE;
         if(a==31&&q<=9)return null;
         String t=room(f,x,z);
         if(t.equals("reading")||t.equals("reading_small")){
-            if(l==1&&range(q,12,27)&&q%5==2&&(range(a,29,33)||range(a,39,43)))return TABLE;
+            if(l==1&&range(q,12,27)&&q%5==2&&a!=31&&(range(a,29,33)||range(a,39,43)))return TABLE;
             if(l==1&&range(q,11,26)&&q%5==1&&(a==30||a==32||a==40||a==42))return chair(z);
             if(l==2&&q%10==2&&(a==32||a==42)&&range(q,12,27))return ARCANE_BOOKS;
             if(l==2&&q==22&&a==30)return CANDLE_LIGHT;

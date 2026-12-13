@@ -8,10 +8,11 @@ import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.entity.boss.end.sirin.*;
 
-/** Player-proportioned articulated guard: layered robe, crown, hair and independent two-joint feather wings. */
+/** Layered robe, crown and articulated mythic wings for Sirin. */
 public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/sirin.png");
     public SirinRenderer(EntityRendererProvider.Context c){super(c,new Model(),1.15F);addLayer(new ItemInHandLayer<>(this,c.getItemInHandRenderer()));}
@@ -20,10 +21,10 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
     @Override public boolean shouldRender(Sirin e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(10));}
     @Override protected void scale(Sirin e,com.mojang.blaze3d.vertex.PoseStack pose,float partial){pose.scale(3F,3F,3F);}
     public static final class Model extends HumanoidModel<Sirin> {
-        private final ModelPart[][] wings=new ModelPart[3][2];
+        private final ModelPart[] wings=new ModelPart[2];
         private final ModelPart hair,skirtL,skirtR,ribbonL,ribbonR,halo;
         private static final int IVORY=64,GOLD=96,PURPLE=128,HAIR=160,SKIN=192,DARK=224;
-        Model(){super(bake());for(int i=0;i<3;i++){wings[i][0]=body.getChild("wing_l_"+i);wings[i][1]=body.getChild("wing_r_"+i);}hair=head.getChild("hair");halo=head.getChild("halo");
+        Model(){super(bake());wings[0]=body.getChild("wing_l");wings[1]=body.getChild("wing_r");hair=head.getChild("hair");halo=head.getChild("halo");
             skirtL=body.getChild("skirt_l");skirtR=body.getChild("skirt_r");ribbonL=body.getChild("ribbon_l");ribbonR=body.getChild("ribbon_r");}
         private static CubeListBuilder cube(int u,int v,float x,float y,float z,float w,float h,float d){return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);}
         private static void box(CubeListBuilder b,int u,int v,float x,float y,float z,float w,float h,float d){b.texOffs(u,v).addBox(x,y,z,w,h,d);}
@@ -83,40 +84,91 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
                 box(ribbon,GOLD,32,-1,11.5F,-.6F,2,1.5F,1);
                 for(int i=0;i<3;i++)box(ribbon,GOLD,32,-.25F,2+i*3,-.67F,.5F,1.4F,.3F);
                 part(body,"ribbon_"+side,ribbon,s*1.4F,8.8F,-2.8F);
-                for(int pair=0;pair<3;pair++){
-                var wing=cube(IVORY,64,s<0?-8:0,-1,0,8,2,2.2F);
-                box(wing,GOLD,32,s<0?-4:0,-1.4F,-.4F,4,2.8F,2.7F);
-                for(int i=0;i<9;i++){
-                    float a=1+i*.7F,fx=s<0?-a-1.6F:a;float len=6+i*.55F;
-                    box(wing,i%2==0?IVORY:HAIR,64,fx,.6F+i*.18F,.3F,1.55F,len,1.2F);
-                    box(wing,PURPLE,64,fx+.16F,.6F+i*.18F+len, .4F,1.2F,2.2F,1);
-                    box(wing,IVORY,96,fx,.2F+i*.18F,-.25F,1.7F,3.6F,1.2F);
+                var base=CubeListBuilder.create();
+                feather(base,s,IVORY,2,-1.7F,0,6,5.3F,3.8F);
+                feather(base,s,GOLD,3,-2.05F,-.2F,5,1.7F,3.4F);
+                var wing=part(body,"wing_"+side,base,s*2.7F,2.4F,2.5F);
+
+                var inner=CubeListBuilder.create();
+                feather(inner,s,IVORY,6,-2.2F,.2F,12.6F,4.2F,3.1F);
+                feather(inner,s,HAIR,7,-.5F,2.1F,10,5.1F,2.0F);
+                feather(inner,s,GOLD,6.1F,-2.5F,-.08F,12.2F,.95F,2.8F);
+                for(int i=0;i<5;i++){
+                    feather(inner,s,i%2==0?IVORY:HAIR,1.8F+i*2.38F,1.7F-i*.38F,
+                        .25F+i*.14F,2.8F,6.2F+i*1.25F,1.8F);
+                    feather(inner,s,PURPLE,2F+i*2.38F,6.9F+i*.87F,
+                        .43F+i*.14F,2.35F,1.8F,1.48F);
                 }
-                var w=part(body,"wing_"+side+"_"+pair,wing,s*2.7F,1.4F+pair*3.5F,2.1F+pair*.5F);
-                var tip=cube(IVORY,64,s<0?-9:0,-.6F,0,9,1.8F,1.7F);
-                for(int i=0;i<8;i++){
-                    float a=i*1.15F,fx=s<0?-a-1.5F:a;float len=10-i*.65F;
-                    box(tip,i%2==0?IVORY:HAIR,64,fx,.5F+i*.25F,0,1.5F,len,1.1F);
-                    box(tip,PURPLE,64,fx+.15F,.5F+i*.25F+len,.1F,1.2F,2,1);
-                    box(tip,HAIR,96,fx,.1F+i*.25F,-.35F,1.5F,4.2F,1);
+                var main=part(wing,"main",inner,s*4.3F,-.4F,.5F);
+                var outer=CubeListBuilder.create();
+                feather(outer,s,IVORY,4.8F,-2.6F,.25F,10.8F,3.8F,2.65F);
+                feather(outer,s,HAIR,6.6F,-.8F,2F,10.2F,3.5F,1.8F);
+                var tip=part(main,"tip",outer,s*11.2F,-1.05F,.65F);
+                var quills=CubeListBuilder.create();
+                for(int i=0;i<6;i++){
+                    float featherX=1.05F+i*2.26F, y=-.85F-i*.48F, z=.22F+i*.12F;
+                    float length=9.7F+i*.92F;
+                    feather(quills,s,i%2==0?IVORY:HAIR,featherX,y,z,2.65F,length,1.75F);
+                    feather(quills,s,PURPLE,featherX+.16F,y+length-1.6F,z+.16F,2.05F,3.2F,1.38F);
+                    feather(quills,s,IVORY,featherX-.18F,y+.5F,z-.57F,1.65F,4.6F+i*.28F,.93F);
                 }
-                part(w,"tip",tip,s*7.2F,0,.2F);
+                part(tip,"quills",quills,0,0,0);
+                for(int tier=0;tier<2;tier++){
+                    var coverts=CubeListBuilder.create();
+                    feather(coverts,s,HAIR,3.8F,-1,0,8.5F,2.25F,2.6F);
+                    feather(coverts,s,IVORY,4.2F,-1.34F,-.15F,7.3F,1.3F,1.8F);
+                    var lower=part(body,"lower_"+side+"_"+tier,coverts,s*2.7F,5.6F+tier*2.3F,3.7F+tier*1.1F);
+                    var fan=CubeListBuilder.create();
+                    for(int i=0;i<4;i++){
+                        float xFan=1.2F+i*1.9F,yFan=-i*.34F,zFan=i*.17F;
+                        float length=4.2F+i*1.25F;
+                        feather(fan,s,i%2==0?IVORY:HAIR,xFan,yFan,zFan,2.18F,length,1.55F);
+                        feather(fan,s,PURPLE,xFan+.12F,yFan+length-1,zFan+.12F,1.65F,2.1F,1.17F);
+                    }
+                    part(lower,"fan",fan,s*6.2F,.15F,.35F);
                 }
+
             }
             return LayerDefinition.create(mesh,256,256).bakeRoot();
         }
+        private static void feather(CubeListBuilder layer,int side,int color,float x,float y,float z,float width,float height,float depth){
+            box(layer,color,64,side*x-width*.5F,y,z,width,height,depth);
+        }
+
         @Override public void setupAnim(Sirin e,float walk,float amount,float age,float yaw,float pitch){
             super.setupAnim(e,walk,amount,age,yaw,pitch);hat.visible=false;
             body.xRot=0;body.yRot=0;head.yRot=yaw*.01745F;head.xRot=pitch*.01745F;
-            float time=e.skillTick(),cast=e.skill()==SirinSkill.NONE?0:(float)Math.sin(Math.min(1,time/e.skill().duration)*Math.PI);
+            float time=e.skillTick();
+            float cast=e.skill()==SirinSkill.NONE?0:Mth.sin(Mth.clamp((time+age-e.tickCount)/e.skill().duration,0F,1F)*Mth.PI);
             boolean strike=e.skill().kind==SirinSkill.Kind.WING||e.skill().kind==SirinSkill.Kind.WIND;
-            for(int i=0;i<3;i++)for(int j=0;j<2;j++){
-                var w=wings[i][j];w.visible=i<2||e.phase()==3;
-                float sign=j==0?1:-1;float wave=(float)Math.sin(age*.25-i*.8);
-                w.zRot=sign*(-.72F+i*.55F+wave*.22F+(strike?cast*.5F:0));
-                w.yRot=sign*(-.12F-wave*.12F);w.xRot=.08F*i;
-                var tip=w.getChild("tip");tip.zRot=sign*(-.24F+(float)Math.sin(age*.25-i*.8-.7F)*.28F);tip.yRot=sign*wave*.14F;
-                if(e.deathTime>0)w.zRot=sign*.85F;
+            float movement=Mth.clamp(amount,0,1);
+            float extension=Math.max(movement*.62F,cast*(strike?1F:.36F));
+            float wave=Mth.sin(age*(.13F+.09F*movement))*(.045F+.17F*movement);
+            float fold=e.deathTime>0?Mth.clamp(e.deathTime/20F,0,1):0;
+            for(int j=0;j<wings.length;j++){
+                float sign=j==0?1F:-1F;
+                var root=wings[j];
+                var main=root.getChild("main");
+                var tip=main.getChild("tip");
+                var quills=tip.getChild("quills");
+                root.yRot=sign*(-.84F+extension*.65F-fold*.15F);
+                root.zRot=sign*(.39F-extension*.77F+wave+fold*.38F);
+                main.yRot=sign*(-.36F+extension*.29F);
+                main.zRot=sign*(.24F-extension*.48F+wave*.44F);
+                tip.yRot=sign*(-.42F+extension*.37F);
+                tip.zRot=sign*(.19F-extension*.42F+wave*.65F);
+                quills.zRot=sign*(wave*.35F-extension*.09F);
+                String side=j==0?"l":"r";
+                for(int tier=0;tier<2;tier++){
+                    var lower=body.getChild("lower_"+side+"_"+tier);
+                    lower.visible=tier==0||e.phase()==3;
+                    lower.yRot=sign*(-.91F+tier*.32F+extension*.48F);
+                    lower.zRot=sign*(.43F+tier*.17F-extension*.20F+wave*.55F+fold*.07F);
+                    var fan=lower.getChild("fan");
+                    fan.yRot=sign*(-.29F+extension*.17F);
+                    fan.zRot=sign*(.15F-extension*.15F+wave*.35F);
+                }
+
             }
             hair.xRot=-.16F+(float)Math.sin(age*.12)*.08F;
             halo.zRot=age*.012F;halo.yRot=0;

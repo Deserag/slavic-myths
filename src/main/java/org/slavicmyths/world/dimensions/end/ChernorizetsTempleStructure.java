@@ -54,6 +54,7 @@ public final class ChernorizetsTempleStructure extends Structure {
         }
         if(support*100<n*90)return Optional.empty();
         var at=new BlockPos(x,y,z);var piece=new ChernorizetsTemplePiece(at,c.random().nextLong());
+        if(EndNaturalHomesLayout.overlaps(c.seed(),piece.getBoundingBox()))return Optional.empty();
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         // Nearby random-spread candidates are not actual structures: many are discarded by
         // their own terrain and biome tests. Only accepted native bounding boxes can veto this site.

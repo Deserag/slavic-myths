@@ -80,7 +80,7 @@ public final class AcademyLibraryCheck {
             }
             for(int flight=0;flight<5;flight++)for(int s:new int[]{-1,1}){
                 int floor=h+flight*10,lo=flight%2==0?37:43,hi=lo+2;
-                int landing=flight%2==0?4:-5;
+                int landing=flight%2==0?5:-5;
                 reached(seen,c+s*(lo+1),floor+1,landing,"library stair landing "+flight+" "+s);
                 for(int offset=1;offset<=3;offset++){
                     int z=landing+(flight%2==0?-offset:offset);

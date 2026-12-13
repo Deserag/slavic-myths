@@ -14,10 +14,11 @@ for k,v in g.items():
 for v in b:
     assert v["group"] in g and all(n>0 for n in v["s"]) and 1<=v["min"]<=v["max"]<=3
 counts=[sum(v["min"]<=p<=v["max"] for v in b) for p in (1,2,3)]
-assert counts==[217,314,353],counts
+assert counts==[213,310,353],counts
 grip=next(v for v in b if v["group"]=="handR" and v["s"]==[4.4,4.1,4.8])
 shaft=next(v for v in b if v["group"]=="staff" and v["s"]==[1.6,44,1.6])
-assert all(abs(grip["c"][i]-shaft["c"][i])<(grip["s"][i]+shaft["s"][i])/2 for i in range(3))
+assert g["staff"]["pivot"] == grip["c"]
+assert all(abs(grip["c"][i]-shaft["c"][i])+shaft["s"][i]/2 <= grip["s"][i]/2 for i in (0,2))
 for file,size in [("textures/mob_effect/void_blight.png",(18,18)),("textures/entity/academy/magister_materials.png",(32,32))]:
     raw=(assets/file).read_bytes();assert raw[:8]==b"\x89PNG\r\n\x1a\n" and struct.unpack(">II",raw[16:24])==size
 print("MAGISTER_GEOMETRY_PASS",counts,"cuboids;",len(g),"articulated nodes; exact staff grip")

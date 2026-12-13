@@ -9975,5 +9975,7 @@
   "skill.slavicmyths.academy.armor_devourer_tentacles.desc": "Tentacle eruption: 30 damage and restraint.",
   "skill.slavicmyths.academy.armor_devourer_maw.desc": "48 damage, pull and restore 12 HP.",
   "skill.slavicmyths.academy.armor_devourer_infection.desc": "Infected zone, radius 8 blocks for 8 seconds; 8 damage per second.",
-  "tooltip.slavicmyths.academy.cooldown": "Cooldown: %s sec."
+  "tooltip.slavicmyths.academy.cooldown": "Cooldown: %s sec.",
+  "slavicmyths.academy.test_world.peaceful": "Academy bosses do not appear on Peaceful. Choose Easy or higher to test the arena encounters.",
+  "slavicmyths.academy.test_world.encounters": "Academy bosses appear when you approach their arenas. Creative mode lets you inspect them; use Survival to test combat."
 }

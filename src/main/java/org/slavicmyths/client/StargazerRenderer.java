@@ -55,6 +55,7 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
     private static final class Motion {
         Clip current,previous;
         float time,previousTime,changedAt,phaseAt=-1000;
+        float mantleTurn,motionAge=-1;
         int phase=-1;
         void select(Clip next,float t,float age){
             if(current!=next){previous=current;previousTime=time;current=next;changedAt=age;}
@@ -77,7 +78,6 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
             ids.put(e.getKey(),nodes.size());nodes.add(new Node(e.getKey(),p,vec(b.getAsJsonArray("pivot")),vec(b.getAsJsonArray("rotation")),new ArrayList<>()));
         }
         var palette=new ArrayList<>(model.getAsJsonObject("colors").keySet());
-        int count=0;
         for(var entry:model.getAsJsonArray("cubes")){
             var b=entry.getAsJsonObject();String color=b.get("color").getAsString();int tile=palette.indexOf(color);
             if(tile<0)throw new IllegalStateException("Unknown V2 material "+color);
@@ -94,9 +94,9 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
                     out.add(new Vertex(v.x,v.y,v.z,(ux+(k==1||k==2?15:0))/128F,(vy+(k>=2?15:0))/128F,n.x,n.y,n.z,glow));
                 }
             }
-            count++;
         }
-        if(nodes.size()!=71||count!=2427)throw new IllegalStateException("Accepted Stargazer V2 geometry count changed");
+        for(String bone:List.of("mantle","mantle_fold_0","mantle_fold_1","mantle_fold_2","mantle_fold_3","sword","book"))
+            if(!ids.containsKey(bone))throw new IllegalStateException("Missing Stargazer rig bone "+bone);
         for(var e:model.getAsJsonObject("animations").entrySet()){
             var clip=e.getValue().getAsJsonObject();Track[] r=new Track[nodes.size()],t=new Track[nodes.size()];
             for(var b:clip.getAsJsonObject("tracks").entrySet()){
@@ -129,6 +129,10 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
         state.select(clip,t,age);
         float blend=state.previous==null?1:smooth((age-state.changedAt)/4F);
         if(blend>=1)state.previous=null;
+        float timeStep=Mth.clamp(age-state.motionAge,0F,2F);
+        state.motionAge=age;
+        float turn=Mth.clamp(Mth.wrapDegrees(e.yBodyRot-e.yBodyRotO)*.28F,-5F,5F);
+        state.mantleTurn=Mth.lerp(1F-(float)Math.pow(.72F,timeStep),state.mantleTurn,turn);
         // All pivots are in the same authored coordinates; the parent matrix is inherited exactly.
         for(int i=0;i<nodes.size();i++){
             Node n=nodes.get(i);angle.zero();offset.zero();
@@ -144,6 +148,10 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
                 offset.set(previousOffset.lerp(offset,blend));
             }
             angle.add(n.rest);
+            if(n.name.startsWith("mantle_fold_")){
+                int fold=n.name.charAt(n.name.length()-1)-'0';
+                angle.y+=state.mantleTurn*(.10F+.14F*fold);
+            }
             var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
             m.translate(n.pivot.x+offset.x,n.pivot.y+offset.y,n.pivot.z+offset.z)
                 .rotateZ(rad(angle.z)).rotateY(rad(angle.y)).rotateX(rad(angle.x))

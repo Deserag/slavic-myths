@@ -4,13 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /** Deferred vanilla chest loot. No rewards from the future boss or refill on reload. */
 public final class KoscheiCastleLoot {
-    public static void initialize(ServerLevel world,BlockPos pos,KoscheiCastlePlan.Material material){
+    public static void initialize(WorldGenLevel world,BlockPos pos,KoscheiCastlePlan.Material material){
         String path=switch(material){
             case CHEST_SUPPLY -> "supplies";
             case CHEST_ARCHIVE -> "archive";

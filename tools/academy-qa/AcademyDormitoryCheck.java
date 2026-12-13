@@ -46,6 +46,10 @@ public final class AcademyDormitoryCheck {
             }
             reached(seen,0,h+1,c,"refectory");
             reached(seen,0,h-9,c,"basement store");
+            for(int x:new int[]{-13,-7,7,13})for(int z=c-24;z<=c+24;z++){
+                if(p.material(x,h+2,z)==CANDLE_LIGHT)
+                    require(p.material(x,h+1,z)==TABLE,"refectory candle without table "+x+" "+z);
+            }
             int beds=0,rooms=0;
             for(int f=-1;f<=3;f++)for(int side:new int[]{-1,1})for(int sign:new int[]{-1,1})for(int a:new int[]{30,47}){
                 int y=h+f*10+1,x=side*a,z=c+sign*8;

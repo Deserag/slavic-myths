@@ -46,6 +46,7 @@ public final class DragonMotherIslandStructure extends Structure {
             }
         }
         var origin=new BlockPos(x,y,z);var piece=new DragonMotherIslandPiece(origin,seed);
+        if(EndNaturalHomesLayout.overlaps(c.seed(),piece.getBoundingBox()))return Optional.empty();
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
     }

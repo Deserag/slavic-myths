@@ -130,7 +130,11 @@ public final class AcademyGenerationJobs {
         var m=plan.material(x,y,z);if(m==null)return Blocks.AIR.defaultBlockState();
         var s=state(m);return rail(m)?railState(plan,x,y,z,s):s;
     }
-    private static void writeSign(ServerLevel w,BlockPos pos,AcademyVoxelPlan plan,AcademyMainPlan.Material m,int dx,int dy,int dz){
+    public static void writePlannedSign(net.minecraft.world.level.BlockGetter world,BlockPos pos,AcademyVoxelPlan plan,int dx,int dy,int dz){
+        writeSign(world,pos,plan,plan.material(dx,dy,dz),dx,dy,dz);
+    }
+
+    private static void writeSign(net.minecraft.world.level.BlockGetter w,BlockPos pos,AcademyVoxelPlan plan,AcademyMainPlan.Material m,int dx,int dy,int dz){
 if((m==AcademyMainPlan.Material.ROOM_SIGN_N||m==AcademyMainPlan.Material.ROOM_SIGN_S)&&w.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign){
 String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));

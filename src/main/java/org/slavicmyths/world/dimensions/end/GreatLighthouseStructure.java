@@ -38,6 +38,7 @@ public final class GreatLighthouseStructure extends Structure {
         if(!StructureCandidates.clear(c,id->StructureCandidates.vanilla(id,"end_city")?12:0))return Optional.empty();
         var origin=new BlockPos(x,y,z);
         var piece=new GreatLighthousePiece(origin,c.random().nextLong());
+        if(EndNaturalHomesLayout.overlaps(c.seed(),piece.getBoundingBox()))return Optional.empty();
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
         return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));
     }
