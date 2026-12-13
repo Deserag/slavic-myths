@@ -18,6 +18,7 @@ public final class NetherSummonBossModel extends EntityModel<NetherSummonBoss> {
     private final boolean morova;
     private final java.util.List<ModelPart> hem=new java.util.ArrayList<>(),ribbons=new java.util.ArrayList<>();
     public float opacity=1;
+    boolean renderingCopy;
     public NetherSummonBossModel(boolean morova) {
         this.morova=morova;
         var geometry=new FolkModelGeometry();
