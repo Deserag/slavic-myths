@@ -69,7 +69,11 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
                 case "head" -> {x=physical?-12*attack+9*strike:-6*attack;y=-7*attack;}
                 case "armR" -> {x=skill==MagisterSkill.NONE?Mth.sin(walk*.6F)*12*speed:physical?-120*attack+65*strike:-65*attack;z=physical?-23*attack+24*strike:-12*attack;if(skill==MagisterSkill.BOLTS)x=-45*attack-35*strike;if(skill==MagisterSkill.SCHOOL){x=-130*attack;z=-30*attack;}if(skill==MagisterSkill.BEAM)x=-95*attack;if(skill==MagisterSkill.BOOKS||skill==MagisterSkill.REFLECTIONS){x=-45*attack;z=-58*attack;}if(skill==MagisterSkill.HALO){x=-75*attack;z=-40*attack;}z-=surge*28;z+=death*16;}
                 case "armL" -> {x=skill==MagisterSkill.NONE?-Mth.sin(walk*.6F)*17*speed:physical?-56*attack+35*strike:-77*attack;z=18*attack+10*strike;if(skill==MagisterSkill.BOOKS||skill==MagisterSkill.REFLECTIONS||skill==MagisterSkill.HALO)z=58*attack;if(skill==MagisterSkill.BEAM){x=-92*attack;z=7*attack;}if(skill==MagisterSkill.REWRITE){x=-42*attack;z=55*attack;}z+=surge*28;z-=death*16;}
-                case "handR" -> {x=32+(physical?58*attack+42*strike:8*attack);z=death*12;}
+                case "handR" -> {
+                    // Carry the staff forward of the forearm when idle. Retain the authored strike pose.
+                    x=Mth.lerp(attack,48F,32F)+(physical?58*attack+42*strike:8*attack);
+                    z=death*12;
+                }
                 case "legR" -> {x=Mth.sin(walk*.6F)*24*speed-15*strike;z=-8*attack;}
                 case "legL" -> {x=-Mth.sin(walk*.6F)*24*speed+15*strike;z=8*attack;}
                 case "halo" -> {y=Mth.sin(age*.045F)*5;dy=Mth.sin(age*.11F)*.35F+surge*2-death*8;}
