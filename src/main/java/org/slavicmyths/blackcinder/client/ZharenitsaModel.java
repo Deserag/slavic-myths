@@ -20,7 +20,7 @@ import java.util.Map;
 public final class ZharenitsaModel extends EntityModel<CinderMob> {
     public static final ResourceLocation ATLAS=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/cinder/zharenitsa_c.png");
     private static final ResourceLocation RIG=ResourceLocation.fromNamespaceAndPath("slavicmyths","cinder_rigs/zharenitsa_c.json");
-    private static final int TRIANGLES=1664;
+    private static final int TRIANGLES=1792;
     private static final float DEG=(float)(Math.PI/180);
     private enum Role { NONE,ROOT,BODY,HEAD,HAIR,HAIRTIP,CROWN,SPIKE,DRESS,PANEL,TASSEL,MANTLE,SLEEVE,HEART,ARM,FOREARM,HAND }
     private record Node(float[] mesh,float x,float y,float z,float rx,float ry,float rz,float sx,float sy,float sz,Role role,int side,int index,int[] children){}
@@ -83,12 +83,12 @@ public final class ZharenitsaModel extends EntityModel<CinderMob> {
             case ROOT -> {y+=.6F*sin(age*2.2F)*(1-death)-death*7F;rx+=.09F*move+death*.55F;rz+=.055F*hurt+death*.19F;}
             case BODY -> {ry+=.05F*sin(age*1.25F)*move+(action==Action.SHIFT?.30F*hold:0);rx-=.07F*hold;}
             case HEAD -> {ry+=look;rx+=lookPitch-.09F*hold;}
-            case HAIR -> {rx+=.065F*wave+.15F*move+.16F*active+.14F*phase;rz+=side*(.04F*sin(age*2.4F+i*.7F)+.13F*active+.10F*phase);}
-            case HAIRTIP -> {rx+=.11F*sin(age*2.7F-i*.78F-.7F)+.22F*move+.20F*active+.14F*phase;rz+=side*.12F*phase;}
-            case CROWN -> rz+=.018F*sin(age*1.9F);
-            case SPIKE -> rz-=side*.09F*phase;
-            case DRESS -> {rx+=-.035F*move+.04F*sin(age*1.7F);ry+=.045F*sin(age*1.8F)*move;}
-            case PANEL,TASSEL -> {rx+=.045F*wave-.09F*move-.14F*active-.11F*phase;rz+=.03F*sin(age*2F+i);}
+            case HAIR -> {rx+=.045F*wave+.10F*move+.10F*active+.08F*phase;rz+=side*(.025F*sin(age*2.4F+i*.7F)+.07F*active+.06F*phase);}
+            case HAIRTIP -> {rx+=.065F*sin(age*2.7F-i*.78F-.7F)+.12F*move+.12F*active+.08F*phase;rz+=side*.06F*phase;}
+            case CROWN -> {}
+            case SPIKE -> rz-=side*.035F*phase;
+            case DRESS -> {rx+=-.035F*move+.025F*sin(age*1.7F);ry+=.035F*sin(age*1.8F)*move;}
+            case PANEL,TASSEL -> {rx+=.023F*wave-.055F*move-.075F*active-.065F*phase;rz+=.014F*sin(age*2F+i);}
             case MANTLE -> rx+=.075F*wave-.18F*move-.20F*active-.13F*phase;
             case SLEEVE -> {rx+=.08F*wave-.15F*contact+.14F*move;rz+=side*.09F*active;}
             case HEART -> {float k=1+.14F*phase+.10F*(action==Action.PHASE?contact:0);sx*=k;sy*=k;sz*=k;}
