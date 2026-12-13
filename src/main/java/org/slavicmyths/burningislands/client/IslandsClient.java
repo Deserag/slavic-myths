@@ -20,7 +20,12 @@ public final class IslandsClient {
   @Override public ResourceLocation getTextureLocation(IslandsMob e){return texture(e.kind,false);}
   @Override protected float getFlipDegrees(IslandsMob e){return 0;}
  }
+ public static final class VentGolemRenderer extends MobRenderer<IslandsMob,VentGolemTitanModel>{
+  public VentGolemRenderer(EntityRendererProvider.Context c){super(c,new VentGolemTitanModel(),.6F);}
+  @Override public ResourceLocation getTextureLocation(IslandsMob e){return VentGolemTitanModel.ATLAS;}
+  @Override protected float getFlipDegrees(IslandsMob e){return 0;}
+ }
  public static ResourceLocation texture(IslandsContent.Kind k,boolean glow){return ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/burning_islands/"+IslandsContent.id(k)+(glow?"_glow":"")+".png");}
- @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){IslandsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->k==IslandsContent.Kind.SLAG_CRAB?new SlagCrabRenderer(c):new Renderer(c,k)));}
+ @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){IslandsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->switch(k){case SLAG_CRAB->new SlagCrabRenderer(c);case VENT_GOLEM->new VentGolemRenderer(c);default->new Renderer(c,k);}));}
  private IslandsClient(){}
 }
