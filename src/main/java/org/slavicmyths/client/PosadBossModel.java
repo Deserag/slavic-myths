@@ -31,6 +31,8 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
     private final ModelPart leg3 = part();
     private final ModelPart[] legs = {leg0, leg1, leg2, leg3};
     private final boolean bauk;
+    private final ModelPart chest = part();
+    private final ModelPart[] paws = new ModelPart[4], shins = new ModelPart[4];
     private void cub(ModelPart part, int u, int v, float x, float y, float z, float w, float h, float d) { geometry.box(part, u, v, x, y, z, w, h, d); }
     public PosadBossModel(boolean bauk) {
         this.bauk = bauk;
@@ -46,38 +48,65 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
         geometry.attach(root, tail);
         for (ModelPart leg : legs) geometry.attach(root, leg);
         if (bauk) {
-            head.setPos(0, -32, -32); jaw.setPos(0, 5, -10);
-            mane.setPos(0, -34, -13); tail.setPos(0, -24, 37);
-            leg0.setPos(17, -19, -23); leg1.setPos(-17, -19, -23);
-            leg2.setPos(17, -19, 27); leg3.setPos(-17, -19, 27);
-            cub(root, 0, 0, -21, -43, -31, 42, 28, 70);
-            cub(root, 0, 0, -20, -47, -30, 40, 4, 66);
-            cub(root, 128, 176, -19, -48, -13, 38, 1, 20);
-            cub(root, 128, 176, -21.6F, -41, -13, .6F, 9, 20);
-            cub(root, 128, 176, 21, -41, -13, .6F, 9, 20);
-            cub(head, 32, 32, -14, -13, -16, 28, 21, 25);
-            cub(head, 0, 0, -16, -22, 1, 6, 9, 5);
-            cub(head, 0, 0, 10, -22, 1, 6, 9, 5);
-            cub(head, 32, 32, -10, -4, -22, 20, 10, 9);
-            cub(head, 224, 246, -5, -5, -23, 10, 4, 2);
-            cub(jaw, 32, 32, -9, 0, -11, 18, 5, 12);
-            cub(mane, 0, 0, -22, -12, -17, 44, 7, 23);
-            for (int side : new int[]{-1, 1}) {
-                for (int step = 0; step < 5; step++) {
-                    int size = 6 - step / 2;
-                    cub(head, 224, 224, side * (10 + step * 3) - size / 2F,
-                        -15 - step * 4 - (side > 0 ? step / 2 : 0), -8 + step, size, 5, size);
+            geometry.attach(root, chest);
+            head.setPos(0,-32,-32); jaw.setPos(0,5,-10);
+            chest.setPos(0,-30,-16); mane.setPos(0,-34,-13); tail.setPos(0,-24,36);
+            leg0.setPos(15,-19,-23); leg1.setPos(-15,-19,-23);
+            leg2.setPos(14,-19,25); leg3.setPos(-14,-19,25);
+            // Narrower haunches, deep chest and a distinct neck.
+            cub(root,0,0,-17,-40,-10,34,25,45);
+            cub(root,0,0,-18,-43,-25,36,26,38);
+            cub(chest,0,0,-20,-14,-16,40,28,26);
+            cub(chest,32,32,-14,-7,-20,28,22,10);
+            cub(root,0,0,-14,-46,-22,28,5,49);
+            cub(root,128,176,-12,-47.15F,-11,24,1.1F,16);
+            for(int side:new int[]{-1,1}){
+                cub(chest,128,176,side*19.7F-(side<0?.55F:0),-8,-10,.55F,10,9);
+                cub(chest,128,176,side*16.2F-(side<0?.5F:0),2,-18,.5F,7,5);
+            }
+            cub(head,32,32,-12,-12,-12,24,19,21);
+            cub(head,32,32,-9,-5,-22,18,10,11);
+            cub(head,224,246,-4.5F,-5.15F,-23,9,3.8F,1.9F);
+            cub(jaw,32,32,-8,0,-12,16,5,13);
+            cub(jaw,32,32,-6.8F,3.2F,-11.2F,13.6F,2.1F,10.4F);
+            cub(mane,0,0,-18,-11,-15,36,6,25);
+            for(int side:new int[]{-1,1}){
+                ModelPart ear=part();geometry.attach(head,ear);ear.setPos(side*10,-10,3);ear.zRot=side*.19F;
+                cub(ear,0,0,-3,-7,-2.5F,6,8,5);
+                cub(head,246,240,side*8-1,-6,-12.3F,2,2,1);
+                cub(head,0,0,side*7.6F-3,-8.4F,-13.1F,6,1.9F,2.1F);
+                // Tapered, asymmetric swept bone horns, each segment rotated independently.
+                ModelPart horn=part();geometry.attach(head,horn);horn.setPos(side*10,-10,-3);horn.zRot=side*.28F;
+                for(int step=0;step<4;step++){
+                    float width=5.1F-step*.92F;
+                    ModelPart segment=part();geometry.attach(horn,segment);
+                    segment.setPos(side*(step*.95F),-step*3.25F,step*.45F);
+                    segment.zRot=side*(.08F+step*.12F);
+                    cub(segment,224,224,-width/2,-3.3F,-width/2,width,3.7F,width);
+                }
+                // Upper and lower fangs follow their own jaw.
+                cub(head,224,224,side*6.7F-1.05F,3.4F,-19.5F,2.1F,4.4F,2.2F);
+                cub(head,224,224,side*6.7F-.7F,7.5F,-19.3F,1.4F,1.8F,1.5F);
+                cub(jaw,224,224,side*5.5F-.65F,-2.7F,-9.4F,1.3F,3F,1.4F);
+                for(int i=0;i<5;i++){
+                    ModelPart tuft=part();geometry.attach(mane,tuft);tuft.setPos(side*(15+i*.45F),-8+i*.25F,-11+i*5);
+                    tuft.zRot=side*(.32F+i*.035F);tuft.xRot=.18F;
+                    cub(tuft,0,0,-2.5F,-5,-2.6F,5,7,5.2F);
                 }
             }
-            cub(tail, 0, 0, -4, -4, 0, 8, 7, 8);
-            for (int side : new int[]{-1, 1}) {
-                cub(head, 246, 240, side * 8 - 1, -6, -16.2F, 2, 2, 1);
+            for(int i=0;i<5;i++){
+                ModelPart tuft=part();geometry.attach(mane,tuft);tuft.setPos(0,-11,-10+i*5);
+                tuft.xRot=.24F+i*.035F;cub(tuft,0,0,-4,-4.5F,-2.5F,8,6,5);
             }
-            for(ModelPart leg : legs) {
-                cub(leg, 0, 0, -8, 0, -8, 16, 17, 17);
-                cub(leg, 32, 32, -10, 16, -12, 20, 5, 22);
-                for (int claw = -6; claw <= 6; claw += 6) {
-                    cub(leg, 224, 224, claw - 1, 19, -14, 2, 2, 2);
+            cub(tail,0,0,-3.5F,-3.5F,0,7,6.8F,7.5F);
+            for(int i=0;i<legs.length;i++){
+                ModelPart leg=legs[i],shin=shins[i]=part(),paw=paws[i]=part();
+                geometry.attach(leg,shin);geometry.attach(shin,paw);shin.setPos(0,9,0);paw.setPos(0,7,0);
+                cub(leg,0,0,-7.2F,-1,-7.8F,14.4F,11,15.6F);
+                cub(shin,0,0,-6.1F,-.6F,-6.7F,12.2F,8,13.4F);
+                cub(paw,32,32,-8.4F,-.4F,-10.3F,16.8F,5.1F,19.5F);
+                for(int claw=-6;claw<=6;claw+=4){
+                    cub(paw,224,224,claw-.82F,2.5F,-12.6F,1.64F,1.9F,3);
                 }
             }
         } else {
@@ -178,6 +207,8 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
         head.yRot = yaw * Mth.DEG_TO_RAD * (bauk ? .32F : .55F);
         head.xRot = pitch * Mth.DEG_TO_RAD * .25F;
         if (bauk) {
+            chest.xRot = breath * .012F;
+            chest.y += breath*.24F;
             leg0.xRot = gait * .32F;
             leg1.xRot = -gait * .32F;
             leg2.xRot = -gait * .27F;
@@ -200,7 +231,20 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
                 leg0.xRot += slam;
                 leg1.xRot += slam;
             }
-            if (entity.enraged()) { head.xRot -= .09F; tail.yRot *= 2F; }
+            if (entity.move()==PosadBoss.Move.WINDUP_ROAR || entity.move()==PosadBoss.Move.RAGE_TRANSITION) {
+                float duration=entity.move()==PosadBoss.Move.RAGE_TRANSITION?40F:48F;
+                float rise=Mth.sin(Mth.clamp(1F-remaining/duration,0F,1F)*(float)Math.PI);
+                head.xRot-=.27F*rise;chest.xRot-=.08F*rise;mane.xRot-=.13F*rise;
+            }
+            if(entity.move()==PosadBoss.Move.WINDUP_CHARGE){
+                float crouch=Mth.clamp((44F-remaining)/30F,0F,1F);
+                root.y+=1.2F*crouch;chest.xRot+=.11F*crouch;mane.xRot+=.09F*crouch;
+            }
+            if (entity.enraged()) { head.xRot -= .09F; tail.yRot *= 2F; mane.xRot-=.06F; }
+            for(int i=0;i<legs.length;i++){
+                shins[i].xRot=Math.max(0,-legs[i].xRot)*.43F;
+                paws[i].xRot=-legs[i].xRot*.28F-shins[i].xRot*.5F;
+            }
         } else {
             root.y += .65F * breath;
             cloth.xRot = .04F * breath + .08F * stride;
@@ -236,7 +280,7 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
             if (entity.deathTime > 0) { root.zRot = Math.min(1.3F, entity.deathTime * .07F); leftArm.xRot = -.15F; }
         }
         if (bauk && entity.hurtTime > 0) head.yRot += .12F;
-        if (bauk && entity.deathTime > 0) { root.zRot = Math.min(1.1F, entity.deathTime * .055F); jaw.xRot = .7F; }
+        if (bauk && entity.deathTime > 0) { float fall=Mth.clamp(entity.deathTime/20F,0F,1F);fall=fall*fall*(3-2*fall);root.zRot=1.35F*fall;root.y+=9F*fall;jaw.xRot=.7F*fall;head.xRot+=.18F*fall; }
     }
     @Override public void renderToBuffer(PoseStack pose, VertexConsumer vertices, int light, int overlay, int color) { root.render(pose, vertices, light, overlay, color); }
 }
