@@ -55,7 +55,7 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
     private static final class Motion {
         Clip current,previous;
         float time,previousTime,changedAt,phaseAt=-1000;
-        float mantleTurn,motionAge=-1;
+        float mantleTurn,mantleFlow,motionAge=-1;
         int phase=-1;
         void select(Clip next,float t,float age){
             if(current!=next){previous=current;previousTime=time;current=next;changedAt=age;}
@@ -132,7 +132,10 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
         float timeStep=Mth.clamp(age-state.motionAge,0F,2F);
         state.motionAge=age;
         float turn=Mth.clamp(Mth.wrapDegrees(e.yBodyRot-e.yBodyRotO)*.28F,-5F,5F);
-        state.mantleTurn=Mth.lerp(1F-(float)Math.pow(.72F,timeStep),state.mantleTurn,turn);
+        float damping=1F-(float)Math.pow(.72F,timeStep);
+        state.mantleTurn=Mth.lerp(damping,state.mantleTurn,turn);
+        float speed=Mth.clamp((float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*4F,0,1);
+        state.mantleFlow=Mth.lerp(damping,state.mantleFlow,speed);
         // All pivots are in the same authored coordinates; the parent matrix is inherited exactly.
         for(int i=0;i<nodes.size();i++){
             Node n=nodes.get(i);angle.zero();offset.zero();
@@ -151,6 +154,12 @@ public final class StargazerRenderer extends EntityRenderer<Stargazer> {
             if(n.name.startsWith("mantle_fold_")){
                 int fold=n.name.charAt(n.name.length()-1)-'0';
                 angle.y+=state.mantleTurn*(.10F+.14F*fold);
+                // Small delayed cloth motion independent of clip transitions; no physics allocations.
+                if(e.isAlive()){
+                    angle.x-=state.mantleFlow*(.8F+.35F*fold);
+                    angle.x+=Mth.sin(age*.075F-fold*.55F)*(.32F+fold*.12F);
+                    angle.z+=Mth.sin(age*.055F-fold*.42F)*(.18F+fold*.12F);
+                }
             }
             var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
             m.translate(n.pivot.x+offset.x,n.pivot.y+offset.y,n.pivot.z+offset.z)
