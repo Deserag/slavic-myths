@@ -25,6 +25,11 @@ public final class HallsClient {
   @Override public ResourceLocation getTextureLocation(HallsMob e){return SheptunWandererModel.ATLAS;}
   @Override protected float getFlipDegrees(HallsMob e){return 0;}
  }
- @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){HallsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->k==HallsContent.Kind.SHEPTUN?new SheptunRenderer(c):new Renderer(c,k)));e.registerEntityRenderer(PostenMob.TYPE.get(),PostenRenderer::new);e.registerEntityRenderer(ShadowDecoy.TYPE.get(),ShadowDecoyRenderer::new);e.registerEntityRenderer(HallsBolt.TYPE.get(),c->new ThrownItemRenderer<>(c,.65F,true));}
+ public static final class OskolnikRenderer extends MobRenderer<HallsMob,OskolnikDeepModel>{
+  public OskolnikRenderer(EntityRendererProvider.Context c){super(c,new OskolnikDeepModel(),.65F);}
+  @Override public ResourceLocation getTextureLocation(HallsMob e){return OskolnikDeepModel.ATLAS;}
+  @Override protected float getFlipDegrees(HallsMob e){return 0;}
+ }
+ @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){HallsContent.TYPES.forEach((k,t)->e.registerEntityRenderer(t.get(),c->switch(k){case SHEPTUN->new SheptunRenderer(c);case OSKOLNIK->new OskolnikRenderer(c);default->new Renderer(c,k);}));e.registerEntityRenderer(PostenMob.TYPE.get(),PostenRenderer::new);e.registerEntityRenderer(ShadowDecoy.TYPE.get(),ShadowDecoyRenderer::new);e.registerEntityRenderer(HallsBolt.TYPE.get(),c->new ThrownItemRenderer<>(c,.65F,true));}
  private HallsClient(){}
 }
