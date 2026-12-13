@@ -44,11 +44,10 @@ final class ArchalchemistCombat {
         if(kind==ArchalchemistSkill.BLAST){for(Player p:players(w))if(center(p).distanceToSqr(at)<16&&visible(w,at,p))hit(p,24,true,false);w.sendParticles(ParticleTypes.EXPLOSION,at.x,at.y,at.z,1,0,0,0,0);return;}
         zone(w,ground(w,at),kind,kind==ArchalchemistSkill.HEAL||kind==ArchalchemistSkill.STRENGTH?3.5:3,kind==ArchalchemistSkill.MOR?100:120);
     }
-    private void launch(ServerLevel w,Player p,ArchalchemistSkill kind){
-        if(shots.size()>=12)return;Vec3 forward=p.position().subtract(b.position());Vec3 h=new Vec3(forward.x,0,forward.z).normalize(),side=new Vec3(h.z,0,-h.x);Vec3 at=b.position().add(0,b.phase()==1?1.45:1.9,0).add(side.scale(-.65)).add(h.scale(.85));
+    private Shot aimedShot(Player p,ArchalchemistSkill kind){Vec3 forward=p.position().subtract(b.position());Vec3 h=new Vec3(forward.x,0,forward.z).normalize(),side=new Vec3(h.z,0,-h.x);Vec3 at=b.position().add(0,b.phase()==1?1.45:1.9,0).add(side.scale(-.65)).add(h.scale(.85));
         boolean helpful=kind==ArchalchemistSkill.HEAL||kind==ArchalchemistSkill.STRENGTH;Vec3 to=helpful?b.position().add(h.scale(3)).add(0,.3,0):center(p);double d=at.distanceTo(to);int flight=Math.clamp((int)(d/.85),8,24);
         Vec3 v=to.subtract(at).scale(1D/flight).add(0,kind==ArchalchemistSkill.THROW?0:.035*(flight-1)/2,0);
-        shots.add(new Shot(at,v,kind,flight+12));b.playSound(SoundEvents.CROSSBOW_SHOOT,1,.8F);
+        return new Shot(at,v,kind,flight+12);
     }
     private void projectiles(ServerLevel w){
         for(int i=shots.size()-1;i>=0;i--){Shot s=shots.get(i);if(s.life<=0){shots.remove(i);continue;}Vec3 end=s.at.add(s.v);if(!loaded(w,end)){shots.remove(i);continue;}Vec3 stop=clip(w,s.at,end);double nearest=s.at.distanceToSqr(stop);Player victim=null;boolean helpful=s.kind==ArchalchemistSkill.HEAL||s.kind==ArchalchemistSkill.STRENGTH;
@@ -95,7 +94,11 @@ final class ArchalchemistCombat {
             if(--delay<=0)choose(w,p);if(skill==ArchalchemistSkill.IDLE)return;}
         Player v=w.getEntity(target) instanceof Player x&&b.eligible(x)?x:null;if(v==null){skill=ArchalchemistSkill.IDLE;delay=8;b.publish(skill,0);return;}b.face(v);b.publish(skill,++age);
         if(!skill.moving())b.getNavigation().stop();
-        if(skill.flask()||skill==ArchalchemistSkill.THROW){if(age==18)launch(w,v,skill);}
+        if((skill.flask()||skill==ArchalchemistSkill.THROW)&&age<=18){
+            var shot=aimedShot(v,skill);
+            b.aimBarrel(shot.v(),v.position());
+            if(age==18&&shots.size()<12){shots.add(shot);b.playSound(SoundEvents.CROSSBOW_SHOOT,1,.8F);}
+        }
         else switch(skill){
             case GLOVE->{if(age<20&&age%5==0)ring(w,b.position(),4,ArchalchemistSkill.POISON);if(age==20)zone(w,b.position(),ArchalchemistSkill.POISON,4,120);}
             case SUMMON->{if(age==25)summon(w,v);}

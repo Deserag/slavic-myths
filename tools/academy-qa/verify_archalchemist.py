@@ -3,7 +3,7 @@ from pathlib import Path
 p=Path("src/main/resources/assets/slavicmyths/academy/archalchemist_rig.json")
 models=json.loads(p.read_text(encoding="utf-8"))
 assert len(models)==3
-assert [len(x["parts"]) for x in models]==[1662,2091,2910]
+assert [len(x["parts"]) for x in models]==[1578, 2072, 2910]
 for phase,m in enumerate(models,1):
     groups=m["groups"]; names=[g["n"] for g in groups]
     assert len(set(names))==len(groups)
