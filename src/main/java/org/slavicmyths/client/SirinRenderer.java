@@ -104,33 +104,41 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
                 feather(outer,s,IVORY,4.8F,-2.6F,.25F,10.8F,3.8F,2.65F);
                 feather(outer,s,HAIR,6.6F,-.8F,2F,10.2F,3.5F,1.8F);
                 var tip=part(main,"tip",outer,s*11.2F,-1.05F,.65F);
-                var quills=CubeListBuilder.create();
-                for(int i=0;i<6;i++){
-                    float featherX=1.05F+i*2.26F, y=-.85F-i*.48F, z=.22F+i*.12F;
-                    float length=9.7F+i*.92F;
-                    feather(quills,s,i%2==0?IVORY:HAIR,featherX,y,z,2.65F,length,1.75F);
-                    feather(quills,s,PURPLE,featherX+.16F,y+length-1.6F,z+.16F,2.05F,3.2F,1.38F);
-                    feather(quills,s,IVORY,featherX-.18F,y+.5F,z-.57F,1.65F,4.6F+i*.28F,.93F);
+                var quills=part(tip,"quills",CubeListBuilder.create(),0,0,0);
+                for(int i=0;i<7;i++){
+                    float featherX=.75F+i*1.72F, y=.55F-i*.38F, z=.24F+i*.28F;
+                    float length=8.7F+i*.9F;
+                    // Independent rest angles fan the primaries outwards. Animation remains hierarchical.
+                    flightFeather(quills,"primary_"+i,s,featherX,y,z,2.75F,length,1.8F,8+i*5.2F,i<2?HAIR:IVORY);
                 }
-                part(tip,"quills",quills,0,0,0);
                 for(int tier=0;tier<2;tier++){
                     var coverts=CubeListBuilder.create();
                     feather(coverts,s,HAIR,3.8F,-1,0,8.5F,2.25F,2.6F);
                     feather(coverts,s,IVORY,4.2F,-1.34F,-.15F,7.3F,1.3F,1.8F);
                     var lower=part(body,"lower_"+side+"_"+tier,coverts,s*2.7F,5.6F+tier*2.3F,3.7F+tier*1.1F);
-                    var fan=CubeListBuilder.create();
-                    for(int i=0;i<4;i++){
-                        float xFan=1.2F+i*1.9F,yFan=-i*.34F,zFan=i*.17F;
-                        float length=4.2F+i*1.25F;
-                        feather(fan,s,i%2==0?IVORY:HAIR,xFan,yFan,zFan,2.18F,length,1.55F);
-                        feather(fan,s,PURPLE,xFan+.12F,yFan+length-1,zFan+.12F,1.65F,2.1F,1.17F);
+                    var fan=part(lower,"fan",CubeListBuilder.create(),s*6.2F,.15F,.35F);
+                    for(int i=0;i<5;i++){
+                        float xFan=.8F+i*1.75F,yFan=-i*.28F,zFan=i*.24F;
+                        float length=4.8F+i*.97F;
+                        flightFeather(fan,"secondary_"+i,s,xFan,yFan,zFan,2.25F,length,1.5F,5+i*4.5F,i<2?HAIR:IVORY);
                     }
-                    part(lower,"fan",fan,s*6.2F,.15F,.35F);
                 }
 
             }
             return LayerDefinition.create(mesh,256,256).bakeRoot();
         }
+        /** Three contiguous stepped sections: broad root, long vane and narrow colored tip.
+         * All sections share a single rest transform; no overlapping duplicate feather planes.
+         */
+        private static void flightFeather(PartDefinition parent,String name,int side,float x,float y,float z,float width,float length,float depth,float spread,int color){
+            var vane=CubeListBuilder.create();
+            float a=length*.48F,b=length*.36F,c=length-a-b;
+            box(vane,color,64,-width*.5F,0,-depth*.5F,width,a,depth);
+            box(vane,color,64,-width*.39F,a,-depth*.42F,width*.78F,b,depth*.84F);
+            box(vane,PURPLE,64,-width*.24F,a+b,-depth*.31F,width*.48F,c,depth*.62F);
+            parent.addOrReplaceChild(name,vane,PartPose.offsetAndRotation(side*x,y,z,.035F,0,-side*spread*Mth.DEG_TO_RAD));
+        }
+
         private static void feather(CubeListBuilder layer,int side,int color,float x,float y,float z,float width,float height,float depth){
             box(layer,color,64,side*x-width*.5F,y,z,width,height,depth);
         }
