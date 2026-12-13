@@ -26,6 +26,8 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
     // Scratch data is overwritten in hierarchy order on the render thread for every entity.
     private final Matrix4f[] matrices;
     private final Vector3f point=new Vector3f(), normal=new Vector3f(), rotation=new Vector3f();
+    private final Matrix4f inverseJoint=new Matrix4f();
+    private final Vector3f modelCamera=new Vector3f(),jointCamera=new Vector3f();
     private static float rad(float n){return n*Mth.DEG_TO_RAD;}
     private static float num(JsonArray a,int i){return a.get(i).getAsFloat();}
     private static Vector3f vec(JsonArray a){return new Vector3f(num(a,0),num(a,1),num(a,2));}
@@ -60,7 +62,12 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
     @Override public void render(PrimordialMor e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==PrimordialMorSkill.IDLE?0:Mth.sin(q*Mth.PI);
             float walk=Mth.sin(t*.55F)*Math.min(32F,(float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*175F+1.5F);
-            pose.pushPose();if(e.skill()==PrimordialMorSkill.DEATH)pose.translate(0,-q*2.7,0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
+            float sink=e.skill()==PrimordialMorSkill.DEATH?-q*2.7F:0F;
+            var camera=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+            modelCamera.set((float)(camera.x-Mth.lerp((double)partial,e.xo,e.getX())),
+                (float)(camera.y-Mth.lerp((double)partial,e.yo,e.getY()))-sink,
+                (float)(camera.z-Mth.lerp((double)partial,e.zo,e.getZ()))).rotateY(rad(yaw)).mul(16);
+            pose.pushPose();pose.translate(0,sink,0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
             var out=buffers.getBuffer(RenderType.entityCutout(WHITE));var p=point;float turn=Mth.clamp(Mth.wrapDegrees(e.yBodyRot-e.yBodyRotO),-12F,12F);float boost=1F+e.charge()*.002F;
             for(int j=0;j<nodes.size();j++){var n=nodes.get(j);angles(n.name,e,t,walk,hit,q,turn,rotation);
                 var m=matrices[j];
@@ -70,9 +77,23 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
                 if(n.name.startsWith("head")||n.name.startsWith("jaw")){
                     m.translate(n.pivot).scale(1.09F,1.05F,1.04F).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
                 }
-                for(var v:n.vertices){m.transformPosition(p.set(v.x,v.y,v.z));m.transformDirection(normal.set(v.nx,v.ny,v.nz));float k=v.glow>0?boost:1;
-                    float red=v.r,green=v.g,blue=v.b;
-                    out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,red*k),Math.min(1,green*k),Math.min(1,blue*k),1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow>0?15728880:light).setNormal(pose.last(),normal.x,normal.y,normal.z);}
+                inverseJoint.set(m).invert().transformPosition(jointCamera.set(modelCamera));
+                // Opaque quads: reject back faces before CPU transformation and submission.
+                // This is NOT a visibility test for internal geometry; retain the depth test.
+                for(int face=0;face<n.vertices.size();face+=4){
+                    var first=n.vertices.get(face);
+                    float side=(jointCamera.x-first.x)*first.nx+(jointCamera.y-first.y)*first.ny+(jointCamera.z-first.z)*first.nz;
+                    if(side<-.002F)continue;
+                    m.transformDirection(normal.set(first.nx,first.ny,first.nz)).normalize();
+                    float k=first.glow>0?boost:1;
+                    float red=Math.min(1,first.r*k),green=Math.min(1,first.g*k),blue=Math.min(1,first.b*k);
+                    int packedLight=first.glow>0?15728880:light;
+                    for(int corner=0;corner<4;corner++){
+                        var v=n.vertices.get(face+corner);
+                        m.transformPosition(p.set(v.x,v.y,v.z));
+                        out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(red,green,blue,1F).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight).setNormal(pose.last(),normal.x,normal.y,normal.z);
+                    }
+                }
             }pose.popPose();
         }super.render(e,yaw,partial,pose,buffers,light);
     }
