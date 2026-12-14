@@ -1,0 +1,452 @@
+[
+  {
+    "id": "end_kladenets",
+    "type": "sword",
+    "gripPixel": [
+      6.5,
+      26.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 21,
+    "dimensions": [
+      8.25,
+      21,
+      1.3
+    ],
+    "unit": 0.5303,
+    "elements": 209,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_watcher_lantern",
+    "type": "staff",
+    "gripPixel": [
+      7.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 25,
+    "dimensions": [
+      15.6863,
+      25,
+      2.1
+    ],
+    "unit": 0.6932,
+    "elements": 201,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_dream_grimoire",
+    "type": "open_book",
+    "gripPixel": [
+      15.5,
+      24.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 9.5,
+    "dimensions": [
+      9.5,
+      8.2333,
+      2.5
+    ],
+    "unit": 0.3167,
+    "elements": 211,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_primordial_bone",
+    "type": "scythe",
+    "gripPixel": [
+      6.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 24,
+    "dimensions": [
+      13.1321,
+      24,
+      1.8
+    ],
+    "unit": 0.6404,
+    "elements": 202,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_whale_resonator",
+    "type": "organ",
+    "gripPixel": [
+      15.5,
+      21.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 10.5,
+    "dimensions": [
+      9.4138,
+      10.5,
+      3.2
+    ],
+    "unit": 0.3621,
+    "elements": 225,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_world_eye",
+    "type": "staff",
+    "gripPixel": [
+      7.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 24,
+    "dimensions": [
+      15.0588,
+      24,
+      2.5
+    ],
+    "unit": 0.6655,
+    "elements": 214,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_oblivion_chain",
+    "type": "chain",
+    "gripPixel": [
+      6.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 18,
+    "dimensions": [
+      16.2,
+      18,
+      1.5
+    ],
+    "unit": 0.6,
+    "elements": 222,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_living_star_chalice",
+    "type": "chalice",
+    "gripPixel": [
+      15.5,
+      23.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 9.2,
+    "dimensions": [
+      7.931,
+      9.2,
+      3.6
+    ],
+    "unit": 0.3172,
+    "elements": 246,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_sphere_choir",
+    "type": "orbital",
+    "gripPixel": [
+      15.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 11,
+    "dimensions": [
+      10.6207,
+      11,
+      2.7
+    ],
+    "unit": 0.3793,
+    "elements": 235,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_rift_rings",
+    "type": "rings",
+    "gripPixel": [
+      15.5,
+      18.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 7,
+    "dimensions": [
+      7,
+      5.8333,
+      1.4
+    ],
+    "unit": 0.2333,
+    "elements": 300,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_void_gauntlet",
+    "type": "gauntlet",
+    "gripPixel": [
+      9.5,
+      21.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 8.5,
+    "dimensions": [
+      4.6667,
+      8.5,
+      3.5
+    ],
+    "unit": 0.2357,
+    "elements": 199,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "end_heaven_wing",
+    "type": "wing_blade",
+    "gripPixel": [
+      5.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 18,
+    "dimensions": [
+      8.6786,
+      18,
+      1.8
+    ],
+    "unit": 0.4546,
+    "elements": 204,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "academy_dream_grimoire",
+    "type": "book",
+    "gripPixel": [
+      15.5,
+      24.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 9.5,
+    "dimensions": [
+      9.5,
+      9.5,
+      2.8
+    ],
+    "unit": 0.3167,
+    "elements": 168,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "academy_reality_tome",
+    "type": "book",
+    "gripPixel": [
+      15.5,
+      24.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 10,
+    "dimensions": [
+      9.6667,
+      10,
+      2.8
+    ],
+    "unit": 0.3333,
+    "elements": 193,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "academy_mentor_bracers",
+    "type": "bracer",
+    "gripPixel": [
+      7.5,
+      14.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 8,
+    "dimensions": [
+      4.2857,
+      8,
+      3.5
+    ],
+    "unit": 0.2857,
+    "elements": 144,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": true
+  },
+  {
+    "id": "academy_archive_quill",
+    "type": "quill",
+    "gripPixel": [
+      7.5,
+      24.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 14,
+    "dimensions": [
+      8.75,
+      14,
+      1.45
+    ],
+    "unit": 0.3536,
+    "elements": 252,
+    "firstPersonScale": 0.82,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "academy_alchemist_gauntlet",
+    "type": "gauntlet",
+    "gripPixel": [
+      10.5,
+      18.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 45,
+    "sizeModel": 9,
+    "dimensions": [
+      4.7647,
+      9,
+      3.6
+    ],
+    "unit": 0.2496,
+    "elements": 223,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  },
+  {
+    "id": "academy_arsenal_ring",
+    "type": "ring",
+    "gripPixel": [
+      15.5,
+      25.5
+    ],
+    "gripModel": [
+      8,
+      8,
+      8
+    ],
+    "rotation": 0,
+    "sizeModel": 4.8,
+    "dimensions": [
+      4.8,
+      4.64,
+      1.7
+    ],
+    "unit": 0.16,
+    "elements": 293,
+    "firstPersonScale": 0.94,
+    "thirdPersonScale": 1,
+    "pairedIcon": false
+  }
+]
