@@ -6,8 +6,8 @@
     "model": "slavicmyths:models/item/winter_mesh/forged_ice_scythe.obj",
     "mtl_override": "slavicmyths:models/item/winter_mesh/winter_weapon.mtl",
     "textures": {
-      "palette": "slavicmyths:item/winter_weapons/renewed/materials",
-      "particle": "slavicmyths:item/winter_weapons/renewed/materials"
+      "palette": "slavicmyths:item/winter_final/forged_materials",
+      "particle": "slavicmyths:item/winter_final/forged_materials"
     },
     "automatic_culling": false,
     "shade_quads": true,
