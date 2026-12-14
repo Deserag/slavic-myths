@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "C C"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:end_dragon_bone"
+    },
+    "B": {
+      "item": "slavicmyths:end_star_core"
+    },
+    "C": {
+      "item": "slavicmyths:end_oblivion_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_lord_helmet",
+    "count": 1
+  }
+}

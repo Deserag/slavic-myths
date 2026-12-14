@@ -31,11 +31,22 @@ public final class AcademyArmorClient {
     return ArmorSlotVisibility.apply(model,slot);
    }
   },AcademyRewards.armor().toArray(net.minecraft.world.item.Item[]::new));
+  e.registerItem(new IClientItemExtensions(){
+   @Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){
+    if(!(stack.getItem() instanceof org.slavicmyths.content.armor.end.EndArmor.Piece piece))return original;
+    boolean slim=wearer instanceof AbstractClientPlayer p&&p.getSkin().model()==PlayerSkin.Model.SLIM;
+    var model=MODELS.computeIfAbsent(piece.definition.id+slot.getName()+slim,k->createRig("/assets/slavicmyths/armor/end_drop/"+piece.definition.id+"_rig.json",slot,slim));
+    model.animate(wearer);return ArmorSlotVisibility.apply(model,slot);
+   }
+  },org.slavicmyths.content.armor.end.EndArmor.items().toArray(net.minecraft.world.item.Item[]::new));
  }
  private static float v(com.google.gson.JsonArray a,int i){return a.get(i).getAsFloat();}
  private static Model create(AcademyRewardMode mode,EquipmentSlot slot,boolean slim){
   String name=mode==AcademyRewardMode.DEVOURER?"devourer":"creator";
-  try(var stream=AcademyArmorClient.class.getResourceAsStream("/assets/slavicmyths/academy/armor_"+name+"_rig.json");var r=new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8)){
+  return createRig("/assets/slavicmyths/academy/armor_"+name+"_rig.json",slot,slim);
+ }
+ private static Model createRig(String path,EquipmentSlot slot,boolean slim){
+  try(var stream=AcademyArmorClient.class.getResourceAsStream(path);var r=new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8)){
    var data=JsonParser.parseReader(r).getAsJsonObject();var mesh=new MeshDefinition();var root=mesh.getRoot();
    for(String bone:List.of("head","hat","body","left_arm","right_arm","left_leg","right_leg")){
     float x=bone.equals("left_arm")?5:bone.equals("right_arm")?-5:bone.equals("left_leg")?1.9F:bone.equals("right_leg")?-1.9F:0;

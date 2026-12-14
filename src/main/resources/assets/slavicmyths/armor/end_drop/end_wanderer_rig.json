@@ -1,0 +1,2951 @@
+{
+  "atlas": [
+    128,
+    64
+  ],
+  "parts": [
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_0",
+      "mat": 0,
+      "offset": [
+        -4.5,
+        -8.6,
+        3.8
+      ],
+      "size": [
+        9,
+        9,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_1",
+      "mat": 1,
+      "offset": [
+        -4.5,
+        -9,
+        -4.5
+      ],
+      "size": [
+        9,
+        1.4,
+        8.3
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_2",
+      "mat": 1,
+      "offset": [
+        -4.65,
+        -7.7,
+        -4.4
+      ],
+      "size": [
+        1.35,
+        7.9,
+        8.2
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_3",
+      "mat": 1,
+      "offset": [
+        3.3,
+        -7.7,
+        -4.4
+      ],
+      "size": [
+        1.35,
+        7.9,
+        8.2
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_4",
+      "mat": 0,
+      "offset": [
+        -3.4,
+        -3.3,
+        -4.75
+      ],
+      "size": [
+        6.8,
+        3.5,
+        1.1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_5",
+      "mat": 2,
+      "offset": [
+        -4.55,
+        -7.4,
+        -4.8
+      ],
+      "size": [
+        9.1,
+        1.15,
+        0.85
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_6",
+      "mat": 2,
+      "offset": [
+        -3.4,
+        -1.7,
+        -5.1
+      ],
+      "size": [
+        6.8,
+        0.65,
+        0.55
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_7",
+      "mat": 2,
+      "offset": [
+        -4.6,
+        -7.9,
+        -5.1
+      ],
+      "size": [
+        1,
+        6.6,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_8",
+      "mat": 3,
+      "offset": [
+        -4.65,
+        -7.8,
+        -5.3
+      ],
+      "size": [
+        0.7,
+        1.2,
+        0.35
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_9",
+      "mat": 1,
+      "offset": [
+        -3.8,
+        -9.6,
+        -3.5
+      ],
+      "size": [
+        1.9,
+        0.75,
+        6.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_10",
+      "mat": 2,
+      "offset": [
+        3.6,
+        -7.9,
+        -5.1
+      ],
+      "size": [
+        1,
+        6.6,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_11",
+      "mat": 3,
+      "offset": [
+        3.95,
+        -7.8,
+        -5.3
+      ],
+      "size": [
+        0.7,
+        1.2,
+        0.35
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_12",
+      "mat": 1,
+      "offset": [
+        1.9,
+        -9.6,
+        -3.5
+      ],
+      "size": [
+        1.9,
+        0.75,
+        6.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_13",
+      "mat": 4,
+      "offset": [
+        -1.15,
+        -8.7,
+        -5.3
+      ],
+      "size": [
+        2.3,
+        2.4,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "part_14",
+      "mat": 5,
+      "offset": [
+        -0.48,
+        -8.4,
+        -5.85
+      ],
+      "size": [
+        0.96,
+        1.5,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_15",
+      "mat": 0,
+      "offset": [
+        -4.45,
+        -0.35,
+        -2.65
+      ],
+      "size": [
+        8.9,
+        12.5,
+        5.3
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_16",
+      "mat": 1,
+      "offset": [
+        -4.25,
+        1,
+        -3.02
+      ],
+      "size": [
+        8.5,
+        2.25,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_17",
+      "mat": 2,
+      "offset": [
+        -4.4,
+        3.12,
+        -3.37
+      ],
+      "size": [
+        8.8,
+        0.5,
+        0.38
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_18",
+      "mat": 1,
+      "offset": [
+        -4.25,
+        3.7,
+        -3.02
+      ],
+      "size": [
+        8.5,
+        2.25,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_19",
+      "mat": 2,
+      "offset": [
+        -4.4,
+        5.82,
+        -3.37
+      ],
+      "size": [
+        8.8,
+        0.5,
+        0.38
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_20",
+      "mat": 1,
+      "offset": [
+        -4.25,
+        6.4,
+        -3.02
+      ],
+      "size": [
+        8.5,
+        2.25,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_21",
+      "mat": 2,
+      "offset": [
+        -4.4,
+        8.52,
+        -3.37
+      ],
+      "size": [
+        8.8,
+        0.5,
+        0.38
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_22",
+      "mat": 1,
+      "offset": [
+        -4.25,
+        9.100000000000001,
+        -3.02
+      ],
+      "size": [
+        8.5,
+        2.25,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_23",
+      "mat": 2,
+      "offset": [
+        -4.4,
+        11.220000000000002,
+        -3.37
+      ],
+      "size": [
+        8.8,
+        0.5,
+        0.38
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_24",
+      "mat": 2,
+      "offset": [
+        -3.8,
+        0.4,
+        -3.5
+      ],
+      "size": [
+        7.6,
+        1.15,
+        0.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_25",
+      "mat": 4,
+      "offset": [
+        -1.55,
+        3,
+        -3.8
+      ],
+      "size": [
+        3.1,
+        3.6,
+        0.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_26",
+      "mat": 5,
+      "offset": [
+        -0.7,
+        3.7,
+        -4.5
+      ],
+      "size": [
+        1.4,
+        2.15,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_27",
+      "mat": 0,
+      "offset": [
+        -3.7,
+        -2.4,
+        -2.5
+      ],
+      "size": [
+        5.3,
+        11.1,
+        5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_28",
+      "mat": 2,
+      "offset": [
+        -4.05,
+        -2.75,
+        -2.95
+      ],
+      "size": [
+        5.9,
+        1.16,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_29",
+      "mat": 1,
+      "offset": [
+        -4.05,
+        -1.3,
+        -2.95
+      ],
+      "size": [
+        5.6000000000000005,
+        1.16,
+        5.6000000000000005
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_30",
+      "mat": 1,
+      "offset": [
+        -4.05,
+        0.1499999999999999,
+        -2.95
+      ],
+      "size": [
+        5.300000000000001,
+        1.16,
+        5.300000000000001
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_31",
+      "mat": 2,
+      "offset": [
+        -3.85,
+        4.7,
+        -2.8
+      ],
+      "size": [
+        5.6,
+        1.1,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_32",
+      "mat": 1,
+      "offset": [
+        -3.7,
+        6,
+        -2.72
+      ],
+      "size": [
+        5.3,
+        2,
+        5.44
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "part_33",
+      "mat": 4,
+      "offset": [
+        -3.25,
+        0,
+        -3.2
+      ],
+      "size": [
+        1.35,
+        1.6,
+        0.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_34",
+      "mat": 1,
+      "offset": [
+        -6,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6,
+        1,
+        1
+      ],
+      "pivot": [
+        -3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_35",
+      "mat": 2,
+      "offset": [
+        -5.8,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        5.6,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        -3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_36",
+      "mat": 4,
+      "offset": [
+        -5.95,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        -3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_37",
+      "mat": 0,
+      "offset": [
+        -6.32,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.32,
+        1,
+        1
+      ],
+      "pivot": [
+        -3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_38",
+      "mat": 2,
+      "offset": [
+        -6.12,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        5.92,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        -3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_39",
+      "mat": 4,
+      "offset": [
+        -6.2700000000000005,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        -3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_40",
+      "mat": 1,
+      "offset": [
+        -6.64,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.64,
+        1,
+        1
+      ],
+      "pivot": [
+        -4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_41",
+      "mat": 2,
+      "offset": [
+        -6.4399999999999995,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.239999999999999,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        -4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_42",
+      "mat": 4,
+      "offset": [
+        -6.59,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        -4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_43",
+      "mat": 0,
+      "offset": [
+        -6.96,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.96,
+        1,
+        1
+      ],
+      "pivot": [
+        -4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_44",
+      "mat": 2,
+      "offset": [
+        -6.76,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.56,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        -4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_45",
+      "mat": 4,
+      "offset": [
+        -6.91,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        -4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_46",
+      "mat": 1,
+      "offset": [
+        -7.28,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        7.28,
+        1,
+        1
+      ],
+      "pivot": [
+        -5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_47",
+      "mat": 2,
+      "offset": [
+        -7.08,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.88,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        -5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_48",
+      "mat": 4,
+      "offset": [
+        -7.23,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        -5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        -0.13,
+        -1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_49",
+      "mat": 0,
+      "offset": [
+        -1.6,
+        -2.4,
+        -2.5
+      ],
+      "size": [
+        5.3,
+        11.1,
+        5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_50",
+      "mat": 2,
+      "offset": [
+        -1.9500000000000002,
+        -2.75,
+        -2.95
+      ],
+      "size": [
+        5.9,
+        1.16,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_51",
+      "mat": 1,
+      "offset": [
+        -1.9500000000000002,
+        -1.3,
+        -2.95
+      ],
+      "size": [
+        5.6000000000000005,
+        1.16,
+        5.6000000000000005
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_52",
+      "mat": 1,
+      "offset": [
+        -1.9500000000000002,
+        0.1499999999999999,
+        -2.95
+      ],
+      "size": [
+        5.300000000000001,
+        1.16,
+        5.300000000000001
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_53",
+      "mat": 2,
+      "offset": [
+        -1.75,
+        4.7,
+        -2.8
+      ],
+      "size": [
+        5.6,
+        1.1,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_54",
+      "mat": 1,
+      "offset": [
+        -1.6,
+        6,
+        -2.72
+      ],
+      "size": [
+        5.3,
+        2,
+        5.44
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "part_55",
+      "mat": 4,
+      "offset": [
+        1.85,
+        0,
+        -3.2
+      ],
+      "size": [
+        1.35,
+        1.6,
+        0.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_56",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6,
+        1,
+        1
+      ],
+      "pivot": [
+        3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_57",
+      "mat": 2,
+      "offset": [
+        0.2,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        5.6,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_58",
+      "mat": 4,
+      "offset": [
+        4.4,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        3.25,
+        1.2,
+        3.1
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.68
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_59",
+      "mat": 0,
+      "offset": [
+        0,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.32,
+        1,
+        1
+      ],
+      "pivot": [
+        3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_60",
+      "mat": 2,
+      "offset": [
+        0.2,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        5.92,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_61",
+      "mat": 4,
+      "offset": [
+        4.720000000000001,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        3.71,
+        1.73,
+        3.2800000000000002
+      ],
+      "rotation": [
+        0,
+        0.13,
+        0.8500000000000001
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_62",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.64,
+        1,
+        1
+      ],
+      "pivot": [
+        4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_63",
+      "mat": 2,
+      "offset": [
+        0.2,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.239999999999999,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_64",
+      "mat": 4,
+      "offset": [
+        5.039999999999999,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        4.17,
+        2.26,
+        3.46
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.02
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_65",
+      "mat": 0,
+      "offset": [
+        0,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        6.96,
+        1,
+        1
+      ],
+      "pivot": [
+        4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_66",
+      "mat": 2,
+      "offset": [
+        0.2,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.56,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_67",
+      "mat": 4,
+      "offset": [
+        5.359999999999999,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        4.63,
+        2.79,
+        3.64
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.19
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_68",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -0.48
+      ],
+      "size": [
+        7.28,
+        1,
+        1
+      ],
+      "pivot": [
+        5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_69",
+      "mat": 2,
+      "offset": [
+        0.2,
+        -0.69,
+        -0.55
+      ],
+      "size": [
+        6.88,
+        0.27,
+        1.1
+      ],
+      "pivot": [
+        5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_70",
+      "mat": 4,
+      "offset": [
+        5.68,
+        -0.52,
+        -0.65
+      ],
+      "size": [
+        1.55,
+        1,
+        1.2
+      ],
+      "pivot": [
+        5.09,
+        3.3200000000000003,
+        3.8200000000000003
+      ],
+      "rotation": [
+        0,
+        0.13,
+        1.36
+      ],
+      "animation": "wing"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_71",
+      "mat": 6,
+      "offset": [
+        -4,
+        8,
+        3.05
+      ],
+      "size": [
+        1.46,
+        7.8,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.1,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_72",
+      "mat": 2,
+      "offset": [
+        -4,
+        8,
+        3.83
+      ],
+      "size": [
+        0.3,
+        7.4,
+        0.26
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.1,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_73",
+      "mat": 6,
+      "offset": [
+        -2.4,
+        8,
+        3.05
+      ],
+      "size": [
+        1.46,
+        7.8,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.114,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_74",
+      "mat": 2,
+      "offset": [
+        -2.4,
+        8,
+        3.83
+      ],
+      "size": [
+        0.3,
+        7.4,
+        0.26
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.114,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_75",
+      "mat": 6,
+      "offset": [
+        -0.7999999999999998,
+        8,
+        3.05
+      ],
+      "size": [
+        1.46,
+        7.8,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.128,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_76",
+      "mat": 2,
+      "offset": [
+        -0.7999999999999998,
+        8,
+        3.83
+      ],
+      "size": [
+        0.3,
+        7.4,
+        0.26
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.128,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_77",
+      "mat": 6,
+      "offset": [
+        0.8000000000000007,
+        8,
+        3.05
+      ],
+      "size": [
+        1.46,
+        7.8,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.14200000000000002,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_78",
+      "mat": 2,
+      "offset": [
+        0.8000000000000007,
+        8,
+        3.83
+      ],
+      "size": [
+        0.3,
+        7.4,
+        0.26
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.14200000000000002,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_79",
+      "mat": 6,
+      "offset": [
+        2.4000000000000004,
+        8,
+        3.05
+      ],
+      "size": [
+        1.46,
+        7.8,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.156,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "part_80",
+      "mat": 2,
+      "offset": [
+        2.4000000000000004,
+        8,
+        3.83
+      ],
+      "size": [
+        0.3,
+        7.4,
+        0.26
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.156,
+        0,
+        0
+      ],
+      "animation": "cape"
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "part_81",
+      "mat": 1,
+      "offset": [
+        -4.55,
+        9.3,
+        -2.85
+      ],
+      "size": [
+        9.1,
+        2.7,
+        5.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "part_82",
+      "mat": 2,
+      "offset": [
+        -4.65,
+        10.05,
+        -3.18
+      ],
+      "size": [
+        9.3,
+        0.75,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_83",
+      "mat": 0,
+      "offset": [
+        -2.25,
+        -0.1,
+        -2.3
+      ],
+      "size": [
+        4.5,
+        8,
+        4.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_84",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        0.4,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_85",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        1.9,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_86",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        2.65,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_87",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        4.15,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_88",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        4.9,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_89",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        6.4,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "part_90",
+      "mat": 4,
+      "offset": [
+        -0.55,
+        4.3,
+        -3.15
+      ],
+      "size": [
+        1.1,
+        1.4,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "part_91",
+      "mat": 0,
+      "offset": [
+        -2.33,
+        7.25,
+        -2.65
+      ],
+      "size": [
+        4.66,
+        4.95,
+        5.15
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "part_92",
+      "mat": 1,
+      "offset": [
+        -2.4,
+        8.3,
+        -3.15
+      ],
+      "size": [
+        4.8,
+        3.5,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "part_93",
+      "mat": 2,
+      "offset": [
+        -2.47,
+        11.2,
+        -3.25
+      ],
+      "size": [
+        4.94,
+        1,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "part_94",
+      "mat": 2,
+      "offset": [
+        -2.42,
+        7.4,
+        -2.85
+      ],
+      "size": [
+        4.84,
+        0.7,
+        5.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "part_95",
+      "mat": 4,
+      "offset": [
+        -0.55,
+        8.9,
+        -3.45
+      ],
+      "size": [
+        1.1,
+        1.6,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_96",
+      "mat": 0,
+      "offset": [
+        -2.25,
+        -0.1,
+        -2.3
+      ],
+      "size": [
+        4.5,
+        8,
+        4.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_97",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        0.4,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_98",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        1.9,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_99",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        2.65,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_100",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        4.15,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_101",
+      "mat": 1,
+      "offset": [
+        -2.18,
+        4.9,
+        -2.65
+      ],
+      "size": [
+        4.36,
+        1.8,
+        0.62
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_102",
+      "mat": 2,
+      "offset": [
+        -2.18,
+        6.4,
+        -2.98
+      ],
+      "size": [
+        4.36,
+        0.4,
+        0.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "part_103",
+      "mat": 4,
+      "offset": [
+        -0.55,
+        4.3,
+        -3.15
+      ],
+      "size": [
+        1.1,
+        1.4,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "part_104",
+      "mat": 0,
+      "offset": [
+        -2.33,
+        7.25,
+        -2.65
+      ],
+      "size": [
+        4.66,
+        4.95,
+        5.15
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "part_105",
+      "mat": 1,
+      "offset": [
+        -2.4,
+        8.3,
+        -3.15
+      ],
+      "size": [
+        4.8,
+        3.5,
+        1
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "part_106",
+      "mat": 2,
+      "offset": [
+        -2.47,
+        11.2,
+        -3.25
+      ],
+      "size": [
+        4.94,
+        1,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "part_107",
+      "mat": 2,
+      "offset": [
+        -2.42,
+        7.4,
+        -2.85
+      ],
+      "size": [
+        4.84,
+        0.7,
+        5.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "part_108",
+      "mat": 4,
+      "offset": [
+        -0.55,
+        8.9,
+        -3.45
+      ],
+      "size": [
+        1.1,
+        1.6,
+        0.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    }
+  ]
+}
