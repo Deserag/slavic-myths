@@ -2,7 +2,8 @@
   "gui_light": "side",
   "textures": {
     "surface": "slavicmyths:item/winter_weapons/renewed/materials",
-    "particle": "slavicmyths:item/winter_weapons/renewed/materials"
+    "particle": "slavicmyths:item/winter_final/held_palette",
+    "winterFinal": "slavicmyths:item/winter_final/held_palette"
   },
   "elements": [
     {
@@ -86,57 +87,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "south": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "east": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "west": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "up": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "down": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         }
       }
@@ -154,57 +155,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "south": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "east": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "west": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "up": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "down": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         }
       }
@@ -222,57 +223,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            3.25,
+            2,
+            3.75,
+            14
           ]
         },
         "south": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            3.25,
+            2,
+            3.75,
+            14
           ]
         },
         "east": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            3.25,
+            2,
+            3.75,
+            14
           ]
         },
         "west": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "up": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "down": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            8.25,
-            0.25,
-            11.75,
-            3.75
+            3.25,
+            2,
+            3.75,
+            14
           ]
         }
       }
@@ -290,57 +291,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "south": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "east": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         },
         "west": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "up": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
-            3.75,
-            3.75
+            4.25,
+            2,
+            4.75,
+            14
           ]
         },
         "down": {
-          "texture": "#surface",
+          "texture": "#winterFinal",
           "uv": [
-            0.25,
-            0.25,
+            3.25,
+            2,
             3.75,
-            3.75
+            14
           ]
         }
       }
