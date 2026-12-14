@@ -128,6 +128,11 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
                 case VOID,WIND,WING->{rightArm.xRot=-.2F-.65F*cast-.45F*strike;leftArm.xRot=-.15F-.65F*cast-.45F*strike;rightArm.zRot=-.18F-.65F*cast;leftArm.zRot=.18F+.65F*cast;body.xRot=-.14F*cast+.28F*strike;}
             }
             if(e.skill().dive())body.xRot+=.60F*smooth((time-e.skill().impact+12)/8F)*smooth((e.skill().impact+8-time)/6F);
+            var torso=EndBossPoseAttachment.torso(body);
+            EndBossPoseAttachment.attach(torso,rightArm,-5,2,0);
+            EndBossPoseAttachment.attach(torso,leftArm,5,2,0);
+            EndBossPoseAttachment.attach(torso,rightLeg,-1.9F,12,0);
+            EndBossPoseAttachment.attach(torso,leftLeg,1.9F,12,0);
         }
     }
 }

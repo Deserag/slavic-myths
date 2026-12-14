@@ -63,7 +63,15 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
                     default->{}
                 }
             }
-            rightSleeve.copyFrom(rightArm);leftSleeve.copyFrom(leftArm);
+            if(s.attack()){
+                var torso=EndBossPoseAttachment.torso(body);
+                EndBossPoseAttachment.attach(torso,rightArm,-5,2,0);
+                EndBossPoseAttachment.attach(torso,leftArm,5,2,0);
+                EndBossPoseAttachment.attach(torso,rightLeg,-1.9F,12,0);
+                EndBossPoseAttachment.attach(torso,leftLeg,1.9F,12,0);
+            }
+            jacket.copyFrom(body);rightSleeve.copyFrom(rightArm);leftSleeve.copyFrom(leftArm);
+            rightPants.copyFrom(rightLeg);leftPants.copyFrom(leftLeg);
         }
     }
     private static final class ArsenalLayer extends RenderLayer<VoidArchitect,PlayerModel<VoidArchitect>> {
