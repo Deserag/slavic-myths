@@ -14,7 +14,8 @@
     "blue": "slavicmyths:item/burial_blue",
     "amber": "slavicmyths:item/burial_amber",
     "patina": "slavicmyths:item/burial_patina",
-    "particle": "slavicmyths:item/burial_wood"
+    "particle": "slavicmyths:item/burial_wood",
+    "palette": "slavicmyths:item/burial_redesign/held_palette"
   },
   "elements": [
     {
@@ -62,22 +63,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "south": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "east": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "west": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "up": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "down": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         }
       }
     },
@@ -94,22 +131,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         },
         "south": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         },
         "east": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         },
         "west": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         },
         "up": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         },
         "down": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            12.5,
+            0.5,
+            15.5,
+            3.5
+          ]
         }
       }
     },
@@ -126,22 +199,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "south": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "east": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "west": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "up": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         },
         "down": {
-          "texture": "#iron"
+          "texture": "#palette",
+          "uv": [
+            8.5,
+            0.5,
+            11.5,
+            3.5
+          ]
         }
       }
     },

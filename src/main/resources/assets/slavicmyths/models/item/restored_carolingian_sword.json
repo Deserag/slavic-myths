@@ -7,11 +7,12 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/restored_carolingian_sword"
+        "layer0": "slavicmyths:item/burial_redesign/restored_carolingian_sword"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/restored_carolingian_sword"
-  }
+    "particle": "slavicmyths:item/burial_redesign/restored_carolingian_sword"
+  },
+  "gui_light": "front"
 }

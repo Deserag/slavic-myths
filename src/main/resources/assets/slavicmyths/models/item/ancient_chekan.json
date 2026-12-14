@@ -7,11 +7,12 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/ancient_chekan"
+        "layer0": "slavicmyths:item/burial_redesign/ancient_chekan"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/ancient_chekan"
-  }
+    "particle": "slavicmyths:item/burial_redesign/ancient_chekan"
+  },
+  "gui_light": "front"
 }
