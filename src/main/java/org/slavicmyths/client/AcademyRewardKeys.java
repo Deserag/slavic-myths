@@ -17,7 +17,7 @@ public final class AcademyRewardKeys {
  public static final class Registration {@SubscribeEvent public static void register(RegisterKeyMappingsEvent e){e.register(SWITCH);}}
  @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
  public static final class Input {@SubscribeEvent public static void tick(ClientTickEvent.Post e){
-  var mc=Minecraft.getInstance();while(SWITCH.consumeClick())if(mc.player!=null&&mc.screen==null&&mc.player.isAlive()&&!mc.player.isSpectator()&&(AcademyRewards.spec(mc.player.getMainHandItem())==AcademyWeaponSpec.RING||AcademyRewards.full(mc.player)))PacketDistributor.sendToServer(new WeaponInputNetwork.Input(4));
+  var mc=Minecraft.getInstance();while(SWITCH.consumeClick())if(mc.player!=null&&mc.screen==null&&mc.player.isAlive()&&!mc.player.isSpectator()&&AcademyRewards.spec(mc.player.getMainHandItem())==AcademyWeaponSpec.RING)PacketDistributor.sendToServer(new WeaponInputNetwork.Input(4));
  }}
  private AcademyRewardKeys(){}
 }

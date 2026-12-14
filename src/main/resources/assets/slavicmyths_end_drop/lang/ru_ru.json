@@ -37,5 +37,7 @@
   "armor.slavicmyths.end_drop.step": "Шаг владыки: %s",
   "armor.slavicmyths.end_drop.rescue": "Спасение странника: %s",
   "armor.slavicmyths.end_drop.ready": "Готово",
-  "armor.slavicmyths.end_drop.switch": "Переключение формы"
+  "armor.slavicmyths.end_drop.switch": "Переключение формы",
+  "skill.slavicmyths.academy.armor_switch": "Первобытная эволюция",
+  "skill.slavicmyths.academy.armor_switch.desc": "Переключает формы Создателя и Пожирателя."
 }

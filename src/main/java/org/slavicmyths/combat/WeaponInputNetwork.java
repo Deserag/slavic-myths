@@ -35,6 +35,9 @@ public final class WeaponInputNetwork {
                     if (player.hasEffect(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.SILENCE)) return;
                     ItemStack held = player.getMainHandItem();
                     if (held.isEmpty()) {
+                        if(action==WeaponInputHandler.Action.LEFT_CLICK&&org.slavicmyths.content.armor.end.EndArmorEffects.canStep(player)){
+                            org.slavicmyths.content.armor.end.EndArmorEffects.step(player);return;
+                        }
                         if(org.slavicmyths.content.weapons.academy.AcademyRewards.full(player)&&player.getOffhandItem().isEmpty()&&org.slavicmyths.rpg.PathData.ready(player,"weapon_input_request_"+action.id(),2))org.slavicmyths.content.weapons.academy.AcademyRewardCombat.cast(player,action);
                         return;
                     }

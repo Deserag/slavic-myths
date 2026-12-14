@@ -37,5 +37,7 @@
   "armor.slavicmyths.end_drop.step": "Lord's step: %s",
   "armor.slavicmyths.end_drop.rescue": "Wanderer's rescue: %s",
   "armor.slavicmyths.end_drop.ready": "Ready",
-  "armor.slavicmyths.end_drop.switch": "Switch form"
+  "armor.slavicmyths.end_drop.switch": "Switch form",
+  "skill.slavicmyths.academy.armor_switch": "Primordial evolution",
+  "skill.slavicmyths.academy.armor_switch.desc": "Switches between Creator and Devourer."
 }
