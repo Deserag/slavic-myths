@@ -1,23 +1,25 @@
 {
   "atlas": [
-    128,
+    256,
     64
   ],
+  "textureScale": 2,
+  "tilesPerRow": 8,
   "parts": [
     {
       "slot": "head",
       "bone": "head",
-      "name": "mask",
+      "name": "rear_shell_0",
       "mat": 0,
       "offset": [
         -4.45,
-        -8.55,
-        -4.55
+        -8.5,
+        3.8
       ],
       "size": [
         8.9,
-        8.8,
-        8.9
+        8.7,
+        1.05
       ],
       "pivot": [
         0,
@@ -34,44 +36,17 @@
     {
       "slot": "head",
       "bone": "head",
-      "name": "brow",
-      "mat": 2,
-      "offset": [
-        -4.6,
-        -7.2,
-        -4.98
-      ],
-      "size": [
-        9.2,
-        1.5,
-        0.7
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "jaw",
+      "name": "crown_shell_1",
       "mat": 1,
       "offset": [
-        -3.3,
-        -2.4,
-        -5.02
+        -4.15,
+        -9,
+        -3.95
       ],
       "size": [
-        6.6,
-        2.7,
-        0.9
+        8.3,
+        1.35,
+        7.75
       ],
       "pivot": [
         0,
@@ -88,449 +63,17 @@
     {
       "slot": "head",
       "bone": "head",
-      "name": "eye-1",
-      "mat": 4,
-      "offset": [
-        -3.4,
-        -5.4,
-        -5.13
-      ],
-      "size": [
-        2.2,
-        0.9,
-        0.35
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek-1_0",
-      "mat": 2,
-      "offset": [
-        -4.6,
-        -4.2,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek-1_1",
-      "mat": 2,
-      "offset": [
-        -4.6,
-        -3.3000000000000003,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek-1_2",
-      "mat": 2,
-      "offset": [
-        -4.6,
-        -2.4000000000000004,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek-1_3",
-      "mat": 2,
-      "offset": [
-        -4.6,
-        -1.5,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "crest-1_0",
-      "mat": 3,
-      "offset": [
-        -0.48,
-        -1.7,
-        -0.6
-      ],
-      "size": [
-        0.96,
-        2.1,
-        1.2
-      ],
-      "pivot": [
-        -3.25,
-        -8.1,
-        -1
-      ],
-      "rotation": [
-        0.18,
-        0,
-        -0.2
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "crest-1_1",
-      "mat": 2,
-      "offset": [
-        -0.48,
-        -2.05,
-        -0.6
-      ],
-      "size": [
-        0.96,
-        2.35,
-        1.2
-      ],
-      "pivot": [
-        -3.67,
-        -7.8999999999999995,
-        0.44999999999999996
-      ],
-      "rotation": [
-        0.24,
-        0,
-        -0.28
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "eye1",
-      "mat": 4,
-      "offset": [
-        1.2,
-        -5.4,
-        -5.13
-      ],
-      "size": [
-        2.2,
-        0.9,
-        0.35
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek1_0",
-      "mat": 2,
-      "offset": [
-        3.75,
-        -4.2,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek1_1",
-      "mat": 2,
-      "offset": [
-        3.75,
-        -3.3000000000000003,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek1_2",
-      "mat": 2,
-      "offset": [
-        3.75,
-        -2.4000000000000004,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "cheek1_3",
-      "mat": 2,
-      "offset": [
-        3.75,
-        -1.5,
-        -5.12
-      ],
-      "size": [
-        0.85,
-        0.65,
-        1.1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "crest1_0",
-      "mat": 3,
-      "offset": [
-        -0.48,
-        -1.7,
-        -0.6
-      ],
-      "size": [
-        0.96,
-        2.1,
-        1.2
-      ],
-      "pivot": [
-        3.25,
-        -8.1,
-        -1
-      ],
-      "rotation": [
-        0.18,
-        0,
-        0.2
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "head",
-      "bone": "head",
-      "name": "crest1_1",
-      "mat": 2,
-      "offset": [
-        -0.48,
-        -2.05,
-        -0.6
-      ],
-      "size": [
-        0.96,
-        2.35,
-        1.2
-      ],
-      "pivot": [
-        3.67,
-        -7.8999999999999995,
-        0.44999999999999996
-      ],
-      "rotation": [
-        0.24,
-        0,
-        0.28
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "torso",
+      "name": "side_shell_2",
       "mat": 0,
       "offset": [
-        -4.55,
-        -0.4,
-        -2.65
+        -4.8,
+        -7.7,
+        -3.95
       ],
       "size": [
-        9.1,
-        12.7,
-        5.3
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "spine",
-      "mat": 1,
-      "offset": [
-        -0.8,
-        0.5,
-        2.66
-      ],
-      "size": [
-        1.6,
-        10.6,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra0",
-      "mat": 1,
-      "offset": [
-        -1.15,
         1,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
+        7.95,
+        7.75
       ],
       "pivot": [
         0,
@@ -545,19 +88,19 @@
       "animation": ""
     },
     {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra1",
+      "slot": "head",
+      "bone": "head",
+      "name": "temple_bone_3",
       "mat": 2,
       "offset": [
-        -1.15,
-        2.25,
-        3.35
+        -4.6,
+        -6,
+        -4.95
       ],
       "size": [
-        2.3,
-        0.8,
-        0.75
+        1.25,
+        5.7,
+        1.15
       ],
       "pivot": [
         0,
@@ -572,483 +115,2184 @@
       "animation": ""
     },
     {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra2",
-      "mat": 1,
-      "offset": [
-        -1.15,
-        3.5,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra3",
-      "mat": 2,
-      "offset": [
-        -1.15,
-        4.75,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra4",
-      "mat": 1,
-      "offset": [
-        -1.15,
-        6,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra5",
-      "mat": 2,
-      "offset": [
-        -1.15,
-        7.25,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra6",
-      "mat": 1,
-      "offset": [
-        -1.15,
-        8.5,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "vertebra7",
-      "mat": 2,
-      "offset": [
-        -1.15,
-        9.75,
-        3.35
-      ],
-      "size": [
-        2.3,
-        0.8,
-        0.75
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib-1_0",
-      "mat": 2,
-      "offset": [
-        -4.25,
-        1.6,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        -0.07
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib-1_1",
-      "mat": 2,
-      "offset": [
-        -4.25,
-        3.55,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        -0.082
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib-1_2",
-      "mat": 2,
-      "offset": [
-        -4.25,
-        5.5,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        -0.094
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib-1_3",
-      "mat": 2,
-      "offset": [
-        -4.25,
-        7.449999999999999,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        -0.10600000000000001
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib-1_4",
-      "mat": 2,
-      "offset": [
-        -4.25,
-        9.4,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        -0.11800000000000001
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib1_0",
-      "mat": 2,
-      "offset": [
-        0.7,
-        1.6,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0.07
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib1_1",
-      "mat": 2,
-      "offset": [
-        0.7,
-        3.55,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0.082
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib1_2",
-      "mat": 2,
-      "offset": [
-        0.7,
-        5.5,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0.094
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib1_3",
-      "mat": 2,
-      "offset": [
-        0.7,
-        7.449999999999999,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0.10600000000000001
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "rib1_4",
-      "mat": 2,
-      "offset": [
-        0.7,
-        9.4,
-        -3.04
-      ],
-      "size": [
-        3.55,
-        0.65,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0.11800000000000001
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "core",
+      "slot": "head",
+      "bone": "head",
+      "name": "cheek_outer_4",
       "mat": 3,
       "offset": [
-        -2.2,
-        3.5,
-        -3.45
+        -3.75,
+        -2.9,
+        -5.12
       ],
       "size": [
-        4.4,
-        4.4,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        -3.1
-      ],
-      "rotation": [
-        0,
-        0,
-        0.785
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "core_light",
-      "mat": 4,
-      "offset": [
-        -1.25,
-        4.45,
-        -3.88
-      ],
-      "size": [
-        2.5,
-        2.5,
+        0.95,
+        2.45,
         0.65
       ],
       "pivot": [
         0,
         0,
-        -3.1
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "brow_bone_5",
+      "mat": 2,
+      "offset": [
+        -1.9,
+        -0.55,
+        -0.475
+      ],
+      "size": [
+        3.8,
+        1.1,
+        0.95
+      ],
+      "pivot": [
+        -2.35,
+        -7,
+        -5.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0.58
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "brow_light_6",
+      "mat": 3,
+      "offset": [
+        -1.675,
+        -0.235,
+        -0.175
+      ],
+      "size": [
+        3.35,
+        0.47,
+        0.35
+      ],
+      "pivot": [
+        -2.25,
+        -7.3,
+        -5.64
+      ],
+      "rotation": [
+        0,
+        0,
+        0.58
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "eye_7",
+      "mat": 6,
+      "offset": [
+        -2.9,
+        -5.65,
+        -4.97
+      ],
+      "size": [
+        2.35,
+        0.8,
+        0.42
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_8",
+      "mat": 7,
+      "offset": [
+        -6.1,
+        -8.7,
+        -3.55
+      ],
+      "size": [
+        2.3,
+        2.15,
+        2
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_9",
+      "mat": 8,
+      "offset": [
+        -5.91,
+        -8.6,
+        -3.72
+      ],
+      "size": [
+        1.98,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_10",
+      "mat": 7,
+      "offset": [
+        -7.2,
+        -10,
+        -3.38
+      ],
+      "size": [
+        2.3,
+        2.3,
+        1.77
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_11",
+      "mat": 8,
+      "offset": [
+        -7.01,
+        -9.9,
+        -3.55
+      ],
+      "size": [
+        1.98,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_12",
+      "mat": 7,
+      "offset": [
+        -7.2,
+        -12,
+        -3.21
+      ],
+      "size": [
+        1.9,
+        2.15,
+        1.54
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_13",
+      "mat": 8,
+      "offset": [
+        -7.01,
+        -11.9,
+        -3.38
+      ],
+      "size": [
+        1.58,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_14",
+      "mat": 7,
+      "offset": [
+        -6.7,
+        -13.65,
+        -3.04
+      ],
+      "size": [
+        1.8,
+        2,
+        1.31
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_15",
+      "mat": 8,
+      "offset": [
+        -6.51,
+        -13.55,
+        -3.21
+      ],
+      "size": [
+        1.48,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_16",
+      "mat": 8,
+      "offset": [
+        -5.8,
+        -14.85,
+        -2.87
+      ],
+      "size": [
+        1.45,
+        1.45,
+        1.08
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_17",
+      "mat": 8,
+      "offset": [
+        -5.61,
+        -14.75,
+        -3.04
+      ],
+      "size": [
+        1.13,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "side_shell_18",
+      "mat": 0,
+      "offset": [
+        3.8,
+        -7.7,
+        -3.95
+      ],
+      "size": [
+        1,
+        7.95,
+        7.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "temple_bone_19",
+      "mat": 2,
+      "offset": [
+        3.35,
+        -6,
+        -4.95
+      ],
+      "size": [
+        1.25,
+        5.7,
+        1.15
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "cheek_outer_20",
+      "mat": 3,
+      "offset": [
+        2.8,
+        -2.9,
+        -5.12
+      ],
+      "size": [
+        0.95,
+        2.45,
+        0.65
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "brow_bone_21",
+      "mat": 2,
+      "offset": [
+        -1.9,
+        -0.55,
+        -0.475
+      ],
+      "size": [
+        3.8,
+        1.1,
+        0.95
+      ],
+      "pivot": [
+        2.35,
+        -7,
+        -5.05
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.58
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "brow_light_22",
+      "mat": 3,
+      "offset": [
+        -1.675,
+        -0.235,
+        -0.175
+      ],
+      "size": [
+        3.35,
+        0.47,
+        0.35
+      ],
+      "pivot": [
+        2.25,
+        -7.3,
+        -5.64
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.58
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "eye_23",
+      "mat": 6,
+      "offset": [
+        0.55,
+        -5.65,
+        -4.97
+      ],
+      "size": [
+        2.35,
+        0.8,
+        0.42
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_24",
+      "mat": 7,
+      "offset": [
+        3.8,
+        -8.7,
+        -3.55
+      ],
+      "size": [
+        2.3,
+        2.15,
+        2
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_25",
+      "mat": 8,
+      "offset": [
+        3.93,
+        -8.6,
+        -3.72
+      ],
+      "size": [
+        1.98,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_26",
+      "mat": 7,
+      "offset": [
+        4.9,
+        -10,
+        -3.38
+      ],
+      "size": [
+        2.3,
+        2.3,
+        1.77
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_27",
+      "mat": 8,
+      "offset": [
+        5.03,
+        -9.9,
+        -3.55
+      ],
+      "size": [
+        1.98,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_28",
+      "mat": 7,
+      "offset": [
+        5.3,
+        -12,
+        -3.21
+      ],
+      "size": [
+        1.9,
+        2.15,
+        1.54
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_29",
+      "mat": 8,
+      "offset": [
+        5.43,
+        -11.9,
+        -3.38
+      ],
+      "size": [
+        1.58,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_30",
+      "mat": 7,
+      "offset": [
+        4.9,
+        -13.65,
+        -3.04
+      ],
+      "size": [
+        1.8,
+        2,
+        1.31
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_31",
+      "mat": 8,
+      "offset": [
+        5.03,
+        -13.55,
+        -3.21
+      ],
+      "size": [
+        1.48,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_segment_32",
+      "mat": 8,
+      "offset": [
+        4.35,
+        -14.85,
+        -2.87
+      ],
+      "size": [
+        1.45,
+        1.45,
+        1.08
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "horn_ridge_33",
+      "mat": 8,
+      "offset": [
+        4.48,
+        -14.75,
+        -3.04
+      ],
+      "size": [
+        1.13,
+        0.43,
+        0.34
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "visor_34",
+      "mat": 0,
+      "offset": [
+        -3.45,
+        -5.9,
+        -4.48
+      ],
+      "size": [
+        6.9,
+        6.15,
+        0.85
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "nose_bone_35",
+      "mat": 2,
+      "offset": [
+        -0.6,
+        -7.9,
+        -5.32
+      ],
+      "size": [
+        1.2,
+        3,
+        0.73
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_bezel_36",
+      "mat": 3,
+      "offset": [
+        -0.636,
+        -0.636,
+        -0.33
+      ],
+      "size": [
+        1.273,
+        1.273,
+        0.66
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -5.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_rim_37",
+      "mat": 2,
+      "offset": [
+        -0.496,
+        -0.496,
+        -0.27
+      ],
+      "size": [
+        0.993,
+        0.993,
+        0.54
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -6.23
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_heart_38",
+      "mat": 5,
+      "offset": [
+        -0.395,
+        -0.395,
+        -0.23
+      ],
+      "size": [
+        0.789,
+        0.789,
+        0.46
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -6.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_facet_39",
+      "mat": 6,
+      "offset": [
+        -0.242,
+        -0.242,
+        -0.12
+      ],
+      "size": [
+        0.484,
+        0.484,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        -7.96,
+        -6.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "torso_undercoat_40",
+      "mat": 0,
+      "offset": [
+        -4.35,
+        -0.18,
+        -2.4
+      ],
+      "size": [
+        8.7,
+        12.25,
+        4.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "back_plate_41",
+      "mat": 1,
+      "offset": [
+        -3.85,
+        0.45,
+        2.44
+      ],
+      "size": [
+        7.7,
+        10.7,
+        0.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "abdomen_42",
+      "mat": 1,
+      "offset": [
+        -3.65,
+        5.45,
+        -2.8
+      ],
+      "size": [
+        7.3,
+        5.35,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "spine_front_43",
+      "mat": 2,
+      "offset": [
+        -0.48,
+        1.6,
+        -3.55
+      ],
+      "size": [
+        0.96,
+        9.3,
+        0.77
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_44",
+      "mat": 2,
+      "offset": [
+        -1.725,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        3.45,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        -2.145,
+        2.6,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0.31
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_45",
+      "mat": 3,
+      "offset": [
+        -1.545,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        3.09,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        -2.145,
+        2.35,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        0.31
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_46",
+      "mat": 2,
+      "offset": [
+        -1.725,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        3.45,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        2.145,
+        2.6,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.31
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_47",
+      "mat": 3,
+      "offset": [
+        -1.545,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        3.09,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        2.145,
+        2.35,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.31
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_48",
+      "mat": 2,
+      "offset": [
+        -1.595,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        3.19,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        -2.015,
+        4.65,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_49",
+      "mat": 3,
+      "offset": [
+        -1.415,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.83,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        -2.015,
+        4.4,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_50",
+      "mat": 2,
+      "offset": [
+        -1.595,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        3.19,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        2.015,
+        4.65,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_51",
+      "mat": 3,
+      "offset": [
+        -1.415,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.83,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        2.015,
+        4.4,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_52",
+      "mat": 2,
+      "offset": [
+        -1.465,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        2.93,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        -1.885,
+        6.7,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_53",
+      "mat": 3,
+      "offset": [
+        -1.285,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.57,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        -1.885,
+        6.45,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_54",
+      "mat": 2,
+      "offset": [
+        -1.465,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        2.93,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        1.885,
+        6.7,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_55",
+      "mat": 3,
+      "offset": [
+        -1.285,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.57,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        1.885,
+        6.45,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_56",
+      "mat": 2,
+      "offset": [
+        -1.335,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        2.67,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        -1.755,
+        8.75,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_57",
+      "mat": 3,
+      "offset": [
+        -1.155,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.31,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        -1.755,
+        8.5,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_58",
+      "mat": 2,
+      "offset": [
+        -1.335,
+        -0.435,
+        -0.425
+      ],
+      "size": [
+        2.67,
+        0.87,
+        0.85
+      ],
+      "pivot": [
+        1.755,
+        8.75,
+        -3.4
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "rib_highlight_59",
+      "mat": 3,
+      "offset": [
+        -1.155,
+        -0.17,
+        -0.13
+      ],
+      "size": [
+        2.31,
+        0.34,
+        0.26
+      ],
+      "pivot": [
+        1.755,
+        8.5,
+        -3.93
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.19
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "collar_60",
+      "mat": 2,
+      "offset": [
+        -1.775,
+        -0.6,
+        -0.525
+      ],
+      "size": [
+        3.55,
+        1.2,
+        1.05
+      ],
+      "pivot": [
+        -2.45,
+        0.6,
+        -3.5
+      ],
+      "rotation": [
+        0,
+        0,
+        0.35
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_accent_61",
+      "mat": 5,
+      "offset": [
+        -0.9,
+        -0.26,
+        -0.165
+      ],
+      "size": [
+        1.8,
+        0.52,
+        0.33
+      ],
+      "pivot": [
+        -2.65,
+        8.6,
+        -3.6
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.9
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "collar_62",
+      "mat": 2,
+      "offset": [
+        -1.775,
+        -0.6,
+        -0.525
+      ],
+      "size": [
+        3.55,
+        1.2,
+        1.05
+      ],
+      "pivot": [
+        2.45,
+        0.6,
+        -3.5
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.35
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_accent_63",
+      "mat": 5,
+      "offset": [
+        -0.9,
+        -0.26,
+        -0.165
+      ],
+      "size": [
+        1.8,
+        0.52,
+        0.33
+      ],
+      "pivot": [
+        2.65,
+        8.6,
+        -3.6
+      ],
+      "rotation": [
+        0,
+        0,
+        0.9
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_bezel_64",
+      "mat": 3,
+      "offset": [
+        -1.202,
+        -1.202,
+        -0.33
+      ],
+      "size": [
+        2.404,
+        2.404,
+        0.66
+      ],
+      "pivot": [
+        0,
+        2.1,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_rim_65",
+      "mat": 2,
+      "offset": [
+        -0.938,
+        -0.938,
+        -0.27
+      ],
+      "size": [
+        1.875,
+        1.875,
+        0.54
+      ],
+      "pivot": [
+        0,
+        2.1,
+        -4.58
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_heart_66",
+      "mat": 5,
+      "offset": [
+        -0.745,
+        -0.745,
+        -0.23
+      ],
+      "size": [
+        1.491,
+        1.491,
+        0.46
+      ],
+      "pivot": [
+        0,
+        2.1,
+        -4.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_facet_67",
+      "mat": 6,
+      "offset": [
+        -0.457,
+        -0.457,
+        -0.12
+      ],
+      "size": [
+        0.914,
+        0.914,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        1.94,
+        -5.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "waist_trim_68",
+      "mat": 2,
+      "offset": [
+        -4.18,
+        10.72,
+        -2.99
+      ],
+      "size": [
+        8.36,
+        0.62,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "sleeve_69",
+      "mat": 0,
+      "offset": [
+        -3.2,
+        -2.02,
+        -2.2
+      ],
+      "size": [
+        4.4,
+        11.9,
+        4.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_base_70",
+      "mat": 7,
+      "offset": [
+        -3.65,
+        -2.85,
+        -2.75
+      ],
+      "size": [
+        5.3,
+        2.5,
+        5.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_outer_71",
+      "mat": 7,
+      "offset": [
+        -4,
+        -3.2,
+        -2.9
+      ],
+      "size": [
+        6,
+        1.25,
+        5.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_lower_72",
+      "mat": 1,
+      "offset": [
+        -3.7,
+        -1.25,
+        -2.8
+      ],
+      "size": [
+        5.4,
+        1.55,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_edge_73",
+      "mat": 2,
+      "offset": [
+        -3.75,
+        0.1,
+        -2.98
+      ],
+      "size": [
+        5.5,
+        0.55,
+        5.96
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_74",
+      "mat": 7,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_75",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_76",
+      "mat": 7,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_77",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_78",
+      "mat": 7,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_79",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "forearm_shell_80",
+      "mat": 1,
+      "offset": [
+        -3.3,
+        4.65,
+        -2.37
+      ],
+      "size": [
+        4.6,
+        4.35,
+        4.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "forearm_front_81",
+      "mat": 7,
+      "offset": [
+        -2.62,
+        5.1,
+        -2.82
+      ],
+      "size": [
+        3.24,
+        2.5,
+        0.53
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "bracer_top_82",
+      "mat": 2,
+      "offset": [
+        -3.42,
+        4.15,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.77,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "bracer_bottom_83",
+      "mat": 2,
+      "offset": [
+        -3.42,
+        8.65,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.72,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_bezel_84",
+      "mat": 3,
+      "offset": [
+        -0.601,
+        -0.601,
+        -0.33
+      ],
+      "size": [
+        1.202,
+        1.202,
+        0.66
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.03
       ],
       "rotation": [
         0,
@@ -1060,4229 +2304,1507 @@
     {
       "slot": "chest",
       "bone": "right_arm",
-      "name": "arm_base_-1",
+      "name": "arm_crystal_rim_85",
+      "mat": 2,
+      "offset": [
+        -0.469,
+        -0.469,
+        -0.27
+      ],
+      "size": [
+        0.938,
+        0.938,
+        0.54
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.46
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_heart_86",
+      "mat": 5,
+      "offset": [
+        -0.373,
+        -0.373,
+        -0.23
+      ],
+      "size": [
+        0.745,
+        0.745,
+        0.46
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_facet_87",
+      "mat": 6,
+      "offset": [
+        -0.228,
+        -0.228,
+        -0.12
+      ],
+      "size": [
+        0.457,
+        0.457,
+        0.24
+      ],
+      "pivot": [
+        -1.13,
+        6.14,
+        -4.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "sleeve_88",
       "mat": 0,
       "offset": [
-        -3.05,
-        -2.25,
-        -2.35
-      ],
-      "size": [
-        4.6,
-        12.35,
-        4.7
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "arm_plate_-1_0",
-      "mat": 2,
-      "offset": [
-        -3.1999999999999997,
-        -0.8,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "arm_plate_-1_1",
-      "mat": 1,
-      "offset": [
-        -3.1999999999999997,
-        0.75,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "arm_plate_-1_2",
-      "mat": 1,
-      "offset": [
-        -3.1999999999999997,
-        2.3,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "arm_plate_-1_3",
-      "mat": 2,
-      "offset": [
-        -3.1999999999999997,
-        3.8500000000000005,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "shoulder_-1",
-      "mat": 1,
-      "offset": [
-        -3.4,
-        -2.95,
-        -2.9
-      ],
-      "size": [
-        5.35,
-        3.2,
-        5.8
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "shoulder_spine-1_0",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -2.2,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        -2.4499999999999997,
-        -2.5,
-        -1.3
-      ],
-      "rotation": [
-        0.25,
-        0,
-        -0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "shoulder_spine-1_1",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -3,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        -1.6199999999999997,
-        -2.5,
-        -0.5800000000000001
-      ],
-      "rotation": [
-        0.25,
-        0,
-        -0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "right_arm",
-      "name": "shoulder_spine-1_2",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -2.2,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        -0.7899999999999998,
-        -2.5,
-        0.1399999999999999
-      ],
-      "rotation": [
-        0.25,
-        0,
-        -0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "arm_base_1",
-      "mat": 0,
-      "offset": [
-        -1.55,
-        -2.25,
-        -2.35
-      ],
-      "size": [
-        4.6,
-        12.35,
-        4.7
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "arm_plate_1_0",
-      "mat": 2,
-      "offset": [
-        -1.7,
-        -0.8,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "arm_plate_1_1",
-      "mat": 1,
-      "offset": [
-        -1.7,
-        0.75,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "arm_plate_1_2",
-      "mat": 1,
-      "offset": [
-        -1.7,
-        2.3,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "arm_plate_1_3",
-      "mat": 2,
-      "offset": [
-        -1.7,
-        3.8500000000000005,
-        -2.82
-      ],
-      "size": [
-        4.9,
-        0.8,
-        0.85
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "shoulder_1",
-      "mat": 1,
-      "offset": [
-        -1.9,
-        -2.95,
-        -2.9
-      ],
-      "size": [
-        5.35,
-        3.2,
-        5.8
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "shoulder_spine1_0",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -2.2,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        -0.9500000000000001,
-        -2.5,
-        -1.3
-      ],
-      "rotation": [
-        0.25,
-        0,
-        0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "shoulder_spine1_1",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -3,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        -0.1200000000000001,
-        -2.5,
-        -0.5800000000000001
-      ],
-      "rotation": [
-        0.25,
-        0,
-        0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "left_arm",
-      "name": "shoulder_spine1_2",
-      "mat": 2,
-      "offset": [
-        -0.55,
-        -2.2,
-        -0.65
-      ],
-      "size": [
-        1.1,
-        2.6,
-        1.3
-      ],
-      "pivot": [
-        0.7099999999999999,
-        -2.5,
-        0.1399999999999999
-      ],
-      "rotation": [
-        0.25,
-        0,
-        0.4
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
         -1.2,
-        -0.75
+        -2.02,
+        -2.2
       ],
       "size": [
-        1.02,
-        2.4,
-        1.5
+        4.4,
+        11.9,
+        4.4
       ],
       "pivot": [
-        -2.5,
-        2.2,
-        3.2
+        0,
+        0,
+        0
       ],
       "rotation": [
-        0.32,
-        -0.32,
-        0.74
+        0,
+        0,
+        0
       ],
-      "animation": "tendril"
+      "animation": ""
     },
     {
       "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_1",
-      "mat": 3,
+      "bone": "left_arm",
+      "name": "pauldron_base_89",
+      "mat": 7,
       "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
+        -1.65,
+        -2.85,
+        -2.75
       ],
       "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        -3.885738684473271,
-        1.4900000000000002,
-        3.9000000000000004
-      ],
-      "rotation": [
-        0.4368255026925951,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_2",
-      "mat": 3,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        -5.246530612342614,
-        0.7800000000000002,
-        4.6
-      ],
-      "rotation": [
-        0.5352068272698568,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -5.646530612342614,
-        1.4300000000000002,
-        4.92
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_3",
-      "mat": 3,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        -6.56045393535641,
-        0.07000000000000028,
-        5.3
-      ],
-      "rotation": [
-        0.5996117257901679,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -6.96045393535641,
-        0.7200000000000003,
-        5.62
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        -7.811269837993076,
-        -0.6399999999999997,
-        6
-      ],
-      "rotation": [
-        0.6198720809124516,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -8.211269837993076,
-        0.010000000000000342,
-        6.32
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_5",
-      "mat": 3,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        -8.990391568124362,
-        -1.3499999999999996,
-        6.7
-      ],
-      "rotation": [
-        0.5927892280477045,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -9.390391568124363,
-        -0.6999999999999996,
-        7.0200000000000005
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_6",
-      "mat": 3,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        -10.097925619989324,
-        -2.0599999999999996,
-        7.3999999999999995
-      ],
-      "rotation": [
-        0.5226389541653452,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -10.497925619989324,
-        -1.4099999999999997,
-        7.72
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_7",
-      "mat": 3,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        -11.142658821280703,
-        -2.7699999999999996,
-        8.1
-      ],
-      "rotation": [
-        0.4204964450467714,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -11.542658821280703,
-        -2.1199999999999997,
-        8.42
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_0_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        -12.140992890093543,
-        -3.4799999999999995,
-        8.8
-      ],
-      "rotation": [
-        0.302487756971726,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_0_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -12.540992890093543,
-        -2.8299999999999996,
-        9.120000000000001
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        -2.76,
-        4.12,
-        3.3600000000000003
-      ],
-      "rotation": [
-        0.32,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_1",
-      "mat": 1,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        -4.145738684473271,
-        3.41,
-        4.0600000000000005
-      ],
-      "rotation": [
-        0.4368255026925951,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_2",
-      "mat": 1,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        -5.506530612342614,
-        2.7,
-        4.76
-      ],
-      "rotation": [
-        0.5352068272698568,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -5.906530612342614,
-        3.35,
-        5.08
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_3",
-      "mat": 1,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        -6.82045393535641,
-        1.9900000000000002,
-        5.46
-      ],
-      "rotation": [
-        0.5996117257901679,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -7.22045393535641,
-        2.64,
-        5.78
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        -8.071269837993075,
-        1.2800000000000002,
-        6.16
-      ],
-      "rotation": [
-        0.6198720809124516,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -8.471269837993075,
-        1.9300000000000002,
-        6.48
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_5",
-      "mat": 1,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        -9.25039156812436,
-        0.5700000000000003,
-        6.86
-      ],
-      "rotation": [
-        0.5927892280477045,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -9.65039156812436,
-        1.2200000000000002,
-        7.180000000000001
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_6",
-      "mat": 1,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        -10.357925619989324,
-        -0.13999999999999968,
-        7.56
-      ],
-      "rotation": [
-        0.5226389541653452,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -10.757925619989324,
-        0.5100000000000003,
-        7.88
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_7",
-      "mat": 1,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        -11.402658821280703,
-        -0.8499999999999992,
-        8.26
-      ],
-      "rotation": [
-        0.4204964450467714,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -11.802658821280703,
-        -0.19999999999999918,
-        8.58
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_1_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        -12.400992890093542,
-        -1.56,
-        8.96
-      ],
-      "rotation": [
-        0.302487756971726,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_1_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -12.800992890093543,
-        -0.91,
-        9.280000000000001
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        -3.02,
-        6.04,
-        3.52
-      ],
-      "rotation": [
-        0.32,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_1",
-      "mat": 3,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        -4.40573868447327,
-        5.33,
-        4.22
-      ],
-      "rotation": [
-        0.4368255026925951,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_2",
-      "mat": 3,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        -5.766530612342614,
-        4.62,
-        4.92
-      ],
-      "rotation": [
-        0.5352068272698568,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -6.166530612342615,
-        5.2700000000000005,
-        5.24
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_3",
-      "mat": 3,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        -7.0804539353564095,
-        3.91,
-        5.619999999999999
-      ],
-      "rotation": [
-        0.5996117257901679,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -7.48045393535641,
-        4.5600000000000005,
-        5.9399999999999995
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        -8.331269837993077,
-        3.2,
-        6.32
-      ],
-      "rotation": [
-        0.6198720809124516,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -8.731269837993077,
-        3.85,
-        6.640000000000001
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_5",
-      "mat": 3,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        -9.510391568124362,
-        2.49,
-        7.02
-      ],
-      "rotation": [
-        0.5927892280477045,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -9.910391568124362,
-        3.14,
-        7.34
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_6",
-      "mat": 3,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        -10.617925619989323,
-        1.7800000000000002,
-        7.719999999999999
-      ],
-      "rotation": [
-        0.5226389541653452,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -11.017925619989324,
-        2.43,
-        8.04
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_7",
-      "mat": 3,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        -11.662658821280703,
-        1.0700000000000003,
-        8.42
-      ],
-      "rotation": [
-        0.4204964450467714,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -12.062658821280703,
-        1.7200000000000002,
-        8.74
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_2_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        -12.660992890093542,
-        0.3600000000000003,
-        9.12
-      ],
-      "rotation": [
-        0.302487756971726,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_2_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -13.060992890093543,
-        1.0100000000000002,
-        9.44
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        -3.2800000000000002,
-        7.959999999999999,
-        3.68
-      ],
-      "rotation": [
-        0.32,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_1",
-      "mat": 1,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        -4.665738684473271,
-        7.25,
-        4.38
-      ],
-      "rotation": [
-        0.4368255026925951,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_2",
-      "mat": 1,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        -6.026530612342615,
-        6.539999999999999,
-        5.08
-      ],
-      "rotation": [
-        0.5352068272698568,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -6.426530612342615,
-        7.1899999999999995,
-        5.4
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_3",
-      "mat": 1,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        -7.34045393535641,
-        5.83,
-        5.779999999999999
-      ],
-      "rotation": [
-        0.5996117257901679,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -7.740453935356411,
-        6.48,
-        6.1
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        -8.591269837993076,
-        5.119999999999999,
-        6.48
-      ],
-      "rotation": [
-        0.6198720809124516,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -8.991269837993077,
-        5.77,
-        6.800000000000001
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_5",
-      "mat": 1,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        -9.770391568124362,
-        4.41,
-        7.18
-      ],
-      "rotation": [
-        0.5927892280477045,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -10.170391568124362,
-        5.0600000000000005,
-        7.5
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_6",
-      "mat": 1,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        -10.877925619989323,
-        3.6999999999999997,
-        7.879999999999999
-      ],
-      "rotation": [
-        0.5226389541653452,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -11.277925619989324,
-        4.35,
-        8.2
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_7",
-      "mat": 1,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        -11.922658821280702,
-        2.9899999999999998,
-        8.58
-      ],
-      "rotation": [
-        0.4204964450467714,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -12.322658821280703,
-        3.6399999999999997,
-        8.9
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_-1_3_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        -12.920992890093544,
-        2.2800000000000002,
-        9.28
-      ],
-      "rotation": [
-        0.302487756971726,
-        -0.32,
-        0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_-1_3_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        -13.320992890093544,
-        2.93,
-        9.6
-      ],
-      "rotation": [
-        0.34,
-        -0.22,
-        0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
+        5.3,
         2.5,
-        2.2,
-        3.2
-      ],
-      "rotation": [
-        0.32,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_1",
-      "mat": 3,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        3.885738684473271,
-        1.4900000000000002,
-        3.9000000000000004
-      ],
-      "rotation": [
-        0.4368255026925951,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_2",
-      "mat": 3,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        5.246530612342614,
-        0.7800000000000002,
-        4.6
-      ],
-      "rotation": [
-        0.5352068272698568,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        5.646530612342614,
-        1.4300000000000002,
-        4.92
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_3",
-      "mat": 3,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        6.56045393535641,
-        0.07000000000000028,
-        5.3
-      ],
-      "rotation": [
-        0.5996117257901679,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        6.96045393535641,
-        0.7200000000000003,
-        5.62
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        7.811269837993076,
-        -0.6399999999999997,
-        6
-      ],
-      "rotation": [
-        0.6198720809124516,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        8.211269837993076,
-        0.010000000000000342,
-        6.32
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_5",
-      "mat": 3,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        8.990391568124362,
-        -1.3499999999999996,
-        6.7
-      ],
-      "rotation": [
-        0.5927892280477045,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        9.390391568124363,
-        -0.6999999999999996,
-        7.0200000000000005
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_6",
-      "mat": 3,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        10.097925619989324,
-        -2.0599999999999996,
-        7.3999999999999995
-      ],
-      "rotation": [
-        0.5226389541653452,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        10.497925619989324,
-        -1.4099999999999997,
-        7.72
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_7",
-      "mat": 3,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        11.142658821280703,
-        -2.7699999999999996,
-        8.1
-      ],
-      "rotation": [
-        0.4204964450467714,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        11.542658821280703,
-        -2.1199999999999997,
-        8.42
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_0_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        12.140992890093543,
-        -3.4799999999999995,
-        8.8
-      ],
-      "rotation": [
-        0.302487756971726,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_0_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        12.540992890093543,
-        -2.8299999999999996,
-        9.120000000000001
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        2.76,
-        4.12,
-        3.3600000000000003
-      ],
-      "rotation": [
-        0.32,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_1",
-      "mat": 1,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        4.145738684473271,
-        3.41,
-        4.0600000000000005
-      ],
-      "rotation": [
-        0.4368255026925951,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_2",
-      "mat": 1,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        5.506530612342614,
-        2.7,
-        4.76
-      ],
-      "rotation": [
-        0.5352068272698568,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        5.906530612342614,
-        3.35,
-        5.08
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_3",
-      "mat": 1,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        6.82045393535641,
-        1.9900000000000002,
-        5.46
-      ],
-      "rotation": [
-        0.5996117257901679,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        7.22045393535641,
-        2.64,
-        5.78
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        8.071269837993075,
-        1.2800000000000002,
-        6.16
-      ],
-      "rotation": [
-        0.6198720809124516,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        8.471269837993075,
-        1.9300000000000002,
-        6.48
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_5",
-      "mat": 1,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        9.25039156812436,
-        0.5700000000000003,
-        6.86
-      ],
-      "rotation": [
-        0.5927892280477045,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        9.65039156812436,
-        1.2200000000000002,
-        7.180000000000001
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_6",
-      "mat": 1,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        10.357925619989324,
-        -0.13999999999999968,
-        7.56
-      ],
-      "rotation": [
-        0.5226389541653452,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        10.757925619989324,
-        0.5100000000000003,
-        7.88
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_7",
-      "mat": 1,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        11.402658821280703,
-        -0.8499999999999992,
-        8.26
-      ],
-      "rotation": [
-        0.4204964450467714,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        11.802658821280703,
-        -0.19999999999999918,
-        8.58
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_1_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        12.400992890093542,
-        -1.56,
-        8.96
-      ],
-      "rotation": [
-        0.302487756971726,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_1_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        12.800992890093543,
-        -0.91,
-        9.280000000000001
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        3.02,
-        6.04,
-        3.52
-      ],
-      "rotation": [
-        0.32,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_1",
-      "mat": 3,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        4.40573868447327,
-        5.33,
-        4.22
-      ],
-      "rotation": [
-        0.4368255026925951,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_2",
-      "mat": 3,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        5.766530612342614,
-        4.62,
-        4.92
-      ],
-      "rotation": [
-        0.5352068272698568,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        6.166530612342615,
-        5.2700000000000005,
-        5.24
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_3",
-      "mat": 3,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        7.0804539353564095,
-        3.91,
-        5.619999999999999
-      ],
-      "rotation": [
-        0.5996117257901679,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        7.48045393535641,
-        4.5600000000000005,
-        5.9399999999999995
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        8.331269837993077,
-        3.2,
-        6.32
-      ],
-      "rotation": [
-        0.6198720809124516,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        8.731269837993077,
-        3.85,
-        6.640000000000001
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_5",
-      "mat": 3,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        9.510391568124362,
-        2.49,
-        7.02
-      ],
-      "rotation": [
-        0.5927892280477045,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        9.910391568124362,
-        3.14,
-        7.34
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_6",
-      "mat": 3,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        10.617925619989323,
-        1.7800000000000002,
-        7.719999999999999
-      ],
-      "rotation": [
-        0.5226389541653452,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        11.017925619989324,
-        2.43,
-        8.04
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_7",
-      "mat": 3,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        11.662658821280703,
-        1.0700000000000003,
-        8.42
-      ],
-      "rotation": [
-        0.4204964450467714,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        12.062658821280703,
-        1.7200000000000002,
-        8.74
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_2_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        12.660992890093542,
-        0.3600000000000003,
-        9.12
-      ],
-      "rotation": [
-        0.302487756971726,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_2_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        13.060992890093543,
-        1.0100000000000002,
-        9.44
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_0",
-      "mat": 2,
-      "offset": [
-        -0.51,
-        -1.2,
-        -0.75
-      ],
-      "size": [
-        1.02,
-        2.4,
-        1.5
-      ],
-      "pivot": [
-        3.2800000000000002,
-        7.959999999999999,
-        3.68
-      ],
-      "rotation": [
-        0.32,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_1",
-      "mat": 1,
-      "offset": [
-        -0.4825,
-        -1.1475,
-        -0.75
-      ],
-      "size": [
-        0.965,
-        2.295,
-        1.5
-      ],
-      "pivot": [
-        4.665738684473271,
-        7.25,
-        4.38
-      ],
-      "rotation": [
-        0.4368255026925951,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_2",
-      "mat": 1,
-      "offset": [
-        -0.455,
-        -1.095,
-        -0.75
-      ],
-      "size": [
-        0.91,
-        2.19,
-        1.5
-      ],
-      "pivot": [
-        6.026530612342615,
-        6.539999999999999,
-        5.08
-      ],
-      "rotation": [
-        0.5352068272698568,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_2",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        6.426530612342615,
-        7.1899999999999995,
-        5.4
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_3",
-      "mat": 1,
-      "offset": [
-        -0.4275,
-        -1.0425,
-        -0.75
-      ],
-      "size": [
-        0.855,
-        2.085,
-        1.5
-      ],
-      "pivot": [
-        7.34045393535641,
-        5.83,
-        5.779999999999999
-      ],
-      "rotation": [
-        0.5996117257901679,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_3",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        7.740453935356411,
-        6.48,
-        6.1
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_4",
-      "mat": 2,
-      "offset": [
-        -0.4,
-        -0.99,
-        -0.75
-      ],
-      "size": [
-        0.8,
-        1.98,
-        1.5
-      ],
-      "pivot": [
-        8.591269837993076,
-        5.119999999999999,
-        6.48
-      ],
-      "rotation": [
-        0.6198720809124516,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_4",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        8.991269837993077,
-        5.77,
-        6.800000000000001
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_5",
-      "mat": 1,
-      "offset": [
-        -0.3725,
-        -0.9375,
-        -0.75
-      ],
-      "size": [
-        0.745,
-        1.875,
-        1.5
-      ],
-      "pivot": [
-        9.770391568124362,
-        4.41,
-        7.18
-      ],
-      "rotation": [
-        0.5927892280477045,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_5",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        10.170391568124362,
-        5.0600000000000005,
-        7.5
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_6",
-      "mat": 1,
-      "offset": [
-        -0.345,
-        -0.885,
-        -0.75
-      ],
-      "size": [
-        0.69,
-        1.77,
-        1.5
-      ],
-      "pivot": [
-        10.877925619989323,
-        3.6999999999999997,
-        7.879999999999999
-      ],
-      "rotation": [
-        0.5226389541653452,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_6",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        11.277925619989324,
-        4.35,
-        8.2
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_7",
-      "mat": 1,
-      "offset": [
-        -0.3175,
-        -0.8325,
-        -0.75
-      ],
-      "size": [
-        0.635,
-        1.665,
-        1.5
-      ],
-      "pivot": [
-        11.922658821280702,
-        2.9899999999999998,
-        8.58
-      ],
-      "rotation": [
-        0.4204964450467714,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_7",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        12.322658821280703,
-        3.6399999999999997,
-        8.9
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tendril_1_3_8",
-      "mat": 2,
-      "offset": [
-        -0.29000000000000004,
-        -0.78,
-        -0.75
-      ],
-      "size": [
-        0.5800000000000001,
-        1.56,
-        1.5
-      ],
-      "pivot": [
-        12.920992890093544,
-        2.2800000000000002,
-        9.28
-      ],
-      "rotation": [
-        0.302487756971726,
-        0.32,
-        -0.74
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "membrane_1_3_8",
-      "mat": 3,
-      "offset": [
-        -0.52,
-        -0.65,
-        -0.25
-      ],
-      "size": [
-        1.12,
-        1.9,
-        0.5
-      ],
-      "pivot": [
-        13.320992890093544,
-        2.93,
-        9.6
-      ],
-      "rotation": [
-        0.34,
-        0.22,
-        -0.5
-      ],
-      "animation": "tendril"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tail_0",
-      "mat": 2,
-      "offset": [
-        -0.8,
-        -0.8,
-        -0.75
-      ],
-      "size": [
-        1.6,
-        1.6,
-        1.65
+        5.5
       ],
       "pivot": [
         0,
-        10.4,
-        3.4
-      ],
-      "rotation": [
-        0.12,
         0,
-        0.05
-      ],
-      "animation": "tail"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tail_1",
-      "mat": 1,
-      "offset": [
-        -0.7350000000000001,
-        -0.7350000000000001,
-        -0.75
-      ],
-      "size": [
-        1.4700000000000002,
-        1.4700000000000002,
-        1.65
-      ],
-      "pivot": [
-        0.32734443462130397,
-        10.871849840924177,
-        4.2299999999999995
+        0
       ],
       "rotation": [
-        0.12,
-        0.12,
-        0.05
+        0,
+        0,
+        0
       ],
-      "animation": "tail"
+      "animation": ""
     },
     {
       "slot": "chest",
-      "bone": "body",
-      "name": "tail_2",
-      "mat": 1,
+      "bone": "left_arm",
+      "name": "pauldron_outer_90",
+      "mat": 7,
       "offset": [
-        -0.67,
-        -0.67,
-        -0.75
+        -2,
+        -3.2,
+        -2.9
       ],
       "size": [
-        1.34,
-        1.34,
-        1.65
+        6,
+        1.25,
+        5.8
       ],
       "pivot": [
-        0.6389091975989994,
-        11.295793162043589,
-        5.06
+        0,
+        0,
+        0
       ],
       "rotation": [
-        0.12,
-        0.24,
-        0.05
+        0,
+        0,
+        0
       ],
-      "animation": "tail"
+      "animation": ""
     },
     {
       "slot": "chest",
-      "bone": "body",
-      "name": "tail_3",
+      "bone": "left_arm",
+      "name": "pauldron_lower_91",
+      "mat": 1,
+      "offset": [
+        -1.7,
+        -1.25,
+        -2.8
+      ],
+      "size": [
+        5.4,
+        1.55,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "pauldron_edge_92",
       "mat": 2,
       "offset": [
-        -0.605,
-        -0.605,
-        -0.75
+        -1.75,
+        0.1,
+        -2.98
       ],
       "size": [
-        1.21,
-        1.21,
-        1.65
+        5.5,
+        0.55,
+        5.96
       ],
       "pivot": [
-        0.9196752779601507,
-        11.628787352451498,
-        5.89
+        0,
+        0,
+        0
       ],
       "rotation": [
-        0.12,
-        0.36,
-        0.05
+        0,
+        0,
+        0
       ],
-      "animation": "tail"
+      "animation": ""
     },
     {
       "slot": "chest",
-      "bone": "body",
-      "name": "tail_4",
-      "mat": 1,
+      "bone": "left_arm",
+      "name": "shoulder_blade_93",
+      "mat": 7,
       "offset": [
-        -0.54,
-        -0.54,
-        -0.75
+        0,
+        -0.52,
+        -2.25
       ],
       "size": [
-        1.08,
-        1.08,
-        1.65
+        1.8,
+        1.05,
+        4.5
       ],
       "pivot": [
-        1.156108318348454,
-        11.837023790433838,
-        6.72
+        3.25,
+        -2.25,
+        -0.25
       ],
       "rotation": [
-        0.12,
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_94",
+      "mat": 2,
+      "offset": [
+        1.55,
+        -0.58,
+        -2.34
+      ],
+      "size": [
         0.48,
-        0.05
-      ],
-      "animation": "tail"
-    },
-    {
-      "slot": "chest",
-      "bone": "body",
-      "name": "tail_5",
-      "mat": 1,
-      "offset": [
-        -0.47500000000000003,
-        -0.47500000000000003,
-        -0.75
-      ],
-      "size": [
-        0.9500000000000001,
-        0.9500000000000001,
-        1.65
+        1.17,
+        4.68
       ],
       "pivot": [
-        1.3368110400921531,
-        11.899360404562259,
-        7.549999999999999
+        3.25,
+        -2.25,
+        -0.25
       ],
       "rotation": [
-        0.12,
-        0.6,
-        0.05
+        0,
+        0,
+        -0.56
       ],
-      "animation": "tail"
+      "animation": ""
     },
     {
       "slot": "chest",
-      "bone": "body",
-      "name": "tail_6",
+      "bone": "left_arm",
+      "name": "shoulder_blade_95",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_96",
       "mat": 2,
       "offset": [
-        -0.41000000000000003,
-        -0.41000000000000003,
-        -0.75
+        1.55,
+        -0.58,
+        -2.34
       ],
       "size": [
-        0.8200000000000001,
-        0.8200000000000001,
-        1.65
+        0.48,
+        1.17,
+        4.68
       ],
       "pivot": [
-        1.4530726501773978,
-        11.809468210527989,
-        8.379999999999999
+        3.43,
+        -1.41,
+        -0.25
       ],
       "rotation": [
-        0.12,
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_blade_97",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_98",
+      "mat": 2,
+      "offset": [
+        1.55,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "forearm_shell_99",
+      "mat": 1,
+      "offset": [
+        -1.3,
+        4.65,
+        -2.37
+      ],
+      "size": [
+        4.6,
+        4.35,
+        4.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "forearm_front_100",
+      "mat": 7,
+      "offset": [
+        -0.62,
+        5.1,
+        -2.82
+      ],
+      "size": [
+        3.24,
+        2.5,
+        0.53
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "bracer_top_101",
+      "mat": 2,
+      "offset": [
+        -1.42,
+        4.15,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.77,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "bracer_bottom_102",
+      "mat": 2,
+      "offset": [
+        -1.42,
+        8.65,
+        -2.51
+      ],
+      "size": [
+        4.84,
         0.72,
-        0.05
+        5.02
       ],
-      "animation": "tail"
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_bezel_103",
+      "mat": 3,
+      "offset": [
+        -0.601,
+        -0.601,
+        -0.33
+      ],
+      "size": [
+        1.202,
+        1.202,
+        0.66
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_rim_104",
+      "mat": 2,
+      "offset": [
+        -0.469,
+        -0.469,
+        -0.27
+      ],
+      "size": [
+        0.938,
+        0.938,
+        0.54
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.46
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_heart_105",
+      "mat": 5,
+      "offset": [
+        -0.373,
+        -0.373,
+        -0.23
+      ],
+      "size": [
+        0.745,
+        0.745,
+        0.46
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_facet_106",
+      "mat": 6,
+      "offset": [
+        -0.228,
+        -0.228,
+        -0.12
+      ],
+      "size": [
+        0.457,
+        0.457,
+        0.24
+      ],
+      "pivot": [
+        0.87,
+        6.14,
+        -4.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
     },
     {
       "slot": "chest",
       "bone": "body",
-      "name": "tail_7",
-      "mat": 1,
+      "name": "wing_feather_107",
+      "mat": 7,
       "offset": [
-        -0.34500000000000003,
-        -0.34500000000000003,
-        -0.75
+        -5.55,
+        -0.64,
+        -0.56
       ],
       "size": [
-        0.6900000000000001,
-        0.6900000000000001,
-        1.65
+        5.55,
+        1.28,
+        1.12
       ],
       "pivot": [
-        1.4992887459082187,
-        11.57647388762663,
-        9.209999999999999
+        -3.25,
+        1.25,
+        3.28
       ],
       "rotation": [
-        0.12,
-        0.84,
-        0.05
+        0,
+        -0.14,
+        0.82
       ],
-      "animation": "tail"
+      "animation": "wing",
+      "group": "wing_-1_0"
     },
     {
       "slot": "chest",
       "bone": "body",
-      "name": "tail_8",
-      "mat": 1,
+      "name": "wing_inlay_108",
+      "mat": 8,
       "offset": [
-        -0.28,
-        -0.28,
-        -0.75
+        -5.27,
+        -0.43,
+        -0.78
       ],
       "size": [
-        0.56,
-        0.56,
-        1.65
+        4.99,
+        0.74,
+        0.34
       ],
       "pivot": [
-        1.4732314757064278,
-        11.22403315464069,
-        10.04
+        -3.25,
+        1.25,
+        3.28
       ],
       "rotation": [
-        0.12,
-        0.96,
-        0.05
+        0,
+        -0.14,
+        0.82
       ],
-      "animation": "tail"
+      "animation": "wing",
+      "group": "wing_-1_0"
     },
     {
-      "slot": "legs",
+      "slot": "chest",
       "bone": "body",
-      "name": "waist",
-      "mat": 1,
+      "name": "wing_tip_109",
+      "mat": 2,
+      "offset": [
+        -5.65,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -3.25,
+        1.25,
+        3.28
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.82
+      ],
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_110",
+      "mat": 5,
       "offset": [
         -4.5,
-        9.2,
-        -2.7
+        -0.3,
+        -0.96
       ],
       "size": [
-        9,
-        3.4,
-        5.4
+        1.05,
+        0.6,
+        0.26
       ],
       "pivot": [
-        0,
-        0,
-        0
+        -3.25,
+        1.25,
+        3.28
       ],
       "rotation": [
         0,
-        0,
-        0
+        -0.14,
+        0.82
       ],
-      "animation": ""
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_111",
+      "mat": 7,
+      "offset": [
+        -5.87,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        5.87,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.72
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_112",
+      "mat": 8,
+      "offset": [
+        -5.59,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.31,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.72
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_113",
+      "mat": 2,
+      "offset": [
+        -5.97,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.72
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_114",
+      "mat": 5,
+      "offset": [
+        -4.82,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.72
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_115",
+      "mat": 7,
+      "offset": [
+        -6.19,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        6.19,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.62
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_116",
+      "mat": 8,
+      "offset": [
+        -5.91,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.63,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.62
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_117",
+      "mat": 2,
+      "offset": [
+        -6.29,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.62
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_118",
+      "mat": 5,
+      "offset": [
+        -5.14,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.62
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_119",
+      "mat": 7,
+      "offset": [
+        -6.51,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        6.51,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.52
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_120",
+      "mat": 8,
+      "offset": [
+        -6.23,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.95,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.52
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_121",
+      "mat": 2,
+      "offset": [
+        -6.61,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.52
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_122",
+      "mat": 5,
+      "offset": [
+        -5.46,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.52
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_123",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        5.55,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        3.25,
+        1.25,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.82
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_124",
+      "mat": 8,
+      "offset": [
+        0.28,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        4.99,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        3.25,
+        1.25,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.82
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_125",
+      "mat": 2,
+      "offset": [
+        4.6,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        3.25,
+        1.25,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.82
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_126",
+      "mat": 5,
+      "offset": [
+        3.45,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        3.25,
+        1.25,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.82
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_127",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        5.87,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.72
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_128",
+      "mat": 8,
+      "offset": [
+        0.28,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.31,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.72
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_129",
+      "mat": 2,
+      "offset": [
+        4.92,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.72
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_130",
+      "mat": 5,
+      "offset": [
+        3.77,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        3.97,
+        2.67,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.72
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_131",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        6.19,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.62
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_132",
+      "mat": 8,
+      "offset": [
+        0.28,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.63,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.62
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_133",
+      "mat": 2,
+      "offset": [
+        5.24,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.62
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_134",
+      "mat": 5,
+      "offset": [
+        4.09,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        4.69,
+        4.09,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.62
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_135",
+      "mat": 7,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        6.51,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.52
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_136",
+      "mat": 8,
+      "offset": [
+        0.28,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        5.95,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.52
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_137",
+      "mat": 2,
+      "offset": [
+        5.56,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.05,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.52
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_138",
+      "mat": 5,
+      "offset": [
+        4.41,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.05,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        5.41,
+        5.51,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.52
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
     },
     {
       "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_-1",
+      "bone": "body",
+      "name": "belt_under_139",
       "mat": 0,
       "offset": [
-        -2.25,
-        -0.2,
-        -2.35
+        -4.35,
+        9.75,
+        -2.65
       ],
       "size": [
-        4.5,
-        9.8,
-        4.7
+        8.7,
+        2.52,
+        5.3
       ],
       "pivot": [
         0,
@@ -5298,18 +3820,18 @@
     },
     {
       "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_plate-1_0",
+      "bone": "body",
+      "name": "belt_face_140",
       "mat": 2,
       "offset": [
-        -2.42,
-        0.3,
-        -2.77
+        -4.15,
+        10.1,
+        -3.05
       ],
       "size": [
-        4.84,
-        0.85,
-        0.9
+        8.3,
+        1.3,
+        0.65
       ],
       "pivot": [
         0,
@@ -5325,125 +3847,557 @@
     },
     {
       "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_plate-1_1",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        2.1,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_plate-1_2",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        3.9,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_plate-1_3",
-      "mat": 2,
-      "offset": [
-        -2.42,
-        5.7,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "right_leg",
-      "name": "leg_plate-1_4",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        7.5,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "right_leg",
-      "name": "knee-1",
+      "bone": "body",
+      "name": "belt_bezel_141",
       "mat": 3,
       "offset": [
+        -0.672,
+        -0.672,
+        -0.33
+      ],
+      "size": [
+        1.343,
+        1.343,
+        0.66
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_rim_142",
+      "mat": 2,
+      "offset": [
+        -0.524,
+        -0.524,
+        -0.27
+      ],
+      "size": [
+        1.048,
+        1.048,
+        0.54
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -3.99
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_heart_143",
+      "mat": 5,
+      "offset": [
+        -0.416,
+        -0.416,
+        -0.23
+      ],
+      "size": [
+        0.833,
+        0.833,
+        0.46
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -4.31
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_facet_144",
+      "mat": 6,
+      "offset": [
+        -0.255,
+        -0.255,
+        -0.12
+      ],
+      "size": [
+        0.511,
+        0.511,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        10.62,
+        -4.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "leg_shell_145",
+      "mat": 0,
+      "offset": [
+        -2.15,
+        0,
+        -2.16
+      ],
+      "size": [
+        4.3,
+        8.3,
+        4.32
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "thigh_face_146",
+      "mat": 7,
+      "offset": [
+        -1.52,
+        0.62,
+        -2.54
+      ],
+      "size": [
+        3.04,
+        5.1,
+        0.68
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "vertical_trim_147",
+      "mat": 2,
+      "offset": [
+        -2.07,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "vertical_trim_148",
+      "mat": 2,
+      "offset": [
+        1.48,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_plate_149",
+      "mat": 7,
+      "offset": [
         -1.65,
-        5,
-        -3
+        5.65,
+        -2.95
       ],
       "size": [
         3.3,
-        2.4,
+        1.9,
+        0.86
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_chevron_150",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        -0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_chevron_151",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_bezel_152",
+      "mat": 3,
+      "offset": [
+        -0.488,
+        -0.488,
+        -0.33
+      ],
+      "size": [
+        0.976,
+        0.976,
+        0.66
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -3.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_rim_153",
+      "mat": 2,
+      "offset": [
+        -0.381,
+        -0.381,
+        -0.27
+      ],
+      "size": [
+        0.761,
+        0.761,
+        0.54
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_heart_154",
+      "mat": 5,
+      "offset": [
+        -0.302,
+        -0.302,
+        -0.23
+      ],
+      "size": [
+        0.605,
+        0.605,
+        0.46
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.47
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_facet_155",
+      "mat": 6,
+      "offset": [
+        -0.185,
+        -0.185,
+        -0.12
+      ],
+      "size": [
+        0.371,
+        0.371,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        5.99,
+        -4.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "boot_base_156",
+      "mat": 0,
+      "offset": [
+        -2.3,
+        7.8,
+        -2.65
+      ],
+      "size": [
+        4.6,
+        4.45,
+        4.95
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_cap_157",
+      "mat": 7,
+      "offset": [
+        -2.38,
+        10.05,
+        -3.48
+      ],
+      "size": [
+        4.76,
+        1.8,
+        2.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "sole_158",
+      "mat": 1,
+      "offset": [
+        -2.45,
+        11.82,
+        -3.52
+      ],
+      "size": [
+        4.9,
+        0.5,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "ankle_band_159",
+      "mat": 2,
+      "offset": [
+        -2.43,
+        8,
+        -2.85
+      ],
+      "size": [
+        4.86,
+        0.8,
+        5.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "shin_plate_160",
+      "mat": 7,
+      "offset": [
+        -1.68,
+        8.75,
+        -3.05
+      ],
+      "size": [
+        3.36,
+        1.45,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_claw_161",
+      "mat": 2,
+      "offset": [
+        -1.52,
+        10.34,
+        -3.76
+      ],
+      "size": [
+        0.8,
+        1.4,
         0.8
       ],
       "pivot": [
@@ -5461,313 +4415,583 @@
     {
       "slot": "feet",
       "bone": "right_leg",
-      "name": "boot-1",
-      "mat": 0,
-      "offset": [
-        -2.35,
-        7.8,
-        -2.8
-      ],
-      "size": [
-        4.7,
-        4.6,
-        5.2
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "feet",
-      "bone": "right_leg",
-      "name": "sole-1",
-      "mat": 2,
-      "offset": [
-        -2.4,
-        11.6,
-        -3.05
-      ],
-      "size": [
-        4.8,
-        0.8,
-        5.65
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "feet",
-      "bone": "right_leg",
-      "name": "toe-1_0",
-      "mat": 1,
-      "offset": [
-        -1.85,
-        10.4,
-        -3.4
-      ],
-      "size": [
-        0.95,
-        1.1,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "feet",
-      "bone": "right_leg",
-      "name": "toe-1_1",
-      "mat": 1,
-      "offset": [
-        -0.6000000000000001,
-        10.4,
-        -3.4
-      ],
-      "size": [
-        0.95,
-        1.1,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "feet",
-      "bone": "right_leg",
-      "name": "toe-1_2",
-      "mat": 1,
-      "offset": [
-        0.6499999999999999,
-        10.4,
-        -3.4
-      ],
-      "size": [
-        0.95,
-        1.1,
-        1
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_1",
-      "mat": 0,
-      "offset": [
-        -2.25,
-        -0.2,
-        -2.35
-      ],
-      "size": [
-        4.5,
-        9.8,
-        4.7
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_plate1_0",
-      "mat": 2,
-      "offset": [
-        -2.42,
-        0.3,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_plate1_1",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        2.1,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_plate1_2",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        3.9,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_plate1_3",
-      "mat": 2,
-      "offset": [
-        -2.42,
-        5.7,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "leg_plate1_4",
-      "mat": 1,
-      "offset": [
-        -2.42,
-        7.5,
-        -2.77
-      ],
-      "size": [
-        4.84,
-        0.85,
-        0.9
-      ],
-      "pivot": [
-        0,
-        0,
-        0
-      ],
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "animation": ""
-    },
-    {
-      "slot": "legs",
-      "bone": "left_leg",
-      "name": "knee1",
+      "name": "toe_claw_tip_162",
       "mat": 3,
       "offset": [
+        -1.35,
+        9.97,
+        -3.8
+      ],
+      "size": [
+        0.46,
+        0.63,
+        0.56
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_claw_163",
+      "mat": 2,
+      "offset": [
+        -0.36,
+        10.34,
+        -3.76
+      ],
+      "size": [
+        0.8,
+        1.4,
+        0.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_claw_tip_164",
+      "mat": 3,
+      "offset": [
+        -0.19,
+        9.97,
+        -3.8
+      ],
+      "size": [
+        0.46,
+        0.63,
+        0.56
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_claw_165",
+      "mat": 2,
+      "offset": [
+        0.8,
+        10.34,
+        -3.76
+      ],
+      "size": [
+        0.8,
+        1.4,
+        0.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_claw_tip_166",
+      "mat": 3,
+      "offset": [
+        0.97,
+        9.97,
+        -3.8
+      ],
+      "size": [
+        0.46,
+        0.63,
+        0.56
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "leg_shell_167",
+      "mat": 0,
+      "offset": [
+        -2.15,
+        0,
+        -2.16
+      ],
+      "size": [
+        4.3,
+        8.3,
+        4.32
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "thigh_face_168",
+      "mat": 7,
+      "offset": [
+        -1.52,
+        0.62,
+        -2.54
+      ],
+      "size": [
+        3.04,
+        5.1,
+        0.68
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "vertical_trim_169",
+      "mat": 2,
+      "offset": [
+        -2.07,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "vertical_trim_170",
+      "mat": 2,
+      "offset": [
+        1.48,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_plate_171",
+      "mat": 7,
+      "offset": [
         -1.65,
-        5,
-        -3
+        5.65,
+        -2.95
       ],
       "size": [
         3.3,
-        2.4,
+        1.9,
+        0.86
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_chevron_172",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        -0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_chevron_173",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_bezel_174",
+      "mat": 3,
+      "offset": [
+        -0.488,
+        -0.488,
+        -0.33
+      ],
+      "size": [
+        0.976,
+        0.976,
+        0.66
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -3.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_rim_175",
+      "mat": 2,
+      "offset": [
+        -0.381,
+        -0.381,
+        -0.27
+      ],
+      "size": [
+        0.761,
+        0.761,
+        0.54
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_heart_176",
+      "mat": 5,
+      "offset": [
+        -0.302,
+        -0.302,
+        -0.23
+      ],
+      "size": [
+        0.605,
+        0.605,
+        0.46
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.47
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_facet_177",
+      "mat": 6,
+      "offset": [
+        -0.185,
+        -0.185,
+        -0.12
+      ],
+      "size": [
+        0.371,
+        0.371,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        5.99,
+        -4.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "boot_base_178",
+      "mat": 0,
+      "offset": [
+        -2.3,
+        7.8,
+        -2.65
+      ],
+      "size": [
+        4.6,
+        4.45,
+        4.95
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_cap_179",
+      "mat": 7,
+      "offset": [
+        -2.38,
+        10.05,
+        -3.48
+      ],
+      "size": [
+        4.76,
+        1.8,
+        2.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "sole_180",
+      "mat": 1,
+      "offset": [
+        -2.45,
+        11.82,
+        -3.52
+      ],
+      "size": [
+        4.9,
+        0.5,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "ankle_band_181",
+      "mat": 2,
+      "offset": [
+        -2.43,
+        8,
+        -2.85
+      ],
+      "size": [
+        4.86,
+        0.8,
+        5.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "shin_plate_182",
+      "mat": 7,
+      "offset": [
+        -1.68,
+        8.75,
+        -3.05
+      ],
+      "size": [
+        3.36,
+        1.45,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_claw_183",
+      "mat": 2,
+      "offset": [
+        -1.52,
+        10.34,
+        -3.76
+      ],
+      "size": [
+        0.8,
+        1.4,
         0.8
       ],
       "pivot": [
@@ -5785,17 +5009,17 @@
     {
       "slot": "feet",
       "bone": "left_leg",
-      "name": "boot1",
-      "mat": 0,
+      "name": "toe_claw_tip_184",
+      "mat": 3,
       "offset": [
-        -2.35,
-        7.8,
-        -2.8
+        -1.35,
+        9.97,
+        -3.8
       ],
       "size": [
-        4.7,
-        4.6,
-        5.2
+        0.46,
+        0.63,
+        0.56
       ],
       "pivot": [
         0,
@@ -5812,17 +5036,17 @@
     {
       "slot": "feet",
       "bone": "left_leg",
-      "name": "sole1",
+      "name": "toe_claw_185",
       "mat": 2,
       "offset": [
-        -2.4,
-        11.6,
-        -3.05
+        -0.36,
+        10.34,
+        -3.76
       ],
       "size": [
-        4.8,
         0.8,
-        5.65
+        1.4,
+        0.8
       ],
       "pivot": [
         0,
@@ -5839,17 +5063,17 @@
     {
       "slot": "feet",
       "bone": "left_leg",
-      "name": "toe1_0",
-      "mat": 1,
+      "name": "toe_claw_tip_186",
+      "mat": 3,
       "offset": [
-        -1.85,
-        10.4,
-        -3.4
+        -0.19,
+        9.97,
+        -3.8
       ],
       "size": [
-        0.95,
-        1.1,
-        1
+        0.46,
+        0.63,
+        0.56
       ],
       "pivot": [
         0,
@@ -5866,17 +5090,17 @@
     {
       "slot": "feet",
       "bone": "left_leg",
-      "name": "toe1_1",
-      "mat": 1,
+      "name": "toe_claw_187",
+      "mat": 2,
       "offset": [
-        -0.6000000000000001,
-        10.4,
-        -3.4
+        0.8,
+        10.34,
+        -3.76
       ],
       "size": [
-        0.95,
-        1.1,
-        1
+        0.8,
+        1.4,
+        0.8
       ],
       "pivot": [
         0,
@@ -5893,17 +5117,17 @@
     {
       "slot": "feet",
       "bone": "left_leg",
-      "name": "toe1_2",
-      "mat": 1,
+      "name": "toe_claw_tip_188",
+      "mat": 3,
       "offset": [
-        0.6499999999999999,
-        10.4,
-        -3.4
+        0.97,
+        9.97,
+        -3.8
       ],
       "size": [
-        0.95,
-        1.1,
-        1
+        0.46,
+        0.63,
+        0.56
       ],
       "pivot": [
         0,

@@ -30,7 +30,7 @@ for name in sets:
         assert len({part["name"] for part in parts})==len(parts)
         assert any(part["animation"] for part in parts),name
         with Image.open(assets/"textures/armor/end_drop"/f"{name}.png") as img:
-            assert img.size==(128,64),name
+            assert img.size==tuple(v*rig.get("textureScale",1) for v in rig["atlas"]),name
 for lang in ("ru_ru","en_us"):
     loc=json.loads((assets.parent/"slavicmyths_end_drop/lang"/f"{lang}.json").read_text(encoding="utf-8"))
     for name in sets[:-1]:

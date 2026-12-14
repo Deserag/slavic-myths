@@ -48,6 +48,8 @@ public final class AcademyArmorClient {
  private static Model createRig(String path,EquipmentSlot slot,boolean slim){
   try(var stream=AcademyArmorClient.class.getResourceAsStream(path);var r=new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8)){
    var data=JsonParser.parseReader(r).getAsJsonObject();var mesh=new MeshDefinition();var root=mesh.getRoot();
+   var atlas=data.getAsJsonArray("atlas");int width=atlas.get(0).getAsInt(),height=atlas.get(1).getAsInt(),columns=width/32;
+   if(width<32||height<32||width%32!=0||height%32!=0)throw new IllegalArgumentException("Invalid armor atlas: "+path);
    for(String bone:List.of("head","hat","body","left_arm","right_arm","left_leg","right_leg")){
     float x=bone.equals("left_arm")?5:bone.equals("right_arm")?-5:bone.equals("left_leg")?1.9F:bone.equals("right_leg")?-1.9F:0;
     float y=bone.endsWith("arm")?(slim?2.5F:2F):bone.endsWith("leg")?12F:0;
@@ -58,13 +60,13 @@ public final class AcademyArmorClient {
     var p=raw.getAsJsonObject();if(!p.get("slot").getAsString().equals(slot.getName()))continue;
     String bone=p.get("bone").getAsString(),part=p.get("name").getAsString();int tile=p.get("mat").getAsInt();var off=p.getAsJsonArray("offset");var size=p.getAsJsonArray("size");var pivot=p.getAsJsonArray("pivot");var rot=p.getAsJsonArray("rotation");
     float x=v(off,0),w=v(size,0),px=v(pivot,0);if(slim&&bone.endsWith("arm")){float c=bone.equals("left_arm")?1F:-1F;x=(x-c)*.75F+c*.5F;px*=.75F;w*=.75F;}
-    root.getChild(bone).addOrReplaceChild(part,CubeListBuilder.create().texOffs(tile%4*32,tile/4*32).addBox(x,v(off,1),v(off,2),w,v(size,1),v(size,2)),PartPose.offsetAndRotation(px,v(pivot,1),v(pivot,2),v(rot,0),v(rot,1),v(rot,2)));
+    root.getChild(bone).addOrReplaceChild(part,CubeListBuilder.create().texOffs(tile%columns*32,tile/columns*32).addBox(x,v(off,1),v(off,2),w,v(size,1),v(size,2)),PartPose.offsetAndRotation(px,v(pivot,1),v(pivot,2),v(rot,0),v(rot,1),v(rot,2)));
     if(!p.get("animation").getAsString().isEmpty()){
-     String group=path.contains("/armor/end_drop/")?bone+"|"+pivot+"|"+p.get("animation").getAsString():part;
+     String group=p.has("group")?bone+"|"+p.get("group").getAsString():bone+"|"+pivot+"|"+p.get("animation").getAsString();
      int phase=groups.computeIfAbsent(group,k->groups.size());animated.add(new String[]{bone,part,Integer.toString(phase)});
     }
    }
-   var baked=LayerDefinition.create(mesh,128,64).bakeRoot();var moving=new ArrayList<AnimatedPart>();for(var entry:animated)moving.add(new AnimatedPart(baked.getChild(entry[0]).getChild(entry[1]),Integer.parseInt(entry[2])));
+   var baked=LayerDefinition.create(mesh,width,height).bakeRoot();var moving=new ArrayList<AnimatedPart>();for(var entry:animated)moving.add(new AnimatedPart(baked.getChild(entry[0]).getChild(entry[1]),Integer.parseInt(entry[2])));
    return new Model(baked,moving);
   }catch(java.io.IOException ex){throw new IllegalStateException("Cannot read primordial armor rig",ex);}
  }
