@@ -105,11 +105,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/badlands_clay_heart"
+        "layer0": "slavicmyths:item/badlands_redesign/badlands_clay_heart"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/badlands_clay_heart"
+    "particle": "slavicmyths:item/badlands_redesign/badlands_clay_heart"
   }
 }

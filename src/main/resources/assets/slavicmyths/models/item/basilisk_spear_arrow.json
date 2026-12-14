@@ -105,11 +105,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/basilisk_spear_arrow"
+        "layer0": "slavicmyths:item/badlands_redesign/basilisk_spear_arrow"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/basilisk_spear_arrow"
+    "particle": "slavicmyths:item/badlands_redesign/basilisk_spear_arrow"
   }
 }

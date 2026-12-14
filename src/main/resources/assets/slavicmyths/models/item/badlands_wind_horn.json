@@ -105,11 +105,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/badlands_wind_horn"
+        "layer0": "slavicmyths:item/badlands_redesign/badlands_wind_horn"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/badlands_wind_horn"
+    "particle": "slavicmyths:item/badlands_redesign/badlands_wind_horn"
   }
 }

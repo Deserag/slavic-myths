@@ -126,11 +126,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/badlands_great_bow"
+        "layer0": "slavicmyths:item/badlands_redesign/badlands_great_bow"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/badlands_great_bow"
+    "particle": "slavicmyths:item/badlands_redesign/badlands_great_bow"
   }
 }

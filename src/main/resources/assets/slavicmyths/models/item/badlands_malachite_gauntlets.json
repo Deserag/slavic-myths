@@ -105,11 +105,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/badlands_malachite_gauntlets"
+        "layer0": "slavicmyths:item/badlands_redesign/badlands_malachite_gauntlets"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/badlands_malachite_gauntlets"
+    "particle": "slavicmyths:item/badlands_redesign/badlands_malachite_gauntlets"
   }
 }

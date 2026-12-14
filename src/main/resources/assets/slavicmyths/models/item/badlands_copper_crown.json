@@ -105,11 +105,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/badlands/badlands_copper_crown"
+        "layer0": "slavicmyths:item/badlands_redesign/badlands_copper_crown"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/badlands/badlands_copper_crown"
+    "particle": "slavicmyths:item/badlands_redesign/badlands_copper_crown"
   }
 }
