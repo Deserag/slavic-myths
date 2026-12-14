@@ -26,7 +26,7 @@ function build(name,old){
  }
  // Helmet: deliberately open hood for Wanderer, angular crown for Lord/Magister, full bone mask for Mor.
  H("rear_shell",wander?1:0,[-4.45,-8.5,3.8],[8.9,8.7,1.05]);
- H("crown_shell",wander?2:1,[-4.15,-9,-3.95],[8.3,1.35,7.75]);
+ H("crown_shell",wander?2:1,[-4.15,-9,-3.8],[8.3,1.35,7.6]);
  for(const s of [-1,1]){
   sideBox(H,s,"side_shell",wander?1:0,3.8,-7.7,-3.95,1.0,7.95,7.75);
   if(wander){
