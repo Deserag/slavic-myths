@@ -27,16 +27,41 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             float len=Mth.sqrt(vx*vx+vy*vy+vz*vz);if(len>.001F)p.mulPose(new org.joml.Quaternionf().rotationTo(0,-1,0,vx/len,vy/len,vz/len));layer.weapon(p,v,tag.getInt("Weapon"),tag.getBoolean("Left"),light);p.popPose();}
     }
     private static ResourceLocation id(String p){return ResourceLocation.fromNamespaceAndPath("slavicmyths",p);}
+    private static float smooth(float x){x=Mth.clamp(x,0,1);return x*x*(3-2*x);}
+    private static float pulse(float t,int... hits){float p=0;for(int hit:hits)p=Math.max(p,smooth(1-Math.abs(t-hit)/5F));return p;}
+    private static float impact(VoidArchitectSkill s,float t){return switch(s){
+        case DAGGER_COMBO->pulse(t,12,19,26,33);case BACKSTAB->pulse(t,23);case DAGGER_THROW->pulse(t,16,24);
+        case SWORD_SWEEP->pulse(t,16,28);case SWORD_WAVE,AXE_THROW,HAMMER_WAVE->pulse(t,20);case PARRY->pulse(t,32);
+        case HAMMER_LIFT,AXE_SPIN,AXE_BREAK,SPEAR_THROW->pulse(t,22);case HAMMER_CRUSH->pulse(t,28);
+        case SPEAR_RUSH->smooth((t-8)/4F)*smooth((29-t)/4F);case SPEAR_THRUST->pulse(t,15,25,35);
+        case STAFF_BEAM->pulse(t,18,30,42,54);case STAFF_RIFT->pulse(t,34);case STAFF_TRAP->pulse(t,40);
+        case TENTACLES->pulse(t,32);case HOMING->pulse(t,16,24,32);case WINGS->pulse(t,25);
+        case ARSENAL->pulse(t,24,32,40,48,56,64,72,80);case MOR_STORM->pulse(t,32,48,64,80,96);case COLLAPSE->pulse(t,80);default->0;};}
     private static final class DirectorModel extends PlayerModel<VoidArchitect>{
         DirectorModel(EntityRendererProvider.Context c){super(c.bakeLayer(ModelLayers.PLAYER),false);}
         @Override public void setupAnim(VoidArchitect e,float limb,float amount,float time,float yaw,float pitch){
             super.setupAnim(e,limb,amount,time,yaw,pitch);
-            var s=e.skill();float q=Mth.clamp((e.skillTick()+time-e.tickCount)/s.duration,0,1),h=Mth.sin(q*Mth.PI);
+            var s=e.skill();float tick=e.skillTick()+time-e.tickCount,q=Mth.clamp(tick/s.duration,0,1);
+            float h=smooth(tick/8F)*smooth((s.duration-tick)/7F),hit=impact(s,tick);
             if(s==VoidArchitectSkill.SWITCH){rightArm.xRot=-.55F*h;leftArm.xRot=-.55F*h;rightArm.zRot=.30F*h;leftArm.zRot=-.30F*h;}
-            else if(s.attack()){rightArm.xRot=-.45F-h*(e.stance()==2?2F:1.45F);rightArm.zRot=h*.32F;leftArm.xRot=e.stance()==0||e.stance()==5?-.6F-h:.1F;leftArm.zRot=-.22F*h;
-                if(s==VoidArchitectSkill.PARRY){rightArm.xRot=-1.05F;rightArm.zRot=.85F;leftArm.xRot=-.65F;}
-                if(s==VoidArchitectSkill.DAGGER_COMBO||s==VoidArchitectSkill.SPEAR_THRUST){rightArm.xRot=-.7F-.8F*Mth.sin(q*8*Mth.PI);leftArm.xRot=-.7F+.8F*Mth.sin(q*8*Mth.PI);}
-                if(s.major()){rightArm.xRot=-1.55F;leftArm.xRot=-1.55F;rightArm.zRot=.48F;leftArm.zRot=-.48F;}
+            else if(s.attack()){
+                switch(s){
+                    case DAGGER_COMBO->{rightArm.xRot=-.65F*h-1.3F*pulse(tick,12,19);leftArm.xRot=-.65F*h-1.3F*pulse(tick,26,33);body.yRot=.22F*(pulse(tick,12,26)-pulse(tick,19,33));}
+                    case BACKSTAB,DAGGER_THROW->{rightArm.xRot=-1.3F*h-.65F*hit;leftArm.xRot=-.5F*h-.9F*pulse(tick,24);body.yRot=.3F*hit;}
+                    case SWORD_SWEEP,SWORD_WAVE->{rightArm.xRot=-.85F*h-.65F*hit;rightArm.zRot=.7F*h-.75F*hit;body.yRot=-.55F*h+.95F*hit;}
+                    case PARRY->{rightArm.xRot=-1.05F*h-.85F*hit;rightArm.zRot=.85F*h;leftArm.xRot=-.65F*h;body.yRot=.2F*hit;}
+                    case HAMMER_LIFT,HAMMER_CRUSH,HAMMER_WAVE->{rightArm.xRot=-2.6F*h+1.65F*hit;leftArm.xRot=-1.1F*h;body.xRot=-.17F*h+.38F*hit;}
+                    case AXE_SPIN,AXE_BREAK,AXE_THROW->{rightArm.xRot=-1.65F*h-.25F*hit;rightArm.zRot=.75F*h-.95F*hit;body.yRot=-.4F*h+.8F*hit;}
+                    case SPEAR_RUSH,SPEAR_THRUST,SPEAR_THROW->{rightArm.xRot=-.7F*h-1.25F*hit;leftArm.xRot=-.55F*h;body.xRot=.20F*h+.18F*hit;}
+                    case STAFF_BEAM,STAFF_RIFT,STAFF_TRAP->{rightArm.xRot=-1.5F*h-.2F*hit;leftArm.xRot=-.7F*h;leftArm.zRot=-.45F*h;body.xRot=-.08F*h;}
+                    case TENTACLES->{rightArm.xRot=-1.15F*h-.65F*hit;rightArm.zRot=.75F*h;leftArm.xRot=-.2F*h;}
+                    case HOMING->{rightArm.xRot=-1.05F*h-.65F*hit;leftArm.xRot=-.9F*h-.35F*hit;}
+                    case WINGS->{rightArm.zRot=.95F*h;leftArm.zRot=-.95F*h;body.xRot=-.20F*h+.2F*hit;}
+                    case ARSENAL->{rightArm.xRot=-1.3F*h-.3F*hit;leftArm.xRot=-1.3F*h;rightArm.zRot=.65F*h;leftArm.zRot=-.65F*h;}
+                    case MOR_STORM->{rightArm.xRot=-1.7F*h;leftArm.xRot=-1.7F*h-.3F*hit;rightArm.zRot=.40F*h;leftArm.zRot=-.40F*h;body.xRot=-.16F*h+.2F*hit;}
+                    case COLLAPSE->{rightArm.xRot=-1.9F*h+.85F*hit;leftArm.xRot=-1.9F*h+.85F*hit;rightArm.zRot=.25F*h;leftArm.zRot=-.25F*h;body.xRot=.35F*hit;}
+                    default->{}
+                }
             }
             rightSleeve.copyFrom(rightArm);leftSleeve.copyFrom(leftArm);
         }
@@ -86,7 +111,7 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
             p.pushPose();getParentModel().body.translateAndRotate(p);p.translate(0,1.5F,0);p.scale(1F/16,-1F/16,-1F/16);
             float wingCast=e.skill()==VoidArchitectSkill.WINGS?Mth.sin(Mth.clamp((e.skillTick()+partial)/e.skill().duration,0F,1F)*Mth.PI):0F;
-            wings.render(p,v,light,t,wingCast,false,1,0);
+            wings.render(p,v,light,t,wingCast,false,1,0,impact(e.skill(),e.skillTick()+partial)*(e.skill()==VoidArchitectSkill.WINGS?1F:.2F));
             p.popPose();
             // Tendrils branch from the corrupted forearm; anchored to its animation.
             p.pushPose();getParentModel().rightArm.translateAndRotate(p);p.translate(0,.42,0);

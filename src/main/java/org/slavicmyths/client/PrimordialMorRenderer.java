@@ -25,6 +25,8 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
     private final List<List<Node>> forms=new ArrayList<>(1);
     // Scratch data is overwritten in hierarchy order on the render thread for every entity.
     private final Matrix4f[] matrices;
+    private final PrimordialMorAnimation animation=new PrimordialMorAnimation();
+    private final Vector3f translation=new Vector3f(),fragmentPoint=new Vector3f();
     private final Vector3f point=new Vector3f(), normal=new Vector3f(), rotation=new Vector3f();
     private final Matrix4f inverseJoint=new Matrix4f();
     private final Vector3f modelCamera=new Vector3f(),jointCamera=new Vector3f();
@@ -54,35 +56,31 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
         matrices=new Matrix4f[forms.getFirst().size()];
         Arrays.setAll(matrices,i -> new Matrix4f());
     }
-    private static void angles(String n,PrimordialMor e,float t,float walk,float hit,float q,float turn,Vector3f out){
-        var s=e.skill();float x=0,y=0,z=0;int j=0;int k=n.length();while(k>0&&Character.isDigit(n.charAt(k-1)))k--;if(k<n.length())j=Integer.parseInt(n.substring(k));
-        if(n.equals("body")){x=Mth.sin(t*.05F)*1.5F;z=Mth.sin(t*.04F)*1.2F;if(s==PrimordialMorSkill.CRUSH||s==PrimordialMorSkill.INFECTION)x-=hit*10;}
-        if(n.startsWith("head")){x=-5+Mth.sin(t*.06F+j)*3;y=(j==0?-10:j==1?9:24)+Mth.sin(t*.04F+j*2)*5;z=Mth.sin(t*.075F+j)*2;if(s==PrimordialMorSkill.BITES||s==PrimordialMorSkill.BREATH)x-=hit*14;}
-        if(n.startsWith("jaw")||n.equals("maw"))x=(s==PrimordialMorSkill.GRAB||s==PrimordialMorSkill.BITES||s==PrimordialMorSkill.BREATH)?hit*25:Mth.sin(t*.06F+j)*3;
-        if(n.startsWith("leg")){x=Mth.sin(t*.19F+j*1.7F)*walk*.42F;z=Mth.sin(t*.08F+j)*2;if(s==PrimordialMorSkill.PAW&&j==0)x-=hit*40;if(s==PrimordialMorSkill.CRUSH)x-=hit*12;}
-        if(n.startsWith("shin"))x=Math.max(0,-Mth.sin(t*.19F+j*1.7F)*walk*.42F);
-        if(n.startsWith("paw"))x=-Mth.sin(t*.19F+j*1.7F)*walk*.22F;
-        if(n.equals("graftArm")){x=Mth.sin(t*.0675F)*6+hit*10;z=-Mth.sin(t*.08F)*4;}
-        if(n.startsWith("tail")){y=Mth.sin(t*.06F-j*.45F)*(3+Math.abs(walk)*.08F)+turn*(.18F+j*.025F);x=Mth.sin(t*.09F-j*.55F)*walk*.045F;if(s==PrimordialMorSkill.TAIL)y+=Mth.sin(q*6.28F-j*.3F)*22*hit;}
-        if(n.startsWith("cloth"))z=Mth.sin(t*.075F+j)*4;
-        if(n.startsWith("tendril")){int i=n.charAt(7)-'0';x=Mth.sin(t*.1F+i*.9F-j*.6F)*4;y=Mth.sin(t*.075F+i-j*.5F)*3;z=Mth.cos(t*.09F+i-j*.6F)*5;}
-        out.set(x,y,z);
-    }
     @Override public void render(PrimordialMor e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
-        if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,q=Mth.clamp((e.skillTick()+partial)/e.skill().duration,0,1),hit=e.skill()==PrimordialMorSkill.IDLE?0:Mth.sin(q*Mth.PI);
-            float walk=Mth.sin(t*.55F)*Math.min(32F,(float)Math.hypot(e.getX()-e.xo,e.getZ()-e.zo)*175F);
-            float sink=e.skill()==PrimordialMorSkill.DEATH?-q*2.7F:0F;
+        if(!e.isInvisible()){var nodes=forms.get(0);float t=e.tickCount+partial,tick=Mth.clamp(e.skillTick()+partial,0,e.skill().duration);
+            float walk=e.walkAnimation.position(partial),amount=Mth.clamp(e.walkAnimation.speed(partial)*3.2F,0,1);
+            if(e.skill()==PrimordialMorSkill.RUSH&&tick>=25&&tick<=48)amount=Math.max(amount,.85F);
+            float sink=0F;
             var camera=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
             modelCamera.set((float)(camera.x-Mth.lerp((double)partial,e.xo,e.getX())),
                 (float)(camera.y-Mth.lerp((double)partial,e.yo,e.getY()))-sink,
                 (float)(camera.z-Mth.lerp((double)partial,e.zo,e.getZ()))).rotateY(rad(yaw)).mul(16);
             pose.pushPose();pose.translate(0,sink,0);pose.mulPose(Axis.YP.rotationDegrees(-yaw));pose.scale(1F/16,1F/16,1F/16);
             var out=buffers.getBuffer(RenderType.entityCutout(WHITE));var p=point;float turn=Mth.clamp(Mth.wrapDegrees(e.yBodyRot-e.yBodyRotO),-12F,12F);float boost=1F+e.charge()*.002F;
-            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);angles(n.name,e,t,walk,hit,q,turn,rotation);
+            for(int j=0;j<nodes.size();j++){var n=nodes.get(j);animation.sample(n.name,e.skill(),tick,t,walk,amount,turn,rotation,translation);
                 var m=matrices[j];
                 if(n.parent>=0)m.set(matrices[n.parent]);else m.identity();
-                m.translate(n.pivot).rotateZ(rad(rotation.z)).rotateY(rad(rotation.y)).rotateX(rad(rotation.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
-                if(e.skill()==PrimordialMorSkill.SPLIT){int part=switch(n.name){case "head0"->0;case "head1"->1;case "head2"->2;case "leg0"->3;case "leg1"->4;case "tail0"->5;default->-1;};if(part>=0){double spread=Math.sin(Math.PI*Math.clamp((e.skillTick()+partial-25)/105D,0,1))*10,angle=part*Math.PI/3+(e.skillTick()+partial)*.012;var local=new net.minecraft.world.phys.Vec3(Math.cos(angle)*spread,1.5+(part%2),Math.sin(angle)*spread).yRot(yaw*Mth.DEG_TO_RAD);float blend=(float)(spread/10);m.translateLocal((float)local.x*16-n.pivot.x*blend,(float)local.y*16*blend-n.pivot.y*blend,(float)local.z*16-n.pivot.z*blend);}}
+                m.translate(n.pivot.x+translation.x,n.pivot.y+translation.y,n.pivot.z+translation.z).rotateZ(rad(rotation.z)).rotateY(rad(rotation.y)).rotateX(rad(rotation.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
+                if(e.skill()==PrimordialMorSkill.SPLIT){
+                    int part=switch(n.name){case "head0"->0;case "head1"->1;case "head2"->2;case "leg0"->3;case "leg1"->4;case "tail0"->5;default->-1;};
+                    if(part>=0){
+                        double spread=Math.sin(Math.PI*Math.clamp((tick-25)/105D,0,1))*10,angle=part*Math.PI/3+tick*.012;
+                        var local=new net.minecraft.world.phys.Vec3(Math.cos(angle)*spread,1.5+(part%2),Math.sin(angle)*spread).yRot(yaw*Mth.DEG_TO_RAD);
+                        float blend=Mth.clamp((tick-25)/10F,0,1)*Mth.clamp((130-tick)/12F,0,1);blend=blend*blend*(3-2*blend);
+                        m.transformPosition(n.pivot,fragmentPoint);
+                        m.translateLocal(((float)local.x*16-fragmentPoint.x)*blend,((float)local.y*16-fragmentPoint.y)*blend,((float)local.z*16-fragmentPoint.z)*blend);
+                    }
+                }
                 inverseJoint.set(m).invert().transformPosition(jointCamera.set(modelCamera));
                 // Opaque quads: reject back faces before CPU transformation and submission.
                 // This is NOT a visibility test for internal geometry; retain the depth test.

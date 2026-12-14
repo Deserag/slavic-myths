@@ -56,6 +56,14 @@ public final class MagisterRenderer extends EntityRenderer<Magister>{
         float impact=skill==MagisterSkill.NONE?.5F:skill.windup/(float)skill.duration;
         float attack=skill==MagisterSkill.NONE?0:t<impact?smooth(t/impact):1-smooth((t-impact)/(1-impact));
         float strike=skill==MagisterSkill.NONE?0:t<impact*.72F?0:t<impact?smooth((t-impact*.72F)/(impact*.28F)):1-smooth((t-impact)/Math.max(.05F,1-impact));
+        float elapsed=e.skillTick()+partial-skill.windup;
+        if(skill==MagisterSkill.BEAM||skill==MagisterSkill.HALO||skill==MagisterSkill.BOLTS||skill==MagisterSkill.REWRITE||skill==MagisterSkill.LECTURE){
+            float hold=1-smooth((t-.88F)/.12F);attack=Math.max(attack,smooth((elapsed+6)/6F)*hold);
+            int interval=skill==MagisterSkill.BEAM?10:skill==MagisterSkill.REWRITE?20:skill==MagisterSkill.LECTURE?15:6;
+            if(elapsed>=-3)strike=Math.max(0,1-Math.abs(elapsed-Math.round(elapsed/interval)*interval)/3F)*hold;
+        }
+        if(skill==MagisterSkill.RIFT){float release=elapsed-16;strike=smooth(1-Math.abs(release)/6F);}
+
         
         boolean physical=skill==MagisterSkill.TENDRILS||skill==MagisterSkill.TRAP||skill==MagisterSkill.LECTURE||skill==MagisterSkill.RIFT;
         float death=Mth.clamp((e.deathTime+partial)/20F,0,1);

@@ -44,8 +44,8 @@ final class EndBossWingRig {
         for(int i=0;i<8;i++){int k=(i+1)%8;face(out,col,glow,x[i],x[k],y[k],y[i]);}
     }
     private static int suffix(String n){char c=n.charAt(n.length()-1);return Character.isDigit(c)?c-'0':0;}
-    void render(PoseStack pose,VertexConsumer out,int light,float age,float cast,boolean sirin,int phase,float fold){
-        float t=age/20F,open=sirin?(.78F+cast*.22F)*(1-fold):.45F+cast*.55F,flap=sirin?Mth.sin(t*2.5F)*4.5F*(1-fold):Mth.sin(t*1.5F)*5F;
+    void render(PoseStack pose,VertexConsumer out,int light,float age,float cast,boolean sirin,int phase,float fold,float beat){
+        float t=age/20F,open=sirin?(.78F+cast*.22F)*(1-fold):.45F+cast*.55F,flap=sirin?(Mth.sin(t*2.5F)*4.5F-22F*beat)*(1-fold):Mth.sin(t*1.5F)*5F-16F*beat;
         var point=new Vector3f();var normal=new Vector3f();
         for(int i=0;i<nodes.size();i++){var n=nodes.get(i);String s=n.name;int sign=s.contains("R")?-1:1,k=suffix(s);float x=0,y=0,z=0;
             if(sirin){

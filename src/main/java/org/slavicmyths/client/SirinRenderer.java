@@ -30,13 +30,20 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
         Wings(SirinRenderer renderer){super(renderer);}
         @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,Sirin e,float limb,float amount,float partial,float age,float yaw,float pitch){
             if(e.isInvisible())return;
-            float cast=e.skill()==SirinSkill.NONE?0:Mth.sin(Mth.clamp((e.skillTick()+partial)/e.skill().duration,0F,1F)*Mth.PI);
+            float cast=castEnvelope(e.skill(),e.skillTick()+partial),beat=wingBeat(e.skill(),e.skillTick()+partial);
             float fold=e.deathTime>0?Mth.clamp((e.deathTime+partial)/20F,0,1):0;
             pose.pushPose();getParentModel().body.translateAndRotate(pose);
             pose.translate(0,1.5F,0);pose.scale(1F/48,-1F/48,-1F/48);
-            wings.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)),light,age,cast,true,e.phase(),fold);
+            wings.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)),light,age,cast,true,e.phase(),fold,beat);
             pose.popPose();
         }
+    }
+    private static float smooth(float x){x=Mth.clamp(x,0,1);return x*x*(3-2*x);}
+    private static float castEnvelope(SirinSkill s,float t){if(s==SirinSkill.NONE)return 0;return smooth(t/Math.max(4F,s.impact-4))*smooth((s.duration-t)/8F);}
+    private static float wingBeat(SirinSkill s,float t){
+        if(s==SirinSkill.NONE)return 0;
+        float pulse=0;for(int k=0;k<s.duration;k++)if(s.hits(k))pulse=Math.max(pulse,smooth(1-Math.abs(t-k)/5F));
+        return pulse;
     }
     public static final class Model extends HumanoidModel<Sirin> {
         private final ModelPart hair,skirtL,skirtR,ribbonL,ribbonR,halo;
@@ -107,20 +114,20 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
         @Override public void setupAnim(Sirin e,float walk,float amount,float age,float yaw,float pitch){
             super.setupAnim(e,walk,amount,age,yaw,pitch);hat.visible=false;
             body.xRot=0;body.yRot=0;head.yRot=yaw*.01745F;head.xRot=pitch*.01745F;
-            float time=e.skillTick();
-            float cast=e.skill()==SirinSkill.NONE?0:Mth.sin(Mth.clamp((time+age-e.tickCount)/e.skill().duration,0F,1F)*Mth.PI);
+            float time=e.skillTick()+age-e.tickCount;
+            float cast=castEnvelope(e.skill(),time),strike=wingBeat(e.skill(),time);
             hair.xRot=-.16F+(float)Math.sin(age*.12)*.08F;
             halo.zRot=age*.012F;halo.yRot=0;
             leftLeg.xRot=.11F;rightLeg.xRot=.18F;skirtL.xRot=.08F;skirtR.xRot=.12F;
             ribbonL.xRot=-.26F+(float)Math.sin(age*.13)*.17F;ribbonR.xRot=-.26F+(float)Math.sin(age*.13+.8)*.17F;
             rightArm.xRot=-.2F;leftArm.xRot=-.15F;rightArm.zRot=-.18F;leftArm.zRot=.18F;
             if(e.skill()!=SirinSkill.NONE)switch(e.skill().kind){
-                case TRIDENT->{rightArm.xRot=-.5F-1.6F*cast;rightArm.zRot=-.22F;}
-                case SPEAR->{rightArm.xRot=-.4F-1.4F*cast;leftArm.xRot=-.4F-1.2F*cast;rightArm.zRot=-.45F*cast;leftArm.zRot=.45F*cast;}
-                case SONG->{rightArm.zRot=-1.05F*cast;leftArm.zRot=1.05F*cast;head.xRot=-.18F*cast;}
-                case VOID,WIND,WING->{rightArm.xRot=-.4F-1.1F*cast;leftArm.xRot=-.4F-1.1F*cast;rightArm.zRot=-.65F*cast;leftArm.zRot=.65F*cast;}
+                case TRIDENT->{rightArm.xRot=-.2F-1.1F*cast-.75F*strike;rightArm.zRot=-.18F-.28F*cast;body.yRot=-.24F*cast+.43F*strike;}
+                case SPEAR->{rightArm.xRot=-.2F-1.15F*cast-.65F*strike;leftArm.xRot=-.15F-.85F*cast-.55F*strike;rightArm.zRot=-.18F-.45F*cast;leftArm.zRot=.18F+.45F*cast;body.xRot=.18F*strike;}
+                case SONG->{rightArm.zRot=-.18F-1.05F*cast;leftArm.zRot=.18F+1.05F*cast;head.xRot-=.18F*cast+.12F*strike;body.xRot=-.08F*strike;}
+                case VOID,WIND,WING->{rightArm.xRot=-.2F-.65F*cast-.45F*strike;leftArm.xRot=-.15F-.65F*cast-.45F*strike;rightArm.zRot=-.18F-.65F*cast;leftArm.zRot=.18F+.65F*cast;body.xRot=-.14F*cast+.28F*strike;}
             }
-            if(e.skill().dive()&&time>=e.skill().impact-10&&time<=e.skill().impact+3)body.xRot=.5F;
+            if(e.skill().dive())body.xRot+=.60F*smooth((time-e.skill().impact+12)/8F)*smooth((e.skill().impact+8-time)/6F);
         }
     }
 }
