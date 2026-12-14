@@ -234,6 +234,7 @@ public final class SlavicMyths {
         org.slavicmyths.content.weapons.marine.SeaRelicWeapons.init();
         org.slavicmyths.content.weapons.end.EndWeapons.init();
         org.slavicmyths.content.weapons.academy.AcademyRewards.init();
+        org.slavicmyths.content.armor.end.EndArmor.init();
         org.slavicmyths.content.weapons.marine.SeaRelicMaterials.init();
         org.slavicmyths.content.accessories.marine.MarineAccessories.init();
         org.slavicmyths.marine.MarineArtifacts.init();

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "C C"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:academy_dream_armor_seal"
+    },
+    "B": {
+      "item": "slavicmyths:academy_reality_armor_seal"
+    },
+    "C": {
+      "item": "slavicmyths:academy_mentor_armor_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:academy_magister_helmet",
+    "count": 1
+  }
+}

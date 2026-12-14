@@ -16,13 +16,13 @@ public enum AcademyRewardMode {
     AXE("academy_arsenal_ring", new String[]{"ring_axe_axe","ring_axe_axe_spin","ring_axe_axe_break","ring_axe_axe_throw"}, new int[]{38,15,48,28}, new int[]{22,200,280,240}),
     SPEAR("academy_arsenal_ring", new String[]{"ring_spear_spear","ring_spear_spear_rush","ring_spear_spear_thrust","ring_spear_spear_throw"}, new int[]{30,38,18,45}, new int[]{16,160,200,280}),
     STAFF("academy_arsenal_ring", new String[]{"ring_staff_staff","ring_staff_staff_beam","ring_staff_staff_rift","ring_staff_staff_trap"}, new int[]{24,9,42,12}, new int[]{16,240,280,360}),
-    CREATOR("academy_primordial_set", new String[]{"armor_creator_orb","armor_creator_summon","armor_creator_breath","armor_creator_swarm"}, new int[]{24,12,8,9}, new int[]{14,500,280,440}),
-    DEVOURER("academy_primordial_set", new String[]{"armor_devourer_claws","armor_devourer_tentacles","armor_devourer_maw","armor_devourer_infection"}, new int[]{34,30,48,8}, new int[]{18,180,320,600});
+    CREATOR("academy_primordial_set", new String[]{"armor_creator_orb","armor_creator_summon","armor_creator_breath","armor_switch"}, new int[]{24,12,8,0}, new int[]{14,500,280,100}),
+    DEVOURER("academy_primordial_set", new String[]{"armor_devourer_claws","armor_devourer_tentacles","armor_devourer_maw","armor_switch"}, new int[]{34,30,48,0}, new int[]{18,180,320,100});
     public static final int ARMOR_SWITCH_TICKS=100, RING_SWITCH_TICKS=300;
     public static final List<AcademyRewardMode> RING_MODES=List.of(DAGGER,SWORD,HAMMER,AXE,SPEAR,STAFF);
     public static final List<AcademyRewardMode> ARMOR_MODES=List.of(CREATOR,DEVOURER);
     public record Skill(String icon,int damage,int cooldownTicks) {
-        public String key(){return "AcademyReward_"+icon;}
+        public String key(){return icon.equals("armor_switch")?"AcademyArmorSwitch":"AcademyReward_"+icon;}
     }
     private final String itemId;
     private final List<Skill> skills;

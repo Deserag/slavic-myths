@@ -17,7 +17,11 @@ public final class AcademyRewardLoot {
   if(p==null||!p.isAlive()||p.isCreative()||p.isSpectator()||p instanceof FakePlayer||p.level()!=b.level())return;
   if(b instanceof PrimordialMor){for(var item:AcademyRewards.armor())add(e,new ItemStack(item));return;}
   var spec=b instanceof DreamEater?AcademyWeaponSpec.DREAM:b instanceof Magister?AcademyWeaponSpec.REALITY:b instanceof Mentor?AcademyWeaponSpec.MENTOR:b instanceof Bookworm?AcademyWeaponSpec.ARCHIVE:b instanceof Archalchemist?AcademyWeaponSpec.ALCHEMY:b instanceof VoidArchitect?AcademyWeaponSpec.RING:null;
-  if(spec!=null)add(e,new ItemStack(AcademyRewards.item(spec)));
+  if(spec!=null){
+   add(e,new ItemStack(AcademyRewards.item(spec)));
+   String seal=b instanceof DreamEater?"dream":b instanceof Magister?"reality":b instanceof Mentor?"mentor":b instanceof Bookworm?"archive":b instanceof Archalchemist?"alchemy":"architect";
+   add(e,new ItemStack(org.slavicmyths.content.armor.end.EndArmor.seal(seal),2));
+  }
  }
  private static void add(LivingDropsEvent e,ItemStack stack){var b=e.getEntity();var drop=new ItemEntity(b.level(),b.getX(),b.getY()+.8,b.getZ(),stack);drop.setDefaultPickUpDelay();e.getDrops().add(drop);}
  private AcademyRewardLoot(){}

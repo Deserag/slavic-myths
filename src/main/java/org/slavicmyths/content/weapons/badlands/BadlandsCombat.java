@@ -43,7 +43,7 @@ public final class BadlandsCombat {
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     public static boolean ready(ServerPlayer p,Kind k,int i){return PathData.data(p).getLong(k.key(i))<=now(p);}
     private static void commit(ServerPlayer p,ItemStack s,Kind k,int i,int wear){
-        PathData.data(p).putLong(k.key(i),now(p)+cooldown(k,i));if(!p.hasInfiniteMaterials())s.hurtAndBreak(wear,p,EquipmentSlot.MAINHAND);p.swing(InteractionHand.MAIN_HAND,true);
+        PathData.data(p).putLong(k.key(i),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,cooldown(k,i)));if(!p.hasInfiniteMaterials())s.hurtAndBreak(wear,p,EquipmentSlot.MAINHAND);p.swing(InteractionHand.MAIN_HAND,true);
     }
     public static ItemStack ammo(Player p,Item type){for(var s:p.getInventory().offhand)if(s.is(type))return s;for(var s:p.getInventory().items)if(s.is(type))return s;return ItemStack.EMPTY;}
     private static boolean control(ServerPlayer p,LivingEntity t){return CombatTargeting.canControl(p,t)&&!CombatTargeting.controlResistant(t);}

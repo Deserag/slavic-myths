@@ -1,0 +1,4497 @@
+{
+  "atlas": [
+    256,
+    64
+  ],
+  "textureScale": 2,
+  "tilesPerRow": 8,
+  "parts": [
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "rear_shell_0",
+      "mat": 0,
+      "offset": [
+        -4.45,
+        -8.5,
+        3.8
+      ],
+      "size": [
+        8.9,
+        8.7,
+        1.05
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "crown_shell_1",
+      "mat": 1,
+      "offset": [
+        -4.15,
+        -9,
+        -3.8
+      ],
+      "size": [
+        8.3,
+        1.35,
+        7.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "side_shell_2",
+      "mat": 0,
+      "offset": [
+        -4.8,
+        -7.7,
+        -3.95
+      ],
+      "size": [
+        1,
+        7.95,
+        7.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "crown_brow_3",
+      "mat": 2,
+      "offset": [
+        -2.125,
+        -0.42,
+        -0.45
+      ],
+      "size": [
+        4.25,
+        0.84,
+        0.9
+      ],
+      "pivot": [
+        -2.3,
+        -6.9,
+        -5
+      ],
+      "rotation": [
+        0,
+        0,
+        0.35
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "face_edge_4",
+      "mat": 2,
+      "offset": [
+        -4.33,
+        -6.1,
+        -4.97
+      ],
+      "size": [
+        0.85,
+        5.5,
+        0.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "eye_5",
+      "mat": 5,
+      "offset": [
+        -3,
+        -5.5,
+        -5
+      ],
+      "size": [
+        2.5,
+        0.63,
+        0.36
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_6",
+      "mat": 2,
+      "offset": [
+        -5.45,
+        -9.3,
+        -3.55
+      ],
+      "size": [
+        1.75,
+        2,
+        1.55
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_7",
+      "mat": 2,
+      "offset": [
+        -6.15,
+        -11,
+        -3.55
+      ],
+      "size": [
+        1.55,
+        2,
+        1.33
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_8",
+      "mat": 2,
+      "offset": [
+        -6.1,
+        -12.55,
+        -3.55
+      ],
+      "size": [
+        1.15,
+        1.85,
+        1.11
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_9",
+      "mat": 3,
+      "offset": [
+        -5.7,
+        -13.5,
+        -3.55
+      ],
+      "size": [
+        0.7,
+        1.2,
+        0.89
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "side_shell_10",
+      "mat": 0,
+      "offset": [
+        3.8,
+        -7.7,
+        -3.95
+      ],
+      "size": [
+        1,
+        7.95,
+        7.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "crown_brow_11",
+      "mat": 2,
+      "offset": [
+        -2.125,
+        -0.42,
+        -0.45
+      ],
+      "size": [
+        4.25,
+        0.84,
+        0.9
+      ],
+      "pivot": [
+        2.3,
+        -6.9,
+        -5
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.35
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "face_edge_12",
+      "mat": 2,
+      "offset": [
+        3.48,
+        -6.1,
+        -4.97
+      ],
+      "size": [
+        0.85,
+        5.5,
+        0.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "eye_13",
+      "mat": 5,
+      "offset": [
+        0.5,
+        -5.5,
+        -5
+      ],
+      "size": [
+        2.5,
+        0.63,
+        0.36
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_14",
+      "mat": 2,
+      "offset": [
+        3.7,
+        -9.3,
+        -3.55
+      ],
+      "size": [
+        1.75,
+        2,
+        1.55
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_15",
+      "mat": 2,
+      "offset": [
+        4.6,
+        -11,
+        -3.55
+      ],
+      "size": [
+        1.55,
+        2,
+        1.33
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_16",
+      "mat": 2,
+      "offset": [
+        4.95,
+        -12.55,
+        -3.55
+      ],
+      "size": [
+        1.15,
+        1.85,
+        1.11
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "gold_horn_17",
+      "mat": 3,
+      "offset": [
+        5,
+        -13.5,
+        -3.55
+      ],
+      "size": [
+        0.7,
+        1.2,
+        0.89
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "visor_18",
+      "mat": 0,
+      "offset": [
+        -3.45,
+        -5.9,
+        -4.48
+      ],
+      "size": [
+        6.9,
+        6.15,
+        0.85
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "jaw_19",
+      "mat": 1,
+      "offset": [
+        -3.65,
+        -2.45,
+        -5
+      ],
+      "size": [
+        7.3,
+        2.5,
+        0.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_bezel_20",
+      "mat": 3,
+      "offset": [
+        -0.707,
+        -0.707,
+        -0.33
+      ],
+      "size": [
+        1.414,
+        1.414,
+        0.66
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -5.32
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_rim_21",
+      "mat": 2,
+      "offset": [
+        -0.552,
+        -0.552,
+        -0.27
+      ],
+      "size": [
+        1.103,
+        1.103,
+        0.54
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -5.75
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_heart_22",
+      "mat": 5,
+      "offset": [
+        -0.438,
+        -0.438,
+        -0.23
+      ],
+      "size": [
+        0.877,
+        0.877,
+        0.46
+      ],
+      "pivot": [
+        0,
+        -7.8,
+        -6.07
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "head",
+      "bone": "head",
+      "name": "forehead_facet_23",
+      "mat": 6,
+      "offset": [
+        -0.269,
+        -0.269,
+        -0.12
+      ],
+      "size": [
+        0.537,
+        0.537,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        -7.96,
+        -6.32
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "torso_undercoat_24",
+      "mat": 0,
+      "offset": [
+        -4.35,
+        -0.18,
+        -2.4
+      ],
+      "size": [
+        8.7,
+        12.25,
+        4.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "back_plate_25",
+      "mat": 1,
+      "offset": [
+        -3.85,
+        0.45,
+        2.44
+      ],
+      "size": [
+        7.7,
+        10.7,
+        0.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "abdomen_26",
+      "mat": 1,
+      "offset": [
+        -3.65,
+        5.45,
+        -2.8
+      ],
+      "size": [
+        7.3,
+        5.35,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "upper_pectoral_27",
+      "mat": 2,
+      "offset": [
+        -2.075,
+        -1.125,
+        -0.55
+      ],
+      "size": [
+        4.15,
+        2.25,
+        1.1
+      ],
+      "pivot": [
+        -2.12,
+        1.95,
+        -3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0.49
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "upper_pectoral_shine_28",
+      "mat": 3,
+      "offset": [
+        -1.86,
+        -0.225,
+        -0.16
+      ],
+      "size": [
+        3.72,
+        0.45,
+        0.32
+      ],
+      "pivot": [
+        -2.18,
+        1.45,
+        -3.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0.49
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "mid_pectoral_29",
+      "mat": 1,
+      "offset": [
+        -1.9,
+        -1,
+        -0.49
+      ],
+      "size": [
+        3.8,
+        2,
+        0.98
+      ],
+      "pivot": [
+        -1.83,
+        4,
+        -3.08
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "mid_pectoral_trim_30",
+      "mat": 2,
+      "offset": [
+        -1.775,
+        -0.235,
+        -0.175
+      ],
+      "size": [
+        3.55,
+        0.47,
+        0.35
+      ],
+      "pivot": [
+        -1.74,
+        4.45,
+        -3.69
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_pectoral_31",
+      "mat": 1,
+      "offset": [
+        -1.575,
+        -0.85,
+        -0.46
+      ],
+      "size": [
+        3.15,
+        1.7,
+        0.92
+      ],
+      "pivot": [
+        -1.52,
+        6,
+        -3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        0.57
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_trim_32",
+      "mat": 2,
+      "offset": [
+        -1.425,
+        -0.225,
+        -0.15
+      ],
+      "size": [
+        2.85,
+        0.45,
+        0.3
+      ],
+      "pivot": [
+        -1.46,
+        6.42,
+        -3.63
+      ],
+      "rotation": [
+        0,
+        0,
+        0.57
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "waist_lateral_33",
+      "mat": 4,
+      "offset": [
+        -3.7,
+        7.75,
+        -3.19
+      ],
+      "size": [
+        1.35,
+        2.65,
+        0.55
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "upper_pectoral_34",
+      "mat": 2,
+      "offset": [
+        -2.075,
+        -1.125,
+        -0.55
+      ],
+      "size": [
+        4.15,
+        2.25,
+        1.1
+      ],
+      "pivot": [
+        2.12,
+        1.95,
+        -3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.49
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "upper_pectoral_shine_35",
+      "mat": 3,
+      "offset": [
+        -1.86,
+        -0.225,
+        -0.16
+      ],
+      "size": [
+        3.72,
+        0.45,
+        0.32
+      ],
+      "pivot": [
+        2.18,
+        1.45,
+        -3.69
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.49
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "mid_pectoral_36",
+      "mat": 1,
+      "offset": [
+        -1.9,
+        -1,
+        -0.49
+      ],
+      "size": [
+        3.8,
+        2,
+        0.98
+      ],
+      "pivot": [
+        1.83,
+        4,
+        -3.08
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "mid_pectoral_trim_37",
+      "mat": 2,
+      "offset": [
+        -1.775,
+        -0.235,
+        -0.175
+      ],
+      "size": [
+        3.55,
+        0.47,
+        0.35
+      ],
+      "pivot": [
+        1.74,
+        4.45,
+        -3.69
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_pectoral_38",
+      "mat": 1,
+      "offset": [
+        -1.575,
+        -0.85,
+        -0.46
+      ],
+      "size": [
+        3.15,
+        1.7,
+        0.92
+      ],
+      "pivot": [
+        1.52,
+        6,
+        -3.05
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.57
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "lower_trim_39",
+      "mat": 2,
+      "offset": [
+        -1.425,
+        -0.225,
+        -0.15
+      ],
+      "size": [
+        2.85,
+        0.45,
+        0.3
+      ],
+      "pivot": [
+        1.46,
+        6.42,
+        -3.63
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.57
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "waist_lateral_40",
+      "mat": 4,
+      "offset": [
+        2.35,
+        7.75,
+        -3.19
+      ],
+      "size": [
+        1.35,
+        2.65,
+        0.55
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "center_abdominal_plate_41",
+      "mat": 1,
+      "offset": [
+        -1.14,
+        6.5,
+        -3.35
+      ],
+      "size": [
+        2.28,
+        3.9,
+        0.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_bezel_42",
+      "mat": 3,
+      "offset": [
+        -1.149,
+        -1.149,
+        -0.33
+      ],
+      "size": [
+        2.298,
+        2.298,
+        0.66
+      ],
+      "pivot": [
+        0,
+        3.35,
+        -4.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_rim_43",
+      "mat": 2,
+      "offset": [
+        -0.896,
+        -0.896,
+        -0.27
+      ],
+      "size": [
+        1.792,
+        1.792,
+        0.54
+      ],
+      "pivot": [
+        0,
+        3.35,
+        -4.46
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_heart_44",
+      "mat": 5,
+      "offset": [
+        -0.712,
+        -0.712,
+        -0.23
+      ],
+      "size": [
+        1.425,
+        1.425,
+        0.46
+      ],
+      "pivot": [
+        0,
+        3.35,
+        -4.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "heart_facet_45",
+      "mat": 6,
+      "offset": [
+        -0.437,
+        -0.437,
+        -0.12
+      ],
+      "size": [
+        0.873,
+        0.873,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        3.19,
+        -5.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "waist_trim_46",
+      "mat": 2,
+      "offset": [
+        -4.18,
+        10.72,
+        -2.99
+      ],
+      "size": [
+        8.36,
+        0.62,
+        0.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "sleeve_47",
+      "mat": 0,
+      "offset": [
+        -3.2,
+        -2.02,
+        -2.2
+      ],
+      "size": [
+        4.4,
+        11.9,
+        4.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_base_48",
+      "mat": 1,
+      "offset": [
+        -3.65,
+        -2.85,
+        -2.75
+      ],
+      "size": [
+        5.3,
+        2.5,
+        5.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_outer_49",
+      "mat": 2,
+      "offset": [
+        -4,
+        -3.2,
+        -2.9
+      ],
+      "size": [
+        6,
+        1.25,
+        5.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_lower_50",
+      "mat": 1,
+      "offset": [
+        -3.7,
+        -1.25,
+        -2.8
+      ],
+      "size": [
+        5.4,
+        1.55,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "pauldron_edge_51",
+      "mat": 2,
+      "offset": [
+        -3.75,
+        0.1,
+        -2.98
+      ],
+      "size": [
+        5.5,
+        0.55,
+        5.96
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_52",
+      "mat": 1,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_53",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_54",
+      "mat": 1,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_55",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_blade_56",
+      "mat": 1,
+      "offset": [
+        -1.8,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        -3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "shoulder_bone_edge_57",
+      "mat": 2,
+      "offset": [
+        -1.97,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        -3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "forearm_shell_58",
+      "mat": 1,
+      "offset": [
+        -3.3,
+        4.65,
+        -2.37
+      ],
+      "size": [
+        4.6,
+        4.35,
+        4.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "forearm_front_59",
+      "mat": 1,
+      "offset": [
+        -2.62,
+        5.1,
+        -2.82
+      ],
+      "size": [
+        3.24,
+        2.5,
+        0.53
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "bracer_top_60",
+      "mat": 2,
+      "offset": [
+        -3.42,
+        4.15,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.77,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "bracer_bottom_61",
+      "mat": 2,
+      "offset": [
+        -3.42,
+        8.65,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.72,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_bezel_62",
+      "mat": 3,
+      "offset": [
+        -0.601,
+        -0.601,
+        -0.33
+      ],
+      "size": [
+        1.202,
+        1.202,
+        0.66
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_rim_63",
+      "mat": 2,
+      "offset": [
+        -0.469,
+        -0.469,
+        -0.27
+      ],
+      "size": [
+        0.938,
+        0.938,
+        0.54
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.46
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_heart_64",
+      "mat": 5,
+      "offset": [
+        -0.373,
+        -0.373,
+        -0.23
+      ],
+      "size": [
+        0.745,
+        0.745,
+        0.46
+      ],
+      "pivot": [
+        -1,
+        6.3,
+        -3.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "right_arm",
+      "name": "arm_crystal_facet_65",
+      "mat": 6,
+      "offset": [
+        -0.228,
+        -0.228,
+        -0.12
+      ],
+      "size": [
+        0.457,
+        0.457,
+        0.24
+      ],
+      "pivot": [
+        -1.13,
+        6.14,
+        -4.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "sleeve_66",
+      "mat": 0,
+      "offset": [
+        -1.2,
+        -2.02,
+        -2.2
+      ],
+      "size": [
+        4.4,
+        11.9,
+        4.4
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "pauldron_base_67",
+      "mat": 1,
+      "offset": [
+        -1.65,
+        -2.85,
+        -2.75
+      ],
+      "size": [
+        5.3,
+        2.5,
+        5.5
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "pauldron_outer_68",
+      "mat": 2,
+      "offset": [
+        -2,
+        -3.2,
+        -2.9
+      ],
+      "size": [
+        6,
+        1.25,
+        5.8
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "pauldron_lower_69",
+      "mat": 1,
+      "offset": [
+        -1.7,
+        -1.25,
+        -2.8
+      ],
+      "size": [
+        5.4,
+        1.55,
+        5.6
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "pauldron_edge_70",
+      "mat": 2,
+      "offset": [
+        -1.75,
+        0.1,
+        -2.98
+      ],
+      "size": [
+        5.5,
+        0.55,
+        5.96
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_blade_71",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_72",
+      "mat": 2,
+      "offset": [
+        1.55,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        3.25,
+        -2.25,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_blade_73",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_74",
+      "mat": 2,
+      "offset": [
+        1.55,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        3.43,
+        -1.41,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_blade_75",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.52,
+        -2.25
+      ],
+      "size": [
+        1.8,
+        1.05,
+        4.5
+      ],
+      "pivot": [
+        3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "shoulder_bone_edge_76",
+      "mat": 2,
+      "offset": [
+        1.55,
+        -0.58,
+        -2.34
+      ],
+      "size": [
+        0.48,
+        1.17,
+        4.68
+      ],
+      "pivot": [
+        3.61,
+        -0.57,
+        -0.25
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.56
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "forearm_shell_77",
+      "mat": 1,
+      "offset": [
+        -1.3,
+        4.65,
+        -2.37
+      ],
+      "size": [
+        4.6,
+        4.35,
+        4.74
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "forearm_front_78",
+      "mat": 1,
+      "offset": [
+        -0.62,
+        5.1,
+        -2.82
+      ],
+      "size": [
+        3.24,
+        2.5,
+        0.53
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "bracer_top_79",
+      "mat": 2,
+      "offset": [
+        -1.42,
+        4.15,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.77,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "bracer_bottom_80",
+      "mat": 2,
+      "offset": [
+        -1.42,
+        8.65,
+        -2.51
+      ],
+      "size": [
+        4.84,
+        0.72,
+        5.02
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_bezel_81",
+      "mat": 3,
+      "offset": [
+        -0.601,
+        -0.601,
+        -0.33
+      ],
+      "size": [
+        1.202,
+        1.202,
+        0.66
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_rim_82",
+      "mat": 2,
+      "offset": [
+        -0.469,
+        -0.469,
+        -0.27
+      ],
+      "size": [
+        0.938,
+        0.938,
+        0.54
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.46
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_heart_83",
+      "mat": 5,
+      "offset": [
+        -0.373,
+        -0.373,
+        -0.23
+      ],
+      "size": [
+        0.745,
+        0.745,
+        0.46
+      ],
+      "pivot": [
+        1,
+        6.3,
+        -3.78
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "left_arm",
+      "name": "arm_crystal_facet_84",
+      "mat": 6,
+      "offset": [
+        -0.228,
+        -0.228,
+        -0.12
+      ],
+      "size": [
+        0.457,
+        0.457,
+        0.24
+      ],
+      "pivot": [
+        0.87,
+        6.14,
+        -4.03
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_85",
+      "mat": 1,
+      "offset": [
+        -7.936,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        7.936,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.9
+      ],
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_86",
+      "mat": 4,
+      "offset": [
+        -7.589,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        7.242,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.9
+      ],
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_87",
+      "mat": 2,
+      "offset": [
+        -8.06,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.9
+      ],
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_88",
+      "mat": 5,
+      "offset": [
+        -6.634,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.9
+      ],
+      "animation": "wing",
+      "group": "wing_-1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_89",
+      "mat": 1,
+      "offset": [
+        -8.333,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        8.333,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.8
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_90",
+      "mat": 4,
+      "offset": [
+        -7.986,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        7.638,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.8
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_91",
+      "mat": 2,
+      "offset": [
+        -8.457,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.8
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_92",
+      "mat": 5,
+      "offset": [
+        -7.031,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.8
+      ],
+      "animation": "wing",
+      "group": "wing_-1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_93",
+      "mat": 1,
+      "offset": [
+        -8.73,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        8.73,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.7
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_94",
+      "mat": 4,
+      "offset": [
+        -8.382,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        8.035,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.7
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_95",
+      "mat": 2,
+      "offset": [
+        -8.854,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.7
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_96",
+      "mat": 5,
+      "offset": [
+        -7.428,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.7
+      ],
+      "animation": "wing",
+      "group": "wing_-1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_97",
+      "mat": 1,
+      "offset": [
+        -9.126,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        9.126,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        -5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.6
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_98",
+      "mat": 4,
+      "offset": [
+        -8.779,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        8.432,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        -5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.6
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_99",
+      "mat": 2,
+      "offset": [
+        -9.25,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        -5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.6
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_100",
+      "mat": 5,
+      "offset": [
+        -7.824,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        -5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        -0.14,
+        0.6
+      ],
+      "animation": "wing",
+      "group": "wing_-1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_101",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        7.936,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.9
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_102",
+      "mat": 4,
+      "offset": [
+        0.347,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        7.242,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.9
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_103",
+      "mat": 2,
+      "offset": [
+        6.758,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.9
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_104",
+      "mat": 5,
+      "offset": [
+        5.332,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        3.8,
+        0.6,
+        3.28
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.9
+      ],
+      "animation": "wing",
+      "group": "wing_1_0"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_105",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        8.333,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.8
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_106",
+      "mat": 4,
+      "offset": [
+        0.347,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        7.638,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.8
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_107",
+      "mat": 2,
+      "offset": [
+        7.155,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.8
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_108",
+      "mat": 5,
+      "offset": [
+        5.729,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        4.52,
+        2.02,
+        3.6
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.8
+      ],
+      "animation": "wing",
+      "group": "wing_1_1"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_109",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        8.73,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.7
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_110",
+      "mat": 4,
+      "offset": [
+        0.347,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        8.035,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.7
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_111",
+      "mat": 2,
+      "offset": [
+        7.552,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.7
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_112",
+      "mat": 5,
+      "offset": [
+        6.126,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        5.24,
+        3.44,
+        3.92
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.7
+      ],
+      "animation": "wing",
+      "group": "wing_1_2"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_feather_113",
+      "mat": 1,
+      "offset": [
+        0,
+        -0.64,
+        -0.56
+      ],
+      "size": [
+        9.126,
+        1.28,
+        1.12
+      ],
+      "pivot": [
+        5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.6
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_inlay_114",
+      "mat": 4,
+      "offset": [
+        0.347,
+        -0.43,
+        -0.78
+      ],
+      "size": [
+        8.432,
+        0.74,
+        0.34
+      ],
+      "pivot": [
+        5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.6
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_tip_115",
+      "mat": 2,
+      "offset": [
+        7.948,
+        -0.71,
+        -0.68
+      ],
+      "size": [
+        1.302,
+        1.42,
+        1.36
+      ],
+      "pivot": [
+        5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.6
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "chest",
+      "bone": "body",
+      "name": "wing_crystal_116",
+      "mat": 5,
+      "offset": [
+        6.522,
+        -0.3,
+        -0.96
+      ],
+      "size": [
+        1.302,
+        0.6,
+        0.26
+      ],
+      "pivot": [
+        5.96,
+        4.86,
+        4.24
+      ],
+      "rotation": [
+        0,
+        0.14,
+        -0.6
+      ],
+      "animation": "wing",
+      "group": "wing_1_3"
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_under_117",
+      "mat": 0,
+      "offset": [
+        -4.35,
+        9.75,
+        -2.65
+      ],
+      "size": [
+        8.7,
+        2.52,
+        5.3
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_face_118",
+      "mat": 2,
+      "offset": [
+        -4.15,
+        10.1,
+        -3.05
+      ],
+      "size": [
+        8.3,
+        1.3,
+        0.65
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_bezel_119",
+      "mat": 3,
+      "offset": [
+        -0.672,
+        -0.672,
+        -0.33
+      ],
+      "size": [
+        1.343,
+        1.343,
+        0.66
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -3.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_rim_120",
+      "mat": 2,
+      "offset": [
+        -0.524,
+        -0.524,
+        -0.27
+      ],
+      "size": [
+        1.048,
+        1.048,
+        0.54
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -3.99
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_heart_121",
+      "mat": 5,
+      "offset": [
+        -0.416,
+        -0.416,
+        -0.23
+      ],
+      "size": [
+        0.833,
+        0.833,
+        0.46
+      ],
+      "pivot": [
+        0,
+        10.78,
+        -4.31
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "body",
+      "name": "belt_facet_122",
+      "mat": 6,
+      "offset": [
+        -0.255,
+        -0.255,
+        -0.12
+      ],
+      "size": [
+        0.511,
+        0.511,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        10.62,
+        -4.56
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "leg_shell_123",
+      "mat": 0,
+      "offset": [
+        -2.15,
+        0,
+        -2.16
+      ],
+      "size": [
+        4.3,
+        8.3,
+        4.32
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "thigh_face_124",
+      "mat": 1,
+      "offset": [
+        -1.52,
+        0.62,
+        -2.54
+      ],
+      "size": [
+        3.04,
+        5.1,
+        0.68
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "vertical_trim_125",
+      "mat": 2,
+      "offset": [
+        -2.07,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "vertical_trim_126",
+      "mat": 2,
+      "offset": [
+        1.48,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_plate_127",
+      "mat": 1,
+      "offset": [
+        -1.65,
+        5.65,
+        -2.95
+      ],
+      "size": [
+        3.3,
+        1.9,
+        0.86
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_chevron_128",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        -0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_chevron_129",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_bezel_130",
+      "mat": 3,
+      "offset": [
+        -0.488,
+        -0.488,
+        -0.33
+      ],
+      "size": [
+        0.976,
+        0.976,
+        0.66
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -3.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_rim_131",
+      "mat": 2,
+      "offset": [
+        -0.381,
+        -0.381,
+        -0.27
+      ],
+      "size": [
+        0.761,
+        0.761,
+        0.54
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_heart_132",
+      "mat": 5,
+      "offset": [
+        -0.302,
+        -0.302,
+        -0.23
+      ],
+      "size": [
+        0.605,
+        0.605,
+        0.46
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.47
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "right_leg",
+      "name": "knee_crystal_facet_133",
+      "mat": 6,
+      "offset": [
+        -0.185,
+        -0.185,
+        -0.12
+      ],
+      "size": [
+        0.371,
+        0.371,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        5.99,
+        -4.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "boot_base_134",
+      "mat": 0,
+      "offset": [
+        -2.3,
+        7.8,
+        -2.65
+      ],
+      "size": [
+        4.6,
+        4.45,
+        4.95
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_cap_135",
+      "mat": 1,
+      "offset": [
+        -2.38,
+        10.05,
+        -3.48
+      ],
+      "size": [
+        4.76,
+        1.8,
+        2.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "sole_136",
+      "mat": 1,
+      "offset": [
+        -2.45,
+        11.82,
+        -3.52
+      ],
+      "size": [
+        4.9,
+        0.5,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "ankle_band_137",
+      "mat": 2,
+      "offset": [
+        -2.43,
+        8,
+        -2.85
+      ],
+      "size": [
+        4.86,
+        0.8,
+        5.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "shin_plate_138",
+      "mat": 1,
+      "offset": [
+        -1.68,
+        8.75,
+        -3.05
+      ],
+      "size": [
+        3.36,
+        1.45,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_trim_139",
+      "mat": 2,
+      "offset": [
+        -2.25,
+        11.07,
+        -3.77
+      ],
+      "size": [
+        4.5,
+        0.55,
+        0.42
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_crystal_bezel_140",
+      "mat": 3,
+      "offset": [
+        -0.583,
+        -0.583,
+        -0.33
+      ],
+      "size": [
+        1.167,
+        1.167,
+        0.66
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -3.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_crystal_rim_141",
+      "mat": 2,
+      "offset": [
+        -0.455,
+        -0.455,
+        -0.27
+      ],
+      "size": [
+        0.91,
+        0.91,
+        0.54
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -4.23
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_crystal_heart_142",
+      "mat": 5,
+      "offset": [
+        -0.362,
+        -0.362,
+        -0.23
+      ],
+      "size": [
+        0.723,
+        0.723,
+        0.46
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -4.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "right_leg",
+      "name": "toe_crystal_facet_143",
+      "mat": 6,
+      "offset": [
+        -0.222,
+        -0.222,
+        -0.12
+      ],
+      "size": [
+        0.443,
+        0.443,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        10.47,
+        -4.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "leg_shell_144",
+      "mat": 0,
+      "offset": [
+        -2.15,
+        0,
+        -2.16
+      ],
+      "size": [
+        4.3,
+        8.3,
+        4.32
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "thigh_face_145",
+      "mat": 1,
+      "offset": [
+        -1.52,
+        0.62,
+        -2.54
+      ],
+      "size": [
+        3.04,
+        5.1,
+        0.68
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "vertical_trim_146",
+      "mat": 2,
+      "offset": [
+        -2.07,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "vertical_trim_147",
+      "mat": 2,
+      "offset": [
+        1.48,
+        0.5,
+        -2.84
+      ],
+      "size": [
+        0.59,
+        6.9,
+        0.52
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_plate_148",
+      "mat": 1,
+      "offset": [
+        -1.65,
+        5.65,
+        -2.95
+      ],
+      "size": [
+        3.3,
+        1.9,
+        0.86
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_chevron_149",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        -0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_chevron_150",
+      "mat": 2,
+      "offset": [
+        -0.935,
+        -0.325,
+        -0.18
+      ],
+      "size": [
+        1.87,
+        0.65,
+        0.36
+      ],
+      "pivot": [
+        0.82,
+        6.35,
+        -3.57
+      ],
+      "rotation": [
+        0,
+        0,
+        0.55
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_bezel_151",
+      "mat": 3,
+      "offset": [
+        -0.488,
+        -0.488,
+        -0.33
+      ],
+      "size": [
+        0.976,
+        0.976,
+        0.66
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -3.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_rim_152",
+      "mat": 2,
+      "offset": [
+        -0.381,
+        -0.381,
+        -0.27
+      ],
+      "size": [
+        0.761,
+        0.761,
+        0.54
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.15
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_heart_153",
+      "mat": 5,
+      "offset": [
+        -0.302,
+        -0.302,
+        -0.23
+      ],
+      "size": [
+        0.605,
+        0.605,
+        0.46
+      ],
+      "pivot": [
+        0,
+        6.15,
+        -4.47
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "legs",
+      "bone": "left_leg",
+      "name": "knee_crystal_facet_154",
+      "mat": 6,
+      "offset": [
+        -0.185,
+        -0.185,
+        -0.12
+      ],
+      "size": [
+        0.371,
+        0.371,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        5.99,
+        -4.72
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "boot_base_155",
+      "mat": 0,
+      "offset": [
+        -2.3,
+        7.8,
+        -2.65
+      ],
+      "size": [
+        4.6,
+        4.45,
+        4.95
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_cap_156",
+      "mat": 1,
+      "offset": [
+        -2.38,
+        10.05,
+        -3.48
+      ],
+      "size": [
+        4.76,
+        1.8,
+        2.75
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "sole_157",
+      "mat": 1,
+      "offset": [
+        -2.45,
+        11.82,
+        -3.52
+      ],
+      "size": [
+        4.9,
+        0.5,
+        5.9
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "ankle_band_158",
+      "mat": 2,
+      "offset": [
+        -2.43,
+        8,
+        -2.85
+      ],
+      "size": [
+        4.86,
+        0.8,
+        5.7
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "shin_plate_159",
+      "mat": 1,
+      "offset": [
+        -1.68,
+        8.75,
+        -3.05
+      ],
+      "size": [
+        3.36,
+        1.45,
+        0.72
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_trim_160",
+      "mat": 2,
+      "offset": [
+        -2.25,
+        11.07,
+        -3.77
+      ],
+      "size": [
+        4.5,
+        0.55,
+        0.42
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_crystal_bezel_161",
+      "mat": 3,
+      "offset": [
+        -0.583,
+        -0.583,
+        -0.33
+      ],
+      "size": [
+        1.167,
+        1.167,
+        0.66
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -3.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_crystal_rim_162",
+      "mat": 2,
+      "offset": [
+        -0.455,
+        -0.455,
+        -0.27
+      ],
+      "size": [
+        0.91,
+        0.91,
+        0.54
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -4.23
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_crystal_heart_163",
+      "mat": 5,
+      "offset": [
+        -0.362,
+        -0.362,
+        -0.23
+      ],
+      "size": [
+        0.723,
+        0.723,
+        0.46
+      ],
+      "pivot": [
+        0,
+        10.63,
+        -4.55
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    },
+    {
+      "slot": "feet",
+      "bone": "left_leg",
+      "name": "toe_crystal_facet_164",
+      "mat": 6,
+      "offset": [
+        -0.222,
+        -0.222,
+        -0.12
+      ],
+      "size": [
+        0.443,
+        0.443,
+        0.24
+      ],
+      "pivot": [
+        -0.13,
+        10.47,
+        -4.8
+      ],
+      "rotation": [
+        0,
+        0,
+        0.785
+      ],
+      "animation": ""
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "C C",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:academy_mentor_armor_seal"
+    },
+    "B": {
+      "item": "slavicmyths:academy_archive_armor_seal"
+    },
+    "C": {
+      "item": "slavicmyths:academy_alchemy_armor_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:academy_magister_leggings",
+    "count": 1
+  }
+}

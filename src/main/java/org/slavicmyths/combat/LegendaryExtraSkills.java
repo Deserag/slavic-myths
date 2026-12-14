@@ -163,7 +163,7 @@ public final class LegendaryExtraSkills {
         if(state.getLong(s.key())>now)return;
         if(s.wear>0&&held.isDamageableItem()&&!p.hasInfiniteMaterials()&&held.getMaxDamage()-held.getDamageValue()<s.wear)return;
         if(!apply(p,held,s,now))return;
-        state.putLong(s.key(),now+s.cooldown);
+        state.putLong(s.key(),now+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,s.cooldown));
         sync(p,held);
         p.swing(InteractionHand.MAIN_HAND,true);
         if(paired)p.swing(InteractionHand.OFF_HAND,true);

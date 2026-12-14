@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "A A",
+    "B C"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:academy_archive_armor_seal"
+    },
+    "B": {
+      "item": "slavicmyths:academy_alchemy_armor_seal"
+    },
+    "C": {
+      "item": "slavicmyths:academy_architect_armor_seal"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:academy_magister_boots",
+    "count": 1
+  }
+}

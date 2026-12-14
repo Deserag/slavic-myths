@@ -26,7 +26,7 @@ final class WinterPairSkills {
     private static WinterWeaponSpec spec(boolean captain){return captain?WinterWeaponSpec.CAPTAIN_AXES:WinterWeaponSpec.WANDERER_HAMMERS;}
     private static String key(boolean captain,Action a){return spec(captain).cooldownKey(a.spec(),false);}
     private static void charge(boolean captain,ServerPlayer p,ItemStack stack,Action action){
-        PathData.data(p).putLong(key(captain,action),p.server.overworld().getGameTime()+spec(captain).cooldownTicks(action.spec(),false));
+        PathData.data(p).putLong(key(captain,action),p.server.overworld().getGameTime()+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec(captain).cooldownTicks(action.spec(),false)));
         if(!p.hasInfiniteMaterials())stack.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         p.swing(InteractionHand.MAIN_HAND,true);
     }

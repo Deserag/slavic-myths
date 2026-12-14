@@ -31,33 +31,50 @@ public final class AcademyArmorClient {
     return ArmorSlotVisibility.apply(model,slot);
    }
   },AcademyRewards.armor().toArray(net.minecraft.world.item.Item[]::new));
+  e.registerItem(new IClientItemExtensions(){
+   @Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){
+    if(!(stack.getItem() instanceof org.slavicmyths.content.armor.end.EndArmor.Piece piece))return original;
+    boolean slim=wearer instanceof AbstractClientPlayer p&&p.getSkin().model()==PlayerSkin.Model.SLIM;
+    var model=MODELS.computeIfAbsent(piece.definition.id+slot.getName()+slim,k->createRig("/assets/slavicmyths/armor/end_drop/"+piece.definition.id+"_rig.json",slot,slim));
+    model.animate(wearer);return ArmorSlotVisibility.apply(model,slot);
+   }
+  },org.slavicmyths.content.armor.end.EndArmor.items().toArray(net.minecraft.world.item.Item[]::new));
  }
  private static float v(com.google.gson.JsonArray a,int i){return a.get(i).getAsFloat();}
  private static Model create(AcademyRewardMode mode,EquipmentSlot slot,boolean slim){
   String name=mode==AcademyRewardMode.DEVOURER?"devourer":"creator";
-  try(var stream=AcademyArmorClient.class.getResourceAsStream("/assets/slavicmyths/academy/armor_"+name+"_rig.json");var r=new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8)){
+  return createRig("/assets/slavicmyths/academy/armor_"+name+"_rig.json",slot,slim);
+ }
+ private static Model createRig(String path,EquipmentSlot slot,boolean slim){
+  try(var stream=AcademyArmorClient.class.getResourceAsStream(path);var r=new InputStreamReader(Objects.requireNonNull(stream),StandardCharsets.UTF_8)){
    var data=JsonParser.parseReader(r).getAsJsonObject();var mesh=new MeshDefinition();var root=mesh.getRoot();
+   var atlas=data.getAsJsonArray("atlas");int width=atlas.get(0).getAsInt(),height=atlas.get(1).getAsInt(),columns=width/32;
+   if(width<32||height<32||width%32!=0||height%32!=0)throw new IllegalArgumentException("Invalid armor atlas: "+path);
    for(String bone:List.of("head","hat","body","left_arm","right_arm","left_leg","right_leg")){
     float x=bone.equals("left_arm")?5:bone.equals("right_arm")?-5:bone.equals("left_leg")?1.9F:bone.equals("right_leg")?-1.9F:0;
     float y=bone.endsWith("arm")?(slim?2.5F:2F):bone.endsWith("leg")?12F:0;
     root.addOrReplaceChild(bone,CubeListBuilder.create(),PartPose.offset(x,y,0));
    }
-   var animated=new ArrayList<String[]>();
+   var animated=new ArrayList<String[]>();var groups=new LinkedHashMap<String,Integer>();
    for(var raw:data.getAsJsonArray("parts")){
     var p=raw.getAsJsonObject();if(!p.get("slot").getAsString().equals(slot.getName()))continue;
     String bone=p.get("bone").getAsString(),part=p.get("name").getAsString();int tile=p.get("mat").getAsInt();var off=p.getAsJsonArray("offset");var size=p.getAsJsonArray("size");var pivot=p.getAsJsonArray("pivot");var rot=p.getAsJsonArray("rotation");
     float x=v(off,0),w=v(size,0),px=v(pivot,0);if(slim&&bone.endsWith("arm")){float c=bone.equals("left_arm")?1F:-1F;x=(x-c)*.75F+c*.5F;px*=.75F;w*=.75F;}
-    root.getChild(bone).addOrReplaceChild(part,CubeListBuilder.create().texOffs(tile%4*32,tile/4*32).addBox(x,v(off,1),v(off,2),w,v(size,1),v(size,2)),PartPose.offsetAndRotation(px,v(pivot,1),v(pivot,2),v(rot,0),v(rot,1),v(rot,2)));
-    if(!p.get("animation").getAsString().isEmpty())animated.add(new String[]{bone,part});
+    root.getChild(bone).addOrReplaceChild(part,CubeListBuilder.create().texOffs(tile%columns*32,tile/columns*32).addBox(x,v(off,1),v(off,2),w,v(size,1),v(size,2)),PartPose.offsetAndRotation(px,v(pivot,1),v(pivot,2),v(rot,0),v(rot,1),v(rot,2)));
+    if(!p.get("animation").getAsString().isEmpty()){
+     String group=p.has("group")?bone+"|"+p.get("group").getAsString():bone+"|"+pivot+"|"+p.get("animation").getAsString();
+     int phase=groups.computeIfAbsent(group,k->groups.size());animated.add(new String[]{bone,part,Integer.toString(phase)});
+    }
    }
-   var baked=LayerDefinition.create(mesh,128,64).bakeRoot();var moving=new ArrayList<ModelPart>();for(var entry:animated)moving.add(baked.getChild(entry[0]).getChild(entry[1]));
+   var baked=LayerDefinition.create(mesh,width,height).bakeRoot();var moving=new ArrayList<AnimatedPart>();for(var entry:animated)moving.add(new AnimatedPart(baked.getChild(entry[0]).getChild(entry[1]),Integer.parseInt(entry[2])));
    return new Model(baked,moving);
   }catch(java.io.IOException ex){throw new IllegalStateException("Cannot read primordial armor rig",ex);}
  }
+ private record AnimatedPart(ModelPart part,int phase){}
  private static final class Model extends HumanoidModel<LivingEntity>{
-  final List<ModelPart> moving;
-  Model(ModelPart root,List<ModelPart> moving){super(root);this.moving=List.copyOf(moving);}
-  void animate(LivingEntity e){int i=0;for(var part:moving){part.resetPose();part.xRot+=(float)Math.sin(e.tickCount*.075-i*.35)*.085F;part.zRot+=(float)Math.cos(e.tickCount*.065-i*.24)*.055F;i++;}}
+  final List<AnimatedPart> moving;
+  Model(ModelPart root,List<AnimatedPart> moving){super(root);this.moving=List.copyOf(moving);}
+  void animate(LivingEntity e){for(var row:moving){var part=row.part();int i=row.phase();part.resetPose();part.xRot+=(float)Math.sin(e.tickCount*.075-i*.35)*.085F;part.zRot+=(float)Math.cos(e.tickCount*.065-i*.24)*.055F;}}
  }
  private AcademyArmorClient(){}
 }

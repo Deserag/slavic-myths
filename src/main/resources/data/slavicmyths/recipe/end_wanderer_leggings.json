@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "C C",
+    "A A"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:end_whale_resonance"
+    },
+    "B": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "C": {
+      "item": "slavicmyths:end_dream_page"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_wanderer_leggings",
+    "count": 1
+  }
+}

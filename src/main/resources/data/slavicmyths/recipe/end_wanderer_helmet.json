@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "ABA",
+    "C C"
+  ],
+  "key": {
+    "A": {
+      "item": "slavicmyths:end_watcher_prism"
+    },
+    "B": {
+      "item": "slavicmyths:end_dream_page"
+    },
+    "C": {
+      "item": "slavicmyths:end_whale_resonance"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:end_wanderer_helmet",
+    "count": 1
+  }
+}

@@ -22,7 +22,7 @@ final class WinterRangedSkills {
     private static final String CHARGED=WinterWeaponState.CROSSBOW_CHARGED, READY=WinterWeaponState.CROSSBOW_READY;
     private static long now(ServerPlayer p){return p.server.overworld().getGameTime();}
     private static boolean ready(ServerPlayer p,String key){return PathData.data(p).getLong(key)<=now(p);}
-    private static void cd(ServerPlayer p,String key,int ticks){PathData.data(p).putLong(key,now(p)+ticks);}
+    private static void cd(ServerPlayer p,String key,int ticks){PathData.data(p).putLong(key,now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,ticks));}
     static boolean valid(ServerPlayer p,ItemStack held,WeaponInputHandler.Action action){
         return p.getMainHandItem()==held&&p.isAlive()&&!p.isSpectator()&&
                 ((action==WeaponInputHandler.Action.SHIFT_LEFT_CLICK||action==WeaponInputHandler.Action.SHIFT_RIGHT_CLICK)==p.isShiftKeyDown());

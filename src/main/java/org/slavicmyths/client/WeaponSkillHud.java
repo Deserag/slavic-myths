@@ -157,7 +157,7 @@ public final class WeaponSkillHud {
             if(stack.isEmpty())stack=mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
             var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();long clock=mc.level.getGameTime();var g=event.getGuiGraphics();int x=6,y=g.guiHeight()-44;
             for(var skill:academy.hud()){drawSlot(g,mc,new Skill(skill.icon(),skill.label(),skill.cooldown().remaining(data::getLong,clock,FrostClient::skillRemaining,NightClient::skillRemaining)),stack,x,y,0);x+=22;}
-            if(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)||org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/armor_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong(org.slavicmyths.content.weapons.academy.AcademyRewards.armorMode(academy)?"AcademyArmorSwitch":"AcademyRingSwitch")-clock),stack,x,y,0);
+            if(org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/armor_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong("AcademyRingSwitch")-clock),stack,x,y,0);
             return;
         }
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
