@@ -15,3 +15,5 @@ Grounding follow-up: sampled mesh vertex positions for all 93 authored keyframes
 Death follow-up: six legs splay and fold outward, heads drop independently, jaws close during the collapse. Floor compensation includes mouth/tail and, at death, the entire collapsed mesh. The contact calculation excludes split fragments. The earlier authored-pose mouth offset is covered by the additional support points, not by deleting the belly mouth.
 
 Final attachment review: Sirin and Architect torso rotations now carry shoulder and hip pivots, and Architect jacket/sleeves/trousers are copied from the modified pose. Mor SHED now has a distinct recoil at each of its six actual pulse ticks. The authored track count remains 14; keyframe count is 95.
+
+Split correction: individual bite, leg strike and tail whip at the six server fragment impact ticks 55, 64, 73, 82, 91 and 100. The fragment attack keyframes add windup, impact and recovery to the orbit pose. Total 113 authored poses.
