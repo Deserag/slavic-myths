@@ -10,6 +10,13 @@ assert len(g)==87 and rig["gripVersion"]==4
 replaced={"foreR","foreL","handR","handL","mace","spear"}
 assert not any(b["group"] in replaced for b in boxes)
 assert len(boxes)==641 and len(faces)==678
+assert [sum(b["min"]<=p<=b["max"] for b in boxes) for p in (1,2,3,4)]==[425,451,490,548]
+# Fingerprint of the 641 preserved non-grip cuboids, including the approved chain displacement.
+h=2166136261
+for b in boxes:
+    row="|".join([b["name"],b["group"],b["color"],str(b["min"]),str(b["max"]),str(int(b["glow"])),*[str(math.floor(n*1000+.5)) for k in ("c","s","r") for n in b[k]]])+"\n"
+    for v in row.encode():h=((h^v)*16777619)&0xffffffff
+assert h==0x28e13288,hex(h)
 assert {f["group"] for f in faces}==replaced
 for f in faces:
     assert len(f["vertices"])==12 and len(f["color"])==3
