@@ -7,11 +7,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/steppe_redesign/skarapeya_blade"
+        "layer0": "slavicmyths:item/steppe_redesign/skarapeya_blade_split"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/steppe_redesign/skarapeya_blade"
+    "particle": "slavicmyths:item/steppe_redesign/skarapeya_blade_split"
   }
 }
