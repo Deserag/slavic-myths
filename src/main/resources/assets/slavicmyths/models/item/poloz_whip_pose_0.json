@@ -6,8 +6,8 @@
     "model": "slavicmyths:models/item/myth_mesh/poloz_whip_pose_0.obj",
     "mtl_override": "slavicmyths:models/item/myth_mesh/myth.mtl",
     "textures": {
-      "palette": "slavicmyths:item/myth_redesign/held_palette",
-      "particle": "slavicmyths:item/myth_redesign/held_palette"
+      "palette": "slavicmyths:item/myth_redesign/obj_palette",
+      "particle": "slavicmyths:item/myth_redesign/obj_palette"
     },
     "automatic_culling": false,
     "shade_quads": true,
