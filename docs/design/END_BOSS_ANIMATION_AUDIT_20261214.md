@@ -6,6 +6,8 @@ Scope: five latest revised bosses on main. Preserve approved mesh, registration 
 - Sirin: strike pulses use existing hits(tick), including repeat attacks. Wings follow strike pulses, dives ramp in/out.
 - Architect: independent stances and timed gestures; wings react on shot tick, weapon orbit untouched.
 - Magister: sustained casts and periodic recoil aligned to windup and pulse intervals, rift release.
-- Mentor: existing 26 authored tracks retained; no redesign justified by source inspection. Native visual verification still needed.
+- Mentor: existing 26 authored tracks retained; carry stance now breathes gently; existing attack choreography retained. Native visual verification still needed.
 - Offline sampling: 4150 quarter-tick Mor pose samples, 14 unique tracks, all named joints exist and offsets finite. No claim about collisions, foot sliding, FPS or native rendering.
 - No server changes. Gradle/native client not run here.
+
+Grounding follow-up: sampled mesh vertex positions for all 93 authored keyframes; corrected downward tail pitch where it crossed the floor relative to the paws. Worst remaining authored-pose vertex offset below lowest paw: -5.10 model pixels. Runtime planted-foot floor compensation; fully detached fragments exempt. Existing geometry verifier now invokes animation validator. No claim of continuous collision-free motion.

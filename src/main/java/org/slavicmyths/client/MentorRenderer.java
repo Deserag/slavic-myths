@@ -107,12 +107,13 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
             // keyframes remain authoritative away from the neutral entry/recovery windows.
             if(node.equals("handL"))rot.x+=27F;
             float carry=(name.equals("idle")||name.equals("walk"))?1F:1F-smooth(Math.min(q,name.equals("death")?1F:1F-q)/.10F);
-            float stride=name.equals("walk")?Mth.sin(walk*.6F)*Math.min(1F,speed*2F):0F;
+            float stride=skill==MentorSkill.NONE?Mth.sin(walk*.6F)*smooth(speed*2F):0F;
+            float breathe=skill==MentorSkill.NONE?Mth.sin(age*1.6F)*1.6F:0F;
             Vector3f rest=switch(node){
-                case "upperR"->new Vector3f(-18-12*stride,0,-10);
+                case "upperR"->new Vector3f(-18-12*stride+breathe,0,-10);
                 case "foreR"->new Vector3f(-12,0,0);
                 case "handR"->new Vector3f(65,0,55);
-                case "upperL"->new Vector3f(-15+12*stride,0,12);
+                case "upperL"->new Vector3f(-15+12*stride-breathe,0,12);
                 case "foreL"->new Vector3f(-9,0,0);
                 case "handL"->new Vector3f(45,0,-35);
                 default->null;

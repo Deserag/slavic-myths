@@ -81,6 +81,28 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
                         m.translateLocal(((float)local.x*16-fragmentPoint.x)*blend,((float)local.y*16-fragmentPoint.y)*blend,((float)local.z*16-fragmentPoint.z)*blend);
                     }
                 }
+            }
+            // Ground the planted feet, not the entity's animated body origin. Detached
+            // split fragments must retain their exact server orbit coordinates.
+            float floor=Float.POSITIVE_INFINITY;
+            for(int j=0;j<nodes.size();j++){
+                var n=nodes.get(j);
+                if(!n.name.startsWith("paw")||e.skill()==PrimordialMorSkill.SPLIT&&(n.name.equals("paw0")||n.name.equals("paw1")))continue;
+                for(var v:n.vertices){matrices[j].transformPosition(point.set(v.x,v.y,v.z));floor=Math.min(floor,point.y);}
+            }
+            if(Float.isFinite(floor)){
+                float offset=-floor;
+                for(int j=0;j<nodes.size();j++){
+                    if(e.skill()==PrimordialMorSkill.SPLIT){
+                        int k=j;boolean detached=false;
+                        while(k>=0){String n=nodes.get(k).name;if(n.equals("head0")||n.equals("head1")||n.equals("head2")||n.equals("leg0")||n.equals("leg1")||n.equals("tail0")){detached=true;break;}k=nodes.get(k).parent;}
+                        if(detached){float blend=Mth.clamp((tick-25)/10F,0,1)*Mth.clamp((130-tick)/12F,0,1);matrices[j].m31(matrices[j].m31()+offset*(1-blend*blend*(3-2*blend)));continue;}
+                    }
+                    matrices[j].m31(matrices[j].m31()+offset);
+                }
+            }
+            for(int j=0;j<nodes.size();j++){
+                var n=nodes.get(j);var m=matrices[j];
                 inverseJoint.set(m).invert().transformPosition(jointCamera.set(modelCamera));
                 // Opaque quads: reject back faces before CPU transformation and submission.
                 // This is NOT a visibility test for internal geometry; retain the depth test.

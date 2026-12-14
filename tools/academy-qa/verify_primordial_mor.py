@@ -28,3 +28,7 @@ for part in p:
     assert all(n==edges[b,a] for (a,b),n in list(edges.items()))
 assert triangles==3948
 print("Primordial Mor V4:",len(p),"closed primitives,",len(g),"nodes,",triangles,"triangles")
+
+# Run the animation contract as part of the existing geometry QA entry point.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("verify_primordial_mor_animations.py")),run_name="__main__")
