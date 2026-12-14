@@ -82,12 +82,13 @@ public final class PrimordialMorRenderer extends EntityRenderer<PrimordialMor>{
                     }
                 }
             }
-            // Ground the planted feet, not the entity's animated body origin. Detached
+            // Ground the support points, including a lowered jaw/tail and the collapsed body. Detached
             // split fragments must retain their exact server orbit coordinates.
             float floor=Float.POSITIVE_INFINITY;
             for(int j=0;j<nodes.size();j++){
                 var n=nodes.get(j);
-                if(!n.name.startsWith("paw")||e.skill()==PrimordialMorSkill.SPLIT&&(n.name.equals("paw0")||n.name.equals("paw1")))continue;
+                boolean contact=n.name.startsWith("paw")||n.name.equals("maw")||n.name.startsWith("tail")||e.skill()==PrimordialMorSkill.DEATH;
+                if(!contact||e.skill()==PrimordialMorSkill.SPLIT&&(n.name.equals("paw0")||n.name.equals("paw1")||n.name.startsWith("tail")))continue;
                 for(var v:n.vertices){matrices[j].transformPosition(point.set(v.x,v.y,v.z));floor=Math.min(floor,point.y);}
             }
             if(Float.isFinite(floor)){
