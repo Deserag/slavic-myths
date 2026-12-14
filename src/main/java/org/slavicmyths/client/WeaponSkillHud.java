@@ -237,8 +237,27 @@ public final class WeaponSkillHud {
         "badlands_bow_0", "winter_bow_draw",
         "badlands_crossbow_0", "winter_crossbow_load"
     );
+    private static final Map<String, ResourceLocation> STEPPE_APPROVED_ICONS = Map.ofEntries(
+        Map.entry("polkan_spear_return", skillTexture("polkan_spear_return")),
+        Map.entry("polkan_spear_sweep", skillTexture("polkan_spear_sweep")),
+        Map.entry("polkan_spear_triple_throw", skillTexture("polkan_spear_triple_throw")),
+        Map.entry("polkan_bow_triple_volley", skillTexture("polkan_bow_triple_volley")),
+        Map.entry("polkan_bow_runic_arrow", skillTexture("polkan_bow_runic_arrow")),
+        Map.entry("polkan_axe_prince_dash", skillTexture("polkan_axe_prince_dash")),
+        Map.entry("polkan_axe_sweep", skillTexture("polkan_axe_sweep")),
+        Map.entry("div_claws_dash", skillTexture("div_claws_dash")),
+        Map.entry("div_claws_flurry", skillTexture("div_claws_flurry")),
+        Map.entry("div_claws_dive", skillTexture("div_claws_dive")),
+        Map.entry("div_staff_cursed_mark", skillTexture("div_staff_cursed_mark")),
+        Map.entry("div_staff_curse_fan", skillTexture("div_staff_curse_fan")),
+        Map.entry("div_staff_mark_burst", skillTexture("div_staff_mark_burst")),
+        Map.entry("div_bow_feather_fan", skillTexture("div_bow_feather_fan")),
+        Map.entry("div_bow_piercing_feather", skillTexture("div_bow_piercing_feather"))
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
+        ResourceLocation steppe = STEPPE_APPROVED_ICONS.get(kind);
+        if(steppe != null){g.blit(steppe,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         if(kind.startsWith("academy/")){int index=ACADEMY_ICONS.indexOf(kind.substring(8));if(index>=0){g.blit(skillTexture("academy_atlas"),x,y,16,16,(float)(index%8*32),(float)(index/8*32),32,32,256,224);return;}}
         int end=END_ICONS.indexOf(kind);
         if(end>=0){g.blit(skillTexture("end_relic_atlas"),x,y,(float)(end%8*16),(float)(end/8*16),16,16,128,128);return;}

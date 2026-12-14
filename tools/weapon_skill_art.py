@@ -42,3 +42,22 @@ NAMES += (
     "badlands_copper_crown_2",
     "badlands_copper_crown_3",
 )
+
+# Owner-approved Polkan and Div skill sprites.
+NAMES += (
+    "polkan_spear_return",
+    "polkan_spear_sweep",
+    "polkan_spear_triple_throw",
+    "polkan_bow_triple_volley",
+    "polkan_bow_runic_arrow",
+    "polkan_axe_prince_dash",
+    "polkan_axe_sweep",
+    "div_claws_dash",
+    "div_claws_flurry",
+    "div_claws_dive",
+    "div_staff_cursed_mark",
+    "div_staff_curse_fan",
+    "div_staff_mark_burst",
+    "div_bow_feather_fan",
+    "div_bow_piercing_feather",
+)

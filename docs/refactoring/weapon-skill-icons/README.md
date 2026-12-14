@@ -5,7 +5,7 @@
 | Группа | Нет текстур | Общие базовые пути | Строки заимствований/проверок | Перерисовать | Уточнить рисунок | Проверить маршрут |
 |---|---:|---:|---:|---:|---:|---:|
 | 01_badlands — Каменистые пустоши | 0 | 0 | 0 | 0 | 0 | 0 |
-| 02_steppe — Степное и змеиное оружие | 0 | 0 | 12 | 11 | 0 | 0 |
+| 02_steppe — Степное и змеиное оружие | 0 | 0 | 6 | 11 | 0 | 0 |
 | 03_end — Край | 0 | 0 | 0 | 43 | 0 | 0 |
 | 04_academy — Академия | 0 | 0 | 1 | 44 | 0 | 1 |
 | 05_winter — Зимнее оружие | 0 | 0 | 0 | 25 | 1 | 0 |
@@ -50,3 +50,25 @@
 ### Реализация первой группы
 
 Владелец выбрал первый визуальный референс (рог, бирюзовые вихри, золотые клещи, глиняные големы и т. д.). Из исходного листа выделены 24 индивидуальных рисунка, удалён фон, выполнено уменьшение до 32×32, палитра до 31 непрозрачного цвета, бинарная прозрачность. Проверены исходные спрайты и имитация 16×16 HUD, все 24 Git blob SHA совпадают с локально проверенными PNG. Существующие ID, порядок слотов, ввод и cooldown сохранены. Для восьми базовых перекрасок добавлены общие маршруты в HUD без дополнительных PNG. Offline-проверка учитывает алиасы, манифест проверенных спрайтов расширен. Gradle и игровой клиент не запускались; визуальная проверка клиента остаётся отдельной задачей.
+
+## Вторая группа — часть 1: Полкан и Див
+
+По согласованному первому референсу добавлены 15 самостоятельных PNG 32×32. Удалён фон, 15 непрозрачных цветов и прозрачный индекс; проверены размер, палитра, прозрачность, непустой силуэт и уникальность Git blob SHA. Каждый навык получил индивидуальный ID, с полной выборкой 32×32 в HUD размером 16×16. У обычных выстрелов оставлен общий winter_bow_draw; приказ князя не изменён. Другие оружия, старые PNG/атласы, ввод и cooldown не изменены. Перенос частичный: остальные референсы группы ещё не утверждены. Gradle и клиент не запускались.
+
+| Оружие | Действие | Новый ID |
+|---|---|---|
+| polkan_spear | RIGHT_CLICK | polkan_spear_return |
+| polkan_spear | SHIFT_LEFT_CLICK | polkan_spear_sweep |
+| polkan_spear | SHIFT_RIGHT_CLICK | polkan_spear_triple_throw |
+| polkan_bow | SHIFT_LEFT_CLICK | polkan_bow_triple_volley |
+| polkan_bow | SHIFT_RIGHT_CLICK | polkan_bow_runic_arrow |
+| div_claws | RIGHT_CLICK | div_claws_dash |
+| div_claws | SHIFT_LEFT_CLICK | div_claws_flurry |
+| div_claws | SHIFT_RIGHT_CLICK | div_claws_dive |
+| polkan_axe | RIGHT_CLICK | polkan_axe_prince_dash |
+| polkan_axe | SHIFT_LEFT_CLICK | polkan_axe_sweep |
+| div_staff | RIGHT_CLICK | div_staff_cursed_mark |
+| div_staff | SHIFT_LEFT_CLICK | div_staff_curse_fan |
+| div_staff | SHIFT_RIGHT_CLICK | div_staff_mark_burst |
+| div_bow | SHIFT_LEFT_CLICK | div_bow_feather_fan |
+| div_bow | SHIFT_RIGHT_CLICK | div_bow_piercing_feather |

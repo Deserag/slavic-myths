@@ -360,38 +360,157 @@
     {
       "weapon": "polkan_spear",
       "existing_routes": "winter_captain_throw, winter_halberd_sweep, winter_bow_volley",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_spear",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "winter_captain_throw",
+          "icon_id": "polkan_spear_return",
+          "blob_sha": "d4316600a971d2646e5ad1113c94ab6e63140a37"
+        },
+        {
+          "weapon": "polkan_spear",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_halberd_sweep",
+          "icon_id": "polkan_spear_sweep",
+          "blob_sha": "0ef39f3763ffbafc10f7cb8c21526d95a12cdf60"
+        },
+        {
+          "weapon": "polkan_spear",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "winter_bow_volley",
+          "icon_id": "polkan_spear_triple_throw",
+          "blob_sha": "56e8a3f8f84449cc51c345939d4f04653efa62f5"
+        }
+      ]
     },
     {
       "weapon": "polkan_bow",
       "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_bow",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "mirage_trishot",
+          "icon_id": "polkan_bow_triple_volley",
+          "blob_sha": "7b5b6bf6bbcdc81c4fca34654b54c965e2b6e30b"
+        },
+        {
+          "weapon": "polkan_bow",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "mirage_pierce",
+          "icon_id": "polkan_bow_runic_arrow",
+          "blob_sha": "8a62c8cfbe8ac8249f0163e497bb701e16f8ba8b"
+        }
+      ],
+      "shared_retained": "winter_bow_draw — same normal bow draw"
     },
     {
       "weapon": "div_claws",
       "existing_routes": "winter_claw_dash, winter_claw_flurry, winds_crush",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_claws",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "winter_claw_dash",
+          "icon_id": "div_claws_dash",
+          "blob_sha": "c06b8544f0709e40cfe1bb8587ceccbbd90f0825"
+        },
+        {
+          "weapon": "div_claws",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_claw_flurry",
+          "icon_id": "div_claws_flurry",
+          "blob_sha": "1398f4fe5b90d0a5dae04b8f64d6514ee891eeac"
+        },
+        {
+          "weapon": "div_claws",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "winds_crush",
+          "icon_id": "div_claws_dive",
+          "blob_sha": "502fa319e53ab110fc876957ffba3aaf28bd9b38"
+        }
+      ]
     },
     {
       "weapon": "div_staff",
       "existing_routes": "hala_beam, winter_bow_volley, hala_burst (метка/веер/четыре метки, не солнечные атаки)",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_staff",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "hala_beam",
+          "icon_id": "div_staff_cursed_mark",
+          "blob_sha": "c67d32ba1c20204780d1568e9a7a1f963faafded"
+        },
+        {
+          "weapon": "div_staff",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_bow_volley",
+          "icon_id": "div_staff_curse_fan",
+          "blob_sha": "888d9b94539eeb1c5adc769fc45914413280e430"
+        },
+        {
+          "weapon": "div_staff",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "hala_burst",
+          "icon_id": "div_staff_mark_burst",
+          "blob_sha": "8c69c3933efdb88d367688e056f484fec6063da5"
+        }
+      ]
     },
     {
       "weapon": "div_bow",
       "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_bow",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "mirage_trishot",
+          "icon_id": "div_bow_feather_fan",
+          "blob_sha": "61fce5e3c440125109e8d01830ea09345ae41bd4"
+        },
+        {
+          "weapon": "div_bow",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "mirage_pierce",
+          "icon_id": "div_bow_piercing_feather",
+          "blob_sha": "7b1ee6b2fcdfd2f8142377dff04a4a5b3beb4b07"
+        }
+      ],
+      "shared_retained": "winter_bow_draw — same normal bow draw"
     },
     {
       "weapon": "polkan_axe",
       "existing_routes": "glass_dash, winter_halberd_sweep; собственная polkan_axe_command имеется",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_axe",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "glass_dash",
+          "icon_id": "polkan_axe_prince_dash",
+          "blob_sha": "001af218928cf571270ce6531a5c6c3e60058324"
+        },
+        {
+          "weapon": "polkan_axe",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_halberd_sweep",
+          "icon_id": "polkan_axe_sweep",
+          "blob_sha": "337ae8d19144e32b0e0b10e0e60a57b64ed04e1d"
+        }
+      ]
     },
     {
       "weapon": "jackal_daggers",
