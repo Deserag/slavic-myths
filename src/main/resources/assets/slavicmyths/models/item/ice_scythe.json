@@ -1,135 +1,150 @@
 {
-  "loader": "neoforge:obj",
-  "model": "slavicmyths:models/item/winter_mesh/forged_ice_scythe.obj",
-  "mtl_override": "slavicmyths:models/item/winter_mesh/winter_weapon.mtl",
-  "textures": {
-    "palette": "slavicmyths:item/winter_weapons/renewed/materials",
-    "particle": "slavicmyths:item/winter_weapons/renewed/materials"
-  },
-  "automatic_culling": false,
-  "shade_quads": true,
-  "flip_v": true,
-  "emissive_ambient": false,
-  "gui_light": "side",
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        55
-      ],
-      "translation": [
-        0,
-        4,
-        1
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "loader": "neoforge:obj",
+    "model": "slavicmyths:models/item/winter_mesh/forged_ice_scythe.obj",
+    "mtl_override": "slavicmyths:models/item/winter_mesh/winter_weapon.mtl",
+    "textures": {
+      "palette": "slavicmyths:item/winter_weapons/renewed/materials",
+      "particle": "slavicmyths:item/winter_weapons/renewed/materials"
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -55
-      ],
-      "translation": [
-        0,
-        4,
-        1
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        25
-      ],
-      "translation": [
-        1,
-        4,
-        1
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -25
-      ],
-      "translation": [
-        1,
-        4,
-        1
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "gui": {
-      "rotation": [
-        12,
-        -20,
-        -35
-      ],
-      "translation": [
-        0.20582,
-        -1.55259,
-        0
-      ],
-      "scale": [
-        0.3813,
-        0.3813,
-        0.3813
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        3,
-        0
-      ],
-      "scale": [
-        0.4,
-        0.4,
-        0.4
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.55,
-        0.55,
-        0.55
-      ]
+    "automatic_culling": false,
+    "shade_quads": true,
+    "flip_v": true,
+    "emissive_ambient": false,
+    "gui_light": "side",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          55
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -55
+        ],
+        "translation": [
+          0,
+          4,
+          1
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          25
+        ],
+        "translation": [
+          1,
+          4,
+          1
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -25
+        ],
+        "translation": [
+          1,
+          4,
+          1
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "gui": {
+        "rotation": [
+          12,
+          -20,
+          -35
+        ],
+        "translation": [
+          0.20582,
+          -1.55259,
+          0
+        ],
+        "scale": [
+          0.3813,
+          0.3813,
+          0.3813
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          3,
+          0
+        ],
+        "scale": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.55,
+          0.55,
+          0.55
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/winter_final/ice_scythe"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/winter_final/ice_scythe"
   }
 }

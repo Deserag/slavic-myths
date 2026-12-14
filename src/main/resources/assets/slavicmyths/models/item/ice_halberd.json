@@ -1,135 +1,150 @@
 {
-  "loader": "neoforge:obj",
-  "model": "slavicmyths:models/item/winter_mesh/forged_ice_halberd.obj",
-  "mtl_override": "slavicmyths:models/item/winter_mesh/winter_weapon.mtl",
-  "textures": {
-    "palette": "slavicmyths:item/winter_weapons/renewed/materials",
-    "particle": "slavicmyths:item/winter_weapons/renewed/materials"
-  },
-  "automatic_culling": false,
-  "shade_quads": true,
-  "flip_v": true,
-  "emissive_ambient": false,
-  "gui_light": "side",
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        55,
-        180,
-        0
-      ],
-      "translation": [
-        0,
-        0.80300701,
-        1.14681286
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "loader": "neoforge:obj",
+    "model": "slavicmyths:models/item/winter_mesh/forged_ice_halberd.obj",
+    "mtl_override": "slavicmyths:models/item/winter_mesh/winter_weapon.mtl",
+    "textures": {
+      "palette": "slavicmyths:item/winter_weapons/renewed/materials",
+      "particle": "slavicmyths:item/winter_weapons/renewed/materials"
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        55,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        0.80300701,
-        1.14681286
-      ],
-      "scale": [
-        0.7,
-        0.7,
-        0.7
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        115,
-        8
-      ],
-      "translation": [
-        1.07646222,
-        0.28734849,
-        -1.83602624
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        -295,
-        -8
-      ],
-      "translation": [
-        1.07646222,
-        0.28734849,
-        -2.16397376
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "gui": {
-      "rotation": [
-        12,
-        -20,
-        -35
-      ],
-      "translation": [
-        -0.47287,
-        -0.79597,
-        0
-      ],
-      "scale": [
-        0.43653,
-        0.43653,
-        0.43653
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        90
-      ],
-      "translation": [
-        0,
-        3,
-        0
-      ],
-      "scale": [
-        0.4,
-        0.4,
-        0.4
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        0,
-        -40
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        0.3846153846153846,
-        0.3846153846153846,
-        0.3846153846153846
-      ]
+    "automatic_culling": false,
+    "shade_quads": true,
+    "flip_v": true,
+    "emissive_ambient": false,
+    "gui_light": "side",
+    "display": {
+      "thirdperson_righthand": {
+        "rotation": [
+          55,
+          180,
+          0
+        ],
+        "translation": [
+          0,
+          0.80300701,
+          1.14681286
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          55,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          0.80300701,
+          1.14681286
+        ],
+        "scale": [
+          0.7,
+          0.7,
+          0.7
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          115,
+          8
+        ],
+        "translation": [
+          1.07646222,
+          0.28734849,
+          -1.83602624
+        ],
+        "scale": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          -295,
+          -8
+        ],
+        "translation": [
+          1.07646222,
+          0.28734849,
+          -2.16397376
+        ],
+        "scale": [
+          0.65,
+          0.65,
+          0.65
+        ]
+      },
+      "gui": {
+        "rotation": [
+          12,
+          -20,
+          -35
+        ],
+        "translation": [
+          -0.47287,
+          -0.79597,
+          0
+        ],
+        "scale": [
+          0.43653,
+          0.43653,
+          0.43653
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "translation": [
+          0,
+          3,
+          0
+        ],
+        "scale": [
+          0.4,
+          0.4,
+          0.4
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          0,
+          -40
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          0.3846153846153846,
+          0.3846153846153846,
+          0.3846153846153846
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/winter_final/ice_halberd"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/winter_final/ice_halberd"
   }
 }

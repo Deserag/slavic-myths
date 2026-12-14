@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/morozko_staff"
+    "layer0": "slavicmyths:item/winter_final/morozko_staff"
   }
 }
