@@ -152,11 +152,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/myth_redesign/three_breath_crossbow"
+        "layer0": "slavicmyths:item/myth_redesign/three_breath_crossbow_arrow"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/myth_redesign/three_breath_crossbow"
+    "particle": "slavicmyths:item/myth_redesign/three_breath_crossbow_arrow"
   }
 }

@@ -14,7 +14,6 @@
     "flip_v": false,
     "emissive_ambient": false,
     "gui_light": "front",
-    "parent": "minecraft:item/bow",
     "display": {
       "thirdperson_righthand": {
         "rotation": [
@@ -114,11 +113,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/myth_redesign/finist_bow"
+        "layer0": "slavicmyths:item/myth_redesign/finist_bow_pulling_0"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/myth_redesign/finist_bow"
+    "particle": "slavicmyths:item/myth_redesign/finist_bow_pulling_0"
   }
 }

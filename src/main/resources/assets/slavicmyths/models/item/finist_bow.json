@@ -14,7 +14,6 @@
     "flip_v": false,
     "emissive_ambient": false,
     "gui_light": "front",
-    "parent": "minecraft:item/bow",
     "display": {
       "thirdperson_righthand": {
         "rotation": [

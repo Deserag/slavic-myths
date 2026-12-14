@@ -147,11 +147,11 @@
     "gui": {
       "parent": "minecraft:item/generated",
       "textures": {
-        "layer0": "slavicmyths:item/myth_redesign/serpent_crossbow"
+        "layer0": "slavicmyths:item/myth_redesign/serpent_crossbow_arrow"
       }
     }
   },
   "textures": {
-    "particle": "slavicmyths:item/myth_redesign/serpent_crossbow"
+    "particle": "slavicmyths:item/myth_redesign/serpent_crossbow_arrow"
   }
 }
