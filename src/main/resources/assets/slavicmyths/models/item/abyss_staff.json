@@ -27,7 +27,7 @@
       },
       "thirdperson_righthand": {
         "rotation": [
-          0,
+          90,
           -90,
           8
         ],
@@ -44,7 +44,7 @@
       },
       "thirdperson_lefthand": {
         "rotation": [
-          0,
+          90,
           90,
           -8
         ],
