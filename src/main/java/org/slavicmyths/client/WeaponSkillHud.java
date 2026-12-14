@@ -227,13 +227,24 @@ public final class WeaponSkillHud {
     private static final java.util.List<String> SEA_RELIC_ICONS=java.util.List.of("sea_relic_parry","sea_relic_boarding","sea_relic_last_order","sea_relic_chain","sea_relic_chain_sweep","sea_relic_grapple","sea_relic_harpoon_throw","sea_relic_harpoon_volley","sea_relic_harpoon_vortex","sea_relic_soul_shot","sea_relic_soul_volley","sea_relic_soul_step","sea_relic_lament","sea_relic_cross_cut","sea_relic_spectral_dash","sea_relic_dead_sea_oath","sea_relic_tentacle_grab","sea_relic_tentacle_eruption","sea_relic_abyss_heart","sea_relic_mor_bolt","sea_relic_abyss_beam","sea_relic_mor_summon","sea_relic_mor_storm","sea_relic_floor_wave","sea_relic_depth_execution","sea_relic_abyss_uprising");
     private static final java.util.List<String> END_ICONS=java.util.List.of("end_kladenets_skill_1","end_kladenets_skill_2","end_kladenets_skill_3","end_watcher_lantern_skill_0","end_watcher_lantern_skill_1","end_watcher_lantern_skill_2","end_watcher_lantern_skill_3","end_dream_grimoire_skill_0","end_dream_grimoire_skill_1","end_dream_grimoire_skill_2","end_dream_grimoire_skill_3","end_primordial_bone_skill_1","end_primordial_bone_skill_2","end_primordial_bone_skill_3","end_whale_resonator_skill_0","end_whale_resonator_skill_1","end_whale_resonator_skill_2","end_whale_resonator_skill_3","end_world_eye_skill_0","end_world_eye_skill_1","end_world_eye_skill_2","end_world_eye_skill_3","end_oblivion_chain_skill_1","end_oblivion_chain_skill_2","end_oblivion_chain_skill_3","end_living_star_chalice_skill_0","end_living_star_chalice_skill_1","end_living_star_chalice_skill_2","end_living_star_chalice_skill_3","end_sphere_choir_skill_0","end_sphere_choir_skill_1","end_sphere_choir_skill_2","end_sphere_choir_skill_3","end_rift_rings_skill_0","end_rift_rings_skill_1","end_rift_rings_skill_2","end_rift_rings_skill_3","end_void_gauntlet_skill_1","end_void_gauntlet_skill_2","end_void_gauntlet_skill_3","end_heaven_wing_skill_1","end_heaven_wing_skill_2","end_heaven_wing_skill_3");
     private static final java.util.List<String> ACADEMY_ICONS=java.util.List.of("alchemy_acid","alchemy_cloud","alchemy_flask","alchemy_mix","archive_books","archive_cage","archive_pages","archive_quill","armor_creator_breath","armor_creator_orb","armor_creator_summon","armor_creator_swarm","armor_devourer_claws","armor_devourer_infection","armor_devourer_maw","armor_devourer_tentacles","armor_switch","dream_lullaby","dream_mirror","dream_moon_bolt","dream_nightmare","mentor_counter","mentor_fist","mentor_rage","mentor_shock","reality_elements","reality_rift","reality_rune_bolt","reality_rune_ring","ring_axe_axe","ring_axe_axe_break","ring_axe_axe_spin","ring_axe_axe_throw","ring_dagger_backstab","ring_dagger_dagger_combo","ring_dagger_dagger_throw","ring_dagger_daggers","ring_hammer_hammer","ring_hammer_hammer_crush","ring_hammer_hammer_lift","ring_hammer_hammer_wave","ring_spear_spear","ring_spear_spear_rush","ring_spear_spear_throw","ring_spear_spear_thrust","ring_staff_staff","ring_staff_staff_beam","ring_staff_staff_rift","ring_staff_staff_trap","ring_sword_parry","ring_sword_sword","ring_sword_sword_sweep","ring_sword_sword_wave");
+    private static final Map<String,String> BADLANDS_SHARED_ICONS = Map.of(
+        "badlands_sword_0", "winter_sword_wave",
+        "badlands_axe_0", "winter_axe_crush",
+        "badlands_spear_0", "storm_harpoon_throw",
+        "badlands_berdysh_0", "winter_halberd_sweep",
+        "badlands_mace_0", "winter_mace_slam",
+        "badlands_scythe_0", "winter_scythe_harvest",
+        "badlands_bow_0", "winter_bow_draw",
+        "badlands_crossbow_0", "winter_crossbow_load"
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
+        kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
         if(kind.startsWith("academy/")){int index=ACADEMY_ICONS.indexOf(kind.substring(8));if(index>=0){g.blit(skillTexture("academy_atlas"),x,y,16,16,(float)(index%8*32),(float)(index/8*32),32,32,256,224);return;}}
         int end=END_ICONS.indexOf(kind);
         if(end>=0){g.blit(skillTexture("end_relic_atlas"),x,y,(float)(end%8*16),(float)(end/8*16),16,16,128,128);return;}
         int sea=SEA_RELIC_ICONS.indexOf(kind);
         if(sea>=0){g.blit(skillTexture("sea_relic_atlas"),x,y,16,16,(float)(sea%8*32),(float)(sea/8*32),32,32,256,128);return;}
-        if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,0.0F,0.0F,16,16,16,16);return;}
+        if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         int desert=DESERT_ICONS.indexOf(kind);
         if(desert>=0){g.blit(skillTexture("desert_atlas"),x,y,(float)(desert%8*16),(float)(desert/8*16),16,16,128,64);return;}
         int winter=WINTER_ICONS.indexOf(kind);

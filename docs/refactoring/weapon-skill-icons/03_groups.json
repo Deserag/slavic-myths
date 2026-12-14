@@ -4,13 +4,16 @@
     {
       "id": "01_badlands",
       "title": "Каменистые пустоши",
-      "missing": 24,
-      "base_shared_paths": 8,
+      "missing": 0,
+      "base_shared_paths": 0,
       "borrowed_weapon_rows": 0,
       "redraw": 0,
       "refine": 0,
       "route_checks": 0,
-      "status": "REFERENCE_PENDING_APPROVAL"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "implemented": 24,
+      "shared_paths_resolved": 8,
+      "runtime_verified": false
     },
     {
       "id": "02_steppe",

@@ -39,6 +39,8 @@ def main():
     rows = json.loads((ROOT / "build/reports/refactoring/weapon-presentation.json").read_text(encoding="utf-8"))
     hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
     individual = dict(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("([^"\n]+)"\)', hud))
+    shared_match = re.search(r'BADLANDS_SHARED_ICONS\s*=\s*Map.of\((.*?)\);', hud, re.S)
+    shared = dict(re.findall(r'"([^"]+)"\s*,\s*"([^"]+)"', shared_match[1])) if shared_match else {}
     atlas = {}
     for name, file in [("WINTER_ICONS", "winter_atlas"), ("DESERT_ICONS", "desert_atlas"), ("END_ICONS", "end_relic_atlas"), ("SEA_RELIC_ICONS", "sea_relic_atlas"), ("ACADEMY_ICONS", "academy_atlas")]:
         match = re.search(name + r"\s*=\s*java.util.List.of\((.*?)\);", hud, re.S)
@@ -70,6 +72,8 @@ def main():
         for slot in row["slots"]:
             icon, label = slot.split("|", 1)
             if icon == "native_bow_draw": continue
+            route = icon
+            icon = shared.get(icon, icon)
             if icon in atlas:
                 file, index = atlas[icon]
                 im = png(PREFIX + "textures/gui/weapon_skills/" + file + ".png")
@@ -86,7 +90,7 @@ def main():
             if len(set(tile.getdata())) < 3:
                 if hashlib.sha256(tile.tobytes()).hexdigest() != MONOCHROME_ICON_HASHES.get(icon):
                     raise AssertionError("Placeholder icon: " + icon)
-            checked_icons.add(icon)
+            checked_icons.add(route)
     # Reviewed artwork is checked in as PNG and must remain distinct and legible.
     from weapon_skill_art import NAMES
     hashes=set()
