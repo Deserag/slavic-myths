@@ -18,11 +18,11 @@ import org.joml.Vector3f;
 import org.slavicmyths.entity.boss.end.academy.*;
 /** Articulated Mentor rig with weapons attached to the corresponding hands. */
 public final class MentorRenderer extends EntityRenderer<Mentor>{
-    private static final ResourceLocation RIG=id("academy/mentor_rig.json"),ATLAS=id("textures/entity/academy/magister_materials.png");
+    private static final ResourceLocation RIG=id("academy/mentor_rig.json"),ATLAS=id("textures/entity/academy/magister_materials.png"),WHITE=id("textures/entity/academy/magister_white.png");
     private static final int[][] CORNERS={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}};
     private static final int[][] FACES={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}};
     private static final int[][] NORMALS={{0,0,-1},{0,0,1},{-1,0,0},{1,0,0},{0,-1,0},{0,1,0}};
-    private record Vertex(float x,float y,float z,float nx,float ny,float nz,float r,float g,float b,float u,float v,int min,int max,boolean glow){}
+    private record Vertex(float x,float y,float z,float nx,float ny,float nz,float r,float g,float b,float u,float v,int min,int max,boolean glow,boolean solid){}
     private record Node(String name,int parent,Vector3f pivot,List<Vertex> vertices){}
     private final List<Node> nodes=new ArrayList<>();private final Matrix4f[] matrices;
     private JsonObject animation;private final Map<String,Integer> ids=new LinkedHashMap<>();
@@ -45,7 +45,19 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
             var out=nodes.get(ids.get(b.get("group").getAsString())).vertices();
             for(int f=0;f<6;f++){int[] n=NORMALS[f];var normal=m.transformDirection(new Vector3f(n[0],n[1],n[2]));float shade=f==4?.75F:f==5?1F:.92F;for(int ix=0;ix<4;ix++){int k=FACES[f][ix];
                 int[] q=CORNERS[k];var p=m.transformPosition(new Vector3f(c.x+q[0]*s.x/2,c.y+q[1]*s.y/2,c.z+q[2]*s.z/2));
-                out.add(new Vertex(p.x,p.y,p.z,normal.x,normal.y,normal.z,red*shade,green*shade,blue*shade,(tile%2*16+.5F+(ix==1||ix==2?15:0))/32F,(tile/2*16+.5F+(ix>=2?15:0))/32F,b.get("min").getAsInt(),b.get("max").getAsInt(),glow));}}
+                out.add(new Vertex(p.x,p.y,p.z,normal.x,normal.y,normal.z,red*shade,green*shade,blue*shade,(tile%2*16+.5F+(ix==1||ix==2?15:0))/32F,(tile/2*16+.5F+(ix>=2?15:0))/32F,b.get("min").getAsInt(),b.get("max").getAsInt(),glow,false));}}
+        }
+        // Watertight hollow gauntlets and weapons exported from the accepted V4 preview.
+        // Each face is authored once, with a fixed material and a white, unpatterned atlas.
+        for(var raw:rig.getAsJsonArray("gripFaces")){
+            var f=raw.getAsJsonObject();var points=f.getAsJsonArray("vertices");
+            var rgb=vec(f.getAsJsonArray("color"));boolean glow=f.get("glow").getAsBoolean();
+            var a=new Vector3f(points.get(0).getAsFloat(),points.get(1).getAsFloat(),points.get(2).getAsFloat());
+            var b=new Vector3f(points.get(3).getAsFloat(),points.get(4).getAsFloat(),points.get(5).getAsFloat());
+            var c=new Vector3f(points.get(6).getAsFloat(),points.get(7).getAsFloat(),points.get(8).getAsFloat());
+            var n=new Vector3f(b).sub(a).cross(new Vector3f(c).sub(a)).normalize();
+            var out=nodes.get(ids.get(f.get("group").getAsString())).vertices();
+            for(int k=0;k<12;k+=3)out.add(new Vertex(points.get(k).getAsFloat(),points.get(k+1).getAsFloat(),points.get(k+2).getAsFloat(),n.x,n.y,n.z,rgb.x,rgb.y,rgb.z,.5F,.5F,1,4,glow,true));
         }
         try(var in=Minecraft.getInstance().getResourceManager().open(id("academy/mentor_animations.json"));var reader=new InputStreamReader(in,StandardCharsets.UTF_8)){animation=JsonParser.parseReader(reader).getAsJsonObject();}catch(Exception ex){throw new IllegalStateException("Cannot read Mentor animations",ex);}
         matrices=new Matrix4f[nodes.size()];for(int i=0;i<matrices.length;i++)matrices[i]=new Matrix4f();
@@ -91,15 +103,33 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
                 rot.y+=lookYaw*weight;
                 rot.x+=Mth.clamp(Mth.lerp(partial,e.xRotO,e.getXRot()),-24F,24F)*weight;
             }
-            // The closed gauntlet and the shaft turn together, rather than twisting a spear inside the palm.
+            // Retarget the six arm joints to the approved carry pose. The original combat
+            // keyframes remain authoritative away from the neutral entry/recovery windows.
             if(node.equals("handL"))rot.x+=27F;
+            float carry=(name.equals("idle")||name.equals("walk"))?1F:1F-smooth(Math.min(q,name.equals("death")?1F:1F-q)/.10F);
+            float stride=name.equals("walk")?Mth.sin(walk*.6F)*Math.min(1F,speed*2F):0F;
+            Vector3f rest=switch(node){
+                case "upperR"->new Vector3f(-18-12*stride,0,-10);
+                case "foreR"->new Vector3f(-12,0,0);
+                case "handR"->new Vector3f(65,0,55);
+                case "upperL"->new Vector3f(-15+12*stride,0,12);
+                case "foreL"->new Vector3f(-9,0,0);
+                case "handL"->new Vector3f(45,0,-35);
+                default->null;
+            };
+            var joint=new org.joml.Quaternionf().rotationZ(rad(rot.z)).rotateY(rad(rot.y)).rotateX(rad(rot.x));
+            if(node.equals("handR"))joint.rotateZ(Mth.PI); // V4 mace head is on +Y, not -Y.
+            if(rest!=null)joint.slerp(new org.joml.Quaternionf().rotationZ(rad(rest.z)).rotateY(rad(rest.y)).rotateX(rad(rest.x)),carry);
             if(name.equals("whirl")&&node.equals("root")){float w=Mth.clamp((q-.14F)/.71F,0,1);rot.y=w*720;tr.z=Mth.sin(w*Mth.PI)*6;}
             if(node.startsWith("cape")){int k=node.charAt(4)-'0',z=node.length()>5?node.charAt(6)-'0':0;rot.set(Mth.sin(age*4-k*.38F-z*.9F)*(3+z*1.6F)+intensity*(z==0?-8:-4)+fall*10,Mth.sin(age*2+k)*1.5F,Mth.sin(age*3+k*.7F-z*.5F)*2.5F+(k-3)*(z==0?5:1.2F));}
             if(node.startsWith("chain")){int k=node.charAt(5)-'0';rot.set(Mth.sin(age*5-k*.6F)*(4+intensity*6),0,Mth.sin(age*3-k*.5F)*(4+intensity*3));}
             if(node.startsWith("tendril")){int k=node.charAt(7)-'0',z=node.charAt(9)-'0';float active=e.livingBlight()||name.equals("living")||name.equals("absolute")||name.equals("breath")||name.equals("morgrab")?1:0;int sign=k%2==0?-1:1;
                 rot.set(Mth.sin(age*(3+active*2)+k*.8F-z*.7F)*(5+active*13),Mth.sin(age*2+k-z*.5F)*7+active*sign*(z==0?-18:10),Mth.sin(age*3+k*.5F-z*.6F)*(5+active*8)+fall*14);}
             var m=matrices[i];if(n.parent<0)m.identity();else m.set(matrices[n.parent]);
-            m.translate(n.pivot.x+tr.x,n.pivot.y+tr.y,n.pivot.z+tr.z).rotateZ(rad(rot.z)).rotateY(rad(rot.y)).rotateX(rad(rot.x)).translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
+            // Cloth, head tracking and tendrils are evaluated below the arm retargeting block.
+            m.translate(n.pivot.x+tr.x,n.pivot.y+tr.y,n.pivot.z+tr.z);
+            if(rest!=null)m.rotate(joint);else m.rotateZ(rad(rot.z)).rotateY(rad(rot.y)).rotateX(rad(rot.x));
+            m.translate(-n.pivot.x,-n.pivot.y,-n.pivot.z);
         }
         if(name.equals("throw")&&q>.43F&&q<.89F){
             float f=Mth.sin(Mth.PI*(q-.43F)/.46F);var m=matrices[ids.get("spear")];m.m31(m.m31()+14*f);m.m32(m.m32()+68*f);
@@ -111,8 +141,18 @@ public final class MentorRenderer extends EntityRenderer<Mentor>{
     }
     @Override public void render(Mentor e,float yaw,float partial,PoseStack pose,MultiBufferSource buffers,int light){
         if(!e.isInvisible()){animate(e,partial);pose.pushPose();pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial,e.yBodyRotO,e.yBodyRot)));pose.scale(1/16F,1/16F,1/16F);
-            float alpha=1-smooth((e.deathTime+partial-60)/16F);var out=buffers.getBuffer(alpha<.999F?RenderType.entityTranslucent(ATLAS):RenderType.entityCutoutNoCull(ATLAS));var p=new Vector3f();var n=new Vector3f();
-            for(int i=0;i<nodes.size();i++)for(var v:nodes.get(i).vertices)if(e.form()>=v.min&&e.form()<=v.max){matrices[i].transformPosition(v.x,v.y,v.z,p);matrices[i].transformDirection(v.nx,v.ny,v.nz,n);float boost=v.glow?1F+.35F*e.charge()/100F:1F;out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*boost),Math.min(1,v.g*boost),Math.min(1,v.b*boost),alpha).setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light).setNormal(pose.last(),n.x,n.y,n.z);}
+            float alpha=1-smooth((e.deathTime+partial-60)/16F);var p=new Vector3f();var n=new Vector3f();
+            // Submit each material in a contiguous pass: switching render buffers for every vertex
+            // can flush the shared buffer and disturb both transparency and depth ordering.
+            for(boolean solid:new boolean[]{false,true}){
+                var tex=solid?WHITE:ATLAS;
+                var out=buffers.getBuffer(alpha<.999F?RenderType.entityTranslucent(tex):RenderType.entityCutoutNoCull(tex));
+                for(int i=0;i<nodes.size();i++)for(var v:nodes.get(i).vertices)if(v.solid==solid&&e.form()>=v.min&&e.form()<=v.max){
+                    matrices[i].transformPosition(v.x,v.y,v.z,p);matrices[i].transformDirection(v.nx,v.ny,v.nz,n);
+                    float boost=v.glow&&!solid?1F+.35F*e.charge()/100F:1F;
+                    out.addVertex(pose.last().pose(),p.x,p.y,p.z).setColor(Math.min(1,v.r*boost),Math.min(1,v.g*boost),Math.min(1,v.b*boost),alpha).setUv(v.u,v.v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(v.glow?15728880:light).setNormal(pose.last(),n.x,n.y,n.z);
+                }
+            }
             pose.popPose();}
         super.render(e,yaw,partial,pose,buffers,light);
     }
