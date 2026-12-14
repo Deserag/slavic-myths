@@ -1,8 +1,12 @@
 package org.slavicmyths.content.armor.end;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -10,6 +14,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.tags.DamageTypeTags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -24,6 +30,8 @@ import static org.slavicmyths.content.armor.end.EndArmorState.*;
 public final class EndArmorEffects {
     private static final String SHIELD_HIT="ShieldHit",BURST_HIT="BurstHit",REFLECT="Reflect",RESONANCE="Resonance",MAGIC_HITS="MagicHits",LAST_MAGIC_HIT="LastMagicHit";
     private static final ThreadLocal<Boolean> SECONDARY=ThreadLocal.withInitial(()->false);
+    private record Reflection(ServerLevel level,UUID target,Vec3 pos,float damage,long until){}
+    private static final Map<ServerPlayer,Reflection> REFLECTIONS=new WeakHashMap<>();
     private static boolean wears(LivingEntity p,EndArmorDefinition d,EquipmentSlot s){return EndArmor.worn(p,d,s);}
     private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator();}
     public static boolean magic(DamageSource s){return s.is(DamageTypes.MAGIC)||s.is(DamageTypes.INDIRECT_MAGIC)||s.is(DamageTypes.DRAGON_BREATH);}
@@ -35,6 +43,21 @@ public final class EndArmorEffects {
     }
     private static void trail(ServerPlayer p,Vec3 a,Vec3 b){
         for(int i=0;i<=16;i++){Vec3 v=a.lerp(b,i/16D);p.serverLevel().sendParticles(ParticleTypes.REVERSE_PORTAL,v.x,v.y,v.z,2,.08,.08,.08,0);}
+    }
+    private static void launchReflection(ServerPlayer p,LivingEntity t,float damage){
+        if(p.distanceToSqr(t)>1600)return;
+        REFLECTIONS.put(p,new Reflection(p.serverLevel(),t.getUUID(),p.getEyePosition(),damage,now(p)+60));
+    }
+    private static void reflectionTick(ServerPlayer p){
+        var shot=REFLECTIONS.get(p);if(shot==null)return;
+        if(!eligible(p)||shot.level()!=p.serverLevel()||now(p)>shot.until()||!(shot.level().getEntity(shot.target()) instanceof LivingEntity t)||!t.isAlive()||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.AREA)){REFLECTIONS.remove(p);return;}
+        Vec3 dest=t.getBoundingBox().getCenter(),d=dest.subtract(shot.pos()),next=shot.pos().add(d.normalize().scale(Math.min(1.05,d.length())));
+        if(!shot.level().hasChunkAt(BlockPos.containing(next))||shot.level().clip(new ClipContext(shot.pos(),next,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType()!=HitResult.Type.MISS){REFLECTIONS.remove(p);return;}
+        shot.level().sendParticles(ParticleTypes.SOUL_FIRE_FLAME,next.x,next.y,next.z,3,.04,.04,.04,.01);
+        shot.level().sendParticles(ParticleTypes.ENCHANT,next.x,next.y,next.z,5,.12,.12,.12,.07);
+        if(d.lengthSqr()<=1.05*1.05){
+            REFLECTIONS.remove(p);SECONDARY.set(true);try{t.hurt(p.damageSources().indirectMagic(p,p),shot.damage());}finally{SECONDARY.remove();}
+        }else REFLECTIONS.put(p,new Reflection(shot.level(),shot.target(),next,shot.damage(),shot.until()));
     }
     public static boolean canStep(LivingEntity p){return EndArmor.full(p,LORD)&&p.getMainHandItem().isEmpty();}
     public static boolean step(ServerPlayer p){
@@ -58,7 +81,8 @@ public final class EndArmorEffects {
         d.putLong(RESCUE,n+VOID_RESCUE_TICKS);sphere(p,false);sync(p);return true;
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
-        if(!(e.getEntity() instanceof ServerPlayer p)||!eligible(p))return;
+        if(!(e.getEntity() instanceof ServerPlayer p))return;
+        reflectionTick(p);if(!eligible(p))return;
         if(wears(p,WANDERER,EquipmentSlot.HEAD)&&p.tickCount%40==0){
             var v=p.getEffect(MobEffects.NIGHT_VISION);
             if(v==null||v.getDuration()<240)p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION,320,0,false,false,false));
@@ -95,8 +119,7 @@ public final class EndArmorEffects {
                 if(d.getLong(REFLECT)<=n){
                     float reflected=amount*.25F;amount-=reflected;d.putLong(REFLECT,n+REFLECT_TICKS);
                     if(s.getEntity() instanceof LivingEntity attacker&&target(p,attacker)){
-                        trail(p,p.getEyePosition(),attacker.getBoundingBox().getCenter());
-                        SECONDARY.set(true);try{attacker.hurt(p.damageSources().indirectMagic(p,p),reflected);}finally{SECONDARY.remove();}
+                        launchReflection(p,attacker,reflected);
                     }else sphere(p,false);
                 }
             }
