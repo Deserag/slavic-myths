@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/ashen_greatsword"
+    "layer0": "slavicmyths:item/redesigned_nether/ashen_greatsword"
   }
 }

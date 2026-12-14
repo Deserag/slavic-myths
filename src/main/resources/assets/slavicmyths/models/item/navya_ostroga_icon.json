@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/navya_ostroga"
+    "layer0": "slavicmyths:item/redesigned_nether/navya_ostroga"
   }
 }

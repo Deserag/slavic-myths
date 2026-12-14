@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/volcanic_heart_flail"
+    "layer0": "slavicmyths:item/redesigned_nether/volcanic_heart_flail"
   }
 }

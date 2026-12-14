@@ -57,13 +57,16 @@ public final class ThirdPersonWeaponMotion {
     }
     private static ResourceLocation id(String name){return ResourceLocation.fromNamespaceAndPath("slavicmyths",name);}
     @SubscribeEvent public static void additional(ModelEvent.RegisterAdditional event) {
-        for(String n:org.slavicmyths.content.weapons.nether.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail"))event.register(ModelResourceLocation.standalone(id("item/"+n+"_icon")));
+        for(String n:REDESIGNED_ICONS)event.register(ModelResourceLocation.standalone(id("item/"+n+"_icon")));
     }
+    private static final java.util.List<String> REDESIGNED_ICONS=java.util.List.of("lomeya_hammer","lomeya_hammer_offhand","gneteya_great_hammer","neveya_scythe","navya_ostroga","ashen_greatsword","shadow_throwing_knife","mytar_sickle","mytar_shackled_sickle","infernal_bow","empowered_infernal_bow");
     private static final Map<String,BakedModel> ICONS=new HashMap<>();
     @SubscribeEvent public static void bake(ModelEvent.ModifyBakingResult event) {
         ICONS.clear();
-        for(String n:org.slavicmyths.content.weapons.nether.NetherWeaponRules.IDS)if(!n.equals("volcanic_heart_flail")){BakedModel icon=event.getModels().get(ModelResourceLocation.standalone(id("item/"+n+"_icon")));if(icon!=null)ICONS.put(n,icon);}
-        for(var entry:IDS.entrySet()){
+        for(String n:REDESIGNED_ICONS){BakedModel icon=event.getModels().get(ModelResourceLocation.standalone(id("item/"+n+"_icon")));if(icon!=null)ICONS.put(n,icon);}
+        var models=new HashMap<>(IDS);
+        for(String n:REDESIGNED_ICONS)models.putIfAbsent(n,null);
+        for(var entry:models.entrySet()){
             var item=BuiltInRegistries.ITEM.getOptional(id(entry.getKey()));
             if(item.isEmpty())continue;
             var key=ModelResourceLocation.inventory(id(entry.getKey()));
@@ -88,12 +91,12 @@ public final class ThirdPersonWeaponMotion {
         }
         @Override public java.util.List<BakedModel> getRenderPasses(ItemStack stack,boolean fabulous){return java.util.List.of(this);}
         @Override public BakedModel applyTransform(ItemDisplayContext context,PoseStack pose,boolean left) {
-            if(context==ItemDisplayContext.GUI&&stack!=null&&org.slavicmyths.content.weapons.nether.NetherWeapons.owns(stack)){
+            if(context==ItemDisplayContext.GUI&&stack!=null){
                 BakedModel icon=ICONS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath());if(icon!=null)return icon.applyTransform(context,pose,left);
             }
             BakedModel selected=originalModel.applyTransform(context,pose,left);
             if(context!=ItemDisplayContext.THIRD_PERSON_LEFT_HAND&&context!=ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)return selected;
-            if(owner==null||stack==null||owner.isRemoved()||owner.level()==null)return selected;
+            if(shape==null||owner==null||stack==null||owner.isRemoved()||owner.level()==null)return selected;
             InteractionHand hand=(owner.getMainArm()==HumanoidArm.LEFT)==left?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
             if(!ItemStack.isSameItemSameComponents(owner.getItemInHand(hand),stack))return selected;
             // These player archetypes now move the actual hand and attached item together.

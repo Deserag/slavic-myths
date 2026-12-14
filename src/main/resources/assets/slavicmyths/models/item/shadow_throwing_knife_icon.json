@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/shadow_throwing_knife"
+    "layer0": "slavicmyths:item/redesigned_nether/shadow_throwing_knife"
   }
 }

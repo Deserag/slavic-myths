@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/empowered_infernal_bow"
+    "layer0": "slavicmyths:item/redesigned_nether/empowered_infernal_bow"
   }
 }
