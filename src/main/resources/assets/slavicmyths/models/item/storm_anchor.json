@@ -1,128 +1,143 @@
 {
-  "parent": "builtin/entity",
+  "loader": "neoforge:separate_transforms",
   "gui_light": "front",
-  "textures": {
-    "particle": "minecraft:block/prismarine"
-  },
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        35,
-        -35
-      ],
-      "translation": [
-        -2.26,
-        -2.398,
-        0.228
-      ],
-      "scale": [
-        0.731,
-        0.731,
-        0.731
-      ]
+  "base": {
+    "parent": "builtin/entity",
+    "gui_light": "front",
+    "textures": {
+      "particle": "minecraft:block/prismarine"
     },
-    "thirdperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        18
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "thirdperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        -18
-      ],
-      "translation": [
-        0,
-        0,
-        0
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        0,
-        -90,
-        -20
-      ],
-      "translation": [
-        1,
-        2,
-        1
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        0,
-        90,
-        20
-      ],
-      "translation": [
-        1,
-        2,
-        1
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        0.05699999999999994,
-        0
-      ],
-      "scale": [
-        0.777,
-        0.777,
-        0.777
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        180,
-        0
-      ],
-      "translation": [
-        0,
-        -1.943,
-        0
-      ],
-      "scale": [
-        0.777,
-        0.777,
-        0.777
-      ]
+    "display": {
+      "gui": {
+        "rotation": [
+          20,
+          35,
+          -35
+        ],
+        "translation": [
+          -2.26,
+          -2.398,
+          0.228
+        ],
+        "scale": [
+          0.731,
+          0.731,
+          0.731
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          18
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -18
+        ],
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          -90,
+          -20
+        ],
+        "translation": [
+          1,
+          2,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          20
+        ],
+        "translation": [
+          1,
+          2,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "ground": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          0,
+          0.05699999999999994,
+          0
+        ],
+        "scale": [
+          0.777,
+          0.777,
+          0.777
+        ]
+      },
+      "fixed": {
+        "rotation": [
+          0,
+          180,
+          0
+        ],
+        "translation": [
+          0,
+          -1.943,
+          0
+        ],
+        "scale": [
+          0.777,
+          0.777,
+          0.777
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/marine_redesign/storm_anchor"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/marine_redesign/storm_anchor"
   }
 }

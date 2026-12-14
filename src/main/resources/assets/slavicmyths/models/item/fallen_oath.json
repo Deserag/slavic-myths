@@ -1,22 +1,37 @@
 {
-  "parent": "slavicmyths:item/fallen_oath_held",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        35,
-        -35
-      ],
-      "translation": [
-        -3.532,
-        -3.919,
-        0.655
-      ],
-      "scale": [
-        0.726,
-        0.726,
-        0.726
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/fallen_oath_held",
+    "display": {
+      "gui": {
+        "rotation": [
+          20,
+          35,
+          -35
+        ],
+        "translation": [
+          -3.532,
+          -3.919,
+          0.655
+        ],
+        "scale": [
+          0.726,
+          0.726,
+          0.726
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/marine_redesign/fallen_oath"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/marine_redesign/fallen_oath"
   }
 }

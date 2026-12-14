@@ -1,22 +1,37 @@
 {
-  "parent": "slavicmyths:item/lost_soul_lantern_held",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        35,
-        -35
-      ],
-      "translation": [
-        2.781,
-        3.782,
-        -0.286
-      ],
-      "scale": [
-        0.858,
-        0.858,
-        0.858
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/lost_soul_lantern_held",
+    "display": {
+      "gui": {
+        "rotation": [
+          20,
+          35,
+          -35
+        ],
+        "translation": [
+          2.781,
+          3.782,
+          -0.286
+        ],
+        "scale": [
+          0.858,
+          0.858,
+          0.858
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/marine_redesign/lost_soul_lantern"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/marine_redesign/lost_soul_lantern"
   }
 }

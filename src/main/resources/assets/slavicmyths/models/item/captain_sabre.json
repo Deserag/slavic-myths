@@ -1,22 +1,37 @@
 {
-  "parent": "slavicmyths:item/captain_sabre_held",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        35,
-        -35
-      ],
-      "translation": [
-        -3.533,
-        -3.923,
-        0.589
-      ],
-      "scale": [
-        0.727,
-        0.727,
-        0.727
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/captain_sabre_held",
+    "display": {
+      "gui": {
+        "rotation": [
+          20,
+          35,
+          -35
+        ],
+        "translation": [
+          -3.533,
+          -3.923,
+          0.589
+        ],
+        "scale": [
+          0.727,
+          0.727,
+          0.727
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/marine_redesign/captain_sabre"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/marine_redesign/captain_sabre"
   }
 }

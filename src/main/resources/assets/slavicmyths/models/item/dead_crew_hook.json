@@ -1,22 +1,37 @@
 {
-  "parent": "slavicmyths:item/dead_crew_hook_held",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        35,
-        -35
-      ],
-      "translation": [
-        -1.949,
-        -3.13,
-        0.213
-      ],
-      "scale": [
-        0.773,
-        0.773,
-        0.773
-      ]
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/dead_crew_hook_held",
+    "display": {
+      "gui": {
+        "rotation": [
+          20,
+          35,
+          -35
+        ],
+        "translation": [
+          -1.949,
+          -3.13,
+          0.213
+        ],
+        "scale": [
+          0.773,
+          0.773,
+          0.773
+        ]
+      }
     }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/marine_redesign/dead_crew_hook"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/marine_redesign/dead_crew_hook"
   }
 }
