@@ -206,6 +206,52 @@ function makePng(hex){
  let z=[0x78,0x01];for(let i=0;i<raw.length;i+=60000){let d=raw.slice(i,i+60000),n=d.length;z.push(i+n===raw.length?1:0,n&255,n>>8,(~n)&255,((~n)>>8)&255,...d);}z.push(...u32((bb<<16)|aa));
  return b64([137,80,78,71,13,10,26,10,...chunk("IHDR",[...u32(w),...u32(h),8,3,0,0,0]),...chunk("PLTE",palette.flat()),...chunk("IDAT",z),...chunk("IEND",[])]);
 }
+function refineRig(name,rig){
+ const mor=name==="creator"||name==="devourer",wander=name==="end_wanderer",lord=name==="end_lord";
+ const round=x=>Math.round(x*1000)/1000;
+ for(const p of rig.parts){
+  const n=p.name;
+  if((mor||lord)&&p.animation==="wing"){
+   const f=mor?1.38:1.24,s=Math.sign(p.pivot[0]);p.offset[0]*=f;p.size[0]*=f;p.pivot[0]+=s*.55;p.pivot[1]-=mor?1.1:.65;
+   p.rotation[2]-=s*.08;
+  }
+  if(mor&&n.startsWith("horn_segment_")){
+   const y=p.offset[1],s=p.offset[0]<0?-1:1,inner=s<0?-p.offset[0]-p.size[0]:p.offset[0],w=p.size[0]*(y>-12?1.30:1.15);
+   p.offset[0]=s<0?-inner-w:inner;p.size[0]=w;p.size[2]+=.35;
+   if(y<-11)p.mat=8;
+  }
+  if(mor&&n.startsWith("rib_")&&!n.startsWith("rib_highlight_")){p.size[1]*=1.30;p.offset[1]=-p.size[1]/2;p.size[2]+=.08;}
+  if(mor&&n.startsWith("rib_highlight_")){p.size[1]*=1.25;p.offset[1]=-p.size[1]/2;}
+  if(mor&&n.startsWith("shoulder_blade_")){p.offset[2]-=.45;p.size[2]+=.6;p.size[1]*=1.25;}
+  if(mor&&n.startsWith("shoulder_bone_edge_")){p.offset[2]-=.50;p.size[2]+=.65;p.size[0]+=.15;p.size[1]*=1.15;}
+  if(wander&&n.startsWith("hood_outer_")){const s=p.offset[0]<0?-1:1;let inner=s<0?-p.offset[0]-p.size[0]:p.offset[0];p.size[0]+=.28;p.offset[0]=s<0?-inner-p.size[0]:inner;p.mat=2;}
+  if(wander&&n.startsWith("hood_inner_fold_"))p.mat=1;
+  if(wander&&n.startsWith("upper_pectoral_")&&!n.startsWith("upper_pectoral_shine_")){p.size[1]*=1.28;p.offset[1]=-p.size[1]/2;}
+  if(wander&&(n.startsWith("mid_pectoral_")&&!n.startsWith("mid_pectoral_trim_")||n.startsWith("lower_pectoral_"))){p.size[1]*=1.17;p.offset[1]=-p.size[1]/2;}
+  if(mor&&n.startsWith("toe_claw_")&&!n.startsWith("toe_claw_tip_")){p.size[0]+=.14;p.size[1]+=.15;}
+  for(const key of ["offset","size","pivot","rotation"])p[key]=p[key].map(round);
+ }
+ function add(slot,bone,label,mat,offset,size,pivot,rotation){
+  rig.parts.push({slot,bone,name:"refined_"+label,mat,offset,size,pivot,rotation,animation:""});
+ }
+ if(mor){
+  for(const s of [-1,1]){
+   const bone=s<0?"right_arm":"left_arm",cx=s;
+   add("chest",bone,"bone_pauldron_"+s,2,[-1.95,-.50,-.45],[3.9,1.0,.90],[cx+s*.1,-1.65,-3.18],[0,0,s*.60]);
+   add("chest",bone,"bone_pauldron_light_"+s,3,[-1.72,-.18,-.16],[3.44,.36,.32],[cx+s*.10,-1.83,-3.74],[0,0,s*.60]);
+   add("chest",bone,"purple_pauldron_"+s,8,[-1.35,-.32,-.24],[2.7,.64,.48],[cx+s*.2,-.54,-3.24],[0,0,s*.60]);
+  }
+ }
+ if(wander){
+  for(const s of [-1,1]){
+   const x=s*2.85;
+   add("head","head","hood_diagonal_"+s,3,[-1.5,-.4,-.4],[3,.8,.8],[x,-7.72,-5.27],[0,0,s*.72]);
+   add("chest","body","silver_collar_"+s,3,[-1.8,-.4,-.35],[3.6,.8,.7],[s*2.2,.55,-3.43],[0,0,s*-.34]);
+  }
+  add("chest","body","lower_silver_guard",2,[-.8,8.75,-3.83],[1.6,1.52,.46],[0,0,0],[0,0,0]);
+ }
+ return rig;
+}
 const colors={
   "end_wanderer": [
     "#21182c",
@@ -301,7 +347,7 @@ const colors={
 for(const name of Object.keys(colors)){
  const mor=name==='creator'||name==='devourer';
  const rig=mor?root+'academy/armor_'+name+'_rig.json':root+'armor/end_drop/'+name+'_rig.json';
- fs.writeFileSync(rig,JSON.stringify(build(name,name==='devourer'?oldDev:null),null,2)+'\n');
+ fs.writeFileSync(rig,JSON.stringify(refineRig(name,build(name,name==='devourer'?oldDev:null)),null,2)+'\n');
  const texture=Buffer.from(makePng(colors[name]),'base64');
  const paths=mor?[root+'textures/armor/academy/'+name+'_layer_1.png',root+'textures/armor/academy/'+name+'_layer_2.png']:[root+'textures/armor/end_drop/'+name+'.png'];
  for(const path of paths)fs.writeFileSync(path,texture);
