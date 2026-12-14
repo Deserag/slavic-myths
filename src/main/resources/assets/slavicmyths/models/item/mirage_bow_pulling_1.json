@@ -9,8 +9,8 @@
     "model": "slavicmyths:models/item/desert_mesh/mirage_bow_pulling_1.obj",
     "mtl_override": "slavicmyths:models/item/desert_mesh/desert.mtl",
     "textures": {
-      "palette": "slavicmyths:item/desert_weapons/palette",
-      "particle": "slavicmyths:item/desert_weapons/palette"
+      "palette": "slavicmyths:item/desert_weapons/approved_palette",
+      "particle": "slavicmyths:item/desert_weapons/approved_palette"
     },
     "automatic_culling": false,
     "shade_quads": true,
