@@ -6,8 +6,8 @@
     "model": "slavicmyths:models/item/badlands_mesh/badlands_great_bow_pull_1.obj",
     "mtl_override": "slavicmyths:models/item/badlands_mesh/badlands.mtl",
     "textures": {
-      "palette": "slavicmyths:item/badlands/weapon_palette",
-      "particle": "slavicmyths:item/badlands/weapon_palette"
+      "palette": "slavicmyths:item/badlands_redesign/held_palette",
+      "particle": "slavicmyths:item/badlands_redesign/held_palette"
     },
     "automatic_culling": false,
     "shade_quads": true,
