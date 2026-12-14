@@ -72,17 +72,16 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
         @Override public void render(PoseStack p,MultiBufferSource buffers,int light,VoidArchitect e,float limb,float amount,float partial,float time,float yaw,float pitch){
             if(e.isInvisible())return;var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float t=(e.level().getGameTime()%100000+partial),q=e.skill()==VoidArchitectSkill.SWITCH?Mth.clamp((e.skillTick()+partial)/40F,0,1):1;
             renderSeal(p,v,light,t);
-            // Stable phase offsets: every dormant weapon follows the same vertical ellipse.
+            // Eight distinct physical weapons have permanent phase slots. The active set leaves its slots
+            // empty, not compressed; returning or switching weapons interpolate from those exact slots.
             for(int i=0;i<6;i++){
-                float angle=i*Mth.TWO_PI/6F+t*.0275F;
-                float x=Mth.cos(angle)*2.4375F,y=1.5F-(29F+Mth.sin(angle)*22F)/16F,z=1.5F;
-                float dockAngle=90F-angle*Mth.RAD_TO_DEG;
                 boolean switching=e.skill()==VoidArchitectSkill.SWITCH;
                 if(!switching&&i==e.stance())continue;
                 float mix=switching?(i==e.stance()?q:i==e.previousStance()?1-q:0):0;
                 mix=mix*mix*(3-2*mix);
-                renderDockedWeapon(p,v,e,i,false,x,y,z,dockAngle,mix,light);
-                if(i==0||i==5)renderDockedWeapon(p,v,e,i,true,x,y,z,dockAngle,mix,light);
+                int slot=i==0?0:i==5?6:i+1;
+                renderOrbitWeapon(p,v,e,i,false,slot,partial,mix,light);
+                if(i==0||i==5)renderOrbitWeapon(p,v,e,i,true,slot+1,partial,mix,light);
             }
             if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
             p.pushPose();getParentModel().body.translateAndRotate(p);p.translate(0,1.5F,0);p.scale(1F/16,-1F/16,-1F/16);
@@ -95,11 +94,13 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
             p.popPose();
         }
 
-        private void renderDockedWeapon(PoseStack pose,VertexConsumer out,VoidArchitect e,int type,boolean left,float x,float y,float z,float dockAngle,float mix,int light){
+        private void renderOrbitWeapon(PoseStack pose,VertexConsumer out,VoidArchitect e,int type,boolean left,int slot,float partial,float mix,int light){
+            double angle=((e.level().getGameTime()+partial)*.0275D+slot*Math.PI/4D)%(Math.PI*2D);
+            float x=(float)Math.cos(angle)*2.4375F,y=1.5F-(29F+(float)Math.sin(angle)*22F)/16F,z=1.5F;
+            float dockAngle=(float)Math.toDegrees(angle)-90F;
             if(flying(e,type,left))return;
             var dockRotation=new org.joml.Quaternionf().rotationZ(dockAngle*Mth.DEG_TO_RAD);
             var position=new org.joml.Vector3f(x,y,z);
-            if(type==0||type==5)position.add(dockRotation.transform(new org.joml.Vector3f((left?.14F:-.14F)*.68F,0,0)));
             if(mix>0){
                 // Derive the target from the same animated hand transform used for held weapons.
                 var handPose=new PoseStack();
