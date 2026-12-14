@@ -44,6 +44,7 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
     private static final class ArsenalLayer extends RenderLayer<VoidArchitect,PlayerModel<VoidArchitect>> {
         private static final int[][] C={{-1,-1,-1},{1,-1,-1},{1,1,-1},{-1,1,-1},{-1,-1,1},{1,-1,1},{1,1,1},{-1,1,1}},F={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}},N={{0,0,-1},{0,0,1},{-1,0,0},{1,0,0},{0,-1,0},{0,1,0}};
         private static final int BLACK=0x211329,MOR=0x48205b,GLOW=0xad39df,EDGE=0x765086,GOLD=0xaf8a51;
+        private final EndBossWingRig wings=new EndBossWingRig("architect");
         ArsenalLayer(VoidArchitectRenderer r){super(r);}
         private void box(PoseStack p,VertexConsumer v,float x,float y,float z,float w,float h,float d,int color,int light){
             for(int i=0;i<6;i++)for(int k:F[i]){int[] c=C[k],n=N[i];v.addVertex(p.last().pose(),x+c[0]*w/2,y+c[1]*h/2,z+c[2]*d/2).setColor((color>>16)&255,(color>>8)&255,color&255,255).setUv(.5F,.5F).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(p.last(),n[0],n[1],n[2]);}
@@ -71,23 +72,23 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
         @Override public void render(PoseStack p,MultiBufferSource buffers,int light,VoidArchitect e,float limb,float amount,float partial,float time,float yaw,float pitch){
             if(e.isInvisible())return;var v=buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));float t=(e.level().getGameTime()%100000+partial),q=e.skill()==VoidArchitectSkill.SWITCH?Mth.clamp((e.skillTick()+partial)/40F,0,1):1;
             renderSeal(p,v,light,t);
-            // Dock the arsenal behind the shoulders, leaving the central silhouette open.
+            // Stable phase offsets: every dormant weapon follows the same vertical ellipse.
             for(int i=0;i<6;i++){
-                int side=i<3?-1:1, slot=i%3;
-                float x=side*(.66F+slot*.38F),y=.08F+slot*.37F+.045F*Mth.sin(t*.05F+i),z=.53F+slot*.15F;
-                p.pushPose();p.translate(x,y,z);
-                box(p,v,0,0,.02F,.16F,.28F,.12F,BLACK,light);
-                box(p,v,0,-.03F,-.055F,.042F,.15F,.02F,MOR,light);
-                p.popPose();
+                float angle=i*Mth.TWO_PI/6F+t*.0275F;
+                float x=Mth.cos(angle)*2.4375F,y=1.5F-(29F+Mth.sin(angle)*22F)/16F,z=1.5F;
+                float dockAngle=90F-angle*Mth.RAD_TO_DEG;
                 boolean switching=e.skill()==VoidArchitectSkill.SWITCH;
                 if(!switching&&i==e.stance())continue;
                 float mix=switching?(i==e.stance()?q:i==e.previousStance()?1-q:0):0;
                 mix=mix*mix*(3-2*mix);
-                renderDockedWeapon(p,v,e,i,false,x,y,z,side*(24+slot*9),mix,light);
-                if(i==0||i==5)renderDockedWeapon(p,v,e,i,true,x,y,z,side*(24+slot*9),mix,light);
+                renderDockedWeapon(p,v,e,i,false,x,y,z,dockAngle,mix,light);
+                if(i==0||i==5)renderDockedWeapon(p,v,e,i,true,x,y,z,dockAngle,mix,light);
             }
             if(e.skill()!=VoidArchitectSkill.SWITCH){var m=getParentModel();p.pushPose();m.rightArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),false))weapon(p,v,e.stance(),false,light);p.popPose();if(e.stance()==0||e.stance()==5){p.pushPose();m.leftArm.translateAndRotate(p);p.translate(0,.65,-.10);p.mulPose(Axis.XP.rotationDegrees(-85));if(!flying(e,e.stance(),true))weapon(p,v,e.stance(),true,light);p.popPose();}}
-            for(int side:new int[]{-1,1})renderWing(p,v,light,side,t,e.skill()==VoidArchitectSkill.WINGS);
+            p.pushPose();getParentModel().body.translateAndRotate(p);p.translate(0,1.5F,0);p.scale(1F/16,-1F/16,-1F/16);
+            float wingCast=e.skill()==VoidArchitectSkill.WINGS?Mth.sin(Mth.clamp((e.skillTick()+partial)/e.skill().duration,0F,1F)*Mth.PI):0F;
+            wings.render(p,v,light,t,wingCast,false,1,0);
+            p.popPose();
             // Tendrils branch from the corrupted forearm; anchored to its animation.
             p.pushPose();getParentModel().rightArm.translateAndRotate(p);p.translate(0,.42,0);
             for(int j=0;j<5;j++){float x=0,y=0,z=0;for(int i=1;i<=16;i++){float k=i/16F,nx=-k*(.35F+j*.105F)+.07F*Mth.sin(t*.10F+i*.4F+j),ny=k*(.55F+j*.12F)+.18F*Mth.sin(k*4+j),nz=.22F*Mth.sin(k*5+t*.07F+j);float thick=.10F*(1-k)+.025F;segment(p,v,x,y,z,nx,ny,nz,thick,BLACK,light);if(i%3==0)box(p,v,nx,ny,nz,thick*.65F,thick*.65F,thick*.65F,GLOW,15728880);x=nx;y=ny;z=nz;}}
@@ -153,23 +154,6 @@ public final class VoidArchitectRenderer extends MobRenderer<VoidArchitect,Playe
                 .setNormal(pose.last(),nx,ny,nz);
         }
 
-        private void renderWing(PoseStack pose,VertexConsumer out,int light,int side,float age,boolean striking){
-            pose.pushPose();
-            pose.translate(side*.20F,.35F,.18F);
-            pose.mulPose(Axis.YP.rotationDegrees(side*((striking?10:29)+Mth.sin(age*.055F)*4)));
-            segment(pose,out,0,0,0,side*.54F,-.46F,.14F,.19F,BLACK,light);
-            segment(pose,out,side*.54F,-.46F,.14F,side*1.18F,-.85F,.28F,.16F,BLACK,light);
-            segment(pose,out,side*1.18F,-.85F,.28F,side*1.73F,-1.03F,.32F,.09F,EDGE,light);
-            for(int i=0;i<5;i++){
-                float root=side*(.30F+i*.23F),top=-.26F-i*.13F,depth=.10F+i*.043F;
-                float elbow=side*(.44F+i*.29F),bottom=.19F+i*.10F;
-                float tip=elbow+side*.24F;
-                segment(pose,out,root,top,depth,elbow,bottom,depth+.12F,.13F-i*.013F,BLACK,light);
-                segment(pose,out,elbow,bottom,depth+.12F,tip,bottom+.32F,depth+.20F,.065F,EDGE,light);
-                segment(pose,out,root,top+.11F,depth-.08F,elbow,bottom-.08F,depth+.04F,.022F,MOR,light);
-            }
-            pose.popPose();
-        }
     }
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(VoidArchitectContent.TYPE.get(),VoidArchitectRenderer::new);}
 }

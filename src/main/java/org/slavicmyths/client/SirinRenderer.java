@@ -6,6 +6,10 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -15,16 +19,29 @@ import org.slavicmyths.entity.boss.end.sirin.*;
 /** Layered robe, crown and articulated mythic wings for Sirin. */
 public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> {
     private static final ResourceLocation TEXTURE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/sirin.png");
-    public SirinRenderer(EntityRendererProvider.Context c){super(c,new Model(),1.15F);addLayer(new ItemInHandLayer<>(this,c.getItemInHandRenderer()));}
+    public SirinRenderer(EntityRendererProvider.Context c){super(c,new Model(),1.15F);addLayer(new ItemInHandLayer<>(this,c.getItemInHandRenderer()));addLayer(new Wings(this));}
     public static void register(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(SirinContent.TYPE.get(),SirinRenderer::new);}
     @Override public ResourceLocation getTextureLocation(Sirin e){return TEXTURE;}
     @Override public boolean shouldRender(Sirin e,Frustum f,double x,double y,double z){return e.shouldRender(x,y,z)&&f.isVisible(e.getBoundingBox().inflate(10));}
     @Override protected void scale(Sirin e,com.mojang.blaze3d.vertex.PoseStack pose,float partial){pose.scale(3F,3F,3F);}
+    private static final class Wings extends RenderLayer<Sirin,Model>{
+        private static final ResourceLocation WHITE=ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/entity/academy/magister_white.png");
+        private final EndBossWingRig wings=new EndBossWingRig("sirin");
+        Wings(SirinRenderer renderer){super(renderer);}
+        @Override public void render(PoseStack pose,MultiBufferSource buffers,int light,Sirin e,float limb,float amount,float partial,float age,float yaw,float pitch){
+            if(e.isInvisible())return;
+            float cast=e.skill()==SirinSkill.NONE?0:Mth.sin(Mth.clamp((e.skillTick()+partial)/e.skill().duration,0F,1F)*Mth.PI);
+            float fold=e.deathTime>0?Mth.clamp((e.deathTime+partial)/20F,0,1):0;
+            pose.pushPose();getParentModel().body.translateAndRotate(pose);
+            pose.translate(0,1.5F,0);pose.scale(1F/48,-1F/48,-1F/48);
+            wings.render(pose,buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE)),light,age,cast,true,e.phase(),fold);
+            pose.popPose();
+        }
+    }
     public static final class Model extends HumanoidModel<Sirin> {
-        private final ModelPart[] wings=new ModelPart[2];
         private final ModelPart hair,skirtL,skirtR,ribbonL,ribbonR,halo;
         private static final int IVORY=64,GOLD=96,PURPLE=128,HAIR=160,SKIN=192,DARK=224;
-        Model(){super(bake());wings[0]=body.getChild("wing_l");wings[1]=body.getChild("wing_r");hair=head.getChild("hair");halo=head.getChild("halo");
+        Model(){super(bake());hair=head.getChild("hair");halo=head.getChild("halo");
             skirtL=body.getChild("skirt_l");skirtR=body.getChild("skirt_r");ribbonL=body.getChild("ribbon_l");ribbonR=body.getChild("ribbon_r");}
         private static CubeListBuilder cube(int u,int v,float x,float y,float z,float w,float h,float d){return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);}
         private static void box(CubeListBuilder b,int u,int v,float x,float y,float z,float w,float h,float d){b.texOffs(u,v).addBox(x,y,z,w,h,d);}
@@ -84,100 +101,14 @@ public final class SirinRenderer extends MobRenderer<Sirin,SirinRenderer.Model> 
                 box(ribbon,GOLD,32,-1,11.5F,-.6F,2,1.5F,1);
                 for(int i=0;i<3;i++)box(ribbon,GOLD,32,-.25F,2+i*3,-.67F,.5F,1.4F,.3F);
                 part(body,"ribbon_"+side,ribbon,s*1.4F,8.8F,-2.8F);
-                var base=CubeListBuilder.create();
-                feather(base,s,IVORY,2,-1.7F,0,6,5.3F,3.8F);
-                feather(base,s,GOLD,3,-2.05F,-.2F,5,1.7F,3.4F);
-                var wing=part(body,"wing_"+side,base,s*2.7F,2.4F,2.5F);
-
-                var inner=CubeListBuilder.create();
-                feather(inner,s,IVORY,6,-2.2F,.2F,12.6F,4.2F,3.1F);
-                feather(inner,s,HAIR,7,-.5F,2.1F,10,5.1F,2.0F);
-                feather(inner,s,GOLD,6.1F,-2.5F,-.08F,12.2F,.95F,2.8F);
-                for(int i=0;i<5;i++){
-                    feather(inner,s,i%2==0?IVORY:HAIR,1.8F+i*2.38F,1.7F-i*.38F,
-                        .25F+i*.14F,2.8F,6.2F+i*1.25F,1.8F);
-                    feather(inner,s,PURPLE,2F+i*2.38F,6.9F+i*.87F,
-                        .43F+i*.14F,2.35F,1.8F,1.48F);
-                }
-                var main=part(wing,"main",inner,s*4.3F,-.4F,.5F);
-                var outer=CubeListBuilder.create();
-                feather(outer,s,IVORY,4.8F,-2.6F,.25F,10.8F,3.8F,2.65F);
-                feather(outer,s,HAIR,6.6F,-.8F,2F,10.2F,3.5F,1.8F);
-                var tip=part(main,"tip",outer,s*11.2F,-1.05F,.65F);
-                var quills=part(tip,"quills",CubeListBuilder.create(),0,0,0);
-                for(int i=0;i<7;i++){
-                    float featherX=.75F+i*1.72F, y=.55F-i*.38F, z=.24F+i*.28F;
-                    float length=8.7F+i*.9F;
-                    // Independent rest angles fan the primaries outwards. Animation remains hierarchical.
-                    flightFeather(quills,"primary_"+i,s,featherX,y,z,2.75F,length,1.8F,8+i*5.2F,i<2?HAIR:IVORY);
-                }
-                for(int tier=0;tier<2;tier++){
-                    var coverts=CubeListBuilder.create();
-                    feather(coverts,s,HAIR,3.8F,-1,0,8.5F,2.25F,2.6F);
-                    feather(coverts,s,IVORY,4.2F,-1.34F,-.15F,7.3F,1.3F,1.8F);
-                    var lower=part(body,"lower_"+side+"_"+tier,coverts,s*2.7F,5.6F+tier*2.3F,3.7F+tier*1.1F);
-                    var fan=part(lower,"fan",CubeListBuilder.create(),s*6.2F,.15F,.35F);
-                    for(int i=0;i<5;i++){
-                        float xFan=.8F+i*1.75F,yFan=-i*.28F,zFan=i*.24F;
-                        float length=4.8F+i*.97F;
-                        flightFeather(fan,"secondary_"+i,s,xFan,yFan,zFan,2.25F,length,1.5F,5+i*4.5F,i<2?HAIR:IVORY);
-                    }
-                }
-
             }
             return LayerDefinition.create(mesh,256,256).bakeRoot();
         }
-        /** Three contiguous stepped sections: broad root, long vane and narrow colored tip.
-         * All sections share a single rest transform; no overlapping duplicate feather planes.
-         */
-        private static void flightFeather(PartDefinition parent,String name,int side,float x,float y,float z,float width,float length,float depth,float spread,int color){
-            var vane=CubeListBuilder.create();
-            float a=length*.48F,b=length*.36F,c=length-a-b;
-            box(vane,color,64,-width*.5F,0,-depth*.5F,width,a,depth);
-            box(vane,color,64,-width*.39F,a,-depth*.42F,width*.78F,b,depth*.84F);
-            box(vane,PURPLE,64,-width*.24F,a+b,-depth*.31F,width*.48F,c,depth*.62F);
-            parent.addOrReplaceChild(name,vane,PartPose.offsetAndRotation(side*x,y,z,.035F,0,-side*spread*Mth.DEG_TO_RAD));
-        }
-
-        private static void feather(CubeListBuilder layer,int side,int color,float x,float y,float z,float width,float height,float depth){
-            box(layer,color,64,side*x-width*.5F,y,z,width,height,depth);
-        }
-
         @Override public void setupAnim(Sirin e,float walk,float amount,float age,float yaw,float pitch){
             super.setupAnim(e,walk,amount,age,yaw,pitch);hat.visible=false;
             body.xRot=0;body.yRot=0;head.yRot=yaw*.01745F;head.xRot=pitch*.01745F;
             float time=e.skillTick();
             float cast=e.skill()==SirinSkill.NONE?0:Mth.sin(Mth.clamp((time+age-e.tickCount)/e.skill().duration,0F,1F)*Mth.PI);
-            boolean strike=e.skill().kind==SirinSkill.Kind.WING||e.skill().kind==SirinSkill.Kind.WIND;
-            float movement=Mth.clamp(amount,0,1);
-            float extension=Math.max(movement*.62F,cast*(strike?1F:.36F));
-            float wave=Mth.sin(age*(.13F+.09F*movement))*(.045F+.17F*movement);
-            float fold=e.deathTime>0?Mth.clamp(e.deathTime/20F,0,1):0;
-            for(int j=0;j<wings.length;j++){
-                float sign=j==0?1F:-1F;
-                var root=wings[j];
-                var main=root.getChild("main");
-                var tip=main.getChild("tip");
-                var quills=tip.getChild("quills");
-                root.yRot=sign*(-.84F+extension*.65F-fold*.15F);
-                root.zRot=sign*(.39F-extension*.77F+wave+fold*.38F);
-                main.yRot=sign*(-.36F+extension*.29F);
-                main.zRot=sign*(.24F-extension*.48F+wave*.44F);
-                tip.yRot=sign*(-.42F+extension*.37F);
-                tip.zRot=sign*(.19F-extension*.42F+wave*.65F);
-                quills.zRot=sign*(wave*.35F-extension*.09F);
-                String side=j==0?"l":"r";
-                for(int tier=0;tier<2;tier++){
-                    var lower=body.getChild("lower_"+side+"_"+tier);
-                    lower.visible=tier==0||e.phase()==3;
-                    lower.yRot=sign*(-.91F+tier*.32F+extension*.48F);
-                    lower.zRot=sign*(.43F+tier*.17F-extension*.20F+wave*.55F+fold*.07F);
-                    var fan=lower.getChild("fan");
-                    fan.yRot=sign*(-.29F+extension*.17F);
-                    fan.zRot=sign*(.15F-extension*.15F+wave*.35F);
-                }
-
-            }
             hair.xRot=-.16F+(float)Math.sin(age*.12)*.08F;
             halo.zRot=age*.012F;halo.yRot=0;
             leftLeg.xRot=.11F;rightLeg.xRot=.18F;skirtL.xRot=.08F;skirtR.xRot=.12F;

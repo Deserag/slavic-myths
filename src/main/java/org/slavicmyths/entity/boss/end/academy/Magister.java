@@ -30,7 +30,7 @@ public final class Magister extends PathfinderMob {
     public Magister(EntityType<? extends Magister> type,Level w){super(type,w);setPersistenceRequired();xpReward=160;setHealth(getMaxHealth());refreshBar();}
     public static AttributeSupplier.Builder attributes(){return createMobAttributes().add(Attributes.MAX_HEALTH,HP).add(Attributes.MOVEMENT_SPEED,.29).add(Attributes.ATTACK_DAMAGE,24).add(Attributes.FOLLOW_RANGE,64).add(Attributes.ARMOR,22).add(Attributes.ARMOR_TOUGHNESS,10).add(Attributes.KNOCKBACK_RESISTANCE,1);}
     @Override public float getMaxHealth(){var a=getAttribute(Attributes.MAX_HEALTH);return a==null?HP:(float)CreatureHealthBalance.uncappedMaximum(a);}
-    @Override protected void registerGoals(){goalSelector.addGoal(2,new LookAtPlayerGoal(this,Player.class,14));}
+    @Override protected void registerGoals(){}
     @Override protected void defineSynchedData(SynchedEntityData.Builder b){super.defineSynchedData(b);b.define(PHASE,1);b.define(SKILL,0);b.define(TICK,0);b.define(SCHOOL,0);b.define(ACTIVE,false);}
     public void bind(BlockPos p){arena=p.immutable();}
     void bindSite(UUID id,BlockPos p){siteId=id;bind(p);}
@@ -60,7 +60,7 @@ public final class Magister extends PathfinderMob {
         int next=MagisterSkill.phase(getHealth(),getMaxHealth());if(next!=phase()){entityData.set(PHASE,next);combat.cancel();rest=30;getNavigation().stop();setDeltaMovement(Vec3.ZERO);setNoGravity(next==3);w.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,getX(),getY()+1.9,getZ(),80,.8,1.3,.8,.2);playSound(net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE,1.3F,.7F);}
         Player target=null;if(provoker!=null&&w.getDifficulty()!=Difficulty.PEACEFUL){double best=Double.MAX_VALUE;for(var p:w.players())if(eligible(p)&&distanceToSqr(p)<best){best=distanceToSqr(p);target=p;}}
         setTarget(target);entityData.set(ACTIVE,target!=null);refreshBar();Vec3 home=Vec3.atBottomCenterOf(arena());
-        if(target==null){combat.cancel();getNavigation().stop();setNoGravity(false);return;}
+        if(target==null){combat.cancel();getNavigation().stop();setNoGravity(false);setYHeadRot(getYRot());return;}
         getLookControl().setLookAt(target,30,30);Vec3 d=target.position().subtract(position());if(d.horizontalDistanceSqr()>.01){float wanted=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float yaw=Mth.approachDegrees(yBodyRot,wanted,12);setYRot(yaw);yBodyRot=yaw;}
         if(Math.abs(getX()-home.x)>18||Math.abs(getZ()-home.z)>29||getY()<home.y-3||getY()>home.y+12){if(w.hasChunkAt(arena())&&w.noCollision(this,getBoundingBox().move(home.subtract(position())))){teleportTo(home.x,home.y,home.z);setDeltaMovement(Vec3.ZERO);}combat.cancel();return;}
         if(rest>0){rest--;getNavigation().stop();return;}
