@@ -12,7 +12,7 @@
   "disable_mob_generation": false,
   "legacy_random_source": true,
   "noise": {
-    "height": 224,
+    "height": 176,
     "min_y": 0,
     "size_horizontal": 1,
     "size_vertical": 2
@@ -100,8 +100,8 @@
                     "type": "minecraft:add",
                     "argument1": {
                       "type": "minecraft:y_clamped_gradient",
-                      "from_y": 156,
-                      "to_y": 216,
+                      "from_y": 108,
+                      "to_y": 168,
                       "from_value": -1.0,
                       "to_value": 1.0
                     },
@@ -141,8 +141,8 @@
                 },
                 "argument2": {
                   "type": "minecraft:y_clamped_gradient",
-                  "from_y": 212,
-                  "to_y": 223,
+                  "from_y": 164,
+                  "to_y": 175,
                   "from_value": -2.0,
                   "to_value": 2.0
                 }

@@ -28,15 +28,27 @@ def main():
         def current(name):
             return json.loads((RES / name).read_text(encoding='utf-8'))
         dimension = current(changed[0])
-        expected = original(changed[0]); expected['logical_height'] = 224
+        expected = original(changed[0]); expected['logical_height'] = 176
         assert dimension == expected, 'Only portal logical height may change in dimension type'
         settings = current(changed[1]); baseline = original(changed[1])
         restored = copy.deepcopy(settings)
         restored['noise']['height'] = baseline['noise']['height']
         restored['noise_router']['final_density'] = baseline['noise_router']['final_density']
         assert restored == baseline, 'Biome climate/surface/lava/ore/spawn/random settings drift'
-        assert settings['noise'] == {'min_y': 0, 'height': 224, 'size_horizontal': 1, 'size_vertical': 2}
+        assert settings['noise'] == {'min_y': 0, 'height': 176, 'size_horizontal': 1, 'size_vertical': 2}
         assert settings['sea_level'] == 32
+        def gradients(node):
+            if isinstance(node, dict):
+                if node.get('type') == 'minecraft:y_clamped_gradient':
+                    yield (node['from_y'], node['to_y'], node['from_value'], node['to_value'])
+                for value in node.values():
+                    yield from gradients(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from gradients(value)
+        assert sorted(gradients(settings['noise_router']['final_density'])) == sorted([
+            (8, 40, 1.0, 0.1), (40, 56, 0.0, -0.65), (56, 104, 0.0, -1.1),
+            (108, 168, -1.0, 1.0), (0, 8, 2.0, -2.0), (164, 175, -2.0, 2.0)])
         for name in changed[2:]:
             old = original(name); new = current(name)
             for placement in old['placement']:
@@ -79,7 +91,7 @@ def main():
                 assert not any('HellColumns' in n or n.startswith('org/slavicmyths/verify/') for n in artifact.namelist())
             receipt['jar'] = str(args.jar.resolve())
             receipt['jarSha256'] = hashlib.sha256(args.jar.read_bytes()).hexdigest()
-        out=ROOT/'docs/implementation/hell-patch1/resource-check.json'
+        out=ROOT/'docs/implementation/hell-height-176/resource-check.json'
         out.parent.mkdir(parents=True,exist_ok=True)
         out.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
         print(json.dumps(receipt,indent=2))

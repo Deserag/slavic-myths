@@ -61,12 +61,12 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
             cub(head, 32, 32, -10, -4, -22, 20, 10, 9);
             cub(head, 224, 246, -5, -5, -23, 10, 4, 2);
             cub(jaw, 32, 32, -9, 0, -11, 18, 5, 12);
-            cub(mane, 0, 0, -22, -12, -17, 44, 7, 23);
+            cub(mane, 0, 0, -22, -12, -16.982F, 44, 7, 23);
             for (int side : new int[]{-1, 1}) {
                 for (int step = 0; step < 5; step++) {
                     int size = 6 - step / 2;
                     cub(head, 224, 224, side * (10 + step * 3) - size / 2F,
-                        -15 - step * 4 - (side > 0 ? step / 2 : 0), -8 + step, size, 5, size);
+                        -15 - step * 4 - (side > 0 ? step / 2 : 0), -8 + step + (side < 0 && (step == 2 || step == 4) ? .018F : 0F), size, 5, size);
                 }
             }
             cub(tail, 0, 0, -4, -4, 0, 8, 7, 8);
@@ -74,7 +74,7 @@ public final class PosadBossModel extends EntityModel<PosadBoss> {
                 cub(head, 246, 240, side * 8 - 1, -6, -16.2F, 2, 2, 1);
             }
             for(ModelPart leg : legs) {
-                cub(leg, 0, 0, -8, 0, -8, 16, 17, 17);
+                cub(leg, 0, 0, -8, 0, -8 + (leg == leg0 || leg == leg1 ? .018F : 0F), 16, 17, 17);
                 cub(leg, 32, 32, -10, 16, -12, 20, 5, 22);
                 for (int claw = -6; claw <= 6; claw += 6) {
                     cub(leg, 224, 224, claw - 1, 19, -14, 2, 2, 2);

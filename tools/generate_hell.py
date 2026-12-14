@@ -21,7 +21,7 @@ def noise(name, scale, vertical=0.0):
     density = {'type': 'minecraft:noise', 'noise': 'minecraft:' + name,
                'xz_scale': scale, 'y_scale': vertical}
     # These fields are independent of Y. Native FlatCache computes them once
-    # per quart X/Z grid instead of for each of the 28 vertical noise cells.
+    # per quart X/Z grid instead of for each of the 22 vertical noise cells.
     return {'type': 'minecraft:flat_cache', 'argument': density} if vertical == 0 else density
 
 
@@ -33,14 +33,14 @@ def generate(vanilla):
                 for name in ['ore_debris_small', 'ore_gold_nether', 'ore_gold_deltas',
                              'ore_quartz_nether', 'ore_quartz_deltas']}
     # Raising genDepth would otherwise silently spread the SAME attempt count
-    # across 96 extra layers. Preserve the original 1.21.1 ore height ranges.
+    # across extra layers. Preserve the original 1.21.1 ore height ranges.
     for ore in ores.values():
         for placement in ore['placement']:
             if placement['type'] == 'minecraft:height_range':
                 maximum = placement['height']['max_inclusive']
                 placement['height']['max_inclusive'] = {'absolute': 127 - maximum['below_top']}
-    dimension['logical_height'] = 224
-    settings['noise']['height'] = 224
+    dimension['logical_height'] = 176
+    settings['noise']['height'] = 176
     # Low frequency shorelines + smaller surface relief. The three gradient
     # segments create natural benches without integer quantization or platforms.
     floor_gradient = binary('add', gradient(8, 40, 1.0, 0.1),
@@ -48,14 +48,14 @@ def generate(vanilla):
     floor = binary('add', floor_gradient,
                    binary('add', binary('mul', 2.4, noise('continentalness', 0.8)),
                           binary('mul', 0.22, noise('surface', 1.0))))
-    roof = binary('add', gradient(156, 216, -1.0, 1.0),
+    roof = binary('add', gradient(108, 168, -1.0, 1.0),
                   binary('mul', 0.45, noise('erosion', 1.0)))
     # Keep 3-D formations locally, while the broad floor/roof shape dominates.
     formations = binary('add', -0.65, binary('mul', 0.22, 'minecraft:nether/base_3d_noise'))
     shape = binary('max', floor, binary('max', roof, formations))
     # Guarantee dense material for the original relative bedrock surface rules.
     shape = binary('max', shape, binary('max', gradient(0, 8, 2.0, -2.0),
-                                      gradient(212, 223, -2.0, 2.0)))
+                                      gradient(164, 175, -2.0, 2.0)))
     settings['noise_router']['final_density'] = {
         'type': 'minecraft:squeeze', 'argument': binary('mul', 0.64, {
             'type': 'minecraft:interpolated', 'argument': {

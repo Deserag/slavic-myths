@@ -24,7 +24,7 @@ public final class HellColumns {
         if (Files.exists(dimensionPath)) {
             var dimension = net.minecraft.world.level.dimension.DimensionType.DIRECT_CODEC
                     .parse(JsonOps.INSTANCE, JsonParser.parseString(Files.readString(dimensionPath))).getOrThrow();
-            if (dimension.minY()!=0 || dimension.height()!=256 || dimension.logicalHeight()!=224)
+            if (dimension.minY()!=0 || dimension.height()!=256 || dimension.logicalHeight()!=176)
                 throw new AssertionError("Dimension profile");
         }
         var settings = lookup.lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.NETHER).value();
@@ -32,6 +32,7 @@ public final class HellColumns {
         if (!args[0].equals("vanilla")) {
             settings = NoiseGeneratorSettings.DIRECT_CODEC.parse(RegistryOps.create(JsonOps.INSTANCE, lookup),
                     JsonParser.parseString(Files.readString(Path.of(args[0])))).getOrThrow();
+            if (settings.noiseSettings().height()!=176) throw new AssertionError("Candidate noise height");
             name = "candidate";
         }
         var biome = lookup.lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.NETHER_WASTES);
@@ -90,7 +91,7 @@ public final class HellColumns {
                 System.out.println(name+" seed="+seed+" x="+origin[0]+" z="+origin[1]+" open48="+openColumns+" maxGap="+maxGap);
             }
         }
-        Path out = Path.of("docs/implementation/hell-patch1/"+name+"-columns.json");
+        Path out = Path.of("docs/implementation/hell-height-176/"+name+"-columns.json");
         Files.createDirectories(out.getParent());
         Files.writeString(out,new GsonBuilder().setPrettyPrinting().create().toJson(rows));
         System.out.println("Native base-column sample complete: "+out+". Surface/features/structures/portals/MSPT NOT_RUN; game/server launches 0.");
