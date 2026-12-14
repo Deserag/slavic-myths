@@ -37,7 +37,14 @@ for model in models:
   assert data["textures"]["layer0"]=="slavicmyths:item/"+model.stem,model
   with Image.open(assets/"textures/item"/(model.stem+".png")) as im:
    assert im.size==(32,32) and im.convert("RGBA").getchannel("A").getbbox(),model
- else: assert data.get("elements"),model
+ else:
+  assert data["loader"]=="neoforge:separate_transforms",model
+  held=assets/"models"/(data["base"]["parent"].split(":",1)[1]+".json")
+  assert json.loads(held.read_text(encoding="utf-8")).get("elements"),held
+  gui=data["perspectives"]["gui"]
+  assert gui["parent"]=="minecraft:item/generated",model
+  with Image.open(assets/"textures"/(gui["textures"]["layer0"].split(":",1)[1]+".png")) as im:
+   assert im.size==(32,32) and im.convert("RGBA").getchannel("A").getbbox(),model
 for form in ["creator","devourer"]:
  json.loads((assets/"academy"/("armor_"+form+"_rig.json")).read_text(encoding="utf-8"))
  for layer in [1,2]:

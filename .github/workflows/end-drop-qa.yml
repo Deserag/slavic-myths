@@ -1,4 +1,4 @@
-name: End drop armor QA
+name: End drop armor and weapon QA
 on:
   push:
     branches: [feature/end-drop]
@@ -23,6 +23,7 @@ jobs:
         run: |
           python tools/end-drop/verify_assets.py
           python tools/academy-qa/verify_assets.py
+          python tools/end-drop/verify_weapon_visuals.py
       - name: Verify definitions
         run: |
           J=src/main/java/org/slavicmyths

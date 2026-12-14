@@ -1,0 +1,74 @@
+[
+  {
+    "form": "dagger",
+    "model": "academy_arsenal_dagger_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 9.5,
+    "scale": 0.7787,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  },
+  {
+    "form": "sword",
+    "model": "academy_arsenal_sword_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 18,
+    "scale": 1.1613,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  },
+  {
+    "form": "hammer",
+    "model": "academy_arsenal_hammer_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 19,
+    "scale": 1.3428,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  },
+  {
+    "form": "axe",
+    "model": "academy_arsenal_axe_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 19,
+    "scale": 1.338,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  },
+  {
+    "form": "spear",
+    "model": "academy_arsenal_spear_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 27,
+    "scale": 1.7498,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  },
+  {
+    "form": "staff",
+    "model": "academy_arsenal_staff_held",
+    "grip": [
+      8,
+      8,
+      8
+    ],
+    "length": 25,
+    "scale": 1.6892,
+    "art": "existing form geometry, repositioned; individual reference not yet approved"
+  }
+]
