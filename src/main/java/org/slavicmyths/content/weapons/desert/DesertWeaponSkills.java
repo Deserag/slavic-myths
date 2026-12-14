@@ -62,7 +62,7 @@ public final class DesertWeaponSkills {
             case BURIED_HAMMER->{if(s==1){if(!p.onGround())return;for(var e:area(p,p.position(),DesertAbilityTuning.IMPACT_RADIUS))hit(p,e,spec.rightDamage);ring(p,p.position(),5,ParticleTypes.EXPLOSION);}else if(s==2){for(var e:area(p,c,DesertAbilityTuning.IMPACT_RADIUS)){if(hit(p,e,DesertWeaponSpec.WIND_HIT)){effect(p,e,MobEffects.MOVEMENT_SLOWDOWN,DesertAbilityTuning.HAMMER_SLOW_TICKS,DesertAbilityTuning.HAMMER_SLOW_AMPLIFIER);for(int i=1;i<=DesertAbilityTuning.DAMAGE_PULSE_COUNT;i++)pulse(p,e,i*DesertAbilityTuning.DAMAGE_PULSE_INTERVAL,DesertWeaponSpec.WIND_HIT,ParticleTypes.POOF,null);}}ring(p,c,5,ParticleTypes.POOF);}else{for(var e:area(p,c,DesertAbilityTuning.IMPACT_RADIUS))hit(p,e,spec.shiftLeftDamage);for(int i=0;i<8;i++){double a=i*Math.PI/4;Vec3 v=c.add(Math.cos(a)*3,0,Math.sin(a)*3);line(p,v,v.add(0,4,0),ParticleTypes.POOF);}}}
             case HALA_STAFF->{return;}
         }
-        if(ok){state.putLong(key,now(p)+(s==0?DesertAbilityTuning.BASIC_SHOT_COOLDOWN:spec.cooldownTicks(s==2,s==3)));p.swing(InteractionHand.MAIN_HAND,true);if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
+        if(ok){state.putLong(key,now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,s==0?DesertAbilityTuning.BASIC_SHOT_COOLDOWN:spec.cooldownTicks(s==2,s==3)));p.swing(InteractionHand.MAIN_HAND,true);if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
     }
     public static void mirageVolley(ServerPlayer p,ItemStack held,int slot) {
   String key=DesertWeaponSpec.cooldownKey(DesertWeaponSpec.MIRAGE_BOW.id,slot);long now=p.server.overworld().getGameTime();var state=PathData.data(p);
@@ -75,6 +75,6 @@ public final class DesertWeaponSkills {
    shot.shootFromRotation(p,p.getXRot(),p.getYRot()+i*4,0,DesertAbilityTuning.PROJECTILE_SPEED,0);
    fired|=p.serverLevel().addFreshEntity(shot);
   }
-  if(fired){p.serverLevel().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ARROW_SHOOT,net.minecraft.sounds.SoundSource.PLAYERS,.8F,slot==1?1.1F:.8F);state.putLong(key,now+(slot==1?DesertWeaponSpec.MIRAGE_VOLLEY_COOLDOWN_TICKS:DesertWeaponSpec.MIRAGE_PIERCE_COOLDOWN_TICKS));p.swing(InteractionHand.MAIN_HAND,true);if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
+  if(fired){p.serverLevel().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.ARROW_SHOOT,net.minecraft.sounds.SoundSource.PLAYERS,.8F,slot==1?1.1F:.8F);state.putLong(key,now+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,slot==1?DesertWeaponSpec.MIRAGE_VOLLEY_COOLDOWN_TICKS:DesertWeaponSpec.MIRAGE_PIERCE_COOLDOWN_TICKS));p.swing(InteractionHand.MAIN_HAND,true);if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);}
     }
 }

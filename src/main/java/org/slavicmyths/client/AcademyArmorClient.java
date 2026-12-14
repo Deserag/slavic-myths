@@ -53,22 +53,26 @@ public final class AcademyArmorClient {
     float y=bone.endsWith("arm")?(slim?2.5F:2F):bone.endsWith("leg")?12F:0;
     root.addOrReplaceChild(bone,CubeListBuilder.create(),PartPose.offset(x,y,0));
    }
-   var animated=new ArrayList<String[]>();
+   var animated=new ArrayList<String[]>();var groups=new LinkedHashMap<String,Integer>();
    for(var raw:data.getAsJsonArray("parts")){
     var p=raw.getAsJsonObject();if(!p.get("slot").getAsString().equals(slot.getName()))continue;
     String bone=p.get("bone").getAsString(),part=p.get("name").getAsString();int tile=p.get("mat").getAsInt();var off=p.getAsJsonArray("offset");var size=p.getAsJsonArray("size");var pivot=p.getAsJsonArray("pivot");var rot=p.getAsJsonArray("rotation");
     float x=v(off,0),w=v(size,0),px=v(pivot,0);if(slim&&bone.endsWith("arm")){float c=bone.equals("left_arm")?1F:-1F;x=(x-c)*.75F+c*.5F;px*=.75F;w*=.75F;}
     root.getChild(bone).addOrReplaceChild(part,CubeListBuilder.create().texOffs(tile%4*32,tile/4*32).addBox(x,v(off,1),v(off,2),w,v(size,1),v(size,2)),PartPose.offsetAndRotation(px,v(pivot,1),v(pivot,2),v(rot,0),v(rot,1),v(rot,2)));
-    if(!p.get("animation").getAsString().isEmpty())animated.add(new String[]{bone,part});
+    if(!p.get("animation").getAsString().isEmpty()){
+     String group=path.contains("/armor/end_drop/")?bone+"|"+pivot+"|"+p.get("animation").getAsString():part;
+     int phase=groups.computeIfAbsent(group,k->groups.size());animated.add(new String[]{bone,part,Integer.toString(phase)});
+    }
    }
-   var baked=LayerDefinition.create(mesh,128,64).bakeRoot();var moving=new ArrayList<ModelPart>();for(var entry:animated)moving.add(baked.getChild(entry[0]).getChild(entry[1]));
+   var baked=LayerDefinition.create(mesh,128,64).bakeRoot();var moving=new ArrayList<AnimatedPart>();for(var entry:animated)moving.add(new AnimatedPart(baked.getChild(entry[0]).getChild(entry[1]),Integer.parseInt(entry[2])));
    return new Model(baked,moving);
   }catch(java.io.IOException ex){throw new IllegalStateException("Cannot read primordial armor rig",ex);}
  }
+ private record AnimatedPart(ModelPart part,int phase){}
  private static final class Model extends HumanoidModel<LivingEntity>{
-  final List<ModelPart> moving;
-  Model(ModelPart root,List<ModelPart> moving){super(root);this.moving=List.copyOf(moving);}
-  void animate(LivingEntity e){int i=0;for(var part:moving){part.resetPose();part.xRot+=(float)Math.sin(e.tickCount*.075-i*.35)*.085F;part.zRot+=(float)Math.cos(e.tickCount*.065-i*.24)*.055F;i++;}}
+  final List<AnimatedPart> moving;
+  Model(ModelPart root,List<AnimatedPart> moving){super(root);this.moving=List.copyOf(moving);}
+  void animate(LivingEntity e){for(var row:moving){var part=row.part();int i=row.phase();part.resetPose();part.xRot+=(float)Math.sin(e.tickCount*.075-i*.35)*.085F;part.zRot+=(float)Math.cos(e.tickCount*.065-i*.24)*.055F;}}
  }
  private AcademyArmorClient(){}
 }

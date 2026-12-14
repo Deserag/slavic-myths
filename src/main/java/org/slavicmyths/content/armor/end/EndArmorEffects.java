@@ -27,7 +27,7 @@ public final class EndArmorEffects {
     private static boolean wears(LivingEntity p,EndArmorDefinition d,EquipmentSlot s){return EndArmor.worn(p,d,s);}
     private static boolean eligible(ServerPlayer p){return p.isAlive()&&!p.isSpectator();}
     public static boolean magic(DamageSource s){return s.is(DamageTypes.MAGIC)||s.is(DamageTypes.INDIRECT_MAGIC)||s.is(DamageTypes.DRAGON_BREATH);}
-    public static int weaponCooldown(LivingEntity p,int ticks){return wears(p,MAGISTER,EquipmentSlot.LEGS)?Math.max(1,(int)Math.ceil(ticks*.9)):ticks;}
+    public static int weaponCooldown(LivingEntity p,int ticks){return ticks>0&&wears(p,MAGISTER,EquipmentSlot.LEGS)?Math.max(1,(int)Math.ceil(ticks*.9)):ticks;}
     private static boolean target(ServerPlayer p,LivingEntity t){return t!=p&&t.isAlive()&&!t.isSpectator()&&CombatTargeting.canAttack(p,t,CombatTargeting.Context.AREA)&&p.hasLineOfSight(t);}
     private static void sphere(ServerPlayer p,boolean broken){
         var w=p.serverLevel();double cx=p.getX(),cy=p.getY()+.95,cz=p.getZ();
@@ -51,7 +51,8 @@ public final class EndArmorEffects {
     }
     private static boolean rescue(ServerPlayer p){
         if(!EndArmor.full(p,WANDERER)||p.isPassenger())return false;
-        var d=data(p);long n=now(p);if(d.getLong(RESCUE)>n)return false;
+        var d=data(p);long n=now(p);if(d.getLong(RESCUE)>n||d.getLong("RescueAttempt")>n)return false;
+        d.putLong("RescueAttempt",n+20);
         Vec3 at=anchor(p);if(at==null)return false;
         p.teleportTo(at.x,at.y,at.z);p.setDeltaMovement(Vec3.ZERO);p.fallDistance=0;
         d.putLong(RESCUE,n+VOID_RESCUE_TICKS);sphere(p,false);sync(p);return true;
@@ -68,7 +69,7 @@ public final class EndArmorEffects {
         }
         if(wears(p,LORD,EquipmentSlot.HEAD)){
             var d=data(p);long n=now(p);float amount=shield(p);
-            if(amount<SHIELD_MAX&&n-d.getLong(SHIELD_HIT)>=SHIELD_DELAY&&n%SHIELD_INTERVAL==0)d.putFloat(SHIELD,Math.min(SHIELD_MAX,amount+SHIELD_REGEN));
+            if(amount<SHIELD_MAX&&n-d.getLong(SHIELD_HIT)>=SHIELD_DELAY&&n%SHIELD_INTERVAL==0){float next=Math.min(SHIELD_MAX,amount+SHIELD_REGEN);d.putFloat(SHIELD,next);if(next==SHIELD_MAX)sphere(p,false);}
         }
         if(p.tickCount%5==0)sync(p);
     }
@@ -78,7 +79,10 @@ public final class EndArmorEffects {
     @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){
         if(e.getNewDamage()<=0||e.getEntity().level().isClientSide||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
         var s=e.getSource();float amount=e.getNewDamage();
-        if(!SECONDARY.get()&&s.getEntity() instanceof ServerPlayer attacker&&magic(s)&&wears(attacker,MAGISTER,EquipmentSlot.HEAD)&&target(attacker,e.getEntity()))amount*=1.15F;
+        if(!SECONDARY.get()&&s.getEntity() instanceof ServerPlayer attacker&&target(attacker,e.getEntity())){
+            if(magic(s)&&wears(attacker,MAGISTER,EquipmentSlot.HEAD))amount*=1.15F;
+            if(wears(attacker,LORD,EquipmentSlot.CHEST)&&data(attacker).getInt(CHARGE)>=LORD_CHARGES&&(!data(attacker).contains(BURST_HIT)||data(attacker).getLong(BURST_HIT)!=now(attacker)))amount+=BURST_DAMAGE;
+        }
         if(e.getEntity() instanceof ServerPlayer p&&eligible(p)){
             if(EndArmor.anyFull(p)&&s.is(DamageTypes.FALL)){e.setNewDamage(0);return;}
             if(wears(p,WANDERER,EquipmentSlot.CHEST)&&s.is(DamageTypeTags.IS_PROJECTILE))amount*=.85F;
@@ -109,7 +113,7 @@ public final class EndArmorEffects {
                 d.putInt(CHARGE,0);Vec3 at=e.getEntity().getBoundingBox().getCenter();
                 p.serverLevel().sendParticles(ParticleTypes.PORTAL,at.x,at.y,at.z,60,1.3,1.3,1.3,.15);
                 SECONDARY.set(true);
-                try{for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,e.getEntity().getBoundingBox().inflate(BURST_RADIUS),v->target(p,v)&&v.getBoundingBox().getCenter().distanceToSqr(at)<=BURST_RADIUS*BURST_RADIUS).stream().limit(16).toList())t.hurt(p.damageSources().indirectMagic(p,p),BURST_DAMAGE);}
+                try{for(var t:p.serverLevel().getEntitiesOfClass(LivingEntity.class,e.getEntity().getBoundingBox().inflate(BURST_RADIUS),v->v!=e.getEntity()&&target(p,v)&&v.getBoundingBox().getCenter().distanceToSqr(at)<=BURST_RADIUS*BURST_RADIUS).stream().limit(16).toList())t.hurt(p.damageSources().indirectMagic(p,p),BURST_DAMAGE);}
                 finally{SECONDARY.remove();}
             }
             sync(p);

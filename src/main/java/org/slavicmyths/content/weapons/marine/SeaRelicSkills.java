@@ -128,7 +128,7 @@ public final class SeaRelicSkills {
    case DEPTH_EXECUTION->{var t=MarineWeaponAbilities.aim(p,6);if(t==null)yield false;int n=pressure(p,t);boolean h=hit(p,t,46+Math.min(t instanceof Player?20:50,n*.5F),0);if(h)s.pressure.remove(t.getUUID());yield h;}
    case ABYSS_UPRISING->zone(p,Kind.UPRISING,mark(p,12),20,80,9,24,12);
   };
-  if(!ok)return;ledger(p).putLong(a.key(),now(p)+a.cooldown);
+  if(!ok)return;ledger(p).putLong(a.key(),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,a.cooldown));
   if(!held.isEmpty()){if(a!=SeaRelicAbility.HARPOON_THROW&&!p.hasInfiniteMaterials())held.hurtAndBreak(action==WeaponInputHandler.Action.LEFT_CLICK?1:2,p,EquipmentSlot.MAINHAND);sync(p,held,spec);}
   p.swing(InteractionHand.MAIN_HAND,true);if(spec==SeaRelicSpec.FALLEN_OATH)p.swing(InteractionHand.OFF_HAND,true);
   p.playSound(a==SeaRelicAbility.HARPOON_THROW?SoundEvents.TRIDENT_THROW.value():SoundEvents.SOUL_ESCAPE.value(),.65F,1F);

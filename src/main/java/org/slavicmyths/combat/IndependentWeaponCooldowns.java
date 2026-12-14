@@ -34,7 +34,7 @@ public final class IndependentWeaponCooldowns {
     }
     public static void start(ServerPlayer player,ItemStack stack,String weapon,boolean alternate,int ticks){
         int duration=org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(player,stack,key(weapon,alternate),weapon.equals(HEALING_STAFF)||weapon.equals(IndependentCooldownState.SEVEN_SEAS_CONTROL)||weapon.equals(IndependentCooldownState.HALA_STAFF)||org.slavicmyths.content.runes.Runes.category(stack).equals("staff"),ticks);
-        PathData.data(player).putLong(key(weapon,alternate),player.level().getGameTime()+duration);
+        PathData.data(player).putLong(key(weapon,alternate),player.level().getGameTime()+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(player,duration));
         sync(player,stack,weapon);
     }
     public static long remaining(CompoundTag tag,String weapon,boolean alternate,long now){

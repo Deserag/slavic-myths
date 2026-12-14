@@ -65,7 +65,7 @@ public final class AcademyRewardState {
  private static void flight(ServerPlayer p,boolean allowed){
   var d=p.getPersistentData();var a=p.getAbilities();
   if(p.isCreative()||p.isSpectator()){d.remove("AcademyFlightGranted");d.remove("AcademyLanding");return;}
-  if(allowed){d.remove("AcademyLanding");if(!a.mayfly||otherFlight(p)){d.putBoolean("AcademyFlightGranted",true);if(!a.mayfly){a.mayfly=true;p.onUpdateAbilities();}}return;}
+  if(allowed){d.remove("AcademyLanding");d.putBoolean("AcademyFlightGranted",true);if(!a.mayfly){a.mayfly=true;p.onUpdateAbilities();}return;}
   if(d.getBoolean("AcademyFlightGranted")){
    d.remove("AcademyFlightGranted");a.mayfly=otherFlight(p);
    if(!a.mayfly){if(a.flying||!p.onGround())d.putBoolean("AcademyLanding",true);a.flying=false;p.fallDistance=0;}
@@ -79,20 +79,25 @@ public final class AcademyRewardState {
  @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
   if(!(e.getEntity() instanceof ServerPlayer p))return;
   boolean full=p.isAlive()&&!p.isSpectator()&&AcademyRewards.full(p),dev=full&&armor(p)==AcademyRewardMode.DEVOURER;
-  attribute(p,Attributes.MAX_HEALTH,"health",full?(dev?40:20):0);
-  attribute(p,Attributes.ARMOR,"armor",dev?8:0);
-  attribute(p,Attributes.ARMOR_TOUGHNESS,"toughness",dev?6:0);
+  attribute(p,Attributes.MAX_HEALTH,"health",dev?10:0);
+  attribute(p,Attributes.ARMOR,"armor",dev?2:0);
+  attribute(p,Attributes.ARMOR_TOUGHNESS,"toughness",dev?2:0);
   attribute(p,Attributes.KNOCKBACK_RESISTANCE,"knockback",dev?.6:0);
   if(p.getHealth()>p.getMaxHealth())p.setHealth(p.getMaxHealth());
   flight(p,creatorFlight(p));
-  if(full){p.removeEffect(ModEffects.VOID_BLIGHT);p.removeEffect(ModEffects.MOROVA_PLAGUE);if(dev&&p.tickCount%60==0)p.heal(2);}
+  if(AcademyRewards.worn(p,EquipmentSlot.HEAD)){p.removeEffect(ModEffects.VOID_BLIGHT);p.removeEffect(ModEffects.MOROVA_PLAGUE);}
+  if(dev&&p.tickCount%60==0)p.heal(2);
   if(p.tickCount%5==0){
    var spec=AcademyRewards.spec(p.getMainHandItem());if(spec!=null)sync(p,p.getMainHandItem(),spec==AcademyWeaponSpec.RING?ring(p):spec.initial);
    if(full)for(var slot:SLOTS)sync(p,p.getItemBySlot(slot),armor(p));
   }
  }
- @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){if(e.getEntity() instanceof ServerPlayer p){if(p.getPersistentData().getBoolean("AcademyLanding")&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL)){e.setNewDamage(0);p.getPersistentData().remove("AcademyLanding");}else if(AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.DEVOURER&&!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY))e.setNewDamage(e.getNewDamage()*.8F);}}
- @SubscribeEvent public static void immunity(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable e){if(e.getEntity() instanceof ServerPlayer p&&AcademyRewards.full(p)&&(e.getEffectInstance().is(ModEffects.VOID_BLIGHT)||e.getEffectInstance().is(ModEffects.MOROVA_PLAGUE)))e.setResult(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable.Result.DO_NOT_APPLY);}
+ @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){if(e.getEntity() instanceof ServerPlayer p){if(p.getPersistentData().getBoolean("AcademyLanding")&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL)){e.setNewDamage(0);p.getPersistentData().remove("AcademyLanding");}else if(!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)){
+  if(AcademyRewards.full(p)&&e.getSource().is(net.minecraft.world.damagesource.DamageTypes.FALL))e.setNewDamage(0);
+  else if(AcademyRewards.full(p)&&armor(p)==AcademyRewardMode.DEVOURER)e.setNewDamage(e.getNewDamage()*.8F);
+  else if(AcademyRewards.worn(p,EquipmentSlot.CHEST)&&!e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR))e.setNewDamage(e.getNewDamage()*.9F);
+ }}}
+ @SubscribeEvent public static void immunity(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable e){if(e.getEntity() instanceof ServerPlayer p&&AcademyRewards.worn(p,EquipmentSlot.HEAD)&&(e.getEffectInstance().is(ModEffects.VOID_BLIGHT)||e.getEffectInstance().is(ModEffects.MOROVA_PLAGUE)))e.setResult(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable.Result.DO_NOT_APPLY);}
  @SubscribeEvent public static void equipment(net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent e){if(e.getEntity() instanceof ServerPlayer p&&!creatorFlight(p)&&granted(p))flight(p,false);}
  @SubscribeEvent public static void death(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p){flight(p,false);p.getPersistentData().remove("AcademyLanding");AcademyRewardSummons.clearCreator(p);}}
  private AcademyRewardState(){}

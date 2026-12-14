@@ -39,5 +39,10 @@
   "armor.slavicmyths.end_drop.ready": "Ready",
   "armor.slavicmyths.end_drop.switch": "Switch form",
   "skill.slavicmyths.academy.armor_switch": "Primordial evolution",
-  "skill.slavicmyths.academy.armor_switch.desc": "Switches between Creator and Devourer."
+  "skill.slavicmyths.academy.armor_switch.desc": "Switches between Creator and Devourer.",
+  "armor.slavicmyths.academy_primordial_helmet": "Immune to Mor and Void Blight",
+  "armor.slavicmyths.academy_primordial_chestplate": "Incoming ordinary damage: −10%",
+  "armor.slavicmyths.academy_primordial_leggings": "Attack speed: +15%",
+  "armor.slavicmyths.academy_primordial_boots": "Speed: +20%",
+  "armor.slavicmyths.academy_primordial.set": "Full set: flight, empty-hands Shift+RMB switches form"
 }

@@ -42,7 +42,7 @@ public final class SteppeWeaponSkills {
  private static String key(Kind k,Action a){return k.definition.cooldownKey(a.spec());}
  private static boolean ready(ServerPlayer p,Kind k,Action a){return p.getPersistentData().getLong(key(k,a))<=p.server.overworld().getGameTime();}
  private static void commit(ServerPlayer p,ItemStack s,Kind k,Action a,int cd,int wear) {
-   p.getPersistentData().putLong(key(k,a),p.server.overworld().getGameTime()+cd);
+   p.getPersistentData().putLong(key(k,a),p.server.overworld().getGameTime()+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,cd));
    if(k==Kind.SKARAPEYA_BLADE&&wear>0) {
      SteppeWeapons.poison(s,SteppeWeapons.poison(s)+1);
    }
@@ -348,7 +348,7 @@ public final class SteppeWeaponSkills {
   }
   if(done>0) {
     commit(p,s,k,a,n==1?SteppeAbilityTuning.NEEDLE_SINGLE_TICKS:SteppeAbilityTuning.NEEDLE_FAN_TICKS,done);
-    p.getPersistentData().putLong(key(k,Action.LEFT_CLICK),p.server.overworld().getGameTime()+SteppeAbilityTuning.NEEDLE_SINGLE_TICKS);
+    p.getPersistentData().putLong(key(k,Action.LEFT_CLICK),p.server.overworld().getGameTime()+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,SteppeAbilityTuning.NEEDLE_SINGLE_TICKS));
     p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.PLAYERS,.6F,1.5F);
   }
   return;

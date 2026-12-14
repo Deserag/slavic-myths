@@ -24,7 +24,7 @@ final class WinterMeleeSkills {
     private static String key(WinterWeaponSpec kind,Action a){return kind.cooldownKey(a.spec(),false);}
     private static boolean ready(WinterWeaponSpec kind,ServerPlayer p,Action a){return PathData.data(p).getLong(key(kind,a))<=now(p);}
     private static void cast(WinterWeaponSpec kind,ServerPlayer p,ItemStack held,Action a){
-        PathData.data(p).putLong(key(kind,a),now(p)+kind.cooldownTicks(a.spec(),false));
+        PathData.data(p).putLong(key(kind,a),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,kind.cooldownTicks(a.spec(),false)));
         if(!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         p.swing(InteractionHand.MAIN_HAND,true);
     }
