@@ -1,6 +1,5 @@
 // Optional init script. Test code and worlds stay outside production outputs.
-gradle.projectsEvaluated {
-    def p = gradle.rootProject
+allprojects { p -> afterEvaluate {
     def stamp = new Date().format('yyyyMMdd-HHmmss')
     def output = p.file("build/world-load-qa/gradle-${stamp}")
     def head = p.providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
@@ -34,4 +33,4 @@ gradle.projectsEvaluated {
             new File(output, 'head.txt').text = head + '\n'
         }
     }
-}
+} }
