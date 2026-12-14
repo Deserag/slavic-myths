@@ -1,3 +1,18 @@
 {
-  "parent": "slavicmyths:item/nine_mor_axe_held"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/nine_mor_axe_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/myth_redesign/nine_mor_axe"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/myth_redesign/nine_mor_axe"
+  }
 }

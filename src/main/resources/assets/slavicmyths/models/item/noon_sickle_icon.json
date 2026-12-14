@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/noon_sickle"
+    "layer0": "slavicmyths:item/myth_redesign/noon_sickle"
   }
 }

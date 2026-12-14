@@ -1,12 +1,18 @@
 {
-  "gui_light": "front",
   "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
   "base": {
     "parent": "slavicmyths:item/noon_sickle_held"
   },
   "perspectives": {
     "gui": {
-      "parent": "slavicmyths:item/noon_sickle_icon"
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/myth_redesign/noon_sickle"
+      }
     }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/myth_redesign/noon_sickle"
   }
 }
