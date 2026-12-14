@@ -1,0 +1,104 @@
+{
+  "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
+  "groups": [
+    {
+      "id": "01_badlands",
+      "title": "Каменистые пустоши",
+      "missing": 24,
+      "base_shared_paths": 8,
+      "borrowed_weapon_rows": 0,
+      "redraw": 0,
+      "refine": 0,
+      "route_checks": 0,
+      "status": "REFERENCE_PENDING_APPROVAL"
+    },
+    {
+      "id": "02_steppe",
+      "title": "Степное и змеиное оружие",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 12,
+      "redraw": 11,
+      "refine": 0,
+      "route_checks": 0,
+      "status": "QUEUED"
+    },
+    {
+      "id": "03_end",
+      "title": "Край",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 0,
+      "redraw": 43,
+      "refine": 0,
+      "route_checks": 0,
+      "status": "QUEUED"
+    },
+    {
+      "id": "04_academy",
+      "title": "Академия",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 1,
+      "redraw": 44,
+      "refine": 0,
+      "route_checks": 1,
+      "status": "QUEUED"
+    },
+    {
+      "id": "05_winter",
+      "title": "Зимнее оружие",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 0,
+      "redraw": 25,
+      "refine": 1,
+      "route_checks": 0,
+      "status": "QUEUED"
+    },
+    {
+      "id": "06_desert",
+      "title": "Пустынное оружие",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 0,
+      "redraw": 29,
+      "refine": 0,
+      "route_checks": 0,
+      "status": "QUEUED"
+    },
+    {
+      "id": "07_mor",
+      "title": "Мор и сёстры-лихорадки",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 0,
+      "redraw": 6,
+      "refine": 4,
+      "route_checks": 0,
+      "status": "QUEUED"
+    },
+    {
+      "id": "08_mythic",
+      "title": "Адское, богатырское и обрядовое оружие",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 1,
+      "redraw": 11,
+      "refine": 0,
+      "route_checks": 1,
+      "status": "QUEUED"
+    },
+    {
+      "id": "09_marine",
+      "title": "Морское оружие",
+      "missing": 0,
+      "base_shared_paths": 0,
+      "borrowed_weapon_rows": 0,
+      "redraw": 5,
+      "refine": 14,
+      "route_checks": 0,
+      "status": "QUEUED"
+    }
+  ]
+}

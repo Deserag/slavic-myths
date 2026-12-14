@@ -1,0 +1,389 @@
+{
+  "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
+  "missing": [
+    {
+      "weapon": "badlands_wind_horn",
+      "name": "Рожок буйных ветров",
+      "skill": "Глас ветра",
+      "input": "R",
+      "icon_id": "badlands_wind_horn_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Рог из бронзы, широкий поток бело-бирюзового ветра и отлетающие камни"
+    },
+    {
+      "weapon": "badlands_wind_horn",
+      "name": "Рожок буйных ветров",
+      "skill": "Песнь небес",
+      "input": "S+L",
+      "icon_id": "badlands_wind_horn_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Цепочка восходящих воздушных вихрей над каменной землёй"
+    },
+    {
+      "weapon": "badlands_gold_tongs",
+      "name": "Златые кузнечные клещи",
+      "skill": "Золотой капкан",
+      "input": "R",
+      "icon_id": "badlands_gold_tongs_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Золотые клещи сжимают каменную цель, трещины в броне"
+    },
+    {
+      "weapon": "badlands_gold_tongs",
+      "name": "Златые кузнечные клещи",
+      "skill": "Золотая жила",
+      "input": "S+L",
+      "icon_id": "badlands_gold_tongs_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Расколотая земля, из неё по цепочке вырастают золотоносные выступы"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Кулак Иванушки",
+      "input": "L",
+      "icon_id": "badlands_clay_heart_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Массивный терракотовый кулак ударяет по земле, осколки"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Глиняное погребение",
+      "input": "R",
+      "icon_id": "badlands_clay_heart_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Блочная глиняная оболочка закрывается вокруг силуэта цели"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Живая глина",
+      "input": "S+L",
+      "icon_id": "badlands_clay_heart_2",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Два небольших глиняных голема пробуждаются"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Воплощение Иванушки",
+      "input": "S+R",
+      "icon_id": "badlands_clay_heart_3",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Силуэт глиняного исполина с сияющим янтарным сердцем: усиление и защита, не буквальная трансформация"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Каменное копьё",
+      "input": "R",
+      "icon_id": "badlands_great_bow_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Толстое каменное копьё со шлейфом пыли"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Ядовитое жало",
+      "input": "L",
+      "icon_id": "badlands_great_bow_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Каменный наконечник с зелёным ядом и каплями"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Пронзающая смерть",
+      "input": "S+L",
+      "icon_id": "badlands_great_bow_2",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Копьё пробивает каменную броню, осколки"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Проклятие Василиска",
+      "input": "S+R",
+      "icon_id": "badlands_great_bow_3",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Веер из пяти каменных копий вокруг ока василиска и каменной цели"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Раскалённый самородок",
+      "input": "L",
+      "icon_id": "badlands_aspid_furnace_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Раскалённый огненный снаряд с рудной сердцевиной"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Дыхание Аспида",
+      "input": "R",
+      "icon_id": "badlands_aspid_furnace_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Поток пламени над землёй в форме дыхания дракона"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Медная картечь",
+      "input": "S+L",
+      "icon_id": "badlands_aspid_furnace_2",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Семь медных снарядов веером"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Пробуждение горнила",
+      "input": "S+R",
+      "icon_id": "badlands_aspid_furnace_3",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Раскалённый горн, кольцевой взрыв пламени и угли"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Парящие молоты",
+      "input": "L",
+      "icon_id": "badlands_malachite_gauntlets_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Два зелёных каменных молота падают на цель"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Магическая кирка",
+      "input": "R",
+      "icon_id": "badlands_malachite_gauntlets_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Малахитовая кирка разбивает камень в широкой дуге"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Власть над водой",
+      "input": "S+L",
+      "icon_id": "badlands_malachite_gauntlets_2",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Серия водных волн из зелёной рукавицы"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Власть над огнём",
+      "input": "S+R",
+      "icon_id": "badlands_malachite_gauntlets_3",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Огненные столбы кольцом вокруг цели, малахитовые акценты"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Рудный залп",
+      "input": "L",
+      "icon_id": "badlands_copper_crown_0",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Пять медных рудных снарядов веером"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Шипы недр",
+      "input": "R",
+      "icon_id": "badlands_copper_crown_1",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Ряд крупных медно-малахитовых шипов из земли"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Магнитное притяжение",
+      "input": "S+L",
+      "icon_id": "badlands_copper_crown_2",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Медный венец в центре, камни и частицы стягиваются к нему"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Призыв малахитовых големов",
+      "input": "S+R",
+      "icon_id": "badlands_copper_crown_3",
+      "status": "MISSING",
+      "group": "01_badlands",
+      "concept": "Два медно-малахитовых голема с зелёными ядрами"
+    }
+  ],
+  "base_shared_paths": [
+    {
+      "weapon": "badlands_sword",
+      "icon_id": "badlands_sword_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_axe",
+      "icon_id": "badlands_axe_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_spear",
+      "icon_id": "badlands_spear_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_berdysh",
+      "icon_id": "badlands_berdysh_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_mace",
+      "icon_id": "badlands_mace_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_scythe",
+      "icon_id": "badlands_scythe_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_bow",
+      "icon_id": "badlands_bow_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    },
+    {
+      "weapon": "badlands_crossbow",
+      "icon_id": "badlands_crossbow_0",
+      "status": "SHARED_ROUTE_REQUIRED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required."
+    }
+  ],
+  "borrowed_routes": [
+    {
+      "weapon": "polkan_spear",
+      "existing_routes": "winter_captain_throw, winter_halberd_sweep, winter_bow_volley",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "polkan_bow",
+      "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "div_claws",
+      "existing_routes": "winter_claw_dash, winter_claw_flurry, winds_crush",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "div_staff",
+      "existing_routes": "hala_beam, winter_bow_volley, hala_burst (метка/веер/четыре метки, не солнечные атаки)",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "div_bow",
+      "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "polkan_axe",
+      "existing_routes": "glass_dash, winter_halberd_sweep; собственная polkan_axe_command имеется",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "jackal_daggers",
+      "existing_routes": "winter_claw_dash, winter_claw_flurry (critical_strike может быть общей пассивной иконкой)",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "hyena_knuckles",
+      "existing_routes": "winds_punch, winds_barrage",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_blade",
+      "existing_routes": "winter_blades_throw, winter_halberd_sweep, winter_claw_flurry; сохранить уже проработанные serpent_blade_wave и split_blade_mode",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_whip",
+      "existing_routes": "whip_pull, whip_sweep, skarapeya_gusli_poison_mode",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_needle",
+      "existing_routes": "mirage_trishot, skarapeya_gusli_poison_mode; сохранить skarapeya_needle_shot",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "academy_arsenal_ring",
+      "existing_routes": "использует academy/armor_switch для смены формы; выделить кольцу собственный рисунок, не менять броню",
+      "status": "OWN_ART_REQUIRED",
+      "group": "04_academy"
+    },
+    {
+      "weapon": "three_breath_crossbow",
+      "existing_routes": "один и тот же three_breath_crossbow_mode_switch для S+R и S+L; одинаковая функция может законно делить рисунок, если направления различны — отдельные стрелки/состояния после проверки механики",
+      "status": "CHECK_SHARED_SEMANTICS",
+      "group": "08_mythic"
+    },
+    {
+      "weapon": "veles_staff, steppe_veles_staff",
+      "existing_routes": "общий veles_staff_forest_guardian; если действие одно и то же, не дублировать без причины",
+      "status": "CHECK_SHARED_SEMANTICS",
+      "group": "02_steppe"
+    }
+  ]
+}

@@ -1,0 +1,1328 @@
+{
+  "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
+  "summary": {
+    "REDRAW": 174,
+    "REFINE": 19,
+    "ROUTE_CHECK": 1,
+    "SHARED_RING_SWITCH": 1
+  },
+  "icons": [
+    {
+      "icon_id": "finist_bow_homing_target",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "finist_bow_homing_target.png"
+    },
+    {
+      "icon_id": "finist_bow_manual_aim",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "finist_bow_manual_aim.png"
+    },
+    {
+      "icon_id": "gneteya_bone_fracture_radial",
+      "status": "REFINE",
+      "group": "07_mor",
+      "source": "gneteya_bone_fracture_radial.png"
+    },
+    {
+      "icon_id": "gneteya_sentence",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "gneteya_sentence.png"
+    },
+    {
+      "icon_id": "kalin_summoned_blades",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "kalin_summoned_blades.png"
+    },
+    {
+      "icon_id": "kalin_thrust",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "kalin_thrust.png"
+    },
+    {
+      "icon_id": "karachun_shadow_step",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "karachun_shadow_step.png"
+    },
+    {
+      "icon_id": "lomeya_cross_strike",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "lomeya_cross_strike.png"
+    },
+    {
+      "icon_id": "morovoy_staff_switch",
+      "status": "REFINE",
+      "group": "07_mor",
+      "source": "morovoy_staff_switch.png"
+    },
+    {
+      "icon_id": "mytar_shackled_sickle_chain_break",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "mytar_shackled_sickle_chain_break.png"
+    },
+    {
+      "icon_id": "mytar_shackled_sickle_throw",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "mytar_shackled_sickle_throw.png"
+    },
+    {
+      "icon_id": "navya_ostroga_lunge",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "navya_ostroga_lunge.png"
+    },
+    {
+      "icon_id": "neveya_mark_rupture",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "neveya_mark_rupture.png"
+    },
+    {
+      "icon_id": "nightingale_dagger_wind_gust",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "nightingale_dagger_wind_gust.png"
+    },
+    {
+      "icon_id": "nine_mor_axe_bone_guard",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "nine_mor_axe_bone_guard.png"
+    },
+    {
+      "icon_id": "nine_mor_shield_soul_dome",
+      "status": "REFINE",
+      "group": "07_mor",
+      "source": "nine_mor_shield_soul_dome.png"
+    },
+    {
+      "icon_id": "nine_mor_spear_pierce",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "nine_mor_spear_pierce.png"
+    },
+    {
+      "icon_id": "nine_mor_spear_spears",
+      "status": "REDRAW",
+      "group": "07_mor",
+      "source": "nine_mor_spear_spears.png"
+    },
+    {
+      "icon_id": "nine_mor_spear_sweep",
+      "status": "REFINE",
+      "group": "07_mor",
+      "source": "nine_mor_spear_sweep.png"
+    },
+    {
+      "icon_id": "pharaohka_water_lance",
+      "status": "REDRAW",
+      "group": "09_marine",
+      "source": "pharaohka_water_lance.png"
+    },
+    {
+      "icon_id": "poloz_serpent_grasp",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "poloz_serpent_grasp.png"
+    },
+    {
+      "icon_id": "poloz_whip_earth_rift",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "poloz_whip_earth_rift.png"
+    },
+    {
+      "icon_id": "poloz_whip_spikes",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "poloz_whip_spikes.png"
+    },
+    {
+      "icon_id": "pool_spear_underwater_dash",
+      "status": "REDRAW",
+      "group": "09_marine",
+      "source": "pool_spear_underwater_dash.png"
+    },
+    {
+      "icon_id": "serpent_crossbow_serpent_bolt",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "serpent_crossbow_serpent_bolt.png"
+    },
+    {
+      "icon_id": "seven_seas_aura",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "seven_seas_aura.png"
+    },
+    {
+      "icon_id": "seven_seas_heal",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "seven_seas_heal.png"
+    },
+    {
+      "icon_id": "seven_seas_prison",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "seven_seas_prison.png"
+    },
+    {
+      "icon_id": "seven_seas_tide",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "seven_seas_tide.png"
+    },
+    {
+      "icon_id": "skarapeya_gusli_melody",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "skarapeya_gusli_melody.png"
+    },
+    {
+      "icon_id": "skarapeya_gusli_poison_mode",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "skarapeya_gusli_poison_mode.png"
+    },
+    {
+      "icon_id": "skarapeya_gusli_venom_zone",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "skarapeya_gusli_venom_zone.png"
+    },
+    {
+      "icon_id": "skarapeya_gusli_wave",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "skarapeya_gusli_wave.png"
+    },
+    {
+      "icon_id": "skarapeya_needle_venom_thread",
+      "status": "REDRAW",
+      "group": "02_steppe",
+      "source": "skarapeya_needle_venom_thread.png"
+    },
+    {
+      "icon_id": "storm_anchor_brace",
+      "status": "REDRAW",
+      "group": "09_marine",
+      "source": "storm_anchor_brace.png"
+    },
+    {
+      "icon_id": "storm_anchor_cast",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "storm_anchor_cast.png"
+    },
+    {
+      "icon_id": "storm_harpoon_pierce",
+      "status": "REDRAW",
+      "group": "09_marine",
+      "source": "storm_harpoon_pierce.png"
+    },
+    {
+      "icon_id": "storm_staff_thunder_pulse",
+      "status": "REDRAW",
+      "group": "09_marine",
+      "source": "storm_staff_thunder_pulse.png"
+    },
+    {
+      "icon_id": "three_breath_crossbow_mode_switch",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "three_breath_crossbow_mode_switch.png"
+    },
+    {
+      "icon_id": "three_breath_crossbow_triple_volley",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "three_breath_crossbow_triple_volley.png"
+    },
+    {
+      "icon_id": "thunder_axe_passive_lightning",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "thunder_axe_passive_lightning.png"
+    },
+    {
+      "icon_id": "thunder_spear_passive_discharge",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "thunder_spear_passive_discharge.png"
+    },
+    {
+      "icon_id": "trophy_kalin_sabre_sweeping_strike",
+      "status": "REFINE",
+      "group": "05_winter",
+      "source": "trophy_kalin_sabre_sweeping_strike.png"
+    },
+    {
+      "icon_id": "tugarin_cross_slash",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "tugarin_cross_slash.png"
+    },
+    {
+      "icon_id": "tugarin_fire_ring",
+      "status": "ROUTE_CHECK",
+      "group": "08_mythic",
+      "source": "tugarin_fire_ring.png"
+    },
+    {
+      "icon_id": "tugarin_serpent_thrust",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "tugarin_serpent_thrust.png"
+    },
+    {
+      "icon_id": "victor_spear_marked_followup",
+      "status": "REDRAW",
+      "group": "08_mythic",
+      "source": "victor_spear_marked_followup.png"
+    },
+    {
+      "icon_id": "zhelva_shield_perfect_guard",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "zhelva_shield_perfect_guard.png"
+    },
+    {
+      "icon_id": "winter_captain_throw",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 0
+    },
+    {
+      "icon_id": "winter_captain_crush",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 1
+    },
+    {
+      "icon_id": "winter_captain_vortex",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 2
+    },
+    {
+      "icon_id": "winter_hammer_wave",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 3
+    },
+    {
+      "icon_id": "winter_hammer_crush",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 4
+    },
+    {
+      "icon_id": "winter_silence_wave",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 5
+    },
+    {
+      "icon_id": "winter_silence_seven",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 6
+    },
+    {
+      "icon_id": "winter_silence_execution",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 7
+    },
+    {
+      "icon_id": "winter_blades_throw",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 8
+    },
+    {
+      "icon_id": "winter_blades_behind",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 9
+    },
+    {
+      "icon_id": "winter_claw_dash",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 10
+    },
+    {
+      "icon_id": "winter_claw_flurry",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 11
+    },
+    {
+      "icon_id": "winter_bow_ice",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 19
+    },
+    {
+      "icon_id": "winter_bow_volley",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 20
+    },
+    {
+      "icon_id": "winter_crossbow_ice",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 22
+    },
+    {
+      "icon_id": "winter_crossbow_shot",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 23
+    },
+    {
+      "icon_id": "winter_queen_switch",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 24
+    },
+    {
+      "icon_id": "winter_queen_dash",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 25
+    },
+    {
+      "icon_id": "winter_queen_sweep",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 26
+    },
+    {
+      "icon_id": "winter_queen_bolt",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 27
+    },
+    {
+      "icon_id": "winter_queen_spikes",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 28
+    },
+    {
+      "icon_id": "winter_queen_golem",
+      "status": "REDRAW",
+      "group": "05_winter",
+      "source": "winter_atlas.png",
+      "cell": 29
+    },
+    {
+      "icon_id": "scorpion_double_strike",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 0
+    },
+    {
+      "icon_id": "dagger_throw",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 1
+    },
+    {
+      "icon_id": "sling_shot",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 2
+    },
+    {
+      "icon_id": "glass_dash",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 3
+    },
+    {
+      "icon_id": "hala_beam",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 4
+    },
+    {
+      "icon_id": "hala_burst",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 5
+    },
+    {
+      "icon_id": "dune_wave",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 6
+    },
+    {
+      "icon_id": "dune_smash",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 7
+    },
+    {
+      "icon_id": "mirage_trishot",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 8
+    },
+    {
+      "icon_id": "mirage_pierce",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 9
+    },
+    {
+      "icon_id": "whip_pull",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 10
+    },
+    {
+      "icon_id": "whip_sweep",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 11
+    },
+    {
+      "icon_id": "colony_summon",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 12
+    },
+    {
+      "icon_id": "colony_swarm",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 13
+    },
+    {
+      "icon_id": "colony_command",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 14
+    },
+    {
+      "icon_id": "winds_punch",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 15
+    },
+    {
+      "icon_id": "winds_barrage",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 16
+    },
+    {
+      "icon_id": "winds_crush",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 17
+    },
+    {
+      "icon_id": "lamya_fire",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 18
+    },
+    {
+      "icon_id": "lamya_solar",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 19
+    },
+    {
+      "icon_id": "lamya_vortex",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 20
+    },
+    {
+      "icon_id": "hammer_slam",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 21
+    },
+    {
+      "icon_id": "hammer_quicksand",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 22
+    },
+    {
+      "icon_id": "hammer_pillars",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 23
+    },
+    {
+      "icon_id": "ice_heal_self",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 24
+    },
+    {
+      "icon_id": "ice_heal_area",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 25
+    },
+    {
+      "icon_id": "fire_heal_self",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 26
+    },
+    {
+      "icon_id": "fire_heal_area",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 27
+    },
+    {
+      "icon_id": "mirage_draw",
+      "status": "REDRAW",
+      "group": "06_desert",
+      "source": "desert_atlas.png",
+      "cell": 28
+    },
+    {
+      "icon_id": "sea_relic_chain_sweep",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 4
+    },
+    {
+      "icon_id": "sea_relic_harpoon_volley",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 7
+    },
+    {
+      "icon_id": "sea_relic_soul_volley",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 10
+    },
+    {
+      "icon_id": "sea_relic_cross_cut",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 13
+    },
+    {
+      "icon_id": "sea_relic_spectral_dash",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 14
+    },
+    {
+      "icon_id": "sea_relic_mor_bolt",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 19
+    },
+    {
+      "icon_id": "sea_relic_abyss_beam",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 20
+    },
+    {
+      "icon_id": "sea_relic_floor_wave",
+      "status": "REFINE",
+      "group": "09_marine",
+      "source": "sea_relic_atlas.png",
+      "cell": 23
+    },
+    {
+      "icon_id": "end_kladenets_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 0
+    },
+    {
+      "icon_id": "end_kladenets_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 1
+    },
+    {
+      "icon_id": "end_kladenets_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 2
+    },
+    {
+      "icon_id": "end_watcher_lantern_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 3
+    },
+    {
+      "icon_id": "end_watcher_lantern_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 4
+    },
+    {
+      "icon_id": "end_watcher_lantern_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 5
+    },
+    {
+      "icon_id": "end_watcher_lantern_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 6
+    },
+    {
+      "icon_id": "end_dream_grimoire_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 7
+    },
+    {
+      "icon_id": "end_dream_grimoire_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 8
+    },
+    {
+      "icon_id": "end_dream_grimoire_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 9
+    },
+    {
+      "icon_id": "end_dream_grimoire_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 10
+    },
+    {
+      "icon_id": "end_primordial_bone_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 11
+    },
+    {
+      "icon_id": "end_primordial_bone_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 12
+    },
+    {
+      "icon_id": "end_primordial_bone_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 13
+    },
+    {
+      "icon_id": "end_whale_resonator_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 14
+    },
+    {
+      "icon_id": "end_whale_resonator_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 15
+    },
+    {
+      "icon_id": "end_whale_resonator_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 16
+    },
+    {
+      "icon_id": "end_whale_resonator_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 17
+    },
+    {
+      "icon_id": "end_world_eye_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 18
+    },
+    {
+      "icon_id": "end_world_eye_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 19
+    },
+    {
+      "icon_id": "end_world_eye_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 20
+    },
+    {
+      "icon_id": "end_world_eye_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 21
+    },
+    {
+      "icon_id": "end_oblivion_chain_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 22
+    },
+    {
+      "icon_id": "end_oblivion_chain_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 23
+    },
+    {
+      "icon_id": "end_oblivion_chain_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 24
+    },
+    {
+      "icon_id": "end_living_star_chalice_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 25
+    },
+    {
+      "icon_id": "end_living_star_chalice_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 26
+    },
+    {
+      "icon_id": "end_living_star_chalice_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 27
+    },
+    {
+      "icon_id": "end_living_star_chalice_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 28
+    },
+    {
+      "icon_id": "end_sphere_choir_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 29
+    },
+    {
+      "icon_id": "end_sphere_choir_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 30
+    },
+    {
+      "icon_id": "end_sphere_choir_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 31
+    },
+    {
+      "icon_id": "end_sphere_choir_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 32
+    },
+    {
+      "icon_id": "end_rift_rings_skill_0",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 33
+    },
+    {
+      "icon_id": "end_rift_rings_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 34
+    },
+    {
+      "icon_id": "end_rift_rings_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 35
+    },
+    {
+      "icon_id": "end_rift_rings_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 36
+    },
+    {
+      "icon_id": "end_void_gauntlet_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 37
+    },
+    {
+      "icon_id": "end_void_gauntlet_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 38
+    },
+    {
+      "icon_id": "end_void_gauntlet_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 39
+    },
+    {
+      "icon_id": "end_heaven_wing_skill_1",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 40
+    },
+    {
+      "icon_id": "end_heaven_wing_skill_2",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 41
+    },
+    {
+      "icon_id": "end_heaven_wing_skill_3",
+      "status": "REDRAW",
+      "group": "03_end",
+      "source": "end_relic_atlas.png",
+      "cell": 42
+    },
+    {
+      "icon_id": "academy/alchemy_acid",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 0
+    },
+    {
+      "icon_id": "academy/alchemy_cloud",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 1
+    },
+    {
+      "icon_id": "academy/alchemy_flask",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 2
+    },
+    {
+      "icon_id": "academy/alchemy_mix",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 3
+    },
+    {
+      "icon_id": "academy/archive_books",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 4
+    },
+    {
+      "icon_id": "academy/archive_cage",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 5
+    },
+    {
+      "icon_id": "academy/archive_pages",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 6
+    },
+    {
+      "icon_id": "academy/archive_quill",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 7
+    },
+    {
+      "icon_id": "academy/armor_switch",
+      "status": "SHARED_RING_SWITCH",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 16
+    },
+    {
+      "icon_id": "academy/dream_lullaby",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 17
+    },
+    {
+      "icon_id": "academy/dream_mirror",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 18
+    },
+    {
+      "icon_id": "academy/dream_moon_bolt",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 19
+    },
+    {
+      "icon_id": "academy/dream_nightmare",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 20
+    },
+    {
+      "icon_id": "academy/mentor_counter",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 21
+    },
+    {
+      "icon_id": "academy/mentor_fist",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 22
+    },
+    {
+      "icon_id": "academy/mentor_rage",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 23
+    },
+    {
+      "icon_id": "academy/mentor_shock",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 24
+    },
+    {
+      "icon_id": "academy/reality_elements",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 25
+    },
+    {
+      "icon_id": "academy/reality_rift",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 26
+    },
+    {
+      "icon_id": "academy/reality_rune_bolt",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 27
+    },
+    {
+      "icon_id": "academy/reality_rune_ring",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 28
+    },
+    {
+      "icon_id": "academy/ring_axe_axe",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 29
+    },
+    {
+      "icon_id": "academy/ring_axe_axe_break",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 30
+    },
+    {
+      "icon_id": "academy/ring_axe_axe_spin",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 31
+    },
+    {
+      "icon_id": "academy/ring_axe_axe_throw",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 32
+    },
+    {
+      "icon_id": "academy/ring_dagger_backstab",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 33
+    },
+    {
+      "icon_id": "academy/ring_dagger_dagger_combo",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 34
+    },
+    {
+      "icon_id": "academy/ring_dagger_dagger_throw",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 35
+    },
+    {
+      "icon_id": "academy/ring_dagger_daggers",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 36
+    },
+    {
+      "icon_id": "academy/ring_hammer_hammer",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 37
+    },
+    {
+      "icon_id": "academy/ring_hammer_hammer_crush",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 38
+    },
+    {
+      "icon_id": "academy/ring_hammer_hammer_lift",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 39
+    },
+    {
+      "icon_id": "academy/ring_hammer_hammer_wave",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 40
+    },
+    {
+      "icon_id": "academy/ring_spear_spear",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 41
+    },
+    {
+      "icon_id": "academy/ring_spear_spear_rush",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 42
+    },
+    {
+      "icon_id": "academy/ring_spear_spear_throw",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 43
+    },
+    {
+      "icon_id": "academy/ring_spear_spear_thrust",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 44
+    },
+    {
+      "icon_id": "academy/ring_staff_staff",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 45
+    },
+    {
+      "icon_id": "academy/ring_staff_staff_beam",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 46
+    },
+    {
+      "icon_id": "academy/ring_staff_staff_rift",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 47
+    },
+    {
+      "icon_id": "academy/ring_staff_staff_trap",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 48
+    },
+    {
+      "icon_id": "academy/ring_sword_parry",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 49
+    },
+    {
+      "icon_id": "academy/ring_sword_sword",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 50
+    },
+    {
+      "icon_id": "academy/ring_sword_sword_sweep",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 51
+    },
+    {
+      "icon_id": "academy/ring_sword_sword_wave",
+      "status": "REDRAW",
+      "group": "04_academy",
+      "source": "academy_atlas.png",
+      "cell": 52
+    }
+  ]
+}
