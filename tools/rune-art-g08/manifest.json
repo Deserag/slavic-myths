@@ -1,0 +1,35 @@
+[
+  {
+    "logical": "mor_breath",
+    "id": "rune_mor_breath",
+    "name": "Морового дыхания",
+    "size": 32,
+    "blob_sha": "4db3b9b426b574cb166182c3e7938b721c40342a",
+    "before_blob_sha": "102df413a9409672b793cab944972d9376a8d91b",
+    "reference_sha256": "5844278f98b3369cda3c4111cd401eb5ab17ec83840d0f6f5ceb298f0125e988",
+    "source": "tools/rune-art-g08/rune_mor_breath.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_mor_breath.png"
+  },
+  {
+    "logical": "dragon_flame",
+    "id": "rune_dragon_flame",
+    "name": "Драконьего пламени",
+    "size": 32,
+    "blob_sha": "1a62192d36bf9107c9fa59c8c3f16ab9b16e1dc6",
+    "before_blob_sha": "dbdf1bba63e8854ce90845e8dbe3c4522f2d32bf",
+    "reference_sha256": "5844278f98b3369cda3c4111cd401eb5ab17ec83840d0f6f5ceb298f0125e988",
+    "source": "tools/rune-art-g08/rune_dragon_flame.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_dragon_flame.png"
+  },
+  {
+    "logical": "storm_strike",
+    "id": "rune_storm_strike",
+    "name": "Буревого удара",
+    "size": 32,
+    "blob_sha": "78b85e91e349bdba4f5e9b26bfad26ba9ea49344",
+    "before_blob_sha": "3425b46f055bcad5a78e8f11b12e7489b03d057a",
+    "reference_sha256": "5844278f98b3369cda3c4111cd401eb5ab17ec83840d0f6f5ceb298f0125e988",
+    "source": "tools/rune-art-g08/rune_storm_strike.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_storm_strike.png"
+  }
+]
