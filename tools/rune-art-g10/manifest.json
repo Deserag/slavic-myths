@@ -1,0 +1,38 @@
+[
+  {
+    "logical": "tide",
+    "id": "rune_tide",
+    "name": "Прилива",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "2aa6d2a472885385af23fe58cf4897665815a8d2",
+    "before_blob_sha": "e27d7b3fc52ec982b77551b90912567221c640e8",
+    "reference_sha256": "676f37bb29e99b746c0e2e9855fcff5e3aa64e4f6d8d1ab85daa3c48e52626f2",
+    "source": "tools/rune-art-g10/rune_tide.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/marine524/rune_tide.png"
+  },
+  {
+    "logical": "abyss",
+    "id": "rune_abyss",
+    "name": "Глубин",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "e04fb24039abb6c67eed1c02f5ae2f49918c0fc8",
+    "before_blob_sha": "d9b697560a6df1a33f6f749b9890953ab3948a40",
+    "reference_sha256": "676f37bb29e99b746c0e2e9855fcff5e3aa64e4f6d8d1ab85daa3c48e52626f2",
+    "source": "tools/rune-art-g10/rune_abyss.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/marine524/rune_abyss.png"
+  },
+  {
+    "logical": "storm",
+    "id": "rune_storm",
+    "name": "Бури",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "95120dac4dc9b32788980cdaf52478d59166f451",
+    "before_blob_sha": "5a786df1e4f5ed2439d90395872cb5c70f71861c",
+    "reference_sha256": "676f37bb29e99b746c0e2e9855fcff5e3aa64e4f6d8d1ab85daa3c48e52626f2",
+    "source": "tools/rune-art-g10/rune_storm.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/marine524/rune_storm.png"
+  }
+]

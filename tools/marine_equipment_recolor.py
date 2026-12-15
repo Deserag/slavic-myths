@@ -1,4 +1,4 @@
-"""Rebuild marine resources from vanilla pixels; never change their alpha masks or UV layouts."""
+"""Rebuild marine resources; preserve vanilla-derived alpha/UVs and approved G10 rune masters."""
 import io,json,zipfile,pathlib
 from PIL import Image
 from ocean519_recolor import colorize,find_vanilla_jar,SOURCES
@@ -13,7 +13,7 @@ jobs['entity/marine/zhelva_shield']=('entity/shield_base_nopattern',turquoise)
 for name,base,tint in [('abyss_staff','blaze_rod',navy),('storm_harpoon','trident',navy),('storm_anchor','fishing_rod',navy),('storm_anchor_cast','fishing_rod_cast',navy),('tide_ring','gold_nugget',turquoise),('abyss_necklace','nautilus_shell',navy),('storm_bracelet','iron_nugget',navy),('tailwind_feather','feather',turquoise),('tsar_pike_belt','lead',bronze),('zhelva_amulet','turtle_scute',turquoise),('marine_compass','compass_16',navy),('depths_lantern','lantern',turquoise),('breathing_bowl','bowl',turquoise)]:
     jobs[f'item/ocean/{name}']=(f'item/{base}',tint)
 for name,(base,tint) in SOURCES.items(): jobs[f'item/ocean519/{name}']=(f'item/{base}',tint)
-for name,base,tint in [('abyss_elixir','potion',navy),('storm_tincture','potion',bronze),('tsar_pike_meat','cod',turquoise),('rune_tide','amethyst_shard',turquoise),('rune_abyss','amethyst_shard',navy),('rune_storm','amethyst_shard',bronze)]:
+for name,base,tint in [('abyss_elixir','potion',navy),('storm_tincture','potion',bronze),('tsar_pike_meat','cod',turquoise)]:
     jobs[f'item/marine524/{name}']=(f'item/{base}',tint)
 with zipfile.ZipFile(find_vanilla_jar()) as z:
     for out,(base,tint) in jobs.items():
@@ -27,6 +27,11 @@ with zipfile.ZipFile(find_vanilla_jar()) as z:
                         r,g,b,a=result.getpixel((x,y)); result.putpixel((x,y),(min(255,r+80),min(255,g+25),max(0,b-35),a))
         assert source.size==result.size and source.getchannel('A').tobytes()==result.getchannel('A').tobytes(),out
         path=ROOT/'textures'/f'{out}.png';path.parent.mkdir(parents=True,exist_ok=True);result.save(path)
+# G10: approved rune masters replace the old vanilla-shard recolors.
+for rune in ('rune_tide','rune_abyss','rune_storm'):
+    master=pathlib.Path(__file__).resolve().parent/'rune-art-g10'/f'{rune}.png'
+    target=ROOT/'textures/item/marine524'/master.name
+    target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(master.read_bytes())
 for name,icon in [('pharaohka_trident','marine/pharaohka_trident'),('storm_harpoon','ocean/storm_harpoon')]:
     flat={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{icon}'}}
     model={'loader':'neoforge:separate_transforms','base':{'parent':'minecraft:item/trident_in_hand','textures':{'particle':f'slavicmyths:item/{icon}'}},'perspectives':{p:flat for p in ['gui','ground','fixed']},'overrides':[{'predicate':{'throwing':1},'model':f'slavicmyths:item/{name}_throwing'}]}

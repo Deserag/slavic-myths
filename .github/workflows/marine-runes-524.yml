@@ -46,7 +46,7 @@ jobs:
               path=model['textures']['layer0']
               assert path == f'slavicmyths:item/marine524/{id}', (id,path)
               png=(assets/'textures/item/marine524'/f'{id}.png').read_bytes()
-              assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and struct.unpack('>II',png[16:24])==(16,16), id
+              assert png[:8]==bytes.fromhex('89504e470d0a1a0a') and struct.unpack('>II',png[16:24])==((32,32) if id.startswith('rune_') else (16,16)), id
               for lang in ('ru_ru','en_us'):
                   data=json.loads((assets/'lang'/f'{lang}.json').read_text(encoding='utf8'))
                   assert data[f'item.slavicmyths.{id}'], (lang,id)
