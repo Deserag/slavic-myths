@@ -1,7 +1,3 @@
 {
-  "parent": "slavicmyths:item/brew_expansion_bottle_base",
-  "textures": {
-    "liquid": "slavicmyths:item/brew_expansion_nettle_beer",
-    "particle": "slavicmyths:item/brew_expansion_nettle_beer"
-  }
+  "parent": "slavicmyths:item/nettle_beer_mug"
 }

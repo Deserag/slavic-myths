@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "slavicmyths:item/brew_empty_mug_base",
   "textures": {
-    "layer0": "slavicmyths:item/wooden_mug"
+    "wood": "slavicmyths:block/household_wood",
+    "particle": "slavicmyths:block/household_wood"
   }
 }

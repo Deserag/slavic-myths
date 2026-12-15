@@ -1,7 +1,8 @@
 {
-  "parent": "slavicmyths:item/brew_expansion_bottle_base",
+  "parent": "slavicmyths:item/brew_drink_mug_base",
   "textures": {
-    "liquid": "slavicmyths:item/brew_expansion_blueberry_mead",
-    "particle": "slavicmyths:item/brew_expansion_blueberry_mead"
+    "wood": "slavicmyths:item/brew_mug_wood_birch",
+    "particle": "slavicmyths:item/brew_mug_wood_birch",
+    "liquid": "slavicmyths:item/brew_expansion_blueberry_mead"
   }
 }

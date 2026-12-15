@@ -1,15 +1,8 @@
 {
-  "parent": "slavicmyths:item/brew_expansion_mug_base",
+  "parent": "slavicmyths:item/brew_drink_mug_base",
   "textures": {
-    "liquid": "slavicmyths:item/brew_expansion_honey_spiced_beer",
-    "label": "slavicmyths:item/brew_expansion_honey_spiced_beer"
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "custom_model_data": 1
-      },
-      "model": "slavicmyths:item/honey_spiced_beer_bottled"
-    }
-  ]
+    "wood": "slavicmyths:block/household_wood",
+    "particle": "slavicmyths:block/household_wood",
+    "liquid": "slavicmyths:item/brew_expansion_honey_spiced_beer"
+  }
 }

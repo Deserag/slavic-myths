@@ -68,7 +68,7 @@ import org.slavicmyths.brewing.*;
                     lines.add(Component.literal("• "+part.count()+" × "+String.join(" / ",names)));
                     for(var raw:part.ingredient().getItems()){
                         String id=Brewing.key(raw);
-                        if(id.equals("apple_juice_bottle")||id.equals("berry_mash"))lines.add(Component.literal(id.equals("apple_juice_bottle")?"Пресс: загрузите 4 яблока, трижды нажмите ПКМ пустой рукой, затем заберите сок и жмых.":"Пресс: загрузите 4 одинаковые ягоды, трижды нажмите ПКМ пустой рукой, заберите мезгу и жмых."));
+                        if(id.equals("apple_juice_bottle")||id.equals("berry_mash"))lines.add(Component.literal(id.equals("apple_juice_bottle")?"Пресс: загрузите 4 яблока и кружку из акации, трижды нажмите ПКМ пустой рукой, затем заберите сок и жмых.":"Пресс: загрузите 4 одинаковые ягоды, трижды нажмите ПКМ пустой рукой, заберите мезгу и жмых."));
                         else if(id.startsWith("znakhar_"))lines.add(Component.literal("Знахарский состав: откройте его собственный рецепт в JEI."));
                         else for(var upstream:vat){
                             if(upstream==recipe||!upstream.result().is(raw.getItem())||DrinkCatalog.batchBeverage(upstream.result())!=null)continue;
@@ -85,15 +85,15 @@ import org.slavicmyths.brewing.*;
                     lines.add(Component.literal("5. ПКМ подходящей пустой тарой. Выход: "+DrinkCatalog.servings(guide.beverage())+" порций. Бочонок служит для хранения и розлива, а не для дополнительного повышения качества."));
                 }else lines.add(Component.literal("3. Готовые кружки заберите из выходного слота; брожение не требуется."));
                 lines.add(Component.literal("Очки опьянения: "+BeverageItem.load(guide.beverage())));
-                var result=BeverageItem.filled(guide.beverage(),"ready",BeverageItem.mugAllowed(guide.beverage())?"wooden_mug":"dark_bottle",1);
+                var result=BeverageItem.filled(guide.beverage(),"ready",BeverageItem.vessel(guide.beverage()),1);
                 r.addIngredientInfo(result,VanillaTypes.ITEM_STACK,lines.toArray(Component[]::new));
             }
         }
         var steps=new ArrayList<Process>();
-        steps.add(new Process(List.of(new ItemStack(Items.APPLE,4)),List.of(new ItemStack(Brewing.item("apple_juice_bottle")),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
+        steps.add(new Process(List.of(new ItemStack(Items.APPLE,4),new ItemStack(Brewing.item("acacia_mug"))),List.of(new ItemStack(Brewing.item("apple_juice_bottle")),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
         for(ItemStack berry:net.minecraft.world.item.crafting.Ingredient.of(org.slavicmyths.kitchen.KitchenII.tag("berries")).getItems())steps.add(new Process(List.of(berry.copyWithCount(4)),List.of(new ItemStack(Brewing.item("berry_mash"),2),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
         Brewing.BATCHES.forEach((batch,beverage)->{
-            String vessel=BeverageItem.mugAllowed(beverage)?"wooden_mug":"dark_bottle";
+            String vessel=BeverageItem.vessel(beverage);
             for(String quality:List.of("young","ready","aged")){
                 var out=BeverageItem.filled(beverage,quality,vessel,1);out.setCount(8);
                 steps.add(new Process(List.of(new ItemStack(Brewing.item(batch)),new ItemStack(Brewing.item(vessel),8)),List.of(out),"fermentation_vat","guide.brewing."+quality));
@@ -124,10 +124,9 @@ import org.slavicmyths.brewing.*;
                 b.addSlot(RecipeIngredientRole.INPUT,4,43).addItemStack(r.result());
                 int count=DrinkCatalog.servings(g.beverage());
                 var vessels=new ArrayList<ItemStack>();
-                if(BeverageItem.mugAllowed(g.beverage()))vessels.add(new ItemStack(Brewing.item("wooden_mug"),count));
-                vessels.add(new ItemStack(Brewing.item("dark_bottle"),count));
+                vessels.add(new ItemStack(Brewing.item(BeverageItem.vessel(g.beverage())),count));
                 b.addSlot(RecipeIngredientRole.INPUT,57,43).addItemStacks(vessels);
-                var output=BeverageItem.filled(g.beverage(),g.quality(),BeverageItem.mugAllowed(g.beverage())?"wooden_mug":"dark_bottle",1);
+                var output=BeverageItem.filled(g.beverage(),g.quality(),BeverageItem.vessel(g.beverage()),1);
                 b.addSlot(RecipeIngredientRole.OUTPUT,165,43).addItemStack(output.copyWithCount(count));
             }else b.addSlot(RecipeIngredientRole.OUTPUT,165,17).addItemStack(r.result());
         }
@@ -139,7 +138,7 @@ import org.slavicmyths.brewing.*;
         public void draw(Guide g,mezz.jei.api.gui.ingredient.IRecipeSlotsView slots,GuiGraphics graphics,double x,double y){
             var font=Minecraft.getInstance().font;int ink=0xff33271f,accent=0xff79542b;
             graphics.fill(0,0,188,176,0xffeee0c4);
-            var d=DrinkCatalog.get(g.beverage());String title=d!=null?d.name().getString():BeverageItem.filled(g.beverage(),g.quality(),BeverageItem.mugAllowed(g.beverage())?"wooden_mug":"dark_bottle",1).getHoverName().getString();
+            var d=DrinkCatalog.get(g.beverage());String title=d!=null?d.name().getString():BeverageItem.filled(g.beverage(),g.quality(),BeverageItem.vessel(g.beverage()),1).getHoverName().getString();
             graphics.drawString(font,font.plainSubstrByWidth(title,184),2,3,ink,false);
             graphics.drawString(font,"1. Сырьё → чан",2,35,accent,false);
             int next=65;

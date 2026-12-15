@@ -1,0 +1,7 @@
+{
+  "parent": "slavicmyths:item/brew_empty_mug_base",
+  "textures": {
+    "wood": "slavicmyths:item/brew_mug_wood_spruce",
+    "particle": "slavicmyths:item/brew_mug_wood_spruce"
+  }
+}

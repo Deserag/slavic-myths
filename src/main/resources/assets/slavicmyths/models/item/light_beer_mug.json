@@ -4,7 +4,6 @@
     "metal": "slavicmyths:block/household_metal",
     "liquid": "slavicmyths:item/light_beer_liquid",
     "foam": "slavicmyths:item/light_beer_foam",
-    "glass": "minecraft:block/green_stained_glass",
     "particle": "slavicmyths:block/household_wood"
   },
   "elements": [
@@ -655,13 +654,5 @@
         0.8
       ]
     }
-  },
-  "overrides": [
-    {
-      "predicate": {
-        "custom_model_data": 1
-      },
-      "model": "slavicmyths:item/light_beer_bottled"
-    }
-  ]
+  }
 }
