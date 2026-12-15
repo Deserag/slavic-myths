@@ -19,11 +19,11 @@ public final class NetherBossRewards {
  public static List<String> roll(boolean morova,int looting,RandomSource random){
   String first=morova?"morova_silence_pendant":"fallen_druzhina_horn",second=morova?"rune_morova_lingering":"rune_trizna_ember_ward";
   if(random.nextBoolean()){var temp=first;first=second;second=temp;}
-  return random.nextDouble()<secondChance(looting)?List.of("legendary_soul",morova?"scroll_of_waning":"scroll_of_last_call",first,second):List.of("legendary_soul",morova?"scroll_of_waning":"scroll_of_last_call",first);
+  return random.nextDouble()<secondChance(looting)?List.of("nether_soul_iv",morova?"scroll_of_waning":"scroll_of_last_call",first,second):List.of("nether_soul_iv",morova?"scroll_of_waning":"scroll_of_last_call",first);
  }
  public static List<ItemStack> batch(boolean morova,int pairMask){
   if(pairMask<1||pairMask>3)throw new IllegalArgumentException("Invalid legendary pair mask");
-  var items=new java.util.ArrayList<ItemStack>();items.add(new ItemStack(NetherBossItems.item("legendary_soul")));items.add(new ItemStack(NetherBossItems.item(morova?"scroll_of_waning":"scroll_of_last_call")));
+  var items=new java.util.ArrayList<ItemStack>();items.add(org.slavicmyths.content.runes.SoulRewards.soul(4,1));items.add(org.slavicmyths.content.runes.SoulRewards.fragment(4,5));items.add(new ItemStack(NetherBossItems.item(morova?"scroll_of_waning":"scroll_of_last_call")));
   if((pairMask&1)!=0)items.add(new ItemStack(NetherBossItems.item(morova?"morova_silence_pendant":"fallen_druzhina_horn")));
   if((pairMask&2)!=0)items.add(new ItemStack(NetherBossItems.item(morova?"rune_morova_lingering":"rune_trizna_ember_ward")));
   return List.copyOf(items);

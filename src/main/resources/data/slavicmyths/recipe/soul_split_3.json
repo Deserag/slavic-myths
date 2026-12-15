@@ -1,0 +1,16 @@
+{
+  "type": "slavicmyths:rune_crafting",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:bound_soul"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:soul_fragment_iii",
+    "count": 8
+  },
+  "chisel": false
+}

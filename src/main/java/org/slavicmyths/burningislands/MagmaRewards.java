@@ -31,11 +31,7 @@ public final class MagmaRewards {
  }
  public static void expect(ServerPlayer p){p.getPersistentData().putLong(RECONCILE,p.getServer().overworld().getGameTime()+160);}
  public static List<ItemStack> batch(int cores){
-  var soul=new ItemStack(org.slavicmyths.content.runes.RuneFoundation.item("soul"));
-  var data=new CompoundTag();data.putBoolean("slavicmyths_infected_medium",true);
-  soul.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.of(data));
-  soul.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,net.minecraft.network.chat.Component.translatable("item.slavicmyths.infected_medium_soul"));
-  return List.of(new ItemStack(org.slavicmyths.trophy.TrophyHeads.ITEMS.get(org.slavicmyths.trophy.TrophyHeads.Kind.MAGMA_LORD).get()),new ItemStack(IslandsContent.item("magma_lord_heart")),new ItemStack(IslandsContent.item("magma_core"),cores),soul);
+  return List.of(new ItemStack(org.slavicmyths.trophy.TrophyHeads.ITEMS.get(org.slavicmyths.trophy.TrophyHeads.Kind.MAGMA_LORD).get()),new ItemStack(IslandsContent.item("magma_lord_heart")),new ItemStack(IslandsContent.item("magma_core"),cores),org.slavicmyths.content.runes.SoulRewards.soul(4,1),org.slavicmyths.content.runes.SoulRewards.fragment(4,5));
  }
  private static void deliver(ServerPlayer p){
   var list=p.getPersistentData().getCompound(KEY);long wins=list.getLong("Wins"),cores=list.getLong("Cores");int count=MagmaRewardRules.nextCores(wins,cores);if(count==0)return;

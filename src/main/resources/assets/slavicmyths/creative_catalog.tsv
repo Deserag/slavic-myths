@@ -419,6 +419,11 @@ diamond_dust	magic	components
 perunite_dust	magic	components
 thunder_crystal_powder	magic	components
 soul_fragment	magic	components
+soul_fragment_ii	magic	components
+soul_fragment_iii	magic	components
+soul_fragment_iv	magic	components
+soul_fragment_v	magic	components
+end_soul_v	magic	components
 soul	magic	components
 empowered_soul	magic	components
 bound_soul	magic	components
@@ -1187,7 +1192,7 @@ ledeya_ingot	resources	boss_material
 agneya_ingot	resources	boss_material
 neveya_ingot	resources	boss_material
 lomeya_ingot	resources	boss_material
-nether_soul_iv	resources	boss_material
+nether_soul_iv	magic	components
 nether_soul_v	resources	boss_material
 hunter_bow_core	resources	boss_material
 empowered_infernal_bow	weapons	nether_special

@@ -1,0 +1,16 @@
+{
+  "type": "slavicmyths:rune_crafting",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:empowered_soul"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:soul_fragment_ii",
+    "count": 6
+  },
+  "chisel": false
+}

@@ -44,6 +44,7 @@ public final class EndWeaponLoot {
     }
     public static void motherVictory(MotherDragon boss,ServerPlayer p){
         if(!eligible(p,boss)||!boss.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
+        org.slavicmyths.content.runes.SoulRewards.nativeVictory(boss,p,5,true);
         give(p,new ItemStack(EndWeapons.material("end_dragon_bone"),4));
         if(boss.getRandom().nextInt(100)<40)give(p,new ItemStack(EndWeapons.item(EndWeaponSpec.BONE)));
         if(boss.getRandom().nextInt(100)<org.slavicmyths.content.runes.end.EndRuneRules.DRAGON_DROP)give(p,new ItemStack(org.slavicmyths.content.runes.end.EndRunes.item("dragon_heritage_v")));

@@ -43,7 +43,9 @@ public final class BossRewardAuditGameTests {
             BossLootV25.drops(event);
             range(t, event, ingots.get(i), 2, 3);
             range(t, event, shards.get(i), 1, 3);
-            range(t, event, i < 4 ? SistersContent.NETHER_SOUL_IV.get() : SistersContent.NETHER_SOUL_V.get(), 1, 1);
+            range(t,event,SistersContent.NETHER_SOUL_IV.get(),0,0);
+            range(t,event,SistersContent.NETHER_SOUL_V.get(),0,0);
+            t.assertTrue(org.slavicmyths.content.runes.SoulRules.bossTier(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()).getPath())==4,"Sister canonical soul tier");
             if (i == 4) range(t, event, SistersContent.NEVEYA_SCYTHE.get(), 1, 1);
             if (i == 5) {
                 range(t, event, SistersContent.LOMEYA_HAMMER.get(), 1, 1);
@@ -65,8 +67,9 @@ public final class BossRewardAuditGameTests {
         range(t, event, ViyContent.VIY_EYE.get(), 1, 1);
         range(t, event, ViyContent.VIY_RING.get(), 1, 1);
         range(t, event, ViyContent.VIY_SHARD.get(), 1, 1);
-        range(t, event, SistersContent.NETHER_SOUL_IV.get(), 2, 3);
-        range(t, event, SistersContent.NETHER_SOUL_V.get(), 0, 1);
+        range(t,event,SistersContent.NETHER_SOUL_IV.get(),0,0);
+        t.assertTrue(org.slavicmyths.content.runes.SoulRules.bossTier("viy")==4,"Viy canonical soul tier");
+        range(t,event,SistersContent.NETHER_SOUL_V.get(),0,0);
         boss.discard();
         t.succeed();
     }

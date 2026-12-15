@@ -20,11 +20,12 @@ public final class BossRewardInbox {
  private static ItemStack head(TrophyHeads.Kind kind){return new ItemStack(TrophyHeads.ITEMS.get(kind).get());}
  private static List<ItemStack> batch(BossRewardAuthority.Entry e){List<ItemStack> original=switch(e.kind()){
   case "guardian_head"->List.of(head(TrophyHeads.Kind.GROVE_GUARDIAN),new ItemStack(org.slavicmyths.content.runes.netherboss.NetherProgressionRunes.item("navya_roots")));case "zharenitsa_head"->List.of(head(TrophyHeads.Kind.ZHARENITSA));
-  case "posten"->List.of(head(TrophyHeads.Kind.POSTEN),new ItemStack(HallsContent.item("posten_heart")),new ItemStack(ShadowFace.RUNE.get()),new ItemStack(org.slavicmyths.content.runes.RuneFoundation.item("soul")));
+  case "posten"->List.of(head(TrophyHeads.Kind.POSTEN),new ItemStack(HallsContent.item("posten_heart")),new ItemStack(ShadowFace.RUNE.get()),org.slavicmyths.content.runes.SoulRewards.soul(4,1),org.slavicmyths.content.runes.SoulRewards.fragment(4,5));
   case "morova_21x","trizna_21x"->org.slavicmyths.netherboss.NetherBossRewards.batch(e.kind().equals("morova_21x"),e.cores());
   case "posad_test_pair_half"->List.of();
   case "posad_test_proof","posad_test_exchange"->List.of(org.slavicmyths.posad.PosadTestProofs.token(e,e.kind().equals("posad_test_exchange")));
   case "magma"->org.slavicmyths.burningislands.MagmaRewards.batch(e.cores());default->throw new IllegalArgumentException("Unknown reward kind");};
+  if(e.kind().equals("guardian_head")||e.kind().equals("zharenitsa_head")){var extended=new ArrayList<ItemStack>(original);extended.add(org.slavicmyths.content.runes.SoulRewards.soul(4,1));extended.add(org.slavicmyths.content.runes.SoulRewards.fragment(4,5));original=extended;}
   var reward=org.slavicmyths.content.accessories.NetherAccessories.bossReward(e.kind());if(reward==null)return original;var result=new ArrayList<ItemStack>(original);result.add(new ItemStack(reward));return result;}
  public static boolean hasReceipt(CompoundTag data,String key){return data.getCompound(RECEIPTS).getBoolean(key);}
  public static void receipt(CompoundTag data,String key){var tags=data.getCompound(RECEIPTS);tags.putBoolean(key,true);data.put(RECEIPTS,tags);}

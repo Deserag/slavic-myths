@@ -217,7 +217,7 @@ public final class Chernorizets extends Monster implements NativeEncounterCombat
     @Override public void startSeenByPlayer(ServerPlayer p){super.startSeenByPlayer(p);hpBar.addPlayer(p);ritualBar.addPlayer(p);}
     @Override public void stopSeenByPlayer(ServerPlayer p){super.stopSeenByPlayer(p);hpBar.removePlayer(p);ritualBar.removePlayer(p);}
     @Override public void onRemovedFromLevel(){hpBar.removeAllPlayers();ritualBar.removeAllPlayers();super.onRemovedFromLevel();}
-    @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)clearOwned(w);hpBar.removeAllPlayers();ritualBar.removeAllPlayers();super.die(s);}
+    @Override public void die(DamageSource s){if(level() instanceof ServerLevel w)clearOwned(w);hpBar.removeAllPlayers();ritualBar.removeAllPlayers();boolean wasDead=dead;super.die(s);if(!wasDead&&dead)org.slavicmyths.content.runes.SoulRewards.nativeDeath(this,s,5,false);}
     @Override protected void dropAllDeathLoot(ServerLevel w,DamageSource s){}
     @Override public void addAdditionalSaveData(CompoundTag n){super.addAdditionalSaveData(n);CreatureHealthBalance.mark(n);if(home!=null)n.putLong("TempleHome",home.asLong());n.putBoolean("TempleBound",bound);n.putInt("Ritual",ritual());n.putLongArray("IdolSuppression",suppression);}
     @Override public void readAdditionalSaveData(CompoundTag n){super.readAdditionalSaveData(n);home=n.contains("TempleHome")?BlockPos.of(n.getLong("TempleHome")):null;bound=n.getBoolean("TempleBound");

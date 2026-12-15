@@ -1,5 +1,6 @@
 package org.slavicmyths.verify;
-import org.slavicmyths.content.runes.RuneFoundationLoot;
+import org.slavicmyths.content.runes.SoulRewards;
+import org.slavicmyths.content.runes.SoulRules;
 import org.slavicmyths.content.runes.Runes;
 
 import org.slavicmyths.entity.boss.kurgan.KurganCreature;

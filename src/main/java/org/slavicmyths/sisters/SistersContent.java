@@ -48,8 +48,8 @@ public final class SistersContent {
     public static final DeferredHolder<Item,Item> AGNEYA_INGOT = ModItems.ITEMS.register("agneya_ingot", () -> named("Слиток Агнеи",net.minecraft.world.item.Rarity.RARE,64));
     public static final DeferredHolder<Item,Item> NEVEYA_INGOT = ModItems.ITEMS.register("neveya_ingot", () -> named("Слиток Невеи",net.minecraft.world.item.Rarity.EPIC,64));
     public static final DeferredHolder<Item,Item> LOMEYA_INGOT = ModItems.ITEMS.register("lomeya_ingot", () -> named("Слиток Ломеи",net.minecraft.world.item.Rarity.EPIC,64));
-    public static final DeferredHolder<Item,Item> NETHER_SOUL_IV = ModItems.ITEMS.register("nether_soul_iv", () -> named("Адская душа IV",net.minecraft.world.item.Rarity.EPIC,16));
-    public static final DeferredHolder<Item,Item> NETHER_SOUL_V = ModItems.ITEMS.register("nether_soul_v", () -> named("Адская душа V",net.minecraft.world.item.Rarity.EPIC,16));
+    public static final DeferredHolder<Item,Item> NETHER_SOUL_IV = ModItems.ITEMS.register("nether_soul_iv", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).stacksTo(16)){@Override public void appendHoverText(net.minecraft.world.item.ItemStack stack,Item.TooltipContext context,java.util.List<net.minecraft.network.chat.Component> lines,net.minecraft.world.item.TooltipFlag flag){lines.add(net.minecraft.network.chat.Component.translatable("rune_foundation.slavicmyths.info.nether_soul_iv"));}});
+    public static final DeferredHolder<Item,Item> NETHER_SOUL_V = ModItems.ITEMS.register("nether_soul_v", () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).stacksTo(16)));
     public static final DeferredHolder<Item,Item> GNETEYA_GREAT_HAMMER=ModItems.ITEMS.register("gneteya_great_hammer",GneteyaGreatHammer::new);
     public static final DeferredHolder<Item,Item> NEVEYA_SCYTHE = ModItems.ITEMS.register("neveya_scythe", () -> new BossRewardWeapons.Weapon(true));
     public static final DeferredHolder<Item,Item> LOMEYA_HAMMER = ModItems.ITEMS.register("lomeya_hammer", () -> new BossRewardWeapons.Weapon(false));

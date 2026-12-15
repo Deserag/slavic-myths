@@ -76,7 +76,7 @@ public final class RuneCatalogOffline {
             check(MiningRuneDefinitions.tierLabel(id).equals(id.equals("mining_2")?"II":"I"),"Mining tier label");
         }
         check(RuneFoundationDefinitions.CHISEL_DURABILITY==192,"Chisel durability");
-        check(RuneFoundationDefinitions.MATERIAL_IDS.equals(List.of("iron_dust","gold_dust","coal_dust","lapis_dust","diamond_dust","perunite_dust","soul_fragment","soul","empowered_soul","bound_soul")),"Foundation material registration order");
+        check(RuneFoundationDefinitions.MATERIAL_IDS.equals(List.of("iron_dust","gold_dust","coal_dust","lapis_dust","diamond_dust","perunite_dust","soul_fragment","soul","empowered_soul","bound_soul","soul_fragment_ii","soul_fragment_iii","soul_fragment_iv","soul_fragment_v","end_soul_v")),"Foundation material registration order");
         for(int tier=-1;tier<=6;tier++) check(RuneFoundationDefinitions.material(tier).equals(tier==1?"iron":tier==2?"diamond":"perunite"),"Original substrate default");
         for(int tier=0;tier<=4;tier++) check(RuneFoundationDefinitions.tierLabel(tier).equals(new String[]{"","I","II","III","IV"}[tier]),"Tier label");
         check(org.slavicmyths.content.runes.netherboss.NetherRuneDefinitions.IDS.equals(List.of("navya_roots","unpaid_debt","beast_hunger")),"Nether registration order");

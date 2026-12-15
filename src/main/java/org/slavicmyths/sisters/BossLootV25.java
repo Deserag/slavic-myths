@@ -44,7 +44,6 @@ public final class BossLootV25 {
 
         EntityType<?> type = victim.getType();
         Item material = null, shard = null;
-        boolean upper = false;
         if (type == SistersContent.TRYASEYA.get()) {
             material = SistersContent.TRYASEYA_INGOT.get();
             shard = SistersContent.TRYASEYA_SHARD.get();
@@ -60,23 +59,14 @@ public final class BossLootV25 {
         } else if (type == SistersContent.NEVEYA.get()) {
             material = SistersContent.NEVEYA_INGOT.get();
             shard = SistersContent.NEVEYA_SHARD.get();
-            upper = true;
         } else if (type == SistersContent.LOMEYA.get()) {
             material = SistersContent.LOMEYA_INGOT.get();
             shard = SistersContent.LOMEYA_SHARD.get();
-            upper = true;
         }
         var random = victim.getRandom();
         if (material != null) {
             add(event, world, material, 2 + random.nextInt(2));
             add(event, world, shard, 1 + random.nextInt(3));
-            if (upper) {
-                add(event, world, SistersContent.NETHER_SOUL_V.get(), 1);
-                if (random.nextFloat() < .85F) add(event, world, SistersContent.NETHER_SOUL_IV.get(), 1);
-                // The old two routes could award the same soul; keep one guaranteed V.
-            } else {
-                add(event, world, SistersContent.NETHER_SOUL_IV.get(), 1);
-            }
             if (type == SistersContent.GNETEYA.get()) add(event, world, SisterRunes.item(SisterRunes.PRESSURE), 1);
             if (type == SistersContent.LEDEYA.get()) add(event, world, SisterRunes.item(SisterRunes.ICE), 1);
             if (type == SistersContent.AGNEYA.get()) add(event, world, SisterRunes.item(SisterRunes.FIRE), 1);
@@ -104,18 +94,13 @@ public final class BossLootV25 {
             add(event, world, ViyContent.VIY_EYE.get(), 1);
             add(event, world, ViyContent.VIY_SHARD.get(), 1);
             add(event, world, ViyContent.VIY_RING.get(), 1);
-            add(event, world, SistersContent.NETHER_SOUL_IV.get(), 2 + random.nextInt(2));
-            if (random.nextFloat() < .60F) add(event, world, SistersContent.NETHER_SOUL_V.get(), 1);
         } else if (type == MorovoyFireZmeyContent.BOSS.get()) {
             add(event, world, MorovoyFireZmeyContent.BONE.get(), 2 + random.nextInt(2));
             add(event, world, MorovoyFireZmeyContent.CORE.get(), 1);
-            if (random.nextFloat() < .65F) add(event, world, SistersContent.NETHER_SOUL_IV.get(), 1);
         } else if (victim instanceof MorovoyRaven raven && !raven.minion()) {
             add(event, world, MorovoyRavenContent.FEATHER.get(), 2 + random.nextInt(2));
             if (random.nextFloat() < .70F) add(event, world, MorovoyRavenContent.CORE.get(), 1);
-            if (random.nextFloat() < .65F) add(event, world, SistersContent.NETHER_SOUL_IV.get(), 1);
         } else if (victim instanceof NineMorSerpent) {
-            add(event, world, SistersContent.NETHER_SOUL_V.get(), 2 + random.nextInt(2));
         } else return;
         data.putBoolean(AWARDED, true);
         data.putBoolean(LEGACY_AWARDED, true);

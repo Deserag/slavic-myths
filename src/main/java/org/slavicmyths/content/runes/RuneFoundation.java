@@ -14,12 +14,13 @@ public final class RuneFoundation {
     static {
         ITEMS.put("rune_chisel",ModItems.ITEMS.register("rune_chisel",()->new FoundationItem("rune_chisel",new Item.Properties().durability(RuneFoundationDefinitions.CHISEL_DURABILITY))));
         for(String id:RuneFoundationDefinitions.MATERIAL_IDS)
-            ITEMS.put(id,ModItems.ITEMS.register(id,()->new FoundationItem(id,new Item.Properties())));
+            ITEMS.put(id,ModItems.ITEMS.register(id,()->new FoundationItem(id,properties(id))));
         for(int tier=1;tier<=5;tier++) {
             int t=tier;
             ITEMS.put("blank_rune_"+t,ModItems.ITEMS.register("blank_rune_"+t,()->new BlankItem(t)));
         }
     }
+    private static Item.Properties properties(String id){var p=new Item.Properties();if(id.equals("empowered_soul")||id.equals("soul_fragment_ii"))p.rarity(Rarity.UNCOMMON);if(id.equals("bound_soul")||id.equals("soul_fragment_iii"))p.rarity(Rarity.RARE);if(id.equals("end_soul_v")||id.equals("soul_fragment_iv")||id.equals("soul_fragment_v"))p.rarity(Rarity.EPIC);return p;}
     public static void init() { }
     public static Item item(String id) { return ITEMS.get(id).get(); }
     public static ItemStack blank(int tier,String material) {

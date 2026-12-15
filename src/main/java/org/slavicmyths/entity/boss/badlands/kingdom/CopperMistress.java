@@ -208,6 +208,7 @@ public final class CopperMistress extends Monster implements NativeEncounterComb
             var reward=new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.MALACHITE_SEAL.get(),2);
             p.getInventory().add(reward);
             if(!reward.isEmpty())p.drop(reward,false);
+            if(!p.isCreative()&&!p.isSpectator()&&!(p instanceof net.neoforged.neoforge.common.util.FakePlayer)&&level().getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)){org.slavicmyths.content.runes.SoulRewards.give(p,org.slavicmyths.content.runes.SoulRewards.soul(4,1));org.slavicmyths.content.runes.SoulRewards.give(p,org.slavicmyths.content.runes.SoulRewards.fragment(4,5));}
             p.displayClientMessage(Component.translatableWithFallback("message.slavicmyths.copper_mistress.reward","Хозяйка Медной горы вручила вам две малахитовые печати."),false);
         }
         return net.minecraft.world.InteractionResult.sidedSuccess(level().isClientSide);

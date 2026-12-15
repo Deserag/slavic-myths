@@ -3,21 +3,9 @@
   "inputs": [
     {
       "ingredient": {
-        "item": "slavicmyths:soul"
+        "item": "slavicmyths:soul_fragment_ii"
       },
-      "count": 1
-    },
-    {
-      "ingredient": {
-        "item": "minecraft:iron_ingot"
-      },
-      "count": 4
-    },
-    {
-      "ingredient": {
-        "item": "slavicmyths:perunite"
-      },
-      "count": 2
+      "count": 6
     }
   ],
   "result": {
