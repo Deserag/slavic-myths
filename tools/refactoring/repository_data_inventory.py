@@ -54,6 +54,7 @@ def inventory(root):
     skipped = []
     data = collections.Counter()
     json_issues = []
+    runtime_json_files = 0
     for path, digest in sorted(entries.items()):
         blobs[digest].append(path)
         file = root / path
@@ -69,6 +70,7 @@ def inventory(root):
             key = "/".join(rest[:2])
             data[key] += 1
             if file.suffix == ".json":
+                runtime_json_files += 1
                 try:
                     json.loads(file.read_text(encoding="utf-8"),
                                object_pairs_hook=duplicate_keys)
@@ -94,7 +96,8 @@ def inventory(root):
                   if len(paths) > 1 and any(p.startswith("art/") for p in paths)]
     return {"art_groups": dict(sorted(art.items())), "art_reference_candidates": refs,
             "art_exact_blob_duplicates": duplicates, "skipped_non_utf8_text": skipped,
-            "runtime_data_groups": dict(sorted(data.items())), "runtime_json_issues": json_issues,
+            "runtime_data_groups": dict(sorted(data.items())),
+            "runtime_json_files": runtime_json_files, "runtime_json_issues": json_issues,
             "limitations": "Literal and token scan only; no dynamic dependency proof. "
                            "Duplicates are tracked blob equality, not semantic equivalence."}
 
@@ -122,6 +125,7 @@ def self_test():
         assert len(report["art_exact_blob_duplicates"]) == 1
         assert {r["scope"] for r in report["art_reference_candidates"]} == {"docs", "repository"}
         assert report["runtime_data_groups"] == {"c/tags": 1, "slavicmyths/recipe": 1}
+        assert report["runtime_json_files"] == 2
         assert len(report["runtime_json_issues"]) == 1
         assert "duplicate key" in report["runtime_json_issues"][0]["error"]
     print("Repository data inventory self-test PASS")
@@ -136,6 +140,7 @@ def main():
         return
     root = Path(__file__).resolve().parents[2]
     report = inventory(root)
+    report["head"] = git(root, "rev-parse", "HEAD").decode("ascii").strip()
     out = root / "build/reports/refactoring/repository-data.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

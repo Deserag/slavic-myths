@@ -524,7 +524,7 @@ public final class LostHallsOffline {
 
     private static void rewardCrashCuts() throws Exception {
         for(int cut=1;cut<=4;cut++){
-            var folder=Files.createTempDirectory("slavic-reward-cut-");String java=Path.of(System.getProperty("java.home"),"bin","java.exe").toString();
+            var folder=Files.createTempDirectory("slavic-reward-cut-");String executable=System.getProperty("os.name","").toLowerCase(java.util.Locale.ROOT).startsWith("windows")?"java.exe":"java";String java=Path.of(System.getProperty("java.home"),"bin",executable).toString();
             var process=new ProcessBuilder(java,"-cp",System.getProperty("java.class.path"),"org.slavicmyths.verify.RewardCrashCut",folder.toString(),Integer.toString(cut)).redirectErrorStream(true).start();
             check(process.waitFor()==31,"deliberate process cut "+cut+": "+new String(process.getInputStream().readAllBytes()));
             var authority=new org.slavicmyths.losthalls.BossRewardAuthority(folder.resolve("authority.json"));
