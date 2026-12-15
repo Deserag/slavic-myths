@@ -1,7 +1,9 @@
+> Исторический пакет 1.7.2, не текущее поручение. Большие художественные листы архивированы без изменения оригиналов и статуса их утверждения: [полный исходный пакет](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.2/). Рабочие аудио, технические входы, лицензии и используемые тестами файлы сохранены. Перед изменениями сверять текущее решение владельца и код.
+
 # DOBRYNYA NIKITICH — definitive 3D appearance / geometry / pixel textures / UV
 
 ## Single authoritative reference
-`05_Visual_References/Dobrynya/APPROVED_Dobrynya_white_hair_STUBBLE_spear_shield.png`. It is the LATEST user-approved look. Any earlier bearded/brown-haired Dobrynya render is OBSOLETE; do not use it. The image is an artistic concept, not a physically correct UV template: use the exact written proportions, especially the spear, white stubble, width and height. Cross-check the separate technical front/side/back/top diagram.
+[APPROVED_Dobrynya_white_hair_STUBBLE_spear_shield.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.2/05_Visual_References/Dobrynya/APPROVED_Dobrynya_white_hair_STUBBLE_spear_shield.png). It is the LATEST user-approved look. Any earlier bearded/brown-haired Dobrynya render is OBSOLETE; do not use it. The image is an artistic concept, not a physically correct UV template: use the exact written proportions, especially the spear, white stubble, width and height. Cross-check the separate technical front/side/back/top diagram.
 
 ## Silhouette and visual differences from Ilya
 - Total standing model height **2.40 blocks**, with 2.20-block tall server collision box and 0.80-block width (fine-tune hitbox to prevent passage clipping). Character head top at visual Y=2.4, boots bottom Y=0.00.

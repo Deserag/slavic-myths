@@ -1,3 +1,5 @@
+> Исторический пакет 1.9.4, не текущее поручение. Большие художественные листы архивированы без изменения оригиналов и статуса их утверждения: [полный исходный пакет](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/). Рабочие аудио, технические входы, лицензии и используемые тестами файлы сохранены. Перед изменениями сверять текущее решение владельца и код.
+
 # 1.9.4 — ХУДОЖЕСТВЕННОЕ ТЗ: МОДЕЛИ, ТЕКСТУРЫ, АНИМАЦИИ, ПАЛИТРЫ
 
 **Основное правило:** конечные игровые модели должны выглядеть именно **в Minecraft 1.16.5** (жёсткие кубические сегменты, крупные читаемые пиксели, blockbench-подобная геометрия, плоские грани, без реалистической кожи, волос-трубок, мягких складок и гладких аниме-персонажей). Не переносить стилизацию Genshin/иллюстративное сглаживание на Хранительницу. Высококачественный рендер эталона — лишь ориентир по композиции и цветовому коду; **геометрию адаптировать к blocky Minecraft**, сохранив узнаваемый силуэт, элементы и приёмы.
@@ -5,13 +7,13 @@
 ### Карта референсов
 | Приоритет | Файл | Что брать |
 |---|---|---|
-| **1, абсолютный** | `refs/approved/01_GUARDIANS_APPROVED_BLOCKY.png` | Утверждённые варианты **обоих** боссов: заражённая/очищенная модель, ракурсы, детали и способности. У Хранительницы это **последняя исправленная более блочная версия**. |
-| 2 | `refs/details/fire_front_side_back_purified.png` | Фронт, бок, зад, очищение Стража |
-| 2 | `refs/details/water_front_side_back_purified.png` | Фронт, бок, зад, очищение Хранительницы |
-| 2 | `refs/details/fire_face_and_core_details.png`, `refs/details/water_face_hair_mor_details.png` | Ключевые элементы модели |
-| 2 | `refs/details/fire_attack_*.png`, `refs/details/water_attack_*.png` | Пространственный рисунок боевых приёмов |
-| 3 | `refs/locations/01_fire_existing_layout.png` и `02_water_existing_layout.png` | План готовых 1.9.3 сооружений, габариты и подходы |
-| 3 | `refs/locations/03_fire_existing_relic_room.png`, `04_water_existing_relic_room.png` | Декорации и локации будущих encounters |
+| **1, абсолютный** | [01_GUARDIANS_APPROVED_BLOCKY.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/approved/01_GUARDIANS_APPROVED_BLOCKY.png) | Утверждённые варианты **обоих** боссов: заражённая/очищенная модель, ракурсы, детали и способности. У Хранительницы это **последняя исправленная более блочная версия**. |
+| 2 | [fire_front_side_back_purified.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/fire_front_side_back_purified.png) | Фронт, бок, зад, очищение Стража |
+| 2 | [water_front_side_back_purified.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/water_front_side_back_purified.png) | Фронт, бок, зад, очищение Хранительницы |
+| 2 | [fire_face_and_core_details.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/fire_face_and_core_details.png), [water_face_hair_mor_details.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/water_face_hair_mor_details.png) | Ключевые элементы модели |
+| 2 | [refs/details/fire_attack_*.png](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/), [refs/details/water_attack_*.png](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/details/) | Пространственный рисунок боевых приёмов |
+| 3 | [01_fire_existing_layout.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/01_fire_existing_layout.png) и [02_water_existing_layout.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/02_water_existing_layout.png) | План готовых 1.9.3 сооружений, габариты и подходы |
+| 3 | [03_fire_existing_relic_room.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/03_fire_existing_relic_room.png), [04_water_existing_relic_room.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/04_water_existing_relic_room.png) | Декорации и локации будущих encounters |
 
 Обязательно сохранить модель/детали на всех ракурсах, а не создавать красивую только фронтальную плоскость. **Кадров с точным ортографическим видом сверху самих мобов нет**: геометрию головы, плеч и волос сверху строить на основании переднего/бокового/заднего вида и соблюдать толщину/симметрию; не трактовать перспективный вид как достоверный чертёж масштаба. Для архитектуры сверху имеются отдельные утверждённые планы 1.9.3.
 
@@ -93,6 +95,6 @@
 - Оба item render должны оставаться читаемыми при типовом масштабе inventory icon 16×16/32×32. Никаких полупрозрачных реалистичных gemstones с фоторендерингом. По условию версии **не рисовать готовый собранный амулет как уже доступный item**.
 
 ## 5. Внутри существующих построек
-- Не перестраивать весь ансамбль; сравнивать с `refs/locations/05_fire_sanctuary_approved.png`, `06_water_sanctuary_approved.png` и существующими схемами. Отдельные места encounter должны **вписываться** в комнаты 1.9.3.
+- Не перестраивать весь ансамбль; сравнивать с [05_fire_sanctuary_approved.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/05_fire_sanctuary_approved.png), [06_water_sanctuary_approved.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/06_water_sanctuary_approved.png) и существующими схемами. Отдельные места encounter должны **вписываться** в комнаты 1.9.3.
 - У Стража центральная часть пола достаточно свободна для пульса/трещин; края размечены огнеупорной декоративной плиткой, 2–3 зоны стабильной безопасности при смене огня; ритуальная чаша/постамент остаётся доступна после боя.
 - У Хранительницы центральный источник, два канала и механические затворы стоят у доступных площадок; мостики не тонут в финальной фазе; water attacks не скрывают игроков стеной из сплошного цвета.

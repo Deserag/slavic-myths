@@ -1,6 +1,8 @@
+> Исторический пакет 1.7.3, не текущее поручение. Большие художественные листы архивированы без изменения оригиналов и статуса их утверждения: [полный исходный пакет](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.3/). Рабочие аудио, технические входы, лицензии и используемые тестами файлы сохранены. Перед изменениями сверять текущее решение владельца и код.
+
 # 65×65 SKIM VALLEY — bounded structure, no mega worldgen work
 
-Approved architecture: `06_References/Approved/APPROVED_Skim_Valley_Den_Architecture.png`. Make an open elongated basin bordered with boulder cliffs and pine forest, central grass combat zone, ruined hunters' camp in southwest, natural cave entrance on north rim, bones/scraped trees. KEEP APPROVED LAYOUT; use below metric coordinates. Do not spend time building a full procedural biome or chain of structures.
+Approved architecture: [APPROVED_Skim_Valley_Den_Architecture.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.3/06_References/Approved/APPROVED_Skim_Valley_Den_Architecture.png). Make an open elongated basin bordered with boulder cliffs and pine forest, central grass combat zone, ruined hunters' camp in southwest, natural cave entrance on north rim, bones/scraped trees. KEEP APPROVED LAYOUT; use below metric coordinates. Do not spend time building a full procedural biome or chain of structures.
 
 ## Local coordinate system and footprint
 - Anchor local center (0,0,0) and horizontal local `x,z ∈ [-32,+32]` (65 blocks), surface elevation `y = 0` center meadow. North = local z -32. Rotate 0/90/180/270 according to safe terrain placement. Refer to `06_References/Technical/Valley_65x65_annotated_plan.png` for exact top-down.

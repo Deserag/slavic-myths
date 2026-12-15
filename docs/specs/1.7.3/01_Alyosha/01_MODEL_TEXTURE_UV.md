@@ -1,6 +1,8 @@
+> Исторический пакет 1.7.3, не текущее поручение. Большие художественные листы архивированы без изменения оригиналов и статуса их утверждения: [полный исходный пакет](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.3/). Рабочие аудио, технические входы, лицензии и используемые тестами файлы сохранены. Перед изменениями сверять текущее решение владельца и код.
+
 # ALYOSHA — geometry, silhouette, materials, UV/texture (REQUIRED)
 
-Approved visual reference: `06_References/Approved/APPROVED_Alyosha_BLOND_BLUE_EYES.png`, not the previous dark-haired sheet. Four views + actions in approved board. The approved design must take precedence over any generic model in mod.
+Approved visual reference: [APPROVED_Alyosha_BLOND_BLUE_EYES.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.3/06_References/Approved/APPROVED_Alyosha_BLOND_BLUE_EYES.png), not the previous dark-haired sheet. Four views + actions in approved board. The approved design must take precedence over any generic model in mod.
 
 ## Identity and scale
 - Young man, clever lively expression, **messy wheat-blond gold hair**, **saturated blue eyes**, pale skin, **NO beard**. Tall approximately **2.15 blocks / 34.4 model pixels at default 16 units per block**. Do not make him as wide/tall as 2.5-block Ilya, and do not dress him in Dobrynya's gray plate armor.

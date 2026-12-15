@@ -1,3 +1,5 @@
+> Исторический пакет 1.7.3, не текущее поручение. Большие художественные листы архивированы без изменения оригиналов и статуса их утверждения: [полный исходный пакет](https://github.com/Deserag/slavic-myths/tree/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.7.3/). Рабочие аудио, технические входы, лицензии и используемые тестами файлы сохранены. Перед изменениями сверять текущее решение владельца и код.
+
 # SLAVIC MYTHS 1.7.3 — content index
 
 This package contains: comprehensive English implementation specification, 3 user-approved visual reference boards, technical palette/geometry/floorplan/item-icon PNG images, original game-ready 48kHz mono OGG effects with provenance manifest, and exact acceptance scenarios. It is **not** the finished Minecraft mod.
