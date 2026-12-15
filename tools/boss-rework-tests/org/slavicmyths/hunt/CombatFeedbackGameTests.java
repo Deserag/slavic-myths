@@ -36,12 +36,14 @@ public final class CombatFeedbackGameTests {
  private static void predator(GameTestHelper t,double range,int height,boolean roof){
   var p=actor(t,height);var anchor=p.position();var b=ModEntities.CURSED_VOLKOLAK.get().create(t.getLevel());b.moveTo(anchor.add(0,0,-range));t.getLevel().addFreshEntity(b);
   if(roof){var at=b.blockPosition();for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)t.getLevel().setBlock(at.offset(x,2,z),Blocks.STONE.defaultBlockState(),3);}
-  Set<CursedVolkolak.Move> moves=new HashSet<>();int[] firstHit={-1};
-  t.onEachTick(()->{moves.add(b.move());if(p.getHealth()<400&&firstHit[0]<0)firstHit[0]=(int)t.getTick();if(!p.isPassenger()){p.moveTo(anchor);p.setDeltaMovement(Vec3.ZERO);}});
+  Set<CursedVolkolak.Move> moves=new HashSet<>();int[] firstHit={-1};StringJoiner trace=new StringJoiner(" | ");
+  t.onEachTick(()->{moves.add(b.move());if(p.getHealth()<400&&firstHit[0]<0)firstHit[0]=(int)t.getTick();if(t.getTick()%10==0){var target=b.getTarget();trace.add("t="+t.getTick()+" bossTick="+b.tickCount+" alive="+b.isAlive()+" removed="+b.isRemoved()+" noAI="+b.isNoAi()+" distance="+b.distanceTo(p)+" target="+(target==null?"none":target==p?"probe":target.getUUID().toString())+" los="+b.hasLineOfSight(p)+" navDone="+b.getNavigation().isDone()+" grounded="+b.onGround()+" move="+b.move()+" bossPos="+b.position()+" playerPos="+p.position());}if(!p.isPassenger()){p.moveTo(anchor);p.setDeltaMovement(Vec3.ZERO);}});
   t.runAfterDelay(120,()->{System.out.println("PREDATOR range="+range+" roof="+roof+" firstHit="+firstHit[0]+" HP="+p.getHealth()+" moves="+moves+" finalRange="+b.distanceTo(p));
-   t.assertTrue(firstHit[0]>=0&&firstHit[0]<80,"AI never attacked an unprovoking survival player: "+moves);
+   System.out.println("PREDATOR_TRACE range="+range+" "+trace);
+   boolean stayedLow=!b.upright();b.discard();p.discard();
+   t.assertTrue(firstHit[0]>=0&&firstHit[0]<80,"AI never attacked an unprovoking survival player: "+moves+" trace="+trace);
    t.assertTrue(moves.stream().anyMatch(m->m==CursedVolkolak.Move.BITE||m==CursedVolkolak.Move.CLAW_L||m==CursedVolkolak.Move.CLAW_R),"No ordinary pressure attack");
-   if(roof)t.assertTrue(!b.upright(),"Stood through the roof");b.discard();p.discard();t.succeed();});
+   if(roof)t.assertTrue(stayedLow,"Stood through the roof");t.succeed();});
  }
  @GameTest(template="empty",timeoutTicks=150) public static void predatorAttacksPassivePlayerAtDeadZone(GameTestHelper t){predator(t,2.7,60,false);}
  @GameTest(template="empty",timeoutTicks=150) public static void predatorClosesSixBlockGap(GameTestHelper t){predator(t,6,90,false);}
