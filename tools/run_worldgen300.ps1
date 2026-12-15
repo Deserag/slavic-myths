@@ -19,9 +19,29 @@ else{
  Set-Content -LiteralPath (Join-Path $qaDirectory 'eula.txt') 'eula=true'
  Set-Content -LiteralPath (Join-Path $qaDirectory 'server.properties') "level-seed=$Seed`nonline-mode=false`nserver-ip=127.0.0.1`nserver-port=0`nview-distance=2`nsimulation-distance=2`ndifficulty=normal`nmax-tick-time=60000`n"
 }
+function Find-QaPython {
+ # Prefer Python 3.12, then the default launcher and PATH interpreters.
+ # The resource verifier requires Pillow; never install packages implicitly.
+ $candidates=@()
+ foreach($launcher in @(Get-Command py.exe -CommandType Application -ErrorAction SilentlyContinue)){
+  $candidates+=@{Executable=$launcher.Source; Prefix=@('-3.12')}
+  $candidates+=@{Executable=$launcher.Source; Prefix=@()}
+ }
+ foreach($interpreter in @(Get-Command python.exe -CommandType Application -ErrorAction SilentlyContinue)){
+  $candidates+=@{Executable=$interpreter.Source; Prefix=@()}
+ }
+ $ErrorActionPreference='Continue'
+ $PSNativeCommandUseErrorActionPreference=$false
+ foreach($candidate in $candidates){
+  $probe=@($candidate.Prefix)+@('-c','from PIL import Image')
+  & $candidate.Executable @probe *> $null
+  if($LASTEXITCODE -eq 0){return $candidate}
+ }
+ throw 'No Python interpreter with Pillow found. Install Pillow in your existing Python environment (for example: py -3.12 -m pip install Pillow).'
+}
 function Invoke-QaNative {
  param([string]$Executable,[string[]]$Arguments,[string]$Stage)
- $command=Get-Command $Executable -CommandType Application -ErrorAction Stop
+ $command=Get-Command $Executable -CommandType Application -ErrorAction Stop | Select-Object -First 1
  $log=Join-Path $qaDirectory ($Stage+'-'+$Mode+'.log')
  Write-Host "START $Stage | log: $log"
  # Windows PowerShell 5.1 converts redirected native stderr into error records.
@@ -40,7 +60,9 @@ Push-Location $qaRoot
 try{
  $gradle=Join-Path $qaRoot 'gradlew.bat'
  if(-not $SkipBuild){Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','clean','build','--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2') -Stage 'build'}
- Invoke-QaNative -Executable 'python' -Arguments @('-X','utf8','tools/verify_current_resources.py') -Stage 'resources'
+ $python=Find-QaPython
+ Write-Host ('Python: '+$python.Executable+' '+($python.Prefix -join ' '))
+ Invoke-QaNative -Executable $python.Executable -Arguments (@($python.Prefix)+@('-X','utf8','tools/verify_current_resources.py')) -Stage 'resources'
  Get-ChildItem -LiteralPath build/libs -Filter '*.jar' | Get-FileHash -Algorithm SHA256 | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $qaDirectory ('jar-'+$Mode+'.json'))
  Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','-I','tools/worldgen300.gradle','runWorldgen300Server',"-Pqa300Run=$Name","-Pqa300Mode=$Mode",'--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1024M -XX:ActiveProcessorCount=2') -Stage 'runtime'
  $qaResult=Join-Path $qaDirectory $(if($Mode -eq 'census'){'census300.json'}elseif($Mode.StartsWith('yaga')){'yaga300-'+$Mode+'.json'}elseif($Mode -eq 'story'){'story300.json'}elseif($Mode -eq 'legacy'){'legacy300.json'}elseif($Mode -eq 'survey'){'survey300.json'}else{'worldgen300.json'})
