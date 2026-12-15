@@ -45,7 +45,7 @@ def tool_masks(family):
   d.polygon([(31,18),(39,18),(47,22),(47,31),(43,36),(35,32),(31,30)],fill=255)
  return handle,head
 
-def image(id):
+def legacy_image(id):
  family,tier=id.rsplit('_',1);iv=tier=='iv';im=frame(iv);d=ImageDraw.Draw(im)
  if family=='farmer':dark,mid,light='#3d7750','#88bb69','#d0e69c'
  else:dark,mid,light='#265d4d','#62ad88','#b1dfb0'
@@ -80,9 +80,14 @@ def image(id):
    d.point((48,44),fill=mid)
  return im
 
+# 2026-12-15 #602: use the same current masters as runes102_all.
+def image(id):
+ if id not in IDS:raise KeyError(id)
+ with Image.open(ROOT/'tools/rune-art-g01'/f'rune_{id}.png') as im:return im.convert('RGBA')
+
 def apply(root=ROOT):
  for id in IDS:
-  im=image(id)
+  source=(ROOT/'tools/rune-art-g01'/f'rune_{id}.png').read_bytes()
   for directory in ['tools/tool-runes-art','src/main/resources/assets/slavicmyths/textures/item']:
-   p=Path(root)/directory/f'rune_{id}.png';p.parent.mkdir(parents=True,exist_ok=True);im.save(p)
+   p=Path(root)/directory/f'rune_{id}.png';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(source)
 if __name__=='__main__':apply()

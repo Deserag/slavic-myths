@@ -59,7 +59,7 @@ def tool_image(id,tier):
   d.rectangle((45,43,46,44),fill='#dfbb70')
  return im
 
-def image(id):
+def legacy_image(id):
  spec=BY_ID[id];tier=spec['tier'];size=spec['size'];scale=size//16
  if any(id.startswith('rune_'+s+'_') for s in ['miner','excavator','farmer','lumberjack']):return tool_image(id,tier)
  im=plate(tier,size);d=ImageDraw.Draw(im)
@@ -129,18 +129,27 @@ def image(id):
    d.line((x*scale,y*scale,x*scale+2,y*scale),fill=hi)
  return im
 
+# 2026-12-15 #602: approved carved rune-stone source PNGs supersede legacy plates.
+def image(id):
+ if id not in BY_ID:raise KeyError(id)
+ with Image.open(ROOT/'tools/rune-art-g01'/f'{id}.png') as im:return im.convert('RGBA')
+
 def master_paths(id):
  logical=id.removeprefix('rune_')
  if any(logical==f'{f}_{t}' for f in ['miner','excavator','farmer','lumberjack'] for t in ['iii','iv']):return ['tools/tool-runes-art/'+id+'.png']
  if id in ['blank_rune_4','rune_unbreakable_iv','rune_perun_rage_iv','rune_forest_spirit_iv','rune_mastery_iv']:return ['tools/runes-craft-art/'+id+'.png']
  return []
+
 def write_owned(path):
  p=Path(path)
  if p.stem not in BY_ID or not p.as_posix().endswith('/assets/slavicmyths/textures/item/'+p.stem+'.png'):return False
- p.parent.mkdir(parents=True,exist_ok=True);image(p.stem).save(p);return True
+ p.parent.mkdir(parents=True,exist_ok=True)
+ p.write_bytes((ROOT/'tools/rune-art-g01'/f'{p.stem}.png').read_bytes());return True
+
 def apply(root=ROOT):
  for id in IDS:
-  im=image(id)
+  source=(ROOT/'tools/rune-art-g01'/f'{id}.png').read_bytes()
   for rel in ['src/main/resources/assets/slavicmyths/textures/item/'+id+'.png']+master_paths(id):
-   p=Path(root)/rel;p.parent.mkdir(parents=True,exist_ok=True);im.save(p)
+   p=Path(root)/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(source)
+
 if __name__=='__main__':apply()
