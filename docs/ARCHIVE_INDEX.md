@@ -262,3 +262,12 @@
 | design/previews, актуальные weapon/rune/armor audits | текущая работа, не архивировать автоматически. |
 
 Не ослаблять проверку SHA, не менять код тестов ради очистки. Удаление из main не удаляет объекты из Git history и не уменьшает гарантированно размер полной истории клона. Новые промежуточные кадры хранить вне git; принятые референсы и входы сборки сохранять.
+
+
+## Восьмой проход — исторические материалы корня (15.12.2026)
+
+Удалены три неисполняемых исторических файла (50037 байт): резервная модель с конфликтами, старое поручение Posad и superseded handoff. Оригиналы сохранены в Git; ссылки в ручном чек-листе и архивном README перенаправлены на неизменяемый снимок. CSV предыдущей миграции оставлен как исторический журнал, не как перечень обязательных входов.
+
+- [docs/archive/root/SistersModel.backup.txt](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/SistersModel.backup.txt)
+- [docs/archive/root/gpt_task.txt](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/gpt_task.txt)
+- [docs/archive/root/STATUS_HANDOFF.md](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/STATUS_HANDOFF.md)
