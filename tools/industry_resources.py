@@ -7,6 +7,8 @@ A=ROOT/'assets/slavicmyths';D=ROOT/'data/slavicmyths'
 def js(path,value):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def png(path,im):
+    if path == A/'textures/item/stone_path_amulet.png':
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g03'/'masters'/path.name).read_bytes());return
     if path == A/'textures/item/prospectors_ring.png':
         path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g02'/'masters'/path.name).read_bytes());return
     # #602 G03: keep approved rune masters, including on historical industry exports.

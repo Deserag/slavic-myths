@@ -133,6 +133,7 @@ def icons():
    d.polygon([(16,2),(18,6),(16,9),(14,6)],fill=ice);d.line((16,13,16,21),fill=white);d.line([(13,15),(19,19)],fill=ice);d.line([(19,15),(13,19)],fill=ice)
   (A/'textures/item').mkdir(parents=True,exist_ok=True)
   if name in ('frost_resistance_rune','frost_rune'):(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g07'/f'{name}.png').read_bytes())
+  elif name=='frost_mirror':(A/f'textures/item/{name}.png').write_bytes((R/'tools/accessory-art-g03/masters'/f'{name}.png').read_bytes())
   else:im.save(A/f'textures/item/{name}.png')
   if name!='morozko_staff':write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}})
 def audio():

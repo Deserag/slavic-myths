@@ -73,6 +73,8 @@ def apply(root=ROOT):
   tex=a/f'textures/item/{id}.png';tex.parent.mkdir(parents=True,exist_ok=True)
   if id in {'harvest_ring','perun_ring','pool_ring','resin_ring','spark_ring'}:
    tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g02'/'masters'/tex.name).read_bytes())
+  elif id in {'depth_amulet','leshy_necklace','obereg_padayuschey_zvezdy','odnoglazyy_obereg','veles_amulet','zolny_obereg'}:
+   tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g03'/'masters'/tex.name).read_bytes())
   else:sprite(rows).save(tex)
   model=a/f'models/item/{id}.json';gui={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{id}'}}
   if id in OLD:

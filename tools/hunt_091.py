@@ -84,7 +84,9 @@ def art(name):
    for pts in [[(32,65),(43,71),(39,91),(47,104)],[(89,63),(78,75),(89,91),(80,110)],[(51,25),(64,30),(75,26)]]:line(pts,'#F45B16',2)
   else:spiral(62,83,28);spiral(61,31,7)
   cord([(31,53),(15,61),(11,90)],key,3);bead(13,75,'bone');tassel(12,98,key);cord([(91,53),(103,64),(104,88)],key,3);fang(94,62);tassel(112,94,key);bead(81,54,'leather');bead(48,54,'bone');line([(37,71),(32,85),(38,103)],'#50464A',2)
- size=256 if name in SMALL else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True);im.resize((size,size),Image.Resampling.NEAREST).save(path)
+ size=256 if name in SMALL else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
+ if name=='obereg_padayuschey_zvezdy':path.write_bytes((R/'tools/accessory-art-g03/masters'/path.name).read_bytes())
+ else:im.resize((size,size),Image.Resampling.NEAREST).save(path)
 def atlas(name):
  colors=['#24191A','#35201D','#771D15','#F34E13','#FFC33A','#D7DEE2','#9BA8B1','#292C31','#8DE5FF','#6B2529','#657583','#1E2125','#6B4A32','#C5BBAA','#45494D','#41536A']
  im=Image.new('RGBA',(512,512));d=ImageDraw.Draw(im);rng=random.Random(911)

@@ -124,6 +124,7 @@ def icons():
    d.line((16,10,16,25),fill=violet,width=2);d.line([(11,13),(21,21),(16,25),(11,21),(21,13)],fill=ice,width=1)
   (A/'textures/item').mkdir(parents=True,exist_ok=True)
   if name =='rune_of_waning':(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g07'/f'{name}.png').read_bytes())
+  elif name=='black_wing_amulet':(A/f'textures/item/{name}.png').write_bytes((R/'tools/accessory-art-g03/masters'/f'{name}.png').read_bytes())
   else:im.save(A/f'textures/item/{name}.png')
   if name!='karachun_scythe':write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
 def audio():

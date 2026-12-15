@@ -68,7 +68,9 @@ def art(n):
   d.polygon([(66,56),(160,41),(206,80),(205,176),(172,211),(69,195),(43,148)],fill='#25272B',outline='#81766A');d.polygon([(64,69),(158,56),(193,86),(191,161),(168,191),(72,179),(55,145)],fill='#171719');d.line([(48,147),(79,198),(169,213),(203,179)],fill='#45494D',width=8)
   for x,y in [(76,83),(171,80),(91,162),(171,169)]:ellipse((x-7,y-7,x+7,y+7),'#A9792F')
   snake(132,125,23)
- im=im.resize((256 if n in SMALL else 512,)*2,Image.Resampling.NEAREST);im.save(A/f'textures/item/{n}.png')
+ if n=='odnoglazyy_obereg':(A/f'textures/item/{n}.png').write_bytes((R/'tools/accessory-art-g03/masters'/f'{n}.png').read_bytes())
+ else:
+  im=im.resize((256 if n in SMALL else 512,)*2,Image.Resampling.NEAREST);im.save(A/f'textures/item/{n}.png')
 
 def generate():
  langs={l:json.loads((A/f'lang/{l}.json').read_text('utf8')) for l in ['ru_ru','en_us']}

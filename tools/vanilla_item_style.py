@@ -170,7 +170,9 @@ def apply():
    assert model.is_file(),name
    data=json.loads(model.read_text(encoding='utf8'))
    assert f'slavicmyths:item/{name}' in json.dumps(data), 'Not a GUI sprite: '+name
-   sprite(kind,name).save(A/'textures/item'/f'{name}.png')
+   if name in {'grivna','lunula','obereg_padayuschey_zvezdy','odnoglazyy_obereg','zolny_obereg'}:
+    (A/'textures/item'/f'{name}.png').write_bytes((Path(__file__).resolve().parent/'accessory-art-g03'/'masters'/f'{name}.png').read_bytes())
+   else:sprite(kind,name).save(A/'textures/item'/f'{name}.png')
  from trophy111_art import FIX as t2_ids, write as write_t2
  for name in t2_ids:write_t2(name,A/'textures/item')
 

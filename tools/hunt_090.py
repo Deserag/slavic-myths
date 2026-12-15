@@ -91,7 +91,9 @@ def art(name):
   d.ellipse((73,69,91,95),fill='#4B4E50',outline='#828383',width=3);sign(82,81,5,'#7E1C20');rect((74,53,78,65),'iron')
  elif name=='pustoy_ritualny_sosud':
   material([(47,34),(76,33),(80,48),(95,58),(106,77),(103,100),(93,113),(38,114),(23,100),(23,78),(35,55),(45,47)],'coal');rect((49,17,75,31),'iron');rect((51,30,74,47),'coal');cord([(46,39),(75,37),(85,46)],4);sign(65,82,20);tag(96,50);d.line([(39,65),(31,79),(33,93)],fill='#3A393B',width=4)
- size=256 if name in INGREDIENTS else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True);im.resize((size,size),Image.Resampling.NEAREST).save(path)
+ size=256 if name in INGREDIENTS else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
+ if name=='zolny_obereg':path.write_bytes((R/'tools/accessory-art-g03/masters'/path.name).read_bytes())
+ else:im.resize((size,size),Image.Resampling.NEAREST).save(path)
 
 def atlas(name,oven):
  colors=[(36,28,24),(142,107,57),(28,24,22),(241,83,23),(20,17,17),(91,58,43),(255,125,20),(138,32,39),(75,78,80),(216,199,165),(98,93,86),(40,35,32),(52,47,42),(80,67,46),(35,30,27),(61,56,53)] if oven else [(87,84,88),(133,128,128),(38,36,38),(216,199,165),(45,19,23),(91,58,43),(199,30,32),(138,32,39),(75,78,80),(216,199,165),(79,73,75),(40,37,42),(52,47,48),(80,67,46),(35,30,27),(61,56,53)]
