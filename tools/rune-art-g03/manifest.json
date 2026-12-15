@@ -1,0 +1,32 @@
+[
+  {
+    "logical": "mining_1",
+    "id": "mining_rune_1",
+    "name": "Рудокоп I",
+    "size": 32,
+    "blob_sha": "09c4bffc086638e5f215fe9bd7687b449e7bd074",
+    "before_blob_sha": "02eea09c0f69f5e98dc01a567406560a87dc3564",
+    "source": "tools/rune-art-g03/mining_rune_1.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/mining_rune_1.png"
+  },
+  {
+    "logical": "mining_2",
+    "id": "mining_rune_2",
+    "name": "Рудокоп II",
+    "size": 32,
+    "blob_sha": "1af425b1c50765b25e001fc3b236165ca4764a12",
+    "before_blob_sha": "ce0f1f2927995a850622afc66c40ba213a270710",
+    "source": "tools/rune-art-g03/mining_rune_2.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/mining_rune_2.png"
+  },
+  {
+    "logical": "fortune_1",
+    "id": "fortune_rune_1",
+    "name": "Удачливый старатель I",
+    "size": 32,
+    "blob_sha": "daf8e782120b2b9d06f761472f150ad139ae8e52",
+    "before_blob_sha": "511aa8ec81fd37f6e1bd017ad45509d86c4f42e0",
+    "source": "tools/rune-art-g03/fortune_rune_1.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/fortune_rune_1.png"
+  }
+]
