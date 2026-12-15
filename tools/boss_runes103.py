@@ -7,7 +7,11 @@ ROOT=Path(__file__).resolve().parents[1]
 IDS=('stomp','dispelling','pursuit','suppression','battle_line','mor_breath','dragon_flame','storm_strike','earth_heart_iii','earth_lord_iv')
 SIZES={id:(64 if id in IDS[:5] or id=='earth_heart_iii' else 32) for id in IDS}
 
+G05_IDS=('earth_heart_iii','earth_lord_iv')
+
 def image(id):
+ if id in G05_IDS:
+  with Image.open(ROOT/'tools/rune-art-g05'/f'rune_{id}.png') as im:return im.convert('RGBA')
  size=SIZES[id];s=size//32;im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im)
  def poly(points,c):d.polygon([(x*s,y*s) for x,y in points],fill=c)
  def line(points,c,w=1):d.line([(x*s,y*s) for x,y in points],fill=c,width=w*s)
@@ -87,7 +91,10 @@ def image(id):
 def write_owned(path):
  p=Path(path);id=p.stem.removeprefix('rune_')
  if id not in IDS or not p.as_posix().endswith('/assets/slavicmyths/textures/item/rune_'+id+'.png'):return False
- p.parent.mkdir(parents=True,exist_ok=True);image(id).save(p);return True
+ p.parent.mkdir(parents=True,exist_ok=True)
+ if id in G05_IDS:p.write_bytes((ROOT/'tools/rune-art-g05'/f'rune_{id}.png').read_bytes())
+ else:image(id).save(p)
+ return True
 
 def apply(root=ROOT):
  for id in IDS:write_owned(Path(root)/f'src/main/resources/assets/slavicmyths/textures/item/rune_{id}.png')

@@ -1,0 +1,32 @@
+[
+  {
+    "logical": "earth_heart_iii",
+    "id": "rune_earth_heart_iii",
+    "name": "Сердца Земли III",
+    "size": 64,
+    "blob_sha": "71d07ee976cc13b700547df88b837dabdef4dccf",
+    "before_blob_sha": "a625759c81c497a6abf00b30c8dfcf4f2a1bf171",
+    "source": "tools/rune-art-g05/rune_earth_heart_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_earth_heart_iii.png"
+  },
+  {
+    "logical": "earth_lord_iv",
+    "id": "rune_earth_lord_iv",
+    "name": "Земного Владыки IV",
+    "size": 32,
+    "blob_sha": "18ef2bfc54c6caf5e06ccf742f80cecc86598817",
+    "before_blob_sha": "35b5e075ade89ba27b7a57117370817ce29cdee9",
+    "source": "tools/rune-art-g05/rune_earth_lord_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_earth_lord_iv.png"
+  },
+  {
+    "logical": "veles_oath_iv",
+    "id": "rune_veles_oath_iv",
+    "name": "Велесовой клятвы IV",
+    "size": 64,
+    "blob_sha": "69fa3a91b714c1276efe048214ccd1b862f6e28e",
+    "before_blob_sha": "8742c2afbb7ca2502f2bdf4cb0809e83bc7a7d81",
+    "source": "tools/rune-art-g05/rune_veles_oath_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_veles_oath_iv.png"
+  }
+]
