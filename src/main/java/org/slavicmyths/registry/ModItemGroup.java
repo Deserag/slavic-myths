@@ -14,7 +14,7 @@ import org.slavicmyths.content.runes.RuneFoundation;
 public final class ModItemGroup {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, "slavicmyths");
     public static final String[] IDS = CreativeCatalog.TABS.toArray(String[]::new);
-    private static final int[] DISPLAY_ORDER = {0, 1, 2, 3, 9, 4, 5, 6, 12, 7, 10, 8, 11};
+    private static final int[] DISPLAY_ORDER = {0, 1, 2, 3, 9, 4, 5, 6, 12, 7, 13, 10, 8, 11};
     public static final List<DeferredHolder<CreativeModeTab, CreativeModeTab>> THEMATIC = new ArrayList<>();
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB;
     /** Dedicated creative inventory tab for vessels, shipyard tools and future ship upgrades. */
@@ -86,6 +86,7 @@ public final class ModItemGroup {
             case 10 -> ModItems.LUNULA.get();
             case 11 -> org.slavicmyths.trophy.TrophyHeads.ITEMS.get(org.slavicmyths.trophy.TrophyHeads.Kind.POSTEN).get();
             case 12 -> org.slavicmyths.furniture.Furniture.get("pine_chair").asItem();
+            case 13 -> org.slavicmyths.content.runes.RitualRunes.item("eternal_flame");
             default -> throw new IllegalArgumentException("Unknown creative category " + category);
         };
     }
@@ -136,8 +137,8 @@ public final class ModItemGroup {
 
     public static List<ItemStack> stacks(int category) {
         var result = new ArrayList<ItemStack>();
-        // Preserve typed blank substrates beside their own tier, without duplicate default stacks.
-        var blanks = category == 7 ? RuneFoundation.creative().stream()
+        // Preserve typed blank substrates in the rune tab, without duplicate default stacks.
+        var blanks = category == 13 ? RuneFoundation.creative().stream()
                 .filter(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().startsWith("blank_rune_"))
                 .toList() : List.<ItemStack>of();
         for (var item : items(category)) {

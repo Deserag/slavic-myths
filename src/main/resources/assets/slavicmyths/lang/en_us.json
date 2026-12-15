@@ -1615,6 +1615,8 @@
   "itemGroup.slavicmyths.armor": "Armor & Equipment",
   "itemGroup.slavicmyths.decor": "Building & Decoration",
   "itemGroup.slavicmyths.magic": "Magic & Rituals",
+  "itemGroup.slavicmyths.runes": "Runes",
+  "item.slavicmyths.rune_tremor_iii": "Tremor Rune III",
   "itemGroup.slavicmyths.mobs": "Creatures",
   "advancement.slavicmyths.garden_harvest.title": "Forest Harvest",
   "advancement.slavicmyths.garden_harvest.description": "Harvest one of the new berries",

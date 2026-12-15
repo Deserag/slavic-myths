@@ -12,6 +12,8 @@ TAB_NAMES = {
     'armor': ('Броня и снаряжение', 'Armor & Equipment'),
     'decor': ('Строительство и декор', 'Building & Decoration'),
     'magic': ('Магия и ритуалы', 'Magic & Rituals'),
+    'runes': ('Руны', 'Runes'),
+    'furniture': ('Мебель', 'Furniture'),
     'mobs': ('Существа', 'Creatures'),
     'accessories': ('Украшения и аксессуары', 'Jewelry & Accessories'),
     'heads': ('Головы боссов', 'Boss Heads & Trophies'),
