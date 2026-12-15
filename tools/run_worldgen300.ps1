@@ -19,16 +19,30 @@ else{
  Set-Content -LiteralPath (Join-Path $qaDirectory 'eula.txt') 'eula=true'
  Set-Content -LiteralPath (Join-Path $qaDirectory 'server.properties') "level-seed=$Seed`nonline-mode=false`nserver-ip=127.0.0.1`nserver-port=0`nview-distance=2`nsimulation-distance=2`ndifficulty=normal`nmax-tick-time=60000`n"
 }
-$qaPreviousJava=$env:JAVA_HOME
+function Invoke-QaNative {
+ param([string]$Executable,[string[]]$Arguments,[string]$Stage)
+ $command=Get-Command $Executable -CommandType Application -ErrorAction Stop
+ $log=Join-Path $qaDirectory ($Stage+'-'+$Mode+'.log')
+ Write-Host "START $Stage | log: $log"
+ # Windows PowerShell 5.1 converts redirected native stderr into error records.
+ # Keep terminating errors for PowerShell operations outside this native invocation.
+ $ErrorActionPreference='Continue'
+ $PSNativeCommandUseErrorActionPreference=$false
+ & $command.Source @Arguments 2>&1 | Out-File -LiteralPath $log -Encoding utf8 -ErrorAction Stop
+ $code=$LASTEXITCODE
+ if($code -ne 0){
+  Get-Content -LiteralPath $log -Tail 60 | Out-Host
+  throw "$Stage failed (exit $code); see $log"
+ }
+ Write-Host "PASS $Stage"
+}
 Push-Location $qaRoot
 try{
- $env:JAVA_HOME='C:/Program Files/Java/jdk-21.0.12'
- if(-not $SkipBuild){& ./gradlew.bat clean build --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2' *> (Join-Path $qaDirectory ('build-'+$Mode+'.log'));if($LASTEXITCODE -ne 0){throw 'Build failed'}}
- & python -X utf8 tools/verify_current_resources.py *> (Join-Path $qaDirectory ('resources-'+$Mode+'.log'))
- if($LASTEXITCODE -ne 0){throw 'Resource/JAR gate failed'}
+ $gradle=Join-Path $qaRoot 'gradlew.bat'
+ if(-not $SkipBuild){Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','clean','build','--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2') -Stage 'build'}
+ Invoke-QaNative -Executable 'python' -Arguments @('-X','utf8','tools/verify_current_resources.py') -Stage 'resources'
  Get-ChildItem -LiteralPath build/libs -Filter '*.jar' | Get-FileHash -Algorithm SHA256 | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $qaDirectory ('jar-'+$Mode+'.json'))
- & ./gradlew.bat -I tools/worldgen300.gradle runWorldgen300Server "-Pqa300Run=$Name" "-Pqa300Mode=$Mode" --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1024M -XX:ActiveProcessorCount=2' *> (Join-Path $qaDirectory ('runtime-'+$Mode+'.log'))
- if($LASTEXITCODE -ne 0){throw 'Runtime failed; inspect isolated log'}
+ Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','-I','tools/worldgen300.gradle','runWorldgen300Server',"-Pqa300Run=$Name","-Pqa300Mode=$Mode",'--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1024M -XX:ActiveProcessorCount=2') -Stage 'runtime'
  $qaResult=Join-Path $qaDirectory $(if($Mode -eq 'census'){'census300.json'}elseif($Mode.StartsWith('yaga')){'yaga300-'+$Mode+'.json'}elseif($Mode -eq 'story'){'story300.json'}elseif($Mode -eq 'legacy'){'legacy300.json'}elseif($Mode -eq 'survey'){'survey300.json'}else{'worldgen300.json'})
  if(-not (Test-Path -LiteralPath $qaResult)){throw 'Server produced no receipt'}
  $qaReceipt=Get-Content -LiteralPath $qaResult -Raw | ConvertFrom-Json
@@ -37,4 +51,4 @@ try{
  if($Mode -eq 'story' -and $qaReceipt.status -ne 'PASS_STORY_SERVICE_ONLY'){throw 'Story placement service failed'}
  if($Mode.StartsWith('yaga') -and $qaReceipt.status -ne 'PASS_SCOPED_FIXTURE'){throw 'Yaga scenario has failed checks'}
  Write-Output $qaResult
-}finally{$env:JAVA_HOME=$qaPreviousJava;Pop-Location}
+}finally{Pop-Location}
