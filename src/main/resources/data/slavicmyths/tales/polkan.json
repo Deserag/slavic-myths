@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "savanna",
+  "section": "bosses",
+  "title": "tales.entry.polkan.title",
+  "icon": "slavicmyths:polkan_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:polkan"
+  ],
+  "advancements": [],
+  "links": []
+}

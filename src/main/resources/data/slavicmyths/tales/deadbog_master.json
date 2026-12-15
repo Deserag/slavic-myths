@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "deadbog",
+  "section": "bosses",
+  "title": "tales.entry.deadbog_master.title",
+  "icon": "slavicmyths:deadbog_master_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:deadbog_master"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_deadbog_root_shrine"
+  ]
+}

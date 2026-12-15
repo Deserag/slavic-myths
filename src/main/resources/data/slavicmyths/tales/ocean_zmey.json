@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.ocean_zmey.title",
+  "icon": "slavicmyths:ocean_zmey_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ocean_zmey"
+  ],
+  "advancements": [],
+  "links": []
+}

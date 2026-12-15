@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.hala.title",
+  "icon": "slavicmyths:hala_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:hala"
+  ],
+  "advancements": [],
+  "links": []
+}

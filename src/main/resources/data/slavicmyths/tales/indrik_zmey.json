@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.indrik_zmey.title",
+  "icon": "slavicmyths:indrik_zmey_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:indrik_zmey"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_indrik_lair"
+  ]
+}

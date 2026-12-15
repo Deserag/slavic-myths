@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.zhelva.title",
+  "icon": "slavicmyths:zhelva_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:zhelva"
+  ],
+  "advancements": [],
+  "links": []
+}

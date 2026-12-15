@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.morovoy_fire_zmey.title",
+  "icon": "slavicmyths:morovoy_fire_zmey_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:morovoy_fire_zmey"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_morovoy_fire_zmey_arena"
+  ]
+}

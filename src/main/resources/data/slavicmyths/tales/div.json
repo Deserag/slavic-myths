@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "savanna",
+  "section": "bosses",
+  "title": "tales.entry.div.title",
+  "icon": "slavicmyths:div_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:div"
+  ],
+  "advancements": [],
+  "links": []
+}

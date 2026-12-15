@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.pharaohka_leader.title",
+  "icon": "slavicmyths:pharaohka_leader_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:pharaohka_leader"
+  ],
+  "advancements": [],
+  "links": []
+}

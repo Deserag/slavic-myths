@@ -1,0 +1,13 @@
+{
+  "part": "places",
+  "chapter": "ocean",
+  "section": "landmarks",
+  "title": "tales.entry.place_forbidden_city.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:forbidden_city"
+  ],
+  "advancements": [],
+  "links": []
+}

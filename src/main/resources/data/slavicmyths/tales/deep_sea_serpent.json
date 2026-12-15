@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.deep_sea_serpent.title",
+  "icon": "slavicmyths:deep_sea_serpent_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:deep_sea_serpent"
+  ],
+  "advancements": [],
+  "links": []
+}

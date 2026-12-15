@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "nether",
+  "section": "bosses",
+  "title": "tales.entry.zharenitsa.title",
+  "icon": "slavicmyths:zharenitsa_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:zharenitsa"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_zharenitsa_arena"
+  ]
+}

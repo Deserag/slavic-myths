@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "winter",
+  "section": "bosses",
+  "title": "tales.entry.auka.title",
+  "icon": "slavicmyths:auka_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:auka"
+  ],
+  "advancements": [],
+  "links": []
+}

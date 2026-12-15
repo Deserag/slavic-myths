@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.tsar_pike.title",
+  "icon": "slavicmyths:tsar_pike_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:tsar_pike"
+  ],
+  "advancements": [],
+  "links": []
+}

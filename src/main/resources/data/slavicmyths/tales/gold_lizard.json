@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.gold_lizard.title",
+  "icon": "slavicmyths:gold_lizard_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:gold_lizard"
+  ],
+  "advancements": [],
+  "links": []
+}

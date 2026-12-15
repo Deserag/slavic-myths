@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "winter",
+  "section": "bosses",
+  "title": "tales.entry.cursed_captain.title",
+  "icon": "slavicmyths:cursed_captain_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:cursed_captain"
+  ],
+  "advancements": [],
+  "links": []
+}

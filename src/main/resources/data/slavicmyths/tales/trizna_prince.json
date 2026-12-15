@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "nether",
+  "section": "bosses",
+  "title": "tales.entry.trizna_prince.title",
+  "icon": "slavicmyths:trizna_prince_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:trizna_prince"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_trizna_pyre"
+  ]
+}

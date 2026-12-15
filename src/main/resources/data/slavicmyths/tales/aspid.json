@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.aspid.title",
+  "icon": "slavicmyths:aspid_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:aspid"
+  ],
+  "advancements": [],
+  "links": []
+}

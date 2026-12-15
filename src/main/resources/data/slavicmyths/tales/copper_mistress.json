@@ -1,0 +1,17 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.copper_mistress.title",
+  "icon": "slavicmyths:copper_mistress_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:copper_mistress"
+  ],
+  "advancements": [
+    "slavicmyths:copper_mistress_trial"
+  ],
+  "links": [
+    "slavicmyths:place_malachite_kingdom"
+  ]
+}

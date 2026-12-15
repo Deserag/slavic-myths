@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.lomeya.title",
+  "icon": "slavicmyths:lomeya_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:lomeya"
+  ],
+  "advancements": [],
+  "links": []
+}

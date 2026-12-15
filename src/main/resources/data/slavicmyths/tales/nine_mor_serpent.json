@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.nine_mor_serpent.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:nine_mor_serpent"
+  ],
+  "advancements": [],
+  "links": []
+}

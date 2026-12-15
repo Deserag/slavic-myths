@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.ledeya.title",
+  "icon": "slavicmyths:ledeya_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ledeya"
+  ],
+  "advancements": [],
+  "links": []
+}

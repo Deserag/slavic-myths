@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "nether",
+  "section": "bosses",
+  "title": "tales.entry.bauk.title",
+  "icon": "slavicmyths:bauk_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:bauk"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_nether_posad"
+  ]
+}

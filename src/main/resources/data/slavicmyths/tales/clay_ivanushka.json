@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.clay_ivanushka.title",
+  "icon": "slavicmyths:clay_ivanushka_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:clay_ivanushka"
+  ],
+  "advancements": [],
+  "links": []
+}

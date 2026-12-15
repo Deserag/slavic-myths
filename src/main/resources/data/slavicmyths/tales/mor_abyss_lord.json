@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "ocean",
+  "section": "bosses",
+  "title": "tales.entry.mor_abyss_lord.title",
+  "icon": "slavicmyths:mor_abyss_lord_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:mor_abyss_lord"
+  ],
+  "advancements": [],
+  "links": []
+}

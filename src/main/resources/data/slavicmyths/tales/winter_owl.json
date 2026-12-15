@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "winter",
+  "section": "bosses",
+  "title": "tales.entry.winter_owl.title",
+  "icon": "slavicmyths:winter_owl_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:winter_owl"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.basilisk.title",
+  "icon": "slavicmyths:basilisk_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:basilisk"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_basilisk_temple"
+  ]
+}

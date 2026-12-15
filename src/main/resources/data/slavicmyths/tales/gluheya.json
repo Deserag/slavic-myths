@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "winter",
+  "section": "bosses",
+  "title": "tales.entry.gluheya.title",
+  "icon": "slavicmyths:gluheya_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:gluheya"
+  ],
+  "advancements": [],
+  "links": []
+}

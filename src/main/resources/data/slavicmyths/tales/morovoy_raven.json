@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.morovoy_raven.title",
+  "icon": "slavicmyths:morovoy_raven_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:morovoy_raven"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_morovoy_raven_arena"
+  ]
+}

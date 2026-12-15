@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "higher_mor",
+  "section": "bosses",
+  "title": "tales.entry.gneteya.title",
+  "icon": "slavicmyths:gneteya_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:gneteya"
+  ],
+  "advancements": [],
+  "links": []
+}

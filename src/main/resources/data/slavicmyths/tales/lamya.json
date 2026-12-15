@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.lamya.title",
+  "icon": "slavicmyths:lamya_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:lamya"
+  ],
+  "advancements": [],
+  "links": []
+}

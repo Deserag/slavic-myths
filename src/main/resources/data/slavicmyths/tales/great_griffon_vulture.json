@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "badlands",
+  "section": "bosses",
+  "title": "tales.entry.great_griffon_vulture.title",
+  "icon": "slavicmyths:great_griffon_vulture_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:great_griffon_vulture"
+  ],
+  "advancements": [],
+  "links": []
+}

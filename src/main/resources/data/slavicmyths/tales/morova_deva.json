@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "nether",
+  "section": "bosses",
+  "title": "tales.entry.morova_deva.title",
+  "icon": "slavicmyths:morova_deva_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:morova_deva"
+  ],
+  "advancements": [],
+  "links": []
+}

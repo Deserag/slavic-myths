@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "desert",
+  "section": "bosses",
+  "title": "tales.entry.sand_king.title",
+  "icon": "slavicmyths:sand_king_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:sand_king"
+  ],
+  "advancements": [],
+  "links": []
+}
