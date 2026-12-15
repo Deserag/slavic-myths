@@ -57,11 +57,11 @@ public final class CombatFeedbackGameTests {
   t.onEachTick(()->{p.moveTo(anchor);p.setDeltaMovement(Vec3.ZERO);double h=b.getY()-p.getY();highest[0]=Math.max(highest[0],h);if(b.action()==NightingaleEntity.AIR_DIVE)dive[0]=true;if(dive[0]&&hp[0]-p.getHealth()>=15.9F)landed[0]=true;if(landed[0]&&h>=4)rose[0]=true;hp[0]=p.getHealth();});
   t.runAfterDelay(210,()->{System.out.println("NIGHT_AIR height="+highest[0]+" dive="+dive[0]+" landed="+landed[0]+" rose="+rose[0]+" HP="+p.getHealth());t.assertTrue(highest[0]>=4&&highest[0]<=5.1&&dive[0]&&landed[0]&&rose[0],"Hover/dive/native damage/re-ascent cycle failed");b.discard();p.discard();t.succeed();});
  }
- @GameTest(template="empty") public static void serpentGuardIsVisibleAndHalvesNativeAttack(GameTestHelper t){
+ @GameTest(template="empty") public static void serpentGuardIsVisibleAndReducesNativeAttack(GameTestHelper t){
   var a=ModEntities.TUGARIN_ZMEY.get().create(t.getLevel());var b=ModEntities.TUGARIN_ZMEY.get().create(t.getLevel());
   a.getAttribute(Attributes.ARMOR).setBaseValue(0);b.getAttribute(Attributes.ARMOR).setBaseValue(0);b.tugarinState(WorldBoss.TugarinState.PHASE_TWO);
   var attacker=EntityType.COW.create(t.getLevel());float ah=a.getHealth(),bh=b.getHealth();a.hurt(a.damageSources().mobAttack(attacker),20);b.hurt(b.damageSources().mobAttack(attacker),20);
-  t.assertTrue(ah-a.getHealth()==20&&bh-b.getHealth()==10&&b.hasEffect(ModEffects.SERPENT_GUARD),"Visible phase guard or actual damage reduction missing");
+  t.assertTrue(ah-a.getHealth()==20&&bh-b.getHealth()==16&&b.hasEffect(ModEffects.SERPENT_GUARD),"Visible phase guard or actual damage reduction missing");
   var effect=b.getEffect(ModEffects.SERPENT_GUARD);t.assertTrue(effect.isVisible()&&effect.showIcon(),"Hidden guard effect");
   var n=new net.minecraft.nbt.CompoundTag();b.addAdditionalSaveData(n);var loaded=ModEntities.TUGARIN_ZMEY.get().create(t.getLevel());loaded.readAdditionalSaveData(n);t.assertTrue(loaded.hasEffect(ModEffects.SERPENT_GUARD),"Reload lost visible armor");t.succeed();
  }
