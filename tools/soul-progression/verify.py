@@ -42,3 +42,20 @@ assert recipe("soul_legacy_nether_v")["result"] == {"id": ns + ":nether_soul_iv"
 for tier, soul in [(4, souls[3]), (5, souls[4])]:
     assert any(x["ingredient"].get("item") == ns + ":" + soul for x in recipe("rune_foundation_blank_" + str(tier))["inputs"])
 print("PASS: 5 assembly/split pairs, 10 sprites/models, two languages, legacy IV exchange and IV/V rune gates")
+
+# Compare the actual End fauna registry specification with the fixed soul rules.
+java = root.parent / "java/org/slavicmyths"
+import re
+rules = (java / "content/runes/SoulRules.java").read_text(encoding="utf-8")
+creature_rules = rules.split("public static int creatureTier", 1)[1].split("public static boolean finalBoss", 1)[0]
+ranks = {}
+for cases, tier in re.findall(r"case ([^\n]+) -> ([1-5]);", creature_rules):
+    for id in re.findall(r'"([a-z0-9_]+)"', cases):
+        assert id not in ranks, ("Duplicate creature soul rank", id)
+        ranks[id] = int(tier)
+fauna = (java / "entity/creatures/end/EndFaunaSpecies.java").read_text(encoding="utf-8")
+end_ids = re.findall(r'^\s+[A-Z_]+\("([a-z0-9_]+)",', fauna, re.MULTILINE)
+assert end_ids and len(end_ids) == len(set(end_ids)), end_ids
+for id in end_ids + ["end_family_dragon", "sirin_guard", "academy_mor_student_spirit", "academy_mor_student_zombie"]:
+    assert ranks.get(id) == 5, ("End creature must have tier V", id, ranks.get(id))
+print(f"PASS: {len(end_ids)} End fauna species and 4 additional End creature ranks")
