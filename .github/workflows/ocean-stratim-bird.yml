@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/ocean-stratim-bird.yml"
       - "src/main/java/org/slavicmyths/marine/StratimBird*.java"
+      - "src/main/java/org/slavicmyths/entity/boss/marine/**/StratimBird*.java"
       - "src/main/java/org/slavicmyths/client/StratimBird*.java"
       - "src/main/java/org/slavicmyths/SlavicMyths.java"
       - "src/main/java/org/slavicmyths/client/ClientSetup.java"
@@ -14,6 +15,7 @@ on:
       - "src/main/resources/assets/slavicmyths/blockstates/stratim_bird_head.json"
       - "src/main/resources/assets/slavicmyths/models/item/stratim_bird*.json"
       - "tools/pharaohka-tests/org/slavicmyths/marine/StratimBirdGameTests.java"
+      - "tools/pharaohka-tests/org/slavicmyths/entity/boss/marine/StratimBirdGameTests.java"
   workflow_dispatch:
 
 permissions:

@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/ocean-final-turtle.yml"
       - "src/main/java/org/slavicmyths/marine/Zhelva*.java"
+      - "src/main/java/org/slavicmyths/entity/boss/marine/**/Zhelva*.java"
       - "src/main/java/org/slavicmyths/client/Zhelva*.java"
       - "src/main/java/org/slavicmyths/SlavicMyths.java"
       - "src/main/java/org/slavicmyths/client/ClientSetup.java"
@@ -13,6 +14,7 @@ on:
       - "src/main/resources/data/slavicmyths/**/zhelva*.json"
       - "src/main/resources/data/slavicmyths/**/spawn_zhelva.json"
       - "tools/pharaohka-tests/org/slavicmyths/marine/ZhelvaGameTests.java"
+      - "tools/pharaohka-tests/org/slavicmyths/entity/boss/marine/ZhelvaGameTests.java"
   workflow_dispatch:
 permissions:
   contents: read

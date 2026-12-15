@@ -6,6 +6,7 @@ on:
     paths:
       - ".github/workflows/ocean-zmey.yml"
       - "src/main/java/org/slavicmyths/marine/OceanZmey*.java"
+      - "src/main/java/org/slavicmyths/entity/boss/marine/**/OceanZmey*.java"
       - "src/main/java/org/slavicmyths/client/OceanZmey*.java"
       - "src/main/java/org/slavicmyths/SlavicMyths.java"
       - "src/main/java/org/slavicmyths/client/ClientSetup.java"
@@ -14,6 +15,7 @@ on:
       - "src/main/resources/data/slavicmyths/neoforge/biome_modifier/ocean_zmey_spawns.json"
       - "src/main/resources/data/slavicmyths/tags/worldgen/biome/spawn_ocean_zmey.json"
       - "tools/pharaohka-tests/org/slavicmyths/marine/OceanZmeyGameTests.java"
+      - "tools/pharaohka-tests/org/slavicmyths/entity/boss/marine/OceanZmeyGameTests.java"
   workflow_dispatch:
 
 concurrency:
