@@ -33,5 +33,8 @@ Validation:
 - Offline build passed.
 - Isolated actual client: PASS two-storey size-II colored rig with native banner
   layers applied through shipyard controls, synchronized and placed in world.
-  Real screenshots are in media/ship-sails-tall-20261202. No user worlds or OS
+  Real screenshots are in the [historical snapshot](https://github.com/Deserag/slavic-myths/tree/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-tall-20261202). No user worlds or OS
   input automation used. Full multiplayer/performance acceptance not claimed.
+
+
+> 2026-12-15: original captured frames are archived at the immutable source snapshot [4ab60e5](https://github.com/Deserag/slavic-myths/tree/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-tall-20261202). Result JSON/text and scope limitations remain in main; this historical capture is not new QA.

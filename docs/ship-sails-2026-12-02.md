@@ -42,7 +42,7 @@ Network protocol is 2.6.5; server and client must use matching builds.
 - Final rendering uses culled alpha-cutout faces on each side so opposite-side
   pattern layers cannot show through or occlude the visible symbol.
 
-Evidence: media/ship-sails-20261202/shipyard-sails.png and ship-sails-world.png.
+Evidence: [shipyard-sails.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-20261202/shipyard-sails.png) and [ship-sails-world.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-20261202/ship-sails-world.png).
 These are actual Minecraft screenshots. Full multiplayer/load/FPS acceptance
 and owner visual acceptance are not claimed.
 
@@ -65,3 +65,6 @@ Sail rendering therefore wraps the native atlas sprite around an explicitly
 selected entityCutout buffer, avoiding the shared Material pass cache.
 The disposable fixture also removes prior untagged preview actors in its
 own scene before placing one new ship, preventing overlapping animation.
+
+
+> 2026-12-15: original captured frames are archived at the immutable source snapshot [4ab60e5](https://github.com/Deserag/slavic-myths/tree/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-20261202). Result JSON/text and scope limitations remain in main; this historical capture is not new QA.

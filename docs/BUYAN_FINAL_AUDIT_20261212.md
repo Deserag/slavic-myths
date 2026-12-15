@@ -51,17 +51,17 @@ Test harness corrections (initialization timing, template roof, native spawn inv
 
 ## Native screenshots
 
-The seven final frames are from successful native client input/reconnect run 49008557401 on source 6b0e86ce223ac2f0d8430be57411d032270b3b2a. They show Russian legendary item tooltips, 3D staff, four distinct HUD icons and native cooldown values 15/25/20/45 seconds, actual particles, and an equipped crown absent from the survival avatar. Static frames cannot establish absence of transient flicker on every GPU. Audio uses a null device in CI and was not audibly evaluated. The actual result JSON is retained alongside the frames: [client persistence result](media/buyan-final-audit/visual-lifecycle-result.json).
+The seven final frames are from successful native client input/reconnect run 49008557401 on source 6b0e86ce223ac2f0d8430be57411d032270b3b2a. They show Russian legendary item tooltips, 3D staff, four distinct HUD icons and native cooldown values 15/25/20/45 seconds, actual particles, and an equipped crown absent from the survival avatar. Static frames cannot establish absence of transient flicker on every GPU. Audio uses a null device in CI and was not audibly evaluated. The actual result JSON is retained locally; frames are archived: [client persistence result](media/buyan-final-audit/visual-lifecycle-result.json).
 
 | Native frame | File |
 | --- | --- |
-| Crown icon, tooltip and survival avatar | [Inventory](media/buyan-final-audit/buyan-01-inventory.png) |
-| Staff geometry and four HUD icons | [Staff/HUD](media/buyan-final-audit/buyan-02-staff-hud.png) |
-| Living Water | [Healing](media/buyan-final-audit/buyan-03-living-water.png) |
-| Water Prison | [Prison](media/buyan-final-audit/buyan-04-water-prison.png) |
-| Binding Tide | [Tide](media/buyan-final-audit/buyan-05-binding-tide.png) |
-| Blessing of the Seas | [Aura](media/buyan-final-audit/buyan-06-blessing.png) |
-| Legendary staff Russian skill tooltip | [Equipped inventory](media/buyan-final-audit/buyan-07-inventory-equipped-crown.png) |
+| Crown icon, tooltip and survival avatar | [Inventory](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-01-inventory.png) |
+| Staff geometry and four HUD icons | [Staff/HUD](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-02-staff-hud.png) |
+| Living Water | [Healing](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-03-living-water.png) |
+| Water Prison | [Prison](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-04-water-prison.png) |
+| Binding Tide | [Tide](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-05-binding-tide.png) |
+| Blessing of the Seas | [Aura](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-06-blessing.png) |
+| Legendary staff Russian skill tooltip | [Equipped inventory](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-07-inventory-equipped-crown.png) |
 
 ## Limits and safety
 
@@ -121,3 +121,6 @@ Until an actual result is recorded, prepared GameTests remain unverified. Full i
 ### Workspace limits
 
 Local Git metadata is read-only to this execution environment. Existing unrelated storage work and resolved language working-file content were preserved; the local index still contains the original unmerged language entries because marking them resolved requires writing `.git/index`. Scoped audit commits are published through the connected repository interface directly to `main`, preserving the latest parent and unrelated files. Local Gradle dependency resolution and native bootstrap are blocked by environment access; CI supplies a separate isolated execution environment.
+
+
+> 2026-12-15: original captured frames are archived at the immutable source snapshot [4ab60e5](https://github.com/Deserag/slavic-myths/tree/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit). Result JSON/text and scope limitations remain in main; this historical capture is not new QA.

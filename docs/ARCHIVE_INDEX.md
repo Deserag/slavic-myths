@@ -214,3 +214,51 @@
 | [tasks/1.8.1/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/tasks/1.8.1/) | 5 | 7971125 |
 
 Не удалены пакеты 1.9.3, 1.9.5 и 1.8.2, где найдена проверка полного набора либо инвентаризация всех файлов. Актуальные спрайты амулета двух зим и источники Баюна/Кузи сохранены. Поиск ссылок и статическая проверка SHA дерева не заменяют запуск CI.
+
+## Седьмой проход — старые ручные инструкции и снимки QA (15.12.2026)
+
+Удалены 14 исторических документов и 12 PNG-кадров (4753094 байт). Все исходные тексты и скриншоты доступны в неизменяемом снимке `4ab60e53cb48388347aa67f8bd339b323f3d0ca9`. Сохранены JSON/TXT результаты Буяна и кораблей, генераторы и тестовые harness. Устаревшие инструкции 0.x/1.16.5 не заменяют актуальный [TESTING.md](TESTING.md). MANUAL_QA_0.9.4_1.21.1.md, MANUAL_QA_0.9.5_NAVIGATION.md, MANUAL_QA_0.9.6_KURGAN.md, MANUAL_QA_0.9.7_SWAMP.md оставлены: найдены ссылки инструментов и/или портового acceptance.json.
+
+- [MANUAL_QA_0.8.6.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.8.6.md)
+- [MANUAL_QA_0.9.0.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.0.md)
+- [MANUAL_QA_0.9.1.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.1.md)
+- [MANUAL_QA_0.9.2.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.2.md)
+- [MANUAL_QA_0.9.3.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.3.md)
+- [MANUAL_QA_0.9.4_PORT_1.21.1.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.4_PORT_1.21.1.md)
+- [MANUAL_QA_0.9.9.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_QA_0.9.9.md)
+- [MANUAL_TEST_0.4.0.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_TEST_0.4.0.md)
+- [MANUAL_TEST_0.8.4.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_TEST_0.8.4.md)
+- [MANUAL_TEST_0.8.5.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/MANUAL_TEST_0.8.5.md)
+- [NEXT_0.9.3.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/NEXT_0.9.3.md)
+- [README_LEGACY_1.16.5.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/README_LEGACY_1.16.5.md)
+- [SECOND_PC_BUILD_VIY.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/SECOND_PC_BUILD_VIY.md)
+- [SPEC_0.8.1.md](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/SPEC_0.8.1.md)
+- [media/buyan-final-audit/buyan-01-inventory.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-01-inventory.png)
+- [media/buyan-final-audit/buyan-02-staff-hud.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-02-staff-hud.png)
+- [media/buyan-final-audit/buyan-03-living-water.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-03-living-water.png)
+- [media/buyan-final-audit/buyan-04-water-prison.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-04-water-prison.png)
+- [media/buyan-final-audit/buyan-05-binding-tide.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-05-binding-tide.png)
+- [media/buyan-final-audit/buyan-06-blessing.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-06-blessing.png)
+- [media/buyan-final-audit/buyan-07-inventory-equipped-crown.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/buyan-final-audit/buyan-07-inventory-equipped-crown.png)
+- [media/ship-sails-20261202/ship-sails-world.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-20261202/ship-sails-world.png)
+- [media/ship-sails-20261202/shipyard-sails.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-20261202/shipyard-sails.png)
+- [media/ship-sails-tall-20261202/ship-sails-world.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-tall-20261202/ship-sails-world.png)
+- [media/ship-sails-tall-20261202/shipyard-sails.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-sails-tall-20261202/shipyard-sails.png)
+- [media/ship-wood-20261202/shipyard-wood.png](https://github.com/Deserag/slavic-myths/blob/4ab60e53cb48388347aa67f8bd339b323f3d0ca9/docs/media/ship-wood-20261202/shipyard-wood.png)
+
+## Сохраняемые технические зависимости — не удалять по возрасту
+
+| Путь | Зачем нужен |
+|---|---|
+| specs/1.9.3 | sanctuary_assets.py проверяет полный исходный SHA256-манифест перед генерацией; verify_sanctuaries.py вызывает генератор. |
+| specs/1.9.5 | hill_report.py формирует SHA256-инвентарь полного исторического пакета. |
+| tasks/1.8.2 | verify_higher_mor.py и verify_feedback183.py сравнивают пакет с исходным ZIP. |
+| specs/1.7.x, bayun/spec, kuzya/spec, spec-1.8.3, specs/1.9.7 (сохранённые файлы) | аудио, декларации прав, реплики, спрайты, шаблоны, анимационные данные, референс Скима, технические константы. |
+| concepts/nether-settlement-2.2 и тематические концепты | не удалять входы Gradle/Python и утверждённые планы без проверки потребителей. |
+| qa/boss-audit-20261106 | static_inventory.py читает registry/модели/данные давления/поз; сохранённое доказательство не считать актуальным runtime PASS. |
+| media/trial-runes-20261205 | import_trial_rune_reference.py. |
+| refactoring/EQUIPMENT_RELOCATION_MANIFEST.json | equipment_source.py, equipment_relocation_check.py, CI. |
+| audio-review | provenance, лицензии, исходные аудиоманифесты. |
+| design/previews, актуальные weapon/rune/armor audits | текущая работа, не архивировать автоматически. |
+
+Не ослаблять проверку SHA, не менять код тестов ради очистки. Удаление из main не удаляет объекты из Git history и не уменьшает гарантированно размер полной истории клона. Новые промежуточные кадры хранить вне git; принятые референсы и входы сборки сохранять.
