@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "frozen_git_blobs": {
+    "tools/fixtures/legacy-port/yaga-hut-plan.json": "fbf7864edad6069218ef7fe40bb03b9a54a2c914",
+    "docs/implementation/weapons87/before-crossbow-tp-grips.zip": "1959a8b758d60e8247c706924b40f3ff12755569",
+    "docs/implementation/weapons87/unique-source-review/source-manifest.json": "95ec1daa552677b61750c62ec0bb1eedce88a8d4",
+    "docs/implementation/weapons87/continuation53/source-manifest.json": "d510e9f5a7bd837eff58cdb642b8557461d07052",
+    "docs/implementation/weapons87/issue217/crossbow-string-source.json": "dd5edd977a64efc44905c12bbe755f0f6963f9eb",
+    "docs/implementation/weapons87/thrown-native-inputs.json": "760a012b642451a5499262b05736a9159d1bbfc7",
+    "docs/implementation/weapons87/bow-native-inputs.json": "7f214158a55cb61f6e146bb6ce3778650b7d9269",
+    "docs/implementation/weapons87/fp-inputs.json": "c0a21601bc7a856c00f2c377b0bb958454b1dddc",
+    "docs/implementation/weapons87/spear-native-inputs.json": "8458cfc829f87c7620b4c6c9888b1af9784d32ab",
+    "docs/implementation/weapons87/whip-native-inputs.json": "bf58981e558ffc59edd7ffdbdcded797fcc300be",
+    "docs/implementation/nether-creature-balance/NEW_NETHER_ENTITIES.tsv": "5cea7336b3a73ec4a195272adfe158abab5349e3",
+    "docs/audit/creatures-1.9.8.1/CREATURES.csv": "87b265fec3c777956777aa4bd0f4104c4f1e281a"
+  },
+  "required_paths": [
+    "docs/implementation/advancements-v4/ARMOR_COLLECTIONS.json",
+    "docs/implementation/advancements-v4/REGIONAL_IMPLEMENTATION.json",
+    "docs/implementation/advancements-v4/ACHIEVEMENT_ICONS.json",
+    "docs/implementation/advancements-v4/AUDIT_20261209.json",
+    "docs/port/baseline-0.9.3.json",
+    "docs/port/baseline-helper-entries-0.9.3.json",
+    "docs/kurgan/registry-additions-0.9.6.json",
+    "docs/swamp/registry-additions-0.9.7.json",
+    "docs/swamp/templates-0.9.7.json",
+    "docs/refactoring/EQUIPMENT_RELOCATION_MANIFEST.json"
+  ]
+}

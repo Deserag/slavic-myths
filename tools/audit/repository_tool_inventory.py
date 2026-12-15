@@ -13,6 +13,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 SELF = "tools/audit/repository_tool_inventory.py"
+PROTECTED = "tools/fixtures/protected-inputs.json"
 TEXT = {".py", ".java", ".gradle", ".kts", ".yml", ".yaml", ".json", ".toml",
         ".md", ".txt", ".ps1", ".bat", ".sh", ".properties", ".xml", ".csv",
         ".tsv", ".js", ".cjs", ".mcmeta", ".cfg", ".html", ".svg"}
@@ -134,6 +135,20 @@ def inventory(paths, read):
     }
 
 
+def protected_inputs(manifest, blobs, exists):
+    frozen = manifest["frozen_git_blobs"]
+    required = set(manifest["required_paths"]) | set(frozen)
+    issues = []
+    for path in sorted(required):
+        if path not in blobs or not exists(path):
+            issues.append({"path": path, "error": "missing tracked input"})
+        elif path in frozen and blobs[path] != frozen[path]:
+            issues.append({"path": path, "error": "frozen Git blob changed",
+                           "expected": frozen[path], "actual": blobs[path]})
+    return {"status": "FAIL" if issues else "PASS", "required": len(required),
+            "frozen": len(frozen), "issues": issues}
+
+
 def self_test():
     fixture = {
         "tools/tests/ships/Proof.java": "class Proof {}",
@@ -161,6 +176,14 @@ def self_test():
     assert result["documentation_missing_candidates"] == {"docs/missing.json": ["tools/deploy/install.py"]}
     assert result["summary"]["documentation_literal_present"] == 1
     assert result["summary"]["documentation_literal_missing_candidates"] == 1
+    protected = {"frozen_git_blobs": {"docs/fixture.json": "original"},
+                 "required_paths": ["tools/deploy/install.py"]}
+    assert protected_inputs(protected, {"docs/fixture.json": "original",
+                            "tools/deploy/install.py": "current"}, lambda p: True)["status"] == "PASS"
+    failure = protected_inputs(protected, {"docs/fixture.json": "changed"}, lambda p: True)
+    assert failure["status"] == "FAIL" and len(failure["issues"]) == 2
+    assert protected_inputs(protected, {"docs/fixture.json": "original",
+                            "tools/deploy/install.py": "current"}, lambda p: p != "docs/fixture.json")["status"] == "FAIL"
     print("Repository tool inventory self-test PASS")
 
 
@@ -172,9 +195,19 @@ def main():
     if args.self_test:
         self_test()
         return
-    paths = [p.decode("utf-8") for p in subprocess.check_output(
-        ["git", "-C", str(ROOT), "ls-files", "-z"]).split(b"\0") if p]
-    report = inventory(paths, lambda p: (ROOT / p).read_text(encoding="utf-8-sig"))
+    blobs = {}
+    for entry in subprocess.check_output(
+            ["git", "-C", str(ROOT), "ls-files", "--stage", "-z"]).split(b"\0"):
+        if not entry:
+            continue
+        meta, raw_path = entry.split(b"\t", 1)
+        mode, digest, stage = meta.decode("ascii").split()
+        if stage != "0":
+            raise ValueError("unmerged path: " + raw_path.decode("utf-8"))
+        blobs[raw_path.decode("utf-8")] = digest
+    report = inventory(list(blobs), lambda p: (ROOT / p).read_text(encoding="utf-8-sig"))
+    manifest = json.loads((ROOT / PROTECTED).read_text(encoding="utf-8"))
+    report["protected_inputs"] = protected_inputs(manifest, blobs, lambda p: (ROOT / p).is_file())
     report["head"] = subprocess.check_output(
         ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     out = ROOT / args.output
@@ -182,6 +215,9 @@ def main():
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False, sort_keys=True))
     print("REPORT:", out.relative_to(ROOT))
+    print("PROTECTED_INPUTS:", json.dumps(report["protected_inputs"], ensure_ascii=False))
+    if report["protected_inputs"]["status"] != "PASS":
+        raise SystemExit("Protected regression inputs failed validation")
 
 
 if __name__ == "__main__":
