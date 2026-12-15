@@ -197,3 +197,20 @@
 - [specs/1.9.4/refs/locations/04_water_existing_relic_room.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/04_water_existing_relic_room.png)
 - [specs/1.9.4/refs/locations/05_fire_sanctuary_approved.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/05_fire_sanctuary_approved.png)
 - [specs/1.9.4/refs/locations/06_water_sanctuary_approved.png](https://github.com/Deserag/slavic-myths/blob/0c8a89b5561da864e2358d7f80097c779658980a/docs/specs/1.9.4/refs/locations/06_water_sanctuary_approved.png)
+
+## Шестой проход — исторические художественные листы (15.12.2026)
+
+Снимок `5ab1e89849cfc5a226f239e8f626a7892bdfb806`. Архивированы 33 изображений (65167439 байт); файлы доступны по оригинальным путям в [снимке](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/). Рабочие аудио, keyframes, спрайты, шаблоны, исходные модели, лицензии и технические константы не удалены. Для пакетов с SHA-манифестами оставлены неизменные контрольные суммы сохраняемых файлов; удалены только строки архивированных изображений, исходные полные манифесты сохранены в снимке. Существующие тесты не изменены и не отключены; verify_kalin, verify_mor и ряд старых релизных проверок уже были помечены ARCHIVED до этого прохода. Полная историческая проверка требует checkout оригинального пакета и соответствующего релиза. Новые README_ARCHIVED_ART.md содержат ссылки на каждый оригинал и прежний манифест. Старые относительные пути в исторических ТЗ относятся к исходному пакету.
+
+| Пакет | Файлов | Байт |
+|---|---:|---:|
+| [bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/bayun/spec/Slavic_Myths_1.6_Final_Bayun_Book_Codex_TZ/) | 5 | 13830585 |
+| [kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/kuzya/spec/Slavic_Myths_1.6.4_Kuzya_Codex_TZ/) | 11 | 10484769 |
+| [specs/1.7.4/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/specs/1.7.4/) | 2 | 5987067 |
+| [specs/1.7.5/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/specs/1.7.5/) | 3 | 8855052 |
+| [specs/1.7.6/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/specs/1.7.6/) | 3 | 8151584 |
+| [spec-1.8.3/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/spec-1.8.3/) | 2 | 4921183 |
+| [specs/1.9.7/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/specs/1.9.7/) | 2 | 4966074 |
+| [tasks/1.8.1/](https://github.com/Deserag/slavic-myths/tree/5ab1e89849cfc5a226f239e8f626a7892bdfb806/docs/tasks/1.8.1/) | 5 | 7971125 |
+
+Не удалены пакеты 1.9.3, 1.9.5 и 1.8.2, где найдена проверка полного набора либо инвентаризация всех файлов. Актуальные спрайты амулета двух зим и источники Баюна/Кузи сохранены. Поиск ссылок и статическая проверка SHA дерева не заменяют запуск CI.
