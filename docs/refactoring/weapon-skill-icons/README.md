@@ -8,7 +8,7 @@
 | 02_steppe — Степное и змеиное оружие | 0 | 0 | 0 | 0 | 0 | 0 |
 | 03_end — Край | 0 | 0 | 0 | 0 | 0 | 0 |
 | 04_academy — Академия | 0 | 0 | 0 | 0 | 0 | 0 |
-| 05_winter — Зимнее оружие | 0 | 0 | 0 | 7 | 0 | 0 |
+| 05_winter — Зимнее оружие | 0 | 0 | 0 | 0 | 0 | 0 |
 | 06_desert — Пустынное оружие | 0 | 0 | 0 | 29 | 0 | 0 |
 | 07_mor — Мор и сёстры-лихорадки | 0 | 0 | 0 | 6 | 4 | 0 |
 | 08_mythic — Адское, богатырское и обрядовое оружие | 0 | 0 | 1 | 11 | 0 | 1 |
@@ -145,3 +145,8 @@
 Сохранённые ID: `kalin_summoned_blades`, `kalin_thrust`, `karachun_shadow_step`, `trophy_kalin_sabre_sweeping_strike`, `winter_captain_throw`, `winter_captain_crush`, `winter_captain_vortex`, `winter_hammer_wave`, `winter_hammer_crush`, `winter_silence_wave`, `winter_silence_seven`, `winter_silence_execution`, `winter_blades_throw`, `winter_claw_flurry`, `winter_bow_ice`, `winter_crossbow_ice`, `winter_crossbow_shot`, `winter_queen_spikes`, `winter_queen_golem`.
 
 Проверено: отсутствующие текстуры и заимствованные маршруты не числятся в зимней очереди. PNG, HUD, модели, механики и cooldown не изменялись. Gradle и игровой клиент не запускались. Итоговые счётчики `02_weak_icons.json` пересчитаны по фактическим записям (до проверки старое поле REDRAW завышало число открытых записей на 5). Открыто 7 точечных перерисовок; остальные группы не переоценивались.
+
+
+## Завершение точечной переработки зимнего оружия
+
+По согласованному повторному аудиту вручную отрисованы семь отдельных PNG 32×32 RGBA: `winter_blades_behind`, `winter_claw_dash`, `winter_bow_volley`, `winter_queen_switch`, `winter_queen_dash`, `winter_queen_sweep`, `winter_queen_bolt`. Различимые силуэты и холодная палитра; проверены фактические PNG, бинарная прозрачность, 15 непрозрачных цветов, 336–492 непрозрачных пикселя на спрайт, уникальные Git blob SHA и просмотр в 16×16 на светлом и тёмном фоне. `WINTER_REVIEWED_ICONS` имеет приоритет над прежним атласом, который остаётся без изменений. Все 19 ранее сохранённых записей и их ресурсы не затронуты. Слоты, registry ID, cooldown и игровые механики не менялись. 26 записей закрыты статически: 7 перерисованы, 19 сохранены. Gradle, полный weapon-presentation gate и игровой клиент не запускались; игровая и пользовательская визуальная приёмка остаётся открытой.

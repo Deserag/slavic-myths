@@ -1,7 +1,7 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 58,
+    "REDRAW": 51,
     "REFINE": 18,
     "ROUTE_CHECK": 1,
     "SHARED_RING_SWITCH": 0,
@@ -444,26 +444,44 @@
     },
     {
       "icon_id": "winter_blades_behind",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 9,
+      "source": "winter_blades_behind.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Неясный силуэт перемещения за спину; показать цель и траекторию обхода.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 9,
+      "implementation": {
+        "blob_sha": "55b68533e69424b525375ba4659a46a567f0c03a",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
       "icon_id": "winter_claw_dash",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 10,
+      "source": "winter_claw_dash.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Три следа когтей выглядят статично; показать направленный рывок, отличимый от серии ударов.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 10,
+      "implementation": {
+        "blob_sha": "e81752dfd85ea6f89e6c00f2d6f4ef4e8d4dd2d4",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
@@ -494,14 +512,23 @@
     },
     {
       "icon_id": "winter_bow_volley",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 20,
+      "source": "winter_bow_volley.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Стрелы сливаются в единый клиновидный силуэт; разделить снаряды.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 20,
+      "implementation": {
+        "blob_sha": "cc4b7245873a13602e2d44d85078a9827eede1b7",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
@@ -532,50 +559,86 @@
     },
     {
       "icon_id": "winter_queen_switch",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 24,
+      "source": "winter_queen_switch.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Смена копья и посоха читается неоднозначно; показать две формы и направление переключения.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 24,
+      "implementation": {
+        "blob_sha": "517d6ba71434f7e3c6f8d53dab146fa0adf91cae",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
       "icon_id": "winter_queen_dash",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 25,
+      "source": "winter_queen_dash.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Силуэт воспринимается как короткий клинок; показать копьё и направленное сближение с целью.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 25,
+      "implementation": {
+        "blob_sha": "7b81f66a762b8ab51fd92b6636d65228c26afd4c",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
       "icon_id": "winter_queen_sweep",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 26,
+      "source": "winter_queen_sweep.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Почти повторяет взмах меча тишины; выделить длинное древко и широкий круговой удар.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 26,
+      "implementation": {
+        "blob_sha": "82c13806d57891326e7d17ce77f98282769b0267",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {
       "icon_id": "winter_queen_bolt",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "05_winter",
-      "source": "winter_atlas.png",
-      "cell": 27,
+      "source": "winter_queen_bolt.png",
       "visual_review": {
         "decision": "TARGETED_REDRAW",
         "reason": "Снаряд выглядит как однотонный стержень; обозначить ледяной осколок и след полёта.",
         "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_source": "winter_atlas.png",
+      "previous_cell": 27,
+      "implementation": {
+        "blob_sha": "2da821854a177a4a8c718fd8caa0547dc97a919d",
+        "size": [
+          32,
+          32
+        ],
+        "runtime_verified": false
       }
     },
     {

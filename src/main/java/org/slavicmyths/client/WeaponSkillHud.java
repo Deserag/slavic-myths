@@ -356,6 +356,15 @@ public final class WeaponSkillHud {
         Map.entry("academy/ring_sword_sword_sweep", skillTexture("academy_ring_sword_sword_sweep")),
         Map.entry("academy/ring_sword_sword_wave", skillTexture("academy_ring_sword_sword_wave"))
     );
+    private static final Map<String,ResourceLocation> WINTER_REVIEWED_ICONS = Map.ofEntries(
+        Map.entry("winter_blades_behind", skillTexture("winter_blades_behind")),
+        Map.entry("winter_bow_volley", skillTexture("winter_bow_volley")),
+        Map.entry("winter_claw_dash", skillTexture("winter_claw_dash")),
+        Map.entry("winter_queen_bolt", skillTexture("winter_queen_bolt")),
+        Map.entry("winter_queen_dash", skillTexture("winter_queen_dash")),
+        Map.entry("winter_queen_sweep", skillTexture("winter_queen_sweep")),
+        Map.entry("winter_queen_switch", skillTexture("winter_queen_switch"))
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
         ResourceLocation steppe = STEPPE_APPROVED_ICONS.get(kind);
@@ -372,6 +381,8 @@ public final class WeaponSkillHud {
         if(kind.startsWith("badlands_")){g.blit(skillTexture(kind),x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         int desert=DESERT_ICONS.indexOf(kind);
         if(desert>=0){g.blit(skillTexture("desert_atlas"),x,y,(float)(desert%8*16),(float)(desert/8*16),16,16,128,64);return;}
+        ResourceLocation reviewedWinter = WINTER_REVIEWED_ICONS.get(kind);
+        if(reviewedWinter != null){g.blit(reviewedWinter,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         int winter=WINTER_ICONS.indexOf(kind);
         if(winter>=0){
             g.blit(skillTexture("winter_atlas"),x,y,(float)(winter%8*16),(float)(winter/8*16),16,16,128,64);

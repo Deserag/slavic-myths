@@ -202,3 +202,14 @@ NAMES += (
     "academy_ring_sword_sword_sweep",
     "academy_ring_sword_sword_wave",
 )
+
+# Targeted winter review: preserve the checked-in source artwork.
+NAMES += (
+    "winter_blades_behind",
+    "winter_bow_volley",
+    "winter_claw_dash",
+    "winter_queen_bolt",
+    "winter_queen_dash",
+    "winter_queen_sweep",
+    "winter_queen_switch",
+)

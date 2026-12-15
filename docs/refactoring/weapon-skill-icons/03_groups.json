@@ -65,13 +65,15 @@
       "missing": 0,
       "base_shared_paths": 0,
       "borrowed_weapon_rows": 0,
-      "redraw": 7,
+      "redraw": 0,
       "refine": 0,
       "route_checks": 0,
-      "status": "QUEUED",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "retained_visual_review": 19,
       "visual_review_completed": true,
-      "runtime_verified": false
+      "runtime_verified": false,
+      "implemented": 7,
+      "redraw_resolved": 7
     },
     {
       "id": "06_desert",
