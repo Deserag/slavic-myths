@@ -8,8 +8,11 @@ IDS=('stomp','dispelling','pursuit','suppression','battle_line','mor_breath','dr
 SIZES={id:(64 if id in IDS[:5] or id=='earth_heart_iii' else 32) for id in IDS}
 
 G05_IDS=('earth_heart_iii','earth_lord_iv')
+G06_IDS=IDS[:5]
 
 def image(id):
+ if id in G06_IDS:
+  with Image.open(ROOT/'tools/rune-art-g06'/f'rune_{id}.png') as im:return im.convert('RGBA')
  if id in G05_IDS:
   with Image.open(ROOT/'tools/rune-art-g05'/f'rune_{id}.png') as im:return im.convert('RGBA')
  size=SIZES[id];s=size//32;im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im)
@@ -92,7 +95,8 @@ def write_owned(path):
  p=Path(path);id=p.stem.removeprefix('rune_')
  if id not in IDS or not p.as_posix().endswith('/assets/slavicmyths/textures/item/rune_'+id+'.png'):return False
  p.parent.mkdir(parents=True,exist_ok=True)
- if id in G05_IDS:p.write_bytes((ROOT/'tools/rune-art-g05'/f'rune_{id}.png').read_bytes())
+ if id in G06_IDS:p.write_bytes((ROOT/'tools/rune-art-g06'/f'rune_{id}.png').read_bytes())
+ elif id in G05_IDS:p.write_bytes((ROOT/'tools/rune-art-g05'/f'rune_{id}.png').read_bytes())
  else:image(id).save(p)
  return True
 

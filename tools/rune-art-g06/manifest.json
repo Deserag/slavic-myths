@@ -1,0 +1,57 @@
+[
+  {
+    "logical": "stomp",
+    "id": "rune_stomp",
+    "name": "Топота",
+    "size": 64,
+    "blob_sha": "a315738dec7522a1469c52a5d8a1fe8cc3b7cfcc",
+    "before_blob_sha": "345c04ca99e21bf5ec736363006cfdabf6d8d063",
+    "reference_sha256": "0f782e619446f9b42e3ab2aaa9c3b1918ee9b982a578d0b3f5ca4859177892b4",
+    "source": "tools/rune-art-g06/rune_stomp.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_stomp.png"
+  },
+  {
+    "logical": "dispelling",
+    "id": "rune_dispelling",
+    "name": "Рассеяния",
+    "size": 64,
+    "blob_sha": "987345253db21838c90b8ca45dbdc65baf974767",
+    "before_blob_sha": "590a2289e6cbb0970dd22127e987866701da0762",
+    "reference_sha256": "86d780d0839f3caf8b4e6c34d8d0f2e66941e4bcf4febf297cbf3e245f5597ba",
+    "source": "tools/rune-art-g06/rune_dispelling.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_dispelling.png"
+  },
+  {
+    "logical": "pursuit",
+    "id": "rune_pursuit",
+    "name": "Преследования",
+    "size": 64,
+    "blob_sha": "94df2718b56d0cce26647d87be1690751ef1d73f",
+    "before_blob_sha": "d966b2277b591cac459f7c639d2e0738dffcfe4b",
+    "reference_sha256": "86d780d0839f3caf8b4e6c34d8d0f2e66941e4bcf4febf297cbf3e245f5597ba",
+    "source": "tools/rune-art-g06/rune_pursuit.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_pursuit.png"
+  },
+  {
+    "logical": "suppression",
+    "id": "rune_suppression",
+    "name": "Подавления",
+    "size": 64,
+    "blob_sha": "1d8653203b4c52183a08be4a47d468f1855b5678",
+    "before_blob_sha": "743da50679ed3a91751a6d3e32b743d4534e5445",
+    "reference_sha256": "86d780d0839f3caf8b4e6c34d8d0f2e66941e4bcf4febf297cbf3e245f5597ba",
+    "source": "tools/rune-art-g06/rune_suppression.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_suppression.png"
+  },
+  {
+    "logical": "battle_line",
+    "id": "rune_battle_line",
+    "name": "Воинского строя",
+    "size": 64,
+    "blob_sha": "0db89d61d273ab5f6e2e2c7c9f89e15030247558",
+    "before_blob_sha": "732dfe28655ab92adc4a8dfe8b849e66f0660184",
+    "reference_sha256": "86d780d0839f3caf8b4e6c34d8d0f2e66941e4bcf4febf297cbf3e245f5597ba",
+    "source": "tools/rune-art-g06/rune_battle_line.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_battle_line.png"
+  }
+]
