@@ -154,6 +154,8 @@ public final class EndBossVisualCheck {
         private static Enum<?>[] skills;
         private static int skill;
         private static boolean stopped;
+        private static long progressAt=System.nanoTime();
+        private static int progressStage=-2,progressFrame=-1,progressTrial=-1,progressPose=-1,progressWarmup=-1;
 
         @SubscribeEvent
         public static void capture(RenderFrameEvent.Post event) throws Exception {
@@ -166,6 +168,15 @@ public final class EndBossVisualCheck {
                 return;
             }
             int current=stage;
+            int warmed=Math.min(warmup,55);
+            long nowProgress=System.nanoTime();
+            if(current!=progressStage||frame!=progressFrame||trial!=progressTrial||pose!=progressPose||warmed!=progressWarmup){
+                progressStage=current;progressFrame=frame;progressTrial=trial;progressPose=pose;progressWarmup=warmed;progressAt=nowProgress;
+            }
+            if(nowProgress-progressAt>180_000_000_000L){
+                System.err.printf("END_BOSS_VISUAL_FAILED stage=%d ack=%d waiting=%s player=%s world=%s%n",current,ack,waiting,mc.player!=null,mc.level!=null);
+                stopped=true;mc.stop();return;
+            }
             if(current<0||current>=SUBJECTS.length*SHOTS||current==ack||mc.level==null||mc.getOverlay()!=null)return;
             var subject=SUBJECTS[current/SHOTS];
             String id=EndGallery.BOSSES[subject.galleryIndex];
@@ -177,11 +188,12 @@ public final class EndBossVisualCheck {
                     break;
                 }
             }
-            if(entity==null||mc.player==null||camera==null)return;
+            if(entity==null||mc.player==null||camera==null){waiting="missing client boss/player/camera: "+id;return;}
             var expected=camera;
             if(active!=current&&(mc.player.distanceToSqr(expected.x,ARENA_Y,expected.z)>.08||
                     Math.abs(Mth.wrapDegrees(mc.player.getYRot()-expected.yaw))>1.5F||
-                    Math.abs(mc.player.getXRot()-expected.pitch)>1.5F))return;
+                    Math.abs(mc.player.getXRot()-expected.pitch)>1.5F)){waiting="camera mismatch: "+mc.player.position()+" expected="+expected;return;}
+            waiting="render capture: "+id;
             if(active!=current){
                 active=current;warmup=frame=trial=pose=0;last=0;lastMotionTick=-1;
                 settledAt=mc.level.getGameTime();
@@ -190,7 +202,8 @@ public final class EndBossVisualCheck {
                 System.out.printf("END_BOSS_CAMERA %s %s renderer=%s%n",id,VIEW[shot],
                     mc.getEntityRenderDispatcher().getRenderer(entity).getClass().getSimpleName());
             }
-            if(mc.level.getGameTime()-settledAt<8||++warmup<55)return;
+            if(mc.level.getGameTime()-settledAt<8)return;
+            if(warmup<55){warmup++;return;}
             Path folder=Path.of("frames",id);
             if(shot<ANGLES.length){
                 screenshot(mc,folder.resolve(VIEW[shot]+".png"));
