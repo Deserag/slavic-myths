@@ -21,7 +21,8 @@ gradle.projectsEvaluated {
     client.gameDirectory = p.file(p.property('endGalleryDir'))
     client.systemProperty 'shipqa.isolated', 'true'
     client.systemProperty 'shipqa.visible', 'true'
-    client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery', '--width', '960', '--height', '540'
-    client.jvmArgument '-Xmx2400M'
+    if (!bossVisuals) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
+    client.programArguments.addAll '--width', '960', '--height', '540'
+    client.jvmArgument(bossVisuals ? '-Xmx2200M' : '-Xmx2400M')
     client.jvmArgument '-XX:ActiveProcessorCount=4'
 }
