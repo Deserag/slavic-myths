@@ -59,3 +59,12 @@ assert end_ids and len(end_ids) == len(set(end_ids)), end_ids
 for id in end_ids + ["end_family_dragon", "sirin_guard", "academy_mor_student_spirit", "academy_mor_student_zombie"]:
     assert ranks.get(id) == 5, ("End creature must have tier V", id, ranks.get(id))
 print(f"PASS: {len(end_ids)} End fauna species and 4 additional End creature ranks")
+
+for id in ("bandit_fighter", "bandit_archer", "bandit_heavy", "bandit_senior"):
+    assert ranks.get(id) == 1, ("Ordinary bandit must have tier I", id)
+catalog = dict(tuple(line.split("\t")[:2]) for line in (root / "assets" / ns / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if "\t" in line)
+for id in souls + fragments:
+    assert catalog.get(id) == "magic", ("Canonical soul not in magic tab", id)
+for id in ("nether_soul_v", "legendary_soul"):
+    assert catalog.get(id) == "hidden", ("Obsolete soul still visible in creative tab", id)
+print("PASS: 4 ordinary bandits, 10 canonical creative entries, 2 hidden obsolete entries")
