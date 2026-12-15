@@ -149,3 +149,19 @@ NAMES += (
     "end_heaven_wing_skill_2",
     "end_heaven_wing_skill_3",
 )
+
+# Owner-approved Academy skill sprites, batch 1.
+NAMES += (
+    "academy_dream_moon_bolt",
+    "academy_dream_mirror",
+    "academy_dream_lullaby",
+    "academy_dream_nightmare",
+    "academy_reality_rune_bolt",
+    "academy_reality_rune_ring",
+    "academy_reality_elements",
+    "academy_reality_rift",
+    "academy_alchemy_flask",
+    "academy_alchemy_cloud",
+    "academy_alchemy_acid",
+    "academy_alchemy_mix",
+)

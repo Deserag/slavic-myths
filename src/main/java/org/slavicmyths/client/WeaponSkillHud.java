@@ -309,10 +309,26 @@ public final class WeaponSkillHud {
         Map.entry("end_heaven_wing_skill_2", skillTexture("end_heaven_wing_skill_2")),
         Map.entry("end_heaven_wing_skill_3", skillTexture("end_heaven_wing_skill_3"))
     );
+    private static final Map<String,ResourceLocation> ACADEMY_APPROVED_ICONS = Map.ofEntries(
+        Map.entry("academy/dream_moon_bolt", skillTexture("academy_dream_moon_bolt")),
+        Map.entry("academy/dream_mirror", skillTexture("academy_dream_mirror")),
+        Map.entry("academy/dream_lullaby", skillTexture("academy_dream_lullaby")),
+        Map.entry("academy/dream_nightmare", skillTexture("academy_dream_nightmare")),
+        Map.entry("academy/reality_rune_bolt", skillTexture("academy_reality_rune_bolt")),
+        Map.entry("academy/reality_rune_ring", skillTexture("academy_reality_rune_ring")),
+        Map.entry("academy/reality_elements", skillTexture("academy_reality_elements")),
+        Map.entry("academy/reality_rift", skillTexture("academy_reality_rift")),
+        Map.entry("academy/alchemy_flask", skillTexture("academy_alchemy_flask")),
+        Map.entry("academy/alchemy_cloud", skillTexture("academy_alchemy_cloud")),
+        Map.entry("academy/alchemy_acid", skillTexture("academy_alchemy_acid")),
+        Map.entry("academy/alchemy_mix", skillTexture("academy_alchemy_mix"))
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
         ResourceLocation steppe = STEPPE_APPROVED_ICONS.get(kind);
         if(steppe != null){g.blit(steppe,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
+        ResourceLocation approvedAcademy = ACADEMY_APPROVED_ICONS.get(kind);
+        if(approvedAcademy != null){g.blit(approvedAcademy,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         if(kind.startsWith("academy/")){int index=ACADEMY_ICONS.indexOf(kind.substring(8));if(index>=0){g.blit(skillTexture("academy_atlas"),x,y,16,16,(float)(index%8*32),(float)(index/8*32),32,32,256,224);return;}}
         ResourceLocation approvedEnd = END_APPROVED_ICONS.get(kind);
         if(approvedEnd != null){g.blit(approvedEnd,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
