@@ -43,6 +43,9 @@ public final class EndBossVisualCheck {
     private static final int SHOTS=ANGLES.length+1;
     private static volatile int stage=-1,ack=-1;
     private static volatile boolean saved;
+    private static final int ARENA_Y=240;
+    private static net.minecraft.world.entity.Mob arenaBoss;
+    private static volatile String waiting="world initialization";
     private static volatile Viewpoint camera;
     private record Viewpoint(double x,double z,float yaw,float pitch){}
     private record Subject(int galleryIndex,String skill,String tickField,int ticks,float targetHeight,int radius){}
@@ -61,7 +64,9 @@ public final class EndBossVisualCheck {
         var subject=SUBJECTS[stage/SHOTS];
         int shot=stage%SHOTS;
         double angle=ANGLES[shot==ANGLES.length?3:shot];
-        double x=EndGallery.center(subject.galleryIndex)+.5,z=-18.5;
+        double x=16.5,z=-18.5;
+        if(shot==0)prepareArena(level,subject,x,z);
+        System.out.printf("END_BOSS_STAGE %d %s shot=%d%n",stage,EndGallery.BOSSES[subject.galleryIndex],shot);
         double radius=shot==1?Math.min(10,subject.radius):subject.radius;
         double dx=radius*Math.sin(angle),dz=radius*Math.cos(angle);
         float yaw=(float)Math.toDegrees(Math.atan2(dx,-dz));
@@ -70,7 +75,36 @@ public final class EndBossVisualCheck {
         var player=level.players().getFirst();
         if(!player.isSpectator())player.setGameMode(GameType.SPECTATOR);
         player.setDeltaMovement(Vec3.ZERO);
-        player.teleportTo(level,x+dx,65,z+dz,yaw,pitch);
+        player.teleportTo(level,x+dx,ARENA_Y,z+dz,yaw,pitch);
+    }
+
+    private static void prepareArena(net.minecraft.server.level.ServerLevel level,Subject subject,double x,double z){
+        if(arenaBoss!=null)arenaBoss.discard();
+        var server=level.getServer();
+        var rules=level.getGameRules();
+        rules.getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,server);
+        rules.getRule(net.minecraft.world.level.GameRules.RULE_RANDOMTICKING).set(0,server);
+        rules.getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(false,server);
+        level.setDayTime(6000);
+        int bx=(int)Math.floor(x),bz=(int)Math.floor(z);
+        for(int dx=-16;dx<=16;dx++)for(int dz=-16;dz<=16;dz++){
+            var floor=new net.minecraft.core.BlockPos(bx+dx,ARENA_Y-1,bz+dz);
+            if(!level.hasChunkAt(floor))level.getChunk(floor);
+            EndGallery.set(level,floor,net.minecraft.world.level.block.Blocks.SMOOTH_STONE.defaultBlockState());
+            for(int dy=1;dy<=16;dy++){
+                var at=floor.above(dy);
+                if(!level.getBlockState(at).isAir())EndGallery.set(level,at,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+            }
+        }
+        String id=EndGallery.BOSSES[subject.galleryIndex];
+        var type=BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",id));
+        if(!(type.create(level) instanceof net.minecraft.world.entity.Mob boss))throw new IllegalStateException("Missing benchmark boss "+id);
+        boss.moveTo(x,ARENA_Y,z,0,0);
+        boss.setYBodyRot(0);boss.setYHeadRot(0);boss.setNoAi(true);boss.setNoGravity(true);
+        boss.setInvulnerable(true);boss.setPersistenceRequired();
+        if(!level.addFreshEntity(boss))throw new IllegalStateException("Could not spawn benchmark boss "+id);
+        arenaBoss=boss;
+        System.out.println("END_BOSS_ARENA_READY "+id);
     }
 
     private static void verifyDressHits(ServerPlayer tester){
@@ -145,7 +179,7 @@ public final class EndBossVisualCheck {
             }
             if(entity==null||mc.player==null||camera==null)return;
             var expected=camera;
-            if(active!=current&&(mc.player.distanceToSqr(expected.x,65,expected.z)>.08||
+            if(active!=current&&(mc.player.distanceToSqr(expected.x,ARENA_Y,expected.z)>.08||
                     Math.abs(Mth.wrapDegrees(mc.player.getYRot()-expected.yaw))>1.5F||
                     Math.abs(mc.player.getXRot()-expected.pitch)>1.5F))return;
             if(active!=current){
