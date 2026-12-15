@@ -1,0 +1,32 @@
+{
+  "type": "slavicmyths:rune_crafting",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:blank_rune_5"
+      },
+      "count": 1,
+      "base": {
+        "tier": 5,
+        "material": "end_void"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:end_watcher_prism"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:end_dream_page"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:rune_farmer_v",
+    "count": 1
+  },
+  "chisel": false
+}

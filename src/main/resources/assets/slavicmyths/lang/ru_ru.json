@@ -10121,4 +10121,17 @@
   "item.slavicmyths.rune_weightlessness_v.desc": "Скорость разрешённого полёта +20%, замедление при использовании предметов уменьшается наполовину.",
   "item.slavicmyths.rune_weightlessness_v.compatible": "Поножи",
   "death.attack.end_rune_debt": "%1$s пал от искажения"
+,
+  "item.slavicmyths.rune_miner_v": "Руна рудокопа V",
+  "item.slavicmyths.rune_miner_v.desc": "Shift: жила до 32 одинаковых рудных блоков; скорость добычи +25%.",
+  "item.slavicmyths.rune_miner_v.compatible": "Кирка",
+  "item.slavicmyths.rune_excavator_v": "Руна землекопа V",
+  "item.slavicmyths.rune_excavator_v.desc": "Shift: область 3×3 или 5×5; Shift+ПКМ по воздуху переключает размер. Скорость копания +25%.",
+  "item.slavicmyths.rune_excavator_v.compatible": "Лопата",
+  "item.slavicmyths.rune_farmer_v": "Руна земледельца V",
+  "item.slavicmyths.rune_farmer_v.desc": "Shift: обработка/сбор 9×9; повторная посадка из второй руки и дополнительная попытка роста культуры.",
+  "item.slavicmyths.rune_farmer_v.compatible": "Мотыга",
+  "item.slavicmyths.rune_lumberjack_v": "Руна лесоруба V",
+  "item.slavicmyths.rune_lumberjack_v.desc": "Shift: до 256 связанных природных брёвен; посадка подходящих саженцев из второй руки.",
+  "item.slavicmyths.rune_lumberjack_v.compatible": "Топор"
 }

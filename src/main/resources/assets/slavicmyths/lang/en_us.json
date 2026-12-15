@@ -10105,4 +10105,17 @@
   "item.slavicmyths.rune_weightlessness_v.desc": "Granted flight speed +20%; item-use slowdown halved.",
   "item.slavicmyths.rune_weightlessness_v.compatible": "Leggings",
   "death.attack.end_rune_debt": "%1$s succumbed to distortion"
+,
+  "item.slavicmyths.rune_miner_v": "Miner Rune V",
+  "item.slavicmyths.rune_miner_v.desc": "Sneak: vein of up to 32 identical ore blocks; +25% mining speed.",
+  "item.slavicmyths.rune_miner_v.compatible": "Pickaxe",
+  "item.slavicmyths.rune_excavator_v": "Excavator Rune V",
+  "item.slavicmyths.rune_excavator_v.desc": "Sneak: 3×3 or 5×5; sneak-use in air switches size. +25% digging speed.",
+  "item.slavicmyths.rune_excavator_v.compatible": "Shovel",
+  "item.slavicmyths.rune_farmer_v": "Farmer Rune V",
+  "item.slavicmyths.rune_farmer_v.desc": "Sneak: till/harvest 9×9; replant from offhand and one extra crop growth attempt.",
+  "item.slavicmyths.rune_farmer_v.compatible": "Hoe",
+  "item.slavicmyths.rune_lumberjack_v": "Lumberjack Rune V",
+  "item.slavicmyths.rune_lumberjack_v.desc": "Sneak: up to 256 connected natural logs; replant matching saplings from offhand.",
+  "item.slavicmyths.rune_lumberjack_v.compatible": "Axe"
 }

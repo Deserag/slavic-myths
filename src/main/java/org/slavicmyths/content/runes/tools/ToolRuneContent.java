@@ -16,9 +16,9 @@ public final class ToolRuneContent {
   case "lumberjack"->s.getItem() instanceof AxeItem;
   default->false;
  };}
- public static Component effect(String id){return Component.translatable("tool_runes.effect."+id);}
+ public static Component effect(String id){return ToolRuneRules.tier(id)==5?org.slavicmyths.content.runes.end.EndRunes.effect(id):Component.translatable("tool_runes.effect."+id);}
  public static Component compatible(String id){return Component.translatable("tool_runes.compatible."+ToolRuneRules.family(id));}
- public static List<Component> tooltip(String id){return List.of(Component.translatable("rune_foundation.slavicmyths.tier",ToolRuneRules.tier(id)==4?"IV":"III"),effect(id),compatible(id),Component.translatable("tool_runes.crafting"));}
+ public static List<Component> tooltip(String id){return List.of(Component.translatable("rune_foundation.slavicmyths.tier",ToolRuneRules.tier(id)==5?"V":ToolRuneRules.tier(id)==4?"IV":"III"),effect(id),compatible(id),Component.translatable("tool_runes.crafting"));}
  public static List<Component> equipped(ItemStack s,String id){var lines=new ArrayList<>(tooltip(id));if(!supports(s,id)||ToolRuneRules.tier(Runes.list(s),ToolRuneRules.family(id))!=ToolRuneRules.tier(id))lines.add(Component.translatable("tool_runes.inactive"));return lines;}
  private ToolRuneContent(){}
 }

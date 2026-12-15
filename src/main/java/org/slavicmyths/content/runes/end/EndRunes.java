@@ -37,6 +37,7 @@ public final class EndRunes {
         if(!EndRuneRules.v(id)||s.isEmpty()||Runes.capacity(s)<=0)return false;
         boolean high=endEquipment(s)||Runes.capacity(s)>=3||s.getItem() instanceof TieredItem t&&t.getTier()==Tiers.NETHERITE;
         if(!high)return false;
+        if(EndRuneRules.tool(id))return switch(id){case "miner_v"->s.getItem() instanceof PickaxeItem;case "excavator_v"->s.getItem() instanceof ShovelItem;case "farmer_v"->s.getItem() instanceof HoeItem;case "lumberjack_v"->s.getItem() instanceof AxeItem;default->false;};
         var slot=switch(id){case "phase_trail_v"->ArmorItem.Type.BOOTS;case "eternal_light_v","distortion_v"->ArmorItem.Type.CHESTPLATE;case "clarity_v"->ArmorItem.Type.HELMET;case "weightlessness_v"->ArmorItem.Type.LEGGINGS;default->null;};
         if(slot!=null)return s.getItem() instanceof ArmorItem a&&a.getType()==slot;
         if(id.equals("constellations_v"))return EndWeapons.spec(s)!=null&&!EndWeapons.spec(s).support()||AcademyRewards.spec(s)!=null;

@@ -3181,6 +3181,10 @@ rune_pursuing_star_v	runes	end_crafted_v
 rune_clarity_v	runes	end_crafted_v
 rune_distortion_v	runes	end_crafted_v
 rune_weightlessness_v	runes	end_crafted_v
+rune_miner_v	runes	end_crafted_v
+rune_excavator_v	runes	end_crafted_v
+rune_farmer_v	runes	end_crafted_v
+rune_lumberjack_v	runes	end_crafted_v
 rune_stolen_soul_v	runes	end_trophy_v
 rune_eternal_light_v	runes	end_trophy_v
 rune_sky_resonance_v	runes	end_trophy_v

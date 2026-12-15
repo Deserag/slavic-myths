@@ -135,7 +135,11 @@ public enum RuneKey {
     PURSUING_STAR_V("pursuing_star_v"),
     CLARITY_V("clarity_v"),
     DISTORTION_V("distortion_v"),
-    WEIGHTLESSNESS_V("weightlessness_v");
+    WEIGHTLESSNESS_V("weightlessness_v"),
+    MINER_V("miner_v"),
+    EXCAVATOR_V("excavator_v"),
+    FARMER_V("farmer_v"),
+    LUMBERJACK_V("lumberjack_v");
 
     public static final List<String> IDS = Arrays.stream(values()).map(RuneKey::id).toList();
     private final String id;

@@ -26,7 +26,7 @@ public final class ToolRuneTrees {
   private Node read(BlockPos pos){Node n=cache.get(pos);if(n!=null)return n;if(cache.size()>=ToolRuneRules.MAX_READS){done=true;throw PAUSE;}if(reads<=0)throw PAUSE;reads--;n=world.apply(pos);if(n==null)n=Node.UNKNOWN;cache.put(pos.immutable(),n);return n;}
   private boolean log(Node n){return n.kind==Kind.LOG&&n.vertical&&!n.placed&&n.family.equals(family);}
   private Tree inspect(BlockPos start){
-   if(tier==2)return inspectSingleTree(start);
+   if(tier==2||tier==5)return inspectSingleTree(start);
    if(!log(read(start)))return null;
    BlockPos root=start;int down=0;
    while(log(read(root.below()))&&down++<ToolRuneRules.MAX_HEIGHT)root=root.below();
@@ -61,7 +61,7 @@ public final class ToolRuneTrees {
    while(!queue.isEmpty()){
     var at=queue.removeFirst();if(logs.contains(at))continue;var node=read(at);
     if(node.kind!=Kind.LOG||node.placed||!node.family.equals(family)||Math.abs(at.getX()-root.getX())>8||Math.abs(at.getZ()-root.getZ())>8||at.getY()<root.getY()||at.getY()-root.getY()>=ToolRuneRules.MAX_HEIGHT)return null;
-    logs.add(at);if(logs.size()>128)return null;if(read(at.below()).kind==Kind.GROUND)roots.add(at);
+    logs.add(at);if(logs.size()>ToolRuneRules.logs(tier))return null;if(read(at.below()).kind==Kind.GROUND)roots.add(at);
     for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){
      if(x==0&&y==0&&z==0)continue;var p=at.offset(x,y,z);var neighbor=read(p);
      if(neighbor.kind==Kind.UNKNOWN||neighbor.kind==Kind.OTHER||neighbor.kind==Kind.LEAF&&neighbor.persistent)return null;
@@ -78,7 +78,7 @@ public final class ToolRuneTrees {
   }
   private void accept(Tree t){seenBases.add(t.base);if(output.size()+1+(int)t.logs.stream().filter(p->!p.equals(origin)&&!output.contains(p)).count()>ToolRuneRules.logs(tier))return;for(var p:t.logs)if(!p.equals(origin))output.add(p);}
   private long distance(BlockPos p){return originalRoots.stream().mapToLong(r->{long x=p.getX()-r.getX(),z=p.getZ()-r.getZ();return x*x+z*z;}).min().orElse(Long.MAX_VALUE);}
-  private void candidates(){if(tier==2){candidates=List.of();return;}var unique=new LinkedHashSet<BlockPos>();int r=ToolRuneRules.radius(tier);for(var root:originalRoots)for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++)if(x*x+z*z<=r*r)for(int y=-2;y<=2;y++)unique.add(root.offset(x,y,z));var a=new ArrayList<>(unique);a.sort(Comparator.<BlockPos>comparingLong(this::distance).thenComparingInt(p->Math.abs(p.getY()-base.getY())).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ));candidates=List.copyOf(a);}
+  private void candidates(){if(tier==2||tier==5){candidates=List.of();return;}var unique=new LinkedHashSet<BlockPos>();int r=ToolRuneRules.radius(tier);for(var root:originalRoots)for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++)if(x*x+z*z<=r*r)for(int y=-2;y<=2;y++)unique.add(root.offset(x,y,z));var a=new ArrayList<>(unique);a.sort(Comparator.<BlockPos>comparingLong(this::distance).thenComparingInt(p->Math.abs(p.getY()-base.getY())).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ));candidates=List.copyOf(a);}
   public boolean step(int budget){
    if(done)return true;reads=Math.min(Math.max(0,budget),ToolRuneRules.READS_PER_TICK);
    try{
@@ -91,6 +91,7 @@ public final class ToolRuneTrees {
    }catch(Pause ignored){}return done;
   }
   public List<BlockPos> result(){return done?List.copyOf(output):List.of();}
+  public List<BlockPos> roots(){return done?List.copyOf(originalRoots):List.of();}
   public int sampled(){return cache.size();}
   public boolean done(){return done;}
  }
