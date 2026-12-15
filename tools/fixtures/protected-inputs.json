@@ -15,7 +15,14 @@
     "docs/implementation/skim-77/after/authored-rig.json": "540bb37c7f1f4667cee6429a9f0083d700eecf9a",
     "docs/implementation/loot276-20261026/template-loot-markers.json": "848cecfa2365ba73cb9dba9d263d6a1078beb6dc",
     "docs/implementation/armor287-20261026/comparison.json": "57bec9a17a719f86fdc076a64afa10f1dfb7cb75",
-    "docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json": "0f0cbf7a391816913f3ebbcff57ce1e767058df2"
+    "docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json": "0f0cbf7a391816913f3ebbcff57ce1e767058df2",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/before-pool_spear.json": "2b65672f01d1c9ac5a0f28c6cbf841d432cff9af",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/before-trophy_kalin_sabre.json": "0dc8b416ac5fa23b22749a2de54ea3a25f9aa600",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/before-victor_spear.json": "ade2492420b28d68d2a4e860b215ddbcce32a323",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-pool_spear.json": "09a89e460f46cd86e5f1df7220dff057231f6e9a",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-trophy_kalin_sabre.json": "481fbbf5263d97baf21c353207b30e5006227b0a",
+    "docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-victor_spear.json": "bd83a8a8294ab8dccb08ae148745a12727785a8b",
+    "docs/implementation/weapons87/owner-qa-20261022/before-12-crossbow-transforms.json": "85c96e2fde7238689e7abe886cfe1b0ebf55e99e"
   },
   "required_paths": [
     "docs/implementation/advancements-v4/ARMOR_COLLECTIONS.json",

@@ -36,3 +36,17 @@
 | [docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json) | `0f0cbf7a391816913f3ebbcff57ce1e767058df2` | Исторический авторский rig копья для MarinkaChecks |
 
 Оригиналы восстановлены без изменения чисел/геометрии. Исторический тест не считать приёмкой современной брони/модели.
+
+### Проход 30 — исходные модели оружия и трансформации арбалетов
+
+| Путь | Git blob SHA | Назначение |
+|---|---|---|
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/before-pool_spear.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/before-pool_spear.json) | `2b65672f01d1c9ac5a0f28c6cbf841d432cff9af` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/before-trophy_kalin_sabre.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/before-trophy_kalin_sabre.json) | `0dc8b416ac5fa23b22749a2de54ea3a25f9aa600` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/before-victor_spear.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/before-victor_spear.json) | `ade2492420b28d68d2a4e860b215ddbcce32a323` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-pool_spear.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-pool_spear.json) | `09a89e460f46cd86e5f1df7220dff057231f6e9a` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-trophy_kalin_sabre.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-trophy_kalin_sabre.json) | `481fbbf5263d97baf21c353207b30e5006227b0a` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-victor_spear.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/blueprints/uniques-p20-p25/draft-victor_spear.json) | `bd83a8a8294ab8dccb08ae148745a12727785a8b` | Исходный/проектный чертёж для weapons87_unique_art.py |
+| [docs/implementation/weapons87/owner-qa-20261022/before-12-crossbow-transforms.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/owner-qa-20261022/before-12-crossbow-transforms.json) | `85c96e2fde7238689e7abe886cfe1b0ebf55e99e` | Независимый снимок 12 исходных трансформаций арбалетов |
+
+Суммарно 97 368 байт. Исторический генератор не запускался. Современная модель не обязана совпадать с историческим художественным снимком после согласованного редизайна. Проверка конкретного старого контракта и отдельная проверка современной реализации — разные задачи.
