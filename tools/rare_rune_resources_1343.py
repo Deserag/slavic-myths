@@ -33,10 +33,15 @@ def fragment(id):
  full=stone(id);mask=Image.new('L',(32,32));d=ImageDraw.Draw(mask);points={'flight':[(8,10),(16,7),(20,13),(17,22),(8,20)],'rare_protection':[(10,17),(22,12),(25,22),(20,27),(11,26)],'death':[(14,5),(21,8),(23,17),(15,19),(11,14)],'berserker':[(6,14),(14,11),(19,17),(16,26),(8,24)]}[id];d.polygon(points,fill=255);out=Image.new('RGBA',(32,32));out.paste(full,(0,0),mask);return out
 def main():
  ids={}
- for id,(ru,en,c) in RUNES.items():ids['rune_'+id]=(ru,en,stone(id))
+ # #602 G04: source whole-rune icons from owner-approved masters; fragments retain their historical masks.
+ for id,(ru,en,c) in RUNES.items():
+  with Image.open(ROOT/f'tools/rune-art-g04/rune_{id}.png') as master:ids['rune_'+id]=(ru,en,master.convert('RGBA'))
  for id in ['flight','rare_protection','death','berserker']:ids['rune_'+id+'_fragment']=('Осколок '+RUNES[id][0].lower(),'Fragment of '+RUNES[id][1],fragment(id))
  for id,(ru,en,im) in ids.items():
-  im.save(RES/f'assets/slavicmyths/textures/item/{id}.png');write(RES/f'assets/slavicmyths/models/item/{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+id}})
+  p=RES/f'assets/slavicmyths/textures/item/{id}.png';master=ROOT/f'tools/rune-art-g04/{id}.png'
+  if id.removeprefix('rune_') in RUNES:p.write_bytes(master.read_bytes())
+  else:im.save(p)
+  write(RES/f'assets/slavicmyths/models/item/{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+id}})
  for index,lang in enumerate(['ru_ru','en_us']):
   p=RES/f'assets/slavicmyths/lang/{lang}.json';v=json.loads(p.read_text(encoding='utf-8'));v.update({'item.slavicmyths.'+id:names[index] for id,names in ids.items()});v.update({'rare_runes.slavicmyths.'+k:value[index] for k,value in TEXT.items()});v['key.slavicmyths.rare_rune']=['Редкая руна (Shift — выбор)','Rare rune (Shift — cycle)'][index]
   for kind in ['echo','execute']:v['death.attack.rune_'+kind]=['%s пал от редкой руны','%s fell to a rare rune'][index];v['death.attack.rune_'+kind+'.player']=['%s пал от редкой руны %s','%s fell to %s\'s rare rune'][index]

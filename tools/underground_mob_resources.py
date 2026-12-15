@@ -42,7 +42,8 @@ for name,palette in palettes.items():
    for x,y in [(73,10),(87,22),(70,38),(95,49)]:dr.line((x,y,x+2,y+3,x+1,y+6),fill=(216,123,58),width=1)
   save(rage,Path(f'assets/slavicmyths/textures/entity/underground/{name}_rage.png'))
 im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);d.polygon([(9,4),(21,3),(28,11),(26,25),(14,29),(5,21),(4,10)],fill=(61,56,67),outline=(29,26,34));d.line([(9,7),(19,5),(25,11),(23,23),(13,26),(7,20)],fill=(94,84,100),width=2);d.line([(10,11),(13,14),(12,19),(16,22),(19,18),(19,13),(23,9)],fill=(174,147,184),width=2);d.line([(13,14),(17,11),(19,13)],fill=(135,113,146),width=2)
-save(im,Path('assets/slavicmyths/textures/item/rune_ominous_aura.png'))
+# #602 G04: copy approved art instead of legacy redraw.
+p=R/'assets/slavicmyths/textures/item/rune_ominous_aura.png';p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/'tools/rune-art-g04/rune_ominous_aura.png').read_bytes())
 write(Path('assets/slavicmyths/models/item/rune_ominous_aura.json'),{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/rune_ominous_aura'}})
 for name in ('podzemnik','kladovik','large_podzemnik'):write(Path(f'assets/slavicmyths/models/item/{name}_spawn_egg.json'),{'parent':'minecraft:item/template_spawn_egg'})
 soundmap={'kladovik':{'idle':'entity.piglin.ambient','hurt':'entity.piglin.hurt','death':'entity.piglin.death','impact':'block.dripstone_block.break','rage':'entity.piglin.angry','burrow':'block.gravel.break','stone':'block.stone.break','coins':'block.chain.hit'},'large_podzemnik':{'idle':'entity.ravager.ambient','hurt':'entity.ravager.hurt','death':'entity.ravager.death','warning':'entity.ravager.roar','impact':'entity.iron_golem.damage','rage':'entity.ravager.roar','charge':'entity.ravager.attack'},'podzemnik':{'idle':'entity.husk.ambient','hurt':'entity.husk.hurt','death':'entity.husk.death'},'chud':{'work':'block.anvil.hit','panic':'entity.piglin.retreat'}}

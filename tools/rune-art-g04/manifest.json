@@ -1,0 +1,72 @@
+[
+  {
+    "logical": "floating_weapon",
+    "id": "rune_floating_weapon",
+    "name": "Парящего оружия",
+    "size": 32,
+    "blob_sha": "25d192fe9301b863fbeb5ddf358d6d29bdf20a22",
+    "before_blob_sha": "f2c3b261e232e075de15515598dded2bd9a2e524",
+    "source": "tools/rune-art-g04/rune_floating_weapon.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_floating_weapon.png"
+  },
+  {
+    "logical": "flight",
+    "id": "rune_flight",
+    "name": "Полёта",
+    "size": 32,
+    "blob_sha": "934ba4122583a2f59ab5b76fb35f703b270b39aa",
+    "before_blob_sha": "fe8d8eacbf6d4cbc03f99d26ebf3c8b518771e5c",
+    "source": "tools/rune-art-g04/rune_flight.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_flight.png"
+  },
+  {
+    "logical": "rare_protection",
+    "id": "rune_rare_protection",
+    "name": "Редкая защита",
+    "size": 32,
+    "blob_sha": "b1f5b4f4b39c04c6838f13a8d584296aa47fbbd6",
+    "before_blob_sha": "569baea99dfa0e1147793bead57123cd0d7d221e",
+    "source": "tools/rune-art-g04/rune_rare_protection.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_rare_protection.png"
+  },
+  {
+    "logical": "death",
+    "id": "rune_death",
+    "name": "Смерти",
+    "size": 32,
+    "blob_sha": "c7ad27dfa6d1a934f4d2343d53e6da0b6d7401e0",
+    "before_blob_sha": "a8a963c239e1a69bf8837933b70f25465df7ad23",
+    "source": "tools/rune-art-g04/rune_death.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_death.png"
+  },
+  {
+    "logical": "berserker",
+    "id": "rune_berserker",
+    "name": "Берсерка",
+    "size": 32,
+    "blob_sha": "e1b333e63b7c2c628b2c61fad902135e70a8c711",
+    "before_blob_sha": "7d56478c19e78a282f57d0aecf1e53c714ae0a5d",
+    "source": "tools/rune-art-g04/rune_berserker.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_berserker.png"
+  },
+  {
+    "logical": "sacrifice",
+    "id": "rune_sacrifice",
+    "name": "Жертвы",
+    "size": 32,
+    "blob_sha": "378f490e923e8f34b62ee7d77246e6652455199c",
+    "before_blob_sha": "3f4fe77abaf120f4898a57d83209f666b2cb1dd5",
+    "source": "tools/rune-art-g04/rune_sacrifice.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_sacrifice.png"
+  },
+  {
+    "logical": "ominous_aura",
+    "id": "rune_ominous_aura",
+    "name": "Зловещей ауры",
+    "size": 32,
+    "blob_sha": "fc8d4c20fdf836893009eb577f75a7d6d19bb7ee",
+    "before_blob_sha": "9e2b0bfd7898506b514fa942e38ba07c3ea7e7be",
+    "source": "tools/rune-art-g04/rune_ominous_aura.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_ominous_aura.png"
+  }
+]
