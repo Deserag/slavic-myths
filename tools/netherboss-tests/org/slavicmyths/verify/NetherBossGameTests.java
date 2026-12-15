@@ -13,11 +13,14 @@ public final class NetherBossGameTests {
   t.assertTrue(morova.getMaxHealth()==1600,"Morova HP");
   t.assertTrue(prince.getMaxHealth()==2200,"Trizna HP");
   var saved=new CompoundTag();morova.addAdditionalSaveData(saved);
-  saved.putInt("NetherBossAction",1);saved.putInt("NetherBossActionTicks",25);saved.putInt("NetherBossCooldown",100);saved.putBoolean("NetherBossResolved",false);
+  saved.putInt("NetherBossAction",1);saved.putInt("NetherBossActionTicks",25);saved.putInt("NetherBossCooldown",60);saved.putBoolean("NetherBossResolved",false);
   morova.readAdditionalSaveData(saved);
   t.assertTrue(morova.action()==1&&morova.actionTicks()==25,"Lost attack state");
   var roundtrip=new CompoundTag();morova.addAdditionalSaveData(roundtrip);
-  t.assertTrue(roundtrip.getInt("NetherBossCooldown")==100&&!roundtrip.getBoolean("NetherBossResolved"),"Lost cooldown/contact state");
+  t.assertTrue(roundtrip.getInt("NetherBossCooldown")==60&&!roundtrip.getBoolean("NetherBossResolved"),"Lost cooldown/contact state");
+  roundtrip.putInt("NetherBossActionTicks",8);roundtrip.putBoolean("NetherBossResolved",true);roundtrip.putInt("NetherBossCooldown",100);
+  morova.readAdditionalSaveData(roundtrip);var resolved=new CompoundTag();morova.addAdditionalSaveData(resolved);
+  t.assertTrue(morova.actionTicks()==8&&resolved.getBoolean("NetherBossResolved")&&resolved.getInt("NetherBossCooldown")==80,"Resolved contact lost or legacy cooldown not bounded");
   morova.discard();prince.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=200)
