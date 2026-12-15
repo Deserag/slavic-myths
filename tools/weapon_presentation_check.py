@@ -37,6 +37,19 @@ def main():
         if not target.is_file(): raise AssertionError("Missing processed resource: " + path)
         return target.read_bytes()
     rows = json.loads((ROOT / "build/reports/refactoring/weapon-presentation.json").read_text(encoding="utf-8"))
+    declared = [row["id"] for row in rows]
+    if len(set(declared)) != len(declared):
+        raise AssertionError("Duplicate exported weapon ID")
+    tab = []
+    for line in (ROOT / "src/main/resources/assets/slavicmyths/creative_catalog.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            fields = line.split("\t")
+            if len(fields) == 3 and fields[1] == "weapons":
+                tab.append(fields[0])
+    if len(set(tab)) != len(tab):
+        raise AssertionError("Duplicate creative weapons-tab ID")
+    if not tab or not set(tab) <= set(declared):
+        raise AssertionError("Missing creative weapons in presentation export: " + str(sorted(set(tab) - set(declared))))
     hud = (ROOT / "src/main/java/org/slavicmyths/client/WeaponSkillHud.java").read_text(encoding="utf-8")
     individual = dict(re.findall(r'"([^"\n]+)"\s*,\s*skillTexture\("([^"\n]+)"\)', hud))
     shared_match = re.search(r'BADLANDS_SHARED_ICONS\s*=\s*Map.of\((.*?)\);', hud, re.S)
@@ -104,7 +117,7 @@ def main():
         if sum(alpha > 0 for alpha in im.getchannel("A").getdata()) < 150:
             raise AssertionError("Sparse skill silhouette: " + name)
         if len(set(im.getdata())) < 16: raise AssertionError("Flat skill palette: " + name)
-    result={"weapons":len(rows),"typed":sum(row["typed"] for row in rows),
+    result={"weapons":len(rows),"creative_weapons":len(tab),"typed":sum(row["typed"] for row in rows),
             "models":len(checked_models),"item_textures":len(checked_textures),"hud_icons":len(checked_icons),
             "artifact":str(args.jar) if args.jar else "processed resources", "game_starts":0}
     target=ROOT/"build/reports/refactoring/weapon-presentation-result.json"

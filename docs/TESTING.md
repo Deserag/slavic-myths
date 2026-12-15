@@ -22,13 +22,24 @@ python tools/audit/repository_tool_inventory.py --self-test
 python tools/audit/repository_tool_inventory.py
 ```
 
-Запускать из чистого checkout. Отчёт `build/reports/refactoring/repository-tools.json` содержит снимок HEAD, буквальные ссылки и слабые совпадения имён; отсутствие совпадений не доказывает, что инструмент не используется. Перед удалением проверить динамические пути, ручные вызовы, Gradle, CI и входы генераторов. [Production Java 21](https://github.com/Deserag/slavic-myths/actions/workflows/production-java21.yml) публикует этот отчёт как артефакт `repository-tools-inventory` для `main` и прежней ветки очистки. Отчёт дополнительно содержит `documentation_literal_references` и `documentation_missing_candidates`: явные пути docs из CI, Gradle и инструментов. Кандидат может быть выходным файлом, историческим путём или динамическим префиксом; проверять чтение/запись и актуальность потребителя, а не восстанавливать всё автоматически. Отчёт не включать в Git; тесты не отключать ради очистки.
+Запускать из чистого checkout. Отчёт `build/reports/refactoring/repository-tools.json` содержит снимок HEAD, буквальные ссылки и слабые совпадения имён; отсутствие совпадений не доказывает, что инструмент не используется. Перед удалением проверить динамические пути, ручные вызовы, Gradle, CI и входы генераторов. [Production Java 21](https://github.com/Deserag/slavic-myths/actions/workflows/production-java21.yml) публикует этот отчёт как артефакт `repository-tools-inventory` для `main`, PR в `main` и прежней ветки очистки. Отчёт дополнительно содержит `documentation_literal_references` и `documentation_missing_candidates`: явные пути docs из CI, Gradle и инструментов. Кандидат может быть выходным файлом, историческим путём или динамическим префиксом; проверять чтение/запись и актуальность потребителя, а не восстанавливать всё автоматически. Отчёт не включать в Git; тесты не отключать ради очистки.
 
 Для достижений текущий CI использует `tools/verify_advancements4.py` и четыре входных JSON в `docs/implementation/advancements-v4/`; сохранять их даже при очистке отчётов. `tools/verify_advancement_tree.py` относится к историческому v3 (75 видимых узлов и один корень), требует отсутствующих старых контрактов и не является проверкой текущей пяти-вкладочной схемы. Не изменять его ожидаемые данные для искусственного PASS.
 
 ### Защищённые входы тестов
 
 `tools/fixtures/protected-inputs.json` перечисляет 11 замороженных Git blobs и 10 дополнительных обязательных файлов. Инвентаризация завершается FAIL, если защищённый файл отсутствует либо замороженный blob в Git index отличается от зафиксированного. Запускать в чистой рабочей копии; это проверка сохранности входов, не выполнение игровых тестов и не контроль всех незакоммиченных изменений. Обычные кандидаты отсутствующих путей остаются информационными. При намеренном изменении эталона обновлять манифест вместе с обоснованным изменением соответствующего контракта, а не для обхода регрессии. См. [восстановленные входы](technical-audit/RESTORED_QA_INPUTS_20261215.md).
+
+### Инвентаризация ресурсов и актуальная проверка оружия
+
+```powershell
+python tools/refactoring/repository_data_inventory.py --self-test
+python tools/refactoring/repository_data_inventory.py
+.\gradlew.bat -PbarrelOfflineCheck -I tools/refactoring/weapon-audit.gradle exportWeaponPresentationOffline --console=plain
+python tools/weapon_presentation_check.py --built-jar
+```
+
+Последние две команды выполнять после успешного build. Production CI в main и PR в main публикует отдельные артефакты repository-data-inventory и weapon-presentation-inventory. Инвентаризация art/data ищет совпадающие Git blobs, ссылки и ошибки JSON; это кандидаты для разбора, не разрешение удалять ресурсы. Проверка оружия читает актуальный Java-каталог, все 16 комбинаций HUD-флагов и ресурсы JAR, требует покрытия текущего weapons TSV без фиксированного числа ID. Старый weapons87_live_audit.py привязан к историческому снимку из 68 ID и не подтверждает текущий каталог; его утверждения и workflow не отключены. Новые проверки не измеряют качество моделей в руке и не заменяют реальный бой.
 
 ## План единого автоматизированного QA (ещё не реализован)
 
