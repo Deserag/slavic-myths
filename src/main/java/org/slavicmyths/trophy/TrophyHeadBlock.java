@@ -30,6 +30,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   @Override public String getSerializedName(){return name;}
  }
  public static final EnumProperty<Cell> CELL=EnumProperty.create("cell",Cell.class);
+ private static boolean nineCell(Cell cell){return cell.dx<TrophyHeads.NINE_WIDTH&&cell.dz<TrophyHeads.NINE_WIDTH;}
  private boolean nineMor(){return kind==TrophyHeads.Kind.NINE_MOR_SERPENT;}
  private static BlockPos nineAnchor(BlockPos pos,BlockState state){Cell cell=state.getValue(CELL);return pos.offset(-cell.dx,0,-cell.dz);}
 
@@ -58,7 +59,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   if(owl()){var w=c.getLevel();var anchor=c.getClickedPos();Direction face=c.getHorizontalDirection().getOpposite();for(int i=0;i<36;i++){BlockPos at=owlPos(anchor,face,i);if(!w.hasChunkAt(at)||at.getY()<w.getMinBuildHeight()||at.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(at)||!w.getBlockState(at).canBeReplaced(c)||c.getPlayer()!=null&&!c.getPlayer().mayUseItemAt(at,c.getClickedFace(),c.getItemInHand()))return null;}return defaultBlockState().setValue(FACING,face);}
   if(nineMor()){
    var world=c.getLevel();BlockPos anchor=c.getClickedPos();
-   for(Cell cell:Cell.values())for(int y=0;y<6;y++){BlockPos at=anchor.offset(cell.dx,y,cell.dz);
+   for(Cell cell:Cell.values())if(nineCell(cell))for(int y=0;y<TrophyHeads.NINE_HEIGHT;y++){BlockPos at=anchor.offset(cell.dx,y,cell.dz);
     if(!world.hasChunkAt(at)||at.getY()>=world.getMaxBuildHeight()||!world.getWorldBorder().isWithinBounds(at)||!world.getBlockState(at).canBeReplaced(c)||c.getPlayer()!=null&&!c.getPlayer().mayUseItemAt(at,c.getClickedFace(),c.getItemInHand()))return null;
    }
    return defaultBlockState().setValue(FACING,c.getHorizontalDirection().getOpposite());
@@ -90,9 +91,9 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   if(w.isClientSide)return;
   if(owl()){for(int i=1;i<36;i++)w.setBlock(owlPos(p,s.getValue(FACING),i),owlCell(s,i),3);return;}
   if(nineMor()){
-   for(Cell cell:Cell.values())if(cell!=Cell.A)w.setBlock(p.offset(cell.dx,0,cell.dz),s.setValue(CELL,cell),3);
+   for(Cell cell:Cell.values())if(cell!=Cell.A&&nineCell(cell))w.setBlock(p.offset(cell.dx,0,cell.dz),s.setValue(CELL,cell),3);
    BlockState reserve=TrophyHeads.NINE_RESERVE.get().defaultBlockState();
-   for(int y=1;y<6;y++)for(Cell cell:Cell.values()){
+   for(int y=1;y<TrophyHeads.NINE_HEIGHT;y++)for(Cell cell:Cell.values())if(nineCell(cell)){
     w.setBlock(p.offset(cell.dx,y,cell.dz),reserve.setValue(TrophyHeadReserveBlock.CELL,cell).setValue(TrophyHeadReserveBlock.Y_OFFSET,y),3);
    }
    return;
@@ -191,7 +192,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   if(!(world instanceof net.minecraft.server.level.ServerLevel server))return;
   var particle=switch(kind){case WINTER_OWL,NORTH_WOLVERINE->net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;case GROVE_GUARDIAN->net.minecraft.core.particles.ParticleTypes.ASH;case ZHARENITSA->net.minecraft.core.particles.ParticleTypes.SMALL_FLAME;case POSTEN->net.minecraft.core.particles.ParticleTypes.SOUL;case MAGMA_LORD->net.minecraft.core.particles.ParticleTypes.SMALL_FLAME;case TUGARIN->net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH;case SKIM->net.minecraft.core.particles.ParticleTypes.CLOUD;case VOLKOLAK->net.minecraft.core.particles.ParticleTypes.SMOKE;case PODZEMNIK->net.minecraft.core.particles.ParticleTypes.ASH;case LIKHO->net.minecraft.core.particles.ParticleTypes.SOUL;case MOR_LIKHO->net.minecraft.core.particles.ParticleTypes.CRIMSON_SPORE;case MOROVOY_RAVEN->net.minecraft.core.particles.ParticleTypes.ASH;case MOR_SERPENT->net.minecraft.core.particles.ParticleTypes.SOUL;case MOROVOY_FIRE_ZMEY->net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH;case FIRE_SERPENT->net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH;case NINE_MOR_SERPENT->net.minecraft.core.particles.ParticleTypes.SOUL;};
   double height=Math.min(kind.height,1.8);
-  double cx=anchor.getX()+(ravenLong()?.5:nineMor()?2.5:kind.wide()?1:.5),cz=anchor.getZ()+(ravenLong()?.5:nineMor()?1.5:kind.wide()?1:.5);
+  double cx=anchor.getX()+(ravenLong()?.5:nineMor()?TrophyHeads.NINE_WIDTH*.5:kind.wide()?1:.5),cz=anchor.getZ()+(ravenLong()?.5:nineMor()?TrophyHeads.NINE_WIDTH*.5:kind.wide()?1:.5);
   server.sendParticles(particle,cx,anchor.getY()+height*.5,cz,kind.wide()?45:24,kind.wide()?.62:.325,height*.35,kind.wide()?.62:.325,.06);
   if(kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY)server.sendParticles(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME,cx+.40,anchor.getY()+.45,cz-.20,18,.24,.17,.3,.035);
  }
@@ -201,7 +202,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
 public net.minecraft.world.phys.AABB getRenderBoundingBox(){
  TrophyHeadBlock block=(TrophyHeadBlock)getBlockState().getBlock();
  if(block.owl())return new net.minecraft.world.phys.AABB(worldPosition).inflate(4);
- if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT)return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(5,6,5);
+ if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT)return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(TrophyHeads.NINE_WIDTH-1,TrophyHeads.NINE_HEIGHT-1,TrophyHeads.NINE_WIDTH-1);
  if(block.kind==TrophyHeads.Kind.MOROVOY_RAVEN){Direction face=getBlockState().getValue(FACING);return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(face.getStepX(),0,face.getStepZ()).inflate(.125);}
  return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(block.kind.wide()?1:0,block.kind.height-1,block.kind.wide()?1:0);
 }}
