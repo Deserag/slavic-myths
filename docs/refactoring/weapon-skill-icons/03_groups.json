@@ -37,11 +37,11 @@
       "missing": 0,
       "base_shared_paths": 0,
       "borrowed_weapon_rows": 0,
-      "redraw": 10,
+      "redraw": 0,
       "refine": 0,
       "route_checks": 0,
-      "status": "PARTIAL_IMPLEMENTED_STATIC_VERIFIED",
-      "implemented": 33,
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "implemented": 43,
       "runtime_verified": false
     },
     {

@@ -135,3 +135,17 @@ NAMES += (
     "end_sphere_choir_skill_2",
     "end_sphere_choir_skill_3",
 )
+
+# Owner-approved End skill sprites, batch 4.
+NAMES += (
+    "end_rift_rings_skill_0",
+    "end_rift_rings_skill_1",
+    "end_rift_rings_skill_2",
+    "end_rift_rings_skill_3",
+    "end_void_gauntlet_skill_1",
+    "end_void_gauntlet_skill_2",
+    "end_void_gauntlet_skill_3",
+    "end_heaven_wing_skill_1",
+    "end_heaven_wing_skill_2",
+    "end_heaven_wing_skill_3",
+)

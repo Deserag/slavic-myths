@@ -1,7 +1,7 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 135,
+    "REDRAW": 125,
     "REFINE": 19,
     "ROUTE_CHECK": 1,
     "SHARED_RING_SWITCH": 1
@@ -979,73 +979,83 @@
     },
     {
       "icon_id": "end_rift_rings_skill_0",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 33
+      "source": "end_rift_rings_skill_0.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 33
     },
     {
       "icon_id": "end_rift_rings_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 34
+      "source": "end_rift_rings_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 34
     },
     {
       "icon_id": "end_rift_rings_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 35
+      "source": "end_rift_rings_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 35
     },
     {
       "icon_id": "end_rift_rings_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 36
+      "source": "end_rift_rings_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 36
     },
     {
       "icon_id": "end_void_gauntlet_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 37
+      "source": "end_void_gauntlet_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 37
     },
     {
       "icon_id": "end_void_gauntlet_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 38
+      "source": "end_void_gauntlet_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 38
     },
     {
       "icon_id": "end_void_gauntlet_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 39
+      "source": "end_void_gauntlet_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 39
     },
     {
       "icon_id": "end_heaven_wing_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 40
+      "source": "end_heaven_wing_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 40
     },
     {
       "icon_id": "end_heaven_wing_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 41
+      "source": "end_heaven_wing_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 41
     },
     {
       "icon_id": "end_heaven_wing_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 42
+      "source": "end_heaven_wing_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 42
     },
     {
       "icon_id": "academy/alchemy_acid",

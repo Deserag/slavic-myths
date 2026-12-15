@@ -297,7 +297,17 @@ public final class WeaponSkillHud {
         Map.entry("end_sphere_choir_skill_0", skillTexture("end_sphere_choir_skill_0")),
         Map.entry("end_sphere_choir_skill_1", skillTexture("end_sphere_choir_skill_1")),
         Map.entry("end_sphere_choir_skill_2", skillTexture("end_sphere_choir_skill_2")),
-        Map.entry("end_sphere_choir_skill_3", skillTexture("end_sphere_choir_skill_3"))
+        Map.entry("end_sphere_choir_skill_3", skillTexture("end_sphere_choir_skill_3")),
+        Map.entry("end_rift_rings_skill_0", skillTexture("end_rift_rings_skill_0")),
+        Map.entry("end_rift_rings_skill_1", skillTexture("end_rift_rings_skill_1")),
+        Map.entry("end_rift_rings_skill_2", skillTexture("end_rift_rings_skill_2")),
+        Map.entry("end_rift_rings_skill_3", skillTexture("end_rift_rings_skill_3")),
+        Map.entry("end_void_gauntlet_skill_1", skillTexture("end_void_gauntlet_skill_1")),
+        Map.entry("end_void_gauntlet_skill_2", skillTexture("end_void_gauntlet_skill_2")),
+        Map.entry("end_void_gauntlet_skill_3", skillTexture("end_void_gauntlet_skill_3")),
+        Map.entry("end_heaven_wing_skill_1", skillTexture("end_heaven_wing_skill_1")),
+        Map.entry("end_heaven_wing_skill_2", skillTexture("end_heaven_wing_skill_2")),
+        Map.entry("end_heaven_wing_skill_3", skillTexture("end_heaven_wing_skill_3"))
     );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
