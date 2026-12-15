@@ -20,13 +20,13 @@
 Java 21.0.12, Minecraft 1.21.1, NeoForge 21.1.255.
 Чистая сборка актуальной базы efeaf39ed с исправлениями: PASS, 2m32s, 3000 планировок.
 Команда: `gradlew.bat --no-daemon clean build --console=plain`.
-Лог: CLEAN_BUILD.log в этой папке.
+Лог: [CLEAN_BUILD.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/CLEAN_BUILD.log) в этой папке.
 JAR: build\libs\slavicmyths-2.6.1-ocean-accessories-20261121.jar. SHA256: E2160E74358AC1384708D4FE889B0A50BB2BC8972199EF1203C61F55A5688C6C.
 
 ## AUTOMATED TESTS / RUNTIME / GAMEPLAY
 
 Прогон актуальной базы после чистой сборки: 107/107 PASS, 12.72s runtime, 39s Gradle. Команда: `gradlew.bat --no-daemon -Paccessories278Check runAccessories278Checks --console=plain`. Все исходные проверки сохранены.
-Сохранён полный успешный лог 86 проверок: RUNTIME_107_GAMETESTS.log. Живой лог каждого нового прогона: run-accessories278-20261025/logs/latest.log.
+Сохранён полный успешный лог 86 проверок: [RUNTIME_107_GAMETESTS.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/RUNTIME_107_GAMETESTS.log). Живой лог каждого нового прогона: run-accessories278-20261025/logs/latest.log.
 
 Проверяются реальные серверные пути, а не только helper predicates:
 
@@ -48,7 +48,7 @@ JAR: build\libs\slavicmyths-2.6.1-ocean-accessories-20261121.jar. SHA256: E2160E
 
 Дополнительная регрессия без украшений: `gradlew.bat --no-daemon -PbossRewardAuditCheck runBossRewardAuditTests --console=plain` — 10/10 PASS, 32s Gradle. Лог: run-boss-reward-audit/logs/latest.log. Существующие проверки наград/баланса/дополнительных навыков не изменялись.
 
-Дополнительный старый набор: `gradlew.bat --no-daemon -I tools/reward-issues.init.gradle runRewardChecks --console=plain` — 7 PASS / 6 FAIL из 13. Падения: specialdirectstatuses, scopedvolley, crossbowbaseline, oneandthreetargets, stormafternativearrow, nativephysicsvolley. Повторено с точным производственным деревом efeaf39ed без всех 13 файлов изменений аудита: те же шесть падений и сообщения, остальные семь PASS. Производственные файлы после сравнения восстановлены в точности. Логи REWARD_REGRESSION_CURRENT.log и REWARD_REGRESSION_BASELINE_EFEAF39ED.log сохранены. Эти проверки стрел/арбалетов не исправлялись: оружие и его баланс явно исключены из задания. Это не общий PASS всех регрессий и не новая регрессия перечисленных изменений. Ледяной поток (heartbeat/deadline/release/menu/60 серверных тиков) проходит в обоих состояниях.
+Дополнительный старый набор: `gradlew.bat --no-daemon -I tools/reward-issues.init.gradle runRewardChecks --console=plain` — 7 PASS / 6 FAIL из 13. Падения: specialdirectstatuses, scopedvolley, crossbowbaseline, oneandthreetargets, stormafternativearrow, nativephysicsvolley. Повторено с точным производственным деревом efeaf39ed без всех 13 файлов изменений аудита: те же шесть падений и сообщения, остальные семь PASS. Производственные файлы после сравнения восстановлены в точности. Логи [REWARD_REGRESSION_CURRENT.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/REWARD_REGRESSION_CURRENT.log) и [REWARD_REGRESSION_BASELINE_EFEAF39ED.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/REWARD_REGRESSION_BASELINE_EFEAF39ED.log) сохранены. Эти проверки стрел/арбалетов не исправлялись: оружие и его баланс явно исключены из задания. Это не общий PASS всех регрессий и не новая регрессия перечисленных изменений. Ледяной поток (heartbeat/deadline/release/menu/60 серверных тиков) проходит в обоих состояниях.
 
 ## VISUAL / INSTALLATION
 
@@ -91,7 +91,7 @@ PASS в таблице возможен только для полной стр�
 
 После получения 31d8df9ea: чистая сборка PASS (2m32s), расширенный набор 107/107 PASS. Добавлены реальные источники XP (убийство, добыча, плавка, торговля), команды начисления/расхода/установки XP, Fortune/Silk Touch/неправильный уровень инструмента, кормушка, кухня и все зарегистрированные валюты. Кухня не получает бонус повара; автоматическая кормушка не запускает размножение. Проверены смерть/restoreFrom с keepInventory false/true и настоящий DimensionTransition с сохранением экипировки/отката и снятием модификаторов.
 
-Исправлен дополнительный дефект мясника: при добивании огнём Fire Aspect либо падающей наковальней сохранялся законный кредит игрока, но бонус отсутствовал (4 мяса вместо 8). Общий lootOwner теперь учитывает недавний кредит игрока при неживом источнике; добивание другим мобом исключено. Проверены снятие амулета до смерти, неизменность запрещённых материалов, полная сумка и вторая настоящая победа в ванильном рейде без повторной награды. Логи до исправлений: BEFORE_FIRE_KILL_CREDIT.log и BEFORE_ANVIL_KILL_CREDIT.log.
+Исправлен дополнительный дефект мясника: при добивании огнём Fire Aspect либо падающей наковальней сохранялся законный кредит игрока, но бонус отсутствовал (4 мяса вместо 8). Общий lootOwner теперь учитывает недавний кредит игрока при неживом источнике; добивание другим мобом исключено. Проверены снятие амулета до смерти, неизменность запрещённых материалов, полная сумка и вторая настоящая победа в ванильном рейде без повторной награды. Логи до исправлений: [BEFORE_FIRE_KILL_CREDIT.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/BEFORE_FIRE_KILL_CREDIT.log) и [BEFORE_ANVIL_KILL_CREDIT.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/BEFORE_ANVIL_KILL_CREDIT.log).
 
 Матрица выше остаётся консервативной: перечисленные здесь дополнительные сценарии уже PASS; полного покрытия всех эффектов 193 украшений и всех комбинаций не заявлено. Остальные NOT_RUN не скрываются. Проверка слотов/остаточных модификаторов всего каталога ещё предстоит. Управление компьютером не использовалось.
 
@@ -103,14 +103,17 @@ PASS в таблице возможен только для полной стр�
 
 Результат не доказывает все условные эффекты: условия биомов, боя, ручных активаций и все сохранения каждого отдельного украшения этим тестом не воспроизводятся. Полная матрица остаётся IN_PROGRESS. Клиентом и компьютером не управляли. Производственный код и характеристики в этом продолжении не менялись.
 
-Лог: RUNTIME_108_GAMETESTS.log.
+Лог: [RUNTIME_108_GAMETESTS.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/RUNTIME_108_GAMETESTS.log).
 
 ## Условные эффекты: продолжение 2026-12-05
 
-109/109 GameTests PASS, 48s Gradle, 19.65s runtime. legacyActualBathSparkAndFallConditions выполняет native addEffect/hurt: обычный яд 200→160 тиков, следующая слабость во время отката остаётся 200; настоящий ближний удар поджигает зомби на 60 тиков, повтор в откат не поджигает; падение с дистанцией 12 снижает 10 урона до 3, повтор во время отката и снятый пояс дают обычные 10. Изменений реализации для этих сценариев не потребовалось. Лог RUNTIME_109_GAMETESTS.log. Полное покрытие прочих условных/активных эффектов ещё не завершено.
+109/109 GameTests PASS, 48s Gradle, 19.65s runtime. legacyActualBathSparkAndFallConditions выполняет native addEffect/hurt: обычный яд 200→160 тиков, следующая слабость во время отката остаётся 200; настоящий ближний удар поджигает зомби на 60 тиков, повтор в откат не поджигает; падение с дистанцией 12 снижает 10 урона до 3, повтор во время отката и снятый пояс дают обычные 10. Изменений реализации для этих сценариев не потребовалось. Лог [RUNTIME_109_GAMETESTS.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/RUNTIME_109_GAMETESTS.log). Полное покрытие прочих условных/активных эффектов ещё не завершено.
 
 ## Руны и украшения: 2026-12-05
 
-Git fetch подтвердил совпадение рабочей ветки и remote. 111/111 GameTests PASS, 46s Gradle, 17.63s runtime. Новые реальные сценарии: eternal_flame + heavyweight_belt — первый удар 13, горящая цель 16.9, после снятия пояса 13, после удаления руны 10; unyielding на железном нагруднике + vitality_belt — 36.4 HP и 14 брони, после снятия нагрудника 26 HP/0 брони, после снятия пояса 20 HP. Проверяются настоящие hurt и PlayerTick, не только расчётные функции. Исправления реализации в этих двух связках не потребовались. Лог RUNTIME_111_GAMETESTS.log.
+Git fetch подтвердил совпадение рабочей ветки и remote. 111/111 GameTests PASS, 46s Gradle, 17.63s runtime. Новые реальные сценарии: eternal_flame + heavyweight_belt — первый удар 13, горящая цель 16.9, после снятия пояса 13, после удаления руны 10; unyielding на железном нагруднике + vitality_belt — 36.4 HP и 14 брони, после снятия нагрудника 26 HP/0 брони, после снятия пояса 20 HP. Проверяются настоящие hurt и PlayerTick, не только расчётные функции. Исправления реализации в этих двух связках не потребовались. Лог [RUNTIME_111_GAMETESTS.log](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204/RUNTIME_111_GAMETESTS.log).
 
 Это не полная проверка всех новых рун: остальные сочетания Nether/Sisters/Trial/Ritual остаются в работе. Производственные характеристики, оружие и текстуры не менялись.
+
+
+> Сырые журналы этого исторического аудита доступны в [архивном снимке](https://github.com/Deserag/slavic-myths/tree/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/implementation/accessory-audit-20261204). Результаты не являются проверкой текущего HEAD.

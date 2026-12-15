@@ -1,0 +1,198 @@
+[
+  {
+    "id": "blank_rune_1",
+    "size": 32,
+    "blob_sha": "4034c37d3a882bef14724b65585c4bedba8e219a",
+    "source": "tools/rune-art-g01/blank_rune_1.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/blank_rune_1.png"
+  },
+  {
+    "id": "rune_strength",
+    "size": 32,
+    "blob_sha": "768bf7daf0a062a2536d83fa1c4b80cff3baf98f",
+    "source": "tools/rune-art-g01/rune_strength.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_strength.png"
+  },
+  {
+    "id": "rune_speed",
+    "size": 32,
+    "blob_sha": "97ef999ebaa2f88d9e49d14bb2b28cb26ed404c5",
+    "source": "tools/rune-art-g01/rune_speed.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_speed.png"
+  },
+  {
+    "id": "rune_resilience",
+    "size": 32,
+    "blob_sha": "4297cfd93cb3449920e6c8c02553cdcf24fdaec1",
+    "source": "tools/rune-art-g01/rune_resilience.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_resilience.png"
+  },
+  {
+    "id": "rune_heat",
+    "size": 32,
+    "blob_sha": "2c6ddd28ed7e8e00f09b9d759d4251481a43ed62",
+    "source": "tools/rune-art-g01/rune_heat.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_heat.png"
+  },
+  {
+    "id": "blank_rune_2",
+    "size": 32,
+    "blob_sha": "dcbb0d277e122716be157915130b4d87f571f460",
+    "source": "tools/rune-art-g01/blank_rune_2.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/blank_rune_2.png"
+  },
+  {
+    "id": "rune_crushing",
+    "size": 32,
+    "blob_sha": "3d65d12017633ed958cb884576f49253f1802f3e",
+    "source": "tools/rune-art-g01/rune_crushing.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_crushing.png"
+  },
+  {
+    "id": "rune_wind",
+    "size": 32,
+    "blob_sha": "cb7ebd3cff732d69efa4b6bd3e96852e1ca37b16",
+    "source": "tools/rune-art-g01/rune_wind.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_wind.png"
+  },
+  {
+    "id": "rune_blood",
+    "size": 32,
+    "blob_sha": "af916bb4735066e0b94e8fc6b16d576f3ba083ac",
+    "source": "tools/rune-art-g01/rune_blood.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_blood.png"
+  },
+  {
+    "id": "rune_fortitude",
+    "size": 32,
+    "blob_sha": "aea6225b59e91324d7fa70c30b9b33832e9b6f2b",
+    "source": "tools/rune-art-g01/rune_fortitude.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_fortitude.png"
+  },
+  {
+    "id": "blank_rune_3",
+    "size": 32,
+    "blob_sha": "991a5e9fc5ac36d6171b472437e9886f14466fda",
+    "source": "tools/rune-art-g01/blank_rune_3.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/blank_rune_3.png"
+  },
+  {
+    "id": "rune_counterstrike_iii",
+    "size": 64,
+    "blob_sha": "22e72add03fcde61fcc9b7af5be61fdb501c54f9",
+    "source": "tools/rune-art-g01/rune_counterstrike_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_counterstrike_iii.png"
+  },
+  {
+    "id": "rune_hunter_iii",
+    "size": 64,
+    "blob_sha": "8a0858f0305dbdc9a673403fadf78780e277e8ff",
+    "source": "tools/rune-art-g01/rune_hunter_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_hunter_iii.png"
+  },
+  {
+    "id": "rune_last_stand_iii",
+    "size": 64,
+    "blob_sha": "dc9a0c3e58389492f3f36d59de25a6e4ebc49903",
+    "source": "tools/rune-art-g01/rune_last_stand_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_last_stand_iii.png"
+  },
+  {
+    "id": "rune_depths_iii",
+    "size": 64,
+    "blob_sha": "0a8855b9b99488e9f981ea96dbca95740111fda3",
+    "source": "tools/rune-art-g01/rune_depths_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_depths_iii.png"
+  },
+  {
+    "id": "rune_miner_iii",
+    "size": 64,
+    "blob_sha": "c3c5fa594ab9187dbf2b3419ab23614213d12918",
+    "source": "tools/rune-art-g01/rune_miner_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_miner_iii.png"
+  },
+  {
+    "id": "rune_excavator_iii",
+    "size": 64,
+    "blob_sha": "7d4d813d16e9255b4f5a44c2c7522426a467393b",
+    "source": "tools/rune-art-g01/rune_excavator_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_excavator_iii.png"
+  },
+  {
+    "id": "rune_farmer_iii",
+    "size": 64,
+    "blob_sha": "930b1af6748bfe7dd7229b0139b094fbf30fb925",
+    "source": "tools/rune-art-g01/rune_farmer_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_farmer_iii.png"
+  },
+  {
+    "id": "rune_lumberjack_iii",
+    "size": 64,
+    "blob_sha": "5c6ffbd6f216058aeb2546193fd4b4f019b8f02f",
+    "source": "tools/rune-art-g01/rune_lumberjack_iii.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_lumberjack_iii.png"
+  },
+  {
+    "id": "blank_rune_4",
+    "size": 64,
+    "blob_sha": "013c3b2b58eafc5b96343ee2568d19783087a192",
+    "source": "tools/rune-art-g01/blank_rune_4.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/blank_rune_4.png"
+  },
+  {
+    "id": "rune_unbreakable_iv",
+    "size": 64,
+    "blob_sha": "10a184067845d3988fafb76f3e8463a3caa05f55",
+    "source": "tools/rune-art-g01/rune_unbreakable_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_unbreakable_iv.png"
+  },
+  {
+    "id": "rune_perun_rage_iv",
+    "size": 64,
+    "blob_sha": "e7ca930659651503496fa28886b8b987514681e3",
+    "source": "tools/rune-art-g01/rune_perun_rage_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_perun_rage_iv.png"
+  },
+  {
+    "id": "rune_forest_spirit_iv",
+    "size": 64,
+    "blob_sha": "f4eb8ae4055745d7027e8af8c0c63135c11946f0",
+    "source": "tools/rune-art-g01/rune_forest_spirit_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_forest_spirit_iv.png"
+  },
+  {
+    "id": "rune_mastery_iv",
+    "size": 64,
+    "blob_sha": "f09bd0a96f2f0554ddad4a5a81926595076358a7",
+    "source": "tools/rune-art-g01/rune_mastery_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_mastery_iv.png"
+  },
+  {
+    "id": "rune_miner_iv",
+    "size": 64,
+    "blob_sha": "efdd026f8ac592767cd1a1e08635bbf01def4c48",
+    "source": "tools/rune-art-g01/rune_miner_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_miner_iv.png"
+  },
+  {
+    "id": "rune_excavator_iv",
+    "size": 64,
+    "blob_sha": "6743d07c357f06cd04fd5586eb6b4f2c90e79973",
+    "source": "tools/rune-art-g01/rune_excavator_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_excavator_iv.png"
+  },
+  {
+    "id": "rune_farmer_iv",
+    "size": 64,
+    "blob_sha": "321cc896bb419a50093ed69ee19a70cd4f2e2331",
+    "source": "tools/rune-art-g01/rune_farmer_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_farmer_iv.png"
+  },
+  {
+    "id": "rune_lumberjack_iv",
+    "size": 64,
+    "blob_sha": "bad283521236c89bf5e10c9450dc75aea25b61f4",
+    "source": "tools/rune-art-g01/rune_lumberjack_iv.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_lumberjack_iv.png"
+  }
+]

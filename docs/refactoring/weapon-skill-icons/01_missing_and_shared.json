@@ -515,32 +515,124 @@
     {
       "weapon": "jackal_daggers",
       "existing_routes": "winter_claw_dash, winter_claw_flurry (critical_strike может быть общей пассивной иконкой)",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "jackal_daggers",
+          "action": "RIGHT_CLICK",
+          "state": "both",
+          "previous_icon": "winter_claw_dash",
+          "icon_id": "jackal_daggers_dash",
+          "blob_sha": "6718d150ca0d06c09c10b58de63b15416698922f"
+        },
+        {
+          "weapon": "jackal_daggers",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "both",
+          "previous_icon": "winter_claw_flurry",
+          "icon_id": "jackal_daggers_flurry",
+          "blob_sha": "24f8d91790663393ae3b9540779148bbbfed7177"
+        }
+      ]
     },
     {
       "weapon": "hyena_knuckles",
       "existing_routes": "winds_punch, winds_barrage",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "hyena_knuckles",
+          "action": "RIGHT_CLICK",
+          "state": "both",
+          "previous_icon": "winds_punch",
+          "icon_id": "hyena_knuckles_predator_strike",
+          "blob_sha": "be25ba32773653bd016297145deb16eedd226e25"
+        },
+        {
+          "weapon": "hyena_knuckles",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "both",
+          "previous_icon": "winds_barrage",
+          "icon_id": "hyena_knuckles_bleeding_flurry",
+          "blob_sha": "91eb00234d26a0f1b24a5e32a69d70b7e0adf532"
+        }
+      ]
     },
     {
       "weapon": "skarapeya_blade",
       "existing_routes": "winter_blades_throw, winter_halberd_sweep, winter_claw_flurry; сохранить уже проработанные serpent_blade_wave и split_blade_mode",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "skarapeya_blade",
+          "action": "RIGHT_CLICK",
+          "state": "split",
+          "previous_icon": "winter_blades_throw",
+          "icon_id": "skarapeya_blade_dual_throw",
+          "blob_sha": "802f2eb9994fd6384b10fade16256fdd6d874e07"
+        },
+        {
+          "weapon": "skarapeya_blade",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "normal",
+          "previous_icon": "winter_halberd_sweep",
+          "icon_id": "skarapeya_blade_sweep",
+          "blob_sha": "2cbd0c63c241d3d0dbc273ad1bbc05b65a8b7bcd"
+        },
+        {
+          "weapon": "skarapeya_blade",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "split",
+          "previous_icon": "winter_claw_flurry",
+          "icon_id": "skarapeya_blade_flurry",
+          "blob_sha": "337317e4154537308378409d3ce70954da03b9e9"
+        }
+      ]
     },
     {
       "weapon": "skarapeya_whip",
       "existing_routes": "whip_pull, whip_sweep, skarapeya_gusli_poison_mode",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "skarapeya_whip",
+          "action": "RIGHT_CLICK",
+          "state": "both",
+          "previous_icon": "whip_pull",
+          "icon_id": "skarapeya_whip_strike",
+          "blob_sha": "cf57f8a0eb310a35f8d75a839bdfa8020c61146d"
+        },
+        {
+          "weapon": "skarapeya_whip",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "both",
+          "previous_icon": "whip_sweep",
+          "icon_id": "skarapeya_whip_sweep",
+          "blob_sha": "68ef0c50d0b98ec39f08a04a66207978ea64fa8c"
+        }
+      ],
+      "shared_retained": "skarapeya_gusli_poison_mode — identical poison-mode switching"
     },
     {
       "weapon": "skarapeya_needle",
       "existing_routes": "mirage_trishot, skarapeya_gusli_poison_mode; сохранить skarapeya_needle_shot",
-      "status": "OWN_ART_REQUIRED",
-      "group": "02_steppe"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "skarapeya_needle",
+          "action": "SHIFT_LEFT_CLICK",
+          "state": "both",
+          "previous_icon": "mirage_trishot",
+          "icon_id": "skarapeya_needle_triple_shot",
+          "blob_sha": "c2d85a048452fc8feda9c7ca3437514d24ee17af"
+        }
+      ],
+      "shared_retained": "skarapeya_gusli_poison_mode — identical poison-mode switching"
     },
     {
       "weapon": "academy_arsenal_ring",
@@ -557,8 +649,9 @@
     {
       "weapon": "veles_staff, steppe_veles_staff",
       "existing_routes": "общий veles_staff_forest_guardian; если действие одно и то же, не дублировать без причины",
-      "status": "CHECK_SHARED_SEMANTICS",
-      "group": "02_steppe"
+      "status": "VERIFIED_SHARED_SEMANTICS",
+      "group": "02_steppe",
+      "resolution": "Both items use VelesStaffItem.use -> summon(player,false) on RMB; steppe summon has separate Shift+LMB icon."
     }
   ]
 }

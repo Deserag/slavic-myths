@@ -61,3 +61,91 @@ NAMES += (
     "div_bow_feather_fan",
     "div_bow_piercing_feather",
 )
+
+# Owner-approved Skarapeia and steppe hunter skill sprites.
+NAMES += (
+    "hyena_knuckles_bleeding_flurry",
+    "hyena_knuckles_predator_strike",
+    "jackal_daggers_dash",
+    "jackal_daggers_flurry",
+    "skarapeya_blade_dual_throw",
+    "skarapeya_blade_flurry",
+    "skarapeya_blade_sweep",
+    "skarapeya_gusli_melody",
+    "skarapeya_gusli_poison_mode",
+    "skarapeya_gusli_venom_zone",
+    "skarapeya_gusli_wave",
+    "skarapeya_needle_triple_shot",
+    "skarapeya_needle_venom_thread",
+    "skarapeya_whip_strike",
+    "skarapeya_whip_sweep",
+)
+
+# Owner-approved final steppe skill sprites.
+NAMES += (
+    "poloz_serpent_grasp",
+    "poloz_whip_earth_rift",
+    "poloz_whip_spikes",
+    "finist_bow_homing_target",
+    "finist_bow_manual_aim",
+    "serpent_crossbow_serpent_bolt",
+)
+
+# Owner-approved End skill sprites, batch 1.
+NAMES += (
+    "end_kladenets_skill_1",
+    "end_kladenets_skill_2",
+    "end_kladenets_skill_3",
+    "end_watcher_lantern_skill_0",
+    "end_watcher_lantern_skill_1",
+    "end_watcher_lantern_skill_2",
+    "end_watcher_lantern_skill_3",
+    "end_dream_grimoire_skill_0",
+    "end_dream_grimoire_skill_1",
+    "end_dream_grimoire_skill_2",
+    "end_dream_grimoire_skill_3",
+)
+
+# Owner-approved End skill sprites, batch 2.
+NAMES += (
+    "end_primordial_bone_skill_1",
+    "end_primordial_bone_skill_2",
+    "end_primordial_bone_skill_3",
+    "end_whale_resonator_skill_0",
+    "end_whale_resonator_skill_1",
+    "end_whale_resonator_skill_2",
+    "end_whale_resonator_skill_3",
+    "end_world_eye_skill_0",
+    "end_world_eye_skill_1",
+    "end_world_eye_skill_2",
+    "end_world_eye_skill_3",
+)
+
+# Owner-approved End skill sprites, batch 3.
+NAMES += (
+    "end_oblivion_chain_skill_1",
+    "end_oblivion_chain_skill_2",
+    "end_oblivion_chain_skill_3",
+    "end_living_star_chalice_skill_0",
+    "end_living_star_chalice_skill_1",
+    "end_living_star_chalice_skill_2",
+    "end_living_star_chalice_skill_3",
+    "end_sphere_choir_skill_0",
+    "end_sphere_choir_skill_1",
+    "end_sphere_choir_skill_2",
+    "end_sphere_choir_skill_3",
+)
+
+# Owner-approved End skill sprites, batch 4.
+NAMES += (
+    "end_rift_rings_skill_0",
+    "end_rift_rings_skill_1",
+    "end_rift_rings_skill_2",
+    "end_rift_rings_skill_3",
+    "end_void_gauntlet_skill_1",
+    "end_void_gauntlet_skill_2",
+    "end_void_gauntlet_skill_3",
+    "end_heaven_wing_skill_1",
+    "end_heaven_wing_skill_2",
+    "end_heaven_wing_skill_3",
+)

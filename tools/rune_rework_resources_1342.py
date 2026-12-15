@@ -60,9 +60,9 @@ def stone(id,tier):
  return im
 def main():
  for id,tier,base,ru,en in DEFS:
-  stone(id,tier).save(RES/f'assets/slavicmyths/textures/item/rune_{id}.png');write(RES/f'assets/slavicmyths/models/item/rune_{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/rune_'+id}})
+  (RES/f'assets/slavicmyths/textures/item/rune_{id}.png').write_bytes((ROOT/f'tools/rune-art-g01/rune_{id}.png').read_bytes());write(RES/f'assets/slavicmyths/models/item/rune_{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/rune_'+id}})
  for id in LEGACY:
-  stone(id,1).save(RES/f'assets/slavicmyths/textures/item/rune_{id}.png');write(RES/f'assets/slavicmyths/models/item/rune_{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/rune_'+id}})
+  (RES/f'assets/slavicmyths/textures/item/rune_{id}.png').write_bytes((ROOT/f'tools/rune-art-g02/rune_{id}.png').read_bytes());write(RES/f'assets/slavicmyths/models/item/rune_{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/rune_'+id}})
  for index,lang in enumerate(['ru_ru','en_us']):
   p=RES/f'assets/slavicmyths/lang/{lang}.json';data=json.loads(p.read_text(encoding='utf-8'));data.update({'rune2.slavicmyths.'+k:v[index] for k,v in TEXT.items()})
   for id,tier,base,ru,en in DEFS:data['item.slavicmyths.rune_'+id]=f'Руна {ru.lower()} {"I" if tier==1 else "II"}' if index==0 else f'Rune of {en} {"I" if tier==1 else "II"}'

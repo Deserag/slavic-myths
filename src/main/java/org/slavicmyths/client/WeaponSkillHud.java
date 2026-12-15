@@ -104,11 +104,6 @@ public final class WeaponSkillHud {
         Map.entry("tugarin_cross_slash", skillTexture("tugarin_cross_slash")),
         Map.entry("tugarin_serpent_thrust", skillTexture("tugarin_serpent_thrust")),
         Map.entry("polkan_axe_command", skillTexture("polkan_axe_command")),
-        Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
-        Map.entry("skarapeya_gusli_wave", skillTexture("skarapeya_gusli_wave")),
-        Map.entry("skarapeya_gusli_melody", skillTexture("skarapeya_gusli_melody")),
-        Map.entry("skarapeya_gusli_venom_zone", skillTexture("skarapeya_gusli_venom_zone")),
-        Map.entry("skarapeya_gusli_poison_mode", skillTexture("skarapeya_gusli_poison_mode")),
         Map.entry("pharaohka_trident_throw", skillTexture("pharaohka_trident_throw")),
         Map.entry("storm_anchor_cast", skillTexture("storm_anchor_cast")),
         Map.entry("storm_harpoon_throw", skillTexture("storm_harpoon_throw")),
@@ -238,6 +233,21 @@ public final class WeaponSkillHud {
         "badlands_crossbow_0", "winter_crossbow_load"
     );
     private static final Map<String, ResourceLocation> STEPPE_APPROVED_ICONS = Map.ofEntries(
+        Map.entry("hyena_knuckles_bleeding_flurry", skillTexture("hyena_knuckles_bleeding_flurry")),
+        Map.entry("hyena_knuckles_predator_strike", skillTexture("hyena_knuckles_predator_strike")),
+        Map.entry("jackal_daggers_dash", skillTexture("jackal_daggers_dash")),
+        Map.entry("jackal_daggers_flurry", skillTexture("jackal_daggers_flurry")),
+        Map.entry("skarapeya_blade_dual_throw", skillTexture("skarapeya_blade_dual_throw")),
+        Map.entry("skarapeya_blade_flurry", skillTexture("skarapeya_blade_flurry")),
+        Map.entry("skarapeya_blade_sweep", skillTexture("skarapeya_blade_sweep")),
+        Map.entry("skarapeya_gusli_melody", skillTexture("skarapeya_gusli_melody")),
+        Map.entry("skarapeya_gusli_poison_mode", skillTexture("skarapeya_gusli_poison_mode")),
+        Map.entry("skarapeya_gusli_venom_zone", skillTexture("skarapeya_gusli_venom_zone")),
+        Map.entry("skarapeya_gusli_wave", skillTexture("skarapeya_gusli_wave")),
+        Map.entry("skarapeya_needle_triple_shot", skillTexture("skarapeya_needle_triple_shot")),
+        Map.entry("skarapeya_needle_venom_thread", skillTexture("skarapeya_needle_venom_thread")),
+        Map.entry("skarapeya_whip_strike", skillTexture("skarapeya_whip_strike")),
+        Map.entry("skarapeya_whip_sweep", skillTexture("skarapeya_whip_sweep")),
         Map.entry("polkan_spear_return", skillTexture("polkan_spear_return")),
         Map.entry("polkan_spear_sweep", skillTexture("polkan_spear_sweep")),
         Map.entry("polkan_spear_triple_throw", skillTexture("polkan_spear_triple_throw")),
@@ -254,11 +264,58 @@ public final class WeaponSkillHud {
         Map.entry("div_bow_feather_fan", skillTexture("div_bow_feather_fan")),
         Map.entry("div_bow_piercing_feather", skillTexture("div_bow_piercing_feather"))
     );
+    private static final Map<String,ResourceLocation> END_APPROVED_ICONS = Map.ofEntries(
+        Map.entry("end_kladenets_skill_1", skillTexture("end_kladenets_skill_1")),
+        Map.entry("end_kladenets_skill_2", skillTexture("end_kladenets_skill_2")),
+        Map.entry("end_kladenets_skill_3", skillTexture("end_kladenets_skill_3")),
+        Map.entry("end_watcher_lantern_skill_0", skillTexture("end_watcher_lantern_skill_0")),
+        Map.entry("end_watcher_lantern_skill_1", skillTexture("end_watcher_lantern_skill_1")),
+        Map.entry("end_watcher_lantern_skill_2", skillTexture("end_watcher_lantern_skill_2")),
+        Map.entry("end_watcher_lantern_skill_3", skillTexture("end_watcher_lantern_skill_3")),
+        Map.entry("end_dream_grimoire_skill_0", skillTexture("end_dream_grimoire_skill_0")),
+        Map.entry("end_dream_grimoire_skill_1", skillTexture("end_dream_grimoire_skill_1")),
+        Map.entry("end_dream_grimoire_skill_2", skillTexture("end_dream_grimoire_skill_2")),
+        Map.entry("end_dream_grimoire_skill_3", skillTexture("end_dream_grimoire_skill_3")),
+        Map.entry("end_primordial_bone_skill_1", skillTexture("end_primordial_bone_skill_1")),
+        Map.entry("end_primordial_bone_skill_2", skillTexture("end_primordial_bone_skill_2")),
+        Map.entry("end_primordial_bone_skill_3", skillTexture("end_primordial_bone_skill_3")),
+        Map.entry("end_whale_resonator_skill_0", skillTexture("end_whale_resonator_skill_0")),
+        Map.entry("end_whale_resonator_skill_1", skillTexture("end_whale_resonator_skill_1")),
+        Map.entry("end_whale_resonator_skill_2", skillTexture("end_whale_resonator_skill_2")),
+        Map.entry("end_whale_resonator_skill_3", skillTexture("end_whale_resonator_skill_3")),
+        Map.entry("end_world_eye_skill_0", skillTexture("end_world_eye_skill_0")),
+        Map.entry("end_world_eye_skill_1", skillTexture("end_world_eye_skill_1")),
+        Map.entry("end_world_eye_skill_2", skillTexture("end_world_eye_skill_2")),
+        Map.entry("end_world_eye_skill_3", skillTexture("end_world_eye_skill_3")),
+        Map.entry("end_oblivion_chain_skill_1", skillTexture("end_oblivion_chain_skill_1")),
+        Map.entry("end_oblivion_chain_skill_2", skillTexture("end_oblivion_chain_skill_2")),
+        Map.entry("end_oblivion_chain_skill_3", skillTexture("end_oblivion_chain_skill_3")),
+        Map.entry("end_living_star_chalice_skill_0", skillTexture("end_living_star_chalice_skill_0")),
+        Map.entry("end_living_star_chalice_skill_1", skillTexture("end_living_star_chalice_skill_1")),
+        Map.entry("end_living_star_chalice_skill_2", skillTexture("end_living_star_chalice_skill_2")),
+        Map.entry("end_living_star_chalice_skill_3", skillTexture("end_living_star_chalice_skill_3")),
+        Map.entry("end_sphere_choir_skill_0", skillTexture("end_sphere_choir_skill_0")),
+        Map.entry("end_sphere_choir_skill_1", skillTexture("end_sphere_choir_skill_1")),
+        Map.entry("end_sphere_choir_skill_2", skillTexture("end_sphere_choir_skill_2")),
+        Map.entry("end_sphere_choir_skill_3", skillTexture("end_sphere_choir_skill_3")),
+        Map.entry("end_rift_rings_skill_0", skillTexture("end_rift_rings_skill_0")),
+        Map.entry("end_rift_rings_skill_1", skillTexture("end_rift_rings_skill_1")),
+        Map.entry("end_rift_rings_skill_2", skillTexture("end_rift_rings_skill_2")),
+        Map.entry("end_rift_rings_skill_3", skillTexture("end_rift_rings_skill_3")),
+        Map.entry("end_void_gauntlet_skill_1", skillTexture("end_void_gauntlet_skill_1")),
+        Map.entry("end_void_gauntlet_skill_2", skillTexture("end_void_gauntlet_skill_2")),
+        Map.entry("end_void_gauntlet_skill_3", skillTexture("end_void_gauntlet_skill_3")),
+        Map.entry("end_heaven_wing_skill_1", skillTexture("end_heaven_wing_skill_1")),
+        Map.entry("end_heaven_wing_skill_2", skillTexture("end_heaven_wing_skill_2")),
+        Map.entry("end_heaven_wing_skill_3", skillTexture("end_heaven_wing_skill_3"))
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
         ResourceLocation steppe = STEPPE_APPROVED_ICONS.get(kind);
         if(steppe != null){g.blit(steppe,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         if(kind.startsWith("academy/")){int index=ACADEMY_ICONS.indexOf(kind.substring(8));if(index>=0){g.blit(skillTexture("academy_atlas"),x,y,16,16,(float)(index%8*32),(float)(index/8*32),32,32,256,224);return;}}
+        ResourceLocation approvedEnd = END_APPROVED_ICONS.get(kind);
+        if(approvedEnd != null){g.blit(approvedEnd,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         int end=END_ICONS.indexOf(kind);
         if(end>=0){g.blit(skillTexture("end_relic_atlas"),x,y,(float)(end%8*16),(float)(end/8*16),16,16,128,128);return;}
         int sea=SEA_RELIC_ICONS.indexOf(kind);

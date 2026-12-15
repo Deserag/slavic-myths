@@ -74,7 +74,7 @@ def main():
             if icon == "native_bow_draw": continue
             route = icon
             icon = shared.get(icon, icon)
-            if icon in atlas:
+            if icon in atlas and icon not in individual:
                 file, index = atlas[icon]
                 im = png(PREFIX + "textures/gui/weapon_skills/" + file + ".png")
                 size = {"academy_atlas": (256,224), "sea_relic_atlas": (256,128), "end_relic_atlas": (128,128)}.get(file,(128,64))

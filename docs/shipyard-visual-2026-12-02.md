@@ -90,3 +90,6 @@ both client and server reported the built vessel, and the selector switched to
 marker remains as evidence of the fixture defect. Gradle now rejects a missing
 or FAIL marker instead of reporting only process exit status. Production visuals
 were unchanged during this verification fix.
+
+
+> Архив 2026-12-15: промежуточные скриншоты [v1](https://github.com/Deserag/slavic-myths/tree/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/media/shipyard-20261202) и [v2](https://github.com/Deserag/slavic-myths/tree/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/media/shipyard-20261202-v2) сохранены в историческом снимке. Финальный v3 сохранён в рабочей копии.
