@@ -93,6 +93,7 @@ def art(name):
   material([(47,34),(76,33),(80,48),(95,58),(106,77),(103,100),(93,113),(38,114),(23,100),(23,78),(35,55),(45,47)],'coal');rect((49,17,75,31),'iron');rect((51,30,74,47),'coal');cord([(46,39),(75,37),(85,46)],4);sign(65,82,20);tag(96,50);d.line([(39,65),(31,79),(33,93)],fill='#3A393B',width=4)
  size=256 if name in INGREDIENTS else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
  if name=='zolny_obereg':path.write_bytes((R/'tools/accessory-art-g03/masters'/path.name).read_bytes())
+ elif name=='volchiy_poyas':path.write_bytes((R/'tools/accessory-art-g04/masters'/path.name).read_bytes())
  else:im.resize((size,size),Image.Resampling.NEAREST).save(path)
 
 def atlas(name,oven):

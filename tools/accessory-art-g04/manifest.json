@@ -1,0 +1,129 @@
+{
+  "group": "G04",
+  "baseline": "4932ac608ccde5f0ee2e2c4d84a6fbb01d958922",
+  "design": "Original thematic pixel-art adaptation of the nine existing items; no separate G04 concept approval claimed.",
+  "size": [
+    32,
+    32
+  ],
+  "alpha": "binary",
+  "items": [
+    {
+      "id": "invisibility_cap",
+      "ru": "Шапка-невидимка",
+      "design": "Терракотовая ткань, светлая меховая опушка",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/invisibility_cap.png",
+      "master": "tools/accessory-art-g04/masters/invisibility_cap.png",
+      "blob_sha": "65a494e1de2b2847f07755a816d99d12e964513e",
+      "previous_blob_sha": "ad8891d970a190f9a688f5b4bccfcdce5f8bd316",
+      "model": "src/main/resources/assets/slavicmyths/models/item/invisibility_cap.json",
+      "model_blob_sha": "1207547f10e7cd9b7bb3616ffe0265c3ee79a35c",
+      "opaque_pixels": 418,
+      "opaque_colors": 13
+    },
+    {
+      "id": "miners_goggles",
+      "ru": "Очки копателя",
+      "design": "Медные оправы, бирюзовые линзы",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/miners_goggles.png",
+      "master": "tools/accessory-art-g04/masters/miners_goggles.png",
+      "blob_sha": "000b576bbb9f9d34565b4f8e6fc3b9242a4f80ac",
+      "previous_blob_sha": "6001d3e69b7652b716db9e3ea338905c43714c08",
+      "model": "src/main/resources/assets/slavicmyths/models/item/miners_goggles.json",
+      "model_blob_sha": "049a661db82239f017d5f866b7eb812ba8d8d825",
+      "opaque_pixels": 536,
+      "opaque_colors": 28
+    },
+    {
+      "id": "finist_quiver",
+      "ru": "Колчан Финиста",
+      "design": "Кожаный колчан со стрелами и медальоном",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/finist_quiver.png",
+      "master": "tools/accessory-art-g04/masters/finist_quiver.png",
+      "blob_sha": "a8908f126f016304527474b77d14e0913ca5af95",
+      "previous_blob_sha": "73cc0130d03a9d37e6d6ccc902825b912bc84f8d",
+      "model": "src/main/resources/assets/slavicmyths/models/item/finist_quiver.json",
+      "model_blob_sha": "1f54ee5572217725877d29676f359dbc2a89b78a",
+      "opaque_pixels": 458,
+      "opaque_colors": 19
+    },
+    {
+      "id": "gift_alyosha_belt",
+      "ru": "Пояс хитреца",
+      "design": "Золотая пряжка и красные подвесы",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/gift_alyosha_belt.png",
+      "master": "tools/accessory-art-g04/masters/gift_alyosha_belt.png",
+      "blob_sha": "31e51acb3080276886f6f6c870059b886ed72c42",
+      "previous_blob_sha": "2c9e2ccef8d1c505ffaa3ab2e3b2a0c920c4e365",
+      "model": "src/main/resources/assets/slavicmyths/models/item/gift_alyosha_belt.json",
+      "model_blob_sha": "8a04dd1e81f773889599ec3ee6ce00017f0e452b",
+      "opaque_pixels": 335,
+      "opaque_colors": 21
+    },
+    {
+      "id": "hunter_belt",
+      "ru": "Пояс охотника",
+      "design": "Кожаные подсумки и пряжка со стрелой",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/hunter_belt.png",
+      "master": "tools/accessory-art-g04/masters/hunter_belt.png",
+      "blob_sha": "566a6f004d6af9917ec187db41f7a9cd35398a2d",
+      "previous_blob_sha": "d467540dcd99667f8137cec1688c1b273ac59c40",
+      "model": "src/main/resources/assets/slavicmyths/models/item/hunter_belt.json",
+      "model_blob_sha": "1dada5e895e15469667eef30af89d406747296d6",
+      "opaque_pixels": 355,
+      "opaque_colors": 23
+    },
+    {
+      "id": "podvey_belt",
+      "ru": "Пояс Подвея",
+      "design": "Вихревая пряжка и воздушные ленты",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/podvey_belt.png",
+      "master": "tools/accessory-art-g04/masters/podvey_belt.png",
+      "blob_sha": "c083771c256c32f12d9b3ea2a265e03983bd44af",
+      "previous_blob_sha": "4b3966c2703076e8dc07c52ae00688d7d585eea2",
+      "model": "src/main/resources/assets/slavicmyths/models/item/podvey_belt.json",
+      "model_blob_sha": "bd811ca79299fbca0a6906c5416415da22b737f7",
+      "opaque_pixels": 380,
+      "opaque_colors": 24
+    },
+    {
+      "id": "poyas_tugarina",
+      "ru": "Пояс Тугарина",
+      "design": "Чешуйчатая кожа и золотая змеиная пряжка",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/poyas_tugarina.png",
+      "master": "tools/accessory-art-g04/masters/poyas_tugarina.png",
+      "blob_sha": "e11bc1248190aef8cdc602a600052ec30e4c011f",
+      "previous_blob_sha": "efd31625bc3cff7f634c512a0ea8ee7a1ac90180",
+      "model": "src/main/resources/assets/slavicmyths/models/item/poyas_tugarina.json",
+      "model_blob_sha": "17ddef9d60e66a6fc9500f8602593552525f3f7c",
+      "opaque_pixels": 361,
+      "opaque_colors": 22
+    },
+    {
+      "id": "underground_guard_belt",
+      "ru": "Пояс подземного стража",
+      "design": "Железные пластины и щитовидная пряжка",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/underground_guard_belt.png",
+      "master": "tools/accessory-art-g04/masters/underground_guard_belt.png",
+      "blob_sha": "9b53cda0e647767667dbf81f1ecf7bf4f08eae8c",
+      "previous_blob_sha": "d7d4eeba6008fd1b999a2c7c7728b706fb0300cb",
+      "model": "src/main/resources/assets/slavicmyths/models/item/underground_guard_belt.json",
+      "model_blob_sha": "5b7a9261275558fb8d79b4820b1bdf233a12616c",
+      "opaque_pixels": 340,
+      "opaque_colors": 15
+    },
+    {
+      "id": "volchiy_poyas",
+      "ru": "Волчий пояс",
+      "design": "Волчья голова, мех и клыки",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/volchiy_poyas.png",
+      "master": "tools/accessory-art-g04/masters/volchiy_poyas.png",
+      "blob_sha": "a59867d8528bbda3271592188ad9e40c2ef96d4a",
+      "previous_blob_sha": "591e4a66bf635ac6b52d7c38424c2249eabadb0b",
+      "model": "src/main/resources/assets/slavicmyths/models/item/volchiy_poyas.json",
+      "model_blob_sha": "2879d53f01ba0f7417ce8e65c1ca208a2e4b9a6f",
+      "opaque_pixels": 411,
+      "opaque_colors": 14
+    }
+  ]
+}

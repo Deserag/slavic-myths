@@ -69,6 +69,7 @@ def art(n):
   for x,y in [(76,83),(171,80),(91,162),(171,169)]:ellipse((x-7,y-7,x+7,y+7),'#A9792F')
   snake(132,125,23)
  if n=='odnoglazyy_obereg':(A/f'textures/item/{n}.png').write_bytes((R/'tools/accessory-art-g03/masters'/f'{n}.png').read_bytes())
+ elif n=='poyas_tugarina':(A/f'textures/item/{n}.png').write_bytes((R/'tools/accessory-art-g04/masters'/f'{n}.png').read_bytes())
  else:
   im=im.resize((256 if n in SMALL else 512,)*2,Image.Resampling.NEAREST);im.save(A/f'textures/item/{n}.png')
 
