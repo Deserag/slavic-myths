@@ -20,7 +20,7 @@ Issue remains OPEN. Owner acceptance has not been granted.
 | III/IV saved world restart | Local `-PshipPersistenceStage=write` followed by `read`: two tests each stage, actual server process restart | PASS headless; client relog NOT_RUN |
 | Rope interaction, real client relog and multiplayer | No isolated client evidence for these actions yet; rope collision/climbing is outside #507 scope | NOT_RUN |
 | Owner acceptance | Owner has not accepted the change | BLOCKED |
-| Owner-approved original art in Issue | An original six-configuration concept is proposed at `docs/art/ships-507-proposed-original.png`. It is not a source render of the Java model and has not been accepted by the owner | BLOCKED |
+| Owner-approved original art in Issue | An original six-configuration concept is proposed at [архивный отклонённый/не принятый концепт](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/art/ships-507-proposed-original.png). It is not a source render of the Java model and has not been accepted by the owner | BLOCKED |
 
 The screenshot fixture uses a spectator camera and overrides sail pressure on the client for the three stationary visual profiles. The moving IV portion uses the actual client helm keys. It does not prove real wind, player collision, client relog or multiplayer behaviour. GameTests exercise server movement and save paths separately. A local two-stage headless world write/restart/read check passed for III and IV; this is a real server world restart, not a client relog.
 

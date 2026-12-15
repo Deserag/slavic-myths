@@ -1,9 +1,11 @@
 # Броня, укреплённая чешуёй Полоза — визуал
 
+> Историческое ТЗ 1.8.3.2. Оригиналы изображений сохранены в неизменяемом архивном коммите; действующие механики сверять с текущим кодом и последними решениями владельца.
+
 ## Референсы
-- `refs/armor_blueprint_primary.png`
-- `refs/armor_variant_ii.png`
-- `refs/armor_variant_iii.png`
+- [armor_blueprint_primary.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/armor_blueprint_primary.png)
+- [armor_variant_ii.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/armor_variant_ii.png)
+- [armor_variant_iii.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/armor_variant_iii.png)
 
 ## Как использовать референсы
 - `armor_blueprint_primary.png` — главный чертёж конструкции.

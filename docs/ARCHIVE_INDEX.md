@@ -118,3 +118,11 @@
 - [`spec-1.8.5/ASSET_MANIFEST.json`](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-1.8.5/ASSET_MANIFEST.json)
 - [`spec-1.8.5/refs/01_APPROVED_1_8_5_QUEST_REWARDS_AND_DIALOG.png`](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-1.8.5/refs/01_APPROVED_1_8_5_QUEST_REWARDS_AND_DIALOG.png)
 - [`spec-1.8.5/refs/README_REFERENCE.md`](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-1.8.5/refs/README_REFERENCE.md)
+
+## Второй проход (2026-12-15)
+
+- 13 исторических изображений Полоза (31 761 880 байт) сохранены по [архивным ссылкам](spec-poloz-full-1.8.3.2/refs/README.md); текстовое ТЗ, технические константы и генераторы оставлены. Статус утверждения оригиналов не изменён.
+- Один не принятый на момент отчёта концепт кораблей №507 (2 153 842 байта) доступен в [архиве](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/art/ships-507-proposed-original.png); ссылка отчёта обновлена.
+- Удалено 14 PNG, 33 915 722 байта. Поиск по именам всех 14 файлов и путям пакета выявил ссылки в документации, не в найденных скриптах; индексированный поиск не заменяет полный локальный аудит. Утверждённые механики и входы сборки не изменены.
+- Старое руководство тестирования 0.2.0: [оригинал](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/TESTING.md). Вместо него актуальные инструкции для NeoForge 1.21.1. Историческая таблица 68 ID сохранена для читающего её инструмента; новый снимок каталога вынесен отдельно.
+- Перед массовым удалением `specs/`, `kuzya/spec/`, `bayun/spec/`, `tasks/`, `concepts/` требуется проверить реальные потребители и checksum-манифесты. Не удалять целиком: найденные генераторы и аудиты читают их. Игровая сборка и GameTest не запускались в рамках этого прохода.

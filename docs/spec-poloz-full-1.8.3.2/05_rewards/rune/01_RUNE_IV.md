@@ -1,7 +1,9 @@
 # Руна Земного Владыки IV
 
+> Историческое ТЗ 1.8.3.2. Оригиналы изображений сохранены в неизменяемом архивном коммите; действующие механики сверять с текущим кодом и последними решениями владельца.
+
 ## Референс
-- `refs/rune_iv_blueprint.png`
+- [rune_iv_blueprint.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/rune_iv_blueprint.png)
 
 ## Роль
 Очень редкая высшая руна, связанная с силой Полоза.
