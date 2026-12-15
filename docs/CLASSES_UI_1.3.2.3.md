@@ -31,4 +31,4 @@ Production: `D:\slavic-myths\build\libs\slavicmyths-1.3.2.3.jar` (9600039 bytes)
 
 Установлено: `C:\Users\pavel\AppData\Roaming\PolyMC\instances\Slavic-Myths-1.21.1-Testing\.minecraft\mods\slavicmyths-1.3.2.3.jar`. Активен один JAR; 539 остальных файлов сохранены побайтно. Резервная копия: `C:\Users\pavel\AppData\Roaming\PolyMC\instances\Slavic-Myths-1.21.1-Testing\.slavicmyths-backups\pre-1.3.2.3-20261008-134808\slavicmyths-1.3.2.1.jar`. Minecraft не запускался.
 
-[Gates](verification/classes-ui-1.3.2.3.json), [квитанция](verification/polymc-1.3.2.3-installation.json).
+Gates (`verification/classes-ui-1.3.2.3.json`, исторический артефакт отсутствует в Git-снимках до и после очистки), квитанция (`verification/polymc-1.3.2.3-installation.json`, исторический артефакт отсутствует в Git-снимках до и после очистки).

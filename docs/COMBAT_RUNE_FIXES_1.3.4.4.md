@@ -57,7 +57,7 @@ Resource gate6591checks,3021JSON,901PNG; JAR совпадает с исходн�
 
 Production: `build/libs/slavicmyths-1.3.4.4.jar`; SHA256 `488fe8606a920486bb42956fef44ea401a9a45729a79b79c64513a5d9d762165`.
 
-Установлен в Slavic-Myths-1.21.1-Testing (Minecraft1.21.1/NeoForge21.1.255). Предыдущая1.3.4.3 сохранена вне mods; активен один JAR. Остальные765files неизменны. Игровые миры и старый PolyMC1.16.5 не перезаписывались. [Квитанция](verification/polymc-1.3.4.4-installation.json). [Gate](verification/combat-fixes-1.3.4.4.json). [Логи](verification/combat-1.3.4.4/). [Balance CSV](verification/combat-1.3.4.4/TROPHY_BALANCE.csv).
+Установлен в Slavic-Myths-1.21.1-Testing (Minecraft1.21.1/NeoForge21.1.255). Предыдущая1.3.4.3 сохранена вне mods; активен один JAR. Остальные765files неизменны. Игровые миры и старый PolyMC1.16.5 не перезаписывались. Квитанция (`verification/polymc-1.3.4.4-installation.json`, исторический артефакт отсутствует в Git-снимках до и после очистки). Gate (`verification/combat-fixes-1.3.4.4.json`, исторический артефакт отсутствует в Git-снимках до и после очистки). Логи (`verification/combat-1.3.4.4/`, исторический артефакт отсутствует в Git-снимках до и после очистки). Balance CSV (`verification/combat-1.3.4.4/TROPHY_BALANCE.csv`, исторический артефакт отсутствует в Git-снимках до и после очистки).
 
 ## Production files
 

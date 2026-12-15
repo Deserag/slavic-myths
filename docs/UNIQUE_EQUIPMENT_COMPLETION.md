@@ -47,7 +47,7 @@ Creative/Search: все предметы включены в существую�
 
 Новые Java: `equipment/UniqueEquipment.java`, `UniqueEquipmentRules.java`, `UniqueEquipmentEvents.java`, `ClearSightNetwork.java`, `equipment/mixin/{EquipmentHealthMixin,WardBlockMixin,ClearSightMixin}.java`, `client/{ClearSightClient,UniqueArmorModels}.java`, `compat/JeiUniqueEquipment.java`.
 
-Изменённые точки integration: `SlavicMyths.java`, `armorer/ArmorerRecipe.java`, `rpg/Runes.java`, `registry/ModItemGroup.java`, `client/ClientSetup.java`, `client/RareRuneClient.java`, `META-INF/neoforge.mods.toml`. Новые ресурсы: шесть models/sprites, shield blocking model, восемь armor textures, пять upgrade recipes, два tags, damage type, mixin config; RU/EN дополнены, в трёх курганных loot tables добавлены отдельные guaranteed pools. Полные списки файлов — в [машинном отчёте](verification/unique-equipment.json).
+Изменённые точки integration: `SlavicMyths.java`, `armorer/ArmorerRecipe.java`, `rpg/Runes.java`, `registry/ModItemGroup.java`, `client/ClientSetup.java`, `client/RareRuneClient.java`, `META-INF/neoforge.mods.toml`. Новые ресурсы: шесть models/sprites, shield blocking model, восемь armor textures, пять upgrade recipes, два tags, damage type, mixin config; RU/EN дополнены, в трёх курганных loot tables добавлены отдельные guaranteed pools. Полные списки файлов — в машинном отчёте (`verification/unique-equipment.json`, исторический артефакт отсутствует в Git-снимках до и после очистки).
 
 Generator `tools/unique_armor_resources.py` воспроизводит только этот слой. Старые rare weapon/rune и общий integration generators вызывают его в конце, предотвращая откат новых recipes/loot/texts. `build.gradle` содержит opt-in отдельный test source set, версия не менялась.
 

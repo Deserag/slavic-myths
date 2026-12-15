@@ -291,3 +291,10 @@
 - [docs/media/rare-weapons-1322.png](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/media/rare-weapons-1322.png)
 - [docs/media/weapons-1321.png](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/media/weapons-1321.png)
 - [docs/technical-audit/steppe-contact-sheet.jpg](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/technical-audit/steppe-contact-sheet.jpg)
+
+
+## Одиннадцатый проход — ссылки на отсутствующие исторические артефакты (15.12.2026)
+
+Исправлены 22 ссылки в 11 исторических отчётах: указанные JSON, CSV и отчёты отсутствуют как в исходном снимке до очистки 3d5bb9a4cbed8a5807eda387828fe4c19a7d25af, так и в снимке e80e3e6e64f7cf62d52f34839698d505fc40d3a9. Вместо неработающих ссылок сохранены имена файлов и явная отметка недоступности; результаты и ограничения прошлых проверок не переписаны. Проверка 147 относительных Markdown-ссылок в 11 основных документах проекта выявила 0 отсутствующих путей (без проверки внешних ссылок и якорей).
+
+Сравнение полного дерева на e80e3e6e64f7cf62d52f34839698d505fc40d3a9 с исходным снимком: docs 2381 → 2035 файлов, 305813305 → 96420787 байт; 372 исходных пути отсутствуют, 26 новых путей. Это объём рабочего дерева, не размер истории Git. Сохранены входы sanctuary_assets, hill_report, verify_higher_mor/verify_feedback183, import_trial_rune_reference, equipment_relocation_check и архивные защитные условия исторических deployment scripts. Полный поиск всех динамически формируемых путей и исполнение исторических инструментов в текущем окружении не выполнены.

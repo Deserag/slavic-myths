@@ -66,7 +66,7 @@ Ingredient совпадения недостаточно: сервер пров�
 
 Попытка unit-проверки native AttributeInstance без игры потребовала Minecraft registry bootstrap; заменять её обходом не стали. Equip/unequip native attributes, repair/menu transactions, JEI rendering, реальная смерть/перезаход, bleed/fire combat, client GUI и multiplayer/dedicated-server не проверены игровым запуском. Формулы и codec roundtrips не выдаются за эти проверки; MSPT не измерялся.
 
-Production: `build/libs/slavicmyths-1.3.4.2.jar`, 9690815 bytes, SHA-256 `fcf695172460a7023942305d9fcda70fe6cf095c1753f39f2e2eb2361de09cfe`. [Машинный отчёт](verification/runes-rework-1.3.4.2.json).
+Production: `build/libs/slavicmyths-1.3.4.2.jar`, 9690815 bytes, SHA-256 `fcf695172460a7023942305d9fcda70fe6cf095c1753f39f2e2eb2361de09cfe`. Машинный отчёт (`verification/runes-rework-1.3.4.2.json`, исторический артефакт отсутствует в Git-снимках до и после очистки).
 
 Изменённые файлы этой итерации: `gradle.properties`, `build.gradle`; `SlavicMyths.java`, `item/ItemState.java`, `combat/RareBleedEffect.java`; rpg `RuneBalance.java`/`RuneRework.java`/`RuneRuntime.java` (новые), `Runes.java`, `RuneDefinition.java`, `RuneEffects.java`, `RuneRepair.java`, `RuneCraftRecipe.java`, `RpgMenu.java`, `RpgEvents.java`; client `RpgClient.java`, `RuneAnvilScreen.java`; compat `JeiRunes.java`; 14 rune models/textures, 8 recipe JSON, melee tag, ru_ru/en_us; `tools/rune_rework_resources_1342.py`, `tools/verify_rune_rework_1342.py`, `tools/rune-rework-tests/.../RuneReworkOffline.java`, существующий `ArmorRunesOffline.java`; этот отчёт, verification JSON/media и PROJECT_STATUS/ROADMAP/ARCHITECTURE. Прочие имеющиеся пользовательские изменения не сброшены; commit не создан.
 

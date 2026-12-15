@@ -59,7 +59,7 @@ Integration edits: `SlavicMyths.java`, `registry/ModEffects.java`, `registry/Mod
 
 ## Проверки
 
-Финальные результаты и число фактических запусков: [acceptance](verification/rare-weapons-1.3.2.2-acceptance.json), [production/resource gate](verification/rare-weapons-1.3.2.2-resources.json). Ранние непрошедшие сценарии сохранены в acceptance; они не считаются PASS.
+Финальные результаты и число фактических запусков: acceptance (`verification/rare-weapons-1.3.2.2-acceptance.json`, исторический артефакт отсутствует в Git-снимках до и после очистки), production/resource gate (`verification/rare-weapons-1.3.2.2-resources.json`, исторический артефакт отсутствует в Git-снимках до и после очистки). Ранние непрошедшие сценарии сохранены в acceptance; они не считаются PASS.
 
 Ручная приёмка: увидеть четыре силуэта/пару в обеих руках; проверить ПКМ морока и боевые сообщения; взять второй меч из ячейки верстака; проверить PvP двумя клиентами; выполнить реальный выход в меню/перезаход. Загрузка player .dat другим серверным процессом не называется реальным клиентским relog. FPS/MSPT не измерялись. Клиент автоматически не запускался, PolyMC и игровые миры не изменялись; commit/push не выполнялись.
 
