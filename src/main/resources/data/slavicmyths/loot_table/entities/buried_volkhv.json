@@ -44,22 +44,6 @@
       ]
     },
     {
-      "name": "rune_foundation_soul",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "slavicmyths:soul"
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.7
-        }
-      ]
-    },
-    {
       "name": "slavicmyths:unique_hardened_iron",
       "rolls": 1,
       "entries": [

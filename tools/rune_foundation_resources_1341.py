@@ -62,25 +62,25 @@ def sprite(id):
  im.save(RES/f'assets/slavicmyths/textures/item/{id}.png')
 def main():
  for id in NAMES:
+  if id in ('soul','soul_fragment','empowered_soul','bound_soul'):continue  # canonical soul assets are maintained separately
   write(RES/f'assets/slavicmyths/models/item/{id}.json',{'parent':'minecraft:item/handheld' if id=='rune_chisel' else 'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+id}});sprite(id)
  for index,lang in enumerate(('ru_ru','en_us')):
   p=RES/f'assets/slavicmyths/lang/{lang}.json';data=json.loads(p.read_text(encoding='utf-8'))
-  data.update({'item.slavicmyths.'+k:v[index] for k,v in NAMES.items()});data.update({'rune_foundation.slavicmyths.'+k:v[index] for k,v in TEXT.items()});write(p,data)
+  data.update({'item.slavicmyths.'+k:v[index] for k,v in NAMES.items() if k not in ('soul','soul_fragment','empowered_soul','bound_soul')});data.update({'rune_foundation.slavicmyths.'+k:v[index] for k,v in TEXT.items() if k not in ('info.soul','info.soul_fragment','info.empowered_soul','info.bound_soul')});write(p,data)
  write(RES/'data/slavicmyths/recipe/rune_chisel.json',{'type':'minecraft:crafting_shaped','pattern':[' II',' SI','S  '],'key':{'I':{'item':'minecraft:iron_ingot'},'S':{'item':'minecraft:stick'}},'result':{'id':'slavicmyths:rune_chisel','count':1}})
  # Third existing component: iron rings; no Perunite gate for a starting tool.
  p=RES/'data/slavicmyths/recipe/rune_chisel.json';data=json.loads(p.read_text());data['pattern']=[' II',' RI','S  '];data['key']['R']={'item':'slavicmyths:iron_rings'};write(p,data)
  for m,i in [('iron','minecraft:iron_ingot'),('gold','minecraft:gold_ingot'),('coal','minecraft:coal'),('lapis','minecraft:lapis_lazuli'),('diamond','minecraft:diamond'),('perunite','slavicmyths:perunite')]:recipe('dust_'+m,[(i,1)],(m+'_dust',4),True)
- for m in ('coal','lapis'):recipe('soul_'+m,[('slavicmyths:soul_fragment',4),('slavicmyths:'+m+'_dust',1)],('soul',1))
- recipe('empowered_soul',[('slavicmyths:soul',1),('minecraft:iron_ingot',4),('slavicmyths:perunite',2)],('empowered_soul',1))
- recipe('bound_soul',[('slavicmyths:empowered_soul',1),('slavicmyths:diamond_dust',4),('slavicmyths:perunite_dust',4)],('bound_soul',1))
+ # Same-tier assembly only; no upward soul conversion.
+ recipe('soul_coal',[('slavicmyths:soul_fragment',4)],('soul',1))
+ recipe('empowered_soul',[('slavicmyths:soul_fragment_ii',6)],('empowered_soul',1))
+ recipe('bound_soul',[('slavicmyths:soul_fragment_iii',8)],('bound_soul',1))
+ (RES/'data/slavicmyths/recipe/rune_foundation_soul_lapis.json').unlink(missing_ok=True)
  for m in ('iron','gold'):recipe('blank_1_'+m,[('slavicmyths:soul',1),('slavicmyths:'+m+'_dust',4),('slavicmyths:coal_dust',4)],('blank_rune_1',1),base=(1,m))
  for m in ('diamond','perunite'):recipe('blank_2_'+m,[('slavicmyths:empowered_soul',1),('slavicmyths:'+m+'_dust',4),('slavicmyths:lapis_dust',4)],('blank_rune_2',1),base=(2,m))
  recipe('blank_3',[('slavicmyths:bound_soul',1),('slavicmyths:perunite_dust',4),('slavicmyths:diamond_dust',4)],('blank_rune_3',1),base=(3,'perunite'))
- # Additive and idempotent; all old drops retained.
- for id,chance in [('kurgan_voevoda',.5),('buried_volkhv',.5),('unresting_prince',1)]:
-  p=RES/f'data/slavicmyths/loot_table/entities/{id}.json';data=json.loads(p.read_text(encoding='utf-8'));data['pools']=[pool for pool in data['pools'] if pool.get('name')!='rune_foundation_soul']
-  pool={'name':'rune_foundation_soul','rolls':1,'entries':[{'type':'minecraft:item','name':'slavicmyths:soul'}]}
-  if chance<1:pool['conditions']=[{'condition':'minecraft:random_chance','chance':chance}]
-  data['pools'].append(pool);write(p,data)
- print('Rune Foundation: 14 item assets, 15 anvil recipes + chisel, 3 additive loot pools')
+ # Canonical soul drops are server-owned.
+ for id in ('kurgan_voevoda','buried_volkhv','unresting_prince'):
+  p=RES/f'data/slavicmyths/loot_table/entities/{id}.json';data=json.loads(p.read_text(encoding='utf-8'));data['pools']=[pool for pool in data['pools'] if pool.get('name')!='rune_foundation_soul'];write(p,data)
+ print('Rune Foundation: materials and same-tier recipes; canonical soul drops are server-owned')
 if __name__=='__main__':main()

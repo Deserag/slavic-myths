@@ -52,11 +52,8 @@ def generate():
     for boss in ['kurgan_voevoda', 'buried_volkhv', 'unresting_prince']:
         path = TABLES / 'entities' / (boss+'.json')
         data = json.loads(path.read_text())
-        reward = next(p for p in data['pools'] if p.get('name') == 'rune_foundation_soul')
-        if boss == 'unresting_prince':
-            reward['entries'][0]['functions'] = [dict(function='minecraft:set_count', count=dict(type='minecraft:uniform', min=1, max=2))]
-        else:
-            reward['conditions'] = [dict(condition='minecraft:random_chance', chance=.70)]
+        # Standard souls are awarded by SoulRewards, not a second loot pool.
+        data['pools'] = [p for p in data['pools'] if p.get('name') != 'rune_foundation_soul']
         path.write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
 
 if __name__ == '__main__':

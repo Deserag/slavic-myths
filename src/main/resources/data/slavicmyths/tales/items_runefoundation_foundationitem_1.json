@@ -25,8 +25,7 @@
     "recipe/slavicmyths:rune_foundation_dust_lapis",
     "recipe/slavicmyths:rune_foundation_dust_perunite",
     "recipe/slavicmyths:rune_foundation_empowered_soul",
-    "recipe/slavicmyths:rune_foundation_soul_coal",
-    "recipe/slavicmyths:rune_foundation_soul_lapis"
+    "recipe/slavicmyths:rune_foundation_soul_coal"
   ],
   "advancements": [],
   "links": []

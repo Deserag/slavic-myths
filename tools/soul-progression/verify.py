@@ -114,3 +114,15 @@ def jdk_tool(name):
 with tempfile.TemporaryDirectory(prefix="slavic-soul-rules-") as target:
     subprocess.run([jdk_tool("javac"), "-d", target, str(java / "content/runes/SoulRules.java"), str(pathlib.Path(__file__).with_name("SoulRulesCheck.java"))], check=True)
     subprocess.run([jdk_tool("java"), "-cp", target, "SoulRulesCheck"], check=True)
+
+# Kurgan guards are ordinary mobs; only the three native boss kinds have a guaranteed reward.
+for id in ("upyr", "nav", "kurgan_druzhinnik"):
+    assert ranks.get(id) == 1 and id not in boss_ranks, ("Kurgan ordinary mob rank", id)
+for id in ("kurgan_voevoda", "buried_volkhv", "unresting_prince"):
+    assert boss_ranks.get(id) == 1 and id not in ranks, ("Kurgan boss rank", id)
+for id in ("upyr", "nav", "kurgan_druzhinnik", "kurgan_voevoda", "buried_volkhv", "unresting_prince"):
+    walk_entries(json.loads((root / "data" / ns / "loot_table/entities" / (id + ".json")).read_text(encoding="utf-8")))
+assert not (root / "data" / ns / "recipe/rune_foundation_soul_lapis.json").exists()
+book = json.loads((root / "data" / ns / "tales/items_runefoundation_foundationitem_1.json").read_text(encoding="utf-8"))
+assert "recipe/slavicmyths:rune_foundation_soul_lapis" not in book["subjects"]
+print("PASS: 6 Kurgan creature ranks and loot tables, obsolete duplicate recipe removed")

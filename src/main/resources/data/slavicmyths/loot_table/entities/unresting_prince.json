@@ -38,26 +38,6 @@
       ]
     },
     {
-      "name": "rune_foundation_soul",
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "slavicmyths:soul",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 2
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "slavicmyths:unique_hardened_iron",
       "rolls": 1,
       "entries": [
