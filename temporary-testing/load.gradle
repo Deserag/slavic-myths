@@ -1,0 +1,22 @@
+// Opt-in test source set. Never included in the production jar.
+sourceSets {
+    temporaryQaLoad {
+        java.srcDir 'temporary-testing/java'
+        resources.srcDir 'temporary-testing/resources'
+    }
+}
+sourceSets.temporaryQaLoad.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+sourceSets.temporaryQaLoad.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+tasks.named('compileTemporaryQaLoadJava') { dependsOn 'classes' }
+neoForge.mods.slavicmyths.sourceSet(sourceSets.temporaryQaLoad)
+neoForge.runs {
+    temporaryQaLoad {
+        type = 'gameTestServer'
+        def qaRoot = file('qa-reports').canonicalFile
+        def target = file(project.property('temporaryQaDir')).canonicalFile
+        if (!target.toPath().startsWith(qaRoot.toPath()) || target == qaRoot)
+            throw new GradleException('temporaryQaDir must be a child of qa-reports')
+        gameDirectory = target
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_temporary_qa'
+    }
+}

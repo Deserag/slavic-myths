@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Local QA orchestrator: no automatic upload, no release packaging."""
+import argparse
+import datetime as dt
+import json
+import os
+import platform
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import uuid
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "qa-reports"
+try:
+    import psutil
+except ImportError:
+    psutil = None
+
+def gradle(*args):
+    wrapper = "gradlew.bat" if os.name == "nt" else "./gradlew"
+    return [wrapper, "--no-daemon", "--console=plain", *args]
+
+def py(path, *args):
+    return [sys.executable, path, *args]
+
+def native(prop, task, directory):
+    return (gradle("-P" + prop, task), "native", directory, 1800)
+
+def offline(*args):
+    return (gradle(*args), "exit", None, 1800)
+
+def script(path, *args):
+    return (py(path, *args), "exit", None, 900)
+
+def catalog(run):
+    result = {
+        "inventory-tools": script("tools/audit/repository_tool_inventory.py"),
+        "inventory-data": script("tools/refactoring/repository_data_inventory.py"),
+        "build": offline("build"),
+        "resources": script("tools/verify_current_resources.py"),
+        "book": offline("-I", "tools/book-offline.gradle", "checkBookOffline"),
+        "weapon-catalog": offline("-PbarrelOfflineCheck", "-I", "tools/refactoring/weapon-audit.gradle", "exportWeaponPresentationOffline"),
+        "weapon-assets": script("tools/weapon_presentation_check.py", "--built-jar"),
+        "runes": offline("-PruneReworkOfflineCheck", "-PruneFoundationOfflineCheck", "-PrareRuneOfflineCheck", "verifyRuneRework", "verifyRuneFoundation", "verifyRareRunes"),
+        "storage": offline("-PstorageOverhaulOfflineCheck", "verifyStorageOperationsOffline", "verifyStorageOverhaulResources"),
+        "armor-runes": offline("-ParmorOfflineCheck", "verifyArmorRunes"),
+        "weapons": native("weaponRuntimeCheck", "runWeaponChecks", "run-weapons-1321"),
+        "armor": native("armor287Check", "runArmor287Checks", "run-armor287-20261026"),
+        "accessories": native("accessories278Check", "runAccessories278Checks", "run-accessories278-20261025"),
+        "artifacts": native("artifacts284Check", "runArtifacts284Checks", "run-artifacts284-20261025"),
+        "classes": native("unifiedClassGameCheck", "runUnifiedClassGameChecks", "run-unified-class-qa"),
+        "combat": native("combatRuntimeCheck", "runCombatFixes", "run-combat-1344"),
+        "bosses": native("bossReworkCheck", "runBossReworkChecks", "run-boss-rework-checks"),
+        "boss-rewards": native("bossRewardAuditCheck", "runBossRewardAuditTests", "run-boss-reward-audit"),
+        "nether-bosses": native("netherBossCheck", "runNetherBossChecks", "run-netherboss-isolated"),
+        "effects-load": (gradle("-PtemporaryQaLoad", "-PtemporaryQaDir=" + str((run / "world-effects").relative_to(ROOT)), "runTemporaryQaLoad"), "load", str((run / "world-effects").relative_to(ROOT)), 1200),
+    }
+    for name, extra in (("end-fps", []), ("academy-fps", ["-PacademyStageTwo"])):
+        directory = run / ("world-" + name)
+        result[name] = (gradle("-I", "tools/end-gallery/gallery.init.gradle", "-PbossVisuals", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), *extra, "runClient"), "client", str(directory), 3600)
+    return result
+
+GROUPS = {
+    "quick": ["inventory-tools", "inventory-data", "build", "resources", "book", "weapon-catalog", "weapon-assets"],
+    "equipment": ["runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
+    "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
+    "visual": ["end-fps", "academy-fps"],
+}
+GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
+DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"]}
+ARTIFACTS = {
+    "inventory-tools": ["build/reports/refactoring/repository-tools.json"],
+    "inventory-data": ["build/reports/refactoring/repository-data.json"],
+    "weapon-catalog": ["build/reports/refactoring/weapon-presentation.json"],
+    "weapon-assets": ["build/reports/refactoring/weapon-presentation-result.json"],
+}
+NATIVE_OK = re.compile(r"All\s+\d+\s+required tests passed|All\s+\d+\s+tests passed|All tests passed", re.I)
+METRIC = re.compile(r"QA_EFFECT_LOAD count=(\d+) samples=(\d+) mean_mspt=([\d.]+) max_sample_mspt=([\d.]+) elapsed_ms=([\d.]+)")
+FRAME = re.compile(r"END_BOSS_FRAME_TIMES (\S+) trial=(\d+) fps=([\d.]+) mean_ms=([\d.]+) p99_ms=([\d.]+) scenario=(\S+) mspt=([\d.]+|NaN)")
+
+def write_json(path, data):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+def git(*args):
+    p = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return p.stdout.strip() if p.returncode == 0 else None
+
+def expand(names, tests):
+    ordered = []
+    def add(name):
+        for dep in DEPS.get(name, []):
+            add(dep)
+        if name not in ordered:
+            ordered.append(name)
+    for name in names:
+        for item in GROUPS.get(name, [name]):
+            if item not in tests:
+                raise ValueError("Unknown test: " + item)
+            add(item)
+    return ordered
+
+def terminate(p):
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True)
+    else:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    try:
+        p.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        p.kill()
+
+def classify(kind, code, log):
+    metrics = {}
+    if code != 0:
+        return "FAIL", metrics, "Nonzero exit code; see log"
+    if kind in ("native", "load") and not NATIVE_OK.search(log):
+        return "ERROR", metrics, "No positive GameTest completion marker"
+    if kind == "load":
+        rows = [dict(count=int(n), samples=int(s), mean_mspt=float(m), max_sample_mspt=float(x), elapsed_ms=float(t))
+                for n, s, m, x, t in METRIC.findall(log)]
+        metrics["effects"] = rows
+        if sorted(r["count"] for r in rows) != [0, 16, 64, 128] or any(r["samples"] != 40 for r in rows):
+            return "ERROR", metrics, "Incomplete load measurements"
+        metrics["over_50ms_smoothed_sample"] = any(r["max_sample_mspt"] > 50 for r in rows)
+    if kind == "client":
+        rows = [dict(entity=e, trial=int(t), fps=float(f), mean_ms=float(m), p99_ms=float(p), scenario=s,
+                     mspt=None if z == "NaN" else float(z)) for e,t,f,m,p,s,z in FRAME.findall(log)]
+        metrics["frames"] = rows
+        if "END_BOSS_VISUAL_COMPLETE" not in log or not rows:
+            return "ERROR", metrics, "No complete client probe"
+    return "PASS", metrics, "Executed; performance is observational, not a balance/visual acceptance"
+
+def execute(name, spec, run):
+    cmd, kind, game_dir, timeout = spec
+    folder = run / name
+    folder.mkdir()
+    log = folder / "console.log"
+    start = time.monotonic()
+    epoch = time.time()
+    status, reason, code, metrics = "ERROR", "", None, {}
+    peak_rss = None
+    samples = []
+    p = None
+    try:
+        with log.open("wb") as stream:
+            # A Windows batch wrapper needs cmd.exe; all arguments originate in this manifest.
+            launch = cmd if os.name != "nt" or not cmd[0].endswith(".bat") else ["cmd.exe", "/d", "/s", "/c", subprocess.list2cmdline(cmd)]
+            p = subprocess.Popen(launch, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
+                                 start_new_session=os.name != "nt",
+                                 creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
+            while p.poll() is None:
+                if time.monotonic() - start > timeout:
+                    terminate(p)
+                    raise TimeoutError("Test exceeded %s seconds" % timeout)
+                if psutil:
+                    try:
+                        root = psutil.Process(p.pid)
+                        processes = [root] + root.children(recursive=True)
+                        rss = 0
+                        for proc in processes:
+                            try:
+                                rss += proc.memory_info().rss
+                            except psutil.Error:
+                                pass
+                        peak_rss = max(peak_rss or 0, rss)
+                        samples.append({"elapsed_s": round(time.monotonic() - start, 2), "process_tree_rss_bytes": rss,
+                                        "system_cpu_percent": psutil.cpu_percent(), "system_ram_percent": psutil.virtual_memory().percent})
+                    except psutil.Error:
+                        pass
+                time.sleep(1)
+            code = p.returncode
+        status, metrics, reason = classify(kind, code, log.read_text(encoding="utf-8", errors="replace"))
+    except KeyboardInterrupt:
+        if p and p.poll() is None:
+            terminate(p)
+        reason = "Interrupted by operator"
+    except Exception as exc:
+        if p and p.poll() is None:
+            terminate(p)
+        reason = repr(exc)
+    if game_dir:
+        source = ROOT / game_dir
+        for rel in ("logs/latest.log", "logs/debug.log"):
+            src = source / rel
+            if src.is_file() and src.stat().st_mtime >= epoch - 1:
+                shutil.copy2(src, folder / src.name)
+        crashes = source / "crash-reports"
+        if crashes.is_dir():
+            for src in crashes.glob("*.txt"):
+                if src.stat().st_mtime >= epoch - 1:
+                    shutil.copy2(src, folder / src.name)
+    for rel in ARTIFACTS.get(name, []):
+        src = ROOT / rel
+        if src.is_file() and src.stat().st_mtime >= epoch - 1:
+            shutil.copy2(src, folder / src.name)
+    if samples:
+        write_json(folder / "system-samples.json", samples)
+    entry = dict(name=name, status=status, reason=reason, exit_code=code, seconds=round(time.monotonic()-start, 2),
+                 command=cmd, metrics=metrics, peak_process_tree_rss_bytes=peak_rss, system_sampling=bool(samples))
+    write_json(folder / "result.json", entry)
+    return entry
+
+def self_test():
+    assert expand(["weapon-assets", "build"], catalog(Path("dummy"))) == ["build", "weapon-catalog", "weapon-assets"]
+    assert classify("native", 0, "no tests")[0] == "ERROR"
+    assert classify("native", 1, "All 2 required tests passed")[0] == "FAIL"
+    assert classify("native", 0, "All 2 required tests passed")[0] == "PASS"
+    logs = "All 1 required tests passed\n" + "\n".join("QA_EFFECT_LOAD count=%d samples=40 mean_mspt=12.0 max_sample_mspt=14.0 elapsed_ms=2000.0" % n for n in (0,16,64,128))
+    assert classify("load", 0, logs)[0] == "PASS"
+    assert classify("load", 0, logs.rsplit("\n", 1)[0])[0] == "ERROR"
+    assert classify("client", 0, "END_BOSS_VISUAL_COMPLETE")[0] == "ERROR"
+    print("Runner self-test PASS")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("tests", nargs="*", default=["quick"])
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        return 0
+    run = OUT / (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8])
+    tests = catalog(run)
+    if args.list:
+        for group, names in GROUPS.items():
+            print(group + ": " + ", ".join(names))
+        print("Individual: " + ", ".join(tests))
+        return 0
+    try:
+        names = expand(args.tests, tests)
+    except ValueError as exc:
+        parser.error(str(exc))
+    if args.plan:
+        for name in names:
+            print(name, tests[name][0])
+        return 0
+    OUT.mkdir(exist_ok=True)
+    lock = OUT / ".runner.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        parser.error("Another run is active; remove stale lock only after confirming all QA processes stopped.")
+    os.write(fd, str(os.getpid()).encode())
+    os.close(fd)
+    try:
+        run.mkdir()
+        summary = dict(schema=1, started_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
+                       commit=git("rev-parse","HEAD"), git_status=git("status","--porcelain"),
+                       environment=dict(platform=platform.platform(), python=sys.version, logical_cpus=os.cpu_count(),
+                                        psutil_available=psutil is not None), selected=names, results=[])
+        try:
+            java = subprocess.run(["java", "-version"], capture_output=True, timeout=15, text=True, errors="replace")
+            summary["environment"]["java"] = (java.stderr + java.stdout).strip()
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            summary["environment"]["java"] = repr(exc)
+        write_json(run / "summary.json", summary)
+        results = {}
+        for name in names:
+            blocked = [dep for dep in DEPS.get(name, []) if results.get(dep) != "PASS"]
+            if blocked:
+                entry = dict(name=name, status="SKIP", reason="Failed prerequisite: " + ", ".join(blocked))
+            else:
+                print("START", name, flush=True)
+                entry = execute(name, tests[name], run)
+            results[name] = entry["status"]
+            summary["results"].append(entry)
+            write_json(run / "summary.json", summary)
+            print(entry["status"], name, entry["reason"], flush=True)
+            if entry.get("reason") == "Interrupted by operator":
+                break
+        for name in names:
+            if name not in results:
+                summary["results"].append(dict(name=name, status="SKIP", reason="Run interrupted"))
+        summary["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        write_json(run / "summary.json", summary)
+        # Keep test worlds locally, but never include them in the shareable archive.
+        staging = run / "_export"
+        staging.mkdir()
+        shutil.copy2(run / "summary.json", staging)
+        for name in names:
+            if (run / name).is_dir():
+                shutil.copytree(run / name, staging / name)
+        archive = shutil.make_archive(str(run), "zip", staging)
+        shutil.rmtree(staging)
+        print("REPORT:", run / "summary.json", "\nZIP:", archive, flush=True)
+        return 0 if all(r["status"] == "PASS" for r in summary["results"]) else 1
+    finally:
+        lock.unlink(missing_ok=True)
+
+if __name__ == "__main__":
+    sys.exit(main())

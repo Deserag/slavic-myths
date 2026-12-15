@@ -1,0 +1,6 @@
+psutil>=5.9,<8
+Pillow
+numpy
+matplotlib
+scipy
+soundfile
