@@ -50,6 +50,3 @@ if(id.contains("--form"))org.slavicmyths.content.weapons.academy.AcademyRewardSt
  }catch(Throwable t){t.printStackTrace();System.out.println("FULL_WEAPON_VISUAL_FAILURE "+t);mc.stop();}}
  @SubscribeEvent public static void frame(RenderFrameEvent.Post e){var mc=Minecraft.getInstance();if(ready&&scene>=0&&scene<IDS.length*8&&scene%8==7&&(mc.player.getMainHandItem().getItem() instanceof BowItem||mc.player.getMainHandItem().getItem() instanceof CrossbowItem||mc.player.getMainHandItem().getItem() instanceof ShieldItem)&&java.util.Set.of(6,12,24,40,56).contains(ticks%STRIDE)){String draw=IDS[scene/8]+"-draw-"+(ticks%STRIDE);if(frames.add(draw))try{Files.createDirectories(OUT);try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())){shot.writeToFile(OUT.resolve(draw+".png"));}}catch(Exception ex){throw new RuntimeException(ex);}}if(!ready||scene<0||scene>=IDS.length*8||ticks%STRIDE!=26)return;String name=IDS[scene/8]+"-"+scene%8;if(frames.add(name))try { Files.createDirectories(OUT); try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())) { shot.writeToFile(OUT.resolve(name+".png")); } } catch(Exception ex) { throw new RuntimeException(ex); }}
 }
-
-
-
