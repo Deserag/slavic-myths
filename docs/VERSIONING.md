@@ -2,9 +2,9 @@
 
 ## Единственный номер исходников
 
-Авторитетный номер — `mod_version` в [gradle.properties](../gradle.properties). Сейчас это **1.9.7.9**, историческая четырёхкомпонентная схема, не стандартный SemVer. 1.9.7.9 — локальный тестовый кандидат звукового пакета пяти существ, по прямому запросу владельца на обновление PolyMC. Предыдущая установленная версия — 1.9.7.8; это не публикация 2.0 и не игровая приёмка.
+Авторитетный номер — `mod_version` в [gradle.properties](../gradle.properties). Не дублировать его как постоянный «текущий» номер в этом регламенте. На снимке от 15.12.2026 в `main` указан `2.6.1-ocean-accessories-20261121`; это номер исходников, а не подтверждение публикации или локальной установки. Исторический кандидат 1.9.7.9 относился к звуковому пакету пяти существ.
 
-[build.gradle](../build.gradle) получает номер через `version = mod_version`; `processResources` подставляет его в [neoforge.mods.toml](../src/main/resources/META-INF/neoforge.mods.toml). Имя JAR формируется Gradle: `slavicmyths-${mod_version}.jar`. Не вписывать второй независимый номер в metadata или код. Проверка `tools/recovery-43/source_gates.py` сравнивает properties, production metadata и имя JAR.
+[build.gradle](../build.gradle) получает номер через `version = mod_version`; `processResources` подставляет его в [neoforge.mods.toml](../src/main/resources/META-INF/neoforge.mods.toml). Имя JAR формируется Gradle: `slavicmyths-${mod_version}.jar`. Не вписывать второй независимый номер в metadata или код. Историческая проверка `tools/recovery-43/source_gates.py` привязана к версии 1.9.7.5 и архивным материалам issue-43; не использовать её как общий gate текущего HEAD и не ослаблять её проверки. Актуальные проверки описаны в [TESTING.md](TESTING.md).
 
 README сообщает source version и отдельно фактически опубликованные кандидаты. При смене версии обновляются запись properties, раздел текущего CHANGELOG и статус README; исторические отчёты не переименовываются задним числом. До публикации запись CHANGELOG не становится «вышедшим релизом».
 
@@ -18,7 +18,7 @@ README сообщает source version и отдельно фактически 
 | Stable | Отдельное решение о готовности, завершённая приёмка и опубликованный релиз. |
 | Planned | Roadmap; будущий номер не присваивается текущему JAR. |
 
-На 2026-10-18 опубликованы только [v0.9.10-rc1](https://github.com/Deserag/slavic-myths/releases/tag/v0.9.10-rc1) и [v0.9.10-rc2](https://github.com/Deserag/slavic-myths/releases/tag/v0.9.10-rc2). Локальные JAR 1.6–1.9 не являются GitHub Releases. Теги `archive/*` сохраняют Git-состояние и не означают выпуск мода.
+По списку GitHub Releases, проверенному 15.12.2026, опубликованы только [v0.9.10-rc1](https://github.com/Deserag/slavic-myths/releases/tag/v0.9.10-rc1) и [v0.9.10-rc2](https://github.com/Deserag/slavic-myths/releases/tag/v0.9.10-rc2). Локальные JAR 1.6–1.9 не являются GitHub Releases. Теги `archive/*` сохраняют Git-состояние и не означают выпуск мода.
 
 ## Следующая согласованная схема
 
@@ -36,4 +36,4 @@ PATCH исправляет ошибки без намеренного измен
 
 ## Откат
 
-Исходники откатываются обычным revert через review, без переписывания истории. Игровой откат требует совместимой копии мира и предыдущего JAR. Старые локальные бинарники и инструменты восстановимы из [архива](maintenance/issue-43/HISTORICAL_ARTIFACTS.md); их проверки не подходят автоматически новой версии.
+Исходники откатываются обычным revert через review, без переписывания истории. Игровой откат требует совместимой копии мира и предыдущего JAR. Исторический указатель `maintenance/issue-43/HISTORICAL_ARTIFACTS.md` отсутствует в текущем дереве и в исходном снимке очистки `3d5bb9a4cbed8a5807eda387828fe4c19a7d25af`; наличие старых локальных бинарников не подтверждено. Их проверки не подходят автоматически новой версии. См. [индекс архива](ARCHIVE_INDEX.md).
