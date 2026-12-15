@@ -3,7 +3,7 @@ import json
 from PIL import Image,ImageDraw
 R=Path(__file__).resolve().parents[1];A=R/'src/main/resources/assets/slavicmyths';D=R/'src/main/resources/data'
 def write(p,j):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(j,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-im=Image.new('RGBA',(16,16));dr=ImageDraw.Draw(im);dr.line((3,1,2,5,5,9,10,9,13,5,12,1),fill='#b89953',width=1);dr.polygon([(7,7),(11,10),(8,15),(4,10)],fill='#dbc583',outline='#756343');dr.polygon([(7,9),(9,10),(8,13),(6,10)],fill='#53a8a9');im.save(A/'textures/item/nether_aura_amulet.png')
+im=Image.new('RGBA',(16,16));dr=ImageDraw.Draw(im);dr.line((3,1,2,5,5,9,10,9,13,5,12,1),fill='#b89953',width=1);dr.polygon([(7,7),(11,10),(8,15),(4,10)],fill='#dbc583',outline='#756343');dr.polygon([(7,9),(9,10),(8,13),(6,10)],fill='#53a8a9');(A/'textures/item/nether_aura_amulet.png').write_bytes((R/'tools/accessory-art-g06/masters/nether_aura_amulet.png').read_bytes())
 write(A/'models/item/nether_aura_amulet.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/nether_aura_amulet'}})
 write(D/'slavicmyths/recipe/nether_aura_amulet.json',{'type':'minecraft:crafting_shaped','pattern':[' S ','IRI',' A '],'key':{'S':{'item':'minecraft:string'},'I':{'item':'slavicmyths:alatyr_ingot'},'R':{'item':'slavicmyths:roasted_runnik'},'A':{'item':'slavicmyths:roasted_alatyrite'}},'result':{'id':'slavicmyths:nether_aura_amulet','count':1}})
 write(D/'slavicmyths/advancement/recipes/nether/nether_aura_amulet.json',{'parent':'minecraft:recipes/root','criteria':{'material':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':'slavicmyths:roasted_runnik'}]}}},'rewards':{'recipes':['slavicmyths:nether_aura_amulet']}})

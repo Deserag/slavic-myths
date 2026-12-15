@@ -1,0 +1,87 @@
+{
+  "group": "G06",
+  "baseline": "bef6b0886d927d926932b07462adfbe1a359dfba",
+  "logical_items": 5,
+  "design": "Original thematic adaptation of five legacy accessories; group membership selected from current catalog. Nine Mor inventory uses GUI-only sprite, original held model retained.",
+  "size": [
+    32,
+    32
+  ],
+  "alpha": "binary",
+  "held_model": {
+    "path": "src/main/resources/assets/slavicmyths/models/item/nine_mor_amulet_held.json",
+    "blob_sha": "9c6a6994728974db667a92aebe3b3c8bdb9dce10"
+  },
+  "items": [
+    {
+      "id": "nether_aura_amulet",
+      "ru": "Оберег адской ауры",
+      "design": "Алатырная оправа, бирюзовый защитный кристалл",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/nether_aura_amulet.png",
+      "master": "tools/accessory-art-g06/masters/nether_aura_amulet.png",
+      "blob_sha": "73906a82e58a863310ca79f67c158492f13e9111",
+      "previous_blob_sha": "a510fe7640fd918bf795285fb6491def39b7a319",
+      "model": "src/main/resources/assets/slavicmyths/models/item/nether_aura_amulet.json",
+      "model_blob_sha": "437c0ef07e09fa71363aac83b2a4e9387059b69f",
+      "previous_model_blob_sha": "437c0ef07e09fa71363aac83b2a4e9387059b69f",
+      "opaque_pixels": 347,
+      "opaque_colors": 16
+    },
+    {
+      "id": "morova_silence_pendant",
+      "ru": "Кулон морового безмолвия",
+      "design": "Старинный металлический медальон с зелёной дымкой и красной лентой",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/morova_silence_pendant.png",
+      "master": "tools/accessory-art-g06/masters/morova_silence_pendant.png",
+      "blob_sha": "9b5fc38b9824c7f97bab23d60f1db26260123584",
+      "previous_blob_sha": "c0a709d74bba41b5210f36d4e34123dbc1828302",
+      "model": "src/main/resources/assets/slavicmyths/models/item/morova_silence_pendant.json",
+      "model_blob_sha": "a2b0bfb7ff37c9e45125578fe4f731e2a99cafc7",
+      "previous_model_blob_sha": "a2b0bfb7ff37c9e45125578fe4f731e2a99cafc7",
+      "opaque_pixels": 469,
+      "opaque_colors": 28
+    },
+    {
+      "id": "fallen_druzhina_horn",
+      "ru": "Рог павшей дружины",
+      "design": "Серый изогнутый рог, золотые накладки и потрёпанная красная лента",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/fallen_druzhina_horn.png",
+      "master": "tools/accessory-art-g06/masters/fallen_druzhina_horn.png",
+      "blob_sha": "a21c95548463cb527ffb7a1219d1b03c62106e03",
+      "previous_blob_sha": "55d3769095da8f13afa8d23bc6f4c3aa2cb28ab2",
+      "model": "src/main/resources/assets/slavicmyths/models/item/fallen_druzhina_horn.json",
+      "model_blob_sha": "359fde39e32485ae526b6958f73a9be32e9c376a",
+      "previous_model_blob_sha": "359fde39e32485ae526b6958f73a9be32e9c376a",
+      "opaque_pixels": 342,
+      "opaque_colors": 15
+    },
+    {
+      "id": "bauk_cloak",
+      "ru": "Накидка Баука",
+      "design": "Багровая ткань, мех, рваный подол и застёжка",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/bauk_cloak.png",
+      "master": "tools/accessory-art-g06/masters/bauk_cloak.png",
+      "blob_sha": "a0a68604385a830a52f00d961c512f9cec7c8d17",
+      "previous_blob_sha": "fa0e7b871c1cc80f84732959f0c3eeb720222e5d",
+      "model": "src/main/resources/assets/slavicmyths/models/item/bauk_cloak.json",
+      "model_blob_sha": "ab3ffa174f92f81f6bf5e1c72b393c7019a0f1d6",
+      "previous_model_blob_sha": "ab3ffa174f92f81f6bf5e1c72b393c7019a0f1d6",
+      "opaque_pixels": 528,
+      "opaque_colors": 16
+    },
+    {
+      "id": "nine_mor_amulet",
+      "ru": "Оберег Девятой Жизни",
+      "design": "Фиолетовый кристалл, металлические крылья и девять светлых акцентов",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/nine_mor_amulet.png",
+      "master": "tools/accessory-art-g06/masters/nine_mor_amulet.png",
+      "blob_sha": "c369107c8db7d4d5af62ea4c2bc947adec83d33c",
+      "previous_blob_sha": "e13ebe55f247373a0756a37fb55299b070c436e1",
+      "model": "src/main/resources/assets/slavicmyths/models/item/nine_mor_amulet.json",
+      "model_blob_sha": "c5d4e88e700486552fa3515e620f78d01300c1af",
+      "previous_model_blob_sha": "a3e0e5e4949c118ff22c2a76e1adc50d1a01aacb",
+      "opaque_pixels": 332,
+      "opaque_colors": 18
+    }
+  ]
+}

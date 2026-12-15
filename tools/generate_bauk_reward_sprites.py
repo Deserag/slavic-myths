@@ -39,4 +39,7 @@ if __name__ == "__main__":
     for name,paint in [("bauk_wool",wool),("bauk_cloak",cloak)]:
         img=Image.new("RGBA",(32,32),(0,0,0,0))
         paint(ImageDraw.Draw(img))
-        img.save(OUT/(name+".png"),optimize=True)
+        if name == "bauk_cloak":
+            (OUT/(name+".png")).write_bytes((ROOT/"tools/accessory-art-g06/masters/bauk_cloak.png").read_bytes())
+        else:
+            img.save(OUT/(name+".png"),optimize=True)

@@ -71,6 +71,7 @@ for i,(name,names) in enumerate(NAMES.items()):
  else:
   d.polygon([(4,2),(11,1),(14,11),(10,14),(2,12)],fill=dark,outline=silver);d.line([(6,4),(10,5),(6,10),(11,11)],fill=gold if 'seal' in name else red,width=1)
  if name in ('rune_morova_lingering','rune_trizna_ember_ward'):(RES/f'assets/slavicmyths/textures/item/{name}.png').write_bytes((ROOT/'tools/rune-art-g09'/f'{name}.png').read_bytes())
+ elif name in ('morova_silence_pendant','fallen_druzhina_horn'):(RES/f'assets/slavicmyths/textures/item/{name}.png').write_bytes((ROOT/'tools/accessory-art-g06/masters'/f'{name}.png').read_bytes())
  else:image.save(RES/f'assets/slavicmyths/textures/item/{name}.png')
  (RES/f'assets/slavicmyths/models/item/{name}.json').write_text(json.dumps({'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}},indent=2)+'\n')
 cat=RES/'assets/slavicmyths/creative_catalog.tsv';lines=cat.read_text(encoding='utf-8').splitlines();known={x.split('\t')[0] for x in lines}
