@@ -220,12 +220,9 @@ def main():
   else:im.save(A/f'textures/item/{name}.png')
   write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
  for name in MOBS:write(A/f'models/item/{name}_spawn_egg.json',{'parent':'minecraft:item/template_spawn_egg'})
- # Engineering baseline shared with existing souls, with no invented unique materials.
+ # Canonical soul rewards are server-owned, not loot-table entries.
  for name in MOBS:
-  pools=[]
-  if name not in ('sparkling','zharenitsa'):
-   pools=[{'rolls':1,'entries':[{'type':'minecraft:alternatives','children':[{'type':'minecraft:item','name':'slavicmyths:soul','conditions':[{'condition':'minecraft:random_chance_with_enchanted_bonus','enchantment':'minecraft:looting','unenchanted_chance':.02,'enchanted_chance':{'type':'minecraft:linear','base':.03,'per_level_above_first':.01}}]},{'type':'minecraft:item','name':'slavicmyths:soul_fragment','functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':1,'max':3}}]}]}]}]
-  data={'type':'minecraft:entity','pools':pools}
+  data={'type':'minecraft:entity','pools':[]}
   if name=='pekelnik':
    from nether337_smithing_assets import apply_ember
    data=apply_ember(data)

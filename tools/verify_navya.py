@@ -93,13 +93,10 @@ def main():
  for mob in ['navka','rootling','bone_crawler']:
   table=json.loads((RES/'data/slavicmyths/loot_table/entities'/(mob+'.json')).read_text())
   children=table['pools'][0]['entries'][0]['children']
-  assert [c['name'] for c in children]==['slavicmyths:soul_blight','slavicmyths:soul','slavicmyths:soul_fragment']
+  assert [c['name'] for c in children]==['slavicmyths:soul_blight']
   assert children[0]['conditions'][0]['chance']==.005
-  chance=children[1]['conditions'][0];assert chance['unenchanted_chance']==.02
-  assert chance['enchanted_chance']=={'type':'minecraft:linear','base':.03,'per_level_above_first':.01}
-  assert children[2]['functions'][0]['count']['min']==1 and children[2]['functions'][0]['count']['max']==3
  guardian=json.loads((RES/'data/slavicmyths/loot_table/entities/grove_guardian.json').read_text())
- assert [p['entries'][0]['name'] for p in guardian['pools']]==['slavicmyths:grove_core','slavicmyths:guardian_branch','slavicmyths:soul','slavicmyths:soul_blight']
+ assert [p['entries'][0]['name'] for p in guardian['pools']]==['slavicmyths:grove_core','slavicmyths:guardian_branch','slavicmyths:soul_blight']
  assert all(p['rolls']==1 and not p.get('conditions') and not p['entries'][0].get('conditions') for p in guardian['pools'])
  assert not json.loads((RES/'data/slavicmyths/loot_table/entities/navya_wisp.json').read_text())['pools']
  biome=json.loads((RES/'data/slavicmyths/worldgen/biome/navya_grove.json').read_text())

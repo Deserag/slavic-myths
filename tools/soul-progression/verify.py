@@ -68,3 +68,23 @@ for id in souls + fragments:
 for id in ("nether_soul_v", "legendary_soul"):
     assert catalog.get(id) == "hidden", ("Obsolete soul still visible in creative tab", id)
 print("PASS: 4 ordinary bandits, 10 canonical creative entries, 2 hidden obsolete entries")
+
+# Nether entity loot tables must not bypass the single server-side soul authority.
+nether_loot_ids = ("navka", "rootling", "bone_crawler", "navya_wisp", "grove_guardian",
+    "coal_crawler", "ash_spirit", "pekelnik", "sparkling", "zharenitsa",
+    "sheptun", "oskolnik", "gulokryl", "ekhovik", "griboshmyg", "posten",
+    "heat_salamander", "slag_crab", "vent_golem", "magma_lord", "nether_retainer")
+blocked = {ns + ":" + id for id in souls + fragments + ["legendary_soul", "nether_soul_v"]}
+for id in nether_loot_ids:
+    table = json.loads((root / "data" / ns / "loot_table/entities" / (id + ".json")).read_text(encoding="utf-8"))
+    def walk_entries(node):
+        if isinstance(node, dict):
+            if node.get("type") == "minecraft:item":
+                assert node.get("name") not in blocked, ("Competing soul source", id, node)
+            for value in node.values():
+                walk_entries(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk_entries(value)
+    walk_entries(table)
+print(f"PASS: {len(nether_loot_ids)} Nether loot tables use no parallel soul rewards")

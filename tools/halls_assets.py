@@ -209,7 +209,6 @@ def world_and_heads():
  for name in ['sheptun','oskolnik']:
   p=D/f'loot_table/entities/{name}.json';data=json.loads(p.read_text())
   data['pools']=[pool for pool in data['pools'] if all(e.get('name') not in {'slavicmyths:soul_fragment','slavicmyths:soul'} for e in pool.get('entries',[]))]
-  for item,base,bonus in [('soul_fragment',.25,.05),('soul',.02,.01)]:data['pools'].append({'rolls':1,'conditions':[{'condition':'minecraft:random_chance_with_enchanted_bonus','unenchanted_chance':base,'enchanted_chance':{'type':'minecraft:clamped','value':{'type':'minecraft:linear','base':base+bonus,'per_level_above_first':bonus},'min':base,'max':.4 if item=='soul_fragment' else .05},'enchantment':'minecraft:looting'}],'entries':[{'type':'minecraft:item','name':'slavicmyths:'+item}]})
   write(p,data)
 def shadow_language():
  for lang,source,effect in [('ru_ru','Постень — награда за победу','Нагрудник: 4 с невидимости, 3 копии на 6 с; перезарядка 75 с.'),('en_us','Posten — victory reward','Chestplate: invisible for 4 s, 3 decoys for 6 s; cooldown 75 s.')]:
