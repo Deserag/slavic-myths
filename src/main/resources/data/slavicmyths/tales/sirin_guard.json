@@ -1,0 +1,16 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.sirin_guard.title",
+  "icon": "slavicmyths:sirin_guard_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:sirin_guard"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:sirin",
+    "slavicmyths:place_sirin_palace"
+  ]
+}

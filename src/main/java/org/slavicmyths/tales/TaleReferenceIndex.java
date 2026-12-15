@@ -162,7 +162,7 @@ public final class TaleReferenceIndex {
             if(tab.equals("weapons")||tab.equals("armor")||tab.equals("brewing")||tab.equals("brewing_ingredients")){
                 var item=BuiltInRegistries.ITEM.get(id);
                 String key="slavicmyths:catalog_item_"+id.getPath();
-                entries.putIfAbsent(key,new TaleCatalog.Entry(key,"equipment","catalog_"+tab,"reference",item.getDescriptionId(),id.toString(),1,List.of("reference/"+id),List.of(),List.of()));
+                entries.putIfAbsent(key,new TaleCatalog.Entry(key,"equipment","catalog_"+tab,"reference",item.getDescriptionId(),id.toString(),1,List.of("reference/"+id),List.of(),TaleRewardSources.links(id.getPath())));
             }else if(!tab.isEmpty())groups.computeIfAbsent(tab,k->new ArrayList<>()).add(id.toString());
         }
         for(var group:groups.entrySet()){

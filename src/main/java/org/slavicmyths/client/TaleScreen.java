@@ -208,7 +208,7 @@ public final class TaleScreen extends Screen {
         if(e==null)return Component.translatable(part.equals("quests")?"tales.quest.none":"tales.locked");
         if(stage(e)==0)return Component.translatable("tales.locked");
         if(recipeIndex>=0&&recipeIndex<e.recipes.size())return Component.translatable("tales.recipe.counter",recipeIndex+1,e.recipes.size()).append("\n\n").append(TaleRecipeText.display(snapshot.getCompound("Recipes").getString(e.recipes.get(recipeIndex))));
-        if(e.id.startsWith("slavicmyths:catalog_item_")&&e.items.size()==1)return TaleItemText.display(icon(e.items.getFirst()),!e.recipes.isEmpty());
+        if(e.id.startsWith("slavicmyths:catalog_item_")&&e.items.size()==1)return TaleItemText.display(icon(e.items.getFirst()),!e.recipes.isEmpty(),e.links.stream().map(entriesById::get).filter(Objects::nonNull).map(this::entryLabel).toList());
         if(!e.items.isEmpty()){var out=Component.translatable("tales.catalog.items");for(String item:e.items)out.append("\n\n• ").append(icon(item).getHoverName());return out;}
         String suffix=switch(page){case 2->"discovered";case 3->"studied";case 4->"verified";default->"rumor";};
         String contentKey="tales.entry."+e.id.split(":",2)[1]+"."+suffix;Component content=net.minecraft.locale.Language.getInstance().has(contentKey)?Component.translatable(contentKey):!e.entity.isEmpty()?Component.translatable("tales.catalog.entity",entryLabel(e)):Component.translatable("tales.locked");
