@@ -44,25 +44,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "slavicmyths:soul",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 3
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "name": "slavicmyths:soul_blight"
         }
       ]
