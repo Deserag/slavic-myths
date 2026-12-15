@@ -9,11 +9,20 @@
 .\gradlew.bat check --console=plain
 python tools/verify_current_resources.py
 .\gradlew.bat -PunifiedClassGameCheck runUnifiedClassGameChecks --console=plain
-````
+```
 
 Запускать последовательно. `check` запускает подключённые Gradle-проверки; не означает прохождение всех GameTest. Перед дополнительными сценариями сверить задачи в `gradle/verification/` и соответствующий opt-in Gradle-профиль. Python-проверка ресурсов требует Pillow. Сборка не подтверждает качество боя или производительность.
 
 Обычный клиент: `.\gradlew.bat runClient` (только с разрешения, отдельный тестовый мир; не запускать пользовательское сохранение). Обычный клиент не является автоматизированным тестом.
+
+## Инвентаризация инструментов и зависимостей
+
+```powershell
+python tools/audit/repository_tool_inventory.py --self-test
+python tools/audit/repository_tool_inventory.py
+```
+
+Запускать из чистого checkout. Отчёт `build/reports/refactoring/repository-tools.json` содержит снимок HEAD, буквальные ссылки и слабые совпадения имён; отсутствие совпадений не доказывает, что инструмент не используется. Перед удалением проверить динамические пути, ручные вызовы, Gradle, CI и входы генераторов. [Production Java 21](https://github.com/Deserag/slavic-myths/actions/workflows/production-java21.yml) публикует этот отчёт как артефакт `repository-tools-inventory` для `main` и прежней ветки очистки. Отчёт не включать в Git; тесты не отключать ради очистки.
 
 ## План единого автоматизированного QA (ещё не реализован)
 
