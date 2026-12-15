@@ -1,0 +1,564 @@
+{
+  "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
+  "missing": [
+    {
+      "weapon": "badlands_wind_horn",
+      "name": "Рожок буйных ветров",
+      "skill": "Глас ветра",
+      "input": "R",
+      "icon_id": "badlands_wind_horn_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Рог из бронзы, широкий поток бело-бирюзового ветра и отлетающие камни",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_wind_horn_0.png",
+      "blob_sha": "07a189eef7616c8b1636480600722589ad832d50"
+    },
+    {
+      "weapon": "badlands_wind_horn",
+      "name": "Рожок буйных ветров",
+      "skill": "Песнь небес",
+      "input": "S+L",
+      "icon_id": "badlands_wind_horn_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Цепочка восходящих воздушных вихрей над каменной землёй",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_wind_horn_1.png",
+      "blob_sha": "6031cde8892f0d12f102bf78a42e22e9b58ad266"
+    },
+    {
+      "weapon": "badlands_gold_tongs",
+      "name": "Златые кузнечные клещи",
+      "skill": "Золотой капкан",
+      "input": "R",
+      "icon_id": "badlands_gold_tongs_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Золотые клещи сжимают каменную цель, трещины в броне",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_gold_tongs_0.png",
+      "blob_sha": "3dbdf21f5431522bbe0c1874cd35d590f427469f"
+    },
+    {
+      "weapon": "badlands_gold_tongs",
+      "name": "Златые кузнечные клещи",
+      "skill": "Золотая жила",
+      "input": "S+L",
+      "icon_id": "badlands_gold_tongs_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Расколотая земля, из неё по цепочке вырастают золотоносные выступы",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_gold_tongs_1.png",
+      "blob_sha": "cca7bfd55640128727a7ea6d9a972fd336b7fa30"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Кулак Иванушки",
+      "input": "L",
+      "icon_id": "badlands_clay_heart_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Массивный терракотовый кулак ударяет по земле, осколки",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_clay_heart_0.png",
+      "blob_sha": "0ade419af1eeaee93b0e298fa182cbb30ba9b4ac"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Глиняное погребение",
+      "input": "R",
+      "icon_id": "badlands_clay_heart_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Блочная глиняная оболочка закрывается вокруг силуэта цели",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_clay_heart_1.png",
+      "blob_sha": "52e18bdb848196e9b0a2d1a813f9ecb0a6df725c"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Живая глина",
+      "input": "S+L",
+      "icon_id": "badlands_clay_heart_2",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Два небольших глиняных голема пробуждаются",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_clay_heart_2.png",
+      "blob_sha": "a639090177c908d87c8177b446fb7c2f36878e1b"
+    },
+    {
+      "weapon": "badlands_clay_heart",
+      "name": "Сердце живой глины",
+      "skill": "Воплощение Иванушки",
+      "input": "S+R",
+      "icon_id": "badlands_clay_heart_3",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Силуэт глиняного исполина с сияющим янтарным сердцем: усиление и защита, не буквальная трансформация",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_clay_heart_3.png",
+      "blob_sha": "47280056df9e1389ad9aba2c5cdd3deedc46c99f"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Каменное копьё",
+      "input": "R",
+      "icon_id": "badlands_great_bow_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Толстое каменное копьё со шлейфом пыли",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_great_bow_0.png",
+      "blob_sha": "8c52fefb848ec531048292d4572f37beaa0d68e5"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Ядовитое жало",
+      "input": "L",
+      "icon_id": "badlands_great_bow_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Каменный наконечник с зелёным ядом и каплями",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_great_bow_1.png",
+      "blob_sha": "c5aea78ccc386445925234ca86263928873f5df2"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Пронзающая смерть",
+      "input": "S+L",
+      "icon_id": "badlands_great_bow_2",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Копьё пробивает каменную броню, осколки",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_great_bow_2.png",
+      "blob_sha": "10bc9317d1c4ed0d3a0dd27f8b380d287cafb254"
+    },
+    {
+      "weapon": "badlands_great_bow",
+      "name": "Великий лук гиблой земли",
+      "skill": "Проклятие Василиска",
+      "input": "S+R",
+      "icon_id": "badlands_great_bow_3",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Веер из пяти каменных копий вокруг ока василиска и каменной цели",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_great_bow_3.png",
+      "blob_sha": "7a4481d4718482850921008fc5e2c4e26b47cb13"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Раскалённый самородок",
+      "input": "L",
+      "icon_id": "badlands_aspid_furnace_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Раскалённый огненный снаряд с рудной сердцевиной",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_aspid_furnace_0.png",
+      "blob_sha": "196060e7fcd4e7aee8c2f54ac5c871eb7e447a49"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Дыхание Аспида",
+      "input": "R",
+      "icon_id": "badlands_aspid_furnace_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Поток пламени над землёй в форме дыхания дракона",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_aspid_furnace_1.png",
+      "blob_sha": "7b1837ae642207e05200e96529088ba443045424"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Медная картечь",
+      "input": "S+L",
+      "icon_id": "badlands_aspid_furnace_2",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Семь медных снарядов веером",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_aspid_furnace_2.png",
+      "blob_sha": "21fa966f5b43451dc9cda8dfd4ce2f7dcb811cff"
+    },
+    {
+      "weapon": "badlands_aspid_furnace",
+      "name": "Горн Аспида",
+      "skill": "Пробуждение горнила",
+      "input": "S+R",
+      "icon_id": "badlands_aspid_furnace_3",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Раскалённый горн, кольцевой взрыв пламени и угли",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_aspid_furnace_3.png",
+      "blob_sha": "670e40b36ff4f7a3dcb1a13e59157190bcf11bb5"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Парящие молоты",
+      "input": "L",
+      "icon_id": "badlands_malachite_gauntlets_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Два зелёных каменных молота падают на цель",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_malachite_gauntlets_0.png",
+      "blob_sha": "04527cc522ee17d135df64dafd3fa081458d70cd"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Магическая кирка",
+      "input": "R",
+      "icon_id": "badlands_malachite_gauntlets_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Малахитовая кирка разбивает камень в широкой дуге",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_malachite_gauntlets_1.png",
+      "blob_sha": "e6e747a5735cc51b5b88d86331243d4d6aa10628"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Власть над водой",
+      "input": "S+L",
+      "icon_id": "badlands_malachite_gauntlets_2",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Серия водных волн из зелёной рукавицы",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_malachite_gauntlets_2.png",
+      "blob_sha": "7bdc4821353a26288100e49a03d35a1e0dff6a68"
+    },
+    {
+      "weapon": "badlands_malachite_gauntlets",
+      "name": "Малахитовые рукавицы",
+      "skill": "Власть над огнём",
+      "input": "S+R",
+      "icon_id": "badlands_malachite_gauntlets_3",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Огненные столбы кольцом вокруг цели, малахитовые акценты",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_malachite_gauntlets_3.png",
+      "blob_sha": "9b6838aeb6b8cd1379c1af48eb45cbde7ed5b7d2"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Рудный залп",
+      "input": "L",
+      "icon_id": "badlands_copper_crown_0",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Пять медных рудных снарядов веером",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_copper_crown_0.png",
+      "blob_sha": "dbc08fddb4526eb79882d0485b3bb7cfd9fd7618"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Шипы недр",
+      "input": "R",
+      "icon_id": "badlands_copper_crown_1",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Ряд крупных медно-малахитовых шипов из земли",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_copper_crown_1.png",
+      "blob_sha": "fb3cd6ca11995b5df712bd663ba2f29f59ae5141"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Магнитное притяжение",
+      "input": "S+L",
+      "icon_id": "badlands_copper_crown_2",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Медный венец в центре, камни и частицы стягиваются к нему",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_copper_crown_2.png",
+      "blob_sha": "3802565f8a6b70a187eaf12a92e12de626e3f050"
+    },
+    {
+      "weapon": "badlands_copper_crown",
+      "name": "Медный венец",
+      "skill": "Призыв малахитовых големов",
+      "input": "S+R",
+      "icon_id": "badlands_copper_crown_3",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "01_badlands",
+      "concept": "Два медно-малахитовых голема с зелёными ядрами",
+      "resource": "src/main/resources/assets/slavicmyths/textures/gui/weapon_skills/badlands_copper_crown_3.png",
+      "blob_sha": "12adaee7c51996c7d7b5db273b8b5b3267494010"
+    }
+  ],
+  "base_shared_paths": [
+    {
+      "weapon": "badlands_sword",
+      "icon_id": "badlands_sword_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_sword_wave"
+    },
+    {
+      "weapon": "badlands_axe",
+      "icon_id": "badlands_axe_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_axe_crush"
+    },
+    {
+      "weapon": "badlands_spear",
+      "icon_id": "badlands_spear_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "storm_harpoon_throw"
+    },
+    {
+      "weapon": "badlands_berdysh",
+      "icon_id": "badlands_berdysh_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_halberd_sweep"
+    },
+    {
+      "weapon": "badlands_mace",
+      "icon_id": "badlands_mace_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_mace_slam"
+    },
+    {
+      "weapon": "badlands_scythe",
+      "icon_id": "badlands_scythe_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_scythe_harvest"
+    },
+    {
+      "weapon": "badlands_bow",
+      "icon_id": "badlands_bow_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_bow_draw"
+    },
+    {
+      "weapon": "badlands_crossbow",
+      "icon_id": "badlands_crossbow_0",
+      "status": "SHARED_ROUTE_IMPLEMENTED",
+      "group": "01_badlands",
+      "note": "Base recolor: reuse appropriate shared action art; no custom art required.",
+      "shared_icon": "winter_crossbow_load"
+    }
+  ],
+  "borrowed_routes": [
+    {
+      "weapon": "polkan_spear",
+      "existing_routes": "winter_captain_throw, winter_halberd_sweep, winter_bow_volley",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_spear",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "winter_captain_throw",
+          "icon_id": "polkan_spear_return",
+          "blob_sha": "d4316600a971d2646e5ad1113c94ab6e63140a37"
+        },
+        {
+          "weapon": "polkan_spear",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_halberd_sweep",
+          "icon_id": "polkan_spear_sweep",
+          "blob_sha": "0ef39f3763ffbafc10f7cb8c21526d95a12cdf60"
+        },
+        {
+          "weapon": "polkan_spear",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "winter_bow_volley",
+          "icon_id": "polkan_spear_triple_throw",
+          "blob_sha": "56e8a3f8f84449cc51c345939d4f04653efa62f5"
+        }
+      ]
+    },
+    {
+      "weapon": "polkan_bow",
+      "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_bow",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "mirage_trishot",
+          "icon_id": "polkan_bow_triple_volley",
+          "blob_sha": "7b5b6bf6bbcdc81c4fca34654b54c965e2b6e30b"
+        },
+        {
+          "weapon": "polkan_bow",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "mirage_pierce",
+          "icon_id": "polkan_bow_runic_arrow",
+          "blob_sha": "8a62c8cfbe8ac8249f0163e497bb701e16f8ba8b"
+        }
+      ],
+      "shared_retained": "winter_bow_draw — same normal bow draw"
+    },
+    {
+      "weapon": "div_claws",
+      "existing_routes": "winter_claw_dash, winter_claw_flurry, winds_crush",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_claws",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "winter_claw_dash",
+          "icon_id": "div_claws_dash",
+          "blob_sha": "c06b8544f0709e40cfe1bb8587ceccbbd90f0825"
+        },
+        {
+          "weapon": "div_claws",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_claw_flurry",
+          "icon_id": "div_claws_flurry",
+          "blob_sha": "1398f4fe5b90d0a5dae04b8f64d6514ee891eeac"
+        },
+        {
+          "weapon": "div_claws",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "winds_crush",
+          "icon_id": "div_claws_dive",
+          "blob_sha": "502fa319e53ab110fc876957ffba3aaf28bd9b38"
+        }
+      ]
+    },
+    {
+      "weapon": "div_staff",
+      "existing_routes": "hala_beam, winter_bow_volley, hala_burst (метка/веер/четыре метки, не солнечные атаки)",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_staff",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "hala_beam",
+          "icon_id": "div_staff_cursed_mark",
+          "blob_sha": "c67d32ba1c20204780d1568e9a7a1f963faafded"
+        },
+        {
+          "weapon": "div_staff",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_bow_volley",
+          "icon_id": "div_staff_curse_fan",
+          "blob_sha": "888d9b94539eeb1c5adc769fc45914413280e430"
+        },
+        {
+          "weapon": "div_staff",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "hala_burst",
+          "icon_id": "div_staff_mark_burst",
+          "blob_sha": "8c69c3933efdb88d367688e056f484fec6063da5"
+        }
+      ]
+    },
+    {
+      "weapon": "div_bow",
+      "existing_routes": "winter_bow_draw, mirage_trishot, mirage_pierce",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "div_bow",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "mirage_trishot",
+          "icon_id": "div_bow_feather_fan",
+          "blob_sha": "61fce5e3c440125109e8d01830ea09345ae41bd4"
+        },
+        {
+          "weapon": "div_bow",
+          "action": "SHIFT_RIGHT_CLICK",
+          "previous_icon": "mirage_pierce",
+          "icon_id": "div_bow_piercing_feather",
+          "blob_sha": "7b1ee6b2fcdfd2f8142377dff04a4a5b3beb4b07"
+        }
+      ],
+      "shared_retained": "winter_bow_draw — same normal bow draw"
+    },
+    {
+      "weapon": "polkan_axe",
+      "existing_routes": "glass_dash, winter_halberd_sweep; собственная polkan_axe_command имеется",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "02_steppe",
+      "implemented_routes": [
+        {
+          "weapon": "polkan_axe",
+          "action": "RIGHT_CLICK",
+          "previous_icon": "glass_dash",
+          "icon_id": "polkan_axe_prince_dash",
+          "blob_sha": "001af218928cf571270ce6531a5c6c3e60058324"
+        },
+        {
+          "weapon": "polkan_axe",
+          "action": "SHIFT_LEFT_CLICK",
+          "previous_icon": "winter_halberd_sweep",
+          "icon_id": "polkan_axe_sweep",
+          "blob_sha": "337ae8d19144e32b0e0b10e0e60a57b64ed04e1d"
+        }
+      ]
+    },
+    {
+      "weapon": "jackal_daggers",
+      "existing_routes": "winter_claw_dash, winter_claw_flurry (critical_strike может быть общей пассивной иконкой)",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "hyena_knuckles",
+      "existing_routes": "winds_punch, winds_barrage",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_blade",
+      "existing_routes": "winter_blades_throw, winter_halberd_sweep, winter_claw_flurry; сохранить уже проработанные serpent_blade_wave и split_blade_mode",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_whip",
+      "existing_routes": "whip_pull, whip_sweep, skarapeya_gusli_poison_mode",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "skarapeya_needle",
+      "existing_routes": "mirage_trishot, skarapeya_gusli_poison_mode; сохранить skarapeya_needle_shot",
+      "status": "OWN_ART_REQUIRED",
+      "group": "02_steppe"
+    },
+    {
+      "weapon": "academy_arsenal_ring",
+      "existing_routes": "использует academy/armor_switch для смены формы; выделить кольцу собственный рисунок, не менять броню",
+      "status": "OWN_ART_REQUIRED",
+      "group": "04_academy"
+    },
+    {
+      "weapon": "three_breath_crossbow",
+      "existing_routes": "один и тот же three_breath_crossbow_mode_switch для S+R и S+L; одинаковая функция может законно делить рисунок, если направления различны — отдельные стрелки/состояния после проверки механики",
+      "status": "CHECK_SHARED_SEMANTICS",
+      "group": "08_mythic"
+    },
+    {
+      "weapon": "veles_staff, steppe_veles_staff",
+      "existing_routes": "общий veles_staff_forest_guardian; если действие одно и то же, не дублировать без причины",
+      "status": "CHECK_SHARED_SEMANTICS",
+      "group": "02_steppe"
+    }
+  ]
+}

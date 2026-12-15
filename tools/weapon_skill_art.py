@@ -14,3 +14,50 @@ NAMES = (
     "karachun_scythe_swing",
     "sling_basic_shot",
 )
+
+# Owner-approved Badlands skill sprites; preserve the checked-in source art.
+NAMES += (
+    "badlands_wind_horn_0",
+    "badlands_wind_horn_1",
+    "badlands_gold_tongs_0",
+    "badlands_gold_tongs_1",
+    "badlands_clay_heart_0",
+    "badlands_clay_heart_1",
+    "badlands_clay_heart_2",
+    "badlands_clay_heart_3",
+    "badlands_great_bow_0",
+    "badlands_great_bow_1",
+    "badlands_great_bow_2",
+    "badlands_great_bow_3",
+    "badlands_aspid_furnace_0",
+    "badlands_aspid_furnace_1",
+    "badlands_aspid_furnace_2",
+    "badlands_aspid_furnace_3",
+    "badlands_malachite_gauntlets_0",
+    "badlands_malachite_gauntlets_1",
+    "badlands_malachite_gauntlets_2",
+    "badlands_malachite_gauntlets_3",
+    "badlands_copper_crown_0",
+    "badlands_copper_crown_1",
+    "badlands_copper_crown_2",
+    "badlands_copper_crown_3",
+)
+
+# Owner-approved Polkan and Div skill sprites.
+NAMES += (
+    "polkan_spear_return",
+    "polkan_spear_sweep",
+    "polkan_spear_triple_throw",
+    "polkan_bow_triple_volley",
+    "polkan_bow_runic_arrow",
+    "polkan_axe_prince_dash",
+    "polkan_axe_sweep",
+    "div_claws_dash",
+    "div_claws_flurry",
+    "div_claws_dive",
+    "div_staff_cursed_mark",
+    "div_staff_curse_fan",
+    "div_staff_mark_burst",
+    "div_bow_feather_fan",
+    "div_bow_piercing_feather",
+)
