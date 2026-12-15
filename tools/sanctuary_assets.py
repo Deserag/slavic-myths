@@ -242,7 +242,10 @@ def icons():
    d.ellipse((4,4,28,29),outline=silver,width=1);d.polygon([(16,2),(24,16),(21,25),(16,29),(10,25),(8,17)],fill=blue,outline='#B9EFFB');d.line([(16,6),(12,18),(13,23)],fill='#F0FCFF',width=2)
   else:
    d.ellipse((3,8,28,27),fill='#AFBBB6',outline='#63716D',width=2);d.line([(16,11),(22,18),(16,24),(10,18),(16,11)],fill='#58ADBC',width=2);d.line((16,9,16,24),fill='#B9EFFB')
-  (A/'textures/item').mkdir(parents=True,exist_ok=True);im.save(A/f'textures/item/{name}.png');write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
+  (A/'textures/item').mkdir(parents=True,exist_ok=True)
+  if name=='ancient_rune_fragment':(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g14'/f'{name}.png').read_bytes())
+  else:im.save(A/f'textures/item/{name}.png')
+  write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
  for name,color in [('sanctuary_flame_guard','#F79C42'),('spring_tear_healing','#65D1E8')]:
   im=Image.new('RGBA',(32,32));d=ImageDraw.Draw(im);d.polygon([(16,3),(25,10),(25,22),(16,29),(7,22),(7,10)],fill=color,outline='#D6E5E7');d.line((16,9,16,23),fill='#FFFFFF',width=2);(A/'textures/mob_effect').mkdir(parents=True,exist_ok=True);im.save(A/f'textures/mob_effect/{name}.png')
 def block_assets():

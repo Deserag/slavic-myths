@@ -40,6 +40,7 @@ def main():
  for id,(ru,en,im) in ids.items():
   p=RES/f'assets/slavicmyths/textures/item/{id}.png';master=ROOT/f'tools/rune-art-g04/{id}.png'
   if id.removeprefix('rune_') in RUNES:p.write_bytes(master.read_bytes())
+  elif id.endswith('_fragment'):p.write_bytes((ROOT/'tools/rune-art-g14'/f'{id}.png').read_bytes())
   else:im.save(p)
   write(RES/f'assets/slavicmyths/models/item/{id}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+id}})
  for index,lang in enumerate(['ru_ru','en_us']):

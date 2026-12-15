@@ -87,6 +87,7 @@ def icon(name):
  else:raise ValueError(name)
  dest=A/'textures/item';dest.mkdir(exist_ok=True)
  if name in ('rune_magma_1','rune_magma_2'):(dest/f'{name}.png').write_bytes((R/'tools/rune-art-g09'/f'{name}.png').read_bytes())
+ elif name=='magma_rune_fragment':(dest/f'{name}.png').write_bytes((R/'tools/rune-art-g14'/f'{name}.png').read_bytes())
  else:im.save(dest/f'{name}.png')
  write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}})
 def recipe(name,ingredients,out):write(D/f'recipe/{name}.json',dict(type='minecraft:crafting_shapeless',category='misc',ingredients=[{'item':f'slavicmyths:{i}'} for i in ingredients],result={'id':f'slavicmyths:{out}','count':1}))

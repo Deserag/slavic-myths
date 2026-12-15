@@ -1,0 +1,62 @@
+[
+  {
+    "group": "G14",
+    "id": "rune_flight_fragment",
+    "size": 32,
+    "blob_sha": "6e110027b68933fd9ffa7c8c1286b413ca9e1a27",
+    "before_blob_sha": "52f2bc260f3d7e2f52810d86d4e8cf5cebae7a30",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/rune_flight_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_flight_fragment.png"
+  },
+  {
+    "group": "G14",
+    "id": "rune_rare_protection_fragment",
+    "size": 32,
+    "blob_sha": "5fed7110792c7158660fc2d03488bed1664efe5f",
+    "before_blob_sha": "a8bcf4b20a42420805b57e946b6cc5adfed9dbe2",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/rune_rare_protection_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_rare_protection_fragment.png"
+  },
+  {
+    "group": "G14",
+    "id": "rune_death_fragment",
+    "size": 32,
+    "blob_sha": "7ef171f8a328951b2388336b7ac332c01bada0f6",
+    "before_blob_sha": "7246d9cd2fa40359037a67777541a11a351a6469",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/rune_death_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_death_fragment.png"
+  },
+  {
+    "group": "G14",
+    "id": "rune_berserker_fragment",
+    "size": 32,
+    "blob_sha": "0d331a077eb70d1693640a2a5fd5765c8ead162f",
+    "before_blob_sha": "65d2941a5b5135ae59e49bfbe056c08b2fe8c34e",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/rune_berserker_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_berserker_fragment.png"
+  },
+  {
+    "group": "G14",
+    "id": "magma_rune_fragment",
+    "size": 32,
+    "blob_sha": "d8859bab6d1257f7d4198f05bcf1825c04ef023d",
+    "before_blob_sha": "cecf629c5fcdc7ff9021adbfec7be8aa92219ee3",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/magma_rune_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/magma_rune_fragment.png"
+  },
+  {
+    "group": "G14",
+    "id": "ancient_rune_fragment",
+    "size": 32,
+    "blob_sha": "44e90e6f20df1f8237c3eac56715f76ce235058a",
+    "before_blob_sha": "4fcb436d86a99fac08b1589b342d2c036d6c8cf6",
+    "reference_sha256": "9a9fb59a01d0c65441e9cc02e1e588ba024f849304b4a710f051c3b45f145ec1",
+    "source": "tools/rune-art-g14/ancient_rune_fragment.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/ancient_rune_fragment.png"
+  }
+]

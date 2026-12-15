@@ -1,0 +1,32 @@
+[
+  {
+    "group": "G12",
+    "id": "rune_eternal_flame",
+    "size": 32,
+    "blob_sha": "438427bba8427f4a7392abb3d57276d66874b8f9",
+    "before_blob_sha": "c9ac3bf9e5fa7b267ecc792388879d15e28079f3",
+    "reference_sha256": "2ecf525635f85d66dd7a8bcacc16c69a2d500d85332f948c6a05498b2ce4ce40",
+    "source": "tools/rune-art-g12/rune_eternal_flame.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_eternal_flame.png"
+  },
+  {
+    "group": "G12",
+    "id": "rune_elemental_union",
+    "size": 32,
+    "blob_sha": "230a658ba4efe6e9b5c05cb737192f61122b55f2",
+    "before_blob_sha": "dbc262193973b9fe5ee0b5d43b9b543c832529df",
+    "reference_sha256": "2ecf525635f85d66dd7a8bcacc16c69a2d500d85332f948c6a05498b2ce4ce40",
+    "source": "tools/rune-art-g12/rune_elemental_union.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_elemental_union.png"
+  },
+  {
+    "group": "G12",
+    "id": "rune_unyielding",
+    "size": 32,
+    "blob_sha": "721745091a5e713dd6fad67650a5f028669b49fd",
+    "before_blob_sha": "1d8dfb62b91a7f6dd1f8b34ced923e7748619b06",
+    "reference_sha256": "2ecf525635f85d66dd7a8bcacc16c69a2d500d85332f948c6a05498b2ce4ce40",
+    "source": "tools/rune-art-g12/rune_unyielding.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_unyielding.png"
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "group": "G13A",
+    "id": "rune_trial_health",
+    "size": 32,
+    "blob_sha": "722b627da33dd4e0dbe17e997bf40866e74e00f1",
+    "before_blob_sha": "b9cd8517e18c765dd83ba1a9aae1c321733093f0",
+    "reference_sha256": "65183c6bd52011d84a049b3ac0bf4a95ba141cf1985a3e135a8637e68322068f",
+    "source": "tools/rune-art-g13/rune_trial_health.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_health.png"
+  },
+  {
+    "group": "G13A",
+    "id": "rune_trial_guard",
+    "size": 32,
+    "blob_sha": "0f6aec122182200e1464c0220cff613cacc75471",
+    "before_blob_sha": "565069f0993897beefd82596bbc288481f8955d7",
+    "reference_sha256": "65183c6bd52011d84a049b3ac0bf4a95ba141cf1985a3e135a8637e68322068f",
+    "source": "tools/rune-art-g13/rune_trial_guard.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_guard.png"
+  },
+  {
+    "group": "G13A",
+    "id": "rune_trial_might",
+    "size": 32,
+    "blob_sha": "35ea0784b770aebba0ee67414da73846bc83f3c4",
+    "before_blob_sha": "af6c7ff3ed9f014f282efade8ac773a5246f61e3",
+    "reference_sha256": "65183c6bd52011d84a049b3ac0bf4a95ba141cf1985a3e135a8637e68322068f",
+    "source": "tools/rune-art-g13/rune_trial_might.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_might.png"
+  },
+  {
+    "group": "G13A",
+    "id": "rune_trial_recovery",
+    "size": 32,
+    "blob_sha": "d61a81ba05510942a705815f43677cae3ef77025",
+    "before_blob_sha": "1508676eb4017b9a811c2af89025270c857421ae",
+    "reference_sha256": "65183c6bd52011d84a049b3ac0bf4a95ba141cf1985a3e135a8637e68322068f",
+    "source": "tools/rune-art-g13/rune_trial_recovery.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_recovery.png"
+  },
+  {
+    "group": "G13A",
+    "id": "rune_trial_tempering",
+    "size": 32,
+    "blob_sha": "1c1bf94671efa96adb4abc6868c7c97f6b25143e",
+    "before_blob_sha": "4fa9b7957dc258710d556e13317da57a8100932c",
+    "reference_sha256": "65183c6bd52011d84a049b3ac0bf4a95ba141cf1985a3e135a8637e68322068f",
+    "source": "tools/rune-art-g13/rune_trial_tempering.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_tempering.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_vitality",
+    "size": 32,
+    "blob_sha": "654399e9cc07d0d09528449e066163d994abe324",
+    "before_blob_sha": "98c1e6aa7abcf88f4ac614021d4e084fa74bbeca",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_vitality.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_vitality.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_blood",
+    "size": 32,
+    "blob_sha": "25a3bd8f8cdf4ce1ed2ed2ee4d408c9418d3e09e",
+    "before_blob_sha": "da3c4fadb7cece19220593579efc24679b5d6c20",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_blood.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_blood.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_fire",
+    "size": 32,
+    "blob_sha": "2f8f97ed24bcb8bf5f466945ee8ec4ba6c91e377",
+    "before_blob_sha": "3c5e6d7d7afd36ce8f8a892dd2573da0d40ba013",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_fire.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_fire.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_ice",
+    "size": 32,
+    "blob_sha": "410c79bee540c7861b62abd04d234788c383dac8",
+    "before_blob_sha": "3c8f8724a0dbf4bbfd2900f0049bb6f5afa8b68f",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_ice.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_ice.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_toxin",
+    "size": 32,
+    "blob_sha": "5c0ba4b62cca10bb79132bc6aa4832454d25a083",
+    "before_blob_sha": "7458fc7536e9f1021409babeef1948491013a8da",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_toxin.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_toxin.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_mor",
+    "size": 32,
+    "blob_sha": "0992a2ece539710c8f3a1776ae34252c87d4e081",
+    "before_blob_sha": "e1a554bc1e98790fa65cbf43869d99040cd8ba49",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_mor.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_mor.png"
+  },
+  {
+    "group": "G13B",
+    "id": "rune_trial_focus",
+    "size": 32,
+    "blob_sha": "d6b5c7a0a888ab477b46ea88bd8802917484888d",
+    "before_blob_sha": "d8166473fd34e3bf6a9aed33f7d7b497d3cb54ab",
+    "reference_sha256": "f4c88c9e42b7b907061b732deb66369741dfffd4af1d17278bf8dfc4549c42ca",
+    "source": "tools/rune-art-g13/rune_trial_focus.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_focus.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_laceration",
+    "size": 32,
+    "blob_sha": "75cb23637e393a88864de04e7400fcc3e7520d62",
+    "before_blob_sha": "e1f81da8393a11ceca4db95900013464527762a5",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_laceration.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_laceration.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_frostbite",
+    "size": 32,
+    "blob_sha": "d5ada034546931da0c86a78712aaac2829fa6b64",
+    "before_blob_sha": "77efef2b795fd6034bb7f20fba6dad8d9764d54d",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_frostbite.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_frostbite.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_poison",
+    "size": 32,
+    "blob_sha": "82606a8f41a5ce2135364e4d7b2e19119ac45089",
+    "before_blob_sha": "a16b8c6c03f47be5ce37609745bf215d583568d9",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_poison.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_poison.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_stagger",
+    "size": 32,
+    "blob_sha": "c5135c70253f0a8081b7166940fbca1fbb1ecbea",
+    "before_blob_sha": "7eaf576308c6d6818925976f80853a22ac3a3151",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_stagger.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_stagger.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_thunder",
+    "size": 32,
+    "blob_sha": "756b1ef36367cd6884f1ac3280ee445cc83a0e14",
+    "before_blob_sha": "8063158d43c90370a772a5d65a61c23e33d613c4",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_thunder.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_thunder.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_ignition",
+    "size": 32,
+    "blob_sha": "bc3750b9c1962b91e03d723720a11f8f2f4cddbe",
+    "before_blob_sha": "49f6aef1630a909127a4786a946dfc96926eff9f",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_ignition.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_ignition.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_mastery",
+    "size": 32,
+    "blob_sha": "e3e32c561bbe8790bcdbb09cc90423e63ac64a24",
+    "before_blob_sha": "f0e5bf4de69d166df0ef98bbade9de45bcc99c08",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_mastery.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_mastery.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_fortress",
+    "size": 32,
+    "blob_sha": "b3c3289ca13ebddb7d0013278373bcc3aef15426",
+    "before_blob_sha": "3c1bbfd2d5f12fd9e3e9e6ea23cb72b479f405cd",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_fortress.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_fortress.png"
+  },
+  {
+    "group": "G13C",
+    "id": "rune_trial_steel",
+    "size": 32,
+    "blob_sha": "4ea14e3386e47f0e243c91bd3c07d03671ed1a10",
+    "before_blob_sha": "5f1f25e54f890d9c61add64f4f568bd21599cf2c",
+    "reference_sha256": "0f9d15ee96b5545c29e1ab2b051748002baa9b36f23c7ca80700b8853f305c92",
+    "source": "tools/rune-art-g13/rune_trial_steel.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_steel.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_echo",
+    "size": 32,
+    "blob_sha": "7b964e3a0d534591492328c08d277bc86668c126",
+    "before_blob_sha": "70f9a7fd442a5a69dcc4f440782d6fe0b315c500",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_echo.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_echo.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_titan",
+    "size": 32,
+    "blob_sha": "e58b240165b058e37ecc89cf05c30f381359675e",
+    "before_blob_sha": "169928370e9ac51685412ee51d56113c7ef77bcb",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_titan.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_titan.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_bastion",
+    "size": 32,
+    "blob_sha": "490f18c8e3fd5829e1f791f2f3219be611484f7e",
+    "before_blob_sha": "74b6a025ce5d805c29ff45e3c06b2cae68048941",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_bastion.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_bastion.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_elements",
+    "size": 32,
+    "blob_sha": "7e40342902c39e9786a0de9cb86d1fd5e622f5bd",
+    "before_blob_sha": "677b807e5971977ccdd90c31d14c2761e3b0866a",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_elements.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_elements.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_time",
+    "size": 32,
+    "blob_sha": "61121d68388f7f75711425a13dbf52d2e10639fe",
+    "before_blob_sha": "b320ce04966a33f785baef8327c51a3a069b4c7c",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_time.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_time.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_doom",
+    "size": 32,
+    "blob_sha": "a4eed432477997e7a9f9183c99c3998c95b984bc",
+    "before_blob_sha": "4b9eb8eae3390a14f694dac5f42cc0b8363bbe41",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_doom.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_doom.png"
+  },
+  {
+    "group": "G13D",
+    "id": "rune_trial_immortal",
+    "size": 32,
+    "blob_sha": "8205331c558c2028339dfa24ae7f01493889bce8",
+    "before_blob_sha": "74a60159caa429f53fac4132e0ca0d959bb90ee0",
+    "reference_sha256": "0c9cbb47b6681057449b481eafde7292a6b0dab6c01e5103563d804cb66ce90c",
+    "source": "tools/rune-art-g13/rune_trial_immortal.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trial_immortal.png"
+  }
+]

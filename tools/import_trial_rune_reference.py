@@ -38,7 +38,7 @@ def extract(sheet, box):
  result=Image.new('RGBA',(32,32));result.alpha_composite(rgba,((32-rgba.width)//2,(32-rgba.height)//2))
  return result
 
-def main():
+def historical_preview():
  MEDIA.mkdir(parents=True,exist_ok=True)
  if len(sys.argv)>1:
   candidate=Path(sys.argv[1])
@@ -48,10 +48,19 @@ def main():
  preview=Image.new('RGB',(9*152,4*178),'#25252a');draw=ImageDraw.Draw(preview)
  for row,entries in enumerate(ROWS):
   for col,(suffix,label,box) in enumerate(entries):
-   name='rune_trial_'+suffix;icon=extract(sheet,box);path=OUT/(name+'.png');icon.save(path)
+   name='rune_trial_'+suffix;icon=extract(sheet,box);path=MEDIA/'historical-extraction'/(name+'.png');path.parent.mkdir(parents=True,exist_ok=True);icon.save(path)
    manifest['runes'].append({'id':name,'reference_label':'Руна '+label,'crop':box,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
    x=col*152;y=row*178;preview.paste(icon.resize((128,128),Image.Resampling.NEAREST),(x+12,y+4),icon.resize((128,128),Image.Resampling.NEAREST));draw.text((x+4,y+139),suffix,fill='white')
  (MEDIA/'mapping.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');preview.save(MEDIA/'import-preview.png')
  assert len(manifest['runes'])==28
  print('Imported all 28 approved rune sprites as transparent 32x32 PNG.')
+def main():
+ if len(sys.argv)>1:
+  raise SystemExit('G13 uses approved master PNGs; historical references cannot overwrite production.')
+ masters=ROOT/'tools/rune-art-g13'
+ for entries in ROWS:
+  for suffix,_,_ in entries:
+   name='rune_trial_'+suffix+'.png'
+   shutil.copyfile(masters/name,OUT/name)
+ print('Restored 28 approved G13 master textures.')
 if __name__=='__main__':main()
