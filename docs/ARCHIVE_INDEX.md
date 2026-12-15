@@ -271,3 +271,13 @@
 - [docs/archive/root/SistersModel.backup.txt](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/SistersModel.backup.txt)
 - [docs/archive/root/gpt_task.txt](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/gpt_task.txt)
 - [docs/archive/root/STATUS_HANDOFF.md](https://github.com/Deserag/slavic-myths/blob/98756fd0014cba464a33e466e223a93fdb88d926/docs/archive/root/STATUS_HANDOFF.md)
+
+
+## Девятый проход — устаревшие отчёты обслуживания и 1.1.8 (15.12.2026)
+
+Удалены 4 исторических отчёта (10638 байт). Отчёт обслуживания от 24.10 содержит неактуальную команду оставить версию 1.9.7.66 и локальные пути прежнего компьютера; не является действующим регламентом. Три отчёта 1.1.8 фиксируют прошлые статические проверки мебели, локализации и получения предметов; не доказывают состояние текущего HEAD. Сохранены исходники, проверочные инструменты (включая verify_integration_118.py, если присутствует), требования и полные исторические отчёты. Поиск по именам не выявил внешних потребителей; это не равнозначно полному локальному grep.
+
+- [docs/MAINTENANCE.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/MAINTENANCE.md)
+- [docs/FUNCTIONAL_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/FUNCTIONAL_AUDIT_1.1.8.md)
+- [docs/LOCALIZATION_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/LOCALIZATION_AUDIT_1.1.8.md)
+- [docs/OBTAINABILITY_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/OBTAINABILITY_AUDIT_1.1.8.md)
