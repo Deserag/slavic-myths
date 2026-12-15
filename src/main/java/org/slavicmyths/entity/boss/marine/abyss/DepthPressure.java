@@ -24,6 +24,7 @@ final class DepthPressure {
         if(!(p instanceof ServerPlayer player)||!boss.eligible(p))return;
         var s=attach(player);
         if(org.slavicmyths.content.accessories.marine.SeaLordCrownEffects.wears(player)){s.pressure=0;update(s);return;}
+        if(amount>0&&org.slavicmyths.marine.rewards.MarineBossRewards.wears(player,"depth_pressure_ward"))amount=Math.max(1,Math.round(amount*.60F));
         s.pressure=Math.min(100,s.pressure+amount);s.lastHit=boss.level().getGameTime();
         update(s);
     }

@@ -11,7 +11,7 @@ public final class HelmsmenEncounter {
     private static final Map<FirstShipEntity,State> ACTIVE=new WeakHashMap<>();
     private static final class State {
         final UUID captain,navigator;
-        boolean captainDead,navigatorDead,engaged;
+        boolean captainDead,navigatorDead,engaged,pairRewardClaimed;
         int lootTicks, lastCombatTick, summons;
         State(Helmsman a,Helmsman b){captain=a.getUUID();navigator=b.getUUID();}
     }
@@ -31,6 +31,7 @@ public final class HelmsmenEncounter {
         for(var mob:w.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,ship.getBoundingBox().inflate(ship.modularConfiguration().physicalRadius()+3D,24,ship.modularConfiguration().physicalRadius()+3D),m->m instanceof org.slavicmyths.marine.cursedship.crew.CrewMember c&&c.crew().belongs(ship)))mob.discard();
     }
     public static boolean victorious(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.captainDead&&state.navigatorDead;}
+    public static boolean claimPairReward(FirstShipEntity s){var state=ACTIVE.get(s);if(state==null||!victorious(s)||state.pairRewardClaimed)return false;state.pairRewardClaimed=true;return true;}
     public static boolean engaged(FirstShipEntity s){var state=ACTIVE.get(s);return state!=null&&state.engaged&&!victorious(s);}
     public static void engage(FirstShipEntity s){var state=ACTIVE.get(s);if(state!=null){state.engaged=true;state.lastCombatTick=s.tickCount;}}
     public static void defeated(Helmsman mob){

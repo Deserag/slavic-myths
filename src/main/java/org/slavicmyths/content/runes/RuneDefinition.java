@@ -37,5 +37,5 @@ public record RuneDefinition(String id,Map<String,Double> parameters,Set<String>
  static {RuneDefinitionBootstrap.populate11(ALL);}
  static {RuneDefinitionBootstrap.populate12(ALL);}
  static {RuneDefinitionBootstrap.populate13(ALL);}
- static {RuneDefinitionBootstrap.populate14(ALL);}
+ static {RuneDefinitionBootstrap.populate14(ALL);for(String id:org.slavicmyths.marine.rewards.MarineRewardRunes.IDS)ALL.put(id,new RuneDefinition(id,Map.of(),Set.of()));}
 }
