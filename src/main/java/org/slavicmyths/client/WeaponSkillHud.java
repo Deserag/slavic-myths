@@ -275,7 +275,18 @@ public final class WeaponSkillHud {
         Map.entry("end_dream_grimoire_skill_0", skillTexture("end_dream_grimoire_skill_0")),
         Map.entry("end_dream_grimoire_skill_1", skillTexture("end_dream_grimoire_skill_1")),
         Map.entry("end_dream_grimoire_skill_2", skillTexture("end_dream_grimoire_skill_2")),
-        Map.entry("end_dream_grimoire_skill_3", skillTexture("end_dream_grimoire_skill_3"))
+        Map.entry("end_dream_grimoire_skill_3", skillTexture("end_dream_grimoire_skill_3")),
+        Map.entry("end_primordial_bone_skill_1", skillTexture("end_primordial_bone_skill_1")),
+        Map.entry("end_primordial_bone_skill_2", skillTexture("end_primordial_bone_skill_2")),
+        Map.entry("end_primordial_bone_skill_3", skillTexture("end_primordial_bone_skill_3")),
+        Map.entry("end_whale_resonator_skill_0", skillTexture("end_whale_resonator_skill_0")),
+        Map.entry("end_whale_resonator_skill_1", skillTexture("end_whale_resonator_skill_1")),
+        Map.entry("end_whale_resonator_skill_2", skillTexture("end_whale_resonator_skill_2")),
+        Map.entry("end_whale_resonator_skill_3", skillTexture("end_whale_resonator_skill_3")),
+        Map.entry("end_world_eye_skill_0", skillTexture("end_world_eye_skill_0")),
+        Map.entry("end_world_eye_skill_1", skillTexture("end_world_eye_skill_1")),
+        Map.entry("end_world_eye_skill_2", skillTexture("end_world_eye_skill_2")),
+        Map.entry("end_world_eye_skill_3", skillTexture("end_world_eye_skill_3"))
     );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);

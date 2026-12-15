@@ -105,3 +105,18 @@ NAMES += (
     "end_dream_grimoire_skill_2",
     "end_dream_grimoire_skill_3",
 )
+
+# Owner-approved End skill sprites, batch 2.
+NAMES += (
+    "end_primordial_bone_skill_1",
+    "end_primordial_bone_skill_2",
+    "end_primordial_bone_skill_3",
+    "end_whale_resonator_skill_0",
+    "end_whale_resonator_skill_1",
+    "end_whale_resonator_skill_2",
+    "end_whale_resonator_skill_3",
+    "end_world_eye_skill_0",
+    "end_world_eye_skill_1",
+    "end_world_eye_skill_2",
+    "end_world_eye_skill_3",
+)
