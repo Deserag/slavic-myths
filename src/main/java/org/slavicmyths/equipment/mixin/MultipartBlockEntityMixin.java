@@ -3,7 +3,6 @@ package org.slavicmyths.equipment.mixin;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
-import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,7 +18,7 @@ public abstract class MultipartBlockEntityMixin {
   boolean helper=block instanceof org.slavicmyths.storage.StorageBlock storage&&storage.part(state)!=0
    ||block instanceof org.slavicmyths.kurgan.BurialCoffinBlock&&state.getValue(org.slavicmyths.kurgan.BurialCoffinBlock.PART)==BedPart.HEAD
    ||block instanceof org.slavicmyths.block.KitchenTableBlock&&state.getValue(org.slavicmyths.block.KitchenTableBlock.PART)==org.slavicmyths.block.KitchenTableBlock.Part.RIGHT
-   ||block instanceof org.slavicmyths.trophy.TrophyHeadBlock&&state.getValue(org.slavicmyths.trophy.TrophyHeadBlock.HALF)==DoubleBlockHalf.UPPER;
+   ||block instanceof org.slavicmyths.trophy.TrophyHeadBlock trophy&&!trophy.ownsBlockEntity(state);
   if(helper)result.setReturnValue(false);
  }
 }

@@ -56,19 +56,55 @@ public final class Issue217GameTests {
   t.assertTrue(target.getHealth()<100&&!target.isOnFire(),"Modern thrown rune acquired legacy-only fire proc");shot.discard();target.discard();System.out.println("ISSUE217_MODERN_HEAT_RUNTIME_PASS hit without unintended legacy fire");t.succeed();
  }
  @GameTest(template="empty") public static void trophyNativePlacementAndUpperRemoval(GameTestHelper t){
-  var p=player(t,"Heads217");var w=t.getLevel();var floor=t.absolutePos(new BlockPos(3,1,3));w.setBlock(floor,Blocks.STONE.defaultBlockState(),3);
+  var p=player(t,"Heads217");var w=t.getLevel();
+  // Use an isolated elevated fixture rather than the tiny empty template's walls.
+  var floor=t.absolutePos(new BlockPos(3,1,3)).atY(180);var root=floor.above();
+  for(int x=-4;x<=5;x++)for(int z=-4;z<=5;z++){
+   var base=floor.offset(x,0,z);w.getChunk(base);w.setBlock(base,Blocks.STONE.defaultBlockState(),3);
+   for(int y=1;y<=6;y++)w.setBlock(base.above(y),Blocks.AIR.defaultBlockState(),3);
+  }
+  p.moveTo(root.getX()-1.5,root.getY(),root.getZ()+.5);p.setYRot(0);
+  var hit=new BlockHitResult(Vec3.atCenterOf(floor).add(0,.5,0),Direction.UP,floor,false);
   for(var kind:TrophyHeads.Kind.values()){
    var stack=new ItemStack(TrophyHeads.ITEMS.get(kind).get());p.setItemInHand(InteractionHand.MAIN_HAND,stack);
-   var result=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(floor).add(0,.5,0),Direction.UP,floor,false)));
+   // A blocked large footprint must reject the entire placement without consuming an item.
+   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
+    var obstruction=root.offset(4,5,4);w.setBlock(obstruction,Blocks.STONE.defaultBlockState(),3);
+    var rejected=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
+    t.assertTrue(!rejected.consumesAction()&&stack.getCount()==1&&w.getBlockState(root).isAir(),"Obstructed nine-head trophy was accepted");
+    w.setBlock(obstruction,Blocks.AIR.defaultBlockState(),3);
+   }
+   var result=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
    t.assertTrue(result.consumesAction(),"Head placement rejected "+kind);
-   t.assertTrue(w.getBlockEntity(floor.above())!=null,"Native head tile missing "+kind);
-   t.assertTrue(w.getBlockState(floor.above(kind.height)).is(TrophyHeads.BLOCKS.get(kind).get()),"Native upper/lower placement "+kind);
-   w.destroyBlock(floor.above(kind.height),true);
-   t.assertTrue(w.getBlockState(floor.above()).isAir()&&w.getBlockState(floor.above(2)).isAir(),"Orphan trophy half "+kind);
-   var drops=w.getEntitiesOfClass(ItemEntity.class,new AABB(floor).inflate(3),e->e.getItem().is(TrophyHeads.ITEMS.get(kind).get()));
+   var block=TrophyHeads.BLOCKS.get(kind).get();
+   t.assertTrue(w.getBlockState(root).is(block)&&w.getBlockEntity(root)!=null,"Native head tile missing "+kind);
+   var facing=w.getBlockState(root).getValue(org.slavicmyths.trophy.TrophyHeadBlock.FACING);
+   var occupied=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.Block>();
+   occupied.put(root,block);
+   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
+    for(int x=0;x<5;x++)for(int z=0;z<5;z++)for(int y=0;y<6;y++)
+     occupied.put(root.offset(x,y,z),y==0?block:TrophyHeads.NINE_RESERVE.get());
+   }else if(kind==TrophyHeads.Kind.WINTER_OWL){
+    for(int x=0;x<4;x++)for(int z=0;z<3;z++)for(int y=0;y<3;y++)
+     occupied.put(root.relative(facing.getClockWise(),x).relative(facing.getOpposite(),z).above(y),block);
+   }else if(kind==TrophyHeads.Kind.MOROVOY_RAVEN){
+    occupied.put(root.relative(facing),block);
+   }else if(kind.wide()){
+    for(int x=0;x<2;x++)for(int z=0;z<2;z++)
+     occupied.put(root.relative(facing.getClockWise(),x).relative(facing.getOpposite(),z),block);
+   }else for(int y=1;y<kind.height;y++)occupied.put(root.above(y),block);
+   for(var cell:occupied.entrySet()){
+    t.assertTrue(w.getBlockState(cell.getKey()).is(cell.getValue()),"Missing occupied cell "+kind+" "+cell.getKey());
+    t.assertTrue((w.getBlockEntity(cell.getKey())!=null)==cell.getKey().equals(root),"Duplicate/missing trophy tile "+kind+" "+cell.getKey());
+   }
+   var broken=occupied.keySet().stream().reduce((first,last)->last).orElseThrow();
+   w.destroyBlock(broken,true);
+   for(var cell:occupied.keySet())t.assertTrue(w.getBlockState(cell).isAir(),"Orphan trophy cell "+kind+" "+cell);
+   var drops=w.getEntitiesOfClass(ItemEntity.class,new AABB(root).inflate(8),e->e.getItem().is(TrophyHeads.ITEMS.get(kind).get()));
    t.assertTrue(drops.stream().mapToInt(e->e.getItem().getCount()).sum()==1,"Trophy duplicate/missing drop "+kind);drops.forEach(Entity::discard);
+   System.out.println("ISSUE217_HEAD "+kind+" cells="+occupied.size()+" one anchor, one drop");
   }
-  System.out.println("ISSUE217_HEADS_RUNTIME_PASS six native placements/tiles, upper removal and exactly one recovery each");t.succeed();
+  System.out.println("ISSUE217_HEADS_RUNTIME_PASS all "+TrophyHeads.Kind.values().length+" native placements, helper removal and exactly one recovery each");t.succeed();
  }
  @GameTest(template="empty") public static void stormAndLikhoActualUse(GameTestHelper t){
   var p=player(t,"Staves217");var w=t.getLevel();var target=EntityType.ZOMBIE.create(w);target.setNoAi(true);target.setNoGravity(true);target.moveTo(p.getX(),p.getY(),p.getZ()+3);target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);target.setHealth(100);w.addFreshEntity(target);

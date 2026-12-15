@@ -121,7 +121,9 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  }
  @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){if(owl()||nineMor())return Block.box(0,0,0,16,16,16);if(ravenLong())return ravenShape(s);if(kind.wide())return Block.box(0,0,0,16,12,16);if(singleZmeyHead())return ZMEY_SHAPE;var b=kind.bounds();int offset=s.getValue(HALF)==DoubleBlockHalf.UPPER?1:0;double bottom=Math.max(0,b[1]-offset),top=Math.min(1,b[4]-offset);if(top<=bottom)return Shapes.empty();if(s.getValue(FACING).getAxis()==Direction.Axis.X)return Shapes.box(b[2],bottom,b[0],b[5],top,b[3]);return Shapes.box(b[0],bottom,b[2],b[3],top,b[5]);}
  @Override public VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){if(ravenLong())return ravenShape(s);if(kind.wide())return Block.box(0,0,0,16,12,16);return singleZmeyHead()?ZMEY_SHAPE:super.getCollisionShape(s,w,p,c);}
- @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return (!owl()||owlIndex(s)==0)&&s.getValue(HALF)==DoubleBlockHalf.LOWER&&(!kind.wide()||s.getValue(QUARTER)==Quarter.NW)&&(!nineMor()||s.getValue(CELL)==Cell.A)?new Tile(p,s):null;}
+ /** The factory and BlockState.hasBlockEntity must agree for every possible state. */
+ public boolean ownsBlockEntity(BlockState s){return (!owl()||owlIndex(s)==0)&&s.getValue(HALF)==DoubleBlockHalf.LOWER&&(!kind.wide()||s.getValue(QUARTER)==Quarter.NW)&&(!nineMor()||s.getValue(CELL)==Cell.A);}
+ @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return ownsBlockEntity(s)?new Tile(p,s):null;}
  private BlockPos anchor(BlockPos p,BlockState s){return s.getValue(HALF)==DoubleBlockHalf.UPPER?p.below():p;}
  @Override public BlockState playerWillDestroy(Level w,BlockPos p,BlockState s,Player player){
   if(owl()){if(!w.isClientSide&&player.isCreative()&&owlIndex(s)!=0){BlockPos at=owlAnchor(p,s);BlockState core=w.getBlockState(at);if(core.is(this)&&owlIndex(core)==0&&core.getValue(FACING)==s.getValue(FACING))w.destroyBlock(at,false);}return super.playerWillDestroy(w,p,s,player);}
