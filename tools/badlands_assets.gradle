@@ -14,6 +14,7 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
     inputs.file('tools/badlands_assets.gradle')
     inputs.dir(new File(sourceAssets,'models/item'))
     inputs.dir(new File(sourceAssets,'textures/item'))
+    inputs.dir(new File(sourceAssets,'textures/gui/weapon_skills'))
     outputs.dir(generatedBadlands)
     doLast {
         def out = generatedBadlands.get().asFile
@@ -24,6 +25,8 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
             dst.setText(JsonOutput.prettyPrint(JsonOutput.toJson(value))+'\n','UTF-8')
         }
         def save = { String path, BufferedImage image ->
+            // Approved source skill artwork takes precedence over generated fallback icons.
+            if(path.startsWith('textures/gui/weapon_skills/') && new File(sourceAssets,path).isFile()) return
             File dst = new File(assets,path); dst.parentFile.mkdirs()
             if(!ImageIO.write(image,'png',dst)) throw new GradleException('PNG writer absent: '+path)
         }
