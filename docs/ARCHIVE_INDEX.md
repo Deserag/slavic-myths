@@ -281,3 +281,13 @@
 - [docs/FUNCTIONAL_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/FUNCTIONAL_AUDIT_1.1.8.md)
 - [docs/LOCALIZATION_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/LOCALIZATION_AUDIT_1.1.8.md)
 - [docs/OBTAINABILITY_AUDIT_1.1.8.md](https://github.com/Deserag/slavic-myths/blob/072ea074302de2a81367994041b9a1b4e9059bcc/docs/OBTAINABILITY_AUDIT_1.1.8.md)
+
+
+## Десятый проход — воспроизводимые исторические листы (15.12.2026)
+
+Удалены 4 старых листа (441239 байт): три выходных изображения генераторов 1.3.2.x и обзор кадров степного оружия 27.11.2026. Сохранены генераторы, реальные игровые ресурсы, тексты результатов и инструменты проверки. Генераторы 1.3.2.x записывают листы в docs/media; это выходные файлы, не входы. Каталог docs/media сохранён. Исторические ссылки перенаправлены на фиксированный Git-снимок; это не утверждение текущей визуальной приёмки.
+
+- [docs/media/class-icons-1323.png](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/media/class-icons-1323.png)
+- [docs/media/rare-weapons-1322.png](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/media/rare-weapons-1322.png)
+- [docs/media/weapons-1321.png](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/media/weapons-1321.png)
+- [docs/technical-audit/steppe-contact-sheet.jpg](https://github.com/Deserag/slavic-myths/blob/02dde80a05b2c94c639d688d4950fdeb726e1bca/docs/technical-audit/steppe-contact-sheet.jpg)
