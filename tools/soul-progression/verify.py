@@ -88,3 +88,15 @@ for id in nether_loot_ids:
                 walk_entries(value)
     walk_entries(table)
 print(f"PASS: {len(nether_loot_ids)} Nether loot tables use no parallel soul rewards")
+
+# The four native Nether biome families use rank IV, including their no-loot ambient actors.
+for id in nether_loot_ids:
+    if id == "nether_retainer":
+        continue  # summoned combat actor, not a natural soul source
+    boss_rules = rules.split("public static int bossTier", 1)[1].split("public static int creatureTier", 1)[0]
+    boss_ranks = {name: int(tier) for cases, tier in re.findall(r"case ([^\n]+) -> ([1-5]);", boss_rules) for name in re.findall(r'"([a-z0-9_]+)"', cases)}
+    assert (boss_ranks.get(id) or ranks.get(id)) == 4, ("Incorrect Nether soul rank", id)
+ambient = rules.split("public static boolean ambientNoReward", 1)[1].split("public static boolean finalBoss", 1)[0]
+assert set(re.findall(r'"([a-z0-9_]+)"', ambient)) == {"navya_wisp", "sparkling"}
+assert "nether_retainer" not in ranks and "nether_retainer" not in boss_ranks
+print("PASS: 20 native Nether ranks, 2 ambient no-reward actors, summoned retainer unranked")

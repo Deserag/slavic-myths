@@ -21,10 +21,11 @@ public final class SoulRules {
             case "upyr", "bandit_fighter", "bandit_archer", "bandit_heavy", "bandit_senior", "ovinnik", "bannik", "kikimora", "igosha", "nav", "cursed_drowned", "drowned_skeleton", "deadbog_wisp", "podzemnik", "podzemnik_miner", "rusalka", "polevik", "poludnitsa", "podvey", "fire_serpent" -> 1;
             case "bolotnik", "cursed_tree", "awakened_willow", "volkolak", "pesigolovets", "mor_drowned", "mor_drowned_skeleton", "mor_rusalka", "earth_spirit", "mor_leshy", "mor_poludnitsa", "mor_kikimora", "pesigolovets_hunter", "pesigolovets_scout", "nochnitsa", "pharaohka", "desert_ant", "flying_desert_ant" -> 2;
             case "mor_likho", "mor_ovinnik", "mor_fire_serpent" -> 3;
-            case "navka", "rootling", "bone_crawler", "navya_wisp", "ash_spirit", "coal_crawler", "heat_salamander", "ekhovik", "griboshmyg", "gulokryl", "oskolnik", "sheptun", "slag_crab", "vent_golem", "pekelnik" -> 4;
+            case "navka", "rootling", "bone_crawler", "navya_wisp", "sparkling", "ash_spirit", "coal_crawler", "heat_salamander", "ekhovik", "griboshmyg", "gulokryl", "oskolnik", "sheptun", "slag_crab", "vent_golem", "pekelnik" -> 4;
             case "air_serpent", "rocktooth", "forgotten_wanderer", "crimson_pollinator", "azure_fish", "celestial_deer", "end_family_dragon", "silverwing", "void_angler", "void_ray", "void_spirit", "void_turtle", "sky_whale", "stonewalker", "sirin_guard", "academy_mor_student_spirit", "academy_mor_student_zombie" -> 5;
             default -> 0;
     };}
+    public static boolean ambientNoReward(String id){return id.equals("navya_wisp")||id.equals("sparkling");}
     public static boolean finalBoss(String id){return switch(id){case "koschei","mother_of_dragons","academy_primordial_mor","nine_mor_serpent","viy","neveya","lomeya" -> true;default -> false;};}
     public static boolean nativeReward(String id){return switch(id){case "karachun","morozko","copper_mistress","mother_of_dragons","idolishche_poganoe","marinka","skim_beast","kartaus","kalin_tsar","morova_deva","trizna_prince","chernorizets","morovoy_raven","grove_guardian","zharenitsa","posten","magma_lord","ice_queen","zmey_gorynych","great_poloz","cursed_mytar","bauk" -> true;default -> false;};}
     public static int fragmentChance(String id,int tier){return id.equals("upyr")?55:tier==5?50:tier==3?75:tier==1?25:40;}

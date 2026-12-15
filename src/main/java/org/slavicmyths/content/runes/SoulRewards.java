@@ -31,7 +31,9 @@ public final class SoulRewards {
     }
     private static boolean excluded(LivingEntity e){
         var traits=CreatureProperties.traits(e);var n=e.getPersistentData();
-        return traits.contains(CreatureProperties.Trait.SUMMONED)||traits.contains(CreatureProperties.Trait.PROJECTION)
+        return SoulRules.ambientNoReward(BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath())
+            ||(e instanceof org.slavicmyths.entity.boss.nether.navya.NavyaMob navya&&navya.summoned())
+            ||traits.contains(CreatureProperties.Trait.SUMMONED)||traits.contains(CreatureProperties.Trait.PROJECTION)
             ||n.getBoolean("RuneSummoned")||n.getBoolean("SlavicViySummoned")||n.hasUUID("MotherDragonSummon")||n.hasUUID("MotherDragonOwner")
             ||(e instanceof net.minecraft.world.entity.TamableAnimal a&&a.isTame());
     }
