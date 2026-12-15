@@ -1,10 +1,11 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 81,
-    "REFINE": 19,
+    "REDRAW": 58,
+    "REFINE": 18,
     "ROUTE_CHECK": 1,
-    "SHARED_RING_SWITCH": 0
+    "SHARED_RING_SWITCH": 0,
+    "RETAINED_VISUAL_REVIEW": 19
   },
   "icons": [
     {
@@ -33,21 +34,39 @@
     },
     {
       "icon_id": "kalin_summoned_blades",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
-      "source": "kalin_summoned_blades.png"
+      "source": "kalin_summoned_blades.png",
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Призванные клинки с золотыми акцентами; собственная палитра и форма.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "kalin_thrust",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
-      "source": "kalin_thrust.png"
+      "source": "kalin_thrust.png",
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Направленный золотой выпад, различим от кругового удара.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "karachun_shadow_step",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
-      "source": "karachun_shadow_step.png"
+      "source": "karachun_shadow_step.png",
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Тёмно-фиолетовый направленный эффект, сохраняет идентичность навыка.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "lomeya_cross_strike",
@@ -266,9 +285,15 @@
     },
     {
       "icon_id": "trophy_kalin_sabre_sweeping_strike",
-      "status": "REFINE",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
-      "source": "trophy_kalin_sabre_sweeping_strike.png"
+      "source": "trophy_kalin_sabre_sweeping_strike.png",
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Отдельная яркая дуга удара; доработка не обязательна.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REFINE"
     },
     {
       "icon_id": "tugarin_cross_slash",
@@ -302,157 +327,282 @@
     },
     {
       "icon_id": "winter_captain_throw",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 0
+      "cell": 0,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Оружие с направленным движением и ледяным акцентом.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_captain_crush",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 1
+      "cell": 1,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Читаемый удар топора по поверхности; сходство с обычным ударом топора уместно.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_captain_vortex",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 2
+      "cell": 2,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Замкнутый вихрь с оружием в центре.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_hammer_wave",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 3
+      "cell": 3,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Круговая волна вокруг молота.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_hammer_crush",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 4
+      "cell": 4,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Вертикальный удар молота по поверхности.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_silence_wave",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 5
+      "cell": 5,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Дуга меча с эффектом холода.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_silence_seven",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 6
+      "cell": 6,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Ряд вертикальных ледяных клинков, отчётливый силуэт.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_silence_execution",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 7
+      "cell": 7,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Диагональный клинок и акцент удара.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_blades_throw",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 8
+      "cell": 8,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Два отчётливо различимых клинка.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_blades_behind",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 9
+      "cell": 9,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Неясный силуэт перемещения за спину; показать цель и траекторию обхода.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_claw_dash",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 10
+      "cell": 10,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Три следа когтей выглядят статично; показать направленный рывок, отличимый от серии ударов.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_claw_flurry",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 11
+      "cell": 11,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Перекрёстные следы серии ударов.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_bow_ice",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 19
+      "cell": 19,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Ледяная стрела с отличительными частицами.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_bow_volley",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 20
+      "cell": 20,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Стрелы сливаются в единый клиновидный силуэт; разделить снаряды.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_crossbow_ice",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 22
+      "cell": 22,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Отчётливая ледяная зарядка/прицел.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_crossbow_shot",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 23
+      "cell": 23,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Направленный болт со следом движения.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_queen_switch",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 24
+      "cell": 24,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Смена копья и посоха читается неоднозначно; показать две формы и направление переключения.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_queen_dash",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 25
+      "cell": 25,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Силуэт воспринимается как короткий клинок; показать копьё и направленное сближение с целью.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_queen_sweep",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 26
+      "cell": 26,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Почти повторяет взмах меча тишины; выделить длинное древко и широкий круговой удар.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_queen_bolt",
       "status": "REDRAW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 27
+      "cell": 27,
+      "visual_review": {
+        "decision": "TARGETED_REDRAW",
+        "reason": "Снаряд выглядит как однотонный стержень; обозначить ледяной осколок и след полёта.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      }
     },
     {
       "icon_id": "winter_queen_spikes",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 28
+      "cell": 28,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Отчётливая группа ледяных шипов.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "winter_queen_golem",
-      "status": "REDRAW",
+      "status": "RETAINED_VISUAL_REVIEW",
       "group": "05_winter",
       "source": "winter_atlas.png",
-      "cell": 29
+      "cell": 29,
+      "visual_review": {
+        "decision": "RETAIN",
+        "reason": "Узнаваемый блочный силуэт голема.",
+        "reviewed_at_commit": "e2d307b7508cd88bf449507521b260adee0d3025"
+      },
+      "previous_status": "REDRAW"
     },
     {
       "icon_id": "scorpion_double_strike",
