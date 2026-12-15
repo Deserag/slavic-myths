@@ -10,8 +10,8 @@ public final class NetherBossGameTests {
  public static void attributesAndSave(GameTestHelper t) {
   var morova=ModEntities.MOROVA_DEVA.get().create(t.getLevel());
   var prince=ModEntities.TRIZNA_PRINCE.get().create(t.getLevel());
-  t.assertTrue(morova.getMaxHealth()==1350,"Morova HP");
-  t.assertTrue(prince.getMaxHealth()==1800,"Trizna HP");
+  t.assertTrue(morova.getMaxHealth()==1600,"Morova HP");
+  t.assertTrue(prince.getMaxHealth()==2200,"Trizna HP");
   var saved=new CompoundTag();morova.addAdditionalSaveData(saved);
   saved.putInt("NetherBossAction",1);saved.putInt("NetherBossActionTicks",25);saved.putInt("NetherBossCooldown",100);saved.putBoolean("NetherBossResolved",false);
   morova.readAdditionalSaveData(saved);
