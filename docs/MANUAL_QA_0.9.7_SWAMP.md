@@ -1,5 +1,7 @@
 # Ручная QA болот и hotfix 0.9.7
 
+> **Исторический чек-лист 0.9.x.** Не является текущим ТЗ или подтверждением прохождения QA на актуальном HEAD. Сценарии сохранены для регрессии; команды, версии зависимостей, характеристики и ожидаемые результаты сверять с текущими исходниками и [TESTING.md](TESTING.md).
+
 NOT STARTED: клиент автоматически не запускался. Используйте новый тестовый мир или копию своего, профиль Slavic-Myths-1.21.1-Testing, Java 21.
 
 - [ ] Найти minecraft:swamp через `/locate biome minecraft:swamp`; проверить recognizability vanilla swamp, отсутствие отдельного нового биома и изменений других лесов.
@@ -19,4 +21,4 @@ NOT STARTED: клиент автоматически не запускался. 
 
 Vanilla locate structure: `/locate structure slavicmyths:fishing_camp`, `swamp_watchtower`, `flooded_shrine`, `swamp_hut`, `bog_causeway`, `swamp_remnants`, `abandoned_settlement` (каждый с полным namespace). Старый `/slavicmyths dev structure <id> [next]` ищет/телепортирует к месту, это не команда генерации. `/place structure slavicmyths:<id>` — vanilla dev generation, корректность placement всё равно зависит от подходящего грунта и мира.
 
-Headless проверки не измеряют FPS/MSPT обычного мира, экономический баланс и реальные клиентские JEI/Xaero UI callbacks. 16 старых ссылок моделей других дверей остаются отдельным backlog; точный список в verification/swamp-0.9.7/resource-check.json.
+Headless проверки не измеряют FPS/MSPT обычного мира, экономический баланс и реальные клиентские JEI/Xaero UI callbacks. 16 старых ссылок моделей других дверей остаются отдельным backlog; точный список в `verification/swamp-0.9.7/resource-check.json` (исторический отчёт отсутствует в текущем рабочем дереве).
