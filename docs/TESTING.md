@@ -22,7 +22,9 @@ python tools/audit/repository_tool_inventory.py --self-test
 python tools/audit/repository_tool_inventory.py
 ```
 
-Запускать из чистого checkout. Отчёт `build/reports/refactoring/repository-tools.json` содержит снимок HEAD, буквальные ссылки и слабые совпадения имён; отсутствие совпадений не доказывает, что инструмент не используется. Перед удалением проверить динамические пути, ручные вызовы, Gradle, CI и входы генераторов. [Production Java 21](https://github.com/Deserag/slavic-myths/actions/workflows/production-java21.yml) публикует этот отчёт как артефакт `repository-tools-inventory` для `main` и прежней ветки очистки. Отчёт не включать в Git; тесты не отключать ради очистки.
+Запускать из чистого checkout. Отчёт `build/reports/refactoring/repository-tools.json` содержит снимок HEAD, буквальные ссылки и слабые совпадения имён; отсутствие совпадений не доказывает, что инструмент не используется. Перед удалением проверить динамические пути, ручные вызовы, Gradle, CI и входы генераторов. [Production Java 21](https://github.com/Deserag/slavic-myths/actions/workflows/production-java21.yml) публикует этот отчёт как артефакт `repository-tools-inventory` для `main` и прежней ветки очистки. Отчёт дополнительно содержит `documentation_literal_references` и `documentation_missing_candidates`: явные пути docs из CI, Gradle и инструментов. Кандидат может быть выходным файлом, историческим путём или динамическим префиксом; проверять чтение/запись и актуальность потребителя, а не восстанавливать всё автоматически. Отчёт не включать в Git; тесты не отключать ради очистки.
+
+Для достижений текущий CI использует `tools/verify_advancements4.py` и четыре входных JSON в `docs/implementation/advancements-v4/`; сохранять их даже при очистке отчётов. `tools/verify_advancement_tree.py` относится к историческому v3 (75 видимых узлов и один корень), требует отсутствующих старых контрактов и не является проверкой текущей пяти-вкладочной схемы. Не изменять его ожидаемые данные для искусственного PASS.
 
 ## План единого автоматизированного QA (ещё не реализован)
 

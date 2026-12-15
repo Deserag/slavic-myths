@@ -17,6 +17,7 @@ TEXT = {".py", ".java", ".gradle", ".kts", ".yml", ".yaml", ".json", ".toml",
         ".md", ".txt", ".ps1", ".bat", ".sh", ".properties", ".xml", ".csv",
         ".tsv", ".js", ".cjs", ".mcmeta", ".cfg", ".html", ".svg"}
 TOKEN = re.compile(r"(?<![\w./-])tools/(?:[\w.@+-]+/)*[\w.@+-]+")
+DOC_TOKEN = re.compile(r"(?<![\w./-])docs/(?:[\w.@+-]+/)*[\w.@+-]+")
 WORD = re.compile(r"[\w.@+-]+")
 SPECIAL = {"README.md", "__init__.py", "README", "LICENSE", "build.gradle"}
 
@@ -43,6 +44,11 @@ def inventory(paths, read):
     for path in tools:
         keys.update(str(a) for a in PurePosixPath(path).parents
                     if str(a).startswith("tools/"))
+    doc_keys = {p for p in paths if p.startswith("docs/")}
+    for path in tuple(doc_keys):
+        doc_keys.update(str(a) for a in PurePosixPath(path).parents
+                        if str(a).startswith("docs/"))
+    doc_present, doc_missing = defaultdict(set), defaultdict(set)
     by_name = defaultdict(set)
     for key in keys:
         name = PurePosixPath(key).name
@@ -64,6 +70,9 @@ def inventory(paths, read):
             skipped.append(path)
             continue
         normalized = content.replace("\\", "/")
+        if scope(path) in {"ci", "gradle", "tools", "source-test"} and PurePosixPath(path).suffix.lower() not in {".md", ".txt", ".csv", ".tsv", ".svg", ".html"}:
+            for match in set(DOC_TOKEN.findall(normalized)):
+                (doc_present if match in doc_keys else doc_missing)[match].add(path)
         for match in set(TOKEN.findall(normalized)):
             if match in keys:
                 if match != path:
@@ -103,6 +112,8 @@ def inventory(paths, read):
     return {
         "summary": {"tools_files": len(tools),
                     "workflow_files": sum(p.startswith(".github/workflows/") for p in paths),
+                    "documentation_literal_present": len(doc_present),
+                    "documentation_literal_missing_candidates": len(doc_missing),
                     "evidence_counts": dict(sorted(Counter(r["evidence"] for r in records).items())),
                     "groups": dict(sorted(Counter(r["group"] for r in records).items())),
                     "extensions": dict(sorted(Counter(PurePosixPath(p).suffix.lower() for p in tools).items())),
@@ -112,9 +123,13 @@ def inventory(paths, read):
                                                  for refs in literal.values())},
         "files": records, "literal_references": edges(literal),
         "name_hints": edges(hints), "unresolved_literal_candidates": edges(unresolved),
+        "documentation_literal_references": edges(doc_present),
+        "documentation_missing_candidates": edges(doc_missing),
         "skipped_non_utf8_or_unreadable": skipped,
         "limitations": "Directory references do not prove every descendant is used. Name hints can be ambiguous. "
-                       "Unresolved tokens can be glob or dynamically generated prefixes. Absence of evidence is not "
+                       "Unresolved tokens can be glob or dynamically generated prefixes. Documentation candidates may be "
+                       "outputs or historical paths rather than required inputs; they do not fail this inventory. "
+                       "Absence of evidence is not "
                        "evidence of obsolescence. Check dynamic and manual invocations, ownership, and CI before moving."
     }
 
@@ -123,7 +138,8 @@ def self_test():
     fixture = {
         "tools/tests/ships/Proof.java": "class Proof {}",
         "tools/tests/ships/Other.java": "class Other {}",
-        "tools/deploy/install.py": "pass",
+        "tools/deploy/install.py": "input = 'docs/fixture.json'\noutput = 'docs/missing.json'",
+        "docs/fixture.json": "{}",
         "tools/unused/old.py": "pass",
         "tools/fixture/Oracle.java": "class Oracle {}",
         "build.gradle": "java.srcDir 'tools/tests/ships'",
@@ -141,6 +157,10 @@ def self_test():
     assert by_path["tools/fixture/Oracle.java"]["evidence"] == "name-hint-only"
     assert by_path["tools/unused/old.py"]["evidence"] == "manual-review-no-static-evidence"
     assert result["unresolved_literal_candidates"]["tools/missing.py"] == ["docs/ship.md"]
+    assert result["documentation_literal_references"] == {"docs/fixture.json": ["tools/deploy/install.py"]}
+    assert result["documentation_missing_candidates"] == {"docs/missing.json": ["tools/deploy/install.py"]}
+    assert result["summary"]["documentation_literal_present"] == 1
+    assert result["summary"]["documentation_literal_missing_candidates"] == 1
     print("Repository tool inventory self-test PASS")
 
 
