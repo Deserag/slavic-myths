@@ -1,7 +1,7 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 168,
+    "REDRAW": 157,
     "REFINE": 19,
     "ROUTE_CHECK": 1,
     "SHARED_RING_SWITCH": 1
@@ -715,80 +715,91 @@
     },
     {
       "icon_id": "end_kladenets_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 0
+      "source": "end_kladenets_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 0
     },
     {
       "icon_id": "end_kladenets_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 1
+      "source": "end_kladenets_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 1
     },
     {
       "icon_id": "end_kladenets_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 2
+      "source": "end_kladenets_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 2
     },
     {
       "icon_id": "end_watcher_lantern_skill_0",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 3
+      "source": "end_watcher_lantern_skill_0.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 3
     },
     {
       "icon_id": "end_watcher_lantern_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 4
+      "source": "end_watcher_lantern_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 4
     },
     {
       "icon_id": "end_watcher_lantern_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 5
+      "source": "end_watcher_lantern_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 5
     },
     {
       "icon_id": "end_watcher_lantern_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 6
+      "source": "end_watcher_lantern_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 6
     },
     {
       "icon_id": "end_dream_grimoire_skill_0",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 7
+      "source": "end_dream_grimoire_skill_0.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 7
     },
     {
       "icon_id": "end_dream_grimoire_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 8
+      "source": "end_dream_grimoire_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 8
     },
     {
       "icon_id": "end_dream_grimoire_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 9
+      "source": "end_dream_grimoire_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 9
     },
     {
       "icon_id": "end_dream_grimoire_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 10
+      "source": "end_dream_grimoire_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 10
     },
     {
       "icon_id": "end_primordial_bone_skill_1",

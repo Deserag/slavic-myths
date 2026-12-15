@@ -90,3 +90,18 @@ NAMES += (
     "finist_bow_manual_aim",
     "serpent_crossbow_serpent_bolt",
 )
+
+# Owner-approved End skill sprites, batch 1.
+NAMES += (
+    "end_kladenets_skill_1",
+    "end_kladenets_skill_2",
+    "end_kladenets_skill_3",
+    "end_watcher_lantern_skill_0",
+    "end_watcher_lantern_skill_1",
+    "end_watcher_lantern_skill_2",
+    "end_watcher_lantern_skill_3",
+    "end_dream_grimoire_skill_0",
+    "end_dream_grimoire_skill_1",
+    "end_dream_grimoire_skill_2",
+    "end_dream_grimoire_skill_3",
+)

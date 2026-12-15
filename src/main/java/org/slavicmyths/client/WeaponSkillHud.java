@@ -264,11 +264,26 @@ public final class WeaponSkillHud {
         Map.entry("div_bow_feather_fan", skillTexture("div_bow_feather_fan")),
         Map.entry("div_bow_piercing_feather", skillTexture("div_bow_piercing_feather"))
     );
+    private static final Map<String,ResourceLocation> END_APPROVED_ICONS = Map.ofEntries(
+        Map.entry("end_kladenets_skill_1", skillTexture("end_kladenets_skill_1")),
+        Map.entry("end_kladenets_skill_2", skillTexture("end_kladenets_skill_2")),
+        Map.entry("end_kladenets_skill_3", skillTexture("end_kladenets_skill_3")),
+        Map.entry("end_watcher_lantern_skill_0", skillTexture("end_watcher_lantern_skill_0")),
+        Map.entry("end_watcher_lantern_skill_1", skillTexture("end_watcher_lantern_skill_1")),
+        Map.entry("end_watcher_lantern_skill_2", skillTexture("end_watcher_lantern_skill_2")),
+        Map.entry("end_watcher_lantern_skill_3", skillTexture("end_watcher_lantern_skill_3")),
+        Map.entry("end_dream_grimoire_skill_0", skillTexture("end_dream_grimoire_skill_0")),
+        Map.entry("end_dream_grimoire_skill_1", skillTexture("end_dream_grimoire_skill_1")),
+        Map.entry("end_dream_grimoire_skill_2", skillTexture("end_dream_grimoire_skill_2")),
+        Map.entry("end_dream_grimoire_skill_3", skillTexture("end_dream_grimoire_skill_3"))
+    );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);
         ResourceLocation steppe = STEPPE_APPROVED_ICONS.get(kind);
         if(steppe != null){g.blit(steppe,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         if(kind.startsWith("academy/")){int index=ACADEMY_ICONS.indexOf(kind.substring(8));if(index>=0){g.blit(skillTexture("academy_atlas"),x,y,16,16,(float)(index%8*32),(float)(index/8*32),32,32,256,224);return;}}
+        ResourceLocation approvedEnd = END_APPROVED_ICONS.get(kind);
+        if(approvedEnd != null){g.blit(approvedEnd,x,y,16,16,0.0F,0.0F,32,32,32,32);return;}
         int end=END_ICONS.indexOf(kind);
         if(end>=0){g.blit(skillTexture("end_relic_atlas"),x,y,(float)(end%8*16),(float)(end/8*16),16,16,128,128);return;}
         int sea=SEA_RELIC_ICONS.indexOf(kind);
