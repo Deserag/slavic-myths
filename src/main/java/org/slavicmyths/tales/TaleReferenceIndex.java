@@ -141,7 +141,7 @@ public final class TaleReferenceIndex {
         if(meta!=null&&meta.tab().equals("hidden")&&!meta.group().contains("brewing_dedicated"))return "";
         if(path.startsWith("znakhar_"))return "znakharstvo";
         if(org.slavicmyths.brewing.Brewing.INGREDIENTS.contains(path))return "brewing_ingredients";
-                if(path.startsWith("raft_")||path.startsWith("ship_")||path.startsWith("shipyard_")||path.equals("reinforced_sailcloth"))return "shipbuilding";
+        if(path.startsWith("raft_")||path.startsWith("ship_")||path.startsWith("shipyard_")||path.equals("reinforced_sailcloth"))return "shipbuilding";
         if(org.slavicmyths.brewing.Brewing.ITEMS.containsKey(path))return "brewing";
         if(meta!=null&&!meta.tab().equals("hidden")&&!meta.tab().equals("mobs"))return meta.tab();
         return meta==null?"other":"";

@@ -192,7 +192,8 @@ public final class TaleScreen extends Screen {
     private int contentX(){return left+(sidebar?navWidth+20:14);}
     private int contentWidth(){return Math.max(30,left+w-14-contentX());}
     private int treeHeight(){return Math.max(24,h-155);}
-    private int textTop(){return top+99;}
+    private int textTop(){return top+99+(recipePreview()!=null?78:0);}
+    private TaleRecipePreview.Layout recipePreview(){Entry e=current();return h>=270&&e!=null&&recipeIndex>=0&&recipeIndex<e.recipes.size()?TaleRecipePreview.parse(snapshot.getCompound("Recipes").getString(e.recipes.get(recipeIndex))):null;}
     private int textBottom(){return top+h-55;}
     private List<FormattedCharSequence> textLines(){
         var language=net.minecraft.locale.Language.getInstance();
@@ -241,7 +242,7 @@ public final class TaleScreen extends Screen {
         int rx=contentX(),rw=contentWidth();
         if(part.equals("deeds"))renderDeeds(g,rx,rw,mx,my);else{
             Entry e=current();Component subtitle=e==null?heading("part",part):entryLabel(e);FolkUi.text(g,font,subtitle,rx,top+54,rw,FolkUi.RED,2,subtitleLayout);
-            if(e!=null){Component state=Component.translatable(e.reference?"tales.reference":"tales.stage."+Math.max(1,page));if(snapshot.getCompound("Entries").getCompound(e.id).getBoolean("Defeated"))state=state.copy().append(" · ").append(Component.translatable("tales.defeated"));FolkUi.text(g,font,state,rx,top+78,rw,FolkUi.GREEN,2,stateLayout);if(map)renderMap(g,e,rx,rw);else{List<FormattedCharSequence> lines=textLines();int count=Math.max(1,(textBottom()-textTop())/12);textOffset=Math.clamp(textOffset,0,Math.max(0,lines.size()-count));g.enableScissor(rx,textTop(),rx+rw,textBottom());for(int i=0;i<count&&textOffset+i<lines.size();i++)g.drawString(font,lines.get(textOffset+i),rx,textTop()+i*12,FolkUi.INK,false);g.disableScissor();if(lines.size()>count){int track=Math.max(1,textBottom()-textTop()),thumb=Math.max(8,track*count/lines.size()),at=(track-thumb)*textOffset/Math.max(1,lines.size()-count);g.fill(rx+rw-2,textTop()+at,rx+rw,textTop()+at+thumb,FolkUi.RED);}}
+            if(e!=null){Component state=Component.translatable(e.reference?"tales.reference":"tales.stage."+Math.max(1,page));if(snapshot.getCompound("Entries").getCompound(e.id).getBoolean("Defeated"))state=state.copy().append(" · ").append(Component.translatable("tales.defeated"));FolkUi.text(g,font,state,rx,top+78,rw,FolkUi.GREEN,2,stateLayout);if(map)renderMap(g,e,rx,rw);else{var preview=recipePreview();if(preview!=null)TaleRecipePreview.render(g,font,preview,rx,top+99,rw);List<FormattedCharSequence> lines=textLines();int count=Math.max(1,(textBottom()-textTop())/12);textOffset=Math.clamp(textOffset,0,Math.max(0,lines.size()-count));g.enableScissor(rx,textTop(),rx+rw,textBottom());for(int i=0;i<count&&textOffset+i<lines.size();i++)g.drawString(font,lines.get(textOffset+i),rx,textTop()+i*12,FolkUi.INK,false);g.disableScissor();if(lines.size()>count){int track=Math.max(1,textBottom()-textTop()),thumb=Math.max(8,track*count/lines.size()),at=(track-thumb)*textOffset/Math.max(1,lines.size()-count);g.fill(rx+rw-2,textTop()+at,rx+rw,textTop()+at+thumb,FolkUi.RED);}}
                 g.drawCenteredString(font,Component.translatable("tales.page",page,Math.max(1,stage(e))),rx+rw/2,top+h-18,FolkUi.INK);
             }else{FolkUi.text(g,font,heading("part",part),rx,top+99,rw,FolkUi.INK,4);if(part.equals("quests")){var q=snapshot.getCompound("Quests");FolkUi.text(g,font,Component.translatable(q.getString("YagaActive").isEmpty()?"tales.quest.none":q.getString("YagaActive")),rx,top+130,rw,FolkUi.INK,5);FolkUi.text(g,font,Component.translatable("tales.quest.progress",q.getInt("YagaStage")),rx,top+165,rw,FolkUi.GREEN,3);}}
         }
