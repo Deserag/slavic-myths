@@ -77,6 +77,8 @@ def apply(root=ROOT):
    tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g03'/'masters'/tex.name).read_bytes())
   elif id in {'invisibility_cap','hunter_belt','podvey_belt','poyas_tugarina','volchiy_poyas'}:
    tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g04'/'masters'/tex.name).read_bytes())
+  elif id in {'bath_ward','retribution_charm'}:
+   tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/tex.name).read_bytes())
   else:sprite(rows).save(tex)
   model=a/f'models/item/{id}.json';gui={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{id}'}}
   if id in OLD:

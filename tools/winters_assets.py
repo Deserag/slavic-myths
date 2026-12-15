@@ -7,7 +7,7 @@ def write(p,value):
  p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 def main():
  for name,ref in [('amulet_two_winters','04_amulet_neutral_32.png'),('amulet_two_winters_morozko','05_amulet_morozko_32.png'),('amulet_two_winters_karachun','06_amulet_karachun_32.png')]:
-  source=R/'docs/specs/1.9.7/references'/ref;im=Image.open(source)
+  source=R/'tools/accessory-art-g05/masters'/f'{name}.png';im=Image.open(source)
   assert im.size==(32,32) and im.mode=='RGBA' and im.getextrema()[3][0]==0
   dest=A/'textures/item'/f'{name}.png';dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
   model={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}}

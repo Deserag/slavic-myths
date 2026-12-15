@@ -283,7 +283,8 @@ def generate(root):
     from materials81_m1 import write_owned
     for name in sorted(REDRAW_ITEMS):
         path=res/f'textures/item/{name}.png'
-        if not write_owned(path): path.write_bytes(encode(item(name)))
+        if name in {'amber_charm','forest_charm','perun_charm','traveler_charm','hunter_charm'}: path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/path.name).read_bytes())
+        elif not write_owned(path): path.write_bytes(encode(item(name)))
     for name in sorted(REDRAW_BLOCKS):
         path=res/f'textures/block/{name}.png'
         if not write_owned(path): path.write_bytes(encode(block(name)))
@@ -322,7 +323,9 @@ def generate(root):
             js(f'assets/slavicmyths/models/item/{name}.json',{'parent':'slavicmyths:block/'+name})
             js(f'data/slavicmyths/loot_tables/blocks/{name}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'slavicmyths:'+name}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
         else:
-            (res/f'textures/item/{name}.png').write_bytes(encode(item(name)))
+            path=res/f'textures/item/{name}.png'
+            if name in {'amber_charm','forest_charm','perun_charm','traveler_charm','hunter_charm'}: path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/path.name).read_bytes())
+            else: path.write_bytes(encode(item(name)))
             js(f'assets/slavicmyths/models/item/{name}.json',{'parent':'minecraft:item/handheld' if name in {'carved_staff','storm_staff','club','battle_axe','spear','silver_spear'} else 'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
     for lang,index in [('ru_ru',0),('en_us',1)]:
         p=res/f'lang/{lang}.json'; data=json.loads(p.read_text(encoding='utf-8'))

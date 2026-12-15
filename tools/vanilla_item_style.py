@@ -174,6 +174,8 @@ def apply():
     (A/'textures/item'/f'{name}.png').write_bytes((Path(__file__).resolve().parent/'accessory-art-g03'/'masters'/f'{name}.png').read_bytes())
    elif name in {'volchiy_poyas','poyas_tugarina'}:
     (A/'textures/item'/f'{name}.png').write_bytes((Path(__file__).resolve().parent/'accessory-art-g04'/'masters'/f'{name}.png').read_bytes())
+   elif name in {'grave_ward','obereg_ohotnika'}:
+    (A/'textures/item'/f'{name}.png').write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/f'{name}.png').read_bytes())
    else:sprite(kind,name).save(A/'textures/item'/f'{name}.png')
  from trophy111_art import FIX as t2_ids, write as write_t2
  for name in t2_ids:write_t2(name,A/'textures/item')

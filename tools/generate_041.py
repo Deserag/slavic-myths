@@ -1,5 +1,6 @@
 """Reproducible small pixel assets and data for the 0.4.1 content pass."""
 import json, struct, zlib
+from pathlib import Path
 
 NAMES = {
  'silver_ore': ('Серебряная руда','Silver Ore'), 'silver_ingot': ('Серебряный слиток','Silver Ingot'), 'silver_nugget': ('Серебряный самородок','Silver Nugget'),
@@ -88,7 +89,8 @@ def generate(root):
     for name in NAMES:
         folder='block' if name in BLOCKS else 'item'; path=res/f'assets/slavicmyths/textures/{folder}/{name}.png'; path.parent.mkdir(parents=True,exist_ok=True);
         from materials81_m1 import write_owned
-        if not write_owned(path): path.write_bytes(png(sprite(name)))
+        if folder=='item' and name=='perun_charm': path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/path.name).read_bytes())
+        elif not write_owned(path): path.write_bytes(png(sprite(name)))
         js(f'assets/slavicmyths/models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:block/'+name}} if name in PLANTS else ({'parent':'slavicmyths:block/'+name} if name in BLOCKS else {'parent':'minecraft:item/handheld' if name in TOOLS else 'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}}))
         if name in BLOCKS:
             js(f'assets/slavicmyths/models/block/{name}.json',{'parent':'minecraft:block/cross','textures':{'cross':'slavicmyths:block/'+name}} if name in PLANTS else {'parent':'minecraft:block/cube_all','textures':{'all':'slavicmyths:block/'+name}})

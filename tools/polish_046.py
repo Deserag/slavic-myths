@@ -1,5 +1,6 @@
 """Editable pixel masters and cuboid profiles for the final 0.4.6 art pass."""
 import json
+from pathlib import Path
 from generate_045 import Art, C, encode
 
 # One character is one deliberately placed texel; no smoothing or resampling.
@@ -298,7 +299,8 @@ def finish(res):
     def tex(name,a,folder='block'):
         from metals36_assets import write_owned
         path=res/f'textures/{folder}/{name}.png'
-        if not write_owned(path):path.write_bytes(encode(a.rows() if isinstance(a,Art) else a))
+        if folder=='item' and name in {'amber_charm','forest_charm','perun_charm','traveler_charm','hunter_charm'}:path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/path.name).read_bytes())
+        elif not write_owned(path):path.write_bytes(encode(a.rows() if isinstance(a,Art) else a))
     for name,master in SPRITES.items():
         rows=master.strip().splitlines()
         assert len(rows)==16 and all(len(r)==16 for r in rows),name

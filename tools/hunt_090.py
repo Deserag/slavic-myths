@@ -94,6 +94,7 @@ def art(name):
  size=256 if name in INGREDIENTS else 512;path=A/f'textures/item/{name}.png';path.parent.mkdir(parents=True,exist_ok=True)
  if name=='zolny_obereg':path.write_bytes((R/'tools/accessory-art-g03/masters'/path.name).read_bytes())
  elif name=='volchiy_poyas':path.write_bytes((R/'tools/accessory-art-g04/masters'/path.name).read_bytes())
+ elif name=='obereg_ohotnika':path.write_bytes((R/'tools/accessory-art-g05/masters'/path.name).read_bytes())
  else:im.resize((size,size),Image.Resampling.NEAREST).save(path)
 
 def atlas(name,oven):

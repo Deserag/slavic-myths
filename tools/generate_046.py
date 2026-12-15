@@ -175,7 +175,10 @@ BLOCKS={'altar','hearth','ancient_idol','ritual_candle','carved_oak_pillar','car
 
 def generate(root):
     res=root/'src/main/resources/assets/slavicmyths'
-    for name in sorted(ITEMS): (res/f'textures/item/{name}.png').write_bytes(encode(pitem(name)))
+    for name in sorted(ITEMS):
+        path=res/f'textures/item/{name}.png'
+        if name in {'amber_charm','forest_charm','perun_charm','traveler_charm','hunter_charm'}: path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g05'/'masters'/path.name).read_bytes())
+        else: path.write_bytes(encode(pitem(name)))
     from materials81_m97_t100 import write_owned as current_material
     for name in sorted(BLOCKS):
         path=res/f'textures/block/{name}.png'
