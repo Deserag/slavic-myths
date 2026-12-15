@@ -131,7 +131,9 @@ def icons():
    d.rectangle((3,27,28,30),fill=silver,outline=dark);d.rectangle((9,23,23,27),fill='#738094');d.rectangle((11,10,21,23),fill=dark,outline=silver);d.rectangle((10,8,22,11),fill=silver)
    for x in [4,25]:d.rectangle((x,19,x+3,27),fill=silver);d.polygon([(x+1,12),(x+3,18),(x,18)],fill=ice)
    d.polygon([(16,2),(18,6),(16,9),(14,6)],fill=ice);d.line((16,13,16,21),fill=white);d.line([(13,15),(19,19)],fill=ice);d.line([(19,15),(13,19)],fill=ice)
-  (A/'textures/item').mkdir(parents=True,exist_ok=True);im.save(A/f'textures/item/{name}.png')
+  (A/'textures/item').mkdir(parents=True,exist_ok=True)
+  if name in ('frost_resistance_rune','frost_rune'):(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g07'/f'{name}.png').read_bytes())
+  else:im.save(A/f'textures/item/{name}.png')
   if name!='morozko_staff':write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}})
 def audio():
  """Restore curated audio only; never regenerate the rejected legacy synthesis."""

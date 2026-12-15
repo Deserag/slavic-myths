@@ -1,0 +1,35 @@
+[
+  {
+    "logical": "frost_resistance",
+    "id": "frost_resistance_rune",
+    "name": "Морозостойкости",
+    "size": 32,
+    "blob_sha": "970b66956ddc05a4fcf564b0e3fb5bed60a87cdd",
+    "before_blob_sha": "ecae6eb20eaa920906f6b1b4fcd460489d04ee5f",
+    "reference_sha256": "49885c7adc0a531cc0287967fc2085c7dbf52eec6339a030ffb7b11c4b262c12",
+    "source": "tools/rune-art-g07/frost_resistance_rune.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/frost_resistance_rune.png"
+  },
+  {
+    "logical": "frost",
+    "id": "frost_rune",
+    "name": "Мороза",
+    "size": 32,
+    "blob_sha": "817979d71b6b189a18afecfaf6cedd0f82acbb6b",
+    "before_blob_sha": "0392fdb40cdfc430a912168f54e4f3224b032ed5",
+    "reference_sha256": "49885c7adc0a531cc0287967fc2085c7dbf52eec6339a030ffb7b11c4b262c12",
+    "source": "tools/rune-art-g07/frost_rune.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/frost_rune.png"
+  },
+  {
+    "logical": "waning",
+    "id": "rune_of_waning",
+    "name": "Угасания",
+    "size": 32,
+    "blob_sha": "ea908bf9cb6279aa19c55e70eda69a91a1f8d62d",
+    "before_blob_sha": "c36895362a00725c659c38eab71e7a03727657e8",
+    "reference_sha256": "49885c7adc0a531cc0287967fc2085c7dbf52eec6339a030ffb7b11c4b262c12",
+    "source": "tools/rune-art-g07/rune_of_waning.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_of_waning.png"
+  }
+]

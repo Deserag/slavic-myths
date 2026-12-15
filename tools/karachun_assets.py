@@ -122,7 +122,9 @@ def icons():
    d.rectangle((9,8,23,28),fill=black,outline=edge);d.rectangle((6,27,26,30),fill=edge)
    for x,y in [(8,5),(16,1),(24,5)]:d.polygon([(x,y),(x+2,y+4),(x+1,10),(x-2,8)],fill=ice)
    d.line((16,10,16,25),fill=violet,width=2);d.line([(11,13),(21,21),(16,25),(11,21),(21,13)],fill=ice,width=1)
-  (A/'textures/item').mkdir(parents=True,exist_ok=True);im.save(A/f'textures/item/{name}.png')
+  (A/'textures/item').mkdir(parents=True,exist_ok=True)
+  if name =='rune_of_waning':(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g07'/f'{name}.png').read_bytes())
+  else:im.save(A/f'textures/item/{name}.png')
   if name!='karachun_scythe':write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
 def audio():
  """Restore curated audio only; never regenerate the rejected legacy synthesis."""
