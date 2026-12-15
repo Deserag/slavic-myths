@@ -53,25 +53,25 @@ public final class BossReworkGameTests {
   b.setTarget(e);combat(b).threat(e,1);begin(b,Move.SPIN,e);for(int i=0;i<16;i++)step(b,e);
   t.assertTrue(e.getHealth()==e.getMaxHealth(),"Spin damaged target through a solid wall");t.succeed();
  }
- @GameTest(template="empty") public static void phaseTwoHalfDamageAndReload(GameTestHelper t){
+ @GameTest(template="empty") public static void phaseTwoReducedDamageAndReload(GameTestHelper t){
   var a=boss(t);var b=boss(t);b.moveTo(b.position().add(12,0,0));a.tugarinState(WorldBoss.TugarinState.PHASE_ONE);b.tugarinState(WorldBoss.TugarinState.PHASE_TWO);
   float ah=a.getHealth(),bh=b.getHealth();a.hurt(a.damageSources().genericKill(),20);b.hurt(b.damageSources().genericKill(),20);
-  t.assertTrue(Math.abs((ah-a.getHealth())/2-(bh-b.getHealth()))<.01,"Phase two reduction must be exactly 50% before armor");
+  t.assertTrue(Math.abs((ah-a.getHealth())*.8F-(bh-b.getHealth()))<.01,"Phase two reduction must be exactly 20% before armor");
   var n=new net.minecraft.nbt.CompoundTag();b.addAdditionalSaveData(n);var loaded=ModEntities.TUGARIN_ZMEY.get().create(t.getLevel());loaded.readAdditionalSaveData(n);
-  float before=loaded.getHealth();loaded.hurt(loaded.damageSources().genericKill(),20);t.assertTrue(before-loaded.getHealth()==10,"Reduction lost after NBT load");t.succeed();
+  float before=loaded.getHealth();loaded.hurt(loaded.damageSources().genericKill(),20);t.assertTrue(Math.abs(before-loaded.getHealth()-16)<.01,"Reduction lost after NBT load");t.succeed();
  }
  @GameTest(template="empty") public static void physicalDimensionsAndSeparateLegacyMob(GameTestHelper t){
   var b=boss(t);var n=ModEntities.NIGHTINGALE.get().create(t.getLevel());var c=ModEntities.CURSED_VOLKOLAK.get().create(t.getLevel());var old=ModEntities.VOLKOLAK.get().create(t.getLevel());
   t.assertTrue(b.getBbWidth()==3.5F&&b.getBbHeight()==4.85F,"Giant collision");
   t.assertTrue(n.getBbHeight()==1.85F&&n.getEyeHeight()<1.5,"Compact body eye height");
-  t.assertTrue(c.getMaxHealth()==400&&c.getBbWidth()==1.65F&&old.getMaxHealth()==165,"Legacy mob or cursed anatomy replaced");t.succeed();
+  t.assertTrue(c.getMaxHealth()==700&&c.getBbWidth()==1.65F&&old.getMaxHealth()==300&&c.getType()!=old.getType(),"Legacy mob or cursed anatomy replaced");t.succeed();
  }
  private static void armor(ServerPlayer p,boolean diamond){p.setItemSlot(EquipmentSlot.HEAD,new ItemStack(diamond?Items.DIAMOND_HELMET:Items.IRON_HELMET));p.setItemSlot(EquipmentSlot.CHEST,new ItemStack(diamond?Items.DIAMOND_CHESTPLATE:Items.IRON_CHESTPLATE));p.setItemSlot(EquipmentSlot.LEGS,new ItemStack(diamond?Items.DIAMOND_LEGGINGS:Items.IRON_LEGGINGS));p.setItemSlot(EquipmentSlot.FEET,new ItemStack(diamond?Items.DIAMOND_BOOTS:Items.IRON_BOOTS));p.doTick();}
  private static void cursedArmor(GameTestHelper t,boolean diamond)throws Exception{
   var p=actor(t);armor(p,diamond);var b=ModEntities.CURSED_VOLKOLAK.get().create(t.getLevel());b.moveTo(p.position().add(0,0,-2));b.setNoAi(true);b.setNoGravity(true);t.getLevel().addFreshEntity(b);
   var begin=CursedVolkolak.class.getDeclaredMethod("begin",CursedVolkolak.Move.class,LivingEntity.class);begin.setAccessible(true);begin.invoke(b,CursedVolkolak.Move.CLAW_L,p);
-  var hit=CursedVolkolak.class.getDeclaredMethod("strike",LivingEntity.class,float.class,double.class,double.class,boolean.class);hit.setAccessible(true);float before=p.getHealth();
-  t.assertTrue((boolean)hit.invoke(b,p,15F,2.8,75.0,true),"Native armored hit rejected");float damage=before-p.getHealth();
+  var field=CursedVolkolak.class.getDeclaredField("combat");field.setAccessible(true);var combat=field.get(b);var hit=combat.getClass().getDeclaredMethod("strike",LivingEntity.class,float.class,double.class,double.class,boolean.class);hit.setAccessible(true);float before=p.getHealth();
+  t.assertTrue((boolean)hit.invoke(combat,p,15F,3.1,90.0,true),"Native armored hit rejected");float damage=before-p.getHealth();
   System.out.println("CURSED_WEREWOLF_"+(diamond?"DIAMOND":"IRON")+"_CLAW_DAMAGE="+damage);t.assertTrue(damage>3&&damage<15,"Armor pipeline or threat lost: "+damage);t.succeed();
  }
  @GameTest(template="empty") public static void werewolfIronDamage(GameTestHelper t)throws Exception{cursedArmor(t,false);}
