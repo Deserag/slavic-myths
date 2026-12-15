@@ -105,9 +105,12 @@ def main():
                     raise AssertionError("Placeholder icon: " + icon)
             checked_icons.add(route)
     # Reviewed artwork is checked in as PNG and must remain distinct and legible.
-    from weapon_skill_art import NAMES
+    from weapon_skill_art import NAMES, APPROVED_LOW_PALETTE, approved_low_palette
+    if not set(APPROVED_LOW_PALETTE) <= set(NAMES):
+        raise AssertionError("Approved palette exceptions must be in reviewed manifest")
     hashes={}
     quality_issues=[]
+    accepted_palette=[]
     for name in NAMES:
         raw = read(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
         digest=hashlib.sha256(raw).hexdigest()
@@ -121,7 +124,12 @@ def main():
         else: hashes[digest]=name
         if extrema!=(0,255): issues.append("Transparency")
         if occupied < 150: issues.append("Sparse skill silhouette")
-        if colors < 16: issues.append("Flat skill palette")
+        if im.size != (32,32): issues.append("Skill dimensions")
+        if colors < 16:
+            if approved_low_palette(name, digest, colors):
+                accepted_palette.append({"id":name,"sha256":digest,"rgba_values":colors,
+                                         "approval":"df8d4e8deeb7acc5a73a76f18fba5f7935148181"})
+            else: issues.append("Flat skill palette")
         if issues:
             quality_issues.append({"id":name,"sha256":digest,"rgba_values":colors,
                                    "occupied_pixels":occupied,"alpha_extrema":extrema,
@@ -130,6 +138,7 @@ def main():
             "weapons":len(rows),"creative_weapons":len(tab),"typed":sum(row["typed"] for row in rows),
             "models":len(checked_models),"item_textures":len(checked_textures),"hud_icons":len(checked_icons),
             "reviewed_manifest_sprites":len(NAMES),"quality_issues":quality_issues,
+            "approved_low_palette":accepted_palette,
             "artifact":str(args.jar) if args.jar else "processed resources", "game_starts":0}
     target=ROOT/"build/reports/refactoring/weapon-presentation-result.json"
     target.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")

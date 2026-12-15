@@ -213,3 +213,19 @@ NAMES += (
     "winter_queen_sweep",
     "winter_queen_switch",
 )
+
+# Exact owner-approved group 02, part 3, from df8d4e8deeb7acc5a73a76f18fba5f7935148181.
+# PNG SHA-256 and measured distinct RGBA values, including transparency.
+# These are source-art compatibility exceptions, not a lower general threshold.
+APPROVED_LOW_PALETTE = {
+    "poloz_serpent_grasp": ("f93639ace1a3d1f94f2d5ab1677f6df94147661fb7ab48747f741391c61f4ef4", 15),
+    "poloz_whip_earth_rift": ("c319d4a8eeb73face2f94b13a77422bb2d1cabdbe92ab3b4e82d23cc67a26131", 14),
+    "poloz_whip_spikes": ("79688a5f8b8ea7278ca8113dd00f18d6f736c56c24c24285f778319f90568d2d", 12),
+    "finist_bow_homing_target": ("23db79a7ce60e1a85a109540916b97aa3c7fc7f969fe4a7849e73ee5742110a2", 11),
+    "finist_bow_manual_aim": ("b7fb9b529e0093a9d68f150749855fcb16ac72f31a3f8b94c72154de9899e6ac", 15),
+    "serpent_crossbow_serpent_bolt": ("34356d37ba4e3622d3d4e4db0f830ad9510aa1186a45dfda6482204afe21a3d4", 13),
+}
+
+
+def approved_low_palette(name, digest, colors):
+    return APPROVED_LOW_PALETTE.get(name) == (digest, colors)
