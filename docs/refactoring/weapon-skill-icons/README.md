@@ -5,7 +5,7 @@
 | Группа | Нет текстур | Общие базовые пути | Строки заимствований/проверок | Перерисовать | Уточнить рисунок | Проверить маршрут |
 |---|---:|---:|---:|---:|---:|---:|
 | 01_badlands — Каменистые пустоши | 0 | 0 | 0 | 0 | 0 | 0 |
-| 02_steppe — Степное и змеиное оружие | 0 | 0 | 1 | 6 | 0 | 0 |
+| 02_steppe — Степное и змеиное оружие | 0 | 0 | 0 | 0 | 0 | 0 |
 | 03_end — Край | 0 | 0 | 0 | 43 | 0 | 0 |
 | 04_academy — Академия | 0 | 0 | 1 | 44 | 0 | 1 |
 | 05_winter — Зимнее оружие | 0 | 0 | 0 | 25 | 1 | 0 |
@@ -91,3 +91,8 @@
 | skarapeya_needle | SHIFT_LEFT_CLICK | both | skarapeya_needle_triple_shot |
 
 Обновлённые текстуры с прежним ID: `skarapeya_gusli_melody`, `skarapeya_gusli_poison_mode`, `skarapeya_gusli_venom_zone`, `skarapeya_gusli_wave`, `skarapeya_needle_venom_thread`.
+
+
+## Вторая группа — часть 3: Полоз, Финист и змеиный арбалет
+
+По согласованному листу заменены шесть существующих PNG 32×32 с прозрачным фоном и 15-цветной палитрой: `poloz_serpent_grasp`, `poloz_whip_earth_rift`, `poloz_whip_spikes`, `finist_bow_homing_target`, `finist_bow_manual_aim`, `serpent_crossbow_serpent_bolt`. ID и существующие HUD-маршруты сохранены. Оба посоха Велеса по ПКМ вызывают `summon(player,false)`; общий рисунок лесного призыва сохранён намеренно, отдельный степной призыв использует собственную иконку. Механики и cooldown не менялись. Gradle и игровой клиент не запускались.

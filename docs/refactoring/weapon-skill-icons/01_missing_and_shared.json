@@ -649,8 +649,9 @@
     {
       "weapon": "veles_staff, steppe_veles_staff",
       "existing_routes": "общий veles_staff_forest_guardian; если действие одно и то же, не дублировать без причины",
-      "status": "CHECK_SHARED_SEMANTICS",
-      "group": "02_steppe"
+      "status": "VERIFIED_SHARED_SEMANTICS",
+      "group": "02_steppe",
+      "resolution": "Both items use VelesStaffItem.use -> summon(player,false) on RMB; steppe summon has separate Shift+LMB icon."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 174,
+    "REDRAW": 168,
     "REFINE": 19,
     "ROUTE_CHECK": 1,
     "SHARED_RING_SWITCH": 1
@@ -9,13 +9,13 @@
   "icons": [
     {
       "icon_id": "finist_bow_homing_target",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "finist_bow_homing_target.png"
     },
     {
       "icon_id": "finist_bow_manual_aim",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "finist_bow_manual_aim.png"
     },
@@ -129,19 +129,19 @@
     },
     {
       "icon_id": "poloz_serpent_grasp",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "poloz_serpent_grasp.png"
     },
     {
       "icon_id": "poloz_whip_earth_rift",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "poloz_whip_earth_rift.png"
     },
     {
       "icon_id": "poloz_whip_spikes",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "poloz_whip_spikes.png"
     },
@@ -153,7 +153,7 @@
     },
     {
       "icon_id": "serpent_crossbow_serpent_bolt",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
       "source": "serpent_crossbow_serpent_bolt.png"
     },

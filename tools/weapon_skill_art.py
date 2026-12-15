@@ -80,3 +80,13 @@ NAMES += (
     "skarapeya_whip_strike",
     "skarapeya_whip_sweep",
 )
+
+# Owner-approved final steppe skill sprites.
+NAMES += (
+    "poloz_serpent_grasp",
+    "poloz_whip_earth_rift",
+    "poloz_whip_spikes",
+    "finist_bow_homing_target",
+    "finist_bow_manual_aim",
+    "serpent_crossbow_serpent_bolt",
+)
