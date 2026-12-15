@@ -1,0 +1,50 @@
+[
+  {
+    "id": "rune_thunder",
+    "size": 32,
+    "blob_sha": "1f545ee9da4efb201d831db590a2828d7092f85b",
+    "before_blob_sha": "13ac2ab7d02a18f02c1a7012aa844643df0165d0",
+    "source": "tools/rune-art-g02/rune_thunder.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_thunder.png"
+  },
+  {
+    "id": "rune_forest",
+    "size": 32,
+    "blob_sha": "9585bb7ab629fca56ec2018ff8016fa3e334fe60",
+    "before_blob_sha": "460549788c074b306253671fc5fd4c69b072d7e2",
+    "source": "tools/rune-art-g02/rune_forest.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_forest.png"
+  },
+  {
+    "id": "rune_midday",
+    "size": 32,
+    "blob_sha": "07030a25f2151fa16f0ae781741973f1ececc18e",
+    "before_blob_sha": "029571e332a67d6a35f548f0b442d93dca601817",
+    "source": "tools/rune-art-g02/rune_midday.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_midday.png"
+  },
+  {
+    "id": "rune_shadow",
+    "size": 32,
+    "blob_sha": "fa55091b74f7de4e0309a1eb817570ca2b0b7b2a",
+    "before_blob_sha": "14b90131d925ac6b31de38a70f554e0bd0c24f7b",
+    "source": "tools/rune-art-g02/rune_shadow.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_shadow.png"
+  },
+  {
+    "id": "rune_protection",
+    "size": 32,
+    "blob_sha": "b4f9a3f3a3a3b2bf2e098815aa7ffb8230023153",
+    "before_blob_sha": "7e5d84533f45f0fb4fe8f3fa640c71e3e5e23cb4",
+    "source": "tools/rune-art-g02/rune_protection.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_protection.png"
+  },
+  {
+    "id": "rune_life",
+    "size": 32,
+    "blob_sha": "d32cbbfa9ee952226e95c71debce0212172ccf82",
+    "before_blob_sha": "05bbece7fa5fa4aa0bbebd3adb92deb3db41479a",
+    "source": "tools/rune-art-g02/rune_life.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_life.png"
+  }
+]

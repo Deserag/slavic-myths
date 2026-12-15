@@ -15,6 +15,9 @@ signs=[[(7,11),(8,11),(8,10),(7,9),(6,8),(7,8),(8,8),(8,7),(7,6),(6,5)],[(6,5),(
 materials=['gray_concrete','blackstone','mossy_cobblestone','sandstone_top','purple_terracotta','stone','brown_terracotta','light_gray_concrete']
 inks=['cyan_terracotta','orange_terracotta','green_terracotta','yellow_terracotta','black_terracotta','gray_terracotta','green_terracotta','light_blue_terracotta']
 for i,name in enumerate(runes):
+ # #602: never replace the approved current G01/G02 inventory models with legacy voxel models.
+ if (R/f'tools/rune-art-g02/rune_{name}.png').is_file() or (R/f'tools/rune-art-g01/rune_{name}.png').is_file():
+  continue
  narrow=1 if name=='shadow' else 0;thick=.5 if name=='protection' else 0
  elems=[box([4+narrow,3,7],[11-narrow,12,9+thick]),box([3+narrow,5,7.1],[12-narrow,10,9+thick]),box([5,2,7.2],[9,13,9+thick])]
  for x,y in signs[i]:
