@@ -1,0 +1,3 @@
+# Equipment reference
+
+Single-item reference pages for the canonical weapon catalog (including non-weapon roles), armor, brewing and ingredients. The client uses registered inventory tooltips, durability and actual recipe snapshot, not duplicate combat values. No recipe does not imply a specific loot source. Existing authored entries and item IDs stay unchanged. Related links can be browsed in the reader, reference portraits are enabled, and navigation is sorted by section and title. Birch bark scroll moves to resources and ancient depths map to tools. Requires native build and visual acceptance.

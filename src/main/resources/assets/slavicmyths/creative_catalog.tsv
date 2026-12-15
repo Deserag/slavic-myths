@@ -1,7 +1,7 @@
 # registry path	tab registry path	progression group
 lore_book	slavicmyths	guides
-birch_bark_scroll	slavicmyths	guides
-ancient_depths_map	slavicmyths	guides
+birch_bark_scroll	resources	guides
+ancient_depths_map	tools	guides
 birch_bark	resources	natural
 animal_fat	resources	natural
 goat_hide	resources	natural

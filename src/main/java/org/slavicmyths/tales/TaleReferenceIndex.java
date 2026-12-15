@@ -136,10 +136,12 @@ public final class TaleReferenceIndex {
     public static boolean reference(String id){return id.startsWith("slavicmyths:catalog_")||id.startsWith("slavicmyths:manual_");}
     static String category(String path){
         if(path.equals("raft_2511_test")||path.endsWith("_spawn_egg")||path.endsWith("_preview"))return "";
+        if(org.slavicmyths.content.weapons.WeaponDefinitionCatalog.contains(path))return "weapons";
         var meta=CreativeCatalog.entry(path);
         if(meta!=null&&meta.tab().equals("hidden")&&!meta.group().contains("brewing_dedicated"))return "";
         if(path.startsWith("znakhar_"))return "znakharstvo";
-        if(path.startsWith("raft_")||path.startsWith("ship_")||path.startsWith("shipyard_")||path.equals("reinforced_sailcloth"))return "shipbuilding";
+        if(org.slavicmyths.brewing.Brewing.INGREDIENTS.contains(path))return "brewing_ingredients";
+                if(path.startsWith("raft_")||path.startsWith("ship_")||path.startsWith("shipyard_")||path.equals("reinforced_sailcloth"))return "shipbuilding";
         if(org.slavicmyths.brewing.Brewing.ITEMS.containsKey(path))return "brewing";
         if(meta!=null&&!meta.tab().equals("hidden")&&!meta.tab().equals("mobs"))return meta.tab();
         return meta==null?"other":"";
@@ -156,7 +158,12 @@ public final class TaleReferenceIndex {
         }
         var groups=new TreeMap<String,List<String>>();
         for(var id:new TreeSet<>(BuiltInRegistries.ITEM.keySet()))if(id.getNamespace().equals("slavicmyths")){
-            String tab=category(id.getPath());if(!tab.isEmpty())groups.computeIfAbsent(tab,k->new ArrayList<>()).add(id.toString());
+            String tab=category(id.getPath());
+            if(tab.equals("weapons")||tab.equals("armor")||tab.equals("brewing")||tab.equals("brewing_ingredients")){
+                var item=BuiltInRegistries.ITEM.get(id);
+                String key="slavicmyths:catalog_item_"+id.getPath();
+                entries.putIfAbsent(key,new TaleCatalog.Entry(key,"equipment","catalog_"+tab,"reference",item.getDescriptionId(),id.toString(),1,List.of("reference/"+id),List.of(),List.of()));
+            }else if(!tab.isEmpty())groups.computeIfAbsent(tab,k->new ArrayList<>()).add(id.toString());
         }
         for(var group:groups.entrySet()){
             var ids=group.getValue();for(int i=0;i<ids.size();i+=PAGE_SIZE){

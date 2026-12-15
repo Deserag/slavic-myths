@@ -52,7 +52,7 @@ public final class TaleScreen extends Screen {
     private net.minecraft.locale.Language contentLanguage;
     private String part="tales",chapter="",section="",selected="",deedGroup="";private int page=1,left,top,w,h,navWidth,navOffset,textOffset,panX,panY;private float zoom=1;
     private EditBox search;private String query="";private boolean map,drag;private double dragX,dragY;
-    private net.minecraft.world.entity.LivingEntity illustration;private String illustrated="";private int recipeIndex=-1;
+    private net.minecraft.world.entity.LivingEntity illustration;private String illustrated="";private int recipeIndex=-1,linkIndex=0;
     private Map<String,int[]> positionCache;private String positionKey="";
     @Override public void renderBackground(GuiGraphics g,int x,int y,float delta){g.fill(0,0,width,height,0x88100D0B);}
     @Override protected void renderBlurredBackground(float delta){}
@@ -91,12 +91,12 @@ public final class TaleScreen extends Screen {
     private Entry current(){return entriesById.get(selected);}
     private int stage(Entry e){return Math.max(e.initial,Math.clamp(snapshot.getCompound("Entries").getCompound(e.id).getInt("Stage"),0,4));}
     private Location location(){return new Location(part,chapter,section,selected,page);}
-    private void restore(Location l){releaseIllustration();part=l.part;chapter=l.chapter;section=l.section;selected=l.entry;page=l.page;textOffset=navOffset=0;map=snapshot.getCompound("Hints").contains(selected);recipeIndex=-1;init();}
+    private void restore(Location l){releaseIllustration();part=l.part;chapter=l.chapter;section=l.section;selected=l.entry;page=l.page;textOffset=navOffset=0;map=snapshot.getCompound("Hints").contains(selected);recipeIndex=-1;linkIndex=0;init();}
     private void remember(){forward.clear();history.push(location());if(history.size()>64)history.removeLast();}
     private void choosePart(String p){query="";deedGroup="";panX=panY=0;saved.put(part,location());remember();restore(saved.getOrDefault(p,new Location(p,"","","",1)));}
-    private void select(Entry e){releaseIllustration();remember();part=e.part;chapter=e.chapter;section=e.section;selected=e.id;page=1;textOffset=0;map=snapshot.getCompound("Hints").contains(e.id);recipeIndex=-1;if(!e.reference)PacketDistributor.sendToServer(new TaleNetwork.Read(e.id));sound("book.page");init();}
+    private void select(Entry e){releaseIllustration();remember();part=e.part;chapter=e.chapter;section=e.section;selected=e.id;page=1;textOffset=0;map=snapshot.getCompound("Hints").contains(e.id);recipeIndex=-1;linkIndex=0;if(!e.reference)PacketDistributor.sendToServer(new TaleNetwork.Read(e.id));sound("book.page");init();}
     private Component heading(String type,String key){return Component.translatable("tales."+type+"."+key);}
-    private boolean portrait(){var e=current();return sidebar&&!part.equals("deeds")&&e!=null&&stage(e)>=2&&h>=320&&navWidth>=140;}
+    private boolean portrait(){var e=current();return sidebar&&!part.equals("deeds")&&e!=null&&(e.reference||stage(e)>=2)&&h>=320&&navWidth>=140;}
     private int rows(){return Math.max(1,(h-87-(portrait()?85:0))/18);}
     private void button(int x,int y,int width,int height,Component text,boolean active,Runnable action){var b=FolkUi.button(x,y,width,height,text,false,v->action.run());b.active=active;addRenderableWidget(b);}
     @Override protected void init(){
@@ -134,7 +134,14 @@ public final class TaleScreen extends Screen {
                 }else{button(rx,top+h-49,Math.min(rw,160),20,Component.translatable("navigation.search.open"),true,()->{map=!map;textOffset=0;});}
             }
             else if((e.reference||stage(e)>=3)&&!e.recipes.isEmpty()){int bw=Math.max(24,(rw-8)/3);button(rx,top+h-49,bw,20,Component.literal("‹"),recipeIndex>=0,()->{recipeIndex--;textOffset=0;init();});button(rx+bw+4,top+h-49,bw,20,Component.translatable(recipeIndex<0?"tales.recipe.open":"tales.recipe.back"),true,()->{recipeIndex=recipeIndex<0?0:-1;textOffset=0;init();});button(rx+2*(bw+4),top+h-49,Math.max(20,rw-2*(bw+4)),20,Component.literal("›"),recipeIndex+1<e.recipes.size(),()->{recipeIndex++;textOffset=0;init();});}
-            else if(!e.links.isEmpty()){String link=e.links.get(0);Entry target=entriesById.get(link);if(target!=null)button(rx,top+h-49,Math.min(rw,150),20,Component.translatable(target.title),true,()->select(target));}
+            else if(!e.links.isEmpty()){
+                var targets=e.links.stream().map(entriesById::get).filter(Objects::nonNull).toList();
+                if(!targets.isEmpty()){linkIndex=Math.clamp(linkIndex,0,targets.size()-1);Entry target=targets.get(linkIndex);
+                    int arrow=targets.size()>1?24:0;
+                    if(arrow>0){button(rx,top+h-49,arrow,20,Component.literal("‹"),linkIndex>0,()->{linkIndex--;init();});button(rx+rw-arrow,top+h-49,arrow,20,Component.literal("›"),linkIndex+1<targets.size(),()->{linkIndex++;init();});}
+                    button(rx+arrow,top+h-49,Math.max(20,rw-2*arrow),20,Component.translatable(target.title),true,()->select(target));
+                }
+            }
         }
     }
     private final List<AbstractWidget> navigation=new ArrayList<>();
@@ -169,7 +176,7 @@ public final class TaleScreen extends Screen {
                 for(var group:chapters.entrySet()){
                     String key=category+"/"+group.getKey();boolean chapterOpen=!query.isBlank()||expanded.contains(key)||category.equals(part)&&chapter.equals(group.getKey());
                     rows.add(new NavRow(Component.literal(chapterOpen?"  ▾ ":"  ▸ ").append(heading("chapter",group.getKey())),category.equals(part)&&chapter.equals(group.getKey()),()->{if(chapterOpen){expanded.remove(key);if(category.equals(part)&&chapter.equals(group.getKey()))chapter="";}else expanded.add(key);rebuildNavigation();}));
-                    if(chapterOpen)for(Entry entry:group.getValue())rows.add(new NavRow(Component.literal(entry.reference?"    · ":stage(entry)>=2?"    ● ":"    ○ ").append(entryLabel(entry)),selected.equals(entry.id),()->select(entry)));
+                    if(chapterOpen)for(Entry entry:group.getValue().stream().sorted(Comparator.comparing(Entry::section).thenComparing(e->entryLabel(e).getString(),String.CASE_INSENSITIVE_ORDER)).toList())rows.add(new NavRow(Component.literal(entry.reference?"    · ":stage(entry)>=2?"    ● ":"    ○ ").append(entryLabel(entry)),selected.equals(entry.id),()->select(entry)));
                 }
             }
         }
@@ -180,7 +187,7 @@ public final class TaleScreen extends Screen {
             widget.setTooltip(Tooltip.create(row.label));navigation.add(widget);addRenderableWidget(widget);
         }
     }
-    private Component entryLabel(Entry e){var label=Component.translatable(e.title);if(!e.items.isEmpty()){String n=e.id.substring(e.id.lastIndexOf('_')+1);label.append(" · ").append(n.replaceFirst("^0+(?!$)",""));}return label;}
+    private Component entryLabel(Entry e){var label=Component.translatable(e.title);if(!e.items.isEmpty()&&!e.id.startsWith("slavicmyths:catalog_item_")){String n=e.id.substring(e.id.lastIndexOf('_')+1);label.append(" · ").append(n.replaceFirst("^0+(?!$)",""));}return label;}
     private boolean matches(Entry e){if(query.isBlank())return true;String name=entryLabel(e).getString()+" "+heading("chapter",e.chapter).getString()+" "+e.id;if(UiSearch.matches(query,name))return true;for(String item:e.items)if(UiSearch.matches(query,icon(item).getHoverName().getString()+" "+item))return true;return false;}
     private int contentX(){return left+(sidebar?navWidth+20:14);}
     private int contentWidth(){return Math.max(30,left+w-14-contentX());}
@@ -200,6 +207,7 @@ public final class TaleScreen extends Screen {
         if(e==null)return Component.translatable(part.equals("quests")?"tales.quest.none":"tales.locked");
         if(stage(e)==0)return Component.translatable("tales.locked");
         if(recipeIndex>=0&&recipeIndex<e.recipes.size())return Component.translatable("tales.recipe.counter",recipeIndex+1,e.recipes.size()).append("\n\n").append(TaleRecipeText.display(snapshot.getCompound("Recipes").getString(e.recipes.get(recipeIndex))));
+        if(e.id.startsWith("slavicmyths:catalog_item_")&&e.items.size()==1)return TaleItemText.display(icon(e.items.getFirst()),!e.recipes.isEmpty());
         if(!e.items.isEmpty()){var out=Component.translatable("tales.catalog.items");for(String item:e.items)out.append("\n\n• ").append(icon(item).getHoverName());return out;}
         String suffix=switch(page){case 2->"discovered";case 3->"studied";case 4->"verified";default->"rumor";};
         String contentKey="tales.entry."+e.id.split(":",2)[1]+"."+suffix;Component content=net.minecraft.locale.Language.getInstance().has(contentKey)?Component.translatable(contentKey):!e.entity.isEmpty()?Component.translatable("tales.catalog.entity",entryLabel(e)):Component.translatable("tales.locked");
@@ -226,6 +234,8 @@ public final class TaleScreen extends Screen {
         return icons.computeIfAbsent(id,key->{var location=ResourceLocation.tryParse(key);return location==null?ItemStack.EMPTY:new ItemStack(BuiltInRegistries.ITEM.get(location));});
     }
     @Override public void render(GuiGraphics g,int mx,int my,float delta){renderBackground(g,mx,my,delta);FolkUi.frame(g,left,top,w,h);
+        if(sidebar){g.fill(left+10,top+49,left+navWidth+14,top+h-25,0xffd7c19a);g.fill(left+navWidth+17,top+50,left+navWidth+19,top+h-25,0xffbaa079);}
+        g.fill(contentX(),top+91,left+w-14,top+92,0xffb49a70);
         if(sidebar)g.fill(left+navWidth+15,top+50,left+navWidth+17,top+h-7,0xff806447);
         g.drawString(font,font.plainSubstrByWidth(title.getString(),Math.max(20,w-140)),left+59,top+9,FolkUi.GOLD,false);
         int rx=contentX(),rw=contentWidth();
