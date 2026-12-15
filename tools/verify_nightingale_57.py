@@ -1,5 +1,6 @@
 """Nightingale #57 resource/native/JAR checks; no runtime launch or acceptance."""
 from pathlib import Path
+from historical_pose_fixtures import read_frozen
 from PIL import Image
 import subprocess,sys,json,gzip,hashlib,zipfile
 R=Path(__file__).resolve().parents[1];BASE='a3a47d1e';checks=[]
@@ -15,7 +16,7 @@ def main():
  snap={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in expected if not any(n in p for n in ['NightingaleModel','NightingalePoses'])}
  subprocess.run([sys.executable,str(R/'tools/boss_reimplementation_resources.py'),'--nightingale-model-only'],cwd=R,check=True,capture_output=True)
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic generator '+p)
- before=json.loads(gzip.decompress((R/'docs/implementation/nightingale-57/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/nightingale-57/after-native.json.gz').read_bytes()))
+ before=json.loads(gzip.decompress(read_frozen(R,'docs/implementation/nightingale-57/before-native.json.gz')));after=json.loads(gzip.decompress((R/'build/nightingale-57/after-native.json.gz').read_bytes()))
  check(before['tugarin_controls']==after['tugarin_controls'],'Exact six native Tugarin control samples unchanged')
  bounds={}
  for form in ['first','second']:

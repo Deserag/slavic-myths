@@ -1,5 +1,6 @@
 """#54 native asset/production checks. Source proof, never in-game acceptance."""
 from pathlib import Path
+from historical_pose_fixtures import read_frozen
 import sys,json,gzip,hashlib,subprocess,zipfile,runpy
 from PIL import Image
 R=Path(__file__).resolve().parents[1];BASE='8888d0e1';checks=[]
@@ -13,7 +14,7 @@ def main():
  runpy.run_path(str(R/'tools/grey_wolf_resources.py'),run_name='__main__')
  for p,digest in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==digest,'Generator reproduces '+p)
  im=Image.open(R/'src/main/resources/assets/slavicmyths/textures/entity/grey_wolf.png');im.load();check(im.size==(512,512) and im.mode=='RGB','Native authored atlas dimensions; opaque RGB')
- data=json.loads(gzip.decompress((R/'build/grey-wolf-54/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress((R/'docs/implementation/grey-wolf-54/before-native.json.gz').read_bytes()));check(set(data)==set(before) and len(data)==15,'Same 15 actual production state/move pose samples')
+ data=json.loads(gzip.decompress((R/'build/grey-wolf-54/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress(read_frozen(R,'docs/implementation/grey-wolf-54/before-native.json.gz')));check(set(data)==set(before) and len(data)==15,'Same 15 actual production state/move pose samples')
  for key,faces in data.items():
   for face in faces:
    for v in face:check(len(v)==5 and all(-1e6<x<1e6 for x in v) and 0<=v[3]<=1 and 0<=v[4]<=1,'Finite actual mesh/UV '+key)

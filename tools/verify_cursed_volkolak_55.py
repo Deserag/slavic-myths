@@ -1,5 +1,6 @@
 """Offline source/asset/JAR gates for #55. No game launch, no owner acceptance."""
 from pathlib import Path
+from historical_pose_fixtures import read_frozen
 from PIL import Image
 import sys,json,gzip,hashlib,subprocess,zipfile
 R=Path(__file__).resolve().parents[1];BASE='957b1055';checks=[]
@@ -17,7 +18,7 @@ def main():
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic model-only generation '+p)
  for suffix in ['', '_eyes']:
   im=Image.open(R/('src/main/resources/assets/slavicmyths/textures/entity/cursed_volkolak'+suffix+'.png'));im.load();check(im.size==(512,512),'Authored atlas dimensions '+suffix)
- after=json.loads(gzip.decompress((R/'build/cursed-55/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress((R/'docs/implementation/cursed-volkolak-55/before-native.json.gz').read_bytes()));check(set(after)==set(before) and len(after)==37,'Same native 37 pose samples before/after')
+ after=json.loads(gzip.decompress((R/'build/cursed-55/after-native.json.gz').read_bytes()));before=json.loads(gzip.decompress(read_frozen(R,'docs/implementation/cursed-volkolak-55/before-native.json.gz')));check(set(after)==set(before) and len(after)==37,'Same native 37 pose samples before/after')
  def bounds(faces,depth):
   vertices=[v for f in faces for v in f];return [[min(v[i] for v in vertices)*(depth if i==2 else 1)/16,max(v[i] for v in vertices)*(depth if i==2 else 1)/16] for i in range(3)]
  b={k:bounds(after[k],.68) for k in ['quad','upright','escape_19','escape_49','escape_87']}

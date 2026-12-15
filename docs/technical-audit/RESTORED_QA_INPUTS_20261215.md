@@ -18,3 +18,12 @@
 Восстановление файлов не утверждает совместимость всех старых тестов с изменившимися моделями, пакетами Java или текущими версиями. Не запускались генераторы, которые изменяют ресурсы, и не выполнялся игровой клиент. Новые сырые отчёты сохранять вне Git. Удаление входов возможно только после проверки всех потребителей и утверждения замены.
 
 Уточнение прохода 20: `crossbow-string-source.json` создаётся `verify_issue222_strings.py`, подтверждённого читающего потребителя не найдено. Ошибочно восстановленный файл снова исключён из рабочего дерева, оригинал доступен по [архивной ссылке](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/weapons87/issue217/crossbow-string-source.json). Скрипт создаёт родительский каталог самостоятельно; контракт проверок не изменён.
+
+### Проход 25 — дополнительные защищённые входы
+
+| Путь | Git blob SHA | Назначение |
+|---|---|---|
+| [docs/implementation/skim-77/after/authored-rig.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/skim-77/after/authored-rig.json) | `540bb37c7f1f4667cee6429a9f0083d700eecf9a` | Авторский rig для генератора TrophySkimMesh |
+| [docs/implementation/loot276-20261026/template-loot-markers.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/loot276-20261026/template-loot-markers.json) | `848cecfa2365ba73cb9dba9d263d6a1078beb6dc` | Зафиксированные маркеры контейнеров для loot276_l1_model |
+
+Четыре крупных исторических pose-эталона не дублируются в рабочем дереве: tools/historical_pose_fixtures.py читает их из архивного Git commit с проверкой исходного blob SHA. Это не разрешение пересоздавать ожидаемые позы и не утверждение прохождения старых тестов.

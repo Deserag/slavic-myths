@@ -11,7 +11,9 @@
     "docs/implementation/weapons87/spear-native-inputs.json": "8458cfc829f87c7620b4c6c9888b1af9784d32ab",
     "docs/implementation/weapons87/whip-native-inputs.json": "bf58981e558ffc59edd7ffdbdcded797fcc300be",
     "docs/implementation/nether-creature-balance/NEW_NETHER_ENTITIES.tsv": "5cea7336b3a73ec4a195272adfe158abab5349e3",
-    "docs/audit/creatures-1.9.8.1/CREATURES.csv": "87b265fec3c777956777aa4bd0f4104c4f1e281a"
+    "docs/audit/creatures-1.9.8.1/CREATURES.csv": "87b265fec3c777956777aa4bd0f4104c4f1e281a",
+    "docs/implementation/skim-77/after/authored-rig.json": "540bb37c7f1f4667cee6429a9f0083d700eecf9a",
+    "docs/implementation/loot276-20261026/template-loot-markers.json": "848cecfa2365ba73cb9dba9d263d6a1078beb6dc"
   },
   "required_paths": [
     "docs/implementation/advancements-v4/ARMOR_COLLECTIONS.json",

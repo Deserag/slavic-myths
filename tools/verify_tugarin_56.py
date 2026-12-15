@@ -1,5 +1,6 @@
 """#56 native/source/JAR evidence; never runtime or owner acceptance."""
 from pathlib import Path
+from historical_pose_fixtures import read_frozen
 from PIL import Image
 import subprocess,sys,json,gzip,hashlib,zipfile
 R=Path(__file__).resolve().parents[1];BASE='bcec6355';checks=[]
@@ -16,7 +17,7 @@ def main():
  snap={p:hashlib.sha256((R/p).read_bytes()).hexdigest() for p in expected if not any(n in p for n in ['WorldBossModel','TugarinPoses'])}
  subprocess.run([sys.executable,str(R/'tools/boss_reimplementation_resources.py'),'--tugarin-model-only'],cwd=R,check=True,capture_output=True)
  for p,h in snap.items():check(hashlib.sha256((R/p).read_bytes()).hexdigest()==h,'Deterministic Tugarin generator '+p)
- before=json.loads(gzip.decompress((R/'docs/implementation/tugarin-56/before-native.json.gz').read_bytes()));after=json.loads(gzip.decompress((R/'build/tugarin-56/after-native.json.gz').read_bytes()))
+ before=json.loads(gzip.decompress(read_frozen(R,'docs/implementation/tugarin-56/before-native.json.gz')));after=json.loads(gzip.decompress((R/'build/tugarin-56/after-native.json.gz').read_bytes()))
  for form in ['likho','mor_likho']:check(after[form]==before[form],'Exact all-44-pose native geometry preservation '+form)
  for form in ['warrior','serpent']:
   check(set(before[form])==set(after[form]) and len(after[form])==44,'Same 44 native pose samples '+form)
