@@ -95,6 +95,23 @@ public final class EndRuneEffects {
         var root=state(p);if(root.contains("rift_pending",10))return;
         var tag=new CompoundTag();tag.putUUID("target",t.getUUID());tag.putString("world",p.level().dimension().location().toString());tag.putLong("due",now(p)+EndRuneRules.RIFT_DELAY);tag.putFloat("damage",damage*.6F);root.put("rift_pending",tag);fx(p,t,ParticleTypes.REVERSE_PORTAL,24);
     }
+    private static void stars(ServerPlayer p,LivingEntity t,float damage){
+        var root=state(p);if(root.contains("stars_pending",10))return;
+        var q=new CompoundTag();q.putUUID("target",t.getUUID());q.putString("world",p.level().dimension().location().toString());q.putLong("expires",now(p)+40);q.putFloat("damage",damage*.3F);
+        for(int i=0;i<2;i++){var pos=t.position().add(i==0?-2.5:2.5,t.getBbHeight()+1.5,0);var v=new CompoundTag();v.putDouble("x",pos.x);v.putDouble("y",pos.y);v.putDouble("z",pos.z);q.put("star"+i,v);}
+        root.put("stars_pending",q);
+    }
+    private static void tickStars(ServerPlayer p,CompoundTag root,long time){
+        if(!root.contains("stars_pending",10))return;
+        var q=root.getCompound("stars_pending");var w=p.serverLevel();
+        if(!eligible(p)||time>q.getLong("expires")||!q.hasUUID("target")||!q.getString("world").equals(p.level().dimension().location().toString())||!(w.getEntity(q.getUUID("target")) instanceof LivingEntity t)||!enemy(p,t)||p.distanceToSqr(t)>4096){root.remove("stars_pending");return;}
+        for(int i=0;i<2;i++){String key="star"+i;if(!q.contains(key,10))continue;var v=q.getCompound(key);var pos=new Vec3(v.getDouble("x"),v.getDouble("y"),v.getDouble("z"));var delta=t.position().add(0,t.getBbHeight()*.5,0).subtract(pos);var next=pos.add(delta.normalize().scale(Math.min(.8,delta.length())));
+            if(!w.hasChunkAt(BlockPos.containing(pos))||!w.hasChunkAt(BlockPos.containing(next))||w.clip(new net.minecraft.world.level.ClipContext(pos,next,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p)).getType()!=net.minecraft.world.phys.HitResult.Type.MISS){q.remove(key);continue;}
+            w.sendParticles(ParticleTypes.END_ROD,next.x,next.y,next.z,3,.06,.06,.06,.01);
+            if(delta.length()<=.8){q.remove(key);bonus(p,t,q.getFloat("damage"));}else{v.putDouble("x",next.x);v.putDouble("y",next.y);v.putDouble("z",next.z);}
+        }
+        if(!q.contains("star0",10)&&!q.contains("star1",10))root.remove("stars_pending");
+    }
     private static boolean boss(LivingEntity t){return CombatTargeting.bossMode(t)||t.getType().is(CombatTargeting.BOSS);}
     private static void sleep(ServerPlayer p,LivingEntity t,ItemStack w,float damage){
         var tag=t.getPersistentData();if(tag.getLong("EndRuneSleepReady")>now(p))return;
@@ -171,6 +188,7 @@ public final class EndRuneEffects {
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||e.getEntity() instanceof Player||!enemy(p,e.getEntity()))return;
         var t=e.getEntity();var w=weapon(p,e.getSource());if(!primary(e.getSource(),w))return;
         float damage=e.getNewDamage();
+        if(has(w,"pursuing_star_v")&&count(p,t,w,"pursuing_star_v"))stars(p,t,damage);
         if(has(w,"dragon_heritage_v"))dragon(p,t,w,damage);
         if(has(w,"eternal_sleep_v"))sleep(p,t,w,damage);
         if(has(w,"oblivion_v"))oblivion(p,t,w,damage);
@@ -189,7 +207,7 @@ public final class EndRuneEffects {
         double speed=phase?(root.getLong("phase_until")>time?.75:.15):0;
         var a=p.getAttribute(Attributes.MOVEMENT_SPEED);if(a!=null){var old=a.getModifier(SPEED);if(old==null||old.amount()!=speed){if(old!=null)a.removeModifier(SPEED);if(speed!=0)a.addTransientModifier(new AttributeModifier(SPEED,speed,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}}
         if(!phase)root.remove("phase_until");
-        rain(p,root,time);
+        rain(p,root,time);tickStars(p,root,time);
         if(root.contains("rift_pending",10)){var tag=root.getCompound("rift_pending");long due=tag.getLong("due");if(time<due)return;root.remove("rift_pending");
             if(!eligible(p)||time-due>40||!tag.hasUUID("target")||!tag.getString("world").equals(p.level().dimension().location().toString()))return;
             if(p.serverLevel().getEntity(tag.getUUID("target")) instanceof LivingEntity t&&enemy(p,t)&&p.distanceToSqr(t)<=4096){fx(p,t,ParticleTypes.REVERSE_PORTAL,40);for(var v:around(p,t,4))bonus(p,v,tag.getFloat("damage"));}

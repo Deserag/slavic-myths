@@ -10091,4 +10091,18 @@
   "item.slavicmyths.rune_primordial_mor_v": "Rune of Primordial Mor V",
   "item.slavicmyths.rune_primordial_mor_v.desc": "Each hit inflicts Academy Mor for 6 s, boosts its periodic damage by 50%; every third hit infects up to 5 nearby enemies within 6 blocks.",
   "item.slavicmyths.rune_primordial_mor_v.compatible": "Compatible: high-tier weapons"
+,
+  "item.slavicmyths.rune_pursuing_star_v": "Pursuing Star Rune V",
+  "item.slavicmyths.rune_pursuing_star_v.desc": "Every third hit launches two homing stars (30% damage each); arrow speed +25%.",
+  "item.slavicmyths.rune_pursuing_star_v.compatible": "Bow or staff",
+  "item.slavicmyths.rune_clarity_v": "Clarity Rune V",
+  "item.slavicmyths.rune_clarity_v.desc": "Blocks one finite harmful effect every 20 s; other finite harmful effects last 25% less.",
+  "item.slavicmyths.rune_clarity_v.compatible": "Helmet",
+  "item.slavicmyths.rune_distortion_v": "Distortion Rune V",
+  "item.slavicmyths.rune_distortion_v.desc": "Defers 30% of incoming damage over 5 s; deferred damage reduced by 20%.",
+  "item.slavicmyths.rune_distortion_v.compatible": "Chestplate",
+  "item.slavicmyths.rune_weightlessness_v": "Weightlessness Rune V",
+  "item.slavicmyths.rune_weightlessness_v.desc": "Granted flight speed +20%; item-use slowdown halved.",
+  "item.slavicmyths.rune_weightlessness_v.compatible": "Leggings",
+  "death.attack.end_rune_debt": "%1$s succumbed to distortion"
 }

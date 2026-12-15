@@ -131,7 +131,11 @@ public enum RuneKey {
     ETERNAL_SLEEP_V("eternal_sleep_v"),
     CONSTELLATIONS_V("constellations_v"),
     OBLIVION_V("oblivion_v"),
-    PRIMORDIAL_MOR_V("primordial_mor_v");
+    PRIMORDIAL_MOR_V("primordial_mor_v"),
+    PURSUING_STAR_V("pursuing_star_v"),
+    CLARITY_V("clarity_v"),
+    DISTORTION_V("distortion_v"),
+    WEIGHTLESSNESS_V("weightlessness_v");
 
     public static final List<String> IDS = Arrays.stream(values()).map(RuneKey::id).toList();
     private final String id;

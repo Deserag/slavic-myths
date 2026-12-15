@@ -60,7 +60,7 @@ public final class RpgEvents {
   if(Runes.has(bow,"midday")&&arrow.isCritArrow()&&RuneEffects.day(p))damage*=RuneDefinition.n("midday","bow_multiplier");
   if(Runes.has(bow,"shadow")&&RuneEffects.dark(p))damage*=RuneDefinition.n("shadow","bow_multiplier");
   if(Runes.has(bow,"forest")&&RuneEffects.forest(p))speed+=RuneDefinition.n("forest","arrow_speed");
-  speed=1+Math.min(RuneBalance.PROJECTILE_CAP,speed-1+RuneRuntime.projectileBonus(bow));arrow.setBaseDamage(damage);arrow.setDeltaMovement(arrow.getDeltaMovement().scale(speed));
+  speed=1+Math.min(RuneBalance.PROJECTILE_CAP,speed-1+RuneRuntime.projectileBonus(bow));if(org.slavicmyths.content.runes.Runes.has(bow,"pursuing_star_v")&&org.slavicmyths.content.runes.end.EndRunes.supports(bow,"pursuing_star_v"))speed*=1.25;arrow.setBaseDamage(damage);arrow.setDeltaMovement(arrow.getDeltaMovement().scale(speed));
   if(RuneRuntime.projectileBonus(bow)>0&&p.level() instanceof net.minecraft.server.level.ServerLevel world)world.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD,arrow.getX(),arrow.getY(),arrow.getZ(),3,.05,.05,.05,0);
  }
  @SubscribeEvent public static void hurt(LivingIncomingDamageEvent e){

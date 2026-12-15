@@ -10107,4 +10107,18 @@
   "item.slavicmyths.rune_primordial_mor_v": "Руна первородного мора V",
   "item.slavicmyths.rune_primordial_mor_v.desc": "Каждый удар накладывает Мор Академии на 6 с, усиливает его периодический урон на 50%; каждый третий заражает до 5 соседних врагов в радиусе 6.",
   "item.slavicmyths.rune_primordial_mor_v.compatible": "Совместимость: высокоуровневое оружие"
+,
+  "item.slavicmyths.rune_pursuing_star_v": "Руна преследующей звезды V",
+  "item.slavicmyths.rune_pursuing_star_v.desc": "Каждое третье попадание выпускает две преследующие звезды (по 30% урона); скорость стрел +25%.",
+  "item.slavicmyths.rune_pursuing_star_v.compatible": "Лук или посох",
+  "item.slavicmyths.rune_clarity_v": "Руна ясности V",
+  "item.slavicmyths.rune_clarity_v.desc": "Блокирует один конечный вредный эффект раз в 20 с; длительность остальных −25%.",
+  "item.slavicmyths.rune_clarity_v.compatible": "Шлем",
+  "item.slavicmyths.rune_distortion_v": "Руна искажения V",
+  "item.slavicmyths.rune_distortion_v.desc": "30% полученного урона распределяется на следующие 5 с, отложенная часть уменьшается на 20%.",
+  "item.slavicmyths.rune_distortion_v.compatible": "Нагрудник",
+  "item.slavicmyths.rune_weightlessness_v": "Руна невесомости V",
+  "item.slavicmyths.rune_weightlessness_v.desc": "Скорость разрешённого полёта +20%, замедление при использовании предметов уменьшается наполовину.",
+  "item.slavicmyths.rune_weightlessness_v.compatible": "Поножи",
+  "death.attack.end_rune_debt": "%1$s пал от искажения"
 }

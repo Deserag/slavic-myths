@@ -37,7 +37,10 @@ public final class EndRunes {
         if(!EndRuneRules.v(id)||s.isEmpty()||Runes.capacity(s)<=0)return false;
         boolean high=endEquipment(s)||Runes.capacity(s)>=3||s.getItem() instanceof TieredItem t&&t.getTier()==Tiers.NETHERITE;
         if(!high)return false;
-        if(id.equals("phase_trail_v")||id.equals("eternal_light_v"))return s.getItem() instanceof ArmorItem a&&a.getType()==(id.equals("phase_trail_v")?ArmorItem.Type.BOOTS:ArmorItem.Type.CHESTPLATE);
+        var slot=switch(id){case "phase_trail_v"->ArmorItem.Type.BOOTS;case "eternal_light_v","distortion_v"->ArmorItem.Type.CHESTPLATE;case "clarity_v"->ArmorItem.Type.HELMET;case "weightlessness_v"->ArmorItem.Type.LEGGINGS;default->null;};
+        if(slot!=null)return s.getItem() instanceof ArmorItem a&&a.getType()==slot;
+        if(id.equals("constellations_v"))return EndWeapons.spec(s)!=null&&!EndWeapons.spec(s).support()||AcademyRewards.spec(s)!=null;
+        if(id.equals("pursuing_star_v"))return Set.of("bow","staff").contains(weaponCategory(s));
         String c=weaponCategory(s);
         if(id.equals("rift_v"))return Set.of("sword","dagger","spear","heavy","whip","staff").contains(c);
         return Set.of("sword","dagger","spear","heavy","whip","staff","bow").contains(c);

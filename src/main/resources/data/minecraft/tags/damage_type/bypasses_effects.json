@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "slavicmyths:reward_reflection"
+    "slavicmyths:reward_reflection",
+    "slavicmyths:end_rune_debt"
   ]
 }

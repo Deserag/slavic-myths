@@ -19,8 +19,11 @@ public final class FieldBowClient {
     }
     @SubscribeEvent public static void movement(MovementInputUpdateEvent event) {
         var player=event.getEntity();
-        if(player.isUsingItem()&&!player.isPassenger()&&player.getUseItem().getItem() instanceof FieldBowItem bow) {
-            float factor=bow.heavy?(player.getTicksUsingItem()>=bow.drawTicks()?.6F:1):2F;
+        if(player.isUsingItem()&&!player.isPassenger()) {
+            float factor=1F;
+            if(player.getUseItem().getItem() instanceof FieldBowItem bow)factor=bow.heavy?(player.getTicksUsingItem()>=bow.drawTicks()?.6F:1):2F;
+            var legs=player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS);
+            if(org.slavicmyths.content.runes.Runes.has(legs,"weightlessness_v")&&org.slavicmyths.content.runes.end.EndRunes.supports(legs,"weightlessness_v"))factor=(factor+5F)/2F;
             event.getInput().forwardImpulse*=factor;event.getInput().leftImpulse*=factor;
         }
     }
