@@ -1003,7 +1003,7 @@ broken_watch_horn	magic	bosses_21x
 darkened_waymark	magic	bosses_21x
 mourning_circlet	magic	bosses_21x
 charred_signal_ribbon	magic	bosses_21x
-legendary_soul	magic	bosses_21x
+legendary_soul	hidden	legacy_soul
 scroll_of_waning	magic	bosses_21x
 scroll_of_last_call	magic	bosses_21x
 amulet_of_the_faded	magic	bosses_21x
@@ -1193,7 +1193,7 @@ agneya_ingot	resources	boss_material
 neveya_ingot	resources	boss_material
 lomeya_ingot	resources	boss_material
 nether_soul_iv	magic	components
-nether_soul_v	resources	boss_material
+nether_soul_v	hidden	legacy_soul
 hunter_bow_core	resources	boss_material
 empowered_infernal_bow	weapons	nether_special
 viy_eye	accessories	boss_loot
