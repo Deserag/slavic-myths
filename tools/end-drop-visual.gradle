@@ -1,0 +1,25 @@
+allprojects { afterEvaluate {
+ sourceSets { endDropVisual { java.srcDir 'tools/end-drop/visual'; resources.srcDir 'tools/end-drop/visual-resources' } }
+ sourceSets.endDropVisual.compileClasspath += sourceSets.main.output+sourceSets.main.compileClasspath
+ sourceSets.endDropVisual.runtimeClasspath += sourceSets.main.runtimeClasspath-sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_enddropqa'){sourceSet sourceSets.endDropVisual}
+ neoForge.runs { endDropVisual {
+  type='client';sourceSet=sourceSets.endDropVisual;loadedMods.set([qa]);gameDirectory=file('work/end-drop/hosted-client')
+  programArguments.addAll('--width','1280','--height','800');jvmArgument '-Xmx3G';jvmArgument '-XX:ActiveProcessorCount=2'
+  systemProperty 'enddrop.visualOutput',file('build/end-drop-native').absolutePath
+ } }
+ tasks.named('runEndDropVisual'){
+  dependsOn tasks.named('jar')
+  doFirst{
+   if(System.getenv('GITHUB_ACTIONS')!='true'||System.getenv('RUNNER_ENVIRONMENT')!='github-hosted')throw new GradleException('Hosted visual QA only')
+   def d=neoForge.runs.endDropVisual.gameDirectory.get().asFile;d.mkdirs()
+   copy{from tasks.named('jar').get().archiveFile;into new File(d,'mods')}
+   new File(d,'options.txt').text='onboardAccessibility:false\nsoundCategory_master:0.0\nfullscreen:false\n'
+   delete file('build/end-drop-native')
+  }
+  doLast{
+   def out=file('build/end-drop-native/finished.json')
+   if(!out.isFile()||!out.text.contains('CAPTURE_COMPLETE_NOT_VISUAL_ACCEPTANCE'))throw new GradleException('End weapon visual capture incomplete')
+  }
+ }
+} }

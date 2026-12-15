@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="Test fixture only"
+[[mods]]
+modId="slavicmyths_enddropqa"
+version="1"
+displayName="End weapon visual QA"
+[[dependencies.slavicmyths_enddropqa]]
+modId="slavicmyths"
+type="required"
+versionRange="[2.0,)"
+ordering="AFTER"
+side="BOTH"
