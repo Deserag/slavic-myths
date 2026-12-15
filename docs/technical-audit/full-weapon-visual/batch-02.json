@@ -93,5 +93,7 @@
     "build\\visual-qa\\weapons\\batch-02\\validated-frames\\badlands_crossbow-draw-12.png",
     "build\\visual-qa\\weapons\\batch-02\\validated-frames\\badlands_crossbow-draw-24.png",
     "build\\visual-qa\\weapons\\batch-02\\validated-frames\\badlands_crossbow-draw-6.png"
-  ]
+  ],
+  "crossbow_full_charge_status": "PASS",
+  "crossbow_full_charge_reason": "Actual native charged state asserted after holding then releasing use; 13 full-resolution frames captured, charged frame inspected."
 }
