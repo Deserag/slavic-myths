@@ -18,11 +18,11 @@ public final class SoulRules {
             default -> 0;
     };}
     public static int creatureTier(String id){return switch(id){
-            case "upyr", "ovinnik", "bannik", "kikimora", "igosha", "nav", "cursed_drowned", "drowned_skeleton", "deadbog_wisp", "podzemnik", "podzemnik_miner", "rusalka", "polevik", "poludnitsa", "rocktooth", "podvey", "fire_serpent" -> 1;
+            case "upyr", "ovinnik", "bannik", "kikimora", "igosha", "nav", "cursed_drowned", "drowned_skeleton", "deadbog_wisp", "podzemnik", "podzemnik_miner", "rusalka", "polevik", "poludnitsa", "podvey", "fire_serpent" -> 1;
             case "bolotnik", "cursed_tree", "awakened_willow", "volkolak", "pesigolovets", "mor_drowned", "mor_drowned_skeleton", "mor_rusalka", "earth_spirit", "mor_leshy", "mor_poludnitsa", "mor_kikimora", "pesigolovets_hunter", "pesigolovets_scout", "nochnitsa", "pharaohka", "desert_ant", "flying_desert_ant" -> 2;
             case "mor_likho", "mor_ovinnik", "mor_fire_serpent" -> 3;
-            case "navka", "rootling", "bone_crawler", "navya_wisp", "ash_spirit", "coal_crawler", "crimson_pollinator", "heat_salamander", "ekhovik", "griboshmyg", "gulokryl", "oskolnik", "sheptun", "forgotten_wanderer", "slag_crab", "vent_golem", "pekelnik" -> 4;
-            case "air_serpent", "azure_fish", "celestial_deer", "end_family_dragon", "silverwing", "void_angler", "void_ray", "void_spirit", "void_turtle", "sky_whale", "stonewalker", "sirin_guard", "academy_mor_student_spirit", "academy_mor_student_zombie" -> 5;
+            case "navka", "rootling", "bone_crawler", "navya_wisp", "ash_spirit", "coal_crawler", "heat_salamander", "ekhovik", "griboshmyg", "gulokryl", "oskolnik", "sheptun", "slag_crab", "vent_golem", "pekelnik" -> 4;
+            case "air_serpent", "rocktooth", "forgotten_wanderer", "crimson_pollinator", "azure_fish", "celestial_deer", "end_family_dragon", "silverwing", "void_angler", "void_ray", "void_spirit", "void_turtle", "sky_whale", "stonewalker", "sirin_guard", "academy_mor_student_spirit", "academy_mor_student_zombie" -> 5;
             default -> 0;
     };}
     public static boolean finalBoss(String id){return switch(id){case "koschei","mother_of_dragons","academy_primordial_mor","nine_mor_serpent","viy","neveya","lomeya" -> true;default -> false;};}
