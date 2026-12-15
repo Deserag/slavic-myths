@@ -120,3 +120,18 @@ NAMES += (
     "end_world_eye_skill_2",
     "end_world_eye_skill_3",
 )
+
+# Owner-approved End skill sprites, batch 3.
+NAMES += (
+    "end_oblivion_chain_skill_1",
+    "end_oblivion_chain_skill_2",
+    "end_oblivion_chain_skill_3",
+    "end_living_star_chalice_skill_0",
+    "end_living_star_chalice_skill_1",
+    "end_living_star_chalice_skill_2",
+    "end_living_star_chalice_skill_3",
+    "end_sphere_choir_skill_0",
+    "end_sphere_choir_skill_1",
+    "end_sphere_choir_skill_2",
+    "end_sphere_choir_skill_3",
+)

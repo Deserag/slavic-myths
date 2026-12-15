@@ -1,7 +1,7 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 146,
+    "REDRAW": 135,
     "REFINE": 19,
     "ROUTE_CHECK": 1,
     "SHARED_RING_SWITCH": 1
@@ -891,80 +891,91 @@
     },
     {
       "icon_id": "end_oblivion_chain_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 22
+      "source": "end_oblivion_chain_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 22
     },
     {
       "icon_id": "end_oblivion_chain_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 23
+      "source": "end_oblivion_chain_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 23
     },
     {
       "icon_id": "end_oblivion_chain_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 24
+      "source": "end_oblivion_chain_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 24
     },
     {
       "icon_id": "end_living_star_chalice_skill_0",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 25
+      "source": "end_living_star_chalice_skill_0.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 25
     },
     {
       "icon_id": "end_living_star_chalice_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 26
+      "source": "end_living_star_chalice_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 26
     },
     {
       "icon_id": "end_living_star_chalice_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 27
+      "source": "end_living_star_chalice_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 27
     },
     {
       "icon_id": "end_living_star_chalice_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 28
+      "source": "end_living_star_chalice_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 28
     },
     {
       "icon_id": "end_sphere_choir_skill_0",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 29
+      "source": "end_sphere_choir_skill_0.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 29
     },
     {
       "icon_id": "end_sphere_choir_skill_1",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 30
+      "source": "end_sphere_choir_skill_1.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 30
     },
     {
       "icon_id": "end_sphere_choir_skill_2",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 31
+      "source": "end_sphere_choir_skill_2.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 31
     },
     {
       "icon_id": "end_sphere_choir_skill_3",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "03_end",
-      "source": "end_relic_atlas.png",
-      "cell": 32
+      "source": "end_sphere_choir_skill_3.png",
+      "previous_source": "end_relic_atlas.png",
+      "previous_cell": 32
     },
     {
       "icon_id": "end_rift_rings_skill_0",
