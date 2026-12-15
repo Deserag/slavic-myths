@@ -37,6 +37,9 @@ public final class EndRuneArmorEffects {
         for(int i=0;i<5;i++){String k=Long.toString(first+i*20);debt.putFloat(k,debt.getFloat(k)+portion);}
         d.put("debt",debt);e.setNewDamage(damage*.7F);
     }
+    @SubscribeEvent public static void clone(net.neoforged.neoforge.event.entity.player.PlayerEvent.Clone e){
+        if(e.isWasDeath()&&e.getEntity() instanceof ServerPlayer p){var d=data(p);d.remove("debt");releaseFlight(p);}
+    }
     public static void releaseFlight(ServerPlayer p){
         var d=data(p);if(!d.getBoolean("flight_lease"))return;var a=p.getAbilities();
         if(Math.abs(a.getFlyingSpeed()-d.getFloat("flight_written"))<.00001F){a.setFlyingSpeed(d.getFloat("flight_base"));p.onUpdateAbilities();}
