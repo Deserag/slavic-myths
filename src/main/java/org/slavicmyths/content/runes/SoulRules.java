@@ -12,7 +12,7 @@ public final class SoulRules {
     public static int bossTier(String id){return switch(id){
             case "ataman", "kurgan_druzhinnik", "kurgan_voevoda", "buried_volkhv", "unresting_prince", "nightingale" -> 1;
             case "auka", "elder_vodyanoy", "extinguished_flame_guardian", "defiled_spring_keeper", "cursed_volkolak", "likho_one_eyed", "winter_owl", "northern_wolverine", "black_hyena", "deadbog_master", "kladovik", "large_podzemnik", "pesigolovets_leader" -> 2;
-            case "karachun", "morozko", "idolishche_poganoe", "marinka", "skim_beast", "kartaus", "tugarin_zmey", "great_griffon_vulture", "div", "hala", "lamya", "ship_captain", "storm_idol", "ant_queen", "polkan", "skarapeya", "aspid" -> 3;
+            case "karachun", "morozko", "idolishche_poganoe", "marinka", "skim_beast", "kartaus", "tugarin_zmey", "great_griffon_vulture", "div", "hala", "lamya", "ship_captain", "storm_idol", "ant_queen", "polkan", "skarapeya", "aspid", "cursed_captain", "cursed_navigator" -> 3;
             case "great_poloz", "zmey_gorynych", "kalin_tsar", "ice_queen", "sand_king", "indrik_zmey", "basilisk", "copper_mistress", "clay_ivanushka", "maslenitsa", "kupala", "dozhinnik", "grove_guardian", "zharenitsa", "posten", "magma_lord", "morova_deva", "trizna_prince", "tryaseya", "gneteya", "ledeya", "agneya", "neveya", "lomeya", "gluheya", "viy", "nine_mor_serpent", "morovoy_fire_zmey", "morovoy_raven", "mor_abyss_lord", "deep_sea_serpent", "ocean_zmey", "stratim_bird", "tsar_pike", "zhelva", "pharaohka_leader", "cursed_mytar", "bauk" -> 4;
             case "koschei", "lighthouse_guardian", "sirin", "great_sky_whale", "stargazer", "chernorizets", "mother_of_dragons", "academy_magister", "academy_mentor", "academy_bookworm", "academy_archalchemist", "academy_dream_eater", "academy_void_architect", "academy_primordial_mor" -> 5;
             default -> 0;
@@ -26,7 +26,7 @@ public final class SoulRules {
             default -> 0;
     };}
     public static boolean finalBoss(String id){return switch(id){case "koschei","mother_of_dragons","academy_primordial_mor","nine_mor_serpent","viy","neveya","lomeya" -> true;default -> false;};}
-    public static boolean nativeReward(String id){return switch(id){case "karachun","morozko","copper_mistress","mother_of_dragons","idolishche_poganoe","marinka","skim_beast","kartaus","kalin_tsar","morova_deva","trizna_prince","chernorizets","morovoy_raven","grove_guardian","zharenitsa","posten","magma_lord" -> true;default -> false;};}
+    public static boolean nativeReward(String id){return switch(id){case "karachun","morozko","copper_mistress","mother_of_dragons","idolishche_poganoe","marinka","skim_beast","kartaus","kalin_tsar","morova_deva","trizna_prince","chernorizets","morovoy_raven","grove_guardian","zharenitsa","posten","magma_lord","ice_queen","zmey_gorynych","great_poloz","cursed_mytar","bauk" -> true;default -> false;};}
     public static int fragmentChance(String id,int tier){return id.equals("upyr")?55:tier==5?50:tier==3?75:tier==1?25:40;}
     public static int soulChance(int tier){return tier==1?2:tier==2?5:tier==3?15:0;}
     private SoulRules(){}

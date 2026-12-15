@@ -127,6 +127,7 @@ public final class PosadBoss extends Monster {
             }
         }
         super.die(source);
+        if(advancementAccepted&&dead)org.slavicmyths.content.runes.SoulRewards.nativeDeath(this,source,4,false);
         if(advancementAccepted&&dead&&level() instanceof net.minecraft.server.level.ServerLevel world&&org.slavicmyths.progression.AdvancementMilestones.combatDeath(source)&&source.getEntity() instanceof ServerPlayer killer&&org.slavicmyths.progression.AdvancementMilestones.eligible(killer))for(var id:participants){var winner=world.getServer().getPlayerList().getPlayer(id);if(winner!=null&&winner.serverLevel()==world&&winner.distanceToSqr(this)<=128D*128D)org.slavicmyths.progression.RegionalAdvancements.complete(winner,kind==Kind.MYTAR?"cursed_mytar":"bauk");}
     }
     @Override public boolean hurt(DamageSource source, float damage) { boolean accepted = super.hurt(source, damage); if (accepted && naturalEncounter && source.getEntity() instanceof ServerPlayer player && !player.isCreative() && !player.isSpectator()) participants.add(player.getUUID()); return accepted; }

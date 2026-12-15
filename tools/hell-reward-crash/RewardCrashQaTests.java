@@ -71,11 +71,11 @@ public final class RewardCrashQaTests {
             BossRewardInbox.reconcile(a);BossRewardInbox.reconcile(a);BossRewardInbox.reconcile(b);
             HellQaTests.check(a.getInventory().countItem(head)==1&&a.getInventory().countItem(IslandsContent.item("magma_core"))==4&&a.getInventory().countItem(IslandsContent.item("magma_lord_heart"))==1,"Actual restart duplicated or lost A reward");
             HellQaTests.check(b.getInventory().countItem(head)==0&&b.getInventory().countItem(IslandsContent.item("magma_core"))==0&&!BossRewardInbox.hasReceipt(b.getPersistentData(),KEY),"Recipient B stole a reward after restart");
-            for(var expected:Map.of("legendary_soul",2,"scroll_of_waning",1,"scroll_of_last_call",1,"morova_silence_pendant",1,"rune_morova_lingering",1,"fallen_druzhina_horn",1,"rune_trizna_ember_ward",0).entrySet()){
+            for(var expected:Map.of("nether_soul_iv",2,"soul_fragment_iv",10,"legendary_soul",0,"scroll_of_waning",1,"scroll_of_last_call",1,"morova_silence_pendant",1,"rune_morova_lingering",1,"fallen_druzhina_horn",1,"rune_trizna_ember_ward",0).entrySet()){
                 var item=org.slavicmyths.netherboss.NetherBossItems.item(expected.getKey());
                 HellQaTests.check(a.getInventory().countItem(item)==expected.getValue()&&b.getInventory().countItem(item)==0,"Restart duplicated/lost/stole "+expected.getKey());
             }
-            System.out.println("HELLQA_PASS MOROVA_TRIZNA_CRASH two hard JVM halts; actual player files; shared souls=2; exact scrolls/pairs/masks; retry recipient B gets zero; authority survives restart");
+            System.out.println("HELLQA_PASS MOROVA_TRIZNA_CRASH two hard JVM halts; actual player files; shared IV souls=2; IV fragments=10; exact scrolls/pairs/masks; retry recipient B gets zero; authority survives restart");
             System.out.println("HELLQA_PASS ACTUAL_NEOFORGE_PROCESS_CRASH two halts + three JVMs; actual PlayerList/PlayerDataStorage A.dat; inventory+receipt survive; A one head/heart/4cores; B zero; no reroll 4->6; fixture authority not natural boss kill or real network MP/power loss");
             t.succeed();
         } finally {online.remove(A);online.remove(B);}

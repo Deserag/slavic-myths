@@ -274,7 +274,7 @@
     "pairs": [
       [
         "RuneFoundationDefinitions.MATERIAL_IDS",
-        "List.of(\"iron_dust\",\"gold_dust\",\"coal_dust\",\"lapis_dust\",\"diamond_dust\",\"perunite_dust\",\"soul_fragment\",\"soul\",\"empowered_soul\",\"bound_soul\")"
+        "List.of(\"iron_dust\",\"gold_dust\",\"coal_dust\",\"lapis_dust\",\"diamond_dust\",\"perunite_dust\",\"soul_fragment\",\"soul\",\"empowered_soul\",\"bound_soul\",\"soul_fragment_ii\",\"soul_fragment_iii\",\"soul_fragment_iv\",\"soul_fragment_v\",\"end_soul_v\")"
       ],
       [
         "durability(RuneFoundationDefinitions.CHISEL_DURABILITY)",

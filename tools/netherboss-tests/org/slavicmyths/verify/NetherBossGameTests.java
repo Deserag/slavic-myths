@@ -41,7 +41,7 @@ public final class NetherBossGameTests {
    for(int i=0;i<10000;i++){
     var reward=org.slavicmyths.netherboss.NetherBossRewards.roll(morova,looting,random);
     t.assertTrue(reward.size()==3||reward.size()==4,"Reward count");
-    t.assertTrue(reward.get(0).equals("legendary_soul"),"Shared soul");
+    t.assertTrue(reward.get(0).equals("nether_soul_iv"),"Shared soul");
     t.assertTrue(reward.stream().distinct().count()==reward.size(),"Duplicate reward");
     if(reward.size()==4)both++;if(reward.get(2).equals(morova?"morova_silence_pendant":"fallen_druzhina_horn"))accessory++;
    }

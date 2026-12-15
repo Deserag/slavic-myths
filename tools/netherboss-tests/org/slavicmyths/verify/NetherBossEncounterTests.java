@@ -71,8 +71,8 @@ public final class NetherBossEncounterTests {
   var row=new net.minecraft.nbt.CompoundTag();row.putUUID("Owner",recipient.getUUID());row.putUUID("Boss",boss.getUUID());row.putString("State","ACTIVE");NetherBossLedger.get(w).records.put(id,row);
   NetherBossRewards.grant(boss,w,boss.damageSources().generic());NetherBossRewards.grant(boss,w,boss.damageSources().generic());
   org.slavicmyths.losthalls.BossRewardInbox.reconcile(recipient);org.slavicmyths.losthalls.BossRewardInbox.reconcile(recipient);
-  int souls=0;for(int slot=0;slot<36;slot++)if(recipient.getInventory().getItem(slot).is(NetherBossItems.item("legendary_soul")))souls+=recipient.getInventory().getItem(slot).getCount();
-  t.assertTrue(souls==1,"Repeated reward callback duplicated/lost soul "+souls);boss.discard();t.succeed();
+  int souls=0;for(int slot=0;slot<36;slot++)if(recipient.getInventory().getItem(slot).is(org.slavicmyths.content.runes.SoulRewards.item("nether_soul_iv")))souls+=recipient.getInventory().getItem(slot).getCount();
+  t.assertTrue(souls==1,"Repeated reward callback duplicated/lost soul "+souls);int fragments=0;for(int slot=0;slot<36;slot++)if(recipient.getInventory().getItem(slot).is(org.slavicmyths.content.runes.SoulRewards.item("soul_fragment_iv")))fragments+=recipient.getInventory().getItem(slot).getCount();t.assertTrue(fragments==5,"Repeated reward callback duplicated/lost fragments "+fragments);boss.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=1200)
  public static void thirtyControlledCombatScenarios(GameTestHelper t){
