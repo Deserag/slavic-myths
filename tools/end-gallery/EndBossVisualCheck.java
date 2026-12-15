@@ -85,6 +85,8 @@ public final class EndBossVisualCheck {
         rules.getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,server);
         rules.getRule(net.minecraft.world.level.GameRules.RULE_RANDOMTICKING).set(0,server);
         rules.getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(false,server);
+        rules.getRule(net.minecraft.world.level.GameRules.RULE_WEATHER_CYCLE).set(false,server);
+        level.setWeatherParameters(0,1000000,false,false);
         level.setDayTime(6000);
         int bx=(int)Math.floor(x),bz=(int)Math.floor(z);
         for(int dx=-16;dx<=16;dx++)for(int dz=-16;dz<=16;dz++){
@@ -153,7 +155,39 @@ public final class EndBossVisualCheck {
         private static Field skillField,tickField,phaseField,formField;
         private static Enum<?>[] skills;
         private static int skill;
-        private static boolean stopped;
+        private static boolean stopped,worldRequested;
+
+        @SubscribeEvent
+        public static void bootstrap(net.neoforged.neoforge.client.event.ClientTickEvent.Post event){
+            if(!Boolean.getBoolean("slavicmyths.bossVisuals")||stopped||worldRequested)return;
+            var mc=Minecraft.getInstance();
+            if(mc.screen!=null&&mc.screen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")){
+                mc.setScreen(new net.minecraft.client.gui.screens.TitleScreen());
+                return;
+            }
+            if(!(mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen)||mc.getOverlay()!=null)return;
+            if(!Boolean.getBoolean("shipqa.isolated"))throw new IllegalStateException("Boss QA requires an isolated world");
+            worldRequested=true;
+            mc.options.pauseOnLostFocus=false;
+            mc.options.hideGui=true;
+            mc.options.renderDistance().set(5);
+            mc.options.simulationDistance().set(5);
+            mc.options.enableVsync().set(false);
+            mc.options.framerateLimit().set(260);
+            mc.options.tutorialStep=net.minecraft.client.tutorial.TutorialSteps.NONE;
+            String name="BossFPS-QA-"+System.currentTimeMillis();
+            waiting="creating fresh flat world "+name;
+            progressAt=System.nanoTime();
+            System.out.println("END_BOSS_WORLD_CREATE "+name);
+            mc.createWorldOpenFlows().createFreshLevel(name,
+                new net.minecraft.world.level.LevelSettings("Isolated Boss FPS QA",GameType.SPECTATOR,false,
+                    net.minecraft.world.Difficulty.NORMAL,true,new net.minecraft.world.level.GameRules(),
+                    net.minecraft.world.level.WorldDataConfiguration.DEFAULT),
+                new net.minecraft.world.level.levelgen.WorldOptions(20261215L,false,false),
+                registry->registry.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
+                    .getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.FLAT).value().createWorldDimensions(),
+                mc.screen);
+        }
         private static long progressAt=System.nanoTime();
         private static int progressStage=-2,progressFrame=-1,progressTrial=-1,progressPose=-1,progressWarmup=-1;
 
