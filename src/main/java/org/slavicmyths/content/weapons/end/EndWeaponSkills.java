@@ -196,7 +196,7 @@ public final class EndWeaponSkills {
     }
     public static void cast(ServerPlayer p,ItemStack held,EndWeaponSpec spec,Action action){
         if(held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu||p.isShiftKeyDown()!=action.shifted()||!spec.intercepts(action)||ledger(p).getLong(spec.key(action))>now(p))return;
-        if(!castSkill(p,spec,action))return;ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec.cooldown(action)));
+        if(!castSkill(p,spec,action))return;org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec.cooldown(action)));
         if(held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         if(!held.isEmpty())sync(p,held,spec);p.swing(InteractionHand.MAIN_HAND,true);
     }

@@ -1,0 +1,30 @@
+{
+  "reference_sha256": "68ba4e32fa249f1b9dac435398809cd3c221c1ceb1b5b305d9f4fa70c9e1bad5",
+  "assets": [
+    {
+      "id": "rune_dragon_heritage_v",
+      "sha": "ade2db4b2b07be25eeff6d3fc4325167f5749dd5",
+      "size": 32
+    },
+    {
+      "id": "rune_eternal_sleep_v",
+      "sha": "d85571c4123f669b4a82149f3d54cf2d1a0d3ded",
+      "size": 32
+    },
+    {
+      "id": "rune_constellations_v",
+      "sha": "f0754be7db2c0649b8869bb095be9521451df417",
+      "size": 32
+    },
+    {
+      "id": "rune_oblivion_v",
+      "sha": "83bf027d841c3664725dcaffdf0f82b009832669",
+      "size": 32
+    },
+    {
+      "id": "rune_primordial_mor_v",
+      "sha": "e321a51c130eba6fe0e952dce27f9312f035b41f",
+      "size": 32
+    }
+  ]
+}

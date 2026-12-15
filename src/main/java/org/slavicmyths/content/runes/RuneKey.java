@@ -126,7 +126,12 @@ public enum RuneKey {
     PHASE_TRAIL_V("phase_trail_v"),
     STOLEN_SOUL_V("stolen_soul_v"),
     ETERNAL_LIGHT_V("eternal_light_v"),
-    SKY_RESONANCE_V("sky_resonance_v");
+    SKY_RESONANCE_V("sky_resonance_v"),
+    DRAGON_HERITAGE_V("dragon_heritage_v"),
+    ETERNAL_SLEEP_V("eternal_sleep_v"),
+    CONSTELLATIONS_V("constellations_v"),
+    OBLIVION_V("oblivion_v"),
+    PRIMORDIAL_MOR_V("primordial_mor_v");
 
     public static final List<String> IDS = Arrays.stream(values()).map(RuneKey::id).toList();
     private final String id;

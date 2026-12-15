@@ -33,6 +33,8 @@ public final class ModEffects {
  public static final DeferredHolder<MobEffect,MobEffect> CLASS_ROOT=EFFECTS.register("class_root",org.slavicmyths.rpg.classes.ClassControl.RootEffect::new);
     public static final DeferredHolder<MobEffect,MobEffect> DROWSINESS=EFFECTS.register("drowsiness",org.slavicmyths.entity.boss.end.academy.Drowsiness::new);
     public static final DeferredHolder<MobEffect,MobEffect> VOID_BLIGHT=EFFECTS.register("void_blight",org.slavicmyths.entity.boss.end.academy.VoidBlight::new);
+    public static final DeferredHolder<MobEffect, MobEffect> END_DRAGON_FLAME = EFFECTS.register("end_dragon_flame",org.slavicmyths.content.runes.end.EndRuneStatus.Flame::new);
+    public static final DeferredHolder<MobEffect, MobEffect> END_OBLIVION = EFFECTS.register("end_oblivion",org.slavicmyths.content.runes.end.EndRuneStatus.Oblivion::new);
     public static final DeferredHolder<MobEffect, MobEffect> MOROVA_PLAGUE = EFFECTS.register("morova_plague", org.slavicmyths.netherboss.MorovaPlagueEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> SOLAR_BURN=EFFECTS.register("solar_burn",org.slavicmyths.entity.boss.desert.effect.SolarBurnEffect::new);
  public static final DeferredHolder<MobEffect,MobEffect> LAMYA_DROUGHT=EFFECTS.register("lamya_drought",org.slavicmyths.entity.boss.desert.effect.LamyaDroughtEffect::new);

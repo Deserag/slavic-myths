@@ -15,7 +15,7 @@ public final class AcademyRewardLoot {
   var b=e.getEntity();if(b.level().isClientSide||b.isAlive()||!b.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
   var p=e.getSource().getEntity() instanceof ServerPlayer direct?direct:b.getKillCredit() instanceof ServerPlayer credited?credited:null;
   if(p==null||!p.isAlive()||p.isCreative()||p.isSpectator()||p instanceof FakePlayer||p.level()!=b.level())return;
-  if(b instanceof PrimordialMor){for(var item:AcademyRewards.armor())add(e,new ItemStack(item));return;}
+  if(b instanceof PrimordialMor){for(var item:AcademyRewards.armor())add(e,new ItemStack(item));if(b.getRandom().nextInt(100)<org.slavicmyths.content.runes.end.EndRuneRules.MOR_DROP)add(e,new ItemStack(org.slavicmyths.content.runes.end.EndRunes.item("primordial_mor_v")));return;}
   var spec=b instanceof DreamEater?AcademyWeaponSpec.DREAM:b instanceof Magister?AcademyWeaponSpec.REALITY:b instanceof Mentor?AcademyWeaponSpec.MENTOR:b instanceof Bookworm?AcademyWeaponSpec.ARCHIVE:b instanceof Archalchemist?AcademyWeaponSpec.ALCHEMY:b instanceof VoidArchitect?AcademyWeaponSpec.RING:null;
   if(spec!=null){
    add(e,new ItemStack(AcademyRewards.item(spec)));

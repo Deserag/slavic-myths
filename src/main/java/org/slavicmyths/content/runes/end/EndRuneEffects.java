@@ -21,6 +21,10 @@ import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
+import org.slavicmyths.registry.ModEffects;
+import org.slavicmyths.content.weapons.academy.AcademyMor;
+import org.slavicmyths.combat.WeaponInputHandler.Action;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -69,9 +73,11 @@ public final class EndRuneEffects {
         boolean proc=++n>=EndRuneRules.threshold(id);series.putInt("count",proc?0:n);root.put(id+"_series",series);return proc;
     }
     private static void fx(ServerPlayer p,LivingEntity t,net.minecraft.core.particles.SimpleParticleType type,int count){p.serverLevel().sendParticles(type,t.getX(),t.getY()+t.getBbHeight()*.5,t.getZ(),count,.5,.5,.5,.04);}
-    private static void bonus(ServerPlayer p,LivingEntity t,float damage){
+    private static boolean secondary(DamageSource s){return s.getMsgId().equals("end_rune_bonus")||s.getMsgId().equals("end_rune_oblivion")||s.getMsgId().equals("end_dragon_flame");}
+    private static void bonus(ServerPlayer p,LivingEntity t,float damage){bonus(p,t,damage,"end_rune_bonus");}
+    private static void bonus(ServerPlayer p,LivingEntity t,float damage,String type){
         if(damage<=0||!enemy(p,t)||SECONDARY.get())return;
-        SECONDARY.set(true);try{t.hurt(MythDamageSources.periodic("end_rune_bonus",p),damage);}finally{SECONDARY.remove();}
+        SECONDARY.set(true);try{t.hurt(MythDamageSources.periodic(type,p),damage);}finally{SECONDARY.remove();}
     }
     private static List<LivingEntity> around(ServerPlayer p,LivingEntity center,double radius){
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class,center.getBoundingBox().inflate(radius),t->enemy(p,t)&&t.distanceToSqr(center)<=radius*radius).stream().sorted(Comparator.comparingDouble(t->t.distanceToSqr(center))).limit(16).toList();
@@ -89,19 +95,69 @@ public final class EndRuneEffects {
         var root=state(p);if(root.contains("rift_pending",10))return;
         var tag=new CompoundTag();tag.putUUID("target",t.getUUID());tag.putString("world",p.level().dimension().location().toString());tag.putLong("due",now(p)+EndRuneRules.RIFT_DELAY);tag.putFloat("damage",damage*.6F);root.put("rift_pending",tag);fx(p,t,ParticleTypes.REVERSE_PORTAL,24);
     }
+    private static boolean boss(LivingEntity t){return CombatTargeting.bossMode(t)||t.getType().is(CombatTargeting.BOSS);}
+    private static void sleep(ServerPlayer p,LivingEntity t,ItemStack w,float damage){
+        var tag=t.getPersistentData();if(tag.getLong("EndRuneSleepReady")>now(p))return;
+        boolean third=count(p,t,w,"eternal_sleep_v");
+        if(third){
+            tag.putLong("EndRuneSleepReady",now(p)+300);
+            if(control(p,t)){t.removeEffect(ModEffects.DROWSINESS);t.addEffect(new MobEffectInstance(ModEffects.DROWSINESS,60,2),p);}
+            else if(boss(t))bonus(p,t,damage*.4F);
+        }else if(control(p,t)){
+            var old=t.getEffect(ModEffects.DROWSINESS);if(old==null||old.getAmplifier()<2)t.addEffect(new MobEffectInstance(ModEffects.DROWSINESS,100,old==null?0:1),p);
+        }
+    }
+    private static void dragon(ServerPlayer p,LivingEntity t,ItemStack w,float damage){
+        EndRuneStatus.flame(p,t);
+        if(!count(p,t,w,"dragon_heritage_v"))return;
+        Vec3 dir=t.position().subtract(p.position()).normalize();
+        for(var v:around(p,t,5)){
+            Vec3 delta=v.position().subtract(p.position());
+            if(v==t||delta.lengthSqr()<=100&&delta.normalize().dot(dir)>=.65){bonus(p,v,damage*.6F);EndRuneStatus.flame(p,v);}
+        }
+        fx(p,t,ParticleTypes.DRAGON_BREATH,36);
+    }
+    private static void oblivion(ServerPlayer p,LivingEntity t,ItemStack w,float damage){
+        var old=t.getEffect(ModEffects.END_OBLIVION);int offset=boss(t)?5:0;
+        int amp=old==null?offset:Math.min(offset+4,Math.max(offset,old.getAmplifier()+1));
+        t.addEffect(new MobEffectInstance(ModEffects.END_OBLIVION,100,amp),p);
+        if(count(p,t,w,"oblivion_v")){fx(p,t,ParticleTypes.SOUL,16);bonus(p,t,damage*.4F,"end_rune_oblivion");}
+    }
+    public static void skillUsed(ServerPlayer p,ItemStack w,Action action){
+        if(!eligible(p)||action==Action.LEFT_CLICK||!has(w,"constellations_v")||!ready(p,"constellations_v"))return;
+        if(EndWeapons.spec(w)==null&&AcademyRewards.spec(w)==null)return;
+        var root=state(p);String id=BuiltInRegistries.ITEM.getKey(w.getItem()).toString();
+        int mask=root.getString("constellation_weapon").equals(id)&&now(p)-root.getLong("constellation_last")<=600?root.getInt("constellation_mask"):0;
+        mask|=1<<action.ordinal();root.putString("constellation_weapon",id);root.putLong("constellation_last",now(p));root.putInt("constellation_mask",mask);
+        if(Integer.bitCount(mask)<3)return;
+        var targets=around(p,p,12);if(targets.isEmpty())return;
+        var target=targets.getFirst();var q=new CompoundTag();q.putUUID("target",target.getUUID());q.putString("world",p.level().dimension().location().toString());q.putLong("due",now(p)+1);q.putInt("left",3);
+        root.put("constellation_rain",q);root.putInt("constellation_mask",0);cooldown(p,"constellations_v",400);
+    }
+    private static void rain(ServerPlayer p,CompoundTag root,long time){
+        if(!root.contains("constellation_rain",10))return;
+        var q=root.getCompound("constellation_rain");long due=q.getLong("due");if(time<due)return;
+        if(!eligible(p)||time-due>40||!q.hasUUID("target")||!q.getString("world").equals(p.level().dimension().location().toString())||!(p.serverLevel().getEntity(q.getUUID("target")) instanceof LivingEntity target)||!enemy(p,target)||p.distanceToSqr(target)>4096){root.remove("constellation_rain");return;}
+        for(int i=1;i<=6;i++)p.serverLevel().sendParticles(ParticleTypes.END_ROD,target.getX(),target.getY()+i,target.getZ(),3,.4,.15,.4,.01);
+        for(var v:around(p,target,3))bonus(p,v,12F);
+        int left=q.getInt("left")-1;if(left<=0)root.remove("constellation_rain");else{q.putInt("left",left);q.putLong("due",time+10);}
+    }
     @SubscribeEvent public static void damage(LivingDamageEvent.Pre e){
-        if(e.getNewDamage()<=0||SECONDARY.get()||e.getSource().getMsgId().equals("end_rune_bonus"))return;
+        if(e.getNewDamage()<=0||SECONDARY.get()||secondary(e.getSource()))return;
         if(e.getEntity() instanceof ServerPlayer p&&eligible(p)&&armor(p,"eternal_light_v",EquipmentSlot.CHEST)
            &&(e.getSource().is(DamageTypes.MAGIC)||e.getSource().is(DamageTypes.INDIRECT_MAGIC))
            &&(e.getSource().getEntity() instanceof org.slavicmyths.entity.boss.end.chernorizets.Chernorizets||e.getSource().getEntity() instanceof org.slavicmyths.entity.boss.end.lighthouse.LighthouseGuardian))
             e.setNewDamage(e.getNewDamage()*.75F);
-        if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!enemy(p,e.getEntity())||!e.getSource().getMsgId().equals("reward_sweep"))return;
+        if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||!enemy(p,e.getEntity()))return;
         var w=weapon(p,e.getSource());var spec=EndWeapons.spec(w);
+        if(e.getSource().getMsgId().equals("gorynych_fire")&&has(p.getMainHandItem(),"dragon_heritage_v"))e.setNewDamage(e.getNewDamage()*1.4F);
+        if(!e.getSource().getMsgId().equals("reward_sweep"))return;
+        if(spec==EndWeaponSpec.ASTROLABE&&has(w,"constellations_v"))e.setNewDamage(e.getNewDamage()*1.3F);
         if(spec==EndWeaponSpec.ORGAN&&has(w,"sky_resonance_v"))e.setNewDamage(e.getNewDamage()*1.5F);
         if((spec==EndWeaponSpec.RINGS||spec==EndWeaponSpec.GAUNTLET)&&has(w,"rift_v"))e.setNewDamage(e.getNewDamage()*1.25F);
     }
-    @SubscribeEvent public static void hit(LivingDamageEvent.Post e){
-        if(e.getNewDamage()<=0||SECONDARY.get()||e.getSource().getMsgId().equals("end_rune_bonus"))return;
+    @SubscribeEvent(priority=EventPriority.LOWEST) public static void hit(LivingDamageEvent.Post e){
+        if(e.getNewDamage()<=0||SECONDARY.get()||secondary(e.getSource()))return;
         if(e.getEntity() instanceof ServerPlayer p&&eligible(p)&&e.getSource().getEntity() instanceof LivingEntity attacker&&attacker!=p&&CombatTargeting.canAttack(attacker,p)){
             if(armor(p,"phase_trail_v",EquipmentSlot.FEET)&&ready(p,"phase_trail_v")){
                 cooldown(p,"phase_trail_v",EndRuneRules.PHASE_CD);state(p).putLong("phase_until",now(p)+EndRuneRules.PHASE_TIME);p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);fx(p,p,ParticleTypes.PORTAL,24);
@@ -115,6 +171,10 @@ public final class EndRuneEffects {
         if(!(e.getSource().getEntity() instanceof ServerPlayer p)||!eligible(p)||e.getEntity() instanceof Player||!enemy(p,e.getEntity()))return;
         var t=e.getEntity();var w=weapon(p,e.getSource());if(!primary(e.getSource(),w))return;
         float damage=e.getNewDamage();
+        if(has(w,"dragon_heritage_v"))dragon(p,t,w,damage);
+        if(has(w,"eternal_sleep_v"))sleep(p,t,w,damage);
+        if(has(w,"oblivion_v"))oblivion(p,t,w,damage);
+        if(has(w,"primordial_mor_v")){AcademyMor.infectRune(p,t);if(count(p,t,w,"primordial_mor_v"))around(p,t,6).stream().filter(v->v!=t).limit(5).forEach(v->AcademyMor.infectRune(p,v));}
         if(has(w,"stolen_soul_v")){p.heal(EndRuneRules.leech(damage));if(count(p,t,w,"stolen_soul_v")){fx(p,t,ParticleTypes.SOUL,16);bonus(p,t,damage*.8F);}}
         if(has(w,"displacement_v")&&control(p,t)&&ready(p,"displacement_v")&&count(p,t,w,"displacement_v"))displacement(p,t);
         if(has(w,"rift_v")&&count(p,t,w,"rift_v"))scheduleRift(p,t,damage);
@@ -129,6 +189,7 @@ public final class EndRuneEffects {
         double speed=phase?(root.getLong("phase_until")>time?.75:.15):0;
         var a=p.getAttribute(Attributes.MOVEMENT_SPEED);if(a!=null){var old=a.getModifier(SPEED);if(old==null||old.amount()!=speed){if(old!=null)a.removeModifier(SPEED);if(speed!=0)a.addTransientModifier(new AttributeModifier(SPEED,speed,AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));}}
         if(!phase)root.remove("phase_until");
+        rain(p,root,time);
         if(root.contains("rift_pending",10)){var tag=root.getCompound("rift_pending");long due=tag.getLong("due");if(time<due)return;root.remove("rift_pending");
             if(!eligible(p)||time-due>40||!tag.hasUUID("target")||!tag.getString("world").equals(p.level().dimension().location().toString()))return;
             if(p.serverLevel().getEntity(tag.getUUID("target")) instanceof LivingEntity t&&enemy(p,t)&&p.distanceToSqr(t)<=4096){fx(p,t,ParticleTypes.REVERSE_PORTAL,40);for(var v:around(p,t,4))bonus(p,v,tag.getFloat("damage"));}

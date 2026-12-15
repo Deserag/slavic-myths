@@ -3180,6 +3180,11 @@ rune_phase_trail_v	runes	end_crafted_v
 rune_stolen_soul_v	runes	end_trophy_v
 rune_eternal_light_v	runes	end_trophy_v
 rune_sky_resonance_v	runes	end_trophy_v
+rune_dragon_heritage_v	runes	end_trophy_v
+rune_eternal_sleep_v	runes	end_trophy_v
+rune_constellations_v	runes	end_trophy_v
+rune_oblivion_v	runes	end_trophy_v
+rune_primordial_mor_v	runes	end_trophy_v
 blank_rune_1	runes	blank_runes
 blank_rune_2	runes	blank_runes
 blank_rune_3	runes	blank_runes

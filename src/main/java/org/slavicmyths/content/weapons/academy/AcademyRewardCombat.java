@@ -88,7 +88,7 @@ public final class AcademyRewardCombat {
   var mode=AcademyRewardState.active(p);if(mode==null)return;if(AcademyRewards.armorMode(mode)&&action==Action.SHIFT_RIGHT_CLICK){AcademyRewardState.switchArmor(p);return;}int slot=action.ordinal();var skill=mode.skill(slot);var ledger=AcademyRewardState.ledger(p);long now=AcademyRewardState.now(p);
   if(ledger.getLong(skill.key())>now)return;
   ItemStack held=p.getMainHandItem();if(!held.isEmpty()&&held.isDamageableItem()&&!p.hasInfiniteMaterials()&&held.getDamageValue()>=held.getMaxDamage()-1)return;
-  if(!execute(p,mode,slot))return;int cd=skill.cooldownTicks();if(mode==AcademyRewardMode.MENTOR&&slot==0&&ledger.getLong(RAGE)>now)cd=(int)Math.ceil(cd/1.2);
+  if(!execute(p,mode,slot))return;org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);int cd=skill.cooldownTicks();if(mode==AcademyRewardMode.MENTOR&&slot==0&&ledger.getLong(RAGE)>now)cd=(int)Math.ceil(cd/1.2);
   ledger.putLong(skill.key(),now+(!held.isEmpty()?org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,cd):cd));
   if(!held.isEmpty()){if(held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);if(!held.isEmpty())AcademyRewardState.sync(p,held,mode);}
   else AcademyRewardState.sync(p,p.getItemBySlot(EquipmentSlot.CHEST),mode);p.swing(InteractionHand.MAIN_HAND,true);

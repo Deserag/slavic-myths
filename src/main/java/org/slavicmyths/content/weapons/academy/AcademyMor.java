@@ -27,9 +27,18 @@ public final class AcademyMor {
   if(!t.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,duration,amp),p))return false;
   t.removeEffect(ModEffects.MOROVA_PLAGUE);d.putLong("AcademyMorNext",now+20);d.putInt("AcademyMorTier",Math.max(tier,old==null?0:d.getInt("AcademyMorTier")));d.putUUID("AcademyMorOwner",p.getUUID());return true;
  }
- public static float pulseMultiplier(LivingEntity target){return 1F+Math.clamp(target.getPersistentData().getInt("AcademyMorTier"),0,3)/6F;}
+ public static boolean infectRune(ServerPlayer p,LivingEntity t){
+  if(t.level().isClientSide||!CombatTargeting.canAttack(p,t,CombatTargeting.Context.AREA)||AcademyMorFaction.member(t))return false;
+  var old=t.getEffect(ModEffects.VOID_BLIGHT);
+  if(old!=null&&old.isInfiniteDuration())return false;
+  int duration=old==null?120:Math.max(120,old.getDuration());
+  int amplifier=old==null?0:old.getAmplifier();
+  if(!t.addEffect(new MobEffectInstance(ModEffects.VOID_BLIGHT,duration,amplifier),p)&&old==null)return false;
+  t.removeEffect(ModEffects.MOROVA_PLAGUE);var d=t.getPersistentData();d.putUUID("AcademyMorOwner",p.getUUID());d.putLong("EndRuneMorBoostUntil",t.level().getGameTime()+120);return true;
+ }
+ public static float pulseMultiplier(LivingEntity target){var d=target.getPersistentData();return 1F+Math.clamp(d.getInt("AcademyMorTier"),0,3)/6F+(d.getLong("EndRuneMorBoostUntil")>target.level().getGameTime()?.5F:0F);}
  public static float damageMultiplier(ServerPlayer p,LivingEntity target){return target.hasEffect(ModEffects.VOID_BLIGHT)?1F+tier(p)*.05F:1F;}
- public static void clear(LivingEntity t){var d=t.getPersistentData();d.remove("AcademyMorTier");d.remove("AcademyMorOwner");d.remove("AcademyMorNext");}
+ public static void clear(LivingEntity t){var d=t.getPersistentData();d.remove("AcademyMorTier");d.remove("AcademyMorOwner");d.remove("AcademyMorNext");d.remove("EndRuneMorBoostUntil");}
  @SubscribeEvent public static void death(LivingDeathEvent e){
   var t=e.getEntity();if(!t.hasEffect(ModEffects.VOID_BLIGHT)||!(t.level() instanceof net.minecraft.server.level.ServerLevel w))return;
   var d=t.getPersistentData();if(!d.hasUUID("AcademyMorOwner"))return;var p=w.getServer().getPlayerList().getPlayer(d.getUUID("AcademyMorOwner"));
