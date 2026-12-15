@@ -1,47 +1,14 @@
-# Slavic Myths — authoritative branch selection policy
+# Политика веток Slavic Myths
 
-## Active owner decision — 2026-11-05: release 2.5
+## Актуальное решение владельца
 
-- **Active integration and pull-request target for newly authorized work: `release-2.5`.**
-- The branch was created from `integration/3.3-into-working-20261102` at commit
-  `38fd9bf2d468c38d09a63ff3bfdb093e39e374f3`, after the nine-headed boss
-  updates and the approved cleanup in PR #420 were merged.
-- `release/2.5` cannot coexist with the repository's already existing `release`
-  branch; do not rename or overwrite that branch.
-- Future owner-authorized features and fixes should use a reviewed feature branch
-  and target `release-2.5` unless the owner explicitly names another target.
-- Old `3.3` paired-sisters PRs/branches are historical active work, **not
-  automatically migrated or merged**. Verify current HEAD, diffs, scope, QA,
-  and owner authorization before any cross-release move.
-- `main` and the earlier integration branch must remain unchanged unless the
-  owner separately authorizes a change. Owner acceptance still requires actual
-  Minecraft inspection, not just a passing build.
+7 декабря 2026 года обе ветки REPO-CLEANUP-01 объединены в `main` (PR #562/#563); владелец назначил `main` общей рабочей базой. Последующие поручения по разработке и очистке подтверждают работу в `main`. См. [ARCHITECTURE_WORK_SPLIT.md](../ARCHITECTURE_WORK_SPLIT.md). Отдельная задача может иметь иной target только по более новому прямому поручению.
 
-**Owner decision, 2026-11-01. This is the ONLY active branch-selection rule for new work.** Earlier instructions embedded in archived reports, old prompts, screenshots, previous chats, project status history or an Issue's original version label MUST NOT choose a development branch.
+- До работы проверить точный репозиторий `Deserag/slavic-myths`, актуальный remote HEAD, рабочую ветку/локальный статус, scope и состояние параллельных изменений.
+- Интегрировать только порученные изменения, сохранять чужие коммиты. Публикация в main — в рамках явно разрешённой работы; никаких force-push, hard-reset, автоматического rebase, смены default branch или удаления других веток.
+- При изменении HEAD повторно проверить пересечения; сохранять обе независимые реализации. Не перезаписывать общий файл целиком из старой ветки.
+- Новые ветки, merge отдельных PR, релизные теги и установка JAR требуют отдельного поручения, если не предусмотрены задачей.
+- `release`, `release-2.5`, `3.3`, `feature/ocean-rewards-completion-20261120` и другие прежние базы — исторические или отдельные ветки; не выбирать их для новой работы по архивному тексту. Не переносить старый scope без проверки.
+- Последнее явное решение владельца имеет приоритет. Не считать успешный CI игровой приёмкой и не закрывать Issues автоматически.
 
-## Non-negotiable branch gates
-
-1. **One integration branch per release.** The exact branch is selected by the latest explicit owner decision for that release and task, then verified against GitHub current branch HEAD. No branch name is a permanent default for every future task.
-2. **Current integration target for new owner-authorized work: `release-2.5` (decision 2026-11-05).** The earlier paired-sisters implementation targeted `3.3`, with existing feature branch `feat/3.3-paired-sisters-bosses-20261101`; that previous target is no longer the default for new tasks. Examine those existing branches and related PRs before any migration into release 2.5; do not silently transfer unreviewed code.
-3. Existing unfinished work of other releases stays governed by its **own newest owner-approved Issue and target**. An earlier cycle may have used `2.2` or `2.3`; neither is a default for a new task. Never move active or accepted fixes across release branches without approval, compare/diff review, tests and conflict reconciliation.
-4. `main` is protected: MUST NOT modify it without explicit separate owner permission. Never overwrite parallel work or change integration history via forced push, reset or unapproved rebase. Preserve all commits and external contributors' changes.
-5. **No automatic branch selection by AI.** Before writing a prompt or code, verify: `REPOSITORY | ISSUE | BASE/INTEGRATION BRANCH | BASE SHA | WORKING BRANCH | PR TARGET | IN/OUT SCOPE | REFERENCES`. Read actual remote HEAD, git status, related branches/PRs and open conflicts. If any branch dimension is unknown or contradictory: `BLOCKED_BRANCH`, no coding.
-6. Historic branch names, release candidates, old build folder names and deprecated instructions embedded in large status logs are **historical evidence only**. They are NOT instructions to check out, push to, merge from or select any branch.
-7. A PR must target the exact authorized integration branch and be reviewed before merge. Successful build or a code-only merge does not mean the owner accepted an asset or feature.
-
-## Paired-sisters scope reminder (not implementation authorization)
-
-- **Gneteya and Tryaseya:** the latest owner-approved detailed Minecraft visual reference originals are mandatory. Gneteya is a large heavy bone-armored tank (~5–6 blocks) with real bone structures and weapon; Tryaseya is a floating upper humanoid (~3–4 blocks), smoky lower half, ritual clothing, and an iron lantern. Only approved individual mechanics apply.
-- Natural encounters spawn the approved sisters as a **pair**; each has a separate **Creative diagnostic spawn egg**. When one dies, the other enters an enrage state; do not fabricate independent additional phases. Combat/stat numbers identified as provisional are NOT approved final balance.
-- **Ogneya and Ledeya:** fire/ice paired concept exists, but their exact approved appearance and individual skills still require reference confirmation before implementation.
-- Rewards, crafting, quest extras and unrelated systems are OUT OF SCOPE unless explicitly approved in a separate Issue. Minecraft visual acceptance requires real in-game captures beside approved reference originals, authorized isolated runtime tests, and owner review.
-
-## Mandatory linked authorities
-
-- [Owner execution contract](OWNER_EXECUTION_CONTRACT.md)
-- [AGENTS.md](../AGENTS.md)
-- [Project workflow](PROJECT_WORKFLOW.md)
-- [Codex playbook](CODEX_PROJECT_PLAYBOOK.md)
-- [All relevant requirement documents](requirements/README.md)
-
-**Fail-safe:** if instructions disagree, prioritize the newest task-specific explicit owner decision and request resolution rather than infer from old documents. Under no circumstances treat archival prose as an active work order.
+Обязательные правила: [AGENTS.md](../AGENTS.md), [owner contract](OWNER_EXECUTION_CONTRACT.md), [workflow](PROJECT_WORKFLOW.md), [Codex](CODEX_PROJECT_PLAYBOOK.md). [Предыдущая полная редакция](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/BRANCH_POLICY.md) сохранена для истории, включая прежние условия парных сестёр; механические требования сверять по актуальным Issue и исходникам.

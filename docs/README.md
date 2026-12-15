@@ -3,11 +3,11 @@
 Актуальная реализация определяется текущим HEAD и `src/main/`, а не историческим номером ТЗ. Последнее прямое решение владельца и утверждённые критерии конкретной задачи имеют приоритет.
 
 ## Начать здесь
-- [AGENTS.md](../AGENTS.md) — обязательные правила работы.
+- [AGENTS.md](../AGENTS.md) — обязательные правила работы; [политика веток](BRANCH_POLICY.md), [workflow](PROJECT_WORKFLOW.md), [Codex](CODEX_PROJECT_PLAYBOOK.md).
 - [Требования](requirements/README.md), [единый визуальный стандарт](requirements/EQUIPMENT_VISUAL_STANDARD.md), [управление оружием](requirements/WEAPON_SKILL_INPUT_STANDARD_20261122.md).
 - [Снимок каталога оружия](requirements/WEAPON_CATALOG_CURRENT.md) — не заменяет TSV текущего HEAD.
 - [Тестирование](TESTING.md), [команды](COMMANDS.md), [управление](CONTROLS.md).
-- [Архитектура](ARCHITECTURE.md), [каталог](CONTENT_CATALOG.md), [статус](PROJECT_STATUS.md), [roadmap](ROADMAP.md): накопительные документы; сверять конкретные факты с кодом и датой решения, не воспринимать исторические блоки как новые поручения.
+- [Архитектура](ARCHITECTURE.md), [каталог](CONTENT_CATALOG.md), [статус](PROJECT_STATUS.md), [roadmap](ROADMAP.md): архитектура, статус и план сокращены до рабочих карт; каталог остаётся техническим артефактом, сверять с исходниками.
 - [История очистки и исходные материалы](ARCHIVE_INDEX.md).
 
 ## Хранение материалов

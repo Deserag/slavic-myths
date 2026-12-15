@@ -140,3 +140,22 @@
 | Всего | 162 | 59798222 |
 
 Проверены соответствующие генераторы и верификаторы Морозко, Карачуна, Горыныча и квеста 1.8.5: чтение удаляемых файлов не найдено; отчётные скрипты Карачуна и Горыныча содержат исторические ссылки, не читают эти файлы. Поиск GitHub не является исчерпывающим анализом всех скриптов. Старые пакеты 1.7.x, 1.9.3–1.9.5, 1.9.7, Kuzya/Bayun, технические входы, лицензии и текущие аудиты сохранены. Сборка и GameTest локально не запускались.
+
+## Четвёртый проход — рабочая документация и инструкции (15.12.2026)
+
+Снимок перед изменением: `e2d307b7508cd88bf449507521b260adee0d3025`. Сокращены накопительные архитектура/статус/roadmap, исправлены устаревшие инструкции веток и очереди. Исходные полные редакции доступны по неизменяемым ссылкам:
+
+- [docs/ARCHITECTURE.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/ARCHITECTURE.md)
+- [docs/PROJECT_STATUS.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/PROJECT_STATUS.md)
+- [docs/ROADMAP.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/ROADMAP.md)
+- [docs/BRANCH_POLICY.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/BRANCH_POLICY.md)
+- [AGENTS.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/AGENTS.md)
+- [ARCHITECTURE_WORK_SPLIT.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/ARCHITECTURE_WORK_SPLIT.md)
+- [docs/CODEX_PROJECT_PLAYBOOK.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/CODEX_PROJECT_PLAYBOOK.md)
+- [docs/PROJECT_WORKFLOW.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/PROJECT_WORKFLOW.md)
+- [docs/OWNER_EXECUTION_CONTRACT.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/OWNER_EXECUTION_CONTRACT.md)
+- [docs/refactoring/ARCHITECTURE_STANDARD.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/refactoring/ARCHITECTURE_STANDARD.md)
+- [docs/requirements/WEAPON_SKILL_INPUT_STANDARD_20261122.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/requirements/WEAPON_SKILL_INPUT_STANDARD_20261122.md)
+- [docs/README.md](https://github.com/Deserag/slavic-myths/blob/e2d307b7508cd88bf449507521b260adee0d3025/docs/README.md)
+
+Сгенерированные COMMANDS.md и CONTENT_CATALOG.md не переписывались: найдены инструменты генерации/проверки. Существующие требования, исторические конкретные решения в оригиналах, runtime и тесты не удалялись. Новая архитектурная карта — навигация по текущему дереву, не полный построчный аудит. CI проверять на точном HEAD.
