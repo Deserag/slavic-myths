@@ -61,13 +61,16 @@ jobs:
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Resource and production JAR integrity
         run: python tools/verify_current_resources.py
+      - name: Book regression without starting Minecraft
+        run: ./gradlew --no-daemon -I tools/book-offline.gradle checkBookOffline --console=plain
       - name: Current weapon catalogue, models and HUD resources (offline)
+        id: weapon_presentation
         if: github.ref_name == 'main' || github.base_ref == 'main'
         run: |
           ./gradlew --no-daemon -PbarrelOfflineCheck -I tools/refactoring/weapon-audit.gradle exportWeaponPresentationOffline --console=plain
           python tools/weapon_presentation_check.py --built-jar
       - uses: actions/upload-artifact@v4
-        if: github.ref_name == 'main' || github.base_ref == 'main'
+        if: always() && (steps.weapon_presentation.outcome == 'success' || steps.weapon_presentation.outcome == 'failure')
         with:
           name: weapon-presentation-inventory
           path: |
@@ -75,8 +78,6 @@ jobs:
             build/reports/refactoring/weapon-presentation-result.json
           if-no-files-found: error
           retention-days: 14
-      - name: Book regression without starting Minecraft
-        run: ./gradlew --no-daemon -I tools/book-offline.gradle checkBookOffline --console=plain
       - uses: actions/upload-artifact@v4
         with:
           name: production-java21-jar

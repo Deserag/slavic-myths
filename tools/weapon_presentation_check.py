@@ -106,24 +106,37 @@ def main():
             checked_icons.add(route)
     # Reviewed artwork is checked in as PNG and must remain distinct and legible.
     from weapon_skill_art import NAMES
-    hashes=set()
+    hashes={}
+    quality_issues=[]
     for name in NAMES:
         raw = read(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
-        digest=hashlib.sha256(raw).digest()
-        if digest in hashes: raise AssertionError("Duplicate new sprite: " + name)
-        hashes.add(digest)
+        digest=hashlib.sha256(raw).hexdigest()
         im=png(PREFIX + "textures/gui/weapon_skills/" + name + ".png")
-        if im.getchannel("A").getextrema()!=(0,255): raise AssertionError("Transparency: " + name)
-        if sum(alpha > 0 for alpha in im.getchannel("A").getdata()) < 150:
-            raise AssertionError("Sparse skill silhouette: " + name)
-        if len(set(im.getdata())) < 16: raise AssertionError("Flat skill palette: " + name)
-    result={"weapons":len(rows),"creative_weapons":len(tab),"typed":sum(row["typed"] for row in rows),
+        alpha=im.getchannel("A")
+        extrema=alpha.getextrema()
+        occupied=sum(value > 0 for value in alpha.getdata())
+        colors=len(set(im.getdata()))
+        issues=[]
+        if digest in hashes: issues.append("Duplicate new sprite: " + hashes[digest])
+        else: hashes[digest]=name
+        if extrema!=(0,255): issues.append("Transparency")
+        if occupied < 150: issues.append("Sparse skill silhouette")
+        if colors < 16: issues.append("Flat skill palette")
+        if issues:
+            quality_issues.append({"id":name,"sha256":digest,"rgba_values":colors,
+                                   "occupied_pixels":occupied,"alpha_extrema":extrema,
+                                   "issues":issues})
+    result={"status":"FAIL" if quality_issues else "PASS",
+            "weapons":len(rows),"creative_weapons":len(tab),"typed":sum(row["typed"] for row in rows),
             "models":len(checked_models),"item_textures":len(checked_textures),"hud_icons":len(checked_icons),
+            "reviewed_manifest_sprites":len(NAMES),"quality_issues":quality_issues,
             "artifact":str(args.jar) if args.jar else "processed resources", "game_starts":0}
     target=ROOT/"build/reports/refactoring/weapon-presentation-result.json"
     target.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
-    print("Weapon presentation PASS: " + json.dumps(result))
+    print("Weapon presentation " + result["status"] + ": " + json.dumps(result))
     if archive: archive.close()
+    if quality_issues:
+        raise AssertionError("Reviewed sprite quality violations: " + ", ".join(row["id"] for row in quality_issues))
 
 
 if __name__ == "__main__": main()
