@@ -10,7 +10,7 @@ import argparse
 import json
 import re
 import subprocess
-from path_reference_evidence import evidence, category, self_test as evidence_self_test
+from path_reference_evidence import evidence as collect_path_evidence, category, self_test as evidence_self_test
 
 ROOT = Path(__file__).resolve().parents[2]
 SELF = "tools/audit/repository_tool_inventory.py"
@@ -79,7 +79,7 @@ def inventory(paths, read):
                 (doc_present if match in doc_keys else doc_missing)[match].add(path)
             missing = doc_matches - doc_keys
             if missing:
-                for key, row in evidence(path, content, missing).items():
+                for key, row in collect_path_evidence(path, content, missing).items():
                     doc_usage[key].append(row)
         for match in set(TOKEN.findall(normalized)):
             if match in keys:
