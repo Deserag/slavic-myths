@@ -18,7 +18,7 @@ public final class SoulRules {
             default -> 0;
     };}
     public static int creatureTier(String id){return switch(id){
-            case "upyr", "ovinnik", "bannik", "kikimora", "igosha", "nav", "cursed_drowned", "drowned_skeleton", "deadbog_wisp", "podzemnik", "podzemnik_miner", "rusalka", "polevik", "poludnitsa", "podvey", "fire_serpent" -> 1;
+            case "upyr", "bandit_fighter", "bandit_archer", "bandit_heavy", "bandit_senior", "ovinnik", "bannik", "kikimora", "igosha", "nav", "cursed_drowned", "drowned_skeleton", "deadbog_wisp", "podzemnik", "podzemnik_miner", "rusalka", "polevik", "poludnitsa", "podvey", "fire_serpent" -> 1;
             case "bolotnik", "cursed_tree", "awakened_willow", "volkolak", "pesigolovets", "mor_drowned", "mor_drowned_skeleton", "mor_rusalka", "earth_spirit", "mor_leshy", "mor_poludnitsa", "mor_kikimora", "pesigolovets_hunter", "pesigolovets_scout", "nochnitsa", "pharaohka", "desert_ant", "flying_desert_ant" -> 2;
             case "mor_likho", "mor_ovinnik", "mor_fire_serpent" -> 3;
             case "navka", "rootling", "bone_crawler", "navya_wisp", "ash_spirit", "coal_crawler", "heat_salamander", "ekhovik", "griboshmyg", "gulokryl", "oskolnik", "sheptun", "slag_crab", "vent_golem", "pekelnik" -> 4;
