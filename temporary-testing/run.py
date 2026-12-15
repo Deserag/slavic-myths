@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import uuid
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +21,18 @@ try:
     import psutil
 except ImportError:
     psutil = None
+
+MIN_START_FREE = 2 * 1024**3
+MIN_RUNNING_FREE = 512 * 1024**2
+START_RAM_LIMIT = 85.0
+RUN_RAM_LIMIT = 95.0
+
+def memory_blocked(percent, available, running=False):
+    return percent >= (RUN_RAM_LIMIT if running else START_RAM_LIMIT) or available < (MIN_RUNNING_FREE if running else MIN_START_FREE)
+
+def memory_state():
+    vm = psutil.virtual_memory()
+    return vm.percent, vm.available
 
 def gradle(*args):
     wrapper = "gradlew.bat" if os.name == "nt" else "./gradlew"
@@ -151,15 +164,27 @@ def execute(name, spec, run):
     peak_rss = None
     samples = []
     p = None
+    critical = 0
+    last_progress = -10
     try:
-        with log.open("wb") as stream:
+        with log.open("wb") as stream, (folder / "system-samples.jsonl").open("a", encoding="utf-8", buffering=1) as journal:
             # A Windows batch wrapper needs cmd.exe; all arguments originate in this manifest.
             launch = cmd if os.name != "nt" or not cmd[0].endswith(".bat") else ["cmd.exe", "/d", "/s", "/c", subprocess.list2cmdline(cmd)]
             p = subprocess.Popen(launch, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
                                  start_new_session=os.name != "nt",
                                  creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
             while p.poll() is None:
-                if time.monotonic() - start > timeout:
+                elapsed = time.monotonic() - start
+                percent, available = memory_state()
+                critical = critical + 1 if memory_blocked(percent, available, running=True) else 0
+                if critical >= 2:
+                    terminate(p)
+                    raise RuntimeError("QA_MEMORY_GUARD: RAM %.1f%%, available %.0f MiB" % (percent, available / 2**20))
+                if elapsed - last_progress >= 10:
+                    print("  %s %.0fs | RAM %.1f%% | free %.0f MiB | peak tree %.0f MiB" %
+                          (name, elapsed, percent, available / 2**20, (peak_rss or 0) / 2**20), flush=True)
+                    last_progress = elapsed
+                if elapsed > timeout:
                     terminate(p)
                     raise TimeoutError("Test exceeded %s seconds" % timeout)
                 if psutil:
@@ -174,7 +199,10 @@ def execute(name, spec, run):
                                 pass
                         peak_rss = max(peak_rss or 0, rss)
                         samples.append({"elapsed_s": round(time.monotonic() - start, 2), "process_tree_rss_bytes": rss,
-                                        "system_cpu_percent": psutil.cpu_percent(), "system_ram_percent": psutil.virtual_memory().percent})
+                                        "system_cpu_percent": psutil.cpu_percent(), "system_ram_percent": percent,
+                                        "system_ram_available_bytes": available})
+                        journal.write(json.dumps(samples[-1]) + "\n")
+                        journal.flush()
                     except psutil.Error:
                         pass
                 time.sleep(1)
@@ -211,7 +239,13 @@ def execute(name, spec, run):
     return entry
 
 def self_test():
-    assert expand(["weapon-assets", "build"], catalog(Path("dummy"))) == ["build", "weapon-catalog", "weapon-assets"]
+    assert expand(["weapon-assets", "build"], catalog(OUT / "dummy")) == ["build", "weapon-catalog", "weapon-assets"]
+    assert memory_blocked(85, 8 * 1024**3)
+    assert memory_blocked(40, 1024**3)
+    assert not memory_blocked(84, 3 * 1024**3)
+    assert memory_blocked(95, 4 * 1024**3, running=True)
+    assert memory_blocked(40, 256 * 1024**2, running=True)
+    assert not memory_blocked(94, 1024**3, running=True)
     assert classify("native", 0, "no tests")[0] == "ERROR"
     assert classify("native", 1, "All 2 required tests passed")[0] == "FAIL"
     assert classify("native", 0, "All 2 required tests passed")[0] == "PASS"
@@ -227,6 +261,8 @@ def main():
     parser.add_argument("--list", action="store_true")
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--remaining", type=Path, help="Select unfinished tests from a previous summary; new independent run")
+    parser.add_argument("--retry-failed", type=Path, help="Select failed/error tests from a previous summary; new independent run")
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -239,15 +275,35 @@ def main():
         print("Individual: " + ", ".join(tests))
         return 0
     try:
-        names = expand(args.tests, tests)
+        if args.remaining and args.retry_failed:
+            parser.error("Choose either --remaining or --retry-failed")
+        previous = args.remaining or args.retry_failed
+        if previous:
+            old = json.loads(previous.read_text(encoding="utf-8"))
+            states = {row["name"]: row["status"] for row in old["results"]}
+            wanted = [name for name in old["selected"] if
+                      (states.get(name) in ("FAIL", "ERROR") if args.retry_failed
+                       else states.get(name) in (None, "SKIP"))]
+            if not wanted:
+                print("No matching tests")
+                return 0
+        else:
+            wanted = args.tests
+        names = expand(wanted, tests)
     except ValueError as exc:
         parser.error(str(exc))
     if args.plan:
         for name in names:
             print(name, tests[name][0])
         return 0
+    if psutil is None:
+        parser.error("psutil required for memory protection; install temporary-testing/requirements.txt")
     OUT.mkdir(exist_ok=True)
     lock = OUT / ".runner.lock"
+    if lock.exists() and lock.stat().st_mtime < psutil.boot_time():
+        # A previous boot cannot have live children; do not remove same-boot locks.
+        lock.unlink()
+        print("Recovered stale lock from previous system boot", flush=True)
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
@@ -267,33 +323,41 @@ def main():
             summary["environment"]["java"] = repr(exc)
         write_json(run / "summary.json", summary)
         results = {}
-        for name in names:
+        for index, name in enumerate(names, 1):
+            percent, available = memory_state()
+            if memory_blocked(percent, available):
+                summary["stop_reason"] = "QA_MEMORY_GUARD: before %s RAM %.1f%%, available %.0f MiB" % (name, percent, available / 2**20)
+                print(summary["stop_reason"], flush=True)
+                break
             blocked = [dep for dep in DEPS.get(name, []) if results.get(dep) != "PASS"]
             if blocked:
                 entry = dict(name=name, status="SKIP", reason="Failed prerequisite: " + ", ".join(blocked))
             else:
-                print("START", name, flush=True)
+                print("START [%d/%d]" % (index, len(names)), name, flush=True)
                 entry = execute(name, tests[name], run)
             results[name] = entry["status"]
             summary["results"].append(entry)
             write_json(run / "summary.json", summary)
             print(entry["status"], name, entry["reason"], flush=True)
-            if entry.get("reason") == "Interrupted by operator":
+            if entry.get("reason") == "Interrupted by operator" or "QA_MEMORY_GUARD" in entry.get("reason", ""):
+                summary["stop_reason"] = entry["reason"]
                 break
         for name in names:
             if name not in results:
-                summary["results"].append(dict(name=name, status="SKIP", reason="Run interrupted"))
+                summary["results"].append(dict(name=name, status="SKIP", reason=summary.get("stop_reason", "Run interrupted")))
         summary["finished_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
         write_json(run / "summary.json", summary)
         # Keep test worlds locally, but never include them in the shareable archive.
-        staging = run / "_export"
-        staging.mkdir()
-        shutil.copy2(run / "summary.json", staging)
-        for name in names:
-            if (run / name).is_dir():
-                shutil.copytree(run / name, staging / name)
-        archive = shutil.make_archive(str(run), "zip", staging)
-        shutil.rmtree(staging)
+        archive = str(run) + ".zip"
+        temp = str(run) + ".zip.tmp"
+        with zipfile.ZipFile(temp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as bundle:
+            bundle.write(run / "summary.json", "summary.json")
+            for name in names:
+                if (run / name).is_dir():
+                    for path in (run / name).rglob("*"):
+                        if path.is_file():
+                            bundle.write(path, path.relative_to(run).as_posix())
+        os.replace(temp, archive)
         print("REPORT:", run / "summary.json", "\nZIP:", archive, flush=True)
         return 0 if all(r["status"] == "PASS" for r in summary["results"]) else 1
     finally:
