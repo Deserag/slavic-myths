@@ -135,3 +135,22 @@ for lang in ("ru_ru", "en_us"):
     translations = json.loads((root / "assets" / ns / "lang" / (lang + ".json")).read_text(encoding="utf-8"))
     assert "55%" in translations["guide.runes.fragments"] and "4/6/8/12/16" in translations["guide.runes.fragments"]
 print("PASS: book and JEI descriptions reflect the canonical five-tier soul system")
+
+# Preserve approved early-game coffin chances and counts; no higher-tier soul shortcuts.
+chests = root / "data" / ns / "loot_table/chests"
+kurgan_chest_count = 0
+for tier, label in enumerate(("small", "warrior", "great")):
+    for role in ("burial", "offering", "important"):
+        table = json.loads((chests / f"kurgan_{label}_{role}.json").read_text(encoding="utf-8"))
+        pools = {p.get("name"): p for p in table["pools"]}
+        p = pools["slavicmyths:rewards241_fragments"]
+        chance = ([.40,.55,.70] if role == "important" else [.20,.30,.40])[tier]
+        assert p["conditions"] == [{"condition":"minecraft:random_chance","chance":chance}]
+        e = p["entries"][0]
+        assert len(p["entries"]) == 1 and e["name"] == ns + ":soul_fragment"
+        assert e.get("functions", []) == ([{"function":"minecraft:set_count","count":{"type":"minecraft:uniform","min":1,"max":tier+1}}] if tier else [])
+        for entry in pools["slavicmyths:rewards241_rare"]["entries"]:
+            if entry.get("name") in blocked:
+                assert tier == 2 and role == "important" and entry["name"] == ns + ":soul"
+        kurgan_chest_count += 1
+print(f"PASS: {kurgan_chest_count} primary Kurgan chest tables retain their approved tier I economy")
