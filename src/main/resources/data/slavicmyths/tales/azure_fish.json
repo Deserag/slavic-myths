@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.azure_fish.title",
+  "icon": "slavicmyths:azure_fish_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:azure_fish"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_celestial_lakes"
+  ]
+}

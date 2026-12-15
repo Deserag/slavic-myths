@@ -1,0 +1,16 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_bookworm.title",
+  "icon": "slavicmyths:academy_bookworm_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_bookworm"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_archive_book",
+    "slavicmyths:academy_primordial_mor"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.silverwing.title",
+  "icon": "slavicmyths:silverwing_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:silverwing"
+  ],
+  "advancements": [],
+  "links": []
+}

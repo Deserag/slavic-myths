@@ -1,0 +1,18 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_mentor.title",
+  "icon": "slavicmyths:academy_mentor_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_mentor"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_mentor_student",
+    "slavicmyths:academy_mentor_root",
+    "slavicmyths:academy_mentor_core",
+    "slavicmyths:academy_primordial_mor"
+  ]
+}

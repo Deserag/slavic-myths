@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.mother_bone_construct.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:mother_bone_construct"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:mother_of_dragons"
+  ]
+}

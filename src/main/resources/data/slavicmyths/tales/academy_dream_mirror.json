@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "inhabitants",
+  "title": "tales.entry.academy_dream_mirror.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_dream_mirror"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_dream_eater"
+  ]
+}

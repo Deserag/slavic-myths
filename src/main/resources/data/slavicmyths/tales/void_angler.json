@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.void_angler.title",
+  "icon": "slavicmyths:void_angler_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:void_angler"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_deep_islands"
+  ]
+}

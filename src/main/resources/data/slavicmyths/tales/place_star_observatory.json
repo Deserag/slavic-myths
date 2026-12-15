@@ -1,0 +1,15 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "tales.entry.place_star_observatory.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:star_observatory"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:stargazer"
+  ]
+}

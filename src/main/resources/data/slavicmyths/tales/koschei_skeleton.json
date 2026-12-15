@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.koschei_skeleton.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:koschei_skeleton"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:koschei"
+  ]
+}

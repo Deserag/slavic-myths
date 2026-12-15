@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.ritual_idol.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ritual_idol"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:chernorizets"
+  ]
+}

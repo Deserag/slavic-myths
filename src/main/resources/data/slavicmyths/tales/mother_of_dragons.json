@@ -1,0 +1,18 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "bosses",
+  "title": "tales.entry.mother_of_dragons.title",
+  "icon": "slavicmyths:mother_of_dragons_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:mother_of_dragons"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:place_dragon_mother_island",
+    "slavicmyths:end_family_dragon",
+    "slavicmyths:mother_bone_construct",
+    "slavicmyths:koschei"
+  ]
+}

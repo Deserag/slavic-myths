@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_archalchemist.title",
+  "icon": "slavicmyths:academy_archalchemist_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_archalchemist"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_primordial_mor"
+  ]
+}

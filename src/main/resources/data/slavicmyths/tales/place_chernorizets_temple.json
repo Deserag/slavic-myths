@@ -1,0 +1,15 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "tales.entry.place_chernorizets_temple.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:chernorizets_temple"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:chernorizets"
+  ]
+}

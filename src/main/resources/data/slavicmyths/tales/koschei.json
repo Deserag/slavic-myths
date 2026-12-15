@@ -1,0 +1,18 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "bosses",
+  "title": "tales.entry.koschei.title",
+  "icon": "slavicmyths:koschei_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:koschei"
+  ],
+  "advancements": [
+    "slavicmyths:defeat_koschei"
+  ],
+  "links": [
+    "slavicmyths:mother_of_dragons",
+    "slavicmyths:koschei_skeleton"
+  ]
+}

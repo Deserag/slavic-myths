@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_void_architect.title",
+  "icon": "slavicmyths:academy_void_architect_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_void_architect"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_primordial_mor"
+  ]
+}

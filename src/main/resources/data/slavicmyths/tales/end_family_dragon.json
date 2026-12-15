@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.end_family_dragon.title",
+  "icon": "slavicmyths:end_family_dragon_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:end_family_dragon"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:mother_of_dragons"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.stonewalker.title",
+  "icon": "slavicmyths:stonewalker_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:stonewalker"
+  ],
+  "advancements": [],
+  "links": []
+}

@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "inhabitants",
+  "title": "tales.entry.academy_mentor_core.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_mentor_core"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_mentor"
+  ]
+}

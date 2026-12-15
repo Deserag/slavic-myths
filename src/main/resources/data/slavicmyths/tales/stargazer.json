@@ -1,0 +1,17 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "bosses",
+  "title": "tales.entry.stargazer.title",
+  "icon": "slavicmyths:stargazer_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:stargazer"
+  ],
+  "advancements": [
+    "slavicmyths:victory_stargazer"
+  ],
+  "links": [
+    "slavicmyths:place_star_observatory"
+  ]
+}

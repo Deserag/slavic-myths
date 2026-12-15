@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.ritual_spirit.title",
+  "icon": "minecraft:book",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:ritual_spirit"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:chernorizets"
+  ]
+}

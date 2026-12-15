@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.air_serpent.title",
+  "icon": "slavicmyths:air_serpent_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:air_serpent"
+  ],
+  "advancements": [],
+  "links": []
+}

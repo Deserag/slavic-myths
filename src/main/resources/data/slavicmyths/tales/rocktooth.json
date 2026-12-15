@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.rocktooth.title",
+  "icon": "slavicmyths:rocktooth_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:rocktooth"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_obsidian_ridges"
+  ]
+}

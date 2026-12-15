@@ -1,0 +1,15 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "tales.entry.place_great_lighthouse.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:great_lighthouse"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:lighthouse_guardian"
+  ]
+}

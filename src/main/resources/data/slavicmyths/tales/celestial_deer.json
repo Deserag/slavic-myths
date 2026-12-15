@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.celestial_deer.title",
+  "icon": "slavicmyths:celestial_deer_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:celestial_deer"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_celestial_grove"
+  ]
+}

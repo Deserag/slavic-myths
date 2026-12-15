@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "bosses",
+  "title": "tales.entry.great_sky_whale.title",
+  "icon": "slavicmyths:great_sky_whale_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:great_sky_whale"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:sky_whale"
+  ]
+}

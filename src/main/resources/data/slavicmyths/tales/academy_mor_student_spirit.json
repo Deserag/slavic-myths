@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "inhabitants",
+  "title": "tales.entry.academy_mor_student_spirit.title",
+  "icon": "slavicmyths:academy_mor_student_spirit_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_mor_student_spirit"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_primordial_mor"
+  ]
+}

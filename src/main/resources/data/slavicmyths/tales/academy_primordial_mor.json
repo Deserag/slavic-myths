@@ -1,0 +1,22 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_primordial_mor.title",
+  "icon": "slavicmyths:academy_primordial_mor_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_primordial_mor"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_magister",
+    "slavicmyths:academy_mentor",
+    "slavicmyths:academy_bookworm",
+    "slavicmyths:academy_dream_eater",
+    "slavicmyths:academy_archalchemist",
+    "slavicmyths:academy_void_architect",
+    "slavicmyths:academy_mor_student_spirit",
+    "slavicmyths:academy_mor_student_zombie"
+  ]
+}

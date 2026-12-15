@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.void_turtle.title",
+  "icon": "slavicmyths:void_turtle_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:void_turtle"
+  ],
+  "advancements": [],
+  "links": []
+}

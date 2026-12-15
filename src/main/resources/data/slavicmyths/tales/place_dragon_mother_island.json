@@ -1,0 +1,15 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "tales.entry.place_dragon_mother_island.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:dragon_mother_island"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:mother_of_dragons"
+  ]
+}

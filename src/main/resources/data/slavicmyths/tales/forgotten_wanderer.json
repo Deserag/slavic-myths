@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.forgotten_wanderer.title",
+  "icon": "slavicmyths:forgotten_wanderer_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:forgotten_wanderer"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_forgotten_lands"
+  ]
+}

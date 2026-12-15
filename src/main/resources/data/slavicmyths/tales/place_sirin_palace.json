@@ -1,0 +1,15 @@
+{
+  "part": "places",
+  "chapter": "end",
+  "section": "landmarks",
+  "title": "tales.entry.place_sirin_palace.title",
+  "icon": "minecraft:compass",
+  "initial": 1,
+  "subjects": [
+    "structure/slavicmyths:sirin_palace"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:sirin"
+  ]
+}

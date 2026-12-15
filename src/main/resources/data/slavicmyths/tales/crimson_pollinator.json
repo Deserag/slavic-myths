@@ -1,0 +1,15 @@
+{
+  "part": "creatures",
+  "chapter": "end",
+  "section": "inhabitants",
+  "title": "tales.entry.crimson_pollinator.title",
+  "icon": "slavicmyths:crimson_pollinator_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:crimson_pollinator"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:biome_crimson_archipelago"
+  ]
+}

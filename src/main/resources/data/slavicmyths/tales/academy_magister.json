@@ -1,0 +1,17 @@
+{
+  "part": "creatures",
+  "chapter": "academy",
+  "section": "bosses",
+  "title": "tales.entry.academy_magister.title",
+  "icon": "slavicmyths:academy_magister_spawn_egg",
+  "initial": 1,
+  "subjects": [
+    "entity/slavicmyths:academy_magister"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:academy_magister_folio",
+    "slavicmyths:academy_magister_echo",
+    "slavicmyths:academy_primordial_mor"
+  ]
+}
