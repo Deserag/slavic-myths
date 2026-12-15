@@ -126,3 +126,12 @@ assert not (root / "data" / ns / "recipe/rune_foundation_soul_lapis.json").exist
 book = json.loads((root / "data" / ns / "tales/items_runefoundation_foundationitem_1.json").read_text(encoding="utf-8"))
 assert "recipe/slavicmyths:rune_foundation_soul_lapis" not in book["subjects"]
 print("PASS: 6 Kurgan creature ranks and loot tables, obsolete duplicate recipe removed")
+
+for id in souls + fragments:
+    assert f"item/{ns}:{id}" in book["subjects"], ("Missing canonical soul book item", id)
+for id in assembly + [f"soul_split_{tier}" for tier in range(1,6)]:
+    assert f"recipe/{ns}:{id}" in book["subjects"], ("Missing canonical soul book recipe", id)
+for lang in ("ru_ru", "en_us"):
+    translations = json.loads((root / "assets" / ns / "lang" / (lang + ".json")).read_text(encoding="utf-8"))
+    assert "55%" in translations["guide.runes.fragments"] and "4/6/8/12/16" in translations["guide.runes.fragments"]
+print("PASS: book and JEI descriptions reflect the canonical five-tier soul system")

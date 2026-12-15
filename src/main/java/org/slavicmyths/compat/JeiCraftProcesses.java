@@ -33,7 +33,11 @@ import org.slavicmyths.content.runes.RuneFoundation;
         list.add(new Process(Ingredient.of(stack("flax_fiber")),2,stack("linen_thread"),"spinning_wheel",5,"guide.process.textile"));
         list.add(new Process(Ingredient.of(stack("linen_thread")),4,stack("linen_cloth"),"loom_table",8,"guide.process.textile"));r.addRecipes(TYPE,list);
         for(var h:RuneFoundation.ITEMS.values())r.addIngredientInfo(new ItemStack(h.get()),VanillaTypes.ITEM_STACK,Component.translatable("guide.runes"));
-        r.addIngredientInfo(new ItemStack(RuneFoundation.item("soul_fragment")),VanillaTypes.ITEM_STACK,Component.translatable("guide.runes.fragments"));
+        for(int tier=1;tier<=5;tier++){
+            var soul=org.slavicmyths.content.runes.SoulRules.soul(tier);
+            var fragment=org.slavicmyths.content.runes.SoulRules.fragment(tier);
+            for(String id:List.of(soul,fragment))r.addIngredientInfo(new ItemStack(org.slavicmyths.content.runes.SoulRewards.item(id)),VanillaTypes.ITEM_STACK,Component.translatable("guide.runes.fragments"));
+        }
         for(String s:List.of("silver_ingot","silver_ore","ancient_sign"))r.addIngredientInfo(stack(s),VanillaTypes.ITEM_STACK,Component.translatable("guide.runes"));
         for(String s:org.slavicmyths.garden.Gardens.BERRIES){r.addIngredientInfo(stack(s),VanillaTypes.ITEM_STACK,Component.translatable("guide.farming"));r.addIngredientInfo(stack(s+"_sapling"),VanillaTypes.ITEM_STACK,Component.translatable("guide.farming"));}
     }

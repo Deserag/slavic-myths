@@ -25,7 +25,20 @@
     "recipe/slavicmyths:rune_foundation_dust_lapis",
     "recipe/slavicmyths:rune_foundation_dust_perunite",
     "recipe/slavicmyths:rune_foundation_empowered_soul",
-    "recipe/slavicmyths:rune_foundation_soul_coal"
+    "recipe/slavicmyths:rune_foundation_soul_coal",
+    "item/slavicmyths:nether_soul_iv",
+    "item/slavicmyths:end_soul_v",
+    "item/slavicmyths:soul_fragment_ii",
+    "item/slavicmyths:soul_fragment_iii",
+    "item/slavicmyths:soul_fragment_iv",
+    "item/slavicmyths:soul_fragment_v",
+    "recipe/slavicmyths:soul_assemble_4",
+    "recipe/slavicmyths:soul_assemble_5",
+    "recipe/slavicmyths:soul_split_1",
+    "recipe/slavicmyths:soul_split_2",
+    "recipe/slavicmyths:soul_split_3",
+    "recipe/slavicmyths:soul_split_4",
+    "recipe/slavicmyths:soul_split_5"
   ],
   "advancements": [],
   "links": []
