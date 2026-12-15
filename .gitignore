@@ -75,3 +75,6 @@ Thumbs.db
 /run*/logs/
 /run*/crash-reports/
 /run*/screenshots/
+
+# Local automated QA reports; never commit raw runs.
+/qa-reports/

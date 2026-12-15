@@ -1,7 +1,9 @@
 # Моровой рог — дизайн и крафт
 
+> Историческое ТЗ 1.8.3.2. Оригиналы изображений сохранены в неизменяемом архивном коммите; действующие механики сверять с текущим кодом и последними решениями владельца.
+
 ## Референс
-Использовать `refs/morovoy_horn_reference.png`.
+Использовать [morovoy_horn_reference.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/morovoy_horn_reference.png).
 
 ## Внешний вид
 - Основа: изогнутый древний рог.

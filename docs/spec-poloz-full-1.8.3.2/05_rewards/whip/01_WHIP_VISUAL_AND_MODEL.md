@@ -1,8 +1,10 @@
 # Плеть Полоза — визуал и модель
 
+> Историческое ТЗ 1.8.3.2. Оригиналы изображений сохранены в неизменяемом архивном коммите; действующие механики сверять с текущим кодом и последними решениями владельца.
+
 ## Референсы
-- `refs/whip_blueprint_primary.png`
-- `refs/whip_blueprint_alt.png`
+- [whip_blueprint_primary.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/whip_blueprint_primary.png)
+- [whip_blueprint_alt.png](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/spec-poloz-full-1.8.3.2/refs/whip_blueprint_alt.png)
 
 ## Главный принцип
 Это не меч и не цепь. Это именно **плеть**, собранная из сегментов, стилистически повторяющих Великого Полоза.
