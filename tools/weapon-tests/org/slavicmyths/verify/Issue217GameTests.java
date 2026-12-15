@@ -69,20 +69,26 @@ public final class Issue217GameTests {
    var stack=new ItemStack(TrophyHeads.ITEMS.get(kind).get());p.setItemInHand(InteractionHand.MAIN_HAND,stack);
    // A blocked large footprint must reject the entire placement without consuming an item.
    if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
-    var obstruction=root.offset(4,5,4);w.setBlock(obstruction,Blocks.STONE.defaultBlockState(),3);
+    var obstruction=root.offset(2,2,2);w.setBlock(obstruction,Blocks.STONE.defaultBlockState(),3);
     var rejected=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
     t.assertTrue(!rejected.consumesAction()&&stack.getCount()==1&&w.getBlockState(root).isAir(),"Obstructed nine-head trophy was accepted");
     w.setBlock(obstruction,Blocks.AIR.defaultBlockState(),3);
    }
+   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT)w.setBlock(root.offset(3,2,2),Blocks.STONE.defaultBlockState(),3);
    var result=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
    t.assertTrue(result.consumesAction(),"Head placement rejected "+kind);
+   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
+    t.assertTrue(w.getBlockState(root.offset(3,2,2)).is(Blocks.STONE),"Nine-head trophy overwrote outside obstacle");
+    w.setBlock(root.offset(3,2,2),Blocks.AIR.defaultBlockState(),3);
+    for(int x=0;x<5;x++)for(int z=0;z<5;z++)for(int y=0;y<6;y++)if(x>=3||z>=3||y>=3)t.assertTrue(w.getBlockState(root.offset(x,y,z)).isAir(),"Nine-head trophy exceeded compact footprint");
+   }
    var block=TrophyHeads.BLOCKS.get(kind).get();
    t.assertTrue(w.getBlockState(root).is(block)&&w.getBlockEntity(root)!=null,"Native head tile missing "+kind);
    var facing=w.getBlockState(root).getValue(org.slavicmyths.trophy.TrophyHeadBlock.FACING);
    var occupied=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.Block>();
    occupied.put(root,block);
    if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
-    for(int x=0;x<5;x++)for(int z=0;z<5;z++)for(int y=0;y<6;y++)
+    for(int x=0;x<3;x++)for(int z=0;z<3;z++)for(int y=0;y<3;y++)
      occupied.put(root.offset(x,y,z),y==0?block:TrophyHeads.NINE_RESERVE.get());
    }else if(kind==TrophyHeads.Kind.WINTER_OWL){
     for(int x=0;x<4;x++)for(int z=0;z<3;z++)for(int y=0;y<3;y++)
