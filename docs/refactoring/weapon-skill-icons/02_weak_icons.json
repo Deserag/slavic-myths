@@ -183,33 +183,38 @@
     },
     {
       "icon_id": "skarapeya_gusli_melody",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
-      "source": "skarapeya_gusli_melody.png"
+      "source": "skarapeya_gusli_melody.png",
+      "blob_sha": "bc6cb8c9a552d060b5d5ed8fb110b4dadb63f9c8"
     },
     {
       "icon_id": "skarapeya_gusli_poison_mode",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
-      "source": "skarapeya_gusli_poison_mode.png"
+      "source": "skarapeya_gusli_poison_mode.png",
+      "blob_sha": "b4e60a61052612a2b895aa662e4bf8ee17f554ef"
     },
     {
       "icon_id": "skarapeya_gusli_venom_zone",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
-      "source": "skarapeya_gusli_venom_zone.png"
+      "source": "skarapeya_gusli_venom_zone.png",
+      "blob_sha": "669d1aba86838328b89cf9ff1747d448e0fb15bd"
     },
     {
       "icon_id": "skarapeya_gusli_wave",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
-      "source": "skarapeya_gusli_wave.png"
+      "source": "skarapeya_gusli_wave.png",
+      "blob_sha": "049d6a06c96cf3259d87bb0fdf03783e7fa23246"
     },
     {
       "icon_id": "skarapeya_needle_venom_thread",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "02_steppe",
-      "source": "skarapeya_needle_venom_thread.png"
+      "source": "skarapeya_needle_venom_thread.png",
+      "blob_sha": "6247a7bacc0ad33e742eabf28f44efbe09b16906"
     },
     {
       "icon_id": "storm_anchor_brace",

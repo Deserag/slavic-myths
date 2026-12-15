@@ -5,7 +5,7 @@
 | Группа | Нет текстур | Общие базовые пути | Строки заимствований/проверок | Перерисовать | Уточнить рисунок | Проверить маршрут |
 |---|---:|---:|---:|---:|---:|---:|
 | 01_badlands — Каменистые пустоши | 0 | 0 | 0 | 0 | 0 | 0 |
-| 02_steppe — Степное и змеиное оружие | 0 | 0 | 6 | 11 | 0 | 0 |
+| 02_steppe — Степное и змеиное оружие | 0 | 0 | 1 | 6 | 0 | 0 |
 | 03_end — Край | 0 | 0 | 0 | 43 | 0 | 0 |
 | 04_academy — Академия | 0 | 0 | 1 | 44 | 0 | 1 |
 | 05_winter — Зимнее оружие | 0 | 0 | 0 | 25 | 1 | 0 |
@@ -72,3 +72,22 @@
 | div_staff | SHIFT_RIGHT_CLICK | div_staff_mark_burst |
 | div_bow | SHIFT_LEFT_CLICK | div_bow_feather_fan |
 | div_bow | SHIFT_RIGHT_CLICK | div_bow_piercing_feather |
+
+## Вторая группа — часть 2: Скарапея и степные охотники
+
+По согласованному Minecraft-стилистическому листу добавлены 10 новых самостоятельных PNG и заменены 5 слабых PNG (32×32, прозрачность, отдельные рисунки). У цельного и разделённого клинка отдельные иконки для различающихся действий. Сохранены serpent_blade_wave, split_blade_mode, skarapeya_needle_shot и critical_strike. Смена яда у гуслей, кнута и иглы намеренно использует один обновлённый рисунок. Существующие кнопки, cooldown и игровые механики не изменены. 15 ресурсов включены в проверку художественных PNG и маршрутов HUD. Локально проверены размер, прозрачность, непустой силуэт, палитра и контрольные суммы. Gradle и игровой клиент не запускались.
+
+| Оружие | Действие | Форма | Новый ID |
+|---|---|---|---|
+| skarapeya_blade | RIGHT_CLICK | split | skarapeya_blade_dual_throw |
+| skarapeya_blade | SHIFT_LEFT_CLICK | normal | skarapeya_blade_sweep |
+| skarapeya_blade | SHIFT_LEFT_CLICK | split | skarapeya_blade_flurry |
+| jackal_daggers | RIGHT_CLICK | both | jackal_daggers_dash |
+| jackal_daggers | SHIFT_LEFT_CLICK | both | jackal_daggers_flurry |
+| hyena_knuckles | RIGHT_CLICK | both | hyena_knuckles_predator_strike |
+| hyena_knuckles | SHIFT_LEFT_CLICK | both | hyena_knuckles_bleeding_flurry |
+| skarapeya_whip | RIGHT_CLICK | both | skarapeya_whip_strike |
+| skarapeya_whip | SHIFT_LEFT_CLICK | both | skarapeya_whip_sweep |
+| skarapeya_needle | SHIFT_LEFT_CLICK | both | skarapeya_needle_triple_shot |
+
+Обновлённые текстуры с прежним ID: `skarapeya_gusli_melody`, `skarapeya_gusli_poison_mode`, `skarapeya_gusli_venom_zone`, `skarapeya_gusli_wave`, `skarapeya_needle_venom_thread`.

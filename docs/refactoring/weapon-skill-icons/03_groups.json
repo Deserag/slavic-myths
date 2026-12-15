@@ -20,15 +20,16 @@
       "title": "Степное и змеиное оружие",
       "missing": 0,
       "base_shared_paths": 0,
-      "borrowed_weapon_rows": 6,
-      "redraw": 11,
+      "borrowed_weapon_rows": 1,
+      "redraw": 6,
       "refine": 0,
       "route_checks": 0,
       "status": "PARTIAL_IMPLEMENTED_STATIC_VERIFIED",
-      "implemented": 15,
-      "borrowed_weapon_rows_resolved": 6,
+      "implemented": 30,
+      "borrowed_weapon_rows_resolved": 11,
       "runtime_verified": false,
-      "next": "Skarapeya, hunters, Poloz, Finist, serpent crossbow; Veles shared-semantics check"
+      "next": "Poloz, Finist, serpent crossbow; Veles shared-semantics check",
+      "redraw_resolved": 5
     },
     {
       "id": "03_end",

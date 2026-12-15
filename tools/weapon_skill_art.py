@@ -61,3 +61,22 @@ NAMES += (
     "div_bow_feather_fan",
     "div_bow_piercing_feather",
 )
+
+# Owner-approved Skarapeia and steppe hunter skill sprites.
+NAMES += (
+    "hyena_knuckles_bleeding_flurry",
+    "hyena_knuckles_predator_strike",
+    "jackal_daggers_dash",
+    "jackal_daggers_flurry",
+    "skarapeya_blade_dual_throw",
+    "skarapeya_blade_flurry",
+    "skarapeya_blade_sweep",
+    "skarapeya_gusli_melody",
+    "skarapeya_gusli_poison_mode",
+    "skarapeya_gusli_venom_zone",
+    "skarapeya_gusli_wave",
+    "skarapeya_needle_triple_shot",
+    "skarapeya_needle_venom_thread",
+    "skarapeya_whip_strike",
+    "skarapeya_whip_sweep",
+)
