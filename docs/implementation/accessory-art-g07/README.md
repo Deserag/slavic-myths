@@ -1,0 +1,23 @@
+# G07 — украшения сестёр-лихорадок и Вия
+
+8 предметов: Око Вия, Кольцо Вия, Оберег Гнетеи и пять украшений сестёр. Все 213 игровых PNG в 32×32 RGBA с прозрачным фоном. 42 комбинации на каждое украшение сестёр: 0, 1, 2 или 3 силы из шести. Порядок масок и 210 существующих JSON-моделей сестёр сохранены. У Вия GUI теперь плоский; прежние 3D-модели побайтно перенесены в `*_held.json` и оставлены базовыми для остальных представлений. Механики, Java, рецепты и Curios не менялись.
+
+## Вий и Гнетея
+
+| Предмет | Фактический новый PNG |
+|---|---|
+| viy_ring | ![viy_ring](../../../src/main/resources/assets/slavicmyths/textures/item/viy_ring.png) |
+| viy_eye | ![viy_eye](../../../src/main/resources/assets/slavicmyths/textures/item/viy_eye.png) |
+| gneteya_amulet | ![gneteya_amulet](../../../src/main/resources/assets/slavicmyths/textures/item/gneteya_amulet.png) |
+
+## Сёстры — реальные варианты
+
+| Украшение | Без сил | Трясея | Ледея | Агнея | Три силы |
+|---|---|---|---|---|---|
+| sisters_ring | ![sisters_ring_00](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_ring_00.png) | ![sisters_ring_01](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_ring_01.png) | ![sisters_ring_04](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_ring_04.png) | ![sisters_ring_08](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_ring_08.png) | ![sisters_ring_0d](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_ring_0d.png) |
+| sisters_necklace | ![sisters_necklace_00](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_necklace_00.png) | ![sisters_necklace_01](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_necklace_01.png) | ![sisters_necklace_04](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_necklace_04.png) | ![sisters_necklace_08](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_necklace_08.png) | ![sisters_necklace_0d](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_necklace_0d.png) |
+| sisters_belt | ![sisters_belt_00](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_belt_00.png) | ![sisters_belt_01](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_belt_01.png) | ![sisters_belt_04](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_belt_04.png) | ![sisters_belt_08](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_belt_08.png) | ![sisters_belt_0d](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_belt_0d.png) |
+| sisters_crown | ![sisters_crown_00](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_crown_00.png) | ![sisters_crown_01](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_crown_01.png) | ![sisters_crown_04](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_crown_04.png) | ![sisters_crown_08](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_crown_08.png) | ![sisters_crown_0d](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_crown_0d.png) |
+| sisters_brooch | ![sisters_brooch_00](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_brooch_00.png) | ![sisters_brooch_01](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_brooch_01.png) | ![sisters_brooch_04](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_brooch_04.png) | ![sisters_brooch_08](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_brooch_08.png) | ![sisters_brooch_0d](../../../src/main/resources/assets/slavicmyths/textures/item/sisters_artifacts/sisters_brooch_0d.png) |
+
+Мастер-матрицы и узоры камней: `tools/accessory-art-g07/sister-pixel-masters.json`. SHA всех 210 новых файлов: `tools/accessory-art-g07/sister-variants-manifest.json`. Генерация: `python tools/generate_sister_artifacts_2d.py`; проверка: `python tools/verify_sister_artifacts_2d.py`. Редизайн самостоятельный, без отдельного согласования листа. Игровой клиент, Gradle и полные исторические генераторы не запускались; визуальная приёмка владельцем остаётся открытой.

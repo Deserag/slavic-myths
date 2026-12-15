@@ -1,0 +1,363 @@
+{
+  "size": 32,
+  "palette": {
+    "k": "29262e",
+    "d": "47383a",
+    "b": "77523b",
+    "g": "b88851",
+    "G": "dbb77a",
+    "h": "f5dfa4",
+    "s": "48545d",
+    "S": "83949d",
+    "l": "b9c9c7",
+    "L": "edf0dd",
+    "r": "62303c",
+    "R": "99515a",
+    "t": "bd786e",
+    "B": "927c62",
+    "n": "d2bf98",
+    "N": "f0e2bf",
+    "a": "35464a",
+    "A": "526f69",
+    "v": "242b35",
+    "V": "46515e",
+    "w": "78838b",
+    "W": "c6ced0"
+  },
+  "bases": {
+    "sisters_ring": [
+      "................................",
+      "................................",
+      "................................",
+      ".............ddddd..............",
+      "............dghgggd.............",
+      "............dgvvvvvd............",
+      "............dGvVvvvd............",
+      "......dddddddgvvwvvddddddd......",
+      ".....ddddddddgvvvvvbddddddd.....",
+      "....dghgggdgdgvvvvvgdghgggdd....",
+      "...ddgvvvvvdgddddGggdgvvvvvdd...",
+      "...ddGvVvvvdggggggggdGvVvvvdd...",
+      "...ddgvvwvvdgggghgggdgvvwvvd....",
+      "....dgvvvvvbgghhghggdgvvvvvbk...",
+      "....dgvvvvvgghd.dghhdgvvvvvhk...",
+      "....dddddGghhd...dgghddddGhwk...",
+      "...SLdhhghhgd.....dgghhgghdssk..",
+      "...SLdddhddd.......ddddhhdsssk..",
+      "...SLLlsddd.........ddd..ssssk..",
+      "...SLLGl.................lssGk..",
+      "...SLgSl.................lsgsk..",
+      "....SLSll...............llssk...",
+      "....SLLSl...............lsssk...",
+      "....SSLSlG.............llGskk...",
+      ".....SLLgll...........llgssk....",
+      "......SLLSlll.......lllsssk.....",
+      ".......SSwwwlGlllllllGsssk......",
+      "........kwwwgwwlllssgsssk.......",
+      ".........kkLLLLLLLLLLLkk........",
+      "...........kkkkkkkkkkk..........",
+      "................................",
+      "................................"
+    ],
+    "sisters_necklace": [
+      "................................",
+      "................................",
+      "...gd........................gd.",
+      "...gd........................gd.",
+      "...dgd......................gdd.",
+      "....hd......................hdd.",
+      "....dB......................gB..",
+      "....dgd....................gdd..",
+      ".....dg....................gdd..",
+      ".....dhd..................hdd...",
+      "......dB.................gdBd...",
+      "......ddg...............gddd....",
+      "....dddddd............dddddd....",
+      "....dddddddg........gdddddgd....",
+      "....dghgggddggg...gddghgggdh....",
+      "...ddgvvvvvddddgggdddgvvvvvdd...",
+      "...ddGvVvvvddddddddgdGvVvvvdd...",
+      "...ddgvvwvvdhhddddghdgvvwvvdd...",
+      "...ddgvvvvvbgdddddhgdgvvvvvbd...",
+      "....dgvvvvvgdghgggdgdgvvvvvd....",
+      "....dddddGggdgvvvvvdgddddGd.....",
+      ".....ddgggggdGvVvvvdggggddd.....",
+      "....BBBBdddddgvvwvvdddddBBBB....",
+      "....BBNBdddddgvvvvvbddd.BBNB....",
+      ".....BN.....dgvvvvvd.....BN.....",
+      ".....BN......ddddGd......BN.....",
+      "..............dddd..............",
+      "..............BBBB..............",
+      "..............BBNB..............",
+      "...............BN...............",
+      "...............BN...............",
+      "................................"
+    ],
+    "sisters_belt": [
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "................................",
+      "..........ddddddddd.............",
+      ".....ddddddddddddddddddddd......",
+      "...dddddddrrrrrrrrrdddddddd.....",
+      "..ddddrttttbbbbbbbbbbrrrrrddd...",
+      ".ddrrttrrrbbGGGGGGGGbbttttrrdd..",
+      ".drGtrGrrGbGhhhhhhhhhbrrGrtGtd..",
+      ".drrdddddbbGGdddddGGhbdddddrbd..",
+      ".drdghgggdbGdghgggdGGdghgggdrd..",
+      ".drdgvvvvvdGdgvvvvvdGdgvvvvvdd..",
+      ".drdGvVvvvdGdGvVvvvdGdGvVvvvdd..",
+      ".drdgvvwvvdGdgvvwvvdbdgvvwvvdd..",
+      ".drdgvvvvvbbdgvvvvvbbdgvvvvvbd..",
+      ".drdgvvvvvbbdgvvvvvGbdgvvvvvrd..",
+      ".drrddddGrbbGddddGGGbbddddGrrd..",
+      ".ddrbrrbrrbbGGGGGGGbbbbrrbrrbd..",
+      "..dgddgrrgrbbGGGGGbbbgrrgrrgdd..",
+      "...dddddrrrrbbGGGbbbrrrrrddddd..",
+      ".....rrddddddbbGbbbddddddrrr....",
+      "....rrrrddddddbbbbdddddddrrrr...",
+      "....rtrr.......bb.......rrrtr...",
+      "...rrtrrr...............rrrtr...",
+      "...rrtrr................rrrrtr..",
+      "....rtr..................rrrt...",
+      ".....r....................rr....",
+      "................................",
+      "................................"
+    ],
+    "sisters_crown": [
+      "................................",
+      "................................",
+      "................................",
+      "......NB.......ss.........NB....",
+      "...nB.NB.......ss.........NB.nB.",
+      "...nB.BNB......sL........NBB.nB.",
+      "...nB..NB.....slls.......NB..nB.",
+      "..nBnB.BNB....slls......NBB.nBnB",
+      "..nBnB..NB...ssllss.....NB..nBnB",
+      "..Bnnnn.NB...slllls.....NBnnnnBB",
+      "...BBBBBBNB..ddddds....NBBBBBBB.",
+      "...BBBBBBNB.dghgggds..nNBBBBBBB.",
+      ".......BBBBndgvvvvvdnnBBBBB.....",
+      "....d....BBBdGvVvvvdBBBBB..d....",
+      "...dddddd..BdgvvwvvdBBddddddd...",
+      "..ddghgggddddgvvvvvbBdghgggddd..",
+      "..ddgvvvvvdhdgvvvvvhhdgvvvvvdd..",
+      "..ddGvVvvvdggddddGgggdGvVvvvdh..",
+      "..ddgvvwvvdggggggggggdgvvwvvdd..",
+      "..ddgvvvvvbggggggggggdgvvvvvbd..",
+      "..ddgvvvvvgggggggggggdgvvvvvgd..",
+      "..dgddddGgggggddddggggddddGggd..",
+      "..dddggggddddddddddddddggggddd..",
+      "...dddgdddddgd....ddgdddddgdd...",
+      "......gdd...g.......g..dddg.....",
+      "......g.....g.......g.....g.....",
+      ".....nnn...nnn.....nnn...nnn....",
+      ".....nN....nN......nN....nN.....",
+      "......n.....n.......n.....n.....",
+      "................................",
+      "................................",
+      "................................"
+    ],
+    "sisters_brooch": [
+      "................................",
+      "...............bb...............",
+      "..............bbbb..........L...",
+      ".............bbbhbG.......LLL...",
+      "...........GGhbbbhhhGG...LLL....",
+      ".....dddddGhhhhbhhGGhdddddLLs...",
+      "....dghgggdhhhhhhGGGdghgggdLs...",
+      "....dgvvvvvdhhsssssGdgvvvvvd....",
+      "....dGvVvvvdsslllllsdGvVvvvd....",
+      "....dgvvwvvdGGGGGGGbdgvvwvvd....",
+      "....dgvvvvvbbbbbbbbGdgvvvvvb....",
+      "....dgvvvvvSSSGGbssbdgvvvvvgd...",
+      "....GddddGSSGGbbGbsslddddGggd...",
+      "....hhhhsSSGbbbsGGGlssbVkgggg...",
+      "..bbhhhslSSGbsGGhGlssGbVVkggbb..",
+      ".bbbbhhslSGbbGGhllssbGbVVkgbbbb.",
+      "bbbhbhhslSGbGGhlsssdbGbVGbbbbhb.",
+      ".bbbhhGslGbbGblsssdbbGbvGbbbbb..",
+      "..bGhGGslGbsGlssgddbGbbGbbbbbd..",
+      "....hGGGsGbslssGdGGGGbvGbbbbb...",
+      "....GhGGsbGlsdddddbbbbGbbbbbd...",
+      "....GhGGGslsdghgggdvGGbbbbbbd...",
+      ".....GhGGlssdgvvvvvdbbbkbbbd....",
+      ".....GGGlssbdGvVvvvdbkkbbbbd....",
+      "......Glssggdgvvwvvdkbbbbbd.....",
+      "......Lssgggdgvvvvvbbbbbbd......",
+      ".....lssdgggdgvvvvvbbbbbd.......",
+      "....sss..ddggddddGbbbbdd........",
+      "....ss.....ddgbbbbbbdd..........",
+      ".............bbbhbd.............",
+      "..............bbb...............",
+      "...............b................"
+    ]
+  },
+  "mounts": {
+    "sisters_ring": [
+      [
+        8,
+        12
+      ],
+      [
+        16,
+        7
+      ],
+      [
+        24,
+        12
+      ]
+    ],
+    "sisters_necklace": [
+      [
+        8,
+        17
+      ],
+      [
+        16,
+        22
+      ],
+      [
+        24,
+        17
+      ]
+    ],
+    "sisters_belt": [
+      [
+        7,
+        16
+      ],
+      [
+        16,
+        16
+      ],
+      [
+        25,
+        16
+      ]
+    ],
+    "sisters_crown": [
+      [
+        7,
+        18
+      ],
+      [
+        16,
+        14
+      ],
+      [
+        25,
+        18
+      ]
+    ],
+    "sisters_brooch": [
+      [
+        8,
+        9
+      ],
+      [
+        24,
+        9
+      ],
+      [
+        16,
+        24
+      ]
+    ]
+  },
+  "gems": [
+    {
+      "key": "tryaseya",
+      "colors": [
+        "49235f",
+        "ad70ee",
+        "e5c6ff"
+      ],
+      "pattern": [
+        "..1..",
+        ".121.",
+        "12221",
+        ".110.",
+        "..0.."
+      ]
+    },
+    {
+      "key": "gneteya",
+      "colors": [
+        "6f6561",
+        "d7cfc2",
+        "fffaeb"
+      ],
+      "pattern": [
+        ".11..",
+        "1211.",
+        "11210",
+        ".1010",
+        "..00."
+      ]
+    },
+    {
+      "key": "ledeya",
+      "colors": [
+        "27637b",
+        "55c6f6",
+        "cbf8ff"
+      ],
+      "pattern": [
+        "..2..",
+        ".121.",
+        "22222",
+        ".121.",
+        "..2.."
+      ]
+    },
+    {
+      "key": "agneya",
+      "colors": [
+        "8b271e",
+        "fb7031",
+        "ffe39c"
+      ],
+      "pattern": [
+        "..1..",
+        ".11..",
+        ".121.",
+        "11211",
+        ".120."
+      ]
+    },
+    {
+      "key": "neveya",
+      "colors": [
+        "382045",
+        "8545b3",
+        "db9efa"
+      ],
+      "pattern": [
+        ".110.",
+        "1200.",
+        "1200.",
+        "11210",
+        ".111."
+      ]
+    },
+    {
+      "key": "lomeya",
+      "colors": [
+        "444855",
+        "79838f",
+        "d4d4d6"
+      ],
+      "pattern": [
+        ".111.",
+        "12110",
+        "11210",
+        "11020",
+        ".000."
+      ]
+    }
+  ]
+}
