@@ -8,6 +8,7 @@ public final class RuneSocketRules {
 public static String installationReason(int count,int capacity,int sockets,List<String> installed,String id,boolean compatible,String[] acceptedIds){
   if(count!=1||capacity<=0)return "unsupported";
   if(!Arrays.asList(acceptedIds).contains(id))return "need_rune";if(!compatible)return "incompatible_rune";
+  if(org.slavicmyths.content.runes.end.EndRuneRules.conflict(installed,id))return "v_occupied";
   if(org.slavicmyths.content.runes.tools.ToolRuneIdentityRules.conflict(installed,id))return "tool_family_occupied";
   if(RuneIdentityRules.iv(id)&&installed.stream().anyMatch(RuneIdentityRules::iv))return "iv_occupied";
   if(org.slavicmyths.content.runes.burningislands.MagmaRuneRules.conflict(installed,id))return "duplicate_rune";

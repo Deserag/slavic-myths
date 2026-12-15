@@ -1,0 +1,32 @@
+{
+  "type": "slavicmyths:rune_crafting",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:blank_rune_5"
+      },
+      "count": 1,
+      "base": {
+        "tier": 5,
+        "material": "end_void"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:end_star_core"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:end_oblivion_seal"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:rune_rift_v",
+    "count": 1
+  },
+  "chisel": false
+}

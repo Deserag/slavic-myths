@@ -30,6 +30,7 @@ public record RuneDefinition(String id,Map<String,Double> parameters,Set<String>
  public Component effect(){return RunePresentation.effect(this);}
  public List<Component> tooltip(){return RunePresentation.tooltip(this);}
  public Component compatible(){return RunePresentation.compatible(this);}
+ static {for(String id:org.slavicmyths.content.runes.end.EndRuneRules.IDS)ALL.put(id,new RuneDefinition(id,Map.of(),Set.of()));}
  static {RuneDefinitionBootstrap.populate7(ALL);}
  static {RuneDefinitionBootstrap.populate8(ALL);}
  static {RuneDefinitionBootstrap.populate9(ALL);}

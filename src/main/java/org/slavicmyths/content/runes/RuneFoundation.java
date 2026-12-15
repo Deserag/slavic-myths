@@ -15,7 +15,7 @@ public final class RuneFoundation {
         ITEMS.put("rune_chisel",ModItems.ITEMS.register("rune_chisel",()->new FoundationItem("rune_chisel",new Item.Properties().durability(RuneFoundationDefinitions.CHISEL_DURABILITY))));
         for(String id:RuneFoundationDefinitions.MATERIAL_IDS)
             ITEMS.put(id,ModItems.ITEMS.register(id,()->new FoundationItem(id,new Item.Properties())));
-        for(int tier=1;tier<=4;tier++) {
+        for(int tier=1;tier<=5;tier++) {
             int t=tier;
             ITEMS.put("blank_rune_"+t,ModItems.ITEMS.register("blank_rune_"+t,()->new BlankItem(t)));
         }

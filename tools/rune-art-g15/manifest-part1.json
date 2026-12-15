@@ -1,0 +1,56 @@
+{
+  "reference": "a_clean_minecraft_style_pixel_art_infographic_on_a.png",
+  "reference_sha256": "68ba4e32fa249f1b9dac435398809cd3c221c1ceb1b5b305d9f4fa70c9e1bad5",
+  "original_in_git": false,
+  "assets": [
+    {
+      "id": "blank_rune_5",
+      "sha": "efd1319fd0f76c606ebeec5fdbb94a8913f08316",
+      "size": 32,
+      "master": "tools/rune-art-g15/blank_rune_5.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/blank_rune_5.png"
+    },
+    {
+      "id": "rune_rift_v",
+      "sha": "d1ac09b1b903c2160379d7bdb14c2db0bb3ad63f",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_rift_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_rift_v.png"
+    },
+    {
+      "id": "rune_displacement_v",
+      "sha": "42e01968060b23cc726b59a623bfa148fd2bbbaf",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_displacement_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_displacement_v.png"
+    },
+    {
+      "id": "rune_phase_trail_v",
+      "sha": "7db3ecccd80577971da744dc379a379ad94b7cc0",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_phase_trail_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_phase_trail_v.png"
+    },
+    {
+      "id": "rune_stolen_soul_v",
+      "sha": "f3d7bb6a1ecfb8ce62e4b3b2ca989eea9e7aef97",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_stolen_soul_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_stolen_soul_v.png"
+    },
+    {
+      "id": "rune_eternal_light_v",
+      "sha": "1e10cb2198bf4ca534d667b7784425aad8b4b53b",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_eternal_light_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_eternal_light_v.png"
+    },
+    {
+      "id": "rune_sky_resonance_v",
+      "sha": "a04b12a26b3081b4927629d1532a5f4028552b4c",
+      "size": 32,
+      "master": "tools/rune-art-g15/rune_sky_resonance_v.png",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/rune_sky_resonance_v.png"
+    }
+  ]
+}

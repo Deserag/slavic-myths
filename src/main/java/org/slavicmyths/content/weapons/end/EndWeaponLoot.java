@@ -33,6 +33,9 @@ public final class EndWeaponLoot {
             boss instanceof Stargazer?new Reward(EndWeaponSpec.ASTROLABE,"end_star_core",35):
             boss instanceof Chernorizets?new Reward(EndWeaponSpec.CHAIN,"end_oblivion_seal",30):null;
         if(reward==null)return;
+        String rune=boss instanceof Koschei?"stolen_soul_v":boss instanceof LighthouseGuardian?"eternal_light_v":boss instanceof GreatSkyWhale?"sky_resonance_v":null;
+        int chance=boss instanceof Koschei?org.slavicmyths.content.runes.end.EndRuneRules.SOUL_DROP:boss instanceof LighthouseGuardian?org.slavicmyths.content.runes.end.EndRuneRules.LIGHT_DROP:org.slavicmyths.content.runes.end.EndRuneRules.RESONANCE_DROP;
+        if(rune!=null&&boss.getRandom().nextInt(100)<chance)add(event,new ItemStack(org.slavicmyths.content.runes.end.EndRunes.item(rune)));
         if(reward.material!=null)add(event,new ItemStack(EndWeapons.material(reward.material),2));
         if(boss.getRandom().nextInt(100)<reward.chance)add(event,new ItemStack(EndWeapons.item(reward.weapon)));
     }

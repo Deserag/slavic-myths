@@ -120,7 +120,13 @@ public enum RuneKey {
     DEPTH_PRESSURE_IV("depth_pressure_iv"),
     ABYSS_ABSORPTION_IV("abyss_absorption_iv"),
     SUNKEN_KINGDOM_IV("sunken_kingdom_iv"),
-    ABYSS_SHELL_IV("abyss_shell_iv");
+    ABYSS_SHELL_IV("abyss_shell_iv"),
+    RIFT_V("rift_v"),
+    DISPLACEMENT_V("displacement_v"),
+    PHASE_TRAIL_V("phase_trail_v"),
+    STOLEN_SOUL_V("stolen_soul_v"),
+    ETERNAL_LIGHT_V("eternal_light_v"),
+    SKY_RESONANCE_V("sky_resonance_v");
 
     public static final List<String> IDS = Arrays.stream(values()).map(RuneKey::id).toList();
     private final String id;

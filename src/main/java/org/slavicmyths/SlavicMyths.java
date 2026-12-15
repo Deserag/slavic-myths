@@ -211,6 +211,7 @@ public final class SlavicMyths {
         org.slavicmyths.content.runes.sisters.SisterRunes.init();
         org.slavicmyths.content.runes.RitualRunes.init();
         org.slavicmyths.content.runes.TrialRunes.init();
+        org.slavicmyths.content.runes.end.EndRunes.init();
         org.slavicmyths.sisters.SistersContent.init(bus);
         org.slavicmyths.maslenitsa.MaslenitsaContent.init();
         org.slavicmyths.kupala.KupalaContent.init();

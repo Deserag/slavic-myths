@@ -3174,10 +3174,17 @@ rune_trial_elements	runes	trials_epic
 rune_trial_time	runes	trials_epic
 rune_trial_doom	runes	trials_epic
 rune_trial_immortal	runes	trials_epic
+rune_rift_v	runes	end_crafted_v
+rune_displacement_v	runes	end_crafted_v
+rune_phase_trail_v	runes	end_crafted_v
+rune_stolen_soul_v	runes	end_trophy_v
+rune_eternal_light_v	runes	end_trophy_v
+rune_sky_resonance_v	runes	end_trophy_v
 blank_rune_1	runes	blank_runes
 blank_rune_2	runes	blank_runes
 blank_rune_3	runes	blank_runes
 blank_rune_4	runes	blank_runes
+blank_rune_5	runes	blank_runes
 rune_flight_fragment	runes	rune_fragments
 rune_rare_protection_fragment	runes	rune_fragments
 rune_death_fragment	runes	rune_fragments

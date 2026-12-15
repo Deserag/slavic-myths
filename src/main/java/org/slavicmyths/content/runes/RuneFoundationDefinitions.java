@@ -5,7 +5,7 @@ import java.util.List;
 public final class RuneFoundationDefinitions {
     public static final int CHISEL_DURABILITY=192;
     public static final List<String> MATERIAL_IDS=List.of("iron_dust","gold_dust","coal_dust","lapis_dust","diamond_dust","perunite_dust","soul_fragment","soul","empowered_soul","bound_soul");
-    public static String material(int tier) { return tier==1?"iron":tier==2?"diamond":"perunite"; }
-    public static String tierLabel(int tier) { return new String[]{"","I","II","III","IV"}[tier]; }
+    public static String material(int tier) { return tier==5?"end_void":tier==1?"iron":tier==2?"diamond":"perunite"; }
+    public static String tierLabel(int tier) { return new String[]{"","I","II","III","IV","V"}[tier]; }
     private RuneFoundationDefinitions() {}
 }

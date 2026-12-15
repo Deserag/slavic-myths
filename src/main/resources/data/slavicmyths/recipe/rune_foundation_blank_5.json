@@ -1,0 +1,38 @@
+{
+  "type": "slavicmyths:rune_crafting",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "slavicmyths:blank_rune_4"
+      },
+      "count": 1,
+      "base": {
+        "tier": 4,
+        "material": "perunite"
+      }
+    },
+    {
+      "ingredient": {
+        "item": "slavicmyths:end_star_core"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:popped_chorus_fruit"
+      },
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:blank_rune_5",
+    "count": 1,
+    "components": {
+      "slavicmyths:rune_base": {
+        "tier": 5,
+        "material": "end_void"
+      }
+    }
+  },
+  "chisel": false
+}
