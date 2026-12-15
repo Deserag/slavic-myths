@@ -66,6 +66,7 @@ def catalog(run):
         "armor-fixture": script("tools/prepare_armor287_audit_fixture.py"),
         "armor": native("armor287Check", "runArmor287Checks", "run-armor287-20261026"),
         "accessories": native("accessories278Check", "runAccessories278Checks", "run-accessories278-20261025"),
+        "artifacts-fixture": script("temporary-testing/prepare_artifacts_fixture.py"),
         "artifacts": native("artifacts284Check", "runArtifacts284Checks", "run-artifacts284-20261025"),
         "classes": native("unifiedClassGameCheck", "runUnifiedClassGameChecks", "run-unified-class-qa"),
         "combat": native("combatRuntimeCheck", "runCombatFixes", "run-combat-1344"),
@@ -86,7 +87,7 @@ GROUPS = {
     "visual": ["end-fps", "academy-fps"],
 }
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
-DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"]}
+DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
 ARTIFACTS = {
     "inventory-tools": ["build/reports/refactoring/repository-tools.json"],
     "inventory-data": ["build/reports/refactoring/repository-data.json"],

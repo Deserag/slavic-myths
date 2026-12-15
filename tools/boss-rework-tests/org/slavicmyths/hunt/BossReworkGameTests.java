@@ -1,4 +1,4 @@
-package org.slavicmyths.hunt;
+package org.slavicmyths.entity.boss.hunt;
 
 import java.util.*;
 import net.minecraft.gametest.framework.*;
