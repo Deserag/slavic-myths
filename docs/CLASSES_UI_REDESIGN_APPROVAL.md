@@ -49,3 +49,6 @@
 ## Следующий этап
 
 После утверждения этих изображений и выбранного HUD-варианта реализовать shared layout/camera/input layers, popup scrolling/conflicts, resets и GUI resources. Затем выполнить автоматические проверки именно реализации, визуальные snapshots, clean build и ресурсные gates; установить единственный новый JAR в существующий PolyMC с backup/hash checks. Клиент самостоятельно не запускать. Текущие макеты не означают, что пользовательские проблемы уже исправлены.
+
+
+> Архив 2026-12-15: 40 промежуточных PNG разных разрешений доступны в [исходном снимке](https://github.com/Deserag/slavic-myths/tree/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/media/classes-ui-redesign). Основные preview, overview и manifest сохранены здесь; кадры можно заново сгенерировать `tools/classes_ui_design.py`.
