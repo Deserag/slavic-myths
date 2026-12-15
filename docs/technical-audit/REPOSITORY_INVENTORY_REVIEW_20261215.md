@@ -119,3 +119,7 @@
 ## Проход 28 — восстановление сборки актуального main
 
 На c5a8aee (28 коммитов после ffe54c3, без расхождения истории) Production Java 21 #49514021660, Advancements, Unified classes и native End build остановились на compileJava: MarineBossRewards.java:64, несовместимость DeferredHolder<Block,MarineTrophyBlock> и DeferredHolder<Block,Block>. Тип закрытой карты HEADS расширен до DeferredHolder<Block,? extends Block>; регистрация, ID, шансы выпадения и блоки не изменены. Ветка refactor/repo-cleanup-infrastructure больше не найдена, архивную ветку не сливать. Результат исправления требует нового CI.
+
+### Проход 29 — синхронизация проверки творческих вкладок
+
+Production run 49513379816 на 98ebdc7: compile/build завершился, но verify_current_resources.py отклонил rune_strength с tab=runes, потому что список категорий отстал от CreativeCatalog.TABS. Проверка теперь строго извлекает литеральный список TABS из Java-источника, проверяет синтаксис и уникальность, отдельно разрешает hidden. Все проверки переводов и моделей сохранены. Изменения творческих вкладок, ID и игровые ресурсы не вносились. Результат нового CI требует подтверждения.

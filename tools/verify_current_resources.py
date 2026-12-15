@@ -122,6 +122,14 @@ def main():
             elif isinstance(data,list):
                 for value in data:block_refs(value)
         block_refs(json.loads(p.read_text()))
+    # Keep tab admission in sync with the runtime catalogue, including the dedicated runes tab.
+    catalog_source=(R/'src/main/java/org/slavicmyths/registry/CreativeCatalog.java').read_text(encoding='utf-8')
+    match=re.search(r'\bTABS\s*=\s*List\.of\((.*?)\)\s*;',catalog_source,re.S)
+    assert match, 'Cannot locate literal CreativeCatalog.TABS'
+    assert re.fullmatch(r'\s*"[a-z0-9_]+"(?:\s*,\s*"[a-z0-9_]+")*\s*',match.group(1)), 'Unexpected CreativeCatalog.TABS syntax'
+    tabs=re.findall(r'"([a-z0-9_]+)"',match.group(1))
+    assert len(tabs)==len(set(tabs)) and 'hidden' not in tabs, 'Invalid runtime tab definitions'
+    allowed_tabs=set(tabs)|{'hidden'}
     for language in ['ru_ru','en_us']:
         lang={}
         # Minecraft loads language keys from every resource namespace, including
@@ -131,7 +139,7 @@ def main():
         for line in (A/'creative_catalog.tsv').read_text(encoding='utf-8').splitlines():
             if not line or line.startswith('#'):continue
             fields=line.split('\t')
-            assert len(fields)==3 and fields[1] in ['slavicmyths','resources','farming','food','tools','armor','decor','magic','mobs','weapons','accessories','heads','furniture','hidden'] and fields[2],('invalid creative catalogue row',line)
+            assert len(fields)==3 and fields[1] in allowed_tabs and fields[2],('invalid creative catalogue row',line)
             id=fields[0]
             assert any(isinstance(lang.get(prefix+'slavicmyths.'+id),str) and lang[prefix+'slavicmyths.'+id] for prefix in ['item.','block.']),('translation',language,id)
             assert (EFFECTIVE/'models/item'/(id+'.json')).is_file(),('catalogue model',id)
