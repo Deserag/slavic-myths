@@ -28,7 +28,7 @@ public final class MarineBossRewards {
     public record Reward(String id,String slot,Rarity rarity,int boss,int chance,int min,int max,boolean head){}
     private static final Map<String,Reward> DEFINITIONS=new LinkedHashMap<>();
     private static final Map<String,DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
-    private static final Map<String,DeferredHolder<Block,Block>> HEADS=new LinkedHashMap<>();
+    private static final Map<String,DeferredHolder<Block,? extends Block>> HEADS=new LinkedHashMap<>();
     static {
         add(new Reward("captain_signet", "ring", Rarity.RARE, 0, 20, 1, 1, false));
         add(new Reward("boarding_belt", "belt", Rarity.RARE, 0, 25, 1, 1, false));
