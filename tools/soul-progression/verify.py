@@ -100,3 +100,17 @@ ambient = rules.split("public static boolean ambientNoReward", 1)[1].split("publ
 assert set(re.findall(r'"([a-z0-9_]+)"', ambient)) == {"navya_wisp", "sparkling"}
 assert "nether_retainer" not in ranks and "nether_retainer" not in boss_ranks
 print("PASS: 20 native Nether ranks, 2 ambient no-reward actors, summoned retainer unranked")
+
+# Compile the pure rule implementation using the same JDK required by the mod build.
+import os, shutil, subprocess, tempfile
+java_home = os.environ.get("JAVA_HOME")
+def jdk_tool(name):
+    candidate = pathlib.Path(java_home) / "bin" / (name + (".exe" if os.name == "nt" else "")) if java_home else None
+    if candidate is not None and candidate.is_file():
+        return str(candidate)
+    tool = shutil.which(name)
+    assert tool, f"JDK tool {name} not found; configure JAVA_HOME or PATH"
+    return tool
+with tempfile.TemporaryDirectory(prefix="slavic-soul-rules-") as target:
+    subprocess.run([jdk_tool("javac"), "-d", target, str(java / "content/runes/SoulRules.java"), str(pathlib.Path(__file__).with_name("SoulRulesCheck.java"))], check=True)
+    subprocess.run([jdk_tool("java"), "-cp", target, "SoulRulesCheck"], check=True)
