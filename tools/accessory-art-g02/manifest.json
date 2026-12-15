@@ -1,0 +1,116 @@
+{
+  "group": "G02",
+  "baseline": "6d090eb44d56f334409e723757fc31b11e166951",
+  "design": "Thematic authored adaptation of owner-approved G02 visual direction; generated board had incorrect names and was not used as exact pixel source. Actual IDs and themes checked.",
+  "size": [
+    32,
+    32
+  ],
+  "alpha": "binary",
+  "items": [
+    {
+      "id": "gift_dobrynya_ring",
+      "ru": "Перстень верного удара",
+      "design": "Золотая оправа, красный щит",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/gift_dobrynya_ring.png",
+      "master": "tools/accessory-art-g02/masters/gift_dobrynya_ring.png",
+      "blob_sha": "40b8d0417df69ddd3634d001eea6f7de61932462",
+      "previous_blob_sha": "d3f36f9ae245597791d97a556ddcaf225911312b",
+      "model": "src/main/resources/assets/slavicmyths/models/item/gift_dobrynya_ring.json",
+      "model_blob_sha": "0cbff51a4bee1392c97233e131688100ca54cde9",
+      "opaque_pixels": 352,
+      "opaque_colors": 19
+    },
+    {
+      "id": "harvest_ring",
+      "ru": "Перстень жатвы",
+      "design": "Медь, золотой колос",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/harvest_ring.png",
+      "master": "tools/accessory-art-g02/masters/harvest_ring.png",
+      "blob_sha": "86357890369ec84fff5591b23ffa0724290ae13f",
+      "previous_blob_sha": "8bf3f42dae725662b12489a466c3dfa1bf4dff87",
+      "model": "src/main/resources/assets/slavicmyths/models/item/harvest_ring.json",
+      "model_blob_sha": "d769a20de122fce3cbfbaa295921e9d93083d3d0",
+      "opaque_pixels": 277,
+      "opaque_colors": 18
+    },
+    {
+      "id": "perun_ring",
+      "ru": "Перстень Перуна",
+      "design": "Серебро, синяя эмаль и молния",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/perun_ring.png",
+      "master": "tools/accessory-art-g02/masters/perun_ring.png",
+      "blob_sha": "4537bd3da988c2ee977d6cdb37a8ec59f0bcf8e2",
+      "previous_blob_sha": "da11b8ed41905c44f9febb21a4c95ee4eaf5303e",
+      "model": "src/main/resources/assets/slavicmyths/models/item/perun_ring.json",
+      "model_blob_sha": "7e9c1ad47ec6a419ad52b5604a29fe67b00c849c",
+      "opaque_pixels": 325,
+      "opaque_colors": 16
+    },
+    {
+      "id": "pool_ring",
+      "ru": "Перстень омута",
+      "design": "Серебро, жемчуг и водная оправа",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/pool_ring.png",
+      "master": "tools/accessory-art-g02/masters/pool_ring.png",
+      "blob_sha": "738769af7bf7b4e736b0cd2de476670bbf567fa9",
+      "previous_blob_sha": "7f22b520fde80602f705cd2036a66e364d847a3d",
+      "model": "src/main/resources/assets/slavicmyths/models/item/pool_ring.json",
+      "model_blob_sha": "1a050c4e5c1eb2bf6c9903d5a8e502306f619a66",
+      "opaque_pixels": 286,
+      "opaque_colors": 16
+    },
+    {
+      "id": "prospectors_ring",
+      "ru": "Кольцо старателя",
+      "design": "Медь, аметистовая друза",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/prospectors_ring.png",
+      "master": "tools/accessory-art-g02/masters/prospectors_ring.png",
+      "blob_sha": "9da60e233e38cd1bf0d782943f9f9351a03fc7ff",
+      "previous_blob_sha": "7c271689e58fa969a22d1dbf1629ba37df4f089e",
+      "model": "src/main/resources/assets/slavicmyths/models/item/prospectors_ring.json",
+      "model_blob_sha": "1e9a0fdbd891332a2c2d89a137b975b6e3aa6896",
+      "opaque_pixels": 322,
+      "opaque_colors": 17
+    },
+    {
+      "id": "resin_ring",
+      "ru": "Смоляное кольцо",
+      "design": "Дерево, золотистая смола, листья",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/resin_ring.png",
+      "master": "tools/accessory-art-g02/masters/resin_ring.png",
+      "blob_sha": "f45daeb661187f67d1aa80ffd291be43f3c25cca",
+      "previous_blob_sha": "4d8fc037707e982ec0b51e840169e231c34b8aa4",
+      "model": "src/main/resources/assets/slavicmyths/models/item/resin_ring.json",
+      "model_blob_sha": "4f134a722570de30c24fdc8fc8622fc376c0e7e2",
+      "opaque_pixels": 334,
+      "opaque_colors": 17
+    },
+    {
+      "id": "ring_of_grey_pack",
+      "ru": "Кольцо Серой Стаи",
+      "design": "Стальная волчья голова",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/ring_of_grey_pack.png",
+      "master": "tools/accessory-art-g02/masters/ring_of_grey_pack.png",
+      "blob_sha": "a34e3012358cde4137435e01dc48f5793dae2418",
+      "previous_blob_sha": "6af512c9b5e191e99ee72c61e25c9c6a45b26fe7",
+      "model": "src/main/resources/assets/slavicmyths/models/item/ring_of_grey_pack.json",
+      "model_blob_sha": "342050e0909677a1c146ac3e5cf46771941f5e57",
+      "opaque_pixels": 332,
+      "opaque_colors": 18
+    },
+    {
+      "id": "spark_ring",
+      "ru": "Перстень искры",
+      "design": "Тёмная медь, огненная вставка",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/spark_ring.png",
+      "master": "tools/accessory-art-g02/masters/spark_ring.png",
+      "blob_sha": "17c2823e34fe07d3815f6b3c29a2e0fb03143a1a",
+      "previous_blob_sha": "b96a6d77162a5754928c6462e1a622ab3506f1e8",
+      "model": "src/main/resources/assets/slavicmyths/models/item/spark_ring.json",
+      "model_blob_sha": "37cb7b4f4c53b0de93d07e80b9b8e8d1b8a58afb",
+      "opaque_pixels": 302,
+      "opaque_colors": 17
+    }
+  ]
+}

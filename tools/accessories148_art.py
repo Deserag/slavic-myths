@@ -70,7 +70,10 @@ def apply(root=ROOT):
    body.putpixel((x,y),tuple(bytes.fromhex(color[1:]))+(255,))
  bp=a/'textures/entity/accessories148.png';bp.parent.mkdir(parents=True,exist_ok=True);body.save(bp)
  for id,rows in PIXELS.items():
-  tex=a/f'textures/item/{id}.png';tex.parent.mkdir(parents=True,exist_ok=True);sprite(rows).save(tex)
+  tex=a/f'textures/item/{id}.png';tex.parent.mkdir(parents=True,exist_ok=True)
+  if id in {'harvest_ring','perun_ring','pool_ring','resin_ring','spark_ring'}:
+   tex.write_bytes((Path(__file__).resolve().parent/'accessory-art-g02'/'masters'/tex.name).read_bytes())
+  else:sprite(rows).save(tex)
   model=a/f'models/item/{id}.json';gui={'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{id}'}}
   if id in OLD:
    held=a/f'models/item/{id}_held148.json'

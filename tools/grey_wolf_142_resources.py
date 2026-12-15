@@ -28,7 +28,7 @@ def quest(i):
   d.rectangle((7,14,25,28),fill=P['black']);d.arc((9,3,23,23),180,360,fill=P['steel'],width=3);d.rectangle((8,15,24,27),fill=P['graphite']);d.rectangle((15,18,18,24),fill=P['black']);d.point((16,18),fill=P['silver'])
  return im
 def apply():
- save(ring(),A/'textures/item/ring_of_grey_pack.png');save(quiver(),A/'textures/item/finist_quiver.png')
+ ring_path=A/'textures/item/ring_of_grey_pack.png';ring_path.parent.mkdir(parents=True,exist_ok=True);ring_path.write_bytes((Path(__file__).resolve().parent/'accessory-art-g02'/'masters'/ring_path.name).read_bytes());save(quiver(),A/'textures/item/finist_quiver.png')
  for i,name in enumerate(['finist_bow','finist_bow_pulling_0','finist_bow_pulling_1','finist_bow_pulling_2']):save(bow(i),A/f'textures/item/{name}.png');write(A/f'models/item/{name}.json',{'parent':'minecraft:item/bow','textures':{'layer0':f'slavicmyths:item/{name}'}})
  b=json.loads((A/'models/item/finist_bow.json').read_text());b['overrides']=[{'predicate':{'pulling':1,'pull':p},'model':f'slavicmyths:item/finist_bow_pulling_{i}'}for i,p in enumerate([0,.65,.9])];write(A/'models/item/finist_bow.json',b)
  for name in ['ring_of_grey_pack','finist_quiver']:write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}})
