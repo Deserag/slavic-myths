@@ -1,6 +1,6 @@
 # Marine bosses — non-weapon reward pass
 
-Base: ad01ff17a1deda8de87a13fd6317f062d84d9927 (forbidden-city). 40 items: 12 Curios accessories, 11 socket runes, 14 resources, 3 placeable trophy heads. Individual independent drop rolls from the killing blow; 12% pair reward once both ship bosses die. No weapon registrations, recipes, or first-weapon flags. The guarantee must be implemented with the weapon pool later.
+Base: ad01ff17a1deda8de87a13fd6317f062d84d9927 (forbidden-city). 37 items: 12 Curios accessories, 11 socket runes, 14 resources. Individual independent drop rolls from the killing blow; 12% pair reward once both ship bosses die. No weapon registrations, recipes, or first-weapon flags. The guarantee must be implemented with the weapon pool later.
 
 - captain_signet — Перстень капитана
 - boarding_belt — Пояс абордажника
@@ -39,11 +39,11 @@ Base: ad01ff17a1deda8de87a13fd6317f062d84d9927 (forbidden-city). 40 items: 12 Cu
 - depth_pressure_crystal — Кристалл глубинного давления
 - infected_prismarine — Заражённый призмарин
 - sunken_kingdom_seal — Печать затонувшего царства
-- cursed_captain_head — Голова Проклятого капитана
-- cursed_navigator_head — Голова Проклятой кормчей
-- mor_abyss_lord_head — Голова Морового владыки глубин
 
-Known QA needs: dedicated server/client compile, visual head models, all effect paths, launcher/projectile provenance, Curios removal and multiplayer. The wandering-soul bonus is applied to the fifth hit rather than a separate autonomous projectile in this pass. Summon-duration support covers explicitly timed mage, Viy and medallion summons. Inventory assets authored separately.
+Known QA needs: dedicated server/client compile, all effect paths, launcher/projectile provenance, Curios removal and multiplayer. The wandering-soul bonus is applied to the fifth hit rather than a separate autonomous projectile in this pass. Summon-duration support covers explicitly timed mage, Viy and medallion summons. Inventory assets authored separately.
 
 ## Main integration resolution
-The existing SeaRelicMaterials and SeaRelicWeaponLoot own all 14 material registrations and drops, plus the first-weapon guarantee. Do not register or drop a second copy from MarineBossRewards. Existing IDs retained: captain_soul (fallen_captain_soul), navigator_soul (fallen_navigator_soul), spectral_chain_link (ghost_chain_link), spectral_pearl (ghost_pearl), mor_scale (mor_abyss_scale); the nine shared material textures and translations stay as in main. Only 12 accessories, 11 socket runes and 3 trophies are newly integrated. The rune rows use the main runes tab. Runtime and Gradle QA remain pending.
+The existing SeaRelicMaterials and SeaRelicWeaponLoot own all 14 material registrations and drops, plus the first-weapon guarantee. Do not register or drop a second copy from MarineBossRewards. Existing IDs retained: captain_soul (fallen_captain_soul), navigator_soul (fallen_navigator_soul), spectral_chain_link (ghost_chain_link), spectral_pearl (ghost_pearl), mor_scale (mor_abyss_scale); the nine shared material textures and translations stay as in main. Only 12 accessories and 11 socket runes are newly integrated. The rune rows use the main runes tab. Runtime and Gradle QA remain pending.
+
+## Trophy correction — 2026-12-15
+The three placeable marine boss heads were removed at the owner's request. Do not generate head trophies for human or formerly human bosses; do not use inventory portraits as block-face textures. All other marine reward definitions and their drop chances are unchanged.

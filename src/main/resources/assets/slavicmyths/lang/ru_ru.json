@@ -10053,13 +10053,6 @@
   "item.slavicmyths.rune_abyss_shell_iv": "Руна бездны IV",
   "item.slavicmyths.rune_abyss_shell_iv.desc": "При HP ≤25% защитная оболочка на 6 с: −35% урона. КД 90 с.",
   "item.slavicmyths.rune_abyss_shell_iv.compatible": "Нагрудник",
-  "item.slavicmyths.cursed_captain_head": "Голова Проклятого капитана",
-  "block.slavicmyths.cursed_captain_head": "Голова Проклятого капитана",
-  "item.slavicmyths.cursed_navigator_head": "Голова Проклятой кормчей",
-  "block.slavicmyths.cursed_navigator_head": "Голова Проклятой кормчей",
-  "item.slavicmyths.mor_abyss_lord_head": "Голова Морового владыки глубин",
-  "block.slavicmyths.mor_abyss_lord_head": "Голова Морового владыки глубин"
-,
   "item.slavicmyths.blank_rune_5": "Пустотная основа руны V",
   "rune_foundation.slavicmyths.material.end_void": "Пустотный сплав",
   "end_runes.rarity.mythic": "Мифическая • V",

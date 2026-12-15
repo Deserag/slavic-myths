@@ -9,8 +9,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -25,45 +23,37 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 /** Non-material, non-weapon rewards only. SeaRelicWeaponLoot owns the existing materials and first-weapon entitlement. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class MarineBossRewards {
-    public record Reward(String id,String slot,Rarity rarity,int boss,int chance,int min,int max,boolean head){}
+    public record Reward(String id,String slot,Rarity rarity,int boss,int chance,int min,int max){}
     private static final Map<String,Reward> DEFINITIONS=new LinkedHashMap<>();
     private static final Map<String,DeferredHolder<Item,Item>> ITEMS=new LinkedHashMap<>();
-    private static final Map<String,DeferredHolder<Block,? extends Block>> HEADS=new LinkedHashMap<>();
     static {
-        add(new Reward("captain_signet", "ring", Rarity.RARE, 0, 20, 1, 1, false));
-        add(new Reward("boarding_belt", "belt", Rarity.RARE, 0, 25, 1, 1, false));
-        add(new Reward("fallen_crew_medallion", "charm", Rarity.EPIC, 0, 8, 1, 1, false));
-        add(new Reward("lost_souls_necklace", "necklace", Rarity.RARE, 1, 20, 1, 1, false));
-        add(new Reward("dead_sea_earrings", "charm", Rarity.RARE, 1, 25, 1, 1, false));
-        add(new Reward("navigator_compass", "charm", Rarity.EPIC, 1, 10, 1, 1, false));
-        add(new Reward("kindred_souls_amulet", "necklace", Rarity.EPIC, 3, 12, 1, 1, false));
-        add(new Reward("mor_depths_heart", "charm", Rarity.EPIC, 2, 8, 1, 1, false));
-        add(new Reward("drowned_king_crown", "head", Rarity.EPIC, 2, 8, 1, 1, false));
-        add(new Reward("bottomless_pool_ring", "ring", Rarity.RARE, 2, 20, 1, 1, false));
-        add(new Reward("sunken_kingdom_eye", "head", Rarity.RARE, 2, 25, 1, 1, false));
-        add(new Reward("depth_pressure_ward", "charm", Rarity.RARE, 2, 25, 1, 1, false));
-        add(new Reward("rune_boarding_iii", "", Rarity.RARE, 0, 25, 1, 1, false));
-        add(new Reward("rune_captain_resolve_iii", "", Rarity.RARE, 0, 20, 1, 1, false));
-        add(new Reward("rune_last_order_iv", "", Rarity.EPIC, 0, 8, 1, 1, false));
-        add(new Reward("rune_drowned_iii", "", Rarity.RARE, 1, 25, 1, 1, false));
-        add(new Reward("rune_ghost_trail_iii", "", Rarity.RARE, 1, 20, 1, 1, false));
-        add(new Reward("rune_wandering_soul_iv", "", Rarity.EPIC, 1, 8, 1, 1, false));
-        add(new Reward("rune_infected_waters_iii", "", Rarity.RARE, 2, 30, 1, 1, false));
-        add(new Reward("rune_depth_pressure_iv", "", Rarity.EPIC, 2, 15, 1, 1, false));
-        add(new Reward("rune_abyss_absorption_iv", "", Rarity.EPIC, 2, 8, 1, 1, false));
-        add(new Reward("rune_sunken_kingdom_iv", "", Rarity.EPIC, 2, 10, 1, 1, false));
-        add(new Reward("rune_abyss_shell_iv", "", Rarity.EPIC, 2, 10, 1, 1, false));
-        add(new Reward("cursed_captain_head", "", Rarity.EPIC, 0, 15, 1, 1, true));
-        add(new Reward("cursed_navigator_head", "", Rarity.EPIC, 1, 15, 1, 1, true));
-        add(new Reward("mor_abyss_lord_head", "", Rarity.EPIC, 2, 15, 1, 1, true));
+        add(new Reward("captain_signet", "ring", Rarity.RARE, 0, 20, 1, 1));
+        add(new Reward("boarding_belt", "belt", Rarity.RARE, 0, 25, 1, 1));
+        add(new Reward("fallen_crew_medallion", "charm", Rarity.EPIC, 0, 8, 1, 1));
+        add(new Reward("lost_souls_necklace", "necklace", Rarity.RARE, 1, 20, 1, 1));
+        add(new Reward("dead_sea_earrings", "charm", Rarity.RARE, 1, 25, 1, 1));
+        add(new Reward("navigator_compass", "charm", Rarity.EPIC, 1, 10, 1, 1));
+        add(new Reward("kindred_souls_amulet", "necklace", Rarity.EPIC, 3, 12, 1, 1));
+        add(new Reward("mor_depths_heart", "charm", Rarity.EPIC, 2, 8, 1, 1));
+        add(new Reward("drowned_king_crown", "head", Rarity.EPIC, 2, 8, 1, 1));
+        add(new Reward("bottomless_pool_ring", "ring", Rarity.RARE, 2, 20, 1, 1));
+        add(new Reward("sunken_kingdom_eye", "head", Rarity.RARE, 2, 25, 1, 1));
+        add(new Reward("depth_pressure_ward", "charm", Rarity.RARE, 2, 25, 1, 1));
+        add(new Reward("rune_boarding_iii", "", Rarity.RARE, 0, 25, 1, 1));
+        add(new Reward("rune_captain_resolve_iii", "", Rarity.RARE, 0, 20, 1, 1));
+        add(new Reward("rune_last_order_iv", "", Rarity.EPIC, 0, 8, 1, 1));
+        add(new Reward("rune_drowned_iii", "", Rarity.RARE, 1, 25, 1, 1));
+        add(new Reward("rune_ghost_trail_iii", "", Rarity.RARE, 1, 20, 1, 1));
+        add(new Reward("rune_wandering_soul_iv", "", Rarity.EPIC, 1, 8, 1, 1));
+        add(new Reward("rune_infected_waters_iii", "", Rarity.RARE, 2, 30, 1, 1));
+        add(new Reward("rune_depth_pressure_iv", "", Rarity.EPIC, 2, 15, 1, 1));
+        add(new Reward("rune_abyss_absorption_iv", "", Rarity.EPIC, 2, 8, 1, 1));
+        add(new Reward("rune_sunken_kingdom_iv", "", Rarity.EPIC, 2, 10, 1, 1));
+        add(new Reward("rune_abyss_shell_iv", "", Rarity.EPIC, 2, 10, 1, 1));
     }
     private static void add(Reward def){
         DEFINITIONS.put(def.id(),def);
-        if(def.head()){
-            var block=ModBlocks.BLOCKS.register(def.id(),()->new MarineTrophyBlock(BlockBehaviour.Properties.of().strength(3F).noOcclusion()));
-            HEADS.put(def.id(),block);
-            ITEMS.put(def.id(),ModItems.ITEMS.register(def.id(),()->new BlockItem(block.get(),new Item.Properties().rarity(def.rarity()))));
-        }else ITEMS.put(def.id(),ModItems.ITEMS.register(def.id(),()->def.slot().isEmpty()?new RewardItem(def):new Accessory(def)));
+        ITEMS.put(def.id(),ModItems.ITEMS.register(def.id(),()->def.slot().isEmpty()?new RewardItem(def):new Accessory(def)));
     }
     public static void init(){}
     public static Item item(String id){return ITEMS.get(id).get();}

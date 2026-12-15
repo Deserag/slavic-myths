@@ -10037,13 +10037,6 @@
   "item.slavicmyths.rune_abyss_shell_iv": "Abyss Rune IV",
   "item.slavicmyths.rune_abyss_shell_iv.desc": "At ≤25% HP, a protective shell reduces damage by 35% for 6s. 90s cooldown.",
   "item.slavicmyths.rune_abyss_shell_iv.compatible": "Chestplate",
-  "item.slavicmyths.cursed_captain_head": "Cursed Captain Head",
-  "block.slavicmyths.cursed_captain_head": "Cursed Captain Head",
-  "item.slavicmyths.cursed_navigator_head": "Cursed Navigator Head",
-  "block.slavicmyths.cursed_navigator_head": "Cursed Navigator Head",
-  "item.slavicmyths.mor_abyss_lord_head": "Mor Abyss Lord Head",
-  "block.slavicmyths.mor_abyss_lord_head": "Mor Abyss Lord Head"
-,
   "item.slavicmyths.blank_rune_5": "Void Rune Base V",
   "rune_foundation.slavicmyths.material.end_void": "Void alloy",
   "end_runes.rarity.mythic": "Mythic • V",
