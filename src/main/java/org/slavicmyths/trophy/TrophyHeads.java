@@ -30,9 +30,10 @@ public final class TrophyHeads {
    case MOROVOY_RAVEN,FIRE_SERPENT->new float[]{0F,.03F,0F,1F,1.56F,1F};
    case MOR_SERPENT->new float[]{.03F,.03F,.03F,.97F,.97F,.97F};
    case MOROVOY_FIRE_ZMEY->new float[]{.125F,0F,.125F,.875F,.75F,.875F};
-   case NINE_MOR_SERPENT->new float[]{0F,0F,0F,3F,1F,3F};
+   case NINE_MOR_SERPENT->new float[]{0F,0F,0F,NINE_WIDTH,NINE_HEIGHT,NINE_WIDTH};
   };}
  }
+ public static final int NINE_WIDTH=3,NINE_HEIGHT=3;
  public static final DeferredHolder<Block,Block> NINE_RESERVE=ModBlocks.BLOCKS.register("nine_mor_reserve",()->new TrophyHeadReserveBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(3F).noOcclusion().noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
  public static final Map<Kind,DeferredHolder<Block,Block>> BLOCKS=new EnumMap<>(Kind.class);
  public static final Map<Kind,DeferredHolder<Item,Item>> ITEMS=new EnumMap<>(Kind.class);
