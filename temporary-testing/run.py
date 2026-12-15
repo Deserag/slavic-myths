@@ -59,6 +59,7 @@ def catalog(run):
         "book": offline("-I", "tools/book-offline.gradle", "checkBookOffline"),
         "weapon-catalog": offline("-PbarrelOfflineCheck", "-I", "tools/refactoring/weapon-audit.gradle", "exportWeaponPresentationOffline"),
         "weapon-assets": script("tools/weapon_presentation_check.py", "--built-jar"),
+        "soul-progression": script("tools/soul-progression/verify.py"),
         "runes": offline("-PruneReworkOfflineCheck", "-PruneFoundationOfflineCheck", "-PrareRuneOfflineCheck", "verifyRuneRework", "verifyRuneFoundation", "verifyRareRunes"),
         "storage": offline("-PstorageOverhaulOfflineCheck", "verifyStorageOperationsOffline", "verifyStorageOverhaulResources"),
         "armor-runes": offline("-ParmorOfflineCheck", "verifyArmorRunes"),
@@ -82,7 +83,7 @@ def catalog(run):
 
 GROUPS = {
     "quick": ["inventory-tools", "inventory-data", "build", "resources", "book", "weapon-catalog", "weapon-assets"],
-    "equipment": ["runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
+    "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps"],
 }
