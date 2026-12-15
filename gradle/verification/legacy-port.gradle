@@ -96,7 +96,7 @@ tasks.register('verifyPortData', JavaExec) {
     dependsOn 'portCoreClasses'
     classpath = sourceSets.portCore.runtimeClasspath
     mainClass = 'org.slavicmyths.verify.PortDataHeadless'
-    args file('docs/verification/yaga-0.9.3/hut-plan.json').absolutePath
+    args file('tools/fixtures/legacy-port/yaga-hut-plan.json').absolutePath
 }
 tasks.register('verifyPortCore') { dependsOn 'verifyKurgan', 'verifyHunt', 'verifyPortData' }
 tasks.register('verifyKurganRework', JavaExec) {
