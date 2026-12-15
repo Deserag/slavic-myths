@@ -637,8 +637,18 @@
     {
       "weapon": "academy_arsenal_ring",
       "existing_routes": "использует academy/armor_switch для смены формы; выделить кольцу собственный рисунок, не менять броню",
-      "status": "OWN_ART_REQUIRED",
-      "group": "04_academy"
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
+      "group": "04_academy",
+      "implemented_routes": [
+        {
+          "weapon": "academy_arsenal_ring",
+          "action": "FORM_SWITCH",
+          "previous_icon": "academy/armor_switch",
+          "icon_id": "academy/ring_switch",
+          "blob_sha": "799466a8095cc6d35de4365df82cd836198575e3"
+        }
+      ],
+      "shared_retained": "academy/armor_switch remains unchanged for primordial armor."
     },
     {
       "weapon": "three_breath_crossbow",

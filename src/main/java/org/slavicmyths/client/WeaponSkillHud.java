@@ -152,7 +152,7 @@ public final class WeaponSkillHud {
             if(stack.isEmpty())stack=mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
             var data=stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();long clock=mc.level.getGameTime();var g=event.getGuiGraphics();int x=6,y=g.guiHeight()-44;
             for(var skill:academy.hud()){drawSlot(g,mc,new Skill(skill.icon(),skill.label(),skill.cooldown().remaining(data::getLong,clock,FrostClient::skillRemaining,NightClient::skillRemaining)),stack,x,y,0);x+=22;}
-            if(org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/armor_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong("AcademyRingSwitch")-clock),stack,x,y,0);
+            if(org.slavicmyths.content.weapons.academy.AcademyRewardMode.RING_MODES.contains(academy))drawSlot(g,mc,new Skill("academy/ring_switch",AcademyRewardKeys.SWITCH.getTranslatedKeyMessage().getString(),data.getLong("AcademyRingSwitch")-clock),stack,x,y,0);
             return;
         }
         var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
@@ -321,7 +321,40 @@ public final class WeaponSkillHud {
         Map.entry("academy/alchemy_flask", skillTexture("academy_alchemy_flask")),
         Map.entry("academy/alchemy_cloud", skillTexture("academy_alchemy_cloud")),
         Map.entry("academy/alchemy_acid", skillTexture("academy_alchemy_acid")),
-        Map.entry("academy/alchemy_mix", skillTexture("academy_alchemy_mix"))
+        Map.entry("academy/alchemy_mix", skillTexture("academy_alchemy_mix")),
+        Map.entry("academy/archive_books", skillTexture("academy_archive_books")),
+        Map.entry("academy/archive_cage", skillTexture("academy_archive_cage")),
+        Map.entry("academy/archive_pages", skillTexture("academy_archive_pages")),
+        Map.entry("academy/archive_quill", skillTexture("academy_archive_quill")),
+        Map.entry("academy/mentor_counter", skillTexture("academy_mentor_counter")),
+        Map.entry("academy/mentor_fist", skillTexture("academy_mentor_fist")),
+        Map.entry("academy/mentor_rage", skillTexture("academy_mentor_rage")),
+        Map.entry("academy/mentor_shock", skillTexture("academy_mentor_shock")),
+        Map.entry("academy/ring_axe_axe", skillTexture("academy_ring_axe_axe")),
+        Map.entry("academy/ring_axe_axe_break", skillTexture("academy_ring_axe_axe_break")),
+        Map.entry("academy/ring_axe_axe_spin", skillTexture("academy_ring_axe_axe_spin")),
+        Map.entry("academy/ring_axe_axe_throw", skillTexture("academy_ring_axe_axe_throw")),
+        Map.entry("academy/ring_dagger_backstab", skillTexture("academy_ring_dagger_backstab")),
+        Map.entry("academy/ring_dagger_dagger_combo", skillTexture("academy_ring_dagger_dagger_combo")),
+        Map.entry("academy/ring_dagger_dagger_throw", skillTexture("academy_ring_dagger_dagger_throw")),
+        Map.entry("academy/ring_dagger_daggers", skillTexture("academy_ring_dagger_daggers")),
+        Map.entry("academy/ring_hammer_hammer", skillTexture("academy_ring_hammer_hammer")),
+        Map.entry("academy/ring_hammer_hammer_crush", skillTexture("academy_ring_hammer_hammer_crush")),
+        Map.entry("academy/ring_hammer_hammer_lift", skillTexture("academy_ring_hammer_hammer_lift")),
+        Map.entry("academy/ring_hammer_hammer_wave", skillTexture("academy_ring_hammer_hammer_wave")),
+        Map.entry("academy/ring_spear_spear", skillTexture("academy_ring_spear_spear")),
+        Map.entry("academy/ring_spear_spear_rush", skillTexture("academy_ring_spear_spear_rush")),
+        Map.entry("academy/ring_spear_spear_throw", skillTexture("academy_ring_spear_spear_throw")),
+        Map.entry("academy/ring_spear_spear_thrust", skillTexture("academy_ring_spear_spear_thrust")),
+        Map.entry("academy/ring_staff_staff", skillTexture("academy_ring_staff_staff")),
+        Map.entry("academy/ring_staff_staff_beam", skillTexture("academy_ring_staff_staff_beam")),
+        Map.entry("academy/ring_staff_staff_rift", skillTexture("academy_ring_staff_staff_rift")),
+        Map.entry("academy/ring_staff_staff_trap", skillTexture("academy_ring_staff_staff_trap")),
+        Map.entry("academy/ring_switch", skillTexture("academy_ring_switch")),
+        Map.entry("academy/ring_sword_parry", skillTexture("academy_ring_sword_parry")),
+        Map.entry("academy/ring_sword_sword", skillTexture("academy_ring_sword_sword")),
+        Map.entry("academy/ring_sword_sword_sweep", skillTexture("academy_ring_sword_sword_sweep")),
+        Map.entry("academy/ring_sword_sword_wave", skillTexture("academy_ring_sword_sword_wave"))
     );
     private static void icon(GuiGraphics g,String kind,int x,int y){
         kind=BADLANDS_SHARED_ICONS.getOrDefault(kind,kind);

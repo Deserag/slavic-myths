@@ -1,10 +1,10 @@
 {
   "audit_base": "0bac59db60a545b4e3d84c79c7401954147497ac",
   "summary": {
-    "REDRAW": 113,
+    "REDRAW": 81,
     "REFINE": 19,
     "ROUTE_CHECK": 1,
-    "SHARED_RING_SWITCH": 1
+    "SHARED_RING_SWITCH": 0
   },
   "icons": [
     {
@@ -1091,38 +1091,45 @@
     },
     {
       "icon_id": "academy/archive_books",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 4
+      "source": "academy_archive_books.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 4
     },
     {
       "icon_id": "academy/archive_cage",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 5
+      "source": "academy_archive_cage.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 5
     },
     {
       "icon_id": "academy/archive_pages",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 6
+      "source": "academy_archive_pages.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 6
     },
     {
       "icon_id": "academy/archive_quill",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 7
+      "source": "academy_archive_quill.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 7
     },
     {
-      "icon_id": "academy/armor_switch",
-      "status": "SHARED_RING_SWITCH",
+      "icon_id": "academy/ring_switch",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 16
+      "source": "academy_ring_switch.png",
+      "previous_icon_id": "academy/armor_switch",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 16,
+      "resolution": "Only the arsenal-ring HUD route changes; armor_switch remains unchanged in original atlas."
     },
     {
       "icon_id": "academy/dream_lullaby",
@@ -1158,31 +1165,35 @@
     },
     {
       "icon_id": "academy/mentor_counter",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 21
+      "source": "academy_mentor_counter.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 21
     },
     {
       "icon_id": "academy/mentor_fist",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 22
+      "source": "academy_mentor_fist.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 22
     },
     {
       "icon_id": "academy/mentor_rage",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 23
+      "source": "academy_mentor_rage.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 23
     },
     {
       "icon_id": "academy/mentor_shock",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 24
+      "source": "academy_mentor_shock.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 24
     },
     {
       "icon_id": "academy/reality_elements",
@@ -1218,171 +1229,195 @@
     },
     {
       "icon_id": "academy/ring_axe_axe",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 29
+      "source": "academy_ring_axe_axe.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 29
     },
     {
       "icon_id": "academy/ring_axe_axe_break",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 30
+      "source": "academy_ring_axe_axe_break.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 30
     },
     {
       "icon_id": "academy/ring_axe_axe_spin",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 31
+      "source": "academy_ring_axe_axe_spin.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 31
     },
     {
       "icon_id": "academy/ring_axe_axe_throw",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 32
+      "source": "academy_ring_axe_axe_throw.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 32
     },
     {
       "icon_id": "academy/ring_dagger_backstab",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 33
+      "source": "academy_ring_dagger_backstab.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 33
     },
     {
       "icon_id": "academy/ring_dagger_dagger_combo",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 34
+      "source": "academy_ring_dagger_dagger_combo.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 34
     },
     {
       "icon_id": "academy/ring_dagger_dagger_throw",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 35
+      "source": "academy_ring_dagger_dagger_throw.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 35
     },
     {
       "icon_id": "academy/ring_dagger_daggers",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 36
+      "source": "academy_ring_dagger_daggers.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 36
     },
     {
       "icon_id": "academy/ring_hammer_hammer",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 37
+      "source": "academy_ring_hammer_hammer.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 37
     },
     {
       "icon_id": "academy/ring_hammer_hammer_crush",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 38
+      "source": "academy_ring_hammer_hammer_crush.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 38
     },
     {
       "icon_id": "academy/ring_hammer_hammer_lift",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 39
+      "source": "academy_ring_hammer_hammer_lift.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 39
     },
     {
       "icon_id": "academy/ring_hammer_hammer_wave",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 40
+      "source": "academy_ring_hammer_hammer_wave.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 40
     },
     {
       "icon_id": "academy/ring_spear_spear",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 41
+      "source": "academy_ring_spear_spear.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 41
     },
     {
       "icon_id": "academy/ring_spear_spear_rush",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 42
+      "source": "academy_ring_spear_spear_rush.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 42
     },
     {
       "icon_id": "academy/ring_spear_spear_throw",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 43
+      "source": "academy_ring_spear_spear_throw.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 43
     },
     {
       "icon_id": "academy/ring_spear_spear_thrust",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 44
+      "source": "academy_ring_spear_spear_thrust.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 44
     },
     {
       "icon_id": "academy/ring_staff_staff",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 45
+      "source": "academy_ring_staff_staff.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 45
     },
     {
       "icon_id": "academy/ring_staff_staff_beam",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 46
+      "source": "academy_ring_staff_staff_beam.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 46
     },
     {
       "icon_id": "academy/ring_staff_staff_rift",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 47
+      "source": "academy_ring_staff_staff_rift.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 47
     },
     {
       "icon_id": "academy/ring_staff_staff_trap",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 48
+      "source": "academy_ring_staff_staff_trap.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 48
     },
     {
       "icon_id": "academy/ring_sword_parry",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 49
+      "source": "academy_ring_sword_parry.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 49
     },
     {
       "icon_id": "academy/ring_sword_sword",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 50
+      "source": "academy_ring_sword_sword.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 50
     },
     {
       "icon_id": "academy/ring_sword_sword_sweep",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 51
+      "source": "academy_ring_sword_sword_sweep.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 51
     },
     {
       "icon_id": "academy/ring_sword_sword_wave",
-      "status": "REDRAW",
+      "status": "IMPLEMENTED_STATIC_VERIFIED",
       "group": "04_academy",
-      "source": "academy_atlas.png",
-      "cell": 52
+      "source": "academy_ring_sword_sword_wave.png",
+      "previous_source": "academy_atlas.png",
+      "previous_cell": 52
     }
   ]
 }
