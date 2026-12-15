@@ -216,7 +216,9 @@ def main():
   im=Image.new('RGBA',(16,16));d=ImageDraw.Draw(im)
   if i==0:d.polygon([(8,1),(13,5),(12,12),(7,15),(2,10),(3,4)],fill='#34282c',outline='#86776e');d.polygon([(8,4),(10,8),(8,12),(6,8)],fill='#ed7927')
   else:d.ellipse((1,1,14,14),fill='#302b2a',outline='#ac9276');d.line([(5,11),(3,7),(6,4),(11,5),(12,9),(8,11),(6,8),(9,7)],fill='#ee8c37',width=2)
-  im.save(A/f'textures/item/{name}.png');write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
+  if name=='rune_ash_mantle':(A/f'textures/item/{name}.png').write_bytes((R/'tools/rune-art-g09'/f'{name}.png').read_bytes())
+  else:im.save(A/f'textures/item/{name}.png')
+  write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+name}})
  for name in MOBS:write(A/f'models/item/{name}_spawn_egg.json',{'parent':'minecraft:item/template_spawn_egg'})
  # Engineering baseline shared with existing souls, with no invented unique materials.
  for name in MOBS:

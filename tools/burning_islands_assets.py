@@ -85,7 +85,9 @@ def icon(name):
  elif name=='magma_lord_head':
   d.polygon([(1,0),(4,4),(5,1),(7,4),(11,0),(12,5),(15,2),(14,12),(11,15),(4,15),(1,11)],fill=edge);d.rectangle((3,6,12,11),fill=stone);d.line([(3,7),(6,8)],fill=hot,width=2);d.line([(9,8),(12,7)],fill=hot,width=2);d.polygon([(4,11),(7,12),(11,11),(10,14),(5,14)],fill=hot)
  else:raise ValueError(name)
- dest=A/'textures/item';dest.mkdir(exist_ok=True);im.save(dest/f'{name}.png')
+ dest=A/'textures/item';dest.mkdir(exist_ok=True)
+ if name in ('rune_magma_1','rune_magma_2'):(dest/f'{name}.png').write_bytes((R/'tools/rune-art-g09'/f'{name}.png').read_bytes())
+ else:im.save(dest/f'{name}.png')
  write(A/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':f'slavicmyths:item/{name}'}})
 def recipe(name,ingredients,out):write(D/f'recipe/{name}.json',dict(type='minecraft:crafting_shapeless',category='misc',ingredients=[{'item':f'slavicmyths:{i}'} for i in ingredients],result={'id':f'slavicmyths:{out}','count':1}))
 def loot(name,extras):

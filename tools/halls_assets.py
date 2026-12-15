@@ -143,7 +143,10 @@ def icons():
   elif n=='lost_halls_tuning_fork':d.line((7,14,7,7,3,4,3,1),fill=dark,width=3);d.line((7,7,12,4,12,1),fill=dark,width=3);d.line((3,1,3,4),fill=blue,width=2);d.line((12,1,12,4),fill=blue,width=2)
   elif n=='posten_heart':d.polygon([(2,4),(5,2),(8,5),(11,2),(14,5),(12,10),(7,15),(3,10)],fill='#592640');d.line((7,4,6,8,9,10,7,13),fill='#bd4d85',width=2)
   else:d.rectangle((3,1,12,14),fill='#3e2b51');d.ellipse((6,3,9,6),fill=blue);d.line((7,7,7,11,5,13),fill=blue,width=2);d.line((7,11,10,13),fill=blue,width=1)
-  p=A/f'textures/item/{n}.png';p.parent.mkdir(parents=True,exist_ok=True);im.save(p);write(A/f'models/item/{n}.json',{'parent':'minecraft:item/handheld' if 'fork' in n else 'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+n}})
+  p=A/f'textures/item/{n}.png';p.parent.mkdir(parents=True,exist_ok=True)
+  if n=='rune_shadow_face':p.write_bytes((R/'tools/rune-art-g09'/f'{n}.png').read_bytes())
+  else:im.save(p)
+  write(A/f'models/item/{n}.json',{'parent':'minecraft:item/handheld' if 'fork' in n else 'minecraft:item/generated','textures':{'layer0':'slavicmyths:item/'+n}})
  for n in MOBS:
   if n!='posten':write(A/f'models/item/{n}_spawn_egg.json',{'parent':'minecraft:item/template_spawn_egg'})
 def loot():

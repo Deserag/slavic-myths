@@ -1,0 +1,110 @@
+[
+  {
+    "logical": "ash_mantle",
+    "id": "rune_ash_mantle",
+    "name": "Пепельного покрова",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "f5fe0f975a878ae977aaf699f5244e810ed8ece5",
+    "before_blob_sha": "5f38db29c80a831d3fb2e2c31a315c0e7575ee4e",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_ash_mantle.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_ash_mantle.png"
+  },
+  {
+    "logical": "magma_1",
+    "id": "rune_magma_1",
+    "name": "Магмы I",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "e9ce5aa7a98b4efc69d7ee5515c9cac8e2ee5ff7",
+    "before_blob_sha": "c3da0cfe5b45c11f148aea97c5e1f8e04d0acb2d",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_magma_1.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_magma_1.png"
+  },
+  {
+    "logical": "magma_2",
+    "id": "rune_magma_2",
+    "name": "Магмы II",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "9f17d8bb59d4f4cbb976585b08705bd5671d4b08",
+    "before_blob_sha": "ffe5ffb1fecf176fab90025170442a9ac3c0dd93",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_magma_2.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_magma_2.png"
+  },
+  {
+    "logical": "shadow_face",
+    "id": "rune_shadow_face",
+    "name": "Теневого лика",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "d7d298b170365a783db8a2fbc3541b3428876fbb",
+    "before_blob_sha": "9bab016ee432e77f171454db1aab981cd1ee4190",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_shadow_face.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_shadow_face.png"
+  },
+  {
+    "logical": "morova_lingering",
+    "id": "rune_morova_lingering",
+    "name": "Тлеющего мора",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "2882a5671eb9ec453999c3298876dc333d2c2aff",
+    "before_blob_sha": "51b29dbe0ce2a438b1e7a566eab48f722904db92",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_morova_lingering.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_morova_lingering.png"
+  },
+  {
+    "logical": "trizna_ember_ward",
+    "id": "rune_trizna_ember_ward",
+    "name": "Погребального жара",
+    "size": 32,
+    "before_size": 16,
+    "blob_sha": "22191b0906ae380cd720138d679e906bec57bd9b",
+    "before_blob_sha": "4aa4356d63e17467000432e54ab5e133c4cd4f6b",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_trizna_ember_ward.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_trizna_ember_ward.png"
+  },
+  {
+    "logical": "navya_roots",
+    "id": "rune_navya_roots",
+    "name": "Навьих корней",
+    "size": 32,
+    "before_size": 32,
+    "blob_sha": "12f8b9c6b37e3def171b8d79179fc780b0344524",
+    "before_blob_sha": "dbdf62525dd0751e1362d0fc8ceb90c63110fd71",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_navya_roots.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_navya_roots.png"
+  },
+  {
+    "logical": "unpaid_debt",
+    "id": "rune_unpaid_debt",
+    "name": "Неоплаченного долга",
+    "size": 32,
+    "before_size": 32,
+    "blob_sha": "056184470d4fa146716bd193260a6a940f701d2a",
+    "before_blob_sha": "eaa9716b75c0df38b8b87b75e1549d8b969515ae",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_unpaid_debt.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_unpaid_debt.png"
+  },
+  {
+    "logical": "beast_hunger",
+    "id": "rune_beast_hunger",
+    "name": "Звериного голода",
+    "size": 32,
+    "before_size": 32,
+    "blob_sha": "ba0f91e08ae89c299fea396e1637592bd9e5d6cb",
+    "before_blob_sha": "f6a46cbacdc85e961a6f58386ebfb5dc1894b5c6",
+    "reference_sha256": "2baecfd658c4cc03867eba1de9a675473041a88496af5df266a59563eec80c93",
+    "source": "tools/rune-art-g09/rune_beast_hunger.png",
+    "production": "src/main/resources/assets/slavicmyths/textures/item/rune_beast_hunger.png"
+  }
+]
