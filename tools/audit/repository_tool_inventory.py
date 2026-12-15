@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import subprocess
+from path_reference_evidence import evidence, category, self_test as evidence_self_test
 
 ROOT = Path(__file__).resolve().parents[2]
 SELF = "tools/audit/repository_tool_inventory.py"
@@ -50,6 +51,7 @@ def inventory(paths, read):
         doc_keys.update(str(a) for a in PurePosixPath(path).parents
                         if str(a).startswith("docs/"))
     doc_present, doc_missing = defaultdict(set), defaultdict(set)
+    doc_usage = defaultdict(list)
     by_name = defaultdict(set)
     for key in keys:
         name = PurePosixPath(key).name
@@ -62,7 +64,7 @@ def inventory(paths, read):
     literal, hints, unresolved = defaultdict(set), defaultdict(set), defaultdict(set)
     skipped = []
     for path in sorted(paths):
-        if path == SELF or (PurePosixPath(path).suffix.lower() not in TEXT
+        if path in {SELF, "tools/audit/path_reference_evidence.py"} or (PurePosixPath(path).suffix.lower() not in TEXT
                             and path not in {"gradlew", ".gitignore", ".gitattributes"}):
             continue
         try:
@@ -72,8 +74,13 @@ def inventory(paths, read):
             continue
         normalized = content.replace("\\", "/")
         if scope(path) in {"ci", "gradle", "tools", "source-test"} and PurePosixPath(path).suffix.lower() not in {".md", ".txt", ".csv", ".tsv", ".svg", ".html"}:
-            for match in set(DOC_TOKEN.findall(normalized)):
+            doc_matches = set(DOC_TOKEN.findall(normalized))
+            for match in doc_matches:
                 (doc_present if match in doc_keys else doc_missing)[match].add(path)
+            missing = doc_matches - doc_keys
+            if missing:
+                for key, row in evidence(path, content, missing).items():
+                    doc_usage[key].append(row)
         for match in set(TOKEN.findall(normalized)):
             if match in keys:
                 if match != path:
@@ -110,11 +117,13 @@ def inventory(paths, read):
                         "name_hint_keys": [k for k in [path, *ancestors] if hints[k]]})
     def edges(mapping):
         return {key: sorted(sources) for key, sources in sorted(mapping.items()) if sources}
+    doc_categories = {key: category(rows) for key, rows in doc_usage.items()}
     return {
         "summary": {"tools_files": len(tools),
                     "workflow_files": sum(p.startswith(".github/workflows/") for p in paths),
                     "documentation_literal_present": len(doc_present),
                     "documentation_literal_missing_candidates": len(doc_missing),
+                    "documentation_missing_evidence_counts": dict(sorted(Counter(doc_categories.values()).items())),
                     "evidence_counts": dict(sorted(Counter(r["evidence"] for r in records).items())),
                     "groups": dict(sorted(Counter(r["group"] for r in records).items())),
                     "extensions": dict(sorted(Counter(PurePosixPath(p).suffix.lower() for p in tools).items())),
@@ -126,10 +135,14 @@ def inventory(paths, read):
         "name_hints": edges(hints), "unresolved_literal_candidates": edges(unresolved),
         "documentation_literal_references": edges(doc_present),
         "documentation_missing_candidates": edges(doc_missing),
+        "documentation_missing_usage": {key: {"category": doc_categories[key], "sources": rows}
+                                         for key, rows in sorted(doc_usage.items())},
         "skipped_non_utf8_or_unreadable": skipped,
         "limitations": "Directory references do not prove every descendant is used. Name hints can be ambiguous. "
                        "Unresolved tokens can be glob or dynamically generated prefixes. Documentation candidates may be "
                        "outputs or historical paths rather than required inputs; they do not fail this inventory. "
+                       "I/O evidence is flow-insensitive Python AST or non-Python lexical evidence, not reachability. "
+                       "Write evidence without read signals is not proof of safe deletion. "
                        "Absence of evidence is not "
                        "evidence of obsolescence. Check dynamic and manual invocations, ownership, and CI before moving."
     }
@@ -176,6 +189,8 @@ def self_test():
     assert result["documentation_missing_candidates"] == {"docs/missing.json": ["tools/deploy/install.py"]}
     assert result["summary"]["documentation_literal_present"] == 1
     assert result["summary"]["documentation_literal_missing_candidates"] == 1
+    assert result["documentation_missing_usage"]["docs/missing.json"]["category"] == "unclassified-literal"
+    evidence_self_test()
     protected = {"frozen_git_blobs": {"docs/fixture.json": "original"},
                  "required_paths": ["tools/deploy/install.py"]}
     assert protected_inputs(protected, {"docs/fixture.json": "original",
