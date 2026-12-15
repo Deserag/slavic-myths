@@ -1,0 +1,152 @@
+{
+  "group": "G01",
+  "baseline": "8339db23156958419729c98925dfa04929a1b0a4",
+  "reference_sha256": "712533b10c78513f4a0e734d086057cb18d8512a778c315e4e2ccc793f442777",
+  "size": [
+    32,
+    32
+  ],
+  "alpha": "binary",
+  "items": [
+    {
+      "id": "amber_beads",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/amber_beads.png",
+      "master": "tools/accessory-art-g01/masters/amber_beads.png",
+      "blob_sha": "cd9e3cd7c7063f36125931c1e75e8c5eefe5a8e7",
+      "previous_blob_sha": "08c770f94713e85e28164902aecf0c342786372f",
+      "model": "src/main/resources/assets/slavicmyths/models/item/amber_beads.json",
+      "model_blob_sha": "36734b93e3a010f6e2000073643f3b1d85acda86",
+      "opaque_pixels": 267
+    },
+    {
+      "id": "archer_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/archer_ring.png",
+      "master": "tools/accessory-art-g01/masters/archer_ring.png",
+      "blob_sha": "039c6a2f12364575c7fe35583919760a7ede16a3",
+      "previous_blob_sha": "349e428eb2ef4abdea45a459ca96821746fd9010",
+      "model": "src/main/resources/assets/slavicmyths/models/item/archer_ring.json",
+      "model_blob_sha": "d0c651275cfdcd1f260d713731dd88051f7d860d",
+      "opaque_pixels": 319
+    },
+    {
+      "id": "bandit_belt",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/bandit_belt.png",
+      "master": "tools/accessory-art-g01/masters/bandit_belt.png",
+      "blob_sha": "42d3f85e0fc013d45a772bdadbec25d2b7321871",
+      "previous_blob_sha": "57cee937d98c887ede9710a17cb5fca13ad1ec86",
+      "model": "src/main/resources/assets/slavicmyths/models/item/bandit_belt.json",
+      "model_blob_sha": "5105008c4905b09116c24afb46a63ac274793204",
+      "opaque_pixels": 438
+    },
+    {
+      "id": "blood_sacrifice_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/blood_sacrifice_ring.png",
+      "master": "tools/accessory-art-g01/masters/blood_sacrifice_ring.png",
+      "blob_sha": "efb7d5667e24004bc186f49cdefd0f7e751db628",
+      "previous_blob_sha": "b51927e8e7a7f7c6cc56dc75f59f7b29cb4e98c2",
+      "model": "src/main/resources/assets/slavicmyths/models/item/blood_sacrifice_ring.json",
+      "model_blob_sha": "7c0e8c93e638ef169d12352fb18fca3db3e89ffc",
+      "opaque_pixels": 397
+    },
+    {
+      "id": "bronze_torc",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/bronze_torc.png",
+      "master": "tools/accessory-art-g01/masters/bronze_torc.png",
+      "blob_sha": "baff85d321d0b05d46c7e77100364cb3ad77c444",
+      "previous_blob_sha": "26ee0abde3c76d3f305467571453f496df9228ea",
+      "model": "src/main/resources/assets/slavicmyths/models/item/bronze_torc.json",
+      "model_blob_sha": "5169005a723f951b3e90507bc24fc9b9cd98b432",
+      "opaque_pixels": 381
+    },
+    {
+      "id": "copper_headband",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/copper_headband.png",
+      "master": "tools/accessory-art-g01/masters/copper_headband.png",
+      "blob_sha": "ebf79fd01dd62a9392e7957b996dd52ec3d2cf7e",
+      "previous_blob_sha": "a6a888c9877f21671a8d7f04d65000ac25578e7f",
+      "model": "src/main/resources/assets/slavicmyths/models/item/copper_headband.json",
+      "model_blob_sha": "b3e1521e6f7de72dced99591e317c89410337f41",
+      "opaque_pixels": 370
+    },
+    {
+      "id": "copper_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/copper_ring.png",
+      "master": "tools/accessory-art-g01/masters/copper_ring.png",
+      "blob_sha": "3e85381f666066c08362fde165a8834eba42d642",
+      "previous_blob_sha": "ec573a2d3b835fb2a9f2516dcf22ad0c528ad268",
+      "model": "src/main/resources/assets/slavicmyths/models/item/copper_ring.json",
+      "model_blob_sha": "06885493403cae31ecd4998b14272d51e0f8ecc2",
+      "opaque_pixels": 473
+    },
+    {
+      "id": "druzhinnik_belt",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/druzhinnik_belt.png",
+      "master": "tools/accessory-art-g01/masters/druzhinnik_belt.png",
+      "blob_sha": "f6ec724442b32db74d8609b329dde3c03cb4dd90",
+      "previous_blob_sha": "d5275363a11edccc212eb1e87cf61980a57ec008",
+      "model": "src/main/resources/assets/slavicmyths/models/item/druzhinnik_belt.json",
+      "model_blob_sha": "236ec99e28a08648b4c50b183def51b888eca1ff",
+      "opaque_pixels": 438
+    },
+    {
+      "id": "fortitude_charm",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/fortitude_charm.png",
+      "master": "tools/accessory-art-g01/masters/fortitude_charm.png",
+      "blob_sha": "7272693ea268ece8050d53a56a9d17af9a92f612",
+      "previous_blob_sha": "ac81d482800dd6350381d19ac72e97359481aeea",
+      "model": "src/main/resources/assets/slavicmyths/models/item/fortitude_charm.json",
+      "model_blob_sha": "fed5bcb9ca20fe4e95d88854c598df8b3395a944",
+      "opaque_pixels": 263
+    },
+    {
+      "id": "iron_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/iron_ring.png",
+      "master": "tools/accessory-art-g01/masters/iron_ring.png",
+      "blob_sha": "00c418b7ea2a7ea44a1482d760751124e0f43eb6",
+      "previous_blob_sha": "b0f2fb88fa9b861ea575ffa241af6bae779fc443",
+      "model": "src/main/resources/assets/slavicmyths/models/item/iron_ring.json",
+      "model_blob_sha": "8a2d9dc4fb22dbc2c92f6c879193f95f5e8b5b80",
+      "opaque_pixels": 481
+    },
+    {
+      "id": "leather_headband",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/leather_headband.png",
+      "master": "tools/accessory-art-g01/masters/leather_headband.png",
+      "blob_sha": "26a259c796c17a2e1f412dfe9d7a5b0a36308b45",
+      "previous_blob_sha": "2b216804e117a6e5392f23eda1f1be20b1412406",
+      "model": "src/main/resources/assets/slavicmyths/models/item/leather_headband.json",
+      "model_blob_sha": "e953433fe27128ef8e50a539e6edd7740097162d",
+      "opaque_pixels": 377
+    },
+    {
+      "id": "ratnik_belt",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/ratnik_belt.png",
+      "master": "tools/accessory-art-g01/masters/ratnik_belt.png",
+      "blob_sha": "f1375cb1aee4d57998e48120076295bdab486a5f",
+      "previous_blob_sha": "1417d40cd899f52856e471ddf3bdce7b2caa07ce",
+      "model": "src/main/resources/assets/slavicmyths/models/item/ratnik_belt.json",
+      "model_blob_sha": "df2695b7f8c610181f2ca9a767fae2354fdc8daf",
+      "opaque_pixels": 443
+    },
+    {
+      "id": "seer_headband",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/seer_headband.png",
+      "master": "tools/accessory-art-g01/masters/seer_headband.png",
+      "blob_sha": "6233da2b74a5aef34b0e72a62a83de379f1211f4",
+      "previous_blob_sha": "acc610180d08ce9e017dd5ffb83e3a2057d48706",
+      "model": "src/main/resources/assets/slavicmyths/models/item/seer_headband.json",
+      "model_blob_sha": "0602c805bb3115bd9e81f4f7293134438a0bdd7b",
+      "opaque_pixels": 370
+    },
+    {
+      "id": "silver_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/silver_ring.png",
+      "master": "tools/accessory-art-g01/masters/silver_ring.png",
+      "blob_sha": "580e2b29d8ad133452428224b9915a41ed952b9f",
+      "previous_blob_sha": "43cbc1f60127a27bffdf5ad0ff785434c3059e1b",
+      "model": "src/main/resources/assets/slavicmyths/models/item/silver_ring.json",
+      "model_blob_sha": "769491928d7d0a668079acb3085c689bd72f84a4",
+      "opaque_pixels": 509
+    }
+  ]
+}
