@@ -1,0 +1,40 @@
+{
+  "group": "G07",
+  "part": "Viy and Gneteya",
+  "size": [
+    32,
+    32
+  ],
+  "items": [
+    {
+      "id": "viy_ring",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/viy_ring.png",
+      "master": "tools/accessory-art-g07/masters/viy_ring.png",
+      "blob_sha": "66e39ae6746e03197dbc703e804887b97ee152c9",
+      "pixels": 373,
+      "colors": 24,
+      "model": "src/main/resources/assets/slavicmyths/models/item/viy_ring.json",
+      "held": "src/main/resources/assets/slavicmyths/models/item/viy_ring_held.json",
+      "held_sha": "1d54647f054897bf06090ee26d25fa6c8bf16c3c"
+    },
+    {
+      "id": "viy_eye",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/viy_eye.png",
+      "master": "tools/accessory-art-g07/masters/viy_eye.png",
+      "blob_sha": "b111d053b797aacba2eccdc6f3ab965c801e355e",
+      "pixels": 480,
+      "colors": 22,
+      "model": "src/main/resources/assets/slavicmyths/models/item/viy_eye.json",
+      "held": "src/main/resources/assets/slavicmyths/models/item/viy_eye_held.json",
+      "held_sha": "407903ee5f3c5fa16d844856de02315faa1fa701"
+    },
+    {
+      "id": "gneteya_amulet",
+      "production": "src/main/resources/assets/slavicmyths/textures/item/gneteya_amulet.png",
+      "master": "tools/accessory-art-g07/masters/gneteya_amulet.png",
+      "blob_sha": "d52c76f598d698d24e9dd353e12ccda7494ca06b",
+      "pixels": 421,
+      "colors": 18
+    }
+  ]
+}

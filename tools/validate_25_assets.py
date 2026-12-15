@@ -66,7 +66,14 @@ def validate():
         if armor_texture.is_file():
             check(armor_texture.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f"{name}: invalid equipped-armor PNG")
     for name in ("viy_eye", "viy_ring"):
-        validate_model(name)
+        wrapper = load(ASSETS / "models/item" / (name + ".json"))
+        check(wrapper.get("loader") == "neoforge:separate_transforms", f"{name}: GUI must be separated")
+        check(wrapper.get("base", {}).get("parent") == "slavicmyths:item/" + name + "_held", f"{name}: held model link")
+        gui = wrapper.get("perspectives", {}).get("gui", {})
+        check(gui.get("parent") == "minecraft:item/generated" and gui.get("textures", {}).get("layer0") == "slavicmyths:item/" + name, f"{name}: flat GUI sprite")
+        sprite = ASSETS / "textures/item" / (name + ".png")
+        check(sprite.is_file() and sprite.read_bytes()[16:24] == b"\x00\x00\x00\x20\x00\x00\x00\x20", f"{name}: expected 32x32 icon")
+        validate_model(name + "_held")
     recipes = ROOT / "src/main/resources/data/slavicmyths/recipe"
     for name in ARMOR + BOWS + ("pechat_devyati_morov", "sisters_ritual_core"):
         recipe = load(recipes / (name + ".json"))
