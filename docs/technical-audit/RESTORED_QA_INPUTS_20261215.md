@@ -27,3 +27,12 @@
 | [docs/implementation/loot276-20261026/template-loot-markers.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/loot276-20261026/template-loot-markers.json) | `848cecfa2365ba73cb9dba9d263d6a1078beb6dc` | Зафиксированные маркеры контейнеров для loot276_l1_model |
 
 Четыре крупных исторических pose-эталона не дублируются в рабочем дереве: tools/historical_pose_fixtures.py читает их из архивного Git commit с проверкой исходного blob SHA. Это не разрешение пересоздавать ожидаемые позы и не утверждение прохождения старых тестов.
+
+### Проход 27 — измерения брони и rig Добрыни
+
+| Путь | Git blob SHA | Назначение |
+|---|---|---|
+| [docs/implementation/armor287-20261026/comparison.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/implementation/armor287-20261026/comparison.json) | `57bec9a17a719f86fdc076a64afa10f1dfb7cb75` | Шесть независимых серверных замеров для Armor287Offline |
+| [docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json](https://github.com/Deserag/slavic-myths/blob/9f2bfd1d5654c9f30ce184a04836fa476e1fb7f8/docs/verification/marinka-1.7.2/dobrynya_nikitich-rig.json) | `0f0cbf7a391816913f3ebbcff57ce1e767058df2` | Исторический авторский rig копья для MarinkaChecks |
+
+Оригиналы восстановлены без изменения чисел/геометрии. Исторический тест не считать приёмкой современной брони/модели.

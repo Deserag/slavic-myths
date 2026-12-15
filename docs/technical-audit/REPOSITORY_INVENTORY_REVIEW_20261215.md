@@ -83,3 +83,35 @@
 ### Устранение противоречия контракта (проход 24)
 
 История Git подтверждает, что все шесть PNG были реализованы именно по согласованному листу в [df8d4e8](https://github.com/Deserag/slavic-myths/commit/df8d4e8deeb7acc5a73a76f18fba5f7935148181). Раздел «Вторая группа — часть 3» [документации согласования](../refactoring/weapon-skill-icons/README.md) фиксирует эти шесть ID и ограниченную палитру. Проверены Git blob SHA каждого PNG на снимке согласования и b7fa5b7: все совпадают. Поэтому общий порог 16 RGBA остаётся для остальных ресурсов; для шести точных SHA256 и измеренных значений в tools/weapon_skill_art.py введено явно документированное исключение, которое не распространяется на изменённый низкопалитровый PNG. Размер, прозрачность, площадь силуэта, отсутствие дубликатов, привязки и остальные условия не ослаблены. В отчёте отдельно выводится approved_low_palette. Игровая графика не изменялась. Это исправление конфликта с ранее согласованным художественным контрактом, а не утверждение игровой приёмки. CI нового HEAD не подтверждён до фактического завершения.
+
+## Проход 27 — полный статический отчёт по буквальным docs-кандидатам
+
+Снимок `dd19b48d610a2590e53b944cc1d0fe18523737e9`. [CI run 49490163142](https://github.com/Deserag/slavic-myths/actions/runs/49490163142), артефакт repository-tools-inventory #16855551242. Самопроверка и инвентаризация PASS. Все 393 кандидата получили категорию с файлами, строками и контекстом:
+ 
+| Категория | Количество |
+|---|---:|
+| read-evidence | 169 |
+| write-evidence-no-read-signal | 127 |
+| archive-read-evidence | 4 |
+| probe-evidence-no-read-signal | 5 |
+| unclassified-literal | 88 |
+
+В read-категории выделены 53 явных файловых пути (.json/.log/.bbmodel/.md/.csv) и 116 каталожных/иных префиксов. Все 53 просмотрены по строкам отчёта; проверено наличие в архивном tree: 46 доступны, 7 отсутствуют. Классификация консервативна: Python alias propagation и лексические Java/PowerShell строки могут связывать разные операции с одним литералом. Не считать отчёт полным графом достижимости.
+
+### Разбор 53 файловых путей
+
+Пути ниже относительно docs/. Они не являются списком разрешённых удалений.
+
+| Группа | Файлы | Решение |
+|---|---|---|
+| Независимые входы (2) | implementation/armor287-20261026/comparison.json; verification/marinka-1.7.2/dobrynya_nikitich-rig.json | Восстановлены точными blobs и защищены |
+| Недоступный исходник (1) | implementation/2.3.1-morovoy-raven-391/MOROVOY_RAVEN_WIP.bbmodel | Отсутствует в снимке, история main по пути пуста; не создавать фиктивный rig, старый gate не подтверждён |
+| Недоступные старые журналы (6) | implementation/crossbow-1.9.7.5/BUILD_RUNTIME.log; implementation/reward-polymc-update/FINAL_BUILD_RUNTIME.log; implementation/runes-craft-iii-iv/BUILD_FINAL_DELIVERY.log; implementation/tool-runes-iii-iv/BUILD_FINAL.log; implementation/weapon-feedback/BUILD.log; implementation/weapon-visual-repair/BUILD.log | Читаются историческими install PS1; не имитировать BUILD SUCCESSFUL, не запускать установку |
+| Исторические контракты и исходные снимки (10) | implementation/accessories-148/baseline.json; implementation/advancements-redesign/SOURCE.json; implementation/advancements-redesign/TREE.json; implementation/hell-patch1/source-manifest.json; implementation/hero-hud-90-v3/build-source-sha256.json; implementation/polymc-19745/source-before.json; implementation/runes-patch/OWNED_HASHES.json; maintenance/issue-43/TRACKED_ARTIFACTS.json; verification/sanctuaries-1.9.3/spring-blocks.json; verification/village-1.2.4-mapping.json | Оригиналы доступны в архивном снимке; старые версии, сравнения или генераторы требуют отдельного исторического checkout. Не восстанавливать только один файл сложного старого контракта ради ложного PASS. Spring-blocks ~5.88 MB, хранить в истории |
+| Генерируемые и смешанные I/O (8) | implementation/creatures-79/source-inventory.json; implementation/feedback-20261024/recipe-audit.json; implementation/navya-grove/asset-manifest.json; implementation/nether-ores-2.0.x/native-loot.json; implementation/rune-glow-104/native-armor-source.json; implementation/weapons87/flail-motion-native.json; verification/firebird-1.6.1/resource-gates.json; verification/yaga-0.9.3.json | Отчёты/экспорты и исторические сценарии; возможны одновременно чтение и запись, а также ложный alias/lexical read. Не запускать старые генераторы на актуальных ресурсах автоматически |
+| Историческая редактура документации (4) | implementation/classes3/REPORT.md; maintenance/issue-43/CLEANUP_TOTALS.json; maintenance/issue-43/FINAL_GATES.json; maintenance/issue-43/LOCAL_SIZES_BEFORE_AFTER.csv | Отчёты прежней задачи, не текущие входы игры; оригиналы в архиве |
+| Исторические квитанции и gates (22) | implementation/audio-60/POLYMC_INSTALLATION.json; implementation/polymc-19762/installed.json; implementation/stabilization269-205-20261026/installation-receipt.json; verification/ancient-depths-1.5.3/polymc-installation.json; verification/armor-runes-1.3.3.json; verification/boss-reimplementation/gates.json; verification/boss-stage1-1.3.4.5.2.json; verification/classes-1.3.1-acceptance.json; verification/classes-1.3.1-resources.json; verification/classes-ui-1.3.2.3.json; verification/combat-fixes-1.3.4.4.json; verification/feedback-1.7.7/resource-gates.json; verification/feedback-1.7.9/resource-gates.json; verification/polymc-1.2.5-installation.json; verification/polymc-1.3.1-installation.json; verification/polymc-1.3.2.1-installation.json; verification/rare-runes-1.3.4.3.json; verification/rare-weapons-1.3.2.2-resources.json; verification/tugarin-1.3.4.5.1.json; verification/ui-1.7.8/resource-gates.json; verification/update-1.8.1/resource-gates.json; verification/weapons-1.3.2.1-resources.json | Снимки прежних локальных сборок, проверок и установок. Архив доступен, но эти данные не подтверждают сегодняшнюю сборку; не восстанавливать для запуска установки |
+
+Итого 2 + 1 + 6 + 10 + 8 + 4 + 22 = 53. Остальные 116 read-префиксов, 88 неопределённых кандидатов и 525 инструментов без статического свидетельства требуют дальнейшего ручного анализа. Для 127 write-сигналов отсутствие read-сигнала не доказывает возможность удаления. Автоматически ничего не удалено.
+
+На коммите 9349d7b все четыре основных CI завершились SUCCESS, на dd19b48 самопроверка и инвентаризации SUCCESS. Последующий полный CI ещё не подтверждён.
