@@ -55,12 +55,20 @@ public final class MarineEquipmentRenderer extends BlockEntityWithoutLevelRender
                 entity.getPersistentData().putInt(MarineTridentAppearance.KEY,event.value.variant());
         }
     }
+    private static int appearance(net.minecraft.world.entity.projectile.ThrownTrident entity) {
+        int variant=entity.getPersistentData().getInt(MarineTridentAppearance.KEY);
+        if(variant==1||variant==2)return variant;
+        var item=entity.getWeaponItem();
+        if(item!=null&&item.is(PharaohkaTrident.ITEM.get()))return 1;
+        if(item!=null&&item.is(MarineWeapons.HARPOON.get()))return 2;
+        return 0;
+    }
     @SubscribeEvent public static void projectiles(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(net.minecraft.world.entity.EntityType.TRIDENT,context->
             new net.minecraft.client.renderer.entity.ThrownTridentRenderer(context){
                 private final MarineWeaponModels shapes=new MarineWeaponModels();
                 @Override public void render(net.minecraft.world.entity.projectile.ThrownTrident entity,float yaw,float partial,PoseStack pose,MultiBufferSource out,int light){
-                    int variant=entity.getPersistentData().getInt(MarineTridentAppearance.KEY);
+                    int variant=appearance(entity);
                     if(variant==0){super.render(entity,yaw,partial,pose,out,light);return;}
                     pose.pushPose();
                     pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(net.minecraft.util.Mth.lerp(partial,entity.yRotO,entity.getYRot())-90));
@@ -68,12 +76,9 @@ public final class MarineEquipmentRenderer extends BlockEntityWithoutLevelRender
                     shapes.render(variant==1?"trident":"harpoon",pose,out,light,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,entity.isFoil());
                     pose.popPose();
                 }                @Override public ResourceLocation getTextureLocation(net.minecraft.world.entity.projectile.ThrownTrident entity) {
-                    int variant=entity.getPersistentData().getInt(MarineTridentAppearance.KEY);
+                    int variant=appearance(entity);
                     if(variant==1)return texture("pharaohka_trident");
                     if(variant==2)return texture("storm_harpoon");
-                    var item=entity.getWeaponItem();
-                    if(item!=null&&item.is(PharaohkaTrident.ITEM.get()))return texture("pharaohka_trident");
-                    if(item!=null&&item.is(MarineWeapons.HARPOON.get()))return texture("storm_harpoon");
                     return super.getTextureLocation(entity);
                 }
             });
