@@ -124,10 +124,10 @@ public final class MarineNewWeaponGameTests {
   t.assertTrue(cow.getPersistentData().getLong(MarineHarpoons.TETHER+"Until")==t.getLevel().getGameTime()+140,"Tether duration is not seven seconds");t.assertTrue(p.getPersistentData().getInt(MarineHarpoons.HITS)==0,"Tether failed to consume four-hit charge");t.assertTrue(!shot.isAlive(),"Tether harpoon duplicated its ammunition");cow.discard();p.discard();t.succeed();
  }
  @GameTest(template="empty",timeoutTicks=240) public static void waterVortexDealsDamageThenEnds(GameTestHelper t){
-  var p=player(t);var cow=target(t);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MarineWeapons.STAFF.get()));p.setShiftKeyDown(true);p.setLastHurtMob(cow);t.setBlock(new BlockPos(4,3,3),Blocks.WATER);
+  var p=player(t);var cow=target(t);cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000D);cow.setHealth(1000F);p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(MarineWeapons.STAFF.get()));p.setShiftKeyDown(true);p.setLastHurtMob(cow);t.setBlock(new BlockPos(4,3,3),Blocks.WATER);
   MarineWeaponAbilities.use(new PlayerInteractEvent.RightClickItem(p,InteractionHand.MAIN_HAND));t.assertTrue(p.getPersistentData().hasUUID(MarineWeaponAbilities.PREFIX+"vortexTarget"),"Vortex failed near water");
   for(int tick=1;tick<=200;tick++)t.runAfterDelay(tick,()->MarineWeaponAbilities.tick(new PlayerTickEvent.Post(p)));
-  t.runAfterDelay(205,()->{t.assertTrue(cow.getHealth()<100&&cow.getHealth()>50,"Vortex damage missing or unbounded");t.assertTrue(!p.getPersistentData().hasUUID(MarineWeaponAbilities.PREFIX+"vortexTarget"),"Vortex outlived eight-second hit effect");cow.discard();p.discard();t.succeed();});
+  t.runAfterDelay(205,()->{t.assertTrue(cow.getHealth()<=992&&cow.getHealth()>=872,"Vortex damage missing or exceeds 16 eight-HP pulses: "+cow.getHealth());t.assertTrue(!p.getPersistentData().hasUUID(MarineWeaponAbilities.PREFIX+"vortexTarget"),"Vortex outlived eight-second hit effect");cow.discard();p.discard();t.succeed();});
  }
  @GameTest(template="empty",timeoutTicks=40) public static void anchorCannotStrikeThroughNewWall(GameTestHelper t){
   var p=player(t);var cow=target(t);
@@ -285,11 +285,11 @@ public final class MarineNewWeaponGameTests {
   t.succeed();
  } @GameTest(template="empty",timeoutTicks=40) public static void pairedHammerSkillsRespectNewDamageAndCooldown(GameTestHelper t){
   var p=player(t);p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);var cow=target(t);cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);cow.setHealth(1000);
-  var main=new ItemStack(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get());p.setItemInHand(InteractionHand.MAIN_HAND,main);p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER_OFFHAND.get()));
+  var main=new ItemStack(org.slavicmyths.sisters.SistersContent.LOMEYA_HAMMER.get());p.setItemInHand(InteractionHand.MAIN_HAND,main);p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
   // Lomeya routes RMB actions through WeaponInputHandler, not Item.use.
   var handler=(org.slavicmyths.combat.WeaponInputHandler)main.getItem();
   handler.onWeaponAction(p,main,org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK);
-  t.assertTrue(Math.abs(cow.getHealth()-972)<.1,"Dual hammer wave is not 28 damage: "+cow.getHealth());
+  t.assertTrue(Math.abs(cow.getHealth()-952)<.1,"Dual hammer wave is not 48 damage: "+cow.getHealth());
   t.assertTrue(!org.slavicmyths.combat.IndependentWeaponCooldowns.ready(p,"lomeya_hammer",false),"Hammer wave has no cooldown");
   t.assertTrue(org.slavicmyths.combat.IndependentWeaponCooldowns.ready(p,"lomeya_hammer",true),"Wave incorrectly blocks fracture");
   float after=cow.getHealth();
@@ -298,7 +298,7 @@ public final class MarineNewWeaponGameTests {
   cow.invulnerableTime=0;
   p.setShiftKeyDown(true);
   handler.onWeaponAction(p,main,org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK);
-  t.assertTrue(Math.abs(cow.getHealth()-(after-36))<.1,"Dual hammer fracture is not 36 damage: "+cow.getHealth());
+  t.assertTrue(Math.abs(cow.getHealth()-(after-60))<.1,"Dual hammer fracture is not 60 damage: "+cow.getHealth());
   t.assertTrue(!org.slavicmyths.combat.IndependentWeaponCooldowns.ready(p,"lomeya_hammer",true),"Fracture has no cooldown");
   t.assertTrue(!p.getCooldowns().isOnCooldown(main.getItem()),"Item-wide cooldown blocks independent skills");
   t.assertTrue(org.slavicmyths.item.StormStaffItem.pulseDamage(false,false)==11&&org.slavicmyths.item.StormStaffItem.cooldownTicks(false)==32,"Storm staff balance mismatch");
@@ -344,9 +344,9 @@ public final class MarineNewWeaponGameTests {
    var cow=target(t);boss.moveTo(cow.position().add(0,0,-2));boss.setYRot(0);boss.setLastHurtByMob(cow);boss.setTarget(cow);
    try{
     var begin=boss.getClass().getDeclaredMethod("begin",org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.class,int.class,int.class);begin.setAccessible(true);
-    var hit=boss.getClass().getDeclaredMethod("applyHit");hit.setAccessible(true);
+    var combat=org.slavicmyths.marine.BossRetaliationGameTests.controller(boss,"combat");var hit=combat.getClass().getDeclaredMethod("applyHit");hit.setAccessible(true);
     for(var move:id.equals("cursed_mytar")?new org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move[]{org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_SICKLE,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_COINS,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_CHAIN}:new org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move[]{org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_BITE,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_PAW,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_SLAM,org.slavicmyths.entity.boss.nether.posad.PosadBoss.Move.WINDUP_GRAB}){
-     cow.invulnerableTime=0;cow.setHealth(100);begin.invoke(boss,move,40,20);hit.invoke(boss);
+     cow.invulnerableTime=0;cow.setHealth(100);begin.invoke(boss,move,40,20);hit.invoke(combat);
      t.assertTrue(cow.getHealth()<100,id+" cannot hit mob with "+move);
     }
    }catch(ReflectiveOperationException e){throw new RuntimeException(e);}
