@@ -6,6 +6,9 @@ on:
       - '.github/workflows/qa-end-natural-homes.yml'
       - 'tools/end-lighthouse-runtime/EndNaturalHomesQA.java'
       - 'src/main/java/org/slavicmyths/world/dimensions/end/EndNaturalHomes*.java'
+      - 'src/main/java/org/slavicmyths/worldgen/AcademyGenerationJobs.java'
+      - 'src/main/java/org/slavicmyths/world/structures/koschei/KoscheiCastleLoot.java'
+      - 'tools/end-lighthouse-qa.gradle'
   workflow_dispatch:
 permissions:
   contents: read
