@@ -1,32 +1,79 @@
 package org.slavicmyths.dungeon;
-import java.util.*;
+
+import java.util.List;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.neoforged.neoforge.gametest.*;
+
 @GameTestHolder("slavicmyths_accessories278") @PrefixGameTestTemplate(false)
 public final class StructureFrequencyGameTests {
+ private static final List<String> IDS=List.of("slavicmyths:desert_trial_dungeon","slavicmyths:badlands_trial_dungeon","slavicmyths:winter_trial_dungeon","slavicmyths:savanna_trial_dungeon","slavicmyths:sun_temple","slavicmyths:basilisk_temple","minecraft:igloo","minecraft:desert_pyramid");
+ private static final long[] SEEDS={5821555,20261205};
  @GameTest(template="empty",timeoutTicks=2400) public static void normalWorldFrequencySurvey(GameTestHelper h){
-  var w=h.getLevel();var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
-  for(String name:List.of("slavicmyths:desert_trial_dungeon","slavicmyths:badlands_trial_dungeon","slavicmyths:winter_trial_dungeon","slavicmyths:savanna_trial_dungeon","slavicmyths:sun_temple","slavicmyths:basilisk_temple","minecraft:igloo","minecraft:desert_pyramid")){
-   var structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.parse(name));h.assertTrue(structure!=null,"registered structure "+name);
+  var w=h.getLevel();
+  var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+  // Preserve all 1024 placement samples and two natural-availability witnesses.
+  // Never run the entire survey inside one server tick or off-thread against a live world.
+  var survey=new Survey(h,w,generator);
+  h.onEachTick(survey::step);
+ }
+ private static final class Survey{
+  final GameTestHelper h;
+  final net.minecraft.server.level.ServerLevel w;
+  final ChunkGenerator generator;
+  int typeIndex,seedIndex,cell,biomes,accepted,witness,examined;
+  boolean done;
+  Structure structure;
+  RandomSpreadStructurePlacement placement;
+  RandomState state;
+  Survey(GameTestHelper h,net.minecraft.server.level.ServerLevel w,ChunkGenerator generator){this.h=h;this.w=w;this.generator=generator;}
+  void select(String name,long seed){
+   structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.parse(name));
+   h.assertTrue(structure!=null,"registered structure "+name);
    var set=w.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).stream().filter(s->s.structures().stream().anyMatch(e->e.structure().value()==structure)).findFirst().orElseThrow();
-   var placement=(net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement)set.placement();int cells=0,biomes=0,accepted=0;
-   for(long seed:new long[]{5821555,20261205}){
-    var state=RandomState.create(w.registryAccess().lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD).value(),w.registryAccess().lookupOrThrow(Registries.NOISE),seed);
-    for(int x=-4;x<4;x++)for(int z=-4;z<4;z++){
-     cells++;var c=placement.getPotentialStructureChunk(seed,x*placement.spacing(),z*placement.spacing());var b=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,state.sampler());if(structure.biomes().contains(b))biomes++;
-     if(structure.generate(w.registryAccess(),generator,generator.getBiomeSource(),state,w.getStructureManager(),seed,c,0,w,structure.biomes()::contains).isValid())accepted++;
-    }
-   }
-   System.out.println("STRUCTURE_FREQUENCY id="+name+" cells="+cells+" centerBiomeSamples="+biomes+" accepted="+accepted+" spacingChunks="+placement.spacing()+" sampledKm2="+(2*Math.pow(8*16*placement.spacing()/1000.0,2)));
+   placement=(RandomSpreadStructurePlacement)set.placement();
+   state=RandomState.create(w.registryAccess().lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD).value(),w.registryAccess().lookupOrThrow(Registries.NOISE),seed);
   }
-  for(String name:List.of("slavicmyths:basilisk_temple","minecraft:igloo")){
-   long seed=5821555;var structure=w.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.parse(name));var set=w.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).stream().filter(s->s.structures().stream().anyMatch(e->e.structure().value()==structure)).findFirst().orElseThrow();var placement=(net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement)set.placement();var state=RandomState.create(w.registryAccess().lookupOrThrow(Registries.NOISE_SETTINGS).getOrThrow(NoiseGeneratorSettings.OVERWORLD).value(),w.registryAccess().lookupOrThrow(Registries.NOISE),seed);boolean found=false;
-   var c=placement.getPotentialStructureChunk(seed,(name.endsWith("igloo")?10:17)*placement.spacing(),(name.endsWith("igloo")?3:11)*placement.spacing());var start=structure.generate(w.registryAccess(),generator,generator.getBiomeSource(),state,w.getStructureManager(),seed,c,0,w,structure.biomes()::contains);if(start.isValid()){found=true;System.out.println("RELATED_STRUCTURE_NOISE id="+name+" seed="+seed+" bounds="+start.getBoundingBox());}
+  net.minecraft.world.level.levelgen.structure.StructureStart generate(long seed,ChunkPos c){
+   return structure.generate(w.registryAccess(),generator,generator.getBiomeSource(),state,w.getStructureManager(),seed,c,0,w,structure.biomes()::contains);
+  }
+  void step(){
+   if(done)return;
+   if(typeIndex<IDS.size()){
+    String name=IDS.get(typeIndex);long seed=SEEDS[seedIndex];
+    if(cell==0)select(name,seed);
+    int x=-4+cell/8,z=-4+cell%8;
+    var c=placement.getPotentialStructureChunk(seed,x*placement.spacing(),z*placement.spacing());
+    var b=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,state.sampler());
+    if(structure.biomes().contains(b))biomes++;
+    if(generate(seed,c).isValid())accepted++;
+    examined++;
+    if(++cell==64){
+     cell=0;
+     if(++seedIndex==SEEDS.length){
+      System.out.println("STRUCTURE_FREQUENCY id="+name+" cells="+(64*SEEDS.length)+" centerBiomeSamples="+biomes+" accepted="+accepted+" spacingChunks="+placement.spacing()+" sampledKm2="+(2*Math.pow(8*16*placement.spacing()/1000.0,2)));
+      seedIndex=0;biomes=0;accepted=0;typeIndex++;
+     }
+    }
+    return;
+   }
+   String name=List.of("slavicmyths:basilisk_temple","minecraft:igloo").get(witness);
+   long seed=5821555;select(name,seed);
+   var c=placement.getPotentialStructureChunk(seed,(name.endsWith("igloo")?10:17)*placement.spacing(),(name.endsWith("igloo")?3:11)*placement.spacing());
+   var start=generate(seed,c);boolean found=start.isValid();
+   if(found)System.out.println("RELATED_STRUCTURE_NOISE id="+name+" seed="+seed+" bounds="+start.getBoundingBox());
    h.assertTrue(found,"related/vanilla natural structure remains available in matching normal-world biome "+name);
-  }h.succeed();
+   if(++witness==2){
+    h.assertTrue(examined==IDS.size()*SEEDS.length*64,"complete frequency survey");
+    done=true;System.out.println("STRUCTURE_FREQUENCY_COMPLETE cells="+examined+" witnesses="+witness);
+    h.succeed();
+   }
+  }
  }
 }
