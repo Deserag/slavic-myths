@@ -141,7 +141,7 @@ def catalog(run):
                                *extra, "--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2",
                                "run" + profile[0].upper() + profile[1:]), kind, directory, 3600)
     directory = run / "world-perf-journey"
-    result["perf-journey"] = (gradle("--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8", "-PwithoutJei", "-I", "tools/end-gallery/gallery.init.gradle", "-PjourneyQa", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "journey", str(directory), 3600)
+    result["perf-journey"] = (py("temporary-testing/journey_driver.py", str(directory.relative_to(ROOT))), "journey", str(directory), 4500)
     return result
 
 GROUPS = {
@@ -375,7 +375,7 @@ def execute(name, spec, run):
                 except (OSError, KeyError, TypeError, ValueError) as exc:
                     status, reason = "ERROR", str(exc)
         if kind == "journey":
-            for filename in ("journey.json", "journey.jfr"):
+            for filename in ("journey.json", "journey.jfr", "journey-restart.jfr", "journey-checkpoint.json"):
                 src = source / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
@@ -386,7 +386,7 @@ def execute(name, spec, run):
                     if (not data["complete"] or data.get("error") or not data["reopened"] or
                             [(r["stage"],r["ticks"]) for r in data["stages"]] != expected or
                             not all(r["distance_blocks"] > 0 for r in data["stages"]) or
-                            not data["flight_revoked"] or not (folder/"journey.jfr").stat().st_size):
+                            not data["flight_revoked"] or not data["process_restart"] or not (folder/"journey.jfr").stat().st_size or not (folder/"journey-restart.jfr").stat().st_size):
                         raise ValueError("Incomplete real-client journey receipt")
                     metrics["journey"] = data
                 except (OSError, KeyError, TypeError, ValueError) as exc:

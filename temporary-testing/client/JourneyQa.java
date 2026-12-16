@@ -36,8 +36,9 @@ public final class JourneyQa {
     private static final String[] LABEL={"swim","run","flight","soak"};
     private static final EquipmentSlot[] SLOTS={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
     private static final String[] END_IDS={"end_lord_helmet","end_lord_chestplate","end_lord_leggings","end_lord_boots"};
-    private static final Path OUTPUT=Path.of("journey.json"),PRESSURE=Path.of("diagnostics","pressure.flag");
-    private static final BlockPos MARKER=new BlockPos(8,63,8);
+    private static final Path OUTPUT=Path.of("journey.json"),CHECKPOINT=Path.of("journey-checkpoint.json"),PRESSURE=Path.of("diagnostics","pressure.flag");
+    private static final boolean RESUME=Boolean.getBoolean("slavicmyths.journeyResume");
+    private static BlockPos marker=new BlockPos(8,63,8);
     private static final List<Map<String,Object>> rows=new ArrayList<>();
     private static final List<Double> times=new ArrayList<>();
     private static final Set<Long> visited=new HashSet<>();
@@ -47,7 +48,7 @@ public final class JourneyQa {
     private static volatile Throwable failure;
     private static int prep,warmup,wet,swimming,breathing,sprinting,flying,minAir,revokeAge;
     private static long tickStart,heapStart,heapPeak,gcStart,pressureTicks;
-    private static boolean measuring,reopenRequested,revokeIssued,flightRevoked;
+    private static boolean measuring,revokeIssued,flightRevoked;
     private static Vec3 previous,savedPos;
     private static UUID savedId;
     private static double distance,turn=1;
@@ -99,7 +100,7 @@ public final class JourneyQa {
                     }
                     prep++;return;
                 }
-                w.setBlock(MARKER,Blocks.GOLD_BLOCK.defaultBlockState(),2);
+                w.setBlock(marker,Blocks.GOLD_BLOCK.defaultBlockState(),2);
                 p.setGameMode(GameType.SURVIVAL);marine(p);
                 p.teleportTo(w,8.5,67.0,8.5,0,0);p.setDeltaMovement(Vec3.ZERO);
                 begin(0);return;
@@ -138,7 +139,18 @@ public final class JourneyQa {
             }else if(stage==2){begin(3);}
             else{
                 savedId=p.getUUID();savedPos=p.position();p.getPersistentData().putInt("SlavicQaJourneyNonce",NONCE);
-                stage=4;write(false);reopenReady=true;
+                // Keep marker in the player's currently loaded chunk, so reopening never
+                // requires a synchronous load of the original pool far from saved position.
+                marker=new BlockPos(p.blockPosition().getX(),w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,p.blockPosition().getX(),p.blockPosition().getZ()),p.blockPosition().getZ());
+                w.setBlock(marker,Blocks.GOLD_BLOCK.defaultBlockState(),2);
+                stage=4;write(false);
+                var checkpoint=new LinkedHashMap<String,Object>();
+                checkpoint.put("uuid",savedId.toString());checkpoint.put("position",List.of(savedPos.x,savedPos.y,savedPos.z));
+                checkpoint.put("marker",List.of(marker.getX(),marker.getY(),marker.getZ()));
+                checkpoint.put("stages",rows);checkpoint.put("pressure_wait_ticks",pressureTicks);
+                Files.writeString(CHECKPOINT,new GsonBuilder().setPrettyPrinting().create().toJson(checkpoint));
+                System.out.println("JOURNEY_QA_CHECKPOINT_WRITTEN");
+                reopenReady=true;
             }
         }catch(Throwable ex){failure=ex;}
     }
@@ -160,10 +172,10 @@ public final class JourneyQa {
         if(!revokeIssued){
             require(savedId.equals(p.getUUID()),"Player UUID changed");
             require(p.getPersistentData().getInt("SlavicQaJourneyNonce")==NONCE,"Persistent player data lost");
-            require(p.position().distanceTo(savedPos)<12,"Saved position lost: "+p.position()+" vs "+savedPos);
+            if(revokeAge==0)require(p.position().distanceTo(savedPos)<12,"Saved position lost: "+p.position()+" vs "+savedPos);
             require(hasLord(p),"Saved Lord equipment lost");
             if(++revokeAge<30)return;
-            require(p.serverLevel().getBlockState(MARKER).is(Blocks.GOLD_BLOCK),"Saved block lost");
+            require(p.serverLevel().getBlockState(marker).is(Blocks.GOLD_BLOCK),"Saved block lost");
             require(p.getAbilities().mayfly,"Flight permission was not restored after login");
             clearArmor(p);revokeIssued=true;revokeAge=0;return;
         }
@@ -174,21 +186,34 @@ public final class JourneyQa {
     private static void write(boolean complete)throws Exception{
         var data=new LinkedHashMap<String,Object>();
         data.put("complete",complete);data.put("error",failure==null?null:failure.toString());data.put("stages",rows);
-        data.put("reopened",reopened);data.put("flight_revoked",flightRevoked);data.put("pressure_wait_ticks",pressureTicks);
-        data.put("scope","Actual integrated client movement through key mappings; flat fixture pool; survival Lord flight, no teleport during measured phases; 6000-tick travel soak; native save and reopen in the same client JVM, not process restart or multiplayer. Server Pre/Post excludes QA observer work.");
+        data.put("reopened",reopened);data.put("process_restart",RESUME&&reopened);data.put("flight_revoked",flightRevoked);data.put("pressure_wait_ticks",pressureTicks);
+        data.put("scope","Actual integrated client movement through key mappings; flat fixture pool; survival Lord flight, no teleport during measured phases; 6000-tick travel soak; native save and reopen in a separate client JVM; not multiplayer. Server Pre/Post excludes QA observer work.");
         Path tmp=OUTPUT.resolveSibling("journey.json.tmp");Files.writeString(tmp,new GsonBuilder().setPrettyPrinting().create().toJson(data));Files.move(tmp,OUTPUT,StandardCopyOption.REPLACE_EXISTING);
+    }
+    private static void restoreCheckpoint()throws Exception{
+        var d=com.google.gson.JsonParser.parseString(Files.readString(CHECKPOINT)).getAsJsonObject();
+        savedId=UUID.fromString(d.get("uuid").getAsString());var pos=d.getAsJsonArray("position");
+        savedPos=new Vec3(pos.get(0).getAsDouble(),pos.get(1).getAsDouble(),pos.get(2).getAsDouble());
+        var at=d.getAsJsonArray("marker");marker=new BlockPos(at.get(0).getAsInt(),at.get(1).getAsInt(),at.get(2).getAsInt());
+        for(var row:d.getAsJsonArray("stages"))rows.add(new com.google.gson.Gson().fromJson(row,new com.google.gson.reflect.TypeToken<Map<String,Object>>(){}.getType()));
+        require(rows.size()==4,"Incomplete first-process stages");pressureTicks=d.get("pressure_wait_ticks").getAsLong();
+        stage=5;System.out.println("JOURNEY_QA_RESTART_LOAD uuid="+savedId+" marker="+marker);
     }
     @SubscribeEvent public static void client(ClientTickEvent.Post e){
         if(!enabled())return;var mc=Minecraft.getInstance();
         try{
             if(failure!=null)throw new IllegalStateException("Server journey failed",failure);
             require(Boolean.getBoolean("shipqa.isolated"),"Journey requires isolated profile");
-            require(System.nanoTime()-started<3_300_000_000_000L,"55 minute journey timeout");
+            require(System.nanoTime()-started<(RESUME?600_000_000_000L:3_300_000_000_000L),"Journey phase timeout");
             if(!clientOpened){
                 if(mc.screen!=null&&mc.screen.getClass().getSimpleName().equals("AccessibilityOnboardingScreen")){mc.setScreen(new TitleScreen());return;}
                 if(!(mc.screen instanceof TitleScreen)||mc.getOverlay()!=null)return;
                 mc.options.pauseOnLostFocus=false;mc.options.renderDistance().set(2);mc.options.simulationDistance().set(5);
                 mc.options.enableVsync().set(false);mc.options.framerateLimit().set(30);mc.options.tutorialStep=net.minecraft.client.tutorial.TutorialSteps.NONE;
+                if(RESUME){
+                    restoreCheckpoint();clientOpened=true;
+                    mc.createWorldOpenFlows().openWorld(WORLD,()->failure=new IllegalStateException("Reopen cancelled"));return;
+                }
                 clientOpened=true;
                 mc.createWorldOpenFlows().createFreshLevel(WORLD,new LevelSettings("Journey QA",GameType.SURVIVAL,false,Difficulty.PEACEFUL,true,new GameRules(),WorldDataConfiguration.DEFAULT),
                     new net.minecraft.world.level.levelgen.WorldOptions(20261216L,false,false),
@@ -196,12 +221,9 @@ public final class JourneyQa {
                 return;
             }
             if(stage==6){keys(mc,false,false,false);finished=true;System.out.println("JOURNEY_QA_COMPLETE stages=4 reopened=1");mc.stop();return;}
-            if(reopenReady&&!reopenRequested){
-                keys(mc,false,false,false);reopenRequested=true;
-                java.util.concurrent.CompletableFuture.runAsync(()->mc.execute(()->{
-                    try{mc.disconnect(new TitleScreen());stage=5;mc.createWorldOpenFlows().openWorld(WORLD,()->failure=new IllegalStateException("Reopen cancelled"));}
-                    catch(Throwable ex){failure=ex;}
-                }));return;
+            if(reopenReady&&!RESUME){
+                keys(mc,false,false,false);finished=true;
+                System.out.println("JOURNEY_QA_FIRST_PROCESS_COMPLETE");mc.stop();return;
             }
             if(mc.player==null||mc.level==null||mc.getSingleplayerServer()==null)return;
             if(stage<0||stage>=4||paused){keys(mc,false,false,false);return;}

@@ -19,6 +19,7 @@ gradle.projectsEvaluated {
     def journey = p.hasProperty('journeyQa')
     if (journey && (inventoryIcons || dimensions || bossVisuals)) throw new GradleException('Journey requires an independent profile')
     client.systemProperty 'slavicmyths.journeyQa', journey.toString()
+    client.systemProperty 'slavicmyths.journeyResume', p.hasProperty('journeyResume').toString()
     if (inventoryIcons && (dimensions || bossVisuals)) throw new GradleException('Inventory icons require a separate QA profile')
     client.systemProperty 'slavicmyths.inventoryIcons', inventoryIcons.toString()
     client.systemProperty 'slavicmyths.academyStageTwo', p.hasProperty('academyStageTwo').toString()
@@ -34,7 +35,7 @@ gradle.projectsEvaluated {
         client.jvmArgument '-Xms512M'
         client.jvmArgument '-Xmx2200M'
         client.jvmArgument '-XX:ActiveProcessorCount=3'
-        client.jvmArgument '-XX:StartFlightRecording=settings=profile,disk=true,maxsize=128m,dumponexit=true,filename=journey.jfr'
+        client.jvmArgument ('-XX:StartFlightRecording=settings=profile,disk=true,maxsize=128m,dumponexit=true,filename='+(p.hasProperty('journeyResume')?'journey-restart.jfr':'journey.jfr'))
     } else if (inventoryIcons) {
         client.jvmArgument '-Xms256M'
         client.jvmArgument '-Xmx1800M'
