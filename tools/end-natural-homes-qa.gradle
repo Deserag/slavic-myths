@@ -1,0 +1,23 @@
+allprojects { afterEvaluate {
+ sourceSets { endHomesQa {
+  java.srcDirs 'tools/hell-qa-runtime','tools/end-lighthouse-runtime'
+  java.include 'HellQaMod.java','EndNaturalHomesQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  resources.srcDir 'tools/hell-qa-runtime-resources'
+ } }
+ sourceSets.endHomesQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.endHomesQa.runtimeClasspath += sourceSets.main.runtimeClasspath - sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_hellqa'){sourceSet sourceSets.endHomesQa}
+ neoForge.runs { endHomesQa {
+  type='gameTestServer';sourceSet=sourceSets.endHomesQa;loadedMods.set([qa])
+  jvmArgument '-Xmx2G';jvmArgument '-XX:ActiveProcessorCount=2';jvmArgument '-Djava.awt.headless=true'
+  gameDirectory=file(project.findProperty('endHomesQaDir') ?: 'work/end-natural-homes-qa')
+  systemProperty 'hellqa.seed',project.findProperty('endHomesQaSeed') ?: '20261024'
+  systemProperty 'neoforge.enabledGameTestNamespaces','slavicmyths_hellqa'
+ } }
+ tasks.named('runEndHomesQa'){dependsOn tasks.named('jar');doFirst {
+  def dir=neoForge.runs.endHomesQa.gameDirectory.get().asFile
+  def mods=new File(dir,'mods');mods.mkdirs()
+  copy {from tasks.named('jar').get().archiveFile.get().asFile;into mods}
+  new File(dir,'server.properties').text='server-ip=127.0.0.1\nserver-port=25591\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\n'
+ }}
+} }
