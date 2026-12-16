@@ -7,5 +7,11 @@ tasks.register('generateKoscheiAssets', Exec) {
     inputs.property('pythonExecutable',python)
     commandLine (project.findProperty('pythonExecutable') ?: python.get()), 'tools/koschei-boss/export_rig.py', koscheiAssets.get().dir('assets/slavicmyths/koschei').asFile.absolutePath
 }
-sourceSets.main.resources.srcDir(koscheiAssets)
-tasks.named('processResources') { dependsOn tasks.named('generateKoscheiAssets') }
+// Only the rig and its surface are generated. Quest-item sprites are authored in src/main/resources.
+// Restrict the copy even when an older local build still contains the legacy generated sprite.
+tasks.named('processResources') {
+    dependsOn tasks.named('generateKoscheiAssets')
+    from(koscheiAssets) {
+        include 'assets/slavicmyths/koschei/**'
+    }
+}
