@@ -518,7 +518,7 @@ public final class BuyanNatureGenerator {
                     announceProgress(state);
                     continue;
                 }
-                if (!ticket.ready(chunk)) return;
+                if (!BuyanGenerator.readyTerrainChunk(ticket, chunk)) return;
                 if (!chunk.equals(inspectedChunk)) {
                     inspectedChunk = chunk;
                     protection = BuyanGenerator.protectedStructure(world, chunk);
