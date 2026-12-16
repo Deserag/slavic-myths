@@ -1600,6 +1600,15 @@ steppe_needle_projectile	hidden	technical
 basilisk_spawn_egg	mobs	badlands
 aspid_spawn_egg	mobs	badlands
 copper_mistress_spawn_egg	mobs	badlands
+clay_ivanushka_spawn_egg	mobs	boss
+cursed_drowned_spawn_egg	mobs	hostile
+drowned_skeleton_spawn_egg	mobs	hostile
+mor_abyss_lord_spawn_egg	mobs	boss
+mor_rusalka_spawn_egg	mobs	hostile
+mor_drowned_spawn_egg	mobs	hostile
+mor_drowned_skeleton_spawn_egg	mobs	hostile
+cursed_captain_spawn_egg	mobs	boss
+cursed_navigator_spawn_egg	mobs	boss
 basilisk_antidote	magic	badlands
 basilisk_mirror_shield	armor	badlands
 terracotta_bricks	decor	badlands_stone
