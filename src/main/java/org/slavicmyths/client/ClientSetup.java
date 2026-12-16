@@ -242,11 +242,11 @@ public final class ClientSetup {
 
     }
 
-    @SubscribeEvent public static void tugarinModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){TugarinPairClient.registerModels(event);FolkInstrumentRender.registerModels(event);}
+    @SubscribeEvent public static void tugarinModels(net.neoforged.neoforge.client.event.ModelEvent.RegisterAdditional event){TugarinPairClient.registerModels(event);FolkInstrumentRender.registerModels(event);AcademyWornWeapons.registerModels(event);}
 
     @SubscribeEvent public static void tugarinBake(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event){TugarinPairClient.bake(event);}
 
-    @SubscribeEvent public static void tugarinLayers(EntityRenderersEvent.AddLayers event){TugarinPairClient.layers(event);}
+    @SubscribeEvent public static void tugarinLayers(EntityRenderersEvent.AddLayers event){TugarinPairClient.layers(event);AcademyWornWeapons.layers(event);}
 
     @SubscribeEvent
 

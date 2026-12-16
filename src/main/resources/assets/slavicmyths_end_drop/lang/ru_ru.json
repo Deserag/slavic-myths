@@ -44,5 +44,7 @@
   "armor.slavicmyths.academy_primordial_chestplate": "Получаемый обычный урон: −10%",
   "armor.slavicmyths.academy_primordial_leggings": "Скорость атаки: +15%",
   "armor.slavicmyths.academy_primordial_boots": "Скорость: +20%",
-  "armor.slavicmyths.academy_primordial.set": "Полный комплект: полёт, Shift+ПКМ пустыми руками — смена формы"
+  "armor.slavicmyths.academy_primordial.set": "Полный комплект: полёт, Shift+ПКМ пустыми руками — смена формы",
+  "skill.slavicmyths.academy.ring_switch": "Смена оружия",
+  "skill.slavicmyths.academy.ring_switch.desc": "Случайная смена боевой формы кольца без немедленного повтора."
 }

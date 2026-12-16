@@ -28,7 +28,6 @@ public final class WeaponInputNetwork {
                 context.enqueueWork(() -> {
                     if (!(context.player() instanceof ServerPlayer player)
                             || !player.isAlive() || player.isSpectator()) return;
-                    if(payload.action()==4){org.slavicmyths.content.weapons.academy.AcademyRewardState.switchMode(player);return;}
                     WeaponInputHandler.Action action =
                             WeaponInputHandler.Action.fromId(payload.action());
                     if (!validInputState(player, action)) return;

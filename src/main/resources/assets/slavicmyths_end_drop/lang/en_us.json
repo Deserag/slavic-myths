@@ -44,5 +44,7 @@
   "armor.slavicmyths.academy_primordial_chestplate": "Incoming ordinary damage: −10%",
   "armor.slavicmyths.academy_primordial_leggings": "Attack speed: +15%",
   "armor.slavicmyths.academy_primordial_boots": "Speed: +20%",
-  "armor.slavicmyths.academy_primordial.set": "Full set: flight, empty-hands Shift+RMB switches form"
+  "armor.slavicmyths.academy_primordial.set": "Full set: flight, empty-hands Shift+RMB switches form",
+  "skill.slavicmyths.academy.ring_switch": "Switch weapon",
+  "skill.slavicmyths.academy.ring_switch.desc": "Randomly changes the ring's weapon form without an immediate repeat."
 }

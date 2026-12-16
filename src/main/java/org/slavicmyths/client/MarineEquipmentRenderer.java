@@ -44,7 +44,7 @@ public final class MarineEquipmentRenderer extends BlockEntityWithoutLevelRender
             @Override public BlockEntityWithoutLevelRenderer getCustomRenderer(){
                 if(renderer==null)renderer=new MarineEquipmentRenderer();return renderer;
             }
-        },PharaohkaTrident.ITEM.get(),MarineWeapons.HARPOON.get(),ZhelvaShield.ITEM.get(),MarineWeapons.ANCHOR.get(),MarineWeapons.STAFF.get());
+        },PharaohkaTrident.ITEM.get(),MarineWeapons.HARPOON.get(),ZhelvaShield.ITEM.get(),MarineWeapons.STAFF.get());
     }
     @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
     public static final class Receiver {

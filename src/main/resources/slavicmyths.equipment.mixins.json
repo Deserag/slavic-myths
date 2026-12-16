@@ -26,7 +26,8 @@
   "client": [
     "PlayerWeaponPoseMixin",
     "ClearSightMixin",
-    "Quest185ColorMixin"
+    "Quest185ColorMixin",
+    "WornWeaponItemLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

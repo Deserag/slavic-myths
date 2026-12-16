@@ -10,19 +10,19 @@ public enum AcademyRewardMode {
     MENTOR("academy_mentor_bracers", new String[]{"mentor_fist","mentor_shock","mentor_counter","mentor_rage"}, new int[]{34,40,55,0}, new int[]{13,180,280,700}),
     ARCHIVE("academy_archive_quill", new String[]{"archive_quill","archive_books","archive_cage","archive_pages"}, new int[]{24,10,30,9}, new int[]{15,500,280,500}),
     ALCHEMY("academy_alchemist_gauntlet", new String[]{"alchemy_flask","alchemy_cloud","alchemy_acid","alchemy_mix"}, new int[]{20,5,8,35}, new int[]{16,240,300,560}),
-    DAGGER("academy_arsenal_ring", new String[]{"ring_dagger_daggers","ring_dagger_dagger_combo","ring_dagger_backstab","ring_dagger_dagger_throw"}, new int[]{14,8,45,12}, new int[]{12,160,240,280}),
-    SWORD("academy_arsenal_ring", new String[]{"ring_sword_sword","ring_sword_sword_sweep","ring_sword_sword_wave","ring_sword_parry"}, new int[]{32,38,42,50}, new int[]{18,160,240,360}),
-    HAMMER("academy_arsenal_ring", new String[]{"ring_hammer_hammer","ring_hammer_hammer_lift","ring_hammer_hammer_crush","ring_hammer_hammer_wave"}, new int[]{44,35,65,40}, new int[]{28,200,320,280}),
-    AXE("academy_arsenal_ring", new String[]{"ring_axe_axe","ring_axe_axe_spin","ring_axe_axe_break","ring_axe_axe_throw"}, new int[]{38,15,48,28}, new int[]{22,200,280,240}),
-    SPEAR("academy_arsenal_ring", new String[]{"ring_spear_spear","ring_spear_spear_rush","ring_spear_spear_thrust","ring_spear_spear_throw"}, new int[]{30,38,18,45}, new int[]{16,160,200,280}),
-    STAFF("academy_arsenal_ring", new String[]{"ring_staff_staff","ring_staff_staff_beam","ring_staff_staff_rift","ring_staff_staff_trap"}, new int[]{24,9,42,12}, new int[]{16,240,280,360}),
+    DAGGER("academy_arsenal_ring", new String[]{"ring_dagger_daggers","ring_switch","ring_dagger_backstab","ring_dagger_dagger_throw"}, new int[]{14,0,45,12}, new int[]{12,300,240,280}),
+    SWORD("academy_arsenal_ring", new String[]{"ring_sword_sword","ring_switch","ring_sword_sword_wave","ring_sword_parry"}, new int[]{32,0,42,50}, new int[]{18,300,240,360}),
+    HAMMER("academy_arsenal_ring", new String[]{"ring_hammer_hammer","ring_switch","ring_hammer_hammer_crush","ring_hammer_hammer_wave"}, new int[]{44,0,65,40}, new int[]{28,300,320,280}),
+    AXE("academy_arsenal_ring", new String[]{"ring_axe_axe","ring_switch","ring_axe_axe_break","ring_axe_axe_throw"}, new int[]{38,0,48,28}, new int[]{22,300,280,240}),
+    SPEAR("academy_arsenal_ring", new String[]{"ring_spear_spear","ring_switch","ring_spear_spear_thrust","ring_spear_spear_throw"}, new int[]{30,0,18,45}, new int[]{16,300,200,280}),
+    STAFF("academy_arsenal_ring", new String[]{"ring_staff_staff","ring_switch","ring_staff_staff_rift","ring_staff_staff_trap"}, new int[]{24,0,42,12}, new int[]{16,300,280,360}),
     CREATOR("academy_primordial_set", new String[]{"armor_creator_orb","armor_creator_summon","armor_creator_breath","armor_switch"}, new int[]{24,12,8,0}, new int[]{14,500,280,100}),
     DEVOURER("academy_primordial_set", new String[]{"armor_devourer_claws","armor_devourer_tentacles","armor_devourer_maw","armor_switch"}, new int[]{34,30,48,0}, new int[]{18,180,320,100});
     public static final int ARMOR_SWITCH_TICKS=100, RING_SWITCH_TICKS=300;
     public static final List<AcademyRewardMode> RING_MODES=List.of(DAGGER,SWORD,HAMMER,AXE,SPEAR,STAFF);
     public static final List<AcademyRewardMode> ARMOR_MODES=List.of(CREATOR,DEVOURER);
     public record Skill(String icon,int damage,int cooldownTicks) {
-        public String key(){return icon.equals("armor_switch")?"AcademyArmorSwitch":"AcademyReward_"+icon;}
+        public String key(){return icon.equals("armor_switch")?"AcademyArmorSwitch":icon.equals("ring_switch")?"AcademyRingSwitch":"AcademyReward_"+icon;}
     }
     private final String itemId;
     private final List<Skill> skills;

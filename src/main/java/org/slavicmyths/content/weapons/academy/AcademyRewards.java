@@ -57,7 +57,7 @@ public final class AcademyRewards {
   @Override public boolean intercepts(Action action){return true;}
   @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action action){AcademyRewardCombat.cast(p,action);}
   @Override public void appendHoverText(ItemStack s,TooltipContext c,List<Component> lines,TooltipFlag f){
-   tooltipSkills(lines,mode(s,spec.initial));if(spec==AcademyWeaponSpec.RING)lines.add(Component.translatable("item.slavicmyths.academy_arsenal_ring.switch").withStyle(ChatFormatting.GRAY));
+   tooltipSkills(lines,mode(s,spec.initial));
   }
  }
  public static final class Piece extends ArmorItem {

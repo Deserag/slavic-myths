@@ -8,10 +8,11 @@ mode=(src/"content/weapons/academy/AcademyRewardMode.java").read_text(encoding="
 rows=re.findall(r'(?m)^\s*[A-Z]+\("([^"]+)", new String\[\]\{([^}]+)\}',mode)
 assert len(rows)==13
 icons=[i for _,row in rows for i in re.findall(r'"([^"]+)"',row)]
-assert len(icons)==52 and len(set(icons))==51 and icons.count("armor_switch")==2
+assert len(icons)==52 and len(set(icons))==46 and icons.count("armor_switch")==2 and icons.count("ring_switch")==6
 hud=(src/"client/WeaponSkillHud.java").read_text(encoding="utf-8")
 order=re.findall(r'"([^"]+)"',re.search(r'ACADEMY_ICONS=java.util.List.of\((.*?)\);',hud).group(1))
-assert order==sorted(set(icons)|{"armor_creator_swarm","armor_devourer_infection"})
+retired_ring_icons=["ring_dagger_dagger_combo","ring_sword_sword_sweep","ring_hammer_hammer_lift","ring_axe_axe_spin","ring_spear_spear_rush","ring_staff_staff_beam"]
+assert order==sorted((set(icons)-{"ring_switch"})|set(retired_ring_icons)|{"armor_creator_swarm","armor_devourer_infection"})
 atlas=assets/"textures/gui/weapon_skills/academy_atlas.png"
 raw=atlas.read_bytes()
 assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="d5cefedfd65f2e74983eba9f50b58fb726c085e6","approved atlas changed"
@@ -56,4 +57,15 @@ for lang in ["ru_ru","en_us"]:
   key="skill.slavicmyths.academy."+icon
   assert data.get(key) and data.get(key+".desc"),(lang,key)
  for item in ids: assert data.get("item.slavicmyths."+item),(lang,item)
+# Worn geometry preserves the original item relief; every cuff has a hollow arm opening.
+for item in ["academy_mentor_bracers","academy_alchemist_gauntlet"]:
+ cuff=json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())
+ assert len(cuff["elements"])==12
+ for el in cuff["elements"]:
+  assert not (el["from"][0]<8<el["to"][0] and el["from"][2]<8<el["to"][2]),item
+anchor=json.loads((assets/"models/item/storm_anchor_held.json").read_text())
+with Image.open(assets/"textures/item/marine_redesign/storm_anchor.png") as im:
+ expected={(x,y) for y in range(32) for x in range(32) if im.convert("RGBA").getpixel((x,y))[3]}
+ actual={(round((e["from"][0]-8)/.8+16),round(11-(e["from"][1]-8)/.8)) for e in anchor["elements"]}
+ assert actual==expected,"anchor silhouette must exactly match approved icon"
 print("Academy assets PASS: 16 item models, 2 armor rigs, 4 armor textures, 53 exact approved icons, 2 locales")
