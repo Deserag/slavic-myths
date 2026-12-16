@@ -1,4 +1,6 @@
-package org.slavicmyths.entity.boss.end.academy;
+package org.slavicmyths.hellqa;
+
+import org.slavicmyths.entity.boss.end.academy.*;
 
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
@@ -7,6 +9,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -19,14 +23,25 @@ import org.slavicmyths.worldgen.ManualStructureRecords;
 @GameTestHolder("slavicmyths_hellqa")
 @PrefixGameTestTemplate(false)
 public final class EndProgressionQA {
+    private static void bind(LivingEntity boss,UUID site,BlockPos arena){
+        var data=new CompoundTag();boss.addAdditionalSaveData(data);data.putUUID("AcademySite",site);data.putLong("Arena",arena.asLong());boss.readAdditionalSaveData(data);
+    }
+    private static SavedData magisterLedger(ServerLevel w){
+        try{var method=MagisterEncounter.class.getDeclaredMethod("ledger",ServerLevel.class);method.setAccessible(true);return (SavedData)method.invoke(null,w);}
+        catch(ReflectiveOperationException e){throw new AssertionError(e);}
+    }
+    private static CompoundTag ledgerTag(SavedData ledger,String name){
+        try{var field=ledger.getClass().getDeclaredField(name);field.setAccessible(true);return (CompoundTag)field.get(ledger);}
+        catch(ReflectiveOperationException e){throw new AssertionError(e);}
+    }
     @GameTest(template="empty")
     public static void finalBossSiteIsolation(GameTestHelper t){
         var w=t.getLevel();var a=UUID.randomUUID();var b=UUID.randomUUID();
         var progress=AcademyProgress.get(w);var boss=PrimordialMorContent.TYPE.get().create(w);
         var other=PrimordialMorContent.TYPE.get().create(w);
         t.assertTrue(boss!=null&&other!=null,"final boss registration");
-        boss.bindSite(a,t.absolutePos(new BlockPos(1,2,1)));
-        other.bindSite(b,t.absolutePos(new BlockPos(2,2,1)));
+        bind(boss,a,t.absolutePos(new BlockPos(1,2,1)));
+        bind(other,b,t.absolutePos(new BlockPos(2,2,1)));
         int count=0;
         for(var seal:AcademyProgress.Seal.values()){
             t.assertTrue(progress.record(a,seal),"new seal not accepted");
@@ -49,15 +64,15 @@ public final class EndProgressionQA {
         var arrival=arena.offset(0,-50,39);
         var records=ManualStructureRecords.get(w);
         records.add(site,"site/academy",0,arrival,new BoundingBox(arena.getX()-1,arena.getY()-1,arena.getZ()-1,arena.getX()+1,arena.getY()+1,arena.getZ()+1));
-        var ledger=w.getDataStorage().computeIfAbsent(new SavedData.Factory<>(MagisterEncounter.Ledger::new,(tag,lookup)->MagisterEncounter.Ledger.load(tag),null),"slavicmyths_academy_magister");
+        var ledger=magisterLedger(w);var spawned=ledgerTag(ledger,"spawned");var residents=ledgerTag(ledger,"residents");
         var resident=MagisterContent.TYPE.get().create(w);
         var impostor=MagisterContent.TYPE.get().create(w);
         t.assertTrue(resident!=null&&impostor!=null,"magister registration");
         var player=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"EndProgressionQA"));
         player.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
-        resident.bindSite(site,arena);impostor.bindSite(foreign,arena);
+        bind(resident,site,arena);bind(impostor,foreign,arena);
         String key=site.toString();
-        ledger.spawned.putBoolean(key,true);ledger.residents.putUUID(key,resident.getUUID());
+        spawned.putBoolean(key,true);residents.putUUID(key,resident.getUUID());
         var progress=AcademyProgress.get(w);
         try{
             MagisterEncounter.death(new LivingDeathEvent(impostor,w.damageSources().playerAttack(player)));
@@ -66,20 +81,19 @@ public final class EndProgressionQA {
             MagisterEncounter.death(canceled);
             t.assertTrue(progress.count(site)==0,"canceled death credited");
             MagisterEncounter.death(new LivingDeathEvent(resident,w.damageSources().generic()));
-            t.assertTrue(progress.count(site)==0&&!ledger.spawned.getBoolean(key)&&!ledger.residents.hasUUID(key),"environmental death did not release encounter");
-            ledger.spawned.putBoolean(key,true);ledger.residents.putUUID(key,resident.getUUID());
+            t.assertTrue(progress.count(site)==0&&!spawned.getBoolean(key)&&!residents.hasUUID(key),"environmental death did not release encounter");
+            spawned.putBoolean(key,true);residents.putUUID(key,resident.getUUID());
             player.moveTo(arena.getX()+100,arena.getY(),arena.getZ()+.5,0,0);
             MagisterEncounter.death(new LivingDeathEvent(resident,w.damageSources().playerAttack(player)));
-            t.assertTrue(progress.count(site)==0&&!ledger.spawned.getBoolean(key),"out of arena victory credited or locked");
-            ledger.spawned.putBoolean(key,true);ledger.residents.putUUID(key,resident.getUUID());
+            t.assertTrue(progress.count(site)==0&&!spawned.getBoolean(key),"out of arena victory credited or locked");
+            spawned.putBoolean(key,true);residents.putUUID(key,resident.getUUID());
             player.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
-            t.assertTrue(resident.eligible(player),"fixture player is not eligible");
             var accepted=new LivingDeathEvent(resident,w.damageSources().playerAttack(player));
             MagisterEncounter.death(accepted);MagisterEncounter.death(accepted);
             t.assertTrue(progress.count(site)==1&&progress.has(site,AcademyProgress.Seal.MAGISTER),"eligible or duplicate victory handling");
             System.out.println("END_PROGRESSION_MAGISTER_AUTHORITY_PASS foreign, canceled, environmental, outside arena, accepted, replay");
         }finally{
-            records.remove(site);ledger.spawned.remove(key);ledger.residents.remove(key);ledger.setDirty();
+            records.remove(site);spawned.remove(key);residents.remove(key);ledger.setDirty();
             resident.discard();impostor.discard();
         }
         t.succeed();
@@ -92,6 +106,10 @@ public final class EndProgressionQA {
         player.getInventory().clearContent();
         t.assertTrue(KoscheiProgression.grantDragonFragment(player),"first fragment not granted");
         t.assertTrue(player.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get())==1,"first fragment missing");
+        t.assertTrue(!KoscheiProgression.grantDragonFragment(player),"duplicate while carrying fragment");
+        player.getInventory().clearContent();
+        player.getInventory().add(new net.minecraft.world.item.ItemStack(KoscheiContent.NEEDLE.get()));
+        t.assertTrue(!KoscheiProgression.grantDragonFragment(player),"duplicate while carrying needle");
         player.getInventory().clearContent();
         boolean second=KoscheiProgression.grantDragonFragment(player);
         int count=player.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get());

@@ -15,3 +15,7 @@ Scope: independent site clearance, reward recoverability, and natural generation
 EndProgressionQA: native final-boss unlock for six distinct seals, save/load isolation, synthetic Magister death callbacks for foreign/canceled/environmental/out-of-arena/eligible/replayed events, and fragment recovery before victory. The fragment check calls the actual grant function, not a full dragon fight. FakePlayer callback tests do not certify real multiplayer or item drops.
 
 CI: QA End progression authority. No PASS claimed until CI returns evidence.
+
+## Correction attempt
+
+Native census run 49802813000 matched all 44,100 candidate calculations but crashed during sign initialization in a protochunk (SignBlockEntity.level null). Serialize the generated sign text into NBT for detached block entities instead of triggering a live update. Run 49803631870 failed before tests because the test mod exported a production package; move the QA class into its own namespace. Recover a lost fragment on a later accepted Mother Dragon victory before Koschei's recorded defeat, but do not grant another if the player's inventory already contains a fragment or needle. New CI required. No balance or generation frequencies changed.

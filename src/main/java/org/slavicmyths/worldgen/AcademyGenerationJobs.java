@@ -140,7 +140,14 @@ String name=plan.roomName(dx,dy,dz);int split=name.indexOf(' ');
 var front=sign.getFrontText().setMessage(0,Component.literal(split<0?name:name.substring(0,split)));
 if(split>=0)front=front.setMessage(1,Component.literal(name.substring(split+1)));
 front=front.setMessage(3,Component.literal(dz<=-136?"Алхимия":dz>=130?"Общежитие":dx<-130?"Тренировки":dx>=130?"Библиотека":dy<0?"Подземелья "+(-Math.floorDiv(dy,12)):"Этаж "+(dy/10+1)));
-sign.setText(front,true);sign.setChanged();
+if(sign.getLevel()==null&&w instanceof net.minecraft.world.level.WorldGenLevel generation){
+    var registries=generation.registryAccess();
+    var ops=net.minecraft.resources.RegistryOps.create(net.minecraft.nbt.NbtOps.INSTANCE,registries);
+    var tag=sign.saveWithoutMetadata(registries);
+    tag.put("front_text",net.minecraft.world.level.block.entity.SignText.DIRECT_CODEC.encodeStart(ops,front).getOrThrow());
+    sign.loadWithComponents(tag,registries);
+}else sign.setText(front,true);
+sign.setChanged();
 }
     }
     private static boolean placeExpected(ServerLevel w,BlockPos pos,BlockState desired){
