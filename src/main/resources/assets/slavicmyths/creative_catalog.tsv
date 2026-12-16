@@ -2,6 +2,7 @@
 lore_book	slavicmyths	guides
 ancient_depths_map	slavicmyths	guides
 path_stone	slavicmyths	navigation
+runic_anvil	slavicmyths	progression
 putevodny_klubok	slavicmyths	navigation
 marine_compass	slavicmyths	navigation
 depths_lantern	slavicmyths	navigation
@@ -455,7 +456,6 @@ fading_flame_charm	magic	charms
 mor_ward	magic	charms
 ancient_idol	magic	rituals
 altar	magic	rituals
-runic_anvil	magic	rituals
 badnyak	magic	rituals
 earth_heart_seal	magic	rituals
 earth_gate_stone	magic	rituals
