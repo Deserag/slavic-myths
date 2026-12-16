@@ -1,4 +1,7 @@
-package org.slavicmyths.icequeen;
+package org.slavicmyths.entity.boss.winter.icequeen;
+import org.slavicmyths.icequeen.QueenContent;
+import org.slavicmyths.icequeen.QueenRules;
+import org.slavicmyths.icequeen.QueenSounds;
 
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
