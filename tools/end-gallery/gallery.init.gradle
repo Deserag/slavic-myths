@@ -3,6 +3,7 @@ gradle.projectsEvaluated {
     p.sourceSets { mergeSafety {
         java.srcDir 'tools/tests/ships/client-safety/java'
         java.srcDir 'tools/end-gallery'
+        if (p.hasProperty('journeyQa')) java.srcDir 'temporary-testing/client'
         resources.srcDir 'tools/tests/ships/client-safety/resources'
     } }
     p.sourceSets.mergeSafety.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
@@ -15,18 +16,26 @@ gradle.projectsEvaluated {
     client.systemProperty 'slavicmyths.dimensionGallery', dimensions.toString()
     def bossVisuals = p.hasProperty('bossVisuals')
     def inventoryIcons = p.hasProperty('inventoryIcons')
+    def journey = p.hasProperty('journeyQa')
+    if (journey && (inventoryIcons || dimensions || bossVisuals)) throw new GradleException('Journey requires an independent profile')
+    client.systemProperty 'slavicmyths.journeyQa', journey.toString()
     if (inventoryIcons && (dimensions || bossVisuals)) throw new GradleException('Inventory icons require a separate QA profile')
     client.systemProperty 'slavicmyths.inventoryIcons', inventoryIcons.toString()
     client.systemProperty 'slavicmyths.academyStageTwo', p.hasProperty('academyStageTwo').toString()
     client.systemProperty 'slavicmyths.bossVisuals', bossVisuals.toString()
-    client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals && !inventoryIcons).toString()
+    client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals && !inventoryIcons && !journey).toString()
     client.systemProperty 'slavicmyths.endGalleryNatural', p.hasProperty('endGalleryNatural') ? 'true' : 'false'
     client.gameDirectory = p.file(p.property('endGalleryDir'))
     client.systemProperty 'shipqa.isolated', 'true'
     client.systemProperty 'shipqa.visible', 'true'
-    if (!bossVisuals && !inventoryIcons) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
+    if (!bossVisuals && !inventoryIcons && !journey) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
     client.programArguments.addAll '--width', '960', '--height', '540'
-    if (inventoryIcons) {
+    if (journey) {
+        client.jvmArgument '-Xms512M'
+        client.jvmArgument '-Xmx2200M'
+        client.jvmArgument '-XX:ActiveProcessorCount=3'
+        client.jvmArgument '-XX:StartFlightRecording=settings=profile,disk=true,maxsize=128m,dumponexit=true,filename=journey.jfr'
+    } else if (inventoryIcons) {
         client.jvmArgument '-Xms256M'
         client.jvmArgument '-Xmx1800M'
         client.jvmArgument '-XX:ActiveProcessorCount=2'
