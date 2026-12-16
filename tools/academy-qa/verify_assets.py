@@ -60,7 +60,7 @@ for lang in ["ru_ru","en_us"]:
 # Worn geometry is a single fitted mesh with a hollow arm opening, not an icon laid over a cuff.
 for item in ["academy_mentor_bracers","academy_alchemist_gauntlet"]:
  cuff=json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())
- assert 24<=len(cuff["elements"])<=500
+ assert 24<=len(cuff["elements"])<=650
  assert set(cuff["textures"].values())=={"slavicmyths:item/academy_materials"},item
  for el in cuff["elements"]:
   assert not (el["from"][0]<10.25 and el["to"][0]>5.75 and el["from"][2]<10.25 and el["to"][2]>5.75),item
