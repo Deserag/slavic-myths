@@ -20,8 +20,10 @@ public final class BasiliskTempleStructure extends Structure {
     @Override public StructureType<?> type(){return TYPE.get();}
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
-        for(int[] offset:new int[][]{{0,0},{8,0},{-8,0},{0,8},{0,-8},{16,0},{-16,0},{0,16},{0,-16},{8,8},{-8,8},{8,-8},{-8,-8}}){
-            var candidate=candidate(c,x+offset[0],z+offset[1]);if(candidate.isPresent())return candidate;
+        try(var samples=StructureCoverageService.sampleTerrain(c)){
+            for(int[] offset:new int[][]{{0,0},{8,0},{-8,0},{0,8},{0,-8},{16,0},{-16,0},{0,16},{0,-16},{8,8},{-8,8},{8,-8},{-8,-8}}){
+                var candidate=candidate(c,x+offset[0],z+offset[1]);if(candidate.isPresent())return candidate;
+            }
         }return Optional.empty();
     }
     private Optional<GenerationStub> candidate(GenerationContext c,int x,int z){
