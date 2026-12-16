@@ -30,12 +30,13 @@ import org.slavicmyths.content.weapons.academy.AcademyWeaponSpec;
  * The second bracer is a render of the same real stack, not a second inventory item. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class AcademyWornWeapons {
- private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand","badlands_malachite_gauntlets"};
+ private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand","badlands_malachite_gauntlets","four_winds_fists"};
  private static boolean voidGauntlet(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","end_void_gauntlet"));}
  private static boolean abyssHand(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","mor_abyss_hand"));}
  private static boolean malachite(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","badlands_malachite_gauntlets"));}
- public static boolean isWorn(ItemStack stack){if(malachite(stack)||voidGauntlet(stack)||abyssHand(stack))return true;var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
- private static boolean pair(ItemStack stack){return malachite(stack)||AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
+ private static boolean fourWinds(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","four_winds_fists"));}
+ public static boolean isWorn(ItemStack stack){if(fourWinds(stack)||malachite(stack)||voidGauntlet(stack)||abyssHand(stack))return true;var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
+ private static boolean pair(ItemStack stack){return fourWinds(stack)||malachite(stack)||AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
  private static ModelResourceLocation model(String id,String suffix){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+suffix));}
  public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS)e.register(model(id,"_cuff"));}
  public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){PlayerRenderer r=e.getSkin(skin);if(r!=null)r.addLayer(new WornLayer(r));}}
@@ -46,7 +47,7 @@ public final class AcademyWornWeapons {
  }
  private static void worn(AbstractClientPlayer player,ItemStack stack,HumanoidArm side,PoseStack pose,MultiBufferSource out,int light){
   boolean mentor=pair(stack),slim=player.getSkin().model()==PlayerSkin.Model.SLIM;
-  String id=IDS[malachite(stack)?4:abyssHand(stack)?3:voidGauntlet(stack)?2:mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
+  String id=IDS[fourWinds(stack)?5:malachite(stack)?4:abyssHand(stack)?3:voidGauntlet(stack)?2:mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
    pose.translate(center/16F,6.15F/16F,0);
@@ -76,8 +77,9 @@ public final class AcademyWornWeapons {
   e.setCanceled(true);if(p.isInvisible())return;
   var side=main?p.getMainArm():p.getMainArm().getOpposite();
   float swing=p.getAttackAnim(e.getPartialTick());
-  firstArm(e,p,stack,side,p.swingingArm==e.getHand()?swing:0);
-  if(main&&pair(stack)&&p.getOffhandItem().isEmpty())firstArm(e,p,stack,side.getOpposite(),p.swingingArm==InteractionHand.OFF_HAND?swing:0);
+  var swinging=fourWinds(stack)?TugarinPairClient.slash(p,e.getPartialTick()):p.swingingArm;
+  firstArm(e,p,stack,side,swinging==e.getHand()?swing:0);
+  if(main&&pair(stack)&&p.getOffhandItem().isEmpty())firstArm(e,p,stack,side.getOpposite(),swinging==InteractionHand.OFF_HAND?swing:0);
  }
  private static void firstArm(RenderHandEvent e,AbstractClientPlayer p,ItemStack stack,HumanoidArm side,float swing){
   var pose=e.getPoseStack();int sign=side==HumanoidArm.LEFT?-1:1;

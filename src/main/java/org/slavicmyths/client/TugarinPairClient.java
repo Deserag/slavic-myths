@@ -46,7 +46,7 @@ public final class TugarinPairClient {
     }
     private static final java.util.Map<net.minecraft.world.entity.player.Player,SwingState> SWINGS=new java.util.WeakHashMap<>();
     private static final class SwingState {float previous;int count;InteractionHand original;}
-    private static InteractionHand slash(net.minecraft.world.entity.player.Player p,float partial){var state=SWINGS.computeIfAbsent(p,k->new SwingState());float current=p.getAttackAnim(partial);if(current>0&&(state.previous<=0||current<state.previous-.2F))state.count++;state.previous=current;return(state.count&1)==1?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;}
+    static InteractionHand slash(net.minecraft.world.entity.player.Player p,float partial){var state=SWINGS.computeIfAbsent(p,k->new SwingState());float current=p.getAttackAnim(partial);if(current>0&&(state.previous<=0||current<state.previous-.2F))state.count++;state.previous=current;return(state.count&1)==1?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;}
     @SubscribeEvent public static void beforePlayer(RenderPlayerEvent.Pre e){var p=e.getEntity();if(!TugarinPair.holdsPair(p))return;var hand=slash(p,e.getPartialTick());var state=SWINGS.get(p);state.original=p.swingingArm;p.swingingArm=hand;}
     @SubscribeEvent public static void afterPlayer(RenderPlayerEvent.Post e){var p=e.getEntity();var state=SWINGS.get(p);if(state!=null&&state.original!=null){p.swingingArm=state.original;state.original=null;}}
     @SubscribeEvent public static void hand(RenderHandEvent e){var mc=Minecraft.getInstance();var p=mc.player;if(p==null)return;
@@ -64,7 +64,7 @@ public final class TugarinPairClient {
     public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){PlayerRenderer renderer=e.getSkin(skin);if(renderer!=null)renderer.addLayer(new SecondBladeLayer(renderer));}}
     private static final class SecondBladeLayer extends ItemInHandLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>> {
         SecondBladeLayer(PlayerRenderer parent){super(parent,Minecraft.getInstance().getEntityRenderDispatcher().getItemInHandRenderer());}
-        @Override public void render(PoseStack pose,MultiBufferSource buffer,int light,AbstractClientPlayer player,float swing,float amount,float partial,float age,float yaw,float pitch){if(!TugarinPair.holdsPair(player)||!secondVisible(player))return;var arm=player.getMainArm().getOpposite();renderArmWithItem(player,player.getMainHandItem(),arm==HumanoidArm.LEFT?ItemDisplayContext.THIRD_PERSON_LEFT_HAND:ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,arm,pose,buffer,light);}
+        @Override public void render(PoseStack pose,MultiBufferSource buffer,int light,AbstractClientPlayer player,float swing,float amount,float partial,float age,float yaw,float pitch){if(!TugarinPair.holdsPair(player)||AcademyWornWeapons.isWorn(player.getMainHandItem())||!secondVisible(player))return;var arm=player.getMainArm().getOpposite();renderArmWithItem(player,player.getMainHandItem(),arm==HumanoidArm.LEFT?ItemDisplayContext.THIRD_PERSON_LEFT_HAND:ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,arm,pose,buffer,light);}
     }
     static void firstPersonWrist(PoseStack pose,boolean left,float swing){float sign=left?-1:1;pose.translate(sign*.56,-.52,-.72);pose.mulPose(Axis.YP.rotationDegrees(sign*35));pose.mulPose(Axis.ZP.rotationDegrees(sign*-12));pose.mulPose(Axis.XP.rotationDegrees((float)(-60*Math.sin(Math.sqrt(swing)*Math.PI))));}
     private TugarinPairClient(){}
