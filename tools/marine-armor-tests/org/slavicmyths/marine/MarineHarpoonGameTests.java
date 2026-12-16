@@ -1,4 +1,5 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.weapons.marine.MarineHarpoons;
 
 import java.util.UUID;
 import com.mojang.authlib.GameProfile;
