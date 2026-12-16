@@ -15,14 +15,29 @@ public final class AcademyRewardSummons {
  public static final String OWNER="AcademyRewardOwner";
  public static boolean owned(Entity e){return e!=null&&e.getPersistentData().hasUUID(OWNER);}
  public static boolean spawn(ServerPlayer p,AcademyRewardMode mode,int duration){
-  var w=p.serverLevel();int existing=w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(64),e->owned(e)&&e.getPersistentData().getUUID(OWNER).equals(p.getUUID())).size();
+  var w=p.serverLevel();
+  int existing=w.getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(64),e->e.isAlive()&&owned(e)&&e.getPersistentData().getUUID(OWNER).equals(p.getUUID())).size();
   int made=0;for(int i=0;i<Math.min(3,Math.max(0,6-existing));i++){
    Mob m=switch(mode){case DREAM->DreamEaterContent.MIRROR.get().create(w);case ARCHIVE->BookwormContent.BOOK.get().create(w);case CREATOR->(i==2?MorStudentContent.ZOMBIE.get():MorStudentContent.SPIRIT.get()).create(w);default->null;};
-   if(m==null)continue;double a=i*Math.PI*2/3;boolean fly=mode!=AcademyRewardMode.CREATOR||i!=2;Vec3 at=p.position().add(Math.cos(a)*2,fly?2:0,Math.sin(a)*2);m.setPos(at);
-   if(!w.hasChunkAt(BlockPos.containing(at))||!w.getWorldBorder().isWithinBounds(BlockPos.containing(at))||!w.noCollision(m.getBoundingBox())){m.discard();continue;}
+   if(m==null)continue;boolean fly=mode!=AcademyRewardMode.CREATOR||i!=2;
+   Vec3 at=null;double heading=Math.toRadians(p.getYRot());
+   // Search several clear positions for each summon, including above the player when flying.
+   for(int attempt=0;attempt<24;attempt++){
+    double a=heading+i*Math.PI*2/3+(attempt%6)*Math.PI/3;
+    double radius=2.5+(attempt/6)*.65;
+    Vec3 candidate=p.position().add(Math.cos(a)*radius,fly?1.5+(attempt/12)*1.5:0,Math.sin(a)*radius);
+    BlockPos block=BlockPos.containing(candidate);
+    if(!w.hasChunkAt(block)||!w.getWorldBorder().isWithinBounds(block)||!w.isInWorldBounds(block))continue;
+    m.moveTo(candidate.x,candidate.y,candidate.z,(float)Math.toDegrees(a),0);
+    if(!w.noCollision(m,m.getBoundingBox())||!w.getEntitiesOfClass(Mob.class,m.getBoundingBox().inflate(.12),e->e.isAlive()).isEmpty())continue;
+    at=candidate;break;
+   }
+   if(at==null){m.discard();continue;}
    m.setNoAi(true);m.setNoGravity(fly);m.setPersistenceRequired();var d=m.getPersistentData();d.putUUID(OWNER,p.getUUID());d.putString("AcademySummonMode",mode.name());d.putBoolean("AcademySummonFly",fly);d.putBoolean("ClassXpArtificial",true);d.putLong("AcademySummonEnd",w.getGameTime()+duration);
-   if(w.addFreshEntity(m))made++;else m.discard();
-  }return made>0;
+   if(w.addFreshEntity(m)){made++;w.sendParticles(net.minecraft.core.particles.ParticleTypes.PORTAL,at.x,at.y+.7,at.z,18,.35,.55,.35,.07);}else m.discard();
+  }
+  if(made>0&&mode==AcademyRewardMode.DREAM)p.playSound(org.slavicmyths.registry.ModSounds.DREAM_MIRROR.get(),.7F,1F);
+  return made>0;
  }
  public static void clearCreator(ServerPlayer p){for(var m:p.serverLevel().getEntitiesOfClass(Mob.class,p.getBoundingBox().inflate(64),x->owned(x)&&x.getPersistentData().getUUID(OWNER).equals(p.getUUID())&&x.getPersistentData().getString("AcademySummonMode").equals("CREATOR")))m.discard();}
  @SubscribeEvent public static void tick(EntityTickEvent.Post e){

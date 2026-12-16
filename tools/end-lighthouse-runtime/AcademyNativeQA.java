@@ -361,4 +361,34 @@ public final class AcademyNativeQA {
         check(org.slavicmyths.entity.boss.end.academy.PrimordialMorContent.EGG.get() instanceof net.minecraft.world.item.SpawnEggItem,"spawn egg");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void academyMirrorRightClick(GameTestHelper t){
+        var w=t.getLevel();
+        var at=t.absolutePos(new BlockPos(5,4,5));
+        for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)for(int y=0;y<7;y++)w.setBlock(at.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);
+        var p=net.neoforged.neoforge.common.util.FakePlayerFactory.get(w,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"MirrorSkillQA"));
+        p.moveTo(at.getX()+.5,at.getY()+.1,at.getZ()+.5,0,0);
+        p.setShiftKeyDown(false);
+        var stack=new net.minecraft.world.item.ItemStack(org.slavicmyths.content.weapons.academy.AcademyRewards.item(org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.DREAM));
+        p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stack);
+        var action=org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        var handler=(org.slavicmyths.combat.WeaponInputHandler)stack.getItem();
+        check(handler.intercepts(action),"mirror skill must intercept RMB");
+        var mode=org.slavicmyths.content.weapons.academy.AcademyRewardMode.DREAM;
+        var skill=mode.skill(action.ordinal());
+        var ledger=org.slavicmyths.content.weapons.academy.AcademyRewardState.ledger(p);
+        ledger.remove(skill.key());
+        handler.onWeaponAction(p,stack,action);
+        var mirrors=w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.academy.DreamMirror.class,p.getBoundingBox().inflate(12),m->m.getPersistentData().hasUUID("AcademyRewardOwner")&&m.getPersistentData().getUUID("AcademyRewardOwner").equals(p.getUUID()));
+        try{
+            check(mirrors.size()==3,"RMB must spawn three owned mirrors without a target");
+            check(ledger.getLong(skill.key())>org.slavicmyths.content.weapons.academy.AcademyRewardState.now(p),"successful cast must set cooldown");
+            long cd=ledger.getLong(skill.key());
+            handler.onWeaponAction(p,stack,action);
+            check(ledger.getLong(skill.key())==cd,"cooldown must reject repeated activation");
+            check(w.getEntitiesOfClass(org.slavicmyths.entity.boss.end.academy.DreamMirror.class,p.getBoundingBox().inflate(12),m->m.getPersistentData().hasUUID("AcademyRewardOwner")&&m.getPersistentData().getUUID("AcademyRewardOwner").equals(p.getUUID())).size()==3,"cooldown must prevent extra mirrors");
+        }finally{for(var m:mirrors)m.discard();p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,net.minecraft.world.item.ItemStack.EMPTY);}
+        t.succeed();
+    }
 }

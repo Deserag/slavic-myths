@@ -23,6 +23,7 @@ public final class DreamMirror extends PathfinderMob {
     boolean ownedBy(DreamEater b){return b.getUUID().equals(owner);}
     void bind(DreamEater b,Player p,int n,int mode){owner=b.getUUID();target=p.getUUID();slot=n;entityData.set(MODE,mode);}
     @Override public boolean hurt(DamageSource s,float a){if(s.getEntity() instanceof DreamEater||s.getEntity() instanceof DreamMirror)return false;return super.hurt(s,a);}
+    @Override protected boolean shouldDespawnInPeaceful(){return !org.slavicmyths.content.weapons.academy.AcademyRewardSummons.owned(this)&&super.shouldDespawnInPeaceful();}
     @Override public boolean causeFallDamage(float d,float m,DamageSource s){return false;}
     @Override public void aiStep(){super.aiStep();if(!(level() instanceof ServerLevel w)||!isAlive()||org.slavicmyths.content.weapons.academy.AcademyRewardSummons.owned(this))return;setNoGravity(true);setDeltaMovement(Vec3.ZERO);
         if(--life<=0||owner==null||!(w.getEntity(owner) instanceof DreamEater b)||!b.isAlive()||!b.active()||!(w.getEntity(target) instanceof Player p)||!b.eligible(p)){discard();return;}
