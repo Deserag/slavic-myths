@@ -14,10 +14,13 @@ import subprocess
 import sys
 import time
 import uuid
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = [ROOT / "src/main/resources/assets", ROOT / "src/generated/resources/assets"]
 CATALOG = ASSETS[0] / "slavicmyths/creative_catalog.tsv"
+# tools/badlands_assets.gradle generates these recolors at build time.
+GENERATED_VARIANTS = {"badlands_sword":"desert_sword","badlands_axe":"desert_axe","badlands_mace":"desert_mace","badlands_scythe":"desert_scythe","badlands_berdysh":"desert_halberd","badlands_spear":"steppe_spear","badlands_bow":"winter_hunt_bow","badlands_crossbow":"ice_crossbow"}
 OUT = ROOT / "reports/weapon-visual-runs"
 DIRECTIONS = {"west": (0, 0), "east": (0, 1), "down": (1, 0), "up": (1, 1), "north": (2, 0), "south": (2, 1)}
 
@@ -144,6 +147,12 @@ def scan():
         if len(fields)!=3 or fields[1]!="weapons" or line.startswith("#"): continue
         id,_,group=fields
         row=dict(id=id,group=group,metrics=[],warnings=[],scope="excluded_flat")
+        if id in GENERATED_VARIANTS:
+            row.update(scope="excluded_generated_variant",representative=GENERATED_VARIANTS[id])
+            if id in ("badlands_bow","badlands_crossbow"):
+                row["warnings"].append("GENERATED_TRANSFORM_OR_PREDICATE_VARIANT")
+            rows.append(row)
+            continue
         try:
             model=json_model("slavicmyths:item/"+id)
             if model is None: raise ValueError("Missing root item model")
@@ -186,7 +195,7 @@ def scan():
     seen={}
     for row in rows:
         if row["scope"]=="custom":
-            key=(row["group"],row["shape_hash"])
+            key=row["shape_hash"]
             if key in seen:
                 row["scope"]="excluded_shared_geometry";row["representative"]=seen[key]
             else: seen[key]=row["id"]
@@ -214,9 +223,11 @@ def launch(run, ids, mode, batch_size):
         while psutil.virtual_memory().percent>=90 or psutil.virtual_memory().available<2*1024**3:
             print("RAM pressure: waiting before next isolated batch",flush=True);time.sleep(10)
         args=["gradlew.bat" if os.name=="nt" else "./gradlew","--no-daemon","--console=plain","--max-workers=1",
-              "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2","-PwithoutJei","-I","reports/weapon-visual.gradle",
+              "-Dorg.gradle.jvmargs=-Xmx1280m","-PwithoutJei","-I","reports/weapon-visual.gradle",
               "-PweaponVisualDir="+batch.relative_to(ROOT).as_posix(),"runClient"]
-        if os.name=="nt":args=["cmd.exe","/d","/s","/c",subprocess.list2cmdline(args)]
+        if os.name=="nt":
+            # cmd.exe must receive one raw command line; Python argv quoting is not cmd quoting.
+            args="cmd.exe /d /s /c "+subprocess.list2cmdline(args)
         print("START",batch.name,ids[start:start+batch_size],flush=True)
         with (batch/"console.log").open("wb") as stream:
             p=subprocess.Popen(args,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT)
@@ -257,7 +268,7 @@ def main():
     run=OUT/(datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid.uuid4().hex[:8])
     run.mkdir(parents=True)
     (run/"scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
-    ids=[r["id"] for r in rows if r["scope"]=="custom" or args.include_shared and r["scope"]=="excluded_shared_geometry"]
+    ids=[r["id"] for r in rows if r["scope"]=="custom" or args.include_shared and r["scope"] in ("excluded_shared_geometry","excluded_generated_variant")]
     print("SCOPE",dict(collections.Counter(r["scope"] for r in rows)),flush=True)
     try:
         if args.criterion in ("grip","flicker","motion","all"):
@@ -265,7 +276,12 @@ def main():
             launch(run,ids,args.criterion,args.batch_size)
     finally:
         report(run,rows,args.criterion)
-        print("REPORT:",run/"index.html",flush=True)
+        bundle=run.with_suffix(".zip")
+        with zipfile.ZipFile(bundle,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
+            for path in run.rglob("*"):
+                if path.is_file() and (path.parent==run or "weapon-frames" in path.parts or path.name in ("console.log","weapon-ids.txt","weapon-mode.txt","weapon-complete.txt")):
+                    archive.write(path,path.relative_to(run).as_posix())
+        print("REPORT:",run/"index.html", "\\nZIP:",bundle,flush=True)
     if any(r["scope"]=="review_scope" or "INVALID_GEOMETRY" in r["warnings"] for r in rows):
         return 2
     return 0
