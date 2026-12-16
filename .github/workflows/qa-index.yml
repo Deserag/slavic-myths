@@ -10,7 +10,7 @@ on:
   workflow_run:
     workflows:
       - Production Java 21
-      - Gameplay performance QA
+      - Gameplay and world performance QA
       - Marine performance regression
       - Worldgen and accessory performance regression
       - Inventory icon client QA

@@ -55,6 +55,17 @@ def row_job(j):
 
 def ci_index(repo, token, branch):
     workflows=list(pages("actions/workflows","workflows",token,repo))
+    # Bounded global scan gives all workflows a latest observed state without
+    # one API call per historical workflow. Missing evidence is NOT_OBSERVED.
+    recent={}
+    for page in range(1,4):
+        rows=api("actions/runs?branch="+urllib.parse.quote(branch,safe="")+"&per_page=100&page="+str(page),token,repo)["workflow_runs"]
+        for r in rows:
+            recent.setdefault(r["workflow_id"],{"run_id":r["id"],"commit":r["head_sha"],
+                              "status":state(r["status"],r.get("conclusion")),"url":r["html_url"],
+                              "updated_at":r["updated_at"]})
+        if len(rows)<100:
+            break
     history=[]
     for w in workflows:
         if pathlib.PurePosixPath(w["path"]).name not in TRACKED:
@@ -67,7 +78,8 @@ def ci_index(repo, token, branch):
                             "status":state(r["status"],r.get("conclusion")),
                             "url":r["html_url"],"updated_at":r["updated_at"],"jobs":jobs})
     return {"repository":repo,"branch":branch,
-            "workflow_inventory":[{k:w.get(k) for k in ("id","name","path","state","html_url")} for w in workflows],
+            "inventory_scope":"Latest observed run among up to 300 recent branch runs; absence is not evidence of failure or PASS.",
+            "workflow_inventory":[dict({k:w.get(k) for k in ("id","name","path","state","html_url")}, latest_observed=recent.get(w["id"],{"status":"NOT_OBSERVED"})) for w in workflows],
             "tracked_runs":sorted(history,key=lambda r:r["updated_at"],reverse=True)}
 
 def local_index(directory):
@@ -100,7 +112,8 @@ def markdown(d):
             lines.append("| ["+r["workflow"]+"]("+r["url"]+") | "+r["commit"][:12]+" | "+r["status"]+" | "+", ".join(str(v)+" "+k for k,v in sorted(counts.items()))+" |")
         lines += ["","## Registered CI workflows",""]
         for w in d["ci"]["workflow_inventory"]:
-            lines.append("- ["+w["name"]+"]("+w["html_url"]+") — "+w["state"]+" — "+w["path"])
+            latest=w["latest_observed"]
+            lines.append("- ["+w["name"]+"]("+w["html_url"]+") — "+w["state"]+" — "+latest["status"]+" — "+latest.get("commit","")[:12]+" — "+w["path"])
     lines += ["","## Local runs",""]
     for r in d["local_runs"]:
         if "error" in r:
