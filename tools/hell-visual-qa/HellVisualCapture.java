@@ -238,8 +238,12 @@ public final class HellVisualCapture {
             var page=pages.stream().filter(pg->pg.getVisibleTabs().contains(tab)).findFirst().orElseThrow();creative.setCurrentPage(page);
             var select=net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen.class.getDeclaredMethod("selectTab",CreativeModeTab.class);select.setAccessible(true);select.invoke(creative,tab);
             if(category==11&&tab.getDisplayItems().size()!=11)throw new AssertionError("Actual heads tab must contain11 heads: "+tab.getDisplayItems().size());
-            if(category==4)for(String id:List.of("chud_mining_lantern","chud_master_pickaxe","chud_multitool_axe","chud_multitool_pickaxe","chud_multitool_shovel","chud_mining_lift"))
-                if(tab.getDisplayItems().stream().noneMatch(s->s.is(item(id).getItem())))throw new AssertionError("Actual tools tab missing "+id);
+            if(category==4){
+                for(String id:List.of("chud_mining_lantern","chud_master_pickaxe","chud_multitool_axe","chud_mining_lift"))
+                    if(tab.getDisplayItems().stream().noneMatch(s->s.is(item(id).getItem())))throw new AssertionError("Actual tools tab missing "+id);
+                for(String id:List.of("chud_multitool_pickaxe","chud_multitool_shovel"))
+                    if(tab.getDisplayItems().stream().anyMatch(s->s.is(item(id).getItem())))throw new AssertionError("Internal multitool mode visible "+id);
+            }
             System.out.println("HELL_VISUAL_ACTUAL_TAB "+view.mode+" items="+tab.getDisplayItems().size()+" title="+tab.getDisplayName().getString());
         }
         if(age==55||(Set.of("run","jump","charge","mobwalk").contains(view.mode)&&Set.of(15,25,35,45).contains(age))){

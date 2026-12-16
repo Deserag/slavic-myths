@@ -49,7 +49,7 @@ public final class ToolRuneRuntime {
  private static boolean access(ServerPlayer p,BlockPos pos){var w=p.serverLevel();var mode=p.gameMode.getGameModeForPlayer();return p.isAlive()&&!p.isSpectator()&&(mode==GameType.SURVIVAL||mode==GameType.CREATIVE)&&p.mayBuild()&&loaded(w,pos)&&w.getWorldBorder().isWithinBounds(pos)&&w.mayInteract(p,pos)&&!p.blockActionRestricted(w,pos,mode);}
  private static boolean safe(ServerLevel w,BlockPos p,BlockState s){return loaded(w,p)&&!s.isAir()&&!s.hasBlockEntity()&&s.getFluidState().isEmpty()&&s.getDestroySpeed(w,p)>=0;}
  private static boolean treeTool(ServerPlayer p){return org.slavicmyths.industry.ChudTools.treeAxe(p.getMainHandItem());}
- private static int activeTier(ServerPlayer p,String family){int rune=ToolRuneRules.tier(Runes.list(p.getMainHandItem()),family);if(rune==5&&!org.slavicmyths.content.runes.end.EndRunes.supports(p.getMainHandItem(),family+"_v"))rune=0;return rune>0&&p.isShiftKeyDown()?rune:treeTool(p)&&family.equals("lumberjack")?2:0;}
+ private static int activeTier(ServerPlayer p,String family){int rune=ToolRuneRules.tier(Runes.list(p.getMainHandItem()),family);if(rune==5&&!org.slavicmyths.content.runes.end.EndRunes.supports(p.getMainHandItem(),family+"_v"))rune=0;return rune>0&&p.isShiftKeyDown()?rune:treeTool(p)&&family.equals("lumberjack")?2:org.slavicmyths.industry.ChudTools.areaTool(p.getMainHandItem())&&(family.equals("miner")||family.equals("excavator"))?3:0;}
  private static String family(ItemStack s){if(s.getItem() instanceof PickaxeItem)return "miner";if(s.getItem() instanceof ShovelItem)return "excavator";if(s.getItem() instanceof AxeItem)return "lumberjack";if(s.getItem() instanceof HoeItem)return "farmer";return "";}
  private static boolean dig(ServerPlayer p,BlockPos pos,BlockState s,Mode mode){if(!access(p,pos)||!safe(p.serverLevel(),pos,s))return false;var tool=p.getMainHandItem();return switch(mode){
   case MINER->tool.getItem() instanceof PickaxeItem&&s.is(BlockTags.MINEABLE_WITH_PICKAXE)&&tool.isCorrectToolForDrops(s);
@@ -59,7 +59,7 @@ public final class ToolRuneRuntime {
  };}
  private static final String WIDE="EndExcavatorWide";
  @SubscribeEvent public static void mode(PlayerInteractEvent.RightClickItem e){
-  if(!(e.getEntity() instanceof ServerPlayer p)||e.getHand()!=InteractionHand.MAIN_HAND||!p.isShiftKeyDown()||!vTool(p.getMainHandItem(),"excavator_v"))return;
+  if(!(e.getEntity() instanceof ServerPlayer p)||e.getHand()!=InteractionHand.MAIN_HAND||!p.isShiftKeyDown()||org.slavicmyths.industry.ChudTools.multi(p.getMainHandItem())||!vTool(p.getMainHandItem(),"excavator_v"))return;
   var d=p.getPersistentData();boolean wide=!d.getBoolean(WIDE);d.putBoolean(WIDE,wide);p.displayClientMessage(net.minecraft.network.chat.Component.literal(wide?"5×5":"3×3"),true);e.setCanceled(true);e.setCancellationResult(InteractionResult.SUCCESS);
  }
  private static boolean vTool(ItemStack s,String id){return Runes.has(s,id)&&org.slavicmyths.content.runes.end.EndRunes.supports(s,id);}
@@ -76,14 +76,14 @@ public final class ToolRuneRuntime {
   if(!action.equals("START")&&!action.equals("STOP"))return;
   if(e.isCanceled()){clear(p);return;}
   if(action.equals("START")){INTENTS.remove(p.getUUID());JOBS.remove(p.getUUID());}
-  String f=family(p.getMainHandItem());if((!p.isShiftKeyDown()&&!treeTool(p))||f.equals("farmer")||activeTier(p,f)==0||e.getUseItem()==TriState.FALSE||!access(p,e.getPos()))return;
+  String f=family(p.getMainHandItem());if(f.equals("farmer")||activeTier(p,f)==0||e.getUseItem()==TriState.FALSE||!access(p,e.getPos()))return;
   // The face is recovered from the server ray, and must agree with the accepted packet's target/face.
   var hit=p.pick(p.blockInteractionRange(),1,false);
   if(!(hit instanceof BlockHitResult block)||hit.getType()!=HitResult.Type.BLOCK||!block.getBlockPos().equals(e.getPos())||block.getDirection()!=e.getFace())return;
   INTENTS.put(p.getUUID(),new Intent(e.getPos().immutable(),block.getDirection(),p.getMainHandItem(),p.level().dimension(),now(p)));
  }
  public static BreakFrame beginBreak(ServerPlayer p,BlockPos pos){
-  var empty=new BreakFrame(p,pos,null,ItemStack.EMPTY,"",null,0);if(GUARD.contains(p.getUUID())||!p.isShiftKeyDown()&&!treeTool(p))return empty;
+  var empty=new BreakFrame(p,pos,null,ItemStack.EMPTY,"",null,0);if(GUARD.contains(p.getUUID()))return empty;
   var intent=INTENTS.get(p.getUUID());var stack=p.getMainHandItem();String f=family(stack);int tier=activeTier(p,f);
   if(!access(p,pos)||intent==null||!intent.pos.equals(pos)||intent.stack!=stack||!intent.dimension.equals(p.level().dimension())||now(p)-intent.time>1200||tier==0||f.equals("farmer"))return empty;
   var mode=Mode.valueOf(f.toUpperCase(Locale.ROOT));var state=p.serverLevel().getBlockState(pos);if(!dig(p,pos,state,mode))return empty;

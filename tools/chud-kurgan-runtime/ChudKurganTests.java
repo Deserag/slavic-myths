@@ -74,6 +74,37 @@ public final class ChudKurganTests {
   Path out=Path.of("D:/slavic-myths/docs/implementation/kurgan241");Files.createDirectories(out);Files.writeString(out.resolve("native-loot.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(rows));t.succeed();
  }
  static void checkItem(ItemStack stack){if(stack.isEmpty()||BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.withDefaultNamespace("air")))throw new AssertionError("missing loot item");}
+ @GameTest(template="empty",timeoutTicks=100) public static void multitool_pick_wall(GameTestHelper t){area(t,false,Direction.SOUTH);}
+ @GameTest(template="empty",timeoutTicks=100) public static void multitool_pick_floor(GameTestHelper t){area(t,false,Direction.UP);}
+ @GameTest(template="empty",timeoutTicks=100) public static void multitool_shovel_wall(GameTestHelper t){area(t,true,Direction.EAST);}
+ @GameTest(template="empty",timeoutTicks=100) public static void multitool_shovel_floor(GameTestHelper t){area(t,true,Direction.UP);}
+ private static void area(GameTestHelper t,boolean shovel,Direction face){
+  var w=t.getLevel();var p=player(t);var center=t.absolutePos(new BlockPos(4,6,4));
+  var material=shovel?Blocks.DIRT.defaultBlockState():Blocks.STONE.defaultBlockState();
+  for(int x=-3;x<=3;x++)for(int y=-3;y<=3;y++)for(int z=-3;z<=3;z++)w.setBlock(center.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);
+  var layer=new ArrayList<BlockPos>();var behind=new ArrayList<BlockPos>();
+  for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++){
+   var pos=switch(face.getAxis()){case X->center.offset(0,a,b);case Y->center.offset(a,0,b);case Z->center.offset(a,b,0);};
+   layer.add(pos);behind.add(pos.relative(face.getOpposite()));
+   w.setBlock(pos,material,3);w.setBlock(pos.relative(face.getOpposite()),material,3);
+  }
+  var outside=switch(face.getAxis()){case X->center.offset(0,0,2);case Y->center.offset(2,0,0);case Z->center.offset(2,0,0);};
+  w.setBlock(outside,material,3);
+  var tool=new ItemStack(shovel?ChudTools.SHOVEL.get():ChudTools.MULTI_PICK.get());p.setItemInHand(InteractionHand.MAIN_HAND,tool);p.setShiftKeyDown(false);
+  p.moveTo(center.getX()+.5+face.getStepX()*3,center.getY()+.5+face.getStepY()*3-p.getEyeHeight(),center.getZ()+.5+face.getStepZ()*3);
+  var aim=Vec3.atCenterOf(center).subtract(p.getEyePosition());
+  p.setYRot((float)Math.toDegrees(Math.atan2(-aim.x,aim.z)));p.setXRot((float)-Math.toDegrees(Math.atan2(aim.y,Math.hypot(aim.x,aim.z))));p.setYHeadRot(p.getYRot());
+  var hit=(net.minecraft.world.phys.BlockHitResult)p.pick(p.blockInteractionRange(),1,false);
+  check(t,hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK&&hit.getBlockPos().equals(center)&&hit.getDirection()==face,"server ray selects exact requested plane");
+  net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock(p,center,face,net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock.Action.START));
+  check(t,p.gameMode.destroyBlock(center),"native central break");
+  for(int tick=1;tick<=10;tick++)t.runAfterDelay(tick,()->org.slavicmyths.content.runes.tools.ToolRuneRuntime.tick(p));
+  t.runAfterDelay(12,()->{
+   check(t,layer.stream().allMatch(pos->w.getBlockState(pos).isAir()),"all nine blocks removed");
+   check(t,behind.stream().allMatch(pos->w.getBlockState(pos).equals(material))&&w.getBlockState(outside).equals(material),"second layer and outer block untouched");
+   check(t,tool.getDamageValue()==9,"native durability charged once per block");t.succeed();
+  });
+ }
  @GameTest(template="empty",timeoutTicks=160) public static void one_native_tree_queue(GameTestHelper t){
   var w=t.getLevel();var p=player(t);var root=t.absolutePos(new BlockPos(4,6,4));
   for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)for(int y=-1;y<=8;y++)w.setBlock(root.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);

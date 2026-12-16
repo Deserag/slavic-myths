@@ -33,6 +33,7 @@ public final class ChudTools {
  public static void init(){}
  public static boolean multi(ItemStack s){return s.is(AXE.get())||s.is(MULTI_PICK.get())||s.is(SHOVEL.get());}
  public static boolean treeAxe(ItemStack s){return s.is(AXE.get());}
+ public static boolean areaTool(ItemStack s){return s.is(MULTI_PICK.get())||s.is(SHOVEL.get());}
  public static boolean silk(ItemStack s){return s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean("ChudSilk");}
  private static InteractionResultHolder<ItemStack> switchTool(Level w,Player p,InteractionHand hand){
   ItemStack stack=p.getItemInHand(hand);if(!p.isShiftKeyDown())return InteractionResultHolder.pass(stack);
@@ -46,7 +47,7 @@ public final class ChudTools {
   }
   return InteractionResultHolder.sidedSuccess(stack,w.isClientSide);
  }
- private static void hint(ItemStack s,List<Component> lines,String key){lines.add(Component.translatable("chud_tools.hint."+key));if(s.is(PICKAXE.get()))lines.add(Component.translatable("chud_tools.mode."+(silk(s)?"silk":"fortune")));}
+ private static void hint(ItemStack s,List<Component> lines,String key){lines.add(Component.translatable("chud_tools.hint."+key));if(s.is(PICKAXE.get()))lines.add(Component.translatable("chud_tools.mode."+(silk(s)?"silk":"fortune")));else if(multi(s))lines.add(Component.translatable("chud_tools.active_mode",Component.translatable("chud_tools.mode."+(s.is(AXE.get())?"axe":s.is(MULTI_PICK.get())?"pickaxe":"shovel"))));}
  static class Described extends Item {private final String hint;Described(Properties p,String hint){super(p);this.hint=hint;}public void appendHoverText(ItemStack s,TooltipContext c,List<Component> t,TooltipFlag f){hint(s,t,hint);}}
  static final class MasterPickaxe extends PickaxeItem {
   MasterPickaxe(){super(TIER,new Properties().attributes(PickaxeItem.createAttributes(TIER,1,-2.8F)));}

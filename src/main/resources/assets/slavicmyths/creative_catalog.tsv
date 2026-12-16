@@ -861,8 +861,8 @@ infected_prismarine	resources	boss_material
 chud_mining_lantern	tools	chud_tools
 chud_master_pickaxe	tools	chud_tools
 chud_multitool_axe	tools	chud_tools
-chud_multitool_pickaxe	tools	chud_tools
-chud_multitool_shovel	tools	chud_tools
+chud_multitool_pickaxe	hidden	chud_multitool_mode
+chud_multitool_shovel	hidden	chud_multitool_mode
 chud_mining_lift	tools	chud_tools
 navya_soil	decor	navya_grove
 mossy_navya_soil	decor	navya_grove
