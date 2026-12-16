@@ -1,0 +1,22 @@
+gradle.projectsEvaluated {
+    def p = gradle.rootProject
+    p.sourceSets { mergeSafety {
+        java.srcDir 'tools/tests/ships/client-safety/java'
+        java.srcDir 'reports/weapon-visual-client'
+        resources.srcDir 'tools/tests/ships/client-safety/resources'
+    } }
+    p.sourceSets.mergeSafety.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.mergeSafety.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    def safety = p.neoForge.mods.create('ship_client_safety')
+    safety.sourceSet(p.sourceSets.mergeSafety)
+    def client = p.neoForge.runs.client
+    client.loadedMods.set([p.neoForge.mods.slavicmyths, safety])
+    client.gameDirectory = p.file(p.property('weaponVisualDir'))
+    client.systemProperty 'shipqa.isolated', 'true'
+    client.systemProperty 'shipqa.visible', 'true'
+    client.systemProperty 'slavicmyths.weaponVisual', 'true'
+    client.programArguments.addAll '--width', '960', '--height', '540'
+    client.jvmArgument '-Xms256M'
+    client.jvmArgument '-Xmx1800M'
+    client.jvmArgument '-XX:ActiveProcessorCount=2'
+}
