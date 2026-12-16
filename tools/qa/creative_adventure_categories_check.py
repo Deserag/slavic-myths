@@ -6,7 +6,7 @@ a = root / "src/main/resources/assets/slavicmyths"
 rows = [line.split("\t") for line in (a / "creative_catalog.tsv").read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
 assert len(rows) == len({row[0] for row in rows})
 category = {item: tab for item, tab, group in rows}
-adventure = ["lore_book","ancient_depths_map","path_stone","runic_anvil","putevodny_klubok","marine_compass","depths_lantern","buyan_return_stone","lost_halls_tuning_fork","ohotnichiy_rog","meshochek_trofeev","flying_broom","flying_mortar","sivka_whistle","tracker_sense","trial_key","uncommon_trial_key","legendary_trial_key"]
+adventure = ["lore_book","ancient_depths_map","path_stone","runic_anvil","putevodny_klubok","marine_compass","depths_lantern","buyan_return_stone","lost_halls_tuning_fork","ohotnichiy_rog","meshochek_trofeev","flying_broom","flying_mortar","pestle","sivka_whistle","tracker_sense","trial_key","uncommon_trial_key","legendary_trial_key"]
 assert [item for item, tab, group in rows if tab == "slavicmyths"] == adventure
 for item in ("firebird_feather", "bauk_claw", "viy_shard", "mytar_seal", "pharaohka_victory_token"):
     assert category[item] == "trophies", item

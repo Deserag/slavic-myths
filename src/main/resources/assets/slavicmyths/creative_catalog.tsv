@@ -12,6 +12,7 @@ ohotnichiy_rog	slavicmyths	hunting
 meshochek_trofeev	slavicmyths	hunting
 flying_broom	slavicmyths	travel
 flying_mortar	slavicmyths	travel
+pestle	slavicmyths	travel
 sivka_whistle	slavicmyths	travel
 tracker_sense	slavicmyths	hunting
 trial_key	slavicmyths	trials
@@ -487,7 +488,6 @@ sanctuary_ritual_cache	magic	rituals
 thunder_stone	magic	artifacts
 gusli	magic	artifacts
 skatert	magic	artifacts
-pestle	magic	artifacts
 mor_flask	magic	artifacts
 oko_likha	magic	artifacts
 wolf_call	magic	artifacts
