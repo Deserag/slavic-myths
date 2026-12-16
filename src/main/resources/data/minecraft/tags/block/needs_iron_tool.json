@@ -9,6 +9,21 @@
     "slavicmyths:infernal_ore",
     "slavicmyths:malachite_ore",
     "slavicmyths:jasper_ore",
-    "slavicmyths:agate_ore"
+    "slavicmyths:agate_ore",
+    "slavicmyths:purified_iron_block",
+    "slavicmyths:hardened_iron_block",
+    "slavicmyths:purified_copper_block",
+    "slavicmyths:perunite_block",
+    "slavicmyths:alatyr_block",
+    "slavicmyths:winter_steel_block",
+    "slavicmyths:winter_armor_block",
+    "slavicmyths:fiery_iron_block",
+    "slavicmyths:fiery_gold_block",
+    "slavicmyths:steppe_block",
+    "slavicmyths:malachite_bronze_block",
+    "slavicmyths:jasper_steel_block",
+    "slavicmyths:agate_gold_block",
+    "slavicmyths:ancient_serpent_steel_block",
+    "slavicmyths:cursed_steel_block"
   ]
 }

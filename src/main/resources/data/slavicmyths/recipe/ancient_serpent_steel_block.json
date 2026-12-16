@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "item": "slavicmyths:ancient_serpent_steel"
+    }
+  },
+  "result": {
+    "id": "slavicmyths:ancient_serpent_steel_block",
+    "count": 1
+  }
+}

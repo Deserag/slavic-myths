@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slavicmyths:block/steppe_block_top",
+    "side": "slavicmyths:block/steppe_block_side"
+  }
+}

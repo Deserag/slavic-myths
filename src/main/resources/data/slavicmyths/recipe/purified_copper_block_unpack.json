@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:purified_copper_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:purified_copper_ingot",
+    "count": 9
+  }
+}

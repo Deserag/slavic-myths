@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:ancient_serpent_steel_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:ancient_serpent_steel",
+    "count": 9
+  }
+}

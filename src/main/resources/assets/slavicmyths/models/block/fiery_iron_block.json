@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slavicmyths:block/fiery_iron_block_top",
+    "side": "slavicmyths:block/fiery_iron_block_side"
+  }
+}

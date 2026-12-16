@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:winter_armor_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:winter_armor_ingot",
+    "count": 9
+  }
+}

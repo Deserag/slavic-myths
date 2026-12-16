@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:hardened_iron_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:hardened_iron",
+    "count": 9
+  }
+}

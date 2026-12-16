@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slavicmyths:block/ancient_serpent_steel_block_top",
+    "side": "slavicmyths:block/ancient_serpent_steel_block_side"
+  }
+}

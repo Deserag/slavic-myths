@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:cursed_steel_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:cursed_steel",
+    "count": 9
+  }
+}

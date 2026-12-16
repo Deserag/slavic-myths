@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "slavicmyths:perunite"
+            ]
+          }
+        ]
+      }
+    },
+    "has_block": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "slavicmyths:perunite_block"
+            ]
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "slavicmyths:perunite_block"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_material",
+      "has_block",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "slavicmyths:perunite_block",
+      "slavicmyths:perunite_block_unpack"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:alatyr_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:alatyr_ingot",
+    "count": 9
+  }
+}

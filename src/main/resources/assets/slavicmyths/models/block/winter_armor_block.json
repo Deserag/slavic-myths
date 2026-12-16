@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slavicmyths:block/winter_armor_block_top",
+    "side": "slavicmyths:block/winter_armor_block_side"
+  }
+}

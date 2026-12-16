@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:jasper_steel_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:jasper_steel_ingot",
+    "count": 9
+  }
+}

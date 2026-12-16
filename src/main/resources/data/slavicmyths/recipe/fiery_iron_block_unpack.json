@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:fiery_iron_block"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:fiery_iron_ingot",
+    "count": 9
+  }
+}

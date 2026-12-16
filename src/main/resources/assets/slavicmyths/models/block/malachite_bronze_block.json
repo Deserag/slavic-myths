@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "slavicmyths:block/malachite_bronze_block_top",
+    "side": "slavicmyths:block/malachite_bronze_block_side"
+  }
+}
