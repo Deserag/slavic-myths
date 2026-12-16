@@ -312,11 +312,22 @@ public final class Accessories278GameTests {
     }
     @GameTest(template="empty") public static void talentAndEquipmentRegression(GameTestHelper t){
         var p=player(t);
-        equip(p,"charm",0,new ItemStack(ModItems.AMBER_CHARM.get()));legacyTalent(p);near(t,damage(p,p.damageSources().inFire()),8,"legacy talent fire");
-        equip(p,"charm",0,new ItemStack(ModItems.PERUN_CHARM.get()));legacyTalent(p);near(t,damage(p,p.damageSources().lightningBolt()),6.5,"legacy talent lightning");
-        equip(p,"ring",0,new ItemStack(ModItems.PERUN_RING.get()));legacyTalent(p);near(t,damage(p,p.damageSources().lightningBolt()),6.5*.65,"existing ring combines once");
-        equip(p,"ring",1,new ItemStack(ModItems.PERUN_RING.get()));legacyTalent(p);near(t,damage(p,p.damageSources().lightningBolt()),6.5*.65,"two identical rings no doubling");
-        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);legacyTalent(p);near(t,damage(p,p.damageSources().lightningBolt()),6.5,"ring remove");t.succeed();
+        // Model a legacy saved player, then complete the same migration used at login.
+        // Resetting Class2 immediately before hurt() races other incoming-damage
+        // subscribers that lazily initialize it. The resulting order is not a game contract.
+        legacyTalent(p);
+        var paths=org.slavicmyths.rpg.PathData.data(p);paths.putString("Main","vedun");
+        t.assertTrue(org.slavicmyths.rpg.PathData.has(p,"charm_power"),"legacy skill present before migration");
+        var migrated=org.slavicmyths.rpg.classes.ClassState.data(p);
+        t.assertTrue(migrated.getCompound("LegacyPaths").getCompound("Skills").getInt("charm_power")==1
+            &&migrated.getCompound("Ranks").getInt("ward_power")==1,"legacy talent retained and mapped");
+        t.assertTrue(!org.slavicmyths.rpg.PathData.has(p,"charm_power"),"legacy bonuses disabled after Class2 migration");
+        equip(p,"charm",0,new ItemStack(ModItems.AMBER_CHARM.get()));near(t,damage(p,p.damageSources().inFire()),8.5,"migrated player amber protection");
+        equip(p,"charm",0,new ItemStack(ModItems.PERUN_CHARM.get()));near(t,damage(p,p.damageSources().lightningBolt()),7,"migrated player lightning protection");
+        equip(p,"ring",0,new ItemStack(ModItems.PERUN_RING.get()));near(t,damage(p,p.damageSources().lightningBolt()),7*.65,"existing ring combines once");
+        equip(p,"ring",1,new ItemStack(ModItems.PERUN_RING.get()));near(t,damage(p,p.damageSources().lightningBolt()),7*.65,"two identical rings no doubling");
+        equip(p,"ring",0,ItemStack.EMPTY);equip(p,"ring",1,ItemStack.EMPTY);near(t,damage(p,p.damageSources().lightningBolt()),7,"ring remove");
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(p).contains("Class2",10),"migration not reset by equipment changes");t.succeed();
     }
     @GameTest(template="empty") public static void unequipAndDeathDoNotLeaveCharmModifier(GameTestHelper t){
         var p=player(t);equip(p,"charm",0,new ItemStack(ModItems.AMBER_CHARM.get()));p.kill();t.assertTrue(!p.isAlive(),"death");
