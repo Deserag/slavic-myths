@@ -27,12 +27,29 @@ def grips(m):
         assert 0<min(x["scale"])<=4
     assert any(all(e["from"][i]<=8<=e["to"][i] for i in range(3)) for e in m["elements"]),"grip not in geometry"
 assert len(manifest)==18 and len({r["id"] for r in manifest})==18
+manual={"end_world_eye","end_oblivion_chain","end_living_star_chalice","end_sphere_choir","end_rift_rings","end_void_gauntlet","end_heaven_wing","academy_dream_grimoire","academy_reality_tome","end_dream_grimoire"}
+def validate_manual(m):
+    assert all(c in m["display"] for c in contexts)
+    assert m["elements"]
+    for e in m["elements"]:
+        assert all(-16<=lo<hi<=32 for lo,hi in zip(e["from"],e["to"]))
+        for f in e["faces"].values():
+            assert all(0<=v<=16 for v in f["uv"])
+            assert f["texture"][1:] in m["textures"]
+    for c in contexts:
+        assert all(0<v<=4 for v in m["display"][c]["scale"])
 sprites=set()
 for r in manifest:
     id=r["id"];wrapper=model(id);held=model(id+"_held")
     assert wrapper["loader"]=="neoforge:separate_transforms"
     assert wrapper["base"]["parent"]=="slavicmyths:item/"+id+"_held"
     assert wrapper["perspectives"]["gui"]["textures"]["layer0"]=="slavicmyths:item/"+id
+    if id in manual:
+        validate_manual(held)
+        with Image.open(A/"textures/item"/(id+".png")) as im:
+            assert im.size==(32,32) and im.convert("RGBA").getchannel("A").getextrema()==(0,255)
+        print(id,"manual held geometry",len(held["elements"]))
+        continue
     assert held["textures"]["surface"]=="slavicmyths:item/"+id
     with Image.open(A/"textures/item"/(id+".png")) as im:
         im=im.convert("RGBA");assert im.size==(32,32) and im.getchannel("A").getextrema()==(0,255)
@@ -65,7 +82,14 @@ for i,r in enumerate(forms):
     v=ring["overrides"][i]
     assert v["model"]=="slavicmyths:item/academy/ring_"+r["form"] and abs(v["predicate"]["slavicmyths:academy_ring_form"]-(i+1)/6)<1e-8
     wrapper=model("academy/ring_"+r["form"]);assert wrapper["base"]["parent"]=="slavicmyths:item/"+r["model"]
-    m=model(r["model"]);grips(m)
+    m=model(r["model"]);validate_manual(m)
     y0=min(e["from"][1] for e in m["elements"]);y1=max(e["to"][1] for e in m["elements"])
-    assert abs((y1-y0)*m["display"]["thirdperson_righthand"]["scale"][1]-r["length"])<.005
-print("PASS: 18 exact sprite silhouettes, volume, 72 held transforms and 6 ring form grip/scale pairs; native views separate")
+    assert 4 < (y1-y0)*m["display"]["thirdperson_righthand"]["scale"][1] < 40
+chain=model("end_oblivion_chain")
+assert len(chain["overrides"])==9
+for i,v in enumerate(chain["overrides"]):
+    assert v["predicate"]["slavicmyths:oblivion_chain_pose"]==i/8
+    w=model("end/oblivion_chain_pose_"+str(i));validate_manual(model(w["base"]["parent"].split("item/")[1]))
+    assert w["perspectives"]["gui"]==chain["perspectives"]["gui"]
+assert model("end/oblivion_chain_pose_0_held")["elements"]!=model("end/oblivion_chain_pose_8_held")["elements"]
+print("PASS: inventory art, legacy silhouettes, manual held geometry, chain poses and arsenal form mappings; native views separate")

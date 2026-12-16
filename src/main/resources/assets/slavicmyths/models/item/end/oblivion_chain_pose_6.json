@@ -1,0 +1,17 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:item/end/oblivion_chain_pose_6_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/end_oblivion_chain"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/end_oblivion_chain"
+  }
+}

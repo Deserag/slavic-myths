@@ -30,8 +30,9 @@ import org.slavicmyths.content.weapons.academy.AcademyWeaponSpec;
  * The second bracer is a render of the same real stack, not a second inventory item. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class AcademyWornWeapons {
- private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet"};
- public static boolean isWorn(ItemStack stack){var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
+ private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet"};
+ private static boolean voidGauntlet(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","end_void_gauntlet"));}
+ public static boolean isWorn(ItemStack stack){if(voidGauntlet(stack))return true;var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
  private static boolean pair(ItemStack stack){return AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
  private static ModelResourceLocation model(String id,String suffix){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+suffix));}
  public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS)e.register(model(id,"_cuff"));}
@@ -43,7 +44,7 @@ public final class AcademyWornWeapons {
  }
  private static void worn(AbstractClientPlayer player,ItemStack stack,HumanoidArm side,PoseStack pose,MultiBufferSource out,int light){
   boolean mentor=pair(stack),slim=player.getSkin().model()==PlayerSkin.Model.SLIM;
-  String id=IDS[mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
+  String id=IDS[voidGauntlet(stack)?2:mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
    pose.translate(center/16F,6.15F/16F,0);

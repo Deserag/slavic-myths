@@ -21,7 +21,15 @@ public final class AcademyArmorClient {
  public static void properties(){ItemProperties.register(AcademyRewards.item(AcademyWeaponSpec.RING),ResourceLocation.fromNamespaceAndPath("slavicmyths","academy_ring_form"),(stack,world,entity,seed)->{
   if(entity==null||entity.getMainHandItem()!=stack)return 0F;
   return (AcademyRewardMode.RING_MODES.indexOf(AcademyRewards.mode(stack,AcademyRewardMode.DAGGER))+1)/6F;
- });}
+ });
+  var chain=net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("slavicmyths","end_oblivion_chain")).orElseThrow();
+  ItemProperties.register(chain,ResourceLocation.fromNamespaceAndPath("slavicmyths","oblivion_chain_pose"),(stack,world,entity,seed)->{
+   if(entity==null||(entity.getMainHandItem()!=stack&&entity.getOffhandItem()!=stack))return .5F;
+   double swing=entity.getAttackAnim(0F),walk=entity.walkAnimation.speed();
+   double wave=Math.sin(entity.tickCount*.24)*(0.35+0.65*Math.min(1,walk*3))+Math.sin(swing*Math.PI*2)*1.1;
+   return Math.round(4+4*Math.max(-1,Math.min(1,wave)))/8F;
+  });
+ }
  public static void register(RegisterClientExtensionsEvent e){
   e.registerItem(new IClientItemExtensions(){
    @Override public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer,ItemStack stack,EquipmentSlot slot,HumanoidModel<?> original){

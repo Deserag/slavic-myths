@@ -13,5 +13,61 @@
   },
   "textures": {
     "particle": "slavicmyths:item/end_oblivion_chain"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_0"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.125
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_1"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.25
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_2"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.375
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_3"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.5
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_4"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.625
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_5"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.75
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_6"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 0.875
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_7"
+    },
+    {
+      "predicate": {
+        "slavicmyths:oblivion_chain_pose": 1
+      },
+      "model": "slavicmyths:item/end/oblivion_chain_pose_8"
+    }
+  ]
 }
