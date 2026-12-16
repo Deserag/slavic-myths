@@ -89,6 +89,7 @@ def catalog(run):
         ("perf-water-combat", "pharaohkaTests", ["-PpharaohkaCheck"], "profile-native"),
         ("perf-accessories", "accessories278Checks", ["-Paccessories278Check", "-PperfQaAccessorySuite=without-frequency"], "profile-native"),
         ("perf-structure-frequency", "accessories278Checks", ["-Paccessories278Check", "-PperfQaAccessorySuite=frequency-only"], "profile-native"),
+        ("perf-accessory-load", "performanceAccessoryLoad", [], "profile-native"),
     ]
     for name, seed, x, z in (
         ("perf-region-near", 30001, 0, 0),
@@ -112,7 +113,7 @@ GROUPS = {
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
-    "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
+    "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-accessory-load", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -287,7 +288,7 @@ def execute(name, spec, run):
                 shutil.copy2(src, folder / src.name)
         if kind in ("region", "profile-native"):
             diagnostic = source / "diagnostics"
-            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json"):
+            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json"):
                 src = diagnostic / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
@@ -297,6 +298,16 @@ def execute(name, spec, run):
                     if data["ticks"] <= 0 or not (folder / "profile.jfr").is_file() or not (folder / "profile.jfr").stat().st_size:
                         raise ValueError("Missing complete tick/JFR profile")
                     metrics["tick_summary"] = data
+                    if name == "perf-accessory-load":
+                        load = json.loads((folder / "accessory-load.json").read_text(encoding="utf-8"))
+                        expected = ["empty_1", "equipped_1", "empty_4", "equipped_4", "empty_8", "equipped_8", "cleanup_recovery"]
+                        rows = load["results"]
+                        if (not load["complete"] or load.get("error") or
+                                [r["scenario"] for r in rows] != expected or
+                                any(r["samples"] != 600 for r in rows) or
+                                load["samples_per_case"] != 600):
+                            raise ValueError("Incomplete paired accessory load")
+                        metrics["accessory_load"] = rows
                     if kind == "region":
                         region = json.loads((folder / "region.json").read_text(encoding="utf-8"))
                         if (not region["complete"] or region.get("error") or
