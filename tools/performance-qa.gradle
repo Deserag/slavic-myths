@@ -28,7 +28,7 @@ allprojects { p -> afterEvaluate {
                 systemProperty 'slavicmyths.perfqa.side', (p.findProperty('perfQaSide') ?: '8').toString()
             }
         }
-    } else if (!(selected in ['ocean26Checks','marineArmorTests','accessories278Checks'])) {
+    } else if (!(selected in ['ocean26Checks','marineArmorTests','accessories278Checks','pharaohkaTests'])) {
         throw new GradleException('Unknown performance QA run: '+selected)
     }
     def profile = p.neoForge.runs.getByName(selected)
