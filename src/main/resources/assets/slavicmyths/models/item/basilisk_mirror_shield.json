@@ -1,3 +1,38 @@
 {
-  "parent": "minecraft:item/shield"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/basilisk_mirror_shield_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/basilisk_mirror_shield"
+      }
+    },
+    "ground": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/basilisk_mirror_shield"
+      }
+    },
+    "fixed": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/basilisk_mirror_shield"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/basilisk_mirror_shield"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "slavicmyths:item/basilisk_mirror_shield_blocking"
+    }
+  ]
 }
