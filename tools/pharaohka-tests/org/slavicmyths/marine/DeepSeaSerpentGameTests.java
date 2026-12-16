@@ -55,7 +55,7 @@ public final class DeepSeaSerpentGameTests {
     public static void registrationBalanceAndReload(GameTestHelper test){
         tank(test);
         DeepSeaSerpentEntity boss=spawn(test,9,4,9);
-        test.assertTrue(boss.getMaxHealth()==1000,"Tier VI HP incorrect");
+        test.assertTrue(boss.getMaxHealth()==1400,"Approved Deep Sea Serpent maximum HP must be 1400");
         boss.setAirSupply(3);
         boss.aiStep();
         test.assertTrue(boss.getAirSupply()==boss.getMaxAirSupply(),
