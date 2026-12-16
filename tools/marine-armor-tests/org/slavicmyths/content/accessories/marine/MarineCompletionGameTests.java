@@ -1,4 +1,7 @@
 package org.slavicmyths.content.accessories.marine;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.MarineWeaponAbilities;
+import org.slavicmyths.content.weapons.marine.MarineWeaponState;
 import org.slavicmyths.marine.*;
 import org.slavicmyths.content.accessories.marine.MarineAccessories;
 
