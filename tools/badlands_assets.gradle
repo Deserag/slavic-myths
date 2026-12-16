@@ -120,6 +120,66 @@ def generateBadlands = tasks.register('generateBadlandsRewardAssets') {
         a.color=color('b5cf9c');a.fillPolygon([21,23,30,27,24] as int[],[9,3,1,7,11] as int[],5)
         a.color=color('69866a');a.fillPolygon([2,4,10,6] as int[],[23,29,25,22] as int[],4);a.dispose()
         save('textures/item/badlands/basilisk_spear_arrow.png',ammo)
+        // The custom ShieldItem cannot use vanilla's builtin/entity shield renderer.
+        // Generate a dedicated opaque mirror face and a stepped iron/quartz plate.
+        BufferedImage mirror=new BufferedImage(32,32,BufferedImage.TYPE_INT_ARGB)
+        def mg=mirror.createGraphics()
+        mg.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_OFF)
+        def mpoly={List xs,List ys,String hex->mg.color=color(hex);mg.fillPolygon(xs as int[],ys as int[],xs.size())}
+        mpoly([6,26,29,29,26,21,16,11,6,3,3],[2,2,5,16,23,28,31,28,23,16,5],'283741')
+        mpoly([7,25,27,27,24,20,16,12,8,5,5],[3,3,5,16,22,26,29,26,22,16,5],'899ca3')
+        mpoly([7,25,27,27,24,20,16,12,8,5,5],[3,3,5,16,22,26,29,26,22,16,5],'788c95')
+        mpoly([7,25,27,8,5,5],[3,3,5,7,16,5],'d9e8e9')
+        mpoly([25,27,27,24,20,16,16],[3,5,16,22,26,29,26],'455966')
+        mpoly([9,23,25,25,22,18,16,14,10,7,7],[7,7,9,16,21,24,26,24,21,16,9],'416978')
+        mpoly([9,23,25,10,7,7],[7,7,9,23,16,9],'b2d8e1')
+        mpoly([23,25,25,22,18,16,10],[7,9,16,21,24,26,21],'699eaf')
+        mpoly([9,13,22,19,10,7],[7,7,16,19,10,9],'e7fbff')
+        mpoly([13,15,23,22],[22,24,16,14],'9fc8d3')
+        mg.color=color('eaf2eb');mg.fillRect(14,3,4,3);mg.fillRect(15,2,2,5)
+        mg.color=color('4d606c');mg.fillRect(6,5,2,2);mg.fillRect(24,5,2,2)
+        mg.color=color('c3d4d7');mg.fillRect(6,5,1,1);mg.fillRect(24,5,1,1)
+        mg.dispose()
+        save('textures/item/basilisk_mirror_shield.png',mirror)
+        def mirrorTexture='slavicmyths:item/basilisk_mirror_shield'
+        def shieldParts=[]
+        def part={List from,List to,List uv->
+            def faces=[:]
+            ['north','south','east','west','up','down'].each{side->
+                faces[side]=[texture:'#plate',uv:side in ['north','south']?uv:[3.5,2.5,4,3]]
+            }
+            shieldParts.add([from:from,to:to,faces:faces])
+        }
+        // Merge equal silhouette spans into strips; the face UV matches the inventory sprite.
+        for(int y=0;y<32;){
+            int lo=32,hi=-1
+            for(int x=0;x<32;x++)if((mirror.getRGB(x,y)>>>24)!=0){lo=Math.min(lo,x);hi=Math.max(hi,x)}
+            if(hi<lo){y++;continue}
+            int end=y+1
+            while(end<32){
+                int nextLo=32,nextHi=-1
+                for(int x=0;x<32;x++)if((mirror.getRGB(x,end)>>>24)!=0){nextLo=Math.min(nextLo,x);nextHi=Math.max(nextHi,x)}
+                if(nextLo!=lo||nextHi!=hi)break
+                end++
+            }
+            part([lo/2.0,16-end/2.0,7],[ (hi+1)/2.0,16-y/2.0,8.5],[lo/2.0,y/2.0,(hi+1)/2.0,end/2.0])
+            y=end
+        }
+        // Separate back handle, not a feature of the front-facing inventory sprite.
+        part([7,6,8.5],[9,10,10],[3.5,2.5,4,3])
+        def resting=[thirdperson_righthand:[rotation:[0,-90,0],translation:[2,3,2],scale:[1,1,1]],
+            thirdperson_lefthand:[rotation:[0,-90,0],translation:[2,3,2],scale:[1,1,1]],
+            firstperson_righthand:[rotation:[0,0,5],translation:[4,1,-2],scale:[0.9,0.9,0.9]],
+            firstperson_lefthand:[rotation:[0,0,5],translation:[4,1,-2],scale:[0.9,0.9,0.9]]]
+        def raised=[firstperson_righthand:[rotation:[0,0,-5],translation:[0,3,0],scale:[0.9,0.9,0.9]],
+            firstperson_lefthand:[rotation:[0,0,-5],translation:[0,3,0],scale:[0.9,0.9,0.9]],
+            thirdperson_righthand:[rotation:[45,-25,0],translation:[1,4,2],scale:[1,1,1]],
+            thirdperson_lefthand:[rotation:[45,-25,0],translation:[1,4,2],scale:[1,1,1]]]
+        write('models/item/basilisk_mirror_shield_held.json',[gui_light:'front',textures:[plate:mirrorTexture,particle:mirrorTexture],elements:shieldParts,display:resting])
+        write('models/item/basilisk_mirror_shield_blocking_held.json',[parent:'slavicmyths:item/basilisk_mirror_shield_held',display:raised])
+        def iconModel=[parent:'minecraft:item/generated',textures:[layer0:mirrorTexture]]
+        write('models/item/basilisk_mirror_shield_blocking.json',[loader:'neoforge:separate_transforms',base:[parent:'slavicmyths:item/basilisk_mirror_shield_blocking_held'],perspectives:[gui:iconModel,ground:iconModel,fixed:iconModel],textures:[particle:mirrorTexture]])
+
 
         // Each skill has a distinct 32px pixel glyph; no font/generic fallback and no added HUD subsystem.
         def drawIcon={String id,String symbol,String main,String bright->
