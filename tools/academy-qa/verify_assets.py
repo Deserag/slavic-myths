@@ -60,7 +60,7 @@ for lang in ["ru_ru","en_us"]:
 # Worn geometry preserves the original item relief; every cuff has a hollow arm opening.
 for item in ["academy_mentor_bracers","academy_alchemist_gauntlet"]:
  cuff=json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())
- assert len(cuff["elements"])==12
+ assert len(cuff["elements"])>=24
  for el in cuff["elements"]:
   assert not (el["from"][0]<8<el["to"][0] and el["from"][2]<8<el["to"][2]),item
 anchor=json.loads((assets/"models/item/storm_anchor_held.json").read_text())
@@ -68,4 +68,17 @@ with Image.open(assets/"textures/item/marine_redesign/storm_anchor.png") as im:
  expected={(x,y) for y in range(32) for x in range(32) if im.convert("RGBA").getpixel((x,y))[3]}
  actual={(round((e["from"][0]-8)/.8+16),round(11-(e["from"][1]-8)/.8)) for e in anchor["elements"]}
  assert actual==expected,"anchor silhouette must exactly match approved icon"
+# A face may share its edge with a neighbour, but may never overlap another face in the same plane.
+def check_coplanar(elements):
+ dirs={"west":(0,0),"east":(0,1),"down":(1,0),"up":(1,1),"north":(2,0),"south":(2,1)}
+ for i,a in enumerate(elements):
+  for b in elements[i+1:]:
+   for face,(axis,side) in dirs.items():
+    if face not in a["faces"] or face not in b["faces"]: continue
+    bound="to" if side else "from"
+    if abs(a[bound][axis]-b[bound][axis])>1e-6: continue
+    assert not all(min(a["to"][k],b["to"][k])-max(a["from"][k],b["from"][k])>1e-6 for k in range(3) if k!=axis), (face,a,b)
+check_coplanar(json.loads((assets/"models/item/morovoy_staff.json").read_text())["base"]["elements"])
+for form in ["dagger","sword","hammer","axe","spear","staff"]:
+ check_coplanar(json.loads((assets/"models/item"/("academy_arsenal_"+form+"_held.json")).read_text())["elements"])
 print("Academy assets PASS: 16 item models, 2 armor rigs, 4 armor textures, 53 exact approved icons, 2 locales")

@@ -64,7 +64,7 @@ public final class PlayerWeaponPose {
     part.xRot=-.36F-1.0F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=0;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
    }
   }
-  if((org.slavicmyths.content.weapons.academy.AcademyRewards.spec(entity.getMainHandItem())==org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.MENTOR&&entity.getOffhandItem().isEmpty())||entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
+  if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
    float partial=Mth.clamp(age-entity.tickCount,0,1);
    for(HumanoidArm arm:HumanoidArm.values()){
     InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
@@ -73,13 +73,30 @@ public final class PlayerWeaponPose {
     part.xRot=-1.1F-.6F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=arm==HumanoidArm.LEFT?.25F:-.25F;part.zRot=0;
    }
   }
+  var academy=org.slavicmyths.content.weapons.academy.AcademyRewards.spec(entity.getMainHandItem());
+  if(academy==org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.MENTOR||academy==org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.ALCHEMY){
+   float partial=Mth.clamp(age-entity.tickCount,0,1);
+   for(HumanoidArm arm:HumanoidArm.values()){
+    InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
+    if(hand==InteractionHand.OFF_HAND&&(academy!=org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.MENTOR||!entity.getOffhandItem().isEmpty()))continue;
+    ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
+    float t=entity.swingingArm==hand?entity.getAttackAnim(partial):0;
+    float hit=Mth.sin((float)Math.sqrt(t)*Mth.PI),wind=WeaponMotionClient.ease(t/.22F)*(1-WeaponMotionClient.ease((t-.22F)/.22F));
+    int sign=arm==HumanoidArm.LEFT?-1:1;
+    part.xRot=(academy==org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.MENTOR?-.68F:-.38F)-.98F*hit+.42F*wind;
+    part.yRot=sign*(-.12F-.28F*hit+.24F*wind);part.zRot=sign*(.09F+.12F*wind);
+   }
+  }
   model.rightSleeve.copyFrom(model.rightArm);model.leftSleeve.copyFrom(model.leftArm);
  }
  private static void poseHand(PlayerModel<?> model,LivingEntity owner,HumanoidArm arm,float age){
   InteractionHand hand=arm==owner.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
   var stack=owner.getItemInHand(hand);var id=BuiltInRegistries.ITEM.getKey(stack.getItem());
   if(!id.getNamespace().equals("slavicmyths"))return;
-  Shape shape=IDS.get(id.getPath());if(shape==null)return;
+  Shape shape=IDS.get(id.getPath());
+  if(id.getPath().equals("academy_arsenal_ring")){var mode=org.slavicmyths.content.weapons.academy.AcademyRewards.mode(stack,org.slavicmyths.content.weapons.academy.AcademyRewardMode.DAGGER);shape=switch(mode){case DAGGER->Shape.KNIFE;case SWORD->Shape.BLADE;case HAMMER,AXE->Shape.HEAVY;case SPEAR->Shape.SPEAR;default->Shape.STAFF;};}
+  if(id.getPath().equals("morovoy_staff"))shape=Shape.STAFF;
+  if(shape==null)return;
   if(owner.isUsingItem()&&owner.getUsedItemHand()!=hand)return; // Preserve shield/food/two-handed use.
   float partial=Mth.clamp(age-owner.tickCount,0,1);
   float swing=owner.swinging&&owner.swingingArm==hand?owner.getAttackAnim(partial):0;

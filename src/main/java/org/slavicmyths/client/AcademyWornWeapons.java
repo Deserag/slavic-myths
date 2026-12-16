@@ -46,12 +46,12 @@ public final class AcademyWornWeapons {
   String id=IDS[mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.8F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
-   pose.translate(center/16F,6F/16F,0);
-   pose.mulPose(Axis.XP.rotationDegrees(180));pose.scale(width,1,1);
+   pose.translate(center/16F,(mentor?6.0F:6.4F)/16F,0);
+   pose.mulPose(Axis.XP.rotationDegrees(180));pose.scale(width,mentor?1F:.92F,1);
    mesh(stack,id,"_cuff",pose,out,light);
    // Original textured relief on the outside of the forearm, not inside the fist.
-   pose.translate(0,0,2.60F/16F);
-   pose.scale(mentor?1.10F:1.00F,mentor?1.00F:.89F,.18F);
+   pose.translate(0,0,2.46F/16F);
+   pose.scale(mentor?.99F:.93F,mentor?.91F:.76F,.15F);
    pose.translate(-(mentor?.2857F:.6177F)/16F,-(mentor?-.4286F:1.3235F)/16F,0);
    mesh(stack,id,"_held",pose,out,light);
   }finally{pose.popPose();}
@@ -77,14 +77,19 @@ public final class AcademyWornWeapons {
   if(!isWorn(stack))return;
   e.setCanceled(true);if(p.isInvisible())return;
   var side=main?p.getMainArm():p.getMainArm().getOpposite();
-  firstArm(e,p,stack,side,e.getSwingProgress());
-  if(main&&pair(stack)&&p.getOffhandItem().isEmpty())firstArm(e,p,stack,side.getOpposite(),0);
+  float swing=p.getAttackAnim(e.getPartialTick());
+  firstArm(e,p,stack,side,p.swingingArm==e.getHand()?swing:0);
+  if(main&&pair(stack)&&p.getOffhandItem().isEmpty())firstArm(e,p,stack,side.getOpposite(),p.swingingArm==InteractionHand.OFF_HAND?swing:0);
  }
  private static void firstArm(RenderHandEvent e,AbstractClientPlayer p,ItemStack stack,HumanoidArm side,float swing){
   var pose=e.getPoseStack();int sign=side==HumanoidArm.LEFT?-1:1;
   float punch=(float)Math.sin(Math.sqrt(swing)*Math.PI);
   pose.pushPose();try{
-   pose.translate(sign*(.48-.08*punch),-.48+.05*punch-e.getEquipProgress()*.45,-.65-.30*punch);
+   float wind=WeaponMotionClient.ease(swing/.22F)*(1-WeaponMotionClient.ease((swing-.22F)/.22F));
+   pose.translate(sign*(.46-.18*punch+.08*wind),-.48+.11*punch-.08*wind-e.getEquipProgress()*.45,-.70-.44*punch+.14*wind);
+   pose.mulPose(Axis.YP.rotationDegrees(sign*(10+20*punch-16*wind)));
+   pose.mulPose(Axis.XP.rotationDegrees(-18*punch+20*wind));
+   pose.mulPose(Axis.ZP.rotationDegrees(sign*(-8+13*punch)));
    WeaponHands.renderGrip(e,sign);
    var renderer=(PlayerRenderer)Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p);
    var part=arm(renderer.getModel(),side);

@@ -39,7 +39,15 @@ public final class WeaponMotionClient {
                 "netherite_spear","pool_spear","thunder_spear","victor_spear");
         register(event,Shape.POLEAXE,"berdysh");
         register(event,Shape.SICKLE,"noon_sickle");
-        register(event,Shape.STAFF,"carved_staff","veles_staff","storm_staff");
+        register(event,Shape.STAFF,"carved_staff","veles_staff","storm_staff","morovoy_staff");
+        event.registerItem(new IClientItemExtensions() {
+            @Override public boolean applyForgeHandTransform(PoseStack pose,LocalPlayer player,HumanoidArm arm,ItemStack stack,float partial,float equip,float swing){
+                var mode=org.slavicmyths.content.weapons.academy.AcademyRewards.mode(stack,org.slavicmyths.content.weapons.academy.AcademyRewardMode.DAGGER);
+                Shape shape=switch(mode){case DAGGER,SWORD->Shape.BLADE;case HAMMER,AXE->Shape.HEAVY;case SPEAR->Shape.SPEAR;default->Shape.STAFF;};
+                animate(pose,player,arm,stack,partial,equip,swing,shape);
+                return true;
+            }
+        },org.slavicmyths.content.weapons.academy.AcademyRewards.item(org.slavicmyths.content.weapons.academy.AcademyWeaponSpec.RING));
     }
     private static void register(RegisterClientExtensionsEvent event,Shape shape,String... ids) {
         Item[] items=Arrays.stream(ids).map(id->BuiltInRegistries.ITEM.getOptional(
@@ -61,7 +69,7 @@ public final class WeaponMotionClient {
         boolean left=arm==HumanoidArm.LEFT;
         int sign=left?-1:1;
         InteractionHand hand=arm==player.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
-        float time=player.swinging&&player.swingingArm==hand?Mth.clamp(swing,0,1):0;
+        float time=player.swingingArm==hand?Mth.clamp(swing,0,1):0;
         float prep=ease(time/.27F);
         float contact=ease((time-.27F)/.27F);
         float recovery=1-ease((time-.54F)/.46F);

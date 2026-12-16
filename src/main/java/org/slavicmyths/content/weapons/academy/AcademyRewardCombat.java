@@ -85,13 +85,18 @@ public final class AcademyRewardCombat {
  public static void cast(ServerPlayer p,Action action){
   if(!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu||p.isShiftKeyDown()!=action.shifted())return;
   var sleepy=p.getEffect(ModEffects.DROWSINESS);if(sleepy!=null&&sleepy.getAmplifier()>=2||p.hasEffect(org.slavicmyths.entity.boss.end.chernorizets.ChernorizetsContent.SILENCE))return;
-  var mode=AcademyRewardState.active(p);if(mode==null)return;if(AcademyRewardMode.RING_MODES.contains(mode)&&action==Action.RIGHT_CLICK){AcademyRewardState.switchMode(p);return;}if(AcademyRewards.armorMode(mode)&&action==Action.SHIFT_RIGHT_CLICK){AcademyRewardState.switchArmor(p);return;}int slot=action.ordinal();var skill=mode.skill(slot);var ledger=AcademyRewardState.ledger(p);long now=AcademyRewardState.now(p);
+  var mode=AcademyRewardState.active(p);if(mode==null)return;if(AcademyRewardMode.RING_MODES.contains(mode)&&action==Action.RIGHT_CLICK){AcademyRewardState.switchMode(p);p.swing(InteractionHand.MAIN_HAND,true);return;}if(AcademyRewards.armorMode(mode)&&action==Action.SHIFT_RIGHT_CLICK){AcademyRewardState.switchArmor(p);return;}int slot=action.ordinal();var skill=mode.skill(slot);var ledger=AcademyRewardState.ledger(p);long now=AcademyRewardState.now(p);
   if(ledger.getLong(skill.key())>now)return;
   ItemStack held=p.getMainHandItem();if(!held.isEmpty()&&held.isDamageableItem()&&!p.hasInfiniteMaterials()&&held.getDamageValue()>=held.getMaxDamage()-1)return;
-  if(!execute(p,mode,slot))return;org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);int cd=skill.cooldownTicks();if(mode==AcademyRewardMode.MENTOR&&slot==0&&ledger.getLong(RAGE)>now)cd=(int)Math.ceil(cd/1.2);
+  // A valid basic attack also animates when it misses; the damage/cooldown rules remain unchanged.
+  InteractionHand animation=InteractionHand.MAIN_HAND;
+  if(mode==AcademyRewardMode.MENTOR&&p.getOffhandItem().isEmpty()&&slot==0){boolean off=ledger.getBoolean("NextOffPunch");ledger.putBoolean("NextOffPunch",!off);if(off)animation=InteractionHand.OFF_HAND;}
+  if(slot==0)p.swing(animation,true);
+  if(!execute(p,mode,slot))return;
+  if(slot!=0)p.swing(InteractionHand.MAIN_HAND,true);org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);int cd=skill.cooldownTicks();if(mode==AcademyRewardMode.MENTOR&&slot==0&&ledger.getLong(RAGE)>now)cd=(int)Math.ceil(cd/1.2);
   ledger.putLong(skill.key(),now+(!held.isEmpty()?org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,cd):cd));
   if(!held.isEmpty()){if(held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);if(!held.isEmpty())AcademyRewardState.sync(p,held,mode);}
-  else AcademyRewardState.sync(p,p.getItemBySlot(EquipmentSlot.CHEST),mode);p.swing(InteractionHand.MAIN_HAND,true);
+  else AcademyRewardState.sync(p,p.getItemBySlot(EquipmentSlot.CHEST),mode);
  }
  @SubscribeEvent public static void tick(PlayerTickEvent.Post e){
   if(!(e.getEntity() instanceof ServerPlayer p))return;var list=PULSES.get(p);if(list==null)return;

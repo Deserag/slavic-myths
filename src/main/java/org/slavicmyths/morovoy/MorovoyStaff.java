@@ -125,6 +125,7 @@ public final class MorovoyStaff {
 
         private void bolt(ServerPlayer player,ItemStack held) {
             if(!cooldown(player,"bolt",12))return;
+            player.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
             ServerLevel world=player.serverLevel();
             int element=mode(held);
             Vec3 eye=player.getEyePosition(),end=eye.add(player.getLookAngle().scale(25));
@@ -159,6 +160,7 @@ public final class MorovoyStaff {
             int amount=Math.min(3,3-existing);
             if(amount<=0){player.displayClientMessage(Component.literal("Моровая стая уже призвана"),true);return;}
             if(!cooldown(player,"flock",700))return;
+            player.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
             for(int i=0;i<amount;i++){
                 MorovoyRaven bird=MorovoyRavenContent.MINION.get().create(world);
                 if(bird==null)continue;
@@ -173,6 +175,7 @@ public final class MorovoyStaff {
         private void area(ServerPlayer player,Vec3 center,ItemStack held){
             if(center.distanceToSqr(player.position())>20*20){player.displayClientMessage(Component.literal("Слишком далеко для удара"),true);return;}
             if(!cooldown(player,"area",400))return;
+            player.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
             ServerLevel world=player.serverLevel();
             var targets=world.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(5),
                 target->legal(player,target)&&target.distanceToSqr(center)<=25);
