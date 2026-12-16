@@ -21,7 +21,7 @@ import org.slavicmyths.registry.ModEffects;
 @GameTestHolder("slavicmyths_marine_armor") @PrefixGameTestTemplate(false)
 public final class MarineNewWeaponGameTests {
  static net.minecraft.server.level.ServerPlayer player(GameTestHelper t){var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"MarineSkillQA"));p.moveTo(t.absoluteVec(new Vec3(3,3,3)));return p;}
- static net.minecraft.world.entity.animal.Cow target(GameTestHelper t){var cow=EntityType.COW.create(t.getLevel());cow.setNoAi(true);cow.setNoGravity(true);cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);cow.setHealth(100);cow.moveTo(t.absoluteVec(new Vec3(3,3,8)));t.getLevel().addFreshEntity(cow);return cow;}
+ public static net.minecraft.world.entity.animal.Cow target(GameTestHelper t){var cow=EntityType.COW.create(t.getLevel());cow.setNoAi(true);cow.setNoGravity(true);cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);cow.setHealth(100);cow.moveTo(t.absoluteVec(new Vec3(3,3,8)));t.getLevel().addFreshEntity(cow);return cow;}
  @GameTest(template="empty",timeoutTicks=40) public static void oneHarpoonImpactCountsOnlyOnce(GameTestHelper t){
   var p=player(t);var cow=target(t);var shot=new ThrownTrident(t.getLevel(),p,new ItemStack(MarineWeapons.HARPOON.get()));
   MarineHarpoons.impact(new ProjectileImpactEvent(shot,new EntityHitResult(cow)));cow.invulnerableTime=0;
@@ -263,7 +263,7 @@ public final class MarineNewWeaponGameTests {
   var box=turtle.getBoundingBox();var branch=new BlockPos((int)Math.floor(box.maxX)-1,(int)Math.floor(turtle.getY()+1),(int)Math.ceil(box.maxZ));
   t.getLevel().setBlock(branch,Blocks.OAK_LOG.defaultBlockState(),3);
   t.assertTrue(t.getLevel().noCollision(turtle,box),"Fixture begins inside the tree");
-  turtle.setDeltaMovement(0,0,.8);turtle.swimToward(turtle.position().add(0,0,20),.31);
+  turtle.setDeltaMovement(0,0,.8);try { var method=turtle.getClass().getDeclaredMethod("swimToward",Vec3.class,double.class); method.setAccessible(true); method.invoke(turtle,turtle.position().add(0,0,20),.31); } catch(ReflectiveOperationException ex){throw new IllegalStateException("Cannot exercise native turtle steering",ex);}
   var movement=turtle.getDeltaMovement();
   t.assertTrue(t.getLevel().noCollision(turtle,box.expandTowards(movement.scale(4))),"Turtle steered its shell into a branch while its center was clear");
   t.assertTrue(t.getLevel().getBlockState(branch).is(Blocks.OAK_LOG),"Obstacle was destroyed");turtle.discard();t.succeed();
