@@ -24,6 +24,7 @@ allprojects { p -> afterEvaluate {
                 type = 'server'
                 programArgument '--nogui'
                 systemProperty 'slavicmyths.perfqa.region', 'true'
+                systemProperty 'slavicmyths.perfqa.dimension', (p.findProperty('perfQaDimension') ?: 'minecraft:overworld').toString()
                 systemProperty 'slavicmyths.perfqa.x', (p.findProperty('perfQaX') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.z', (p.findProperty('perfQaZ') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.side', (p.findProperty('perfQaSide') ?: '8').toString()

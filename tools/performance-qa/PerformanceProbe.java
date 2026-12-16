@@ -43,7 +43,11 @@ public final class PerformanceProbe {
         output=Path.of(dir);Files.createDirectories(output);began=System.nanoTime();
         ticks=Files.newBufferedWriter(output.resolve("ticks.jsonl"));
         if(Boolean.getBoolean("slavicmyths.perfqa.region")){
-            region=new Region(e.getServer().overworld());
+            String dimension=System.getProperty("slavicmyths.perfqa.dimension","minecraft:overworld");
+            var key=switch(dimension){case "minecraft:overworld"->Level.OVERWORLD;case "minecraft:the_nether"->Level.NETHER;case "minecraft:the_end"->Level.END;default->throw new IllegalArgumentException("Invalid QA dimension "+dimension);};
+            var level=e.getServer().getLevel(key);
+            if(level==null)throw new IllegalStateException("QA dimension not loaded "+dimension);
+            region=new Region(level);
             region.write(false,null);
         }
     }
@@ -57,7 +61,7 @@ public final class PerformanceProbe {
         double cpu=cpuStart<0?-1:(CPU.getCurrentThreadCpuTime()-cpuStart)/1e6;
         times.add(ms);sequence++;heapPeak=Math.max(heapPeak,heap());
         try{
-            ticks.write(LINE.toJson(Map.of("tick",sequence,"elapsed_ms",(System.nanoTime()-began)/1e6,"mspt",ms,"cpu_ms",cpu,"heap_bytes",heap(),"gc_ms_total",gc(),"loaded_overworld_chunks",e.getServer().overworld().getChunkSource().getLoadedChunksCount())));ticks.newLine();
+            ticks.write(LINE.toJson(Map.of("tick",sequence,"elapsed_ms",(System.nanoTime()-began)/1e6,"mspt",ms,"cpu_ms",cpu,"heap_bytes",heap(),"gc_ms_total",gc(),"loaded_overworld_chunks",e.getServer().overworld().getChunkSource().getLoadedChunksCount(),"loaded_target_chunks",(region==null?e.getServer().overworld():region.world).getChunkSource().getLoadedChunksCount())));ticks.newLine();
             if(sequence%20==0||ms>50)ticks.flush();
             if(region!=null)region.step();
         }catch(Exception ex){

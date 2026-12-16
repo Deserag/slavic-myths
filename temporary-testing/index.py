@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRACKED = (
     "production-java21.yml", "gameplay-performance-qa.yml",
     "performance-marine-regression.yml", "performance-world-regression.yml",
-    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml",
+    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml", "qa-dimensions.yml", "qa-recover-census.yml",
 )
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()

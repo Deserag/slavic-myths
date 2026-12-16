@@ -16,6 +16,8 @@ on:
       - Inventory icon client QA
       - QA scale census 4096
       - QA real client journey and reopen
+      - QA cross-dimension census
+      - QA recover historical census
     types: [completed]
     branches: [main]
 permissions:

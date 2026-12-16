@@ -1,0 +1,55 @@
+name: QA recover historical census
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-recover-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 9b025fb32f6b0e7fc82dd06e8f605fd6f1cea042
+          path: qa-reports/historical-checkout
+      - name: Reproduce historical executable permission change
+        run: |
+          cd qa-reports/historical-checkout
+          test -z "$(git status --porcelain)"
+          chmod +x gradlew
+          git diff --summary
+          git diff --numstat
+          test "$(git diff --summary | xargs)" = "mode change 100644 => 100755 gradlew"
+          test "$(git diff --numstat | xargs)" = "0 0 gradlew"
+          test "$(git status --porcelain | xargs)" = "M gradlew"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49779469465
+          pattern: scale-row-*
+          path: downloaded
+      - run: python temporary-testing/aggregate_census.py --self-test
+      - name: Recover historical exact coverage with explicitly scoped mode exception
+        run: python temporary-testing/aggregate_census.py --input downloaded --commit 9b025fb32f6b0e7fc82dd06e8f605fd6f1cea042 --legacy-gradlew-mode
+      - name: Publish report
+        if: always()
+        run: |
+          if [ -f qa-reports/scale-summary/census.md ]; then
+            cat qa-reports/scale-summary/census.md
+            cat qa-reports/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-scale-census
+          path: qa-reports/scale-summary/
+          retention-days: 30

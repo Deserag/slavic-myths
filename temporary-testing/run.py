@@ -57,6 +57,19 @@ def offline(*args):
 def script(path, *args):
     return (py(path, *args), "exit", None, 900)
 
+DIMENSION_CASES = [
+    ("overworld-alt-a", "overworld", 5821555, 0, 0),
+    ("overworld-alt-b", "overworld", 20261205, 0, 0),
+    ("overworld-far-a", "overworld", 5821555, 128, -128),
+    ("overworld-far-b", "overworld", 20261205, -128, 128),
+    ("nether-center", "the_nether", 30001, 0, 0),
+    ("nether-east", "the_nether", 5821555, 64, 0),
+    ("nether-west", "the_nether", 20261205, -64, 0),
+    ("end-center", "the_end", 30001, 0, 0),
+    ("end-outer-a", "the_end", 5821555, 128, 128),
+    ("end-outer-b", "the_end", 20261205, -128, 128),
+]
+
 def catalog(run):
     result = {
         "inventory-tools": script("tools/audit/repository_tool_inventory.py"),
@@ -117,6 +130,10 @@ def catalog(run):
             profiles.append(("perf-scale-%d-%d" % (x,z), "performanceRegion", [
                 "-PperfQaSeed=30001", "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
                 "-PperfQaSide=16"], "region"))
+    for label, dimension, seed, x, z in DIMENSION_CASES:
+        profiles.append(("perf-dimension-" + label, "performanceRegion", [
+            "-PperfQaDimension=minecraft:" + dimension, "-PperfQaSeed=" + str(seed),
+            "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z), "-PperfQaSide=16"], "region"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
         result[name] = (gradle("-I", "tools/performance-qa.gradle",
@@ -136,6 +153,7 @@ GROUPS = {
 }
 GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
 GROUPS["performance-scale"] = ["perf-scale-%d-%d" % (x,z) for z in range(0,64,16) for x in range(0,64,16)]
+GROUPS["performance-dimensions"] = ["perf-dimension-" + c[0] for c in DIMENSION_CASES]
 GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -342,6 +360,15 @@ def execute(name, spec, run):
                                 len({(c["x"],c["z"]) for c in region["chunks"]}) != metrics["checked"] or
                                 len(region["native_starts"]) != metrics["starts"]):
                             raise ValueError("Incomplete or inconsistent region JSON")
+                        params = dict(arg[2:].split("=", 1) for arg in cmd if arg.startswith("-P") and "=" in arg)
+                        x,z,side = (int(params.get("perfQaX",0)),int(params.get("perfQaZ",0)),int(params.get("perfQaSide",8)))
+                        expected_points = {(i,j) for i in range(x,x+side) for j in range(z,z+side)}
+                        if (region["dimension"] != params.get("perfQaDimension","minecraft:overworld")
+                                or region["seed"] != int(params.get("perfQaSeed",30001))
+                                or region["chunk_bounds"] != [x,z,x+side-1,z+side-1]
+                                or {(c["x"],c["z"]) for c in region["chunks"]} != expected_points):
+                            raise ValueError("Wrong dimension, seed or target coordinates")
+                        metrics["dimension"] = region["dimension"]
                         metrics["region_bounds"] = region["block_bounds"]
                         metrics["seed"] = region["seed"]
                         metrics["pressure_wait_ticks"] = region["pressure_wait_ticks"]
@@ -427,6 +454,8 @@ def self_test():
     assert classify("journey", 0, "")[0] == "ERROR"
     assert classify("journey", 0, "JOURNEY_QA_COMPLETE stages=4 reopened=1")[0] == "PASS"
     assert len(expand(["performance-scale"],catalog(OUT/"dummy")))==16
+    assert len(expand(["performance-dimensions"],catalog(OUT/"dummy")))==10
+    assert len({tuple(c[1:]) for c in DIMENSION_CASES})==10
     icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
     assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd
     assert any(arg.startswith("-Dorg.gradle.jvmargs=-Xmx1280m ") for arg in icon_cmd)
