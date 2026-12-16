@@ -54,7 +54,7 @@ function Invoke-QaNative {
   Get-Content -LiteralPath $log -Tail 60 | Out-Host
   throw "$Stage failed (exit $code); see $log"
  }
- Write-Host "PASS $Stage"
+ if($Stage -eq 'runtime'){Write-Host "Runtime process exited 0; checking scenario receipt"}else{Write-Host "PASS $Stage"}
 }
 Push-Location $qaRoot
 try{
@@ -69,7 +69,19 @@ try{
  if(-not (Test-Path -LiteralPath $qaResult)){throw 'Server produced no receipt'}
  $qaReceipt=Get-Content -LiteralPath $qaResult -Raw | ConvertFrom-Json
  if($qaReceipt.error){throw ('Native scenario failed: '+$qaReceipt.error)}
- if($Mode -eq 'census' -and @($qaReceipt.samples | Where-Object {$_.status -notlike 'PASS*'}).Count -gt 0){throw 'Census has FAIL/UNKNOWN samples'}
+ if($Mode -eq 'census'){
+  $samples=@($qaReceipt.samples)
+  if($samples.Count -ne 4){throw "Incomplete census: $($samples.Count)/4 regions; see $qaResult"}
+  $regions=@($samples | ForEach-Object {$_.region -join ','} | Sort-Object -Unique)
+  if(($regions -join ';') -ne '0,0;0,1;1,0;1,1'){throw "Unexpected census regions: $($regions -join ';')"}
+  if([long]$qaReceipt.seed -ne $Seed){throw "Census seed mismatch: expected $Seed, got $($qaReceipt.seed)"}
+  $failed=@($samples | Where-Object {$_.status -notlike 'PASS*'})
+  if($failed.Count -gt 0){
+   $failed | ConvertTo-Json -Depth 12 | Out-Host
+   throw "Census failed in $($failed.Count)/4 regions; see $qaResult"
+  }
+  Write-Host 'PASS census: all four regions verified'
+ }
  if($Mode -eq 'story' -and $qaReceipt.status -ne 'PASS_STORY_SERVICE_ONLY'){throw 'Story placement service failed'}
  if($Mode.StartsWith('yaga') -and $qaReceipt.status -ne 'PASS_SCOPED_FIXTURE'){throw 'Yaga scenario has failed checks'}
  Write-Output $qaResult
