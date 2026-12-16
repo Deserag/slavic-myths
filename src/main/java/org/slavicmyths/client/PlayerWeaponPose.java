@@ -57,11 +57,14 @@ public final class PlayerWeaponPose {
    player.xRot=-1.05F+.18F*strum;player.yRot=sign*(.62F+.22F*strum);player.zRot=0;
   }
   if(org.slavicmyths.content.weapons.steppe.SteppeWeapons.visualPair(entity.getMainHandItem())&&entity.getOffhandItem().isEmpty()&&!entity.isUsingItem()){
+   boolean claws=org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.steppe.SteppeWeapons.Kind.DIV_CLAWS;
    float partial=Mth.clamp(age-entity.tickCount,0,1);for(HumanoidArm arm:HumanoidArm.values()){
     InteractionHand hand=arm==entity.getMainArm()?InteractionHand.MAIN_HAND:InteractionHand.OFF_HAND;
     ModelPart part=arm==HumanoidArm.LEFT?model.leftArm:model.rightArm;
     float swing=entity.swinging&&entity.swingingArm==hand?entity.getAttackAnim(partial):0;
-    part.xRot=-.36F-1.0F*Mth.sin((float)Math.sqrt(swing)*Mth.PI);part.yRot=0;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;
+    float hit=Mth.sin((float)Math.sqrt(swing)*Mth.PI);
+    if(claws){part.xRot=-.88F-.63F*hit;part.yRot=0;part.zRot=(arm==HumanoidArm.LEFT?-1:1)*(.18F-.06F*hit);}
+    else{part.xRot=-.36F-1.0F*hit;part.yRot=0;part.zRot=arm==HumanoidArm.LEFT?-.10F:.10F;}
    }
   }
   if(entity.getMainHandItem().is(org.slavicmyths.registry.ModItems.FOUR_WINDS.get())||org.slavicmyths.content.weapons.badlands.BadlandsWeapons.kind(entity.getMainHandItem())==org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GAUNTLETS){
