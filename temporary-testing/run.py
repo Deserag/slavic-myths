@@ -80,7 +80,8 @@ def catalog(run):
         directory = run / ("world-" + name)
         result[name] = (gradle("-I", "tools/end-gallery/gallery.init.gradle", "-PbossVisuals", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), *extra, "runClient"), "client", str(directory), 3600)
     directory = run / "world-inventory-icons"
-    result["inventory-icons"] = (gradle("-I", "tools/end-gallery/gallery.init.gradle", "-PinventoryIcons", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "icons", str(directory), 1800)
+    # Keep Gradle and the isolated client within a modest combined memory budget.
+    result["inventory-icons"] = (gradle("--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8", "-PwithoutJei", "-I", "tools/end-gallery/gallery.init.gradle", "-PinventoryIcons", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "icons", str(directory), 1800)
     return result
 
 GROUPS = {
@@ -293,6 +294,11 @@ def self_test():
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=1 suspicious=1")[0] == "FAIL"
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=0 suspicious=1")[0] == "PASS"
     assert classify("icons", 0, "")[0] == "ERROR"
+    icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
+    assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd
+    assert any(arg.startswith("-Dorg.gradle.jvmargs=-Xmx1280m ") for arg in icon_cmd)
+    assert "-PinventoryIcons" in icon_cmd and icon_cmd[-1] == "runClient"
+    assert "-PwithoutJei" not in catalog(OUT / "dummy")["end-fps"][0]
     print("Runner self-test PASS")
 
 def main():

@@ -26,6 +26,12 @@ gradle.projectsEvaluated {
     client.systemProperty 'shipqa.visible', 'true'
     if (!bossVisuals && !inventoryIcons) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
     client.programArguments.addAll '--width', '960', '--height', '540'
-    client.jvmArgument((bossVisuals || inventoryIcons) ? '-Xmx2200M' : '-Xmx2400M')
-    client.jvmArgument '-XX:ActiveProcessorCount=4'
+    if (inventoryIcons) {
+        client.jvmArgument '-Xms256M'
+        client.jvmArgument '-Xmx1800M'
+        client.jvmArgument '-XX:ActiveProcessorCount=2'
+    } else {
+        client.jvmArgument(bossVisuals ? '-Xmx2200M' : '-Xmx2400M')
+        client.jvmArgument '-XX:ActiveProcessorCount=4'
+    }
 }

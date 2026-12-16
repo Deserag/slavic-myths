@@ -37,6 +37,7 @@ public final class InventoryIconAudit {
     private static final int CELL=42, LEFT=12, TOP=24, BG=0xff1d2835;
     private static final Path REPORT=Path.of("inventory-icons.json");
     private static final Path PAGES=Path.of("inventory-icon-pages");
+    private static final com.google.gson.Gson REPORT_JSON=new com.google.gson.GsonBuilder().setPrettyPrinting().create();
     private static final List<Map<String,Object>> rows=new ArrayList<>();
     private static final Map<Integer,String> renderErrors=new HashMap<>();
     private static boolean requested,finished;
@@ -63,10 +64,10 @@ public final class InventoryIconAudit {
                 requested=true;lastProgress=System.nanoTime();
                 mc.options.pauseOnLostFocus=false;
                 mc.options.hideGui=false;
-                mc.options.renderDistance().set(5);
+                mc.options.renderDistance().set(2);
                 mc.options.simulationDistance().set(5);
                 mc.options.enableVsync().set(false);
-                mc.options.framerateLimit().set(120);
+                mc.options.framerateLimit().set(30);
                 mc.options.tutorialStep=net.minecraft.client.tutorial.TutorialSteps.NONE;
                 mc.createWorldOpenFlows().createFreshLevel("InventoryIcons-"+System.currentTimeMillis(),
                     new net.minecraft.world.level.LevelSettings("Isolated inventory icon QA",GameType.SPECTATOR,false,
@@ -185,6 +186,7 @@ public final class InventoryIconAudit {
             Path page=PAGES.resolve(String.format(Locale.ROOT,"page-%03d.png",audit.page));
             try(var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(page);}
             BufferedImage im=ImageIO.read(page.toFile());
+            try {
             int bg=pixel(im,3,3,audit.renderWidth,audit.renderHeight);
             var empty=pixels(im,audit,0,bg);var apple=pixels(im,audit,1,bg);
             if(empty.changed()!=0||apple.area()<12)
@@ -200,7 +202,10 @@ public final class InventoryIconAudit {
                 row.put("cell",i+2);row.put("gui_x",audit.cellX(i+2));row.put("gui_y",audit.cellY(i+2));
                 if(error!=null)row.put("error",error);
                 rows.add(row);
+                audit.missingModels.remove(index);
+                renderErrors.remove(index);
             }
+            } finally { im.flush(); }
             audit.cursor+=audit.count;audit.page++;lastProgress=System.nanoTime();
             write(audit.cursor==audit.entries.size(),null);
             System.out.println("INVENTORY_ICON_AUDIT_PROGRESS checked="+audit.cursor+" total="+audit.entries.size());
@@ -225,7 +230,9 @@ public final class InventoryIconAudit {
         report.put("error",error);
         report.put("scope","Default ItemStack of every registered slavicmyths item, actual GUI pixels; variants, held appearance and artistic acceptance not asserted. Hidden/dedicated items included and catalog tab recorded.");
         report.put("items",rows);
-        Files.writeString(REPORT,new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
+        Path temp=REPORT.resolveSibling(REPORT.getFileName()+".tmp");
+        try(var writer=Files.newBufferedWriter(temp)){REPORT_JSON.toJson(report,writer);}
+        Files.move(temp,REPORT,java.nio.file.StandardCopyOption.REPLACE_EXISTING);
     }
     private static void fail(Minecraft mc,Exception ex){
         finished=true;ex.printStackTrace();
