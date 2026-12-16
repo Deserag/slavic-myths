@@ -1,4 +1,5 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.content.weapons.marine;
+import org.slavicmyths.marine.*;
 import java.util.*;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.core.*;
