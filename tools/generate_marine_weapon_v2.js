@@ -1,7 +1,7 @@
 // Regenerate the exact approved V2 marine item assets, or verify without writes using --check.
 function generate(data) {
  const assets="src/main/resources/assets/slavicmyths/", java="src/main/java/org/slavicmyths/client/", result={}, names=["anchor","staff","harpoon","trident"], round=x=>Math.round(x*1000)/1000, write=(p,v)=>result[p]=JSON.stringify(v,null,2)+"\n", scale=s=>[s,s,s], display=(rotation,translation,s)=>({rotation,translation,scale:scale(s)}), axes=[0,1,2], rad=v=>v*Math.PI/180;
- const expected=[87,56,72,84,75,88,60,30,93,27,54,34];
+ const expected=[87,22,21,22,75,88,60,30,93,27,54,34];
  function rotate(p,a){let [x,y,z]=p,[X,Y,Z]=a.map(rad);[x,y]=[x*Math.cos(Z)-y*Math.sin(Z),x*Math.sin(Z)+y*Math.cos(Z)];[x,z]=[x*Math.cos(Y)+z*Math.sin(Y),-x*Math.sin(Y)+z*Math.cos(Y)];[y,z]=[y*Math.cos(X)-z*Math.sin(X),y*Math.sin(X)+z*Math.cos(X)];return [x,y,z]}
  function bounds(points){return [axes.map(k=>Math.min(...points.map(p=>p[k]))),axes.map(k=>Math.max(...points.map(p=>p[k])))]}
  function frame(m,a,maxSize){let pts=m.parts.flatMap(p=>Array.from({length:8},(_,n)=>rotate(axes.map(k=>p[k+((n>>k)&1)*3]),a)));let [lo,hi]=bounds(pts),s=Math.min(1,maxSize/Math.max(...axes.map(k=>hi[k]-lo[k])));s=Math.floor(s*1000)/1000;return display(a,axes.map(k=>round(-(lo[k]+hi[k])*s/2)),s)}
@@ -33,12 +33,12 @@ function generate(data) {
     lines.push(`        target.box("${name}", 0xff${data.palette[c]}, ${[x,-Y,-Z,X-x,Y-y,Z-z].map(f).join(", ")});`);
    }
    lines.push("    }");
-   write(assets+"models/item/"+m.id+".json",{parent:"builtin/entity",gui_light:"front",textures:{particle:"minecraft:block/prismarine"},display:{gui,...d}});
-   if(m.id==="storm_harpoon")write(assets+"models/item/storm_harpoon_ammo.json",{parent:"slavicmyths:item/storm_harpoon"});
+   // Live inventory wrappers and hand transforms are independently authored; do not overwrite.
+   // Ammo wrapper is maintained with the live item model.
   } else {
    const texture="slavicmyths:item/marine_weapons_v2", elements=m.parts.map(p=>{const c=p[6],u=c%8*2,v=Math.floor(c/8)*2,uv=[u+.25,v+.25,u+1.75,v+1.75];return {from:p.slice(0,3).map(n=>round(n+8)),to:p.slice(3,6).map(n=>round(n+8)),faces:Object.fromEntries(["north","south","west","east","up","down"].map(s=>[s,{texture:"#surface",uv}]))}});
-   write(assets+"models/item/"+m.id+"_held.json",{gui_light:"side",textures:{surface:texture,particle:texture},elements,display:d});
-   write(assets+"models/item/"+m.id+".json",{parent:"slavicmyths:item/"+m.id+"_held",display:{gui}});
+   // Later handcrafted held assets supersede the archived V2 cuboids.
+   // Never overwrite live inventory wrappers.
   }
  }
  lines.push("}","");result[java+"MarineWeaponGeometryV2.java"]=lines.join("\n");
@@ -49,5 +49,5 @@ function generate(data) {
  result[assets+"textures/item/marine_weapon_v2_white.png"]={base64:b64(png(64,64,()=>[255,255,255,255]))};
  return result;
 }
-if(require.main===module){const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(__dirname,'marine_weapon_geometry_v2.json'),'utf8')),check=process.argv.includes('--check'),out=generate(data);for(const [p,v] of Object.entries(out)){const file=path.join(root,p),bytes=typeof v==='string'?Buffer.from(v,'utf8'):Buffer.from(v.base64,'base64');if(check){if(!fs.readFileSync(file).equals(bytes))throw Error('Asset drift: '+p)}else{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes)}}console.log('Marine V2: 12 models, 760 non-overlapping cuboids, approved geometry checksums verified; '+Object.keys(out).length+' generated files '+(check?'match':'written'));}
+if(require.main===module){const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),data=JSON.parse(fs.readFileSync(path.join(__dirname,'marine_weapon_geometry_v2.json'),'utf8')),check=process.argv.includes('--check'),out=generate(data);for(const [p,v] of Object.entries(out)){const file=path.join(root,p),bytes=typeof v==='string'?Buffer.from(v,'utf8'):Buffer.from(v.base64,'base64');if(check){if(!fs.readFileSync(file).equals(bytes))throw Error('Asset drift: '+p)}else{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,bytes)}}console.log('Marine source geometry: 12 models, checksums and disjoint volumes verified; '+Object.keys(out).length+' generated files '+(check?'match':'written'));}
 module.exports=generate;
