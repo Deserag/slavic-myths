@@ -92,6 +92,19 @@ public final class StructureCoverageService {
   }
   int result=generator.getBaseHeight(x,z,type,height,random);if(active.columns.size()<8192)active.columns.put(key,result);return result;
  }
+ /** For dense single-heightmap scans: stop at the vanilla height predicate rather
+  * than construct a full noise column just to discard the second heightmap.
+  * Reuse exact heights already sampled in the same generation invocation.
+  */
+ public static int singleBaseHeight(net.minecraft.world.level.chunk.ChunkGenerator generator,int x,int z,net.minecraft.world.level.levelgen.Heightmap.Types type,net.minecraft.world.level.LevelHeightAccessor height,net.minecraft.world.level.levelgen.RandomState random){
+  org.slavicmyths.chud.ChudSearchBudget.check();
+  var active=ACTIVE_SAMPLES.get();
+  if(active==null||active.context.chunkGenerator()!=generator||active.context.randomState()!=random||active.context.heightAccessor().getMinBuildHeight()!=height.getMinBuildHeight()||active.context.heightAccessor().getMaxBuildHeight()!=height.getMaxBuildHeight())return generator.getBaseHeight(x,z,type,height,random);
+  var key=new Column(x,z,type);var saved=active.columns.get(key);if(saved!=null)return saved;
+  int result=generator.getBaseHeight(x,z,type,height,random);
+  if(active.columns.size()<8192)active.columns.put(key,result);
+  return result;
+ }
  /** Neighbor plans are cached only during this invocation; no loaded-world lookup or recursive kurgan call. */
  public static net.minecraft.world.level.levelgen.structure.StructureStart neighborPlan(net.minecraft.world.level.levelgen.structure.Structure.GenerationContext c,net.minecraft.world.level.levelgen.structure.Structure other,ChunkPos chunk){
   var id=NativeStructureCatalog.structures(c.registryAccess()).getKey(other);var key=new Neighbor(id.toString(),chunk.toLong());var active=ACTIVE_SAMPLES.get();
