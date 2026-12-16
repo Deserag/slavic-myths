@@ -73,8 +73,8 @@ public final class WeaponHudCatalogOffline {
             return skills;
         }
         int endSlots=switch(id){
-            case "end_kladenets","end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"->3;
-            case "end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"->4;
+            case "end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"->3;
+            case "end_kladenets","end_watcher_lantern","end_dream_grimoire","end_whale_resonator","end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"->4;
             default->0;
         };
         if(endSlots>0){

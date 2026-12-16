@@ -9823,6 +9823,7 @@
   "storage.slavicmyths.filter.tip": "Предмет на курсоре: добавить/удалить образец фильтра (до 9). Пустой курсор: очистить.",
   "storage.slavicmyths.blacklist.tip": "Переключить белый/чёрный список фильтра",
   "item.slavicmyths.end_kladenets": "Меч-кладенец",
+  "item.slavicmyths.end_kladenets.skill.0": "Удар кладенца",
   "item.slavicmyths.end_kladenets.skill.1": "Царский разрез",
   "item.slavicmyths.end_kladenets.skill.2": "Кровавая жатва",
   "item.slavicmyths.end_kladenets.skill.3": "Последний приговор",

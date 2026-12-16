@@ -58,7 +58,7 @@ for lang in ["ru_ru","en_us"]:
   assert data.get(key) and data.get(key+".desc"),(lang,key)
  for item in ids: assert data.get("item.slavicmyths."+item),(lang,item)
 # Worn geometry is a single fitted mesh with a hollow arm opening, not an icon laid over a cuff.
-for item in ["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet"]:
+for item in ["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand"]:
  cuff=json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())
  assert 24<=len(cuff["elements"])<=650
  assert set(cuff["textures"].values()) in ({"slavicmyths:item/academy_materials"},{"slavicmyths:item/academy/forged_materials"}),item
@@ -85,7 +85,7 @@ def check_coplanar(elements):
     bound="to" if side else "from"
     if abs(a[bound][axis]-b[bound][axis])>1e-6: continue
     assert not all(min(a["to"][k],b["to"][k])-max(a["from"][k],b["from"][k])>1e-6 for k in range(3) if k!=axis), (face,a,b)
-for item in ["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet"]:
+for item in ["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand"]:
  check_coplanar(json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())["elements"])
 check_coplanar(anchor["elements"])
 check_coplanar(json.loads((assets/"models/item/morovoy_staff.json").read_text())["base"]["elements"])

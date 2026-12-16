@@ -7,7 +7,7 @@ import org.slavicmyths.combat.WeaponInputHandler.Action;
 import org.slavicmyths.content.weapons.WeaponHudSlot;
 
 public enum EndWeaponSpec implements WeaponDefinition {
-    KLADENETS("end_kladenets",62F,1.35F,3000,false,new int[]{160,300,600}),
+    KLADENETS("end_kladenets",62F,1.35F,3000,false,new int[]{15,160,300,600}),
     LANTERN("end_watcher_lantern",30F,1F,2200,true,new int[]{16,160,320,500}),
     GRIMOIRE("end_dream_grimoire",26F,1F,2200,true,new int[]{18,140,300,480}),
     BONE("end_primordial_bone",49F,0.95F,2600,false,new int[]{140,320,540}),
@@ -31,9 +31,9 @@ public enum EndWeaponSpec implements WeaponDefinition {
     public Family family(){return Family.END;}
     public Rarity rarity(){return Rarity.EPIC;}
     public boolean support(){return this==CHALICE||this==CHOIR;}
-    public boolean intercepts(Action action){return magic||action!=Action.LEFT_CLICK;}
+    public boolean intercepts(Action action){return this==KLADENETS||magic||action!=Action.LEFT_CLICK;}
     public int slot(Action action){return switch(action){case LEFT_CLICK->0;case RIGHT_CLICK->1;case SHIFT_LEFT_CLICK->2;case SHIFT_RIGHT_CLICK->3;};}
-    public int cooldown(Action action){return cooldown[slot(action)-(magic?0:1)];}
+    public int cooldown(Action action){return cooldown[slot(action)-(magic||this==KLADENETS?0:1)];}
     public String key(Action action){return "EndWeapon_"+id+"_"+slot(action);}
     public String icon(Action action){return id+"_skill_"+slot(action);}
     public String translation(Action action){return "item.slavicmyths."+id+".skill."+slot(action);}

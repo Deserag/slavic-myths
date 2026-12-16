@@ -27,7 +27,7 @@ def grips(m):
         assert 0<min(x["scale"])<=4
     assert any(all(e["from"][i]<=8<=e["to"][i] for i in range(3)) for e in m["elements"]),"grip not in geometry"
 assert len(manifest)==18 and len({r["id"] for r in manifest})==18
-manual={"end_world_eye","end_oblivion_chain","end_living_star_chalice","end_sphere_choir","end_rift_rings","end_void_gauntlet","end_heaven_wing","academy_dream_grimoire","academy_reality_tome","end_dream_grimoire"}
+manual={"end_kladenets","end_watcher_lantern","end_primordial_bone","end_whale_resonator","academy_archive_quill","end_world_eye","end_oblivion_chain","end_living_star_chalice","end_sphere_choir","end_rift_rings","end_void_gauntlet","end_heaven_wing","academy_dream_grimoire","academy_reality_tome","end_dream_grimoire"}
 def validate_manual(m):
     assert all(c in m["display"] for c in contexts)
     assert m["elements"]

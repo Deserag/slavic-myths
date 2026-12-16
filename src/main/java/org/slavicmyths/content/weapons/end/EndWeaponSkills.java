@@ -114,6 +114,7 @@ public final class EndWeaponSkills {
         Vec3 at=p.position().add(0,1,0);int slot=s.slot(a);
         return switch(s){
             case KLADENETS->switch(slot){
+                case 0->cleave(p,4.5F,s.damage,ParticleTypes.SWEEP_ATTACK,false);
                 case 1->cleave(p,7,82,ParticleTypes.SWEEP_ATTACK,false);
                 case 2->{var t=aim(p,8);if(t==null)yield false;boolean hit=hurt(p,t,72);if(hit)p.heal(12);beam(p,t,ParticleTypes.SOUL);yield hit;}
                 case 3->{var t=aim(p,12);if(t==null)yield false;float dmg=t.getHealth()<=t.getMaxHealth()*.25F?150:92;beam(p,t,ParticleTypes.SOUL_FIRE_FLAME);yield hurt(p,t,dmg);}
@@ -196,7 +197,7 @@ public final class EndWeaponSkills {
     }
     public static void cast(ServerPlayer p,ItemStack held,EndWeaponSpec spec,Action action){
         if(held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu||p.isShiftKeyDown()!=action.shifted()||!spec.intercepts(action)||ledger(p).getLong(spec.key(action))>now(p))return;
-        if(!castSkill(p,spec,action))return;org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec.cooldown(action)));
+        if(!castSkill(p,spec,action)){if(spec==EndWeaponSpec.KLADENETS&&action==Action.LEFT_CLICK)p.swing(InteractionHand.MAIN_HAND,true);return;}org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec.cooldown(action)));
         if(held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         if(!held.isEmpty())sync(p,held,spec);p.swing(InteractionHand.MAIN_HAND,true);
     }

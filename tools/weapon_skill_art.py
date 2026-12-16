@@ -93,6 +93,7 @@ NAMES += (
 
 # Owner-approved End skill sprites, batch 1.
 NAMES += (
+    "end_kladenets_skill_0",
     "end_kladenets_skill_1",
     "end_kladenets_skill_2",
     "end_kladenets_skill_3",

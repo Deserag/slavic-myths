@@ -9807,6 +9807,7 @@
   "storage.slavicmyths.filter.tip": "Cursor item: add/remove a filter sample (up to 9). Empty cursor: clear filters.",
   "storage.slavicmyths.blacklist.tip": "Toggle filter whitelist/blacklist",
   "item.slavicmyths.end_kladenets": "Sword of Kladenets",
+  "item.slavicmyths.end_kladenets.skill.0": "Sovereign Strike",
   "item.slavicmyths.end_kladenets.skill.1": "Royal cleave",
   "item.slavicmyths.end_kladenets.skill.2": "Blood harvest",
   "item.slavicmyths.end_kladenets.skill.3": "Final sentence",
