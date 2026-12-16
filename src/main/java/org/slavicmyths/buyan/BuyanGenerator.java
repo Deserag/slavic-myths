@@ -409,6 +409,23 @@ public final class BuyanGenerator {
         return true;
     }
 
+    /**
+     * Flag 2 still runs vanilla neighbour-shape updates. At a chunk edge those
+     * updates can synchronously demand another FULL chunk. Prepare and retain
+     * the complete one-chunk halo through the non-blocking ticket owner before
+     * any column is written; release it together with the centre chunk.
+     */
+    static boolean readyTerrainChunk(SiteChunks tickets, ChunkPos centre) {
+        if (!tickets.ready(centre)) return false;
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                if (dx == 0 && dz == 0) continue;
+                if (!tickets.ready(new ChunkPos(centre.x + dx, centre.z + dz))) return false;
+            }
+        }
+        return true;
+    }
+
     private static final class Work implements AutoCloseable {
         private int announcedDecile = -1;
         private final ServerLevel level;
@@ -490,7 +507,7 @@ public final class BuyanGenerator {
                     announceProgress(state);
                     continue;
                 }
-                if (!ticket.ready(pos)) return;
+                if (!readyTerrainChunk(ticket, pos)) return;
                 // A resumed job can start midway through a protected chunk, so
                 // inspect each chunk once per Work, not only at local column zero.
                 if (!pos.equals(inspectedChunk)) {
