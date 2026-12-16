@@ -43,7 +43,7 @@ public final class AcademyWornWeapons {
  }
  private static void worn(AbstractClientPlayer player,ItemStack stack,HumanoidArm side,PoseStack pose,MultiBufferSource out,int light){
   boolean mentor=pair(stack),slim=player.getSkin().model()==PlayerSkin.Model.SLIM;
-  String id=IDS[mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.8F:1F;
+  String id=IDS[mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
    pose.translate(center/16F,6.15F/16F,0);
@@ -81,9 +81,9 @@ public final class AcademyWornWeapons {
   float punch=(float)Math.sin(Math.sqrt(swing)*Math.PI);
   pose.pushPose();try{
    float wind=WeaponMotionClient.ease(swing/.22F)*(1-WeaponMotionClient.ease((swing-.22F)/.22F));
-   pose.translate(sign*(.46-.18*punch+.08*wind),-.48+.11*punch-.08*wind-e.getEquipProgress()*.45,-.70-.44*punch+.14*wind);
-   pose.mulPose(Axis.YP.rotationDegrees(sign*(10+20*punch-16*wind)));
-   pose.mulPose(Axis.XP.rotationDegrees(-18*punch+20*wind));
+   pose.translate(sign*(.43-.13*punch+.06*wind),-.36+.11*punch-.08*wind-e.getEquipProgress()*.45,-1.04-.30*punch+.12*wind);
+   pose.mulPose(Axis.YP.rotationDegrees(sign*(8+20*punch-16*wind)));
+   pose.mulPose(Axis.XP.rotationDegrees(7-18*punch+20*wind));
    pose.mulPose(Axis.ZP.rotationDegrees(sign*(-8+13*punch)));
    WeaponHands.renderGrip(e,sign);
    var renderer=(PlayerRenderer)Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(p);
