@@ -36,16 +36,19 @@ public final class DungeonStructure extends Structure {
     @Override public StructureType<?> type(){return switch(region){case "badlands"->BADLANDS_TYPE.get();case "winter"->WINTER_TYPE.get();case "savanna"->SAVANNA_TYPE.get();default->TYPE.get();};}
     private int height(GenerationContext c,int x,int z,Heightmap.Types type){
         if(badlands)return StructureTerrain.cachedHeight(c,x,z,type);
-        return StructureTerrain.rawHeight(c,x,z,type);
+        return singleHeight(c,x,z,type);
+    }
+    private int singleHeight(GenerationContext c,int x,int z,Heightmap.Types type){
+        return StructureCoverageService.singleBaseHeight(c.chunkGenerator(),x,z,type,c.heightAccessor(),c.randomState());
     }
     private int height(GenerationContext c,int x,int z){return height(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);}
     @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         long seed=c.random().nextLong();
-        if(!badlands)return candidate(c,x,z,seed);
         // Keep the native owning chunk and placement salt. Try only a bounded set
         // of nearby sites on the rough Badlands terrain, with the same seeded plan.
         try(var samples=StructureCoverageService.sampleTerrain(c)){
+            if(!badlands)return candidate(c,x,z,seed);
             for(var offset:DungeonTerrainPolicy.BADLANDS_OFFSETS){
                 var result=candidate(c,x+offset.x(),z+offset.z(),seed);
                 if(result.isPresent())return result;
@@ -67,7 +70,7 @@ public final class DungeonStructure extends Structure {
             if(!biomes().contains(biome))return Optional.empty();
             int water=height(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG);
             if(water!=surface||badlands&&!dryWell(c,wx,wz,surface))return Optional.empty();
-            int low=DungeonTerrainPolicy.lowestRoof(p,x,z,surface,badlands,(px,pz)->height(c,px,pz));
+            int low=DungeonTerrainPolicy.lowestRoof(p,x,z,surface,badlands,(px,pz)->singleHeight(c,px,pz,Heightmap.Types.OCEAN_FLOOR_WG));
             int y;try{y=p.anchorY(low,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());}catch(IllegalArgumentException invalid){continue;}
             if(y>=low||surface+4>=c.heightAccessor().getMaxBuildHeight())continue;
             BlockPos origin=new BlockPos(x,y,z),well=new BlockPos(wx,surface,wz);
