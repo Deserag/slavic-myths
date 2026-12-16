@@ -79,13 +79,15 @@ def catalog(run):
     for name, extra in (("end-fps", []), ("academy-fps", ["-PacademyStageTwo"])):
         directory = run / ("world-" + name)
         result[name] = (gradle("-I", "tools/end-gallery/gallery.init.gradle", "-PbossVisuals", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), *extra, "runClient"), "client", str(directory), 3600)
+    directory = run / "world-inventory-icons"
+    result["inventory-icons"] = (gradle("-I", "tools/end-gallery/gallery.init.gradle", "-PinventoryIcons", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "icons", str(directory), 1800)
     return result
 
 GROUPS = {
     "quick": ["inventory-tools", "inventory-data", "build", "resources", "book", "weapon-catalog", "weapon-assets"],
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
-    "visual": ["end-fps", "academy-fps"],
+    "visual": ["end-fps", "academy-fps", "inventory-icons"],
 }
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -148,6 +150,15 @@ def classify(kind, code, log):
         if sorted(r["count"] for r in rows) != [0, 16, 64, 128] or any(r["samples"] != 40 for r in rows):
             return "ERROR", metrics, "Incomplete load measurements"
         metrics["over_50ms_smoothed_sample"] = any(r["max_sample_mspt"] > 50 for r in rows)
+    if kind == "icons":
+        matches = re.findall(r"INVENTORY_ICON_AUDIT_COMPLETE checked=(\d+) total=(\d+) defects=(\d+) suspicious=(\d+)", log)
+        if len(matches) != 1:
+            return "ERROR", metrics, "No unique complete inventory icon receipt"
+        checked, total, defects, suspicious = map(int, matches[0])
+        if checked != total or total <= 0 or defects + suspicious > total:
+            return "ERROR", metrics, "Incomplete or inconsistent icon audit"
+        metrics.update(checked=checked, total=total, defects=defects, suspicious=suspicious)
+        return ("FAIL" if defects else "PASS"), metrics, "GUI audit: %d definite defects, %d visual candidates" % (defects, suspicious)
     if kind == "client":
         rows = [dict(entity=e, trial=int(t), fps=float(f), mean_ms=float(m), p99_ms=float(p), scenario=s,
                      mspt=None if z == "NaN" else float(z)) for e,t,f,m,p,s,z in FRAME.findall(log)]
@@ -225,6 +236,28 @@ def execute(name, spec, run):
             src = source / rel
             if src.is_file() and src.stat().st_mtime >= epoch - 1:
                 shutil.copy2(src, folder / src.name)
+        if kind == "icons":
+            receipt = source / "inventory-icons.json"
+            if receipt.is_file() and receipt.stat().st_mtime >= epoch - 1:
+                shutil.copy2(receipt, folder / receipt.name)
+                try:
+                    data = json.loads(receipt.read_text(encoding="utf-8"))
+                    if status in ("PASS", "FAIL") and "checked" in metrics:
+                        ids = [row["id"] for row in data["items"]]
+                        actual_defects = sum(row["status"] in ("RENDER_EXCEPTION", "MISSING_BAKED_MODEL", "NO_VISIBLE_PIXELS") for row in data["items"])
+                        actual_suspicious = sum(row["status"].startswith("SUSPECT_") for row in data["items"])
+                        if (not data["complete"] or data.get("error") or
+                                len(ids) != len(set(ids)) or len(ids) != metrics["total"] or
+                                actual_defects != metrics["defects"] or actual_suspicious != metrics["suspicious"] or
+                                any(data[k] != metrics[k] for k in ("checked", "total", "defects", "suspicious"))):
+                            raise ValueError("Inconsistent inventory icon JSON receipt")
+                except (KeyError, TypeError, ValueError) as exc:
+                    status, reason = "ERROR", str(exc)
+            elif "checked" in metrics:
+                status, reason = "ERROR", "Missing inventory-icons.json"
+            pages = source / "inventory-icon-pages"
+            if pages.is_dir():
+                shutil.copytree(pages, folder / pages.name, dirs_exist_ok=True)
         crashes = source / "crash-reports"
         if crashes.is_dir():
             for src in crashes.glob("*.txt"):
@@ -256,6 +289,10 @@ def self_test():
     assert classify("load", 0, logs)[0] == "PASS"
     assert classify("load", 0, logs.rsplit("\n", 1)[0])[0] == "ERROR"
     assert classify("client", 0, "END_BOSS_VISUAL_COMPLETE")[0] == "ERROR"
+    assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=3 total=4 defects=0 suspicious=0")[0] == "ERROR"
+    assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=1 suspicious=1")[0] == "FAIL"
+    assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=0 suspicious=1")[0] == "PASS"
+    assert classify("icons", 0, "")[0] == "ERROR"
     print("Runner self-test PASS")
 
 def main():
