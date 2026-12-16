@@ -82,6 +82,27 @@ def catalog(run):
     directory = run / "world-inventory-icons"
     # Keep Gradle and the isolated client within a modest combined memory budget.
     result["inventory-icons"] = (gradle("--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8", "-PwithoutJei", "-I", "tools/end-gallery/gallery.init.gradle", "-PinventoryIcons", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "icons", str(directory), 1800)
+    # Each performance shard is an independent JVM and disposable world.
+    profiles = [
+        ("perf-ships", "ocean26Checks", ["-Pocean26Check"], "profile-native"),
+        ("perf-swim", "marineArmorTests", ["-PmarineArmorCheck"], "profile-native"),
+        ("perf-accessories", "accessories278Checks", ["-Paccessories278Check"], "profile-native"),
+    ]
+    for name, seed, x, z in (
+        ("perf-region-near", 30001, 0, 0),
+        ("perf-region-east", 30001, 64, 0),
+        ("perf-region-west", 30001, -64, 0),
+        ("perf-region-distant", 5821555, 128, -128),
+    ):
+        profiles.append((name, "performanceRegion", [
+            "-PperfQaSeed=" + str(seed), "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
+            "-PperfQaSide=8"], "region"))
+    for name, profile, extra, kind in profiles:
+        directory = str((run / ("world-" + name)).relative_to(ROOT))
+        result[name] = (gradle("-I", "tools/performance-qa.gradle",
+                               "-PperfQaDirectory=" + directory, "-PperfQaRun=" + profile,
+                               *extra, "--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2",
+                               "run" + profile[0].upper() + profile[1:]), kind, directory, 3600)
     return result
 
 GROUPS = {
@@ -89,6 +110,7 @@ GROUPS = {
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
+    "performance": ["perf-ships", "perf-swim", "perf-accessories", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -142,8 +164,16 @@ def classify(kind, code, log):
     metrics = {}
     if code != 0:
         return "FAIL", metrics, "Nonzero exit code; see log"
-    if kind in ("native", "load") and not NATIVE_OK.search(log):
+    if kind in ("native", "load", "profile-native") and not NATIVE_OK.search(log):
         return "ERROR", metrics, "No positive GameTest completion marker"
+    if kind == "region":
+        matches = re.findall(r"PERF_REGION_COMPLETE checked=(\d+) total=(\d+) starts=(\d+)", log)
+        if len(matches) != 1:
+            return "ERROR", metrics, "No complete natural region receipt"
+        checked, total, starts = map(int, matches[0])
+        if checked != total or total <= 0:
+            return "ERROR", metrics, "Incomplete region"
+        metrics.update(checked=checked, total=total, starts=starts)
     if kind == "load":
         rows = [dict(count=int(n), samples=int(s), mean_mspt=float(m), max_sample_mspt=float(x), elapsed_ms=float(t))
                 for n, s, m, x, t in METRIC.findall(log)]
@@ -180,6 +210,7 @@ def execute(name, spec, run):
     samples = []
     p = None
     critical = 0
+    pressure = False
     last_progress = -10
     try:
         with log.open("wb") as stream, (folder / "system-samples.jsonl").open("a", encoding="utf-8", buffering=1) as journal:
@@ -191,6 +222,21 @@ def execute(name, spec, run):
             while p.poll() is None:
                 elapsed = time.monotonic() - start
                 percent, available = memory_state()
+                if kind == "region":
+                    # Never suspend a JVM mid-tick. Tell the region scheduler not
+                    # to issue another ticket, let the current chunk finish/release.
+                    flag = ROOT / game_dir / "diagnostics/pressure.flag"
+                    high = percent >= 90 or available < 1024**3
+                    recovered = percent < 85 and available >= 2 * 1024**3
+                    if high and not pressure:
+                        flag.parent.mkdir(parents=True, exist_ok=True)
+                        flag.touch()
+                        pressure = True
+                        print("  REGION_PRESSURE pause new chunks (RAM %.1f%%)" % percent, flush=True)
+                    elif recovered and pressure:
+                        flag.unlink(missing_ok=True)
+                        pressure = False
+                        print("  REGION_PRESSURE resume (RAM %.1f%%)" % percent, flush=True)
                 critical = critical + 1 if memory_blocked(percent, available, running=True) else 0
                 if critical >= 2:
                     terminate(p)
@@ -237,6 +283,32 @@ def execute(name, spec, run):
             src = source / rel
             if src.is_file() and src.stat().st_mtime >= epoch - 1:
                 shutil.copy2(src, folder / src.name)
+        if kind in ("region", "profile-native"):
+            diagnostic = source / "diagnostics"
+            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json"):
+                src = diagnostic / filename
+                if src.is_file():
+                    shutil.copy2(src, folder / filename)
+            if status == "PASS":
+                try:
+                    data = json.loads((folder / "tick-summary.json").read_text(encoding="utf-8"))
+                    if data["ticks"] <= 0 or not (folder / "profile.jfr").is_file() or not (folder / "profile.jfr").stat().st_size:
+                        raise ValueError("Missing complete tick/JFR profile")
+                    metrics["tick_summary"] = data
+                    if kind == "region":
+                        region = json.loads((folder / "region.json").read_text(encoding="utf-8"))
+                        if (not region["complete"] or region.get("error") or
+                                region["completed_chunks"] != metrics["checked"] or
+                                region["expected_chunks"] != metrics["total"] or
+                                len(region["chunks"]) != metrics["checked"] or
+                                len({(c["x"],c["z"]) for c in region["chunks"]}) != metrics["checked"] or
+                                len(region["native_starts"]) != metrics["starts"]):
+                            raise ValueError("Incomplete or inconsistent region JSON")
+                        metrics["region_bounds"] = region["block_bounds"]
+                        metrics["seed"] = region["seed"]
+                        metrics["pressure_wait_ticks"] = region["pressure_wait_ticks"]
+                except (OSError, KeyError, TypeError, ValueError) as exc:
+                    status, reason = "ERROR", str(exc)
         if kind == "icons":
             receipt = source / "inventory-icons.json"
             if receipt.is_file() and receipt.stat().st_mtime >= epoch - 1:
@@ -294,6 +366,9 @@ def self_test():
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=1 suspicious=1")[0] == "FAIL"
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=0 suspicious=1")[0] == "PASS"
     assert classify("icons", 0, "")[0] == "ERROR"
+    assert classify("region", 0, "PERF_REGION_COMPLETE checked=64 total=64 starts=0")[0] == "PASS"
+    assert classify("region", 0, "PERF_REGION_COMPLETE checked=63 total=64 starts=1")[0] == "ERROR"
+    assert classify("profile-native", 0, "no tests")[0] == "ERROR"
     icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
     assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd
     assert any(arg.startswith("-Dorg.gradle.jvmargs=-Xmx1280m ") for arg in icon_cmd)
