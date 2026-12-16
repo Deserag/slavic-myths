@@ -1,3 +1,17 @@
 {
-  "parent": "slavicmyths:block/reed"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:block/reed"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/reed"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/reed"
+  }
 }

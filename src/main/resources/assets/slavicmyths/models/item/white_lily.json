@@ -1,3 +1,17 @@
 {
-  "parent": "slavicmyths:block/white_lily"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:block/white_lily"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/white_lily"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/white_lily"
+  }
 }

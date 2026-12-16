@@ -1,3 +1,17 @@
 {
-  "parent": "slavicmyths:block/water_grass"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:block/water_grass"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/water_grass"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/water_grass"
+  }
 }
