@@ -1,5 +1,17 @@
 {
-  "parent": "builtin/entity",
-  "gui_light": "front",
-  "textures": {"particle": "slavicmyths:item/heart_of_eternal_cold"}
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:item/heart_of_eternal_cold_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/heart_of_eternal_cold"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/heart_of_eternal_cold"
+  }
 }

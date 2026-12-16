@@ -1,3 +1,17 @@
 {
-  "parent": "slavicmyths:block/mor_crystal"
+  "loader": "neoforge:separate_transforms",
+  "base": {
+    "parent": "slavicmyths:item/mor_crystal_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/mor_crystal"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/mor_crystal"
+  }
 }
