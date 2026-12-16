@@ -1,4 +1,4 @@
-package org.slavicmyths.marine;
+package org.slavicmyths.content.weapons.marine;
 
 import java.util.List;
 import java.util.UUID;
