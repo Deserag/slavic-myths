@@ -33,7 +33,7 @@ public final class AcademyArmorClient {
   ItemProperties.register(whip,ResourceLocation.fromNamespaceAndPath("slavicmyths","quicksand_whip_pose"),(stack,world,entity,seed)->{
    if(entity==null||(entity.getMainHandItem()!=stack&&entity.getOffhandItem()!=stack))return 1F/6F;
    float swing=entity.getAttackAnim(0F);
-   if(swing>0)return Math.round(Math.sin(Math.PI*swing)*5+1)/6F;
+   if(swing>0){float phase=swing<.80F?swing/.80F*6F:6F-(swing-.80F)/.20F*5F;return Math.clamp(Math.round(phase),0,6)/6F;}
    return (1F+(entity.walkAnimation.speed()>.05F&&Math.sin(entity.tickCount*.35)>0?1F:0F))/6F;
   });
  }
