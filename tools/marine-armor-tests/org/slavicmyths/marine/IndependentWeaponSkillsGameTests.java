@@ -89,8 +89,9 @@ public final class IndependentWeaponSkillsGameTests {
             var item=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id));
             ItemStack stack=new ItemStack(item);
             player.setItemInHand(InteractionHand.MAIN_HAND,stack);
+            // Paired hammers are rendered from a single main-hand stack; offhand must remain empty.
             if(id.equals(IndependentWeaponCooldowns.LOMEYA))
-                player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(SistersContent.LOMEYA_HAMMER_OFFHAND.get()));
+                player.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
             var target=EntityType.COW.create(t.getLevel());
             t.assertTrue(target!=null,id+" missing test target");
             target.setNoAi(true);target.setNoGravity(true);
