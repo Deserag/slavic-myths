@@ -1,6 +1,83 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "slavicmyths:block/fire_coal_ore"
-  }
+    "ore": "slavicmyths:block/ore_faces_2",
+    "particle": "slavicmyths:block/fire_coal_ore"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ore",
+          "uv": [
+            8,
+            8,
+            10,
+            10
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#ore",
+          "uv": [
+            10,
+            8,
+            12,
+            10
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#ore",
+          "uv": [
+            12,
+            8,
+            14,
+            10
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#ore",
+          "uv": [
+            14,
+            8,
+            16,
+            10
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#ore",
+          "uv": [
+            0,
+            10,
+            2,
+            12
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#ore",
+          "uv": [
+            2,
+            10,
+            4,
+            12
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
 }

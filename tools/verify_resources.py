@@ -120,11 +120,17 @@ for path in pngs:
             if path.parent.name == "item" and path.stem in {"battle_axe","carved_staff","club","retainer_shield"}: expected=(256,256)
             relative=path.relative_to(RES/'assets/slavicmyths').as_posix() if path.is_relative_to(RES/'assets/slavicmyths') else ''
             if relative in yaga['png_sizes']: expected=tuple(yaga['png_sizes'][relative])
-            assert (width,height,depth,color,compression,filtering,interlace) == (*expected,8,6,0,0,0), str(path)
+            ore_faces = {"ore_faces_1", "ore_faces_2"}
+            ore_particles = {"bog_iron_ore", "silver_ore", "perunite_ore", "malachite_ore", "jasper_ore", "agate_ore", "livingstone_ore", "alatyrite_ore", "runnik_ore", "infernal_ore", "sulfur_deposit", "sulfur_ore", "deepslate_sulfur_ore", "fire_coal_ore"}
+            indexed_ore = path.parent.name == "block" and path.stem in (ore_faces | ore_particles)
+            if indexed_ore:
+                expected = (256,256) if path.stem in ore_faces else (32,32)
+            expected_color = 3 if indexed_ore else 6
+            assert (width,height,depth,color,compression,filtering,interlace) == (*expected,8,expected_color,0,0,0), str(path)
         if kind == b'IDAT':
             compressed += data
         offset += 12+size
-    assert len(zlib.decompress(compressed)) == height*(1+width*4)
+    assert len(zlib.decompress(compressed)) == height*(1+width*(1 if color == 3 else 4))
 recipes = set()
 for path in (RES/'data/slavicmyths/recipes').glob('*.json'):
     recipes.add(path.stem)

@@ -1,6 +1,83 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "slavicmyths:block/infernal_ore"
-  }
+    "ore": "slavicmyths:block/ore_faces_2",
+    "particle": "slavicmyths:block/infernal_ore"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#ore",
+          "uv": [
+            8,
+            2,
+            10,
+            4
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#ore",
+          "uv": [
+            10,
+            2,
+            12,
+            4
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#ore",
+          "uv": [
+            12,
+            2,
+            14,
+            4
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#ore",
+          "uv": [
+            14,
+            2,
+            16,
+            4
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#ore",
+          "uv": [
+            0,
+            4,
+            2,
+            6
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#ore",
+          "uv": [
+            2,
+            4,
+            4,
+            6
+          ],
+          "cullface": "down"
+        }
+      }
+    }
+  ]
 }
