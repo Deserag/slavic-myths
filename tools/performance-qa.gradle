@@ -1,0 +1,54 @@
+// Optional isolated real-server profiling. All QA sources stay outside main/JAR.
+allprojects { p -> afterEvaluate {
+    def selected = (p.findProperty('perfQaRun') ?: 'performanceRegion').toString()
+    def raw = p.findProperty('perfQaDirectory')
+    if (!raw) throw new GradleException('Pass -PperfQaDirectory=<new directory under qa-reports>')
+    def directory = p.file(raw).canonicalFile
+    def allowed = p.file('qa-reports').canonicalFile
+    if (!directory.toPath().startsWith(allowed.toPath()) || directory == allowed)
+        throw new GradleException('Performance QA must use an isolated directory under qa-reports')
+    def output = new File(directory, 'diagnostics')
+    p.sourceSets {
+        performanceQa {
+            java.srcDir 'tools/performance-qa'
+            compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+            runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+        }
+    }
+    p.tasks.named('compilePerformanceQaJava') { dependsOn 'classes' }
+    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.performanceQa)
+    if (selected == 'performanceRegion') {
+        p.neoForge.runs {
+            performanceRegion {
+                type = 'server'
+                programArgument '--nogui'
+                systemProperty 'slavicmyths.perfqa.region', 'true'
+                systemProperty 'slavicmyths.perfqa.x', (p.findProperty('perfQaX') ?: '0').toString()
+                systemProperty 'slavicmyths.perfqa.z', (p.findProperty('perfQaZ') ?: '0').toString()
+                systemProperty 'slavicmyths.perfqa.side', (p.findProperty('perfQaSide') ?: '8').toString()
+            }
+        }
+    } else if (!(selected in ['ocean26Checks','marineArmorTests','accessories278Checks'])) {
+        throw new GradleException('Unknown performance QA run: '+selected)
+    }
+    def profile = p.neoForge.runs.getByName(selected)
+    profile.gameDirectory = directory
+    profile.systemProperty 'slavicmyths.perfqa.output', output.absolutePath
+    profile.jvmArgument '-Xms512M'
+    profile.jvmArgument '-Xmx2304M'
+    profile.jvmArgument '-XX:ActiveProcessorCount=3'
+    profile.jvmArgument "-XX:StartFlightRecording=settings=profile,disk=true,maxsize=128m,dumponexit=true,filename=${new File(output,'profile.jfr').absolutePath}"
+    def taskName = 'run'+selected.substring(0,1).toUpperCase(java.util.Locale.ROOT)+selected.substring(1)
+    p.tasks.matching { it.name == taskName }.configureEach {
+        doFirst {
+            if (new File(directory,'world').exists() || new File(output,'tick-summary.json').exists())
+                throw new GradleException('Use a new isolated performance QA directory; refusing reuse')
+            output.mkdirs()
+            new File(directory,'eula.txt').text = 'eula=true\n'
+            if (selected == 'performanceRegion') {
+                long seed = Long.parseLong((p.findProperty('perfQaSeed') ?: '30001').toString())
+                new File(directory,'server.properties').text = "level-seed=${seed}\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port=0\nview-distance=2\nsimulation-distance=2\nmax-tick-time=60000\n"
+            }
+        }
+    }
+} }
