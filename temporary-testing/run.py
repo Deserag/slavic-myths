@@ -112,12 +112,19 @@ def catalog(run):
         profiles.append(("perf-large-region-%d-%d" % (x,z), "performanceRegion", [
             "-PperfQaSeed=30001", "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
             "-PperfQaSide=16"], "region"))
+    for z in range(0,64,16):
+        for x in range(0,64,16):
+            profiles.append(("perf-scale-%d-%d" % (x,z), "performanceRegion", [
+                "-PperfQaSeed=30001", "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
+                "-PperfQaSide=16"], "region"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
         result[name] = (gradle("-I", "tools/performance-qa.gradle",
                                "-PperfQaDirectory=" + directory, "-PperfQaRun=" + profile,
                                *extra, "--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2",
                                "run" + profile[0].upper() + profile[1:]), kind, directory, 3600)
+    directory = run / "world-perf-journey"
+    result["perf-journey"] = (gradle("--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8", "-PwithoutJei", "-I", "tools/end-gallery/gallery.init.gradle", "-PjourneyQa", "-PendGalleryDir=" + str(directory.relative_to(ROOT)), "runClient"), "journey", str(directory), 3600)
     return result
 
 GROUPS = {
@@ -128,6 +135,8 @@ GROUPS = {
     "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-accessory-load", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
+GROUPS["performance-scale"] = ["perf-scale-%d-%d" % (x,z) for z in range(0,64,16) for x in range(0,64,16)]
+GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
 ARTIFACTS = {
@@ -206,6 +215,9 @@ def classify(kind, code, log):
             return "ERROR", metrics, "Incomplete or inconsistent icon audit"
         metrics.update(checked=checked, total=total, defects=defects, suspicious=suspicious)
         return ("FAIL" if defects else "PASS"), metrics, "GUI audit: %d definite defects, %d visual candidates" % (defects, suspicious)
+    if kind == "journey":
+        if len(re.findall(r"JOURNEY_QA_COMPLETE stages=4 reopened=1", log)) != 1:
+            return "ERROR", metrics, "No unique complete journey and reopen receipt"
     if kind == "client":
         rows = [dict(entity=e, trial=int(t), fps=float(f), mean_ms=float(m), p99_ms=float(p), scenario=s,
                      mspt=None if z == "NaN" else float(z)) for e,t,f,m,p,s,z in FRAME.findall(log)]
@@ -238,7 +250,7 @@ def execute(name, spec, run):
             while p.poll() is None:
                 elapsed = time.monotonic() - start
                 percent, available = memory_state()
-                if kind == "region":
+                if kind in ("region", "journey"):
                     # Never suspend a JVM mid-tick. Tell the region scheduler not
                     # to issue another ticket, let the current chunk finish/release.
                     flag = ROOT / game_dir / "diagnostics/pressure.flag"
@@ -335,6 +347,23 @@ def execute(name, spec, run):
                         metrics["pressure_wait_ticks"] = region["pressure_wait_ticks"]
                 except (OSError, KeyError, TypeError, ValueError) as exc:
                     status, reason = "ERROR", str(exc)
+        if kind == "journey":
+            for filename in ("journey.json", "journey.jfr"):
+                src = source / filename
+                if src.is_file():
+                    shutil.copy2(src, folder / filename)
+            if status == "PASS":
+                try:
+                    data = json.loads((folder / "journey.json").read_text(encoding="utf-8"))
+                    expected = [("swim",600),("run",600),("flight",600),("soak",6000)]
+                    if (not data["complete"] or data.get("error") or not data["reopened"] or
+                            [(r["stage"],r["ticks"]) for r in data["stages"]] != expected or
+                            not all(r["distance_blocks"] > 0 for r in data["stages"]) or
+                            not data["flight_revoked"] or not (folder/"journey.jfr").stat().st_size):
+                        raise ValueError("Incomplete real-client journey receipt")
+                    metrics["journey"] = data
+                except (OSError, KeyError, TypeError, ValueError) as exc:
+                    status, reason = "ERROR", str(exc)
         if kind == "icons":
             receipt = source / "inventory-icons.json"
             if receipt.is_file() and receipt.stat().st_mtime >= epoch - 1:
@@ -395,6 +424,9 @@ def self_test():
     assert classify("region", 0, "PERF_REGION_COMPLETE checked=64 total=64 starts=0")[0] == "PASS"
     assert classify("region", 0, "PERF_REGION_COMPLETE checked=63 total=64 starts=1")[0] == "ERROR"
     assert classify("profile-native", 0, "no tests")[0] == "ERROR"
+    assert classify("journey", 0, "")[0] == "ERROR"
+    assert classify("journey", 0, "JOURNEY_QA_COMPLETE stages=4 reopened=1")[0] == "PASS"
+    assert len(expand(["performance-scale"],catalog(OUT/"dummy")))==16
     icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
     assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd
     assert any(arg.startswith("-Dorg.gradle.jvmargs=-Xmx1280m ") for arg in icon_cmd)
