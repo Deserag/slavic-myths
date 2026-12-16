@@ -1,0 +1,18 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "slavicmyths:item/desert/whip_pose_3_held"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "slavicmyths:item/desert_weapons/quicksand_whip"
+      }
+    }
+  },
+  "textures": {
+    "particle": "slavicmyths:item/desert_weapons/quicksand_whip"
+  }
+}

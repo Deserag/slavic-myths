@@ -29,6 +29,13 @@ public final class AcademyArmorClient {
    double wave=Math.sin(entity.tickCount*.24)*(0.35+0.65*Math.min(1,walk*3))+Math.sin(swing*Math.PI*2)*1.1;
    return Math.round(4+4*Math.max(-1,Math.min(1,wave)))/8F;
   });
+  var whip=net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("slavicmyths","quicksand_whip")).orElseThrow();
+  ItemProperties.register(whip,ResourceLocation.fromNamespaceAndPath("slavicmyths","quicksand_whip_pose"),(stack,world,entity,seed)->{
+   if(entity==null||(entity.getMainHandItem()!=stack&&entity.getOffhandItem()!=stack))return 1F/6F;
+   float swing=entity.getAttackAnim(0F);
+   if(swing>0)return Math.round(Math.sin(Math.PI*swing)*5+1)/6F;
+   return (1F+(entity.walkAnimation.speed()>.05F&&Math.sin(entity.tickCount*.35)>0?1F:0F))/6F;
+  });
  }
  public static void register(RegisterClientExtensionsEvent e){
   e.registerItem(new IClientItemExtensions(){
