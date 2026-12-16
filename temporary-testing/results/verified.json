@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "receipts": [
+    {
+      "name": "Морской набор",
+      "status": "PASS",
+      "commit": "459baffd0fe44d638077f25e179ee8fa1386ade4",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49775091778",
+      "scope": "104/104 required GameTests; mean MSPT 10.36; maximum 1194.15 ms."
+    },
+    {
+      "name": "Производственная сборка и оружие",
+      "status": "PASS",
+      "commit": "bf51f7b230250f6d8276582189d260de2cd7eebc",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49775380906",
+      "scope": "199 weapons, 291 models, 308 HUD icons, zero quality issues."
+    },
+    {
+      "name": "Повторная частота генерации",
+      "status": "PASS",
+      "commit": "ad2b3dd87ef08a7bfb487c0cfa9821ac24dfa16f",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49775246118/job/153344061653",
+      "scope": "1024 candidates, 2 witnesses, 64 height checks; mean 35.25 ms, p95 42.39, p99 652.05, max 5100.25 ms. Functional PASS, performance unresolved."
+    },
+    {
+      "name": "Функциональные аксессуары",
+      "status": "PASS",
+      "commit": "ad2b3dd87ef08a7bfb487c0cfa9821ac24dfa16f",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49775246118/job/153344062343",
+      "scope": "137/137 required tests; 208 catalog entries; mean 32.14 ms, max 10705.91 ms."
+    },
+    {
+      "name": "Первая большая перепись",
+      "status": "PASS",
+      "commit": "be5eb5b7c88a5def7e0cd202030aab3b2cc71c6c",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49771673671",
+      "scope": "1024 FULL chunks; seed 30001; 2 bandit camps and 1 underwater ruin, 4/4 tiles. No watchdog crash."
+    },
+    {
+      "name": "Первый полный performance matrix",
+      "status": "FAIL",
+      "commit": "7fdf88ea25f0b024512246473333aa5e40d0d740",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49762919082",
+      "scope": "8/10 jobs passed; ships 34/34, water combat 58/58, clean accessory workload 4200 samples, no sampled tick over 50 ms; two historical failed jobs later addressed."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+name: Central QA index
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'temporary-testing/index.py'
+      - 'temporary-testing/results/verified.json'
+      - '.github/workflows/qa-index.yml'
+  workflow_run:
+    workflows:
+      - Production Java 21
+      - Gameplay performance QA
+      - Marine performance regression
+      - Worldgen and accessory performance regression
+      - Inventory icon client QA
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: central-qa-index
+  cancel-in-progress: true
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate index and runner
+        run: |
+          python temporary-testing/run.py --self-test
+          python temporary-testing/index.py --self-test
+      - name: Collect current CI states and historic receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python temporary-testing/index.py --ci
+          cat qa-reports/index/index.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-qa-index
+          path: qa-reports/index/
+          retention-days: 90
