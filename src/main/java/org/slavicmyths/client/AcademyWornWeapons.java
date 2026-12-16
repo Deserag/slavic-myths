@@ -30,15 +30,16 @@ import org.slavicmyths.content.weapons.academy.AcademyWeaponSpec;
  * The second bracer is a render of the same real stack, not a second inventory item. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class AcademyWornWeapons {
- private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand","badlands_malachite_gauntlets","four_winds_fists"};
+ private static final String[] IDS={"academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand","badlands_malachite_gauntlets","four_winds_fists","div_claws"};
  private static boolean voidGauntlet(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","end_void_gauntlet"));}
  private static boolean abyssHand(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","mor_abyss_hand"));}
  private static boolean malachite(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","badlands_malachite_gauntlets"));}
  private static boolean fourWinds(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","four_winds_fists"));}
- public static boolean isWorn(ItemStack stack){if(fourWinds(stack)||malachite(stack)||voidGauntlet(stack)||abyssHand(stack))return true;var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
- private static boolean pair(ItemStack stack){return fourWinds(stack)||malachite(stack)||AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
+ private static boolean divClaws(ItemStack stack){return !stack.isEmpty()&&net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).equals(ResourceLocation.fromNamespaceAndPath("slavicmyths","div_claws"));}
+ public static boolean isWorn(ItemStack stack){if(divClaws(stack)||fourWinds(stack)||malachite(stack)||voidGauntlet(stack)||abyssHand(stack))return true;var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
+ private static boolean pair(ItemStack stack){return divClaws(stack)||fourWinds(stack)||malachite(stack)||AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
  private static ModelResourceLocation model(String id,String suffix){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+suffix));}
- public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS)e.register(model(id,"_cuff"));}
+ public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS)e.register(model(id,id.equals("div_claws")?"_held":"_cuff"));}
  public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){PlayerRenderer r=e.getSkin(skin);if(r!=null)r.addLayer(new WornLayer(r));}}
  private static ModelPart arm(PlayerModel<?> model,HumanoidArm side){return side==HumanoidArm.LEFT?model.leftArm:model.rightArm;}
  private static void mesh(ItemStack stack,String id,String suffix,PoseStack pose,MultiBufferSource out,int light){
@@ -47,12 +48,12 @@ public final class AcademyWornWeapons {
  }
  private static void worn(AbstractClientPlayer player,ItemStack stack,HumanoidArm side,PoseStack pose,MultiBufferSource out,int light){
   boolean mentor=pair(stack),slim=player.getSkin().model()==PlayerSkin.Model.SLIM;
-  String id=IDS[fourWinds(stack)?5:malachite(stack)?4:abyssHand(stack)?3:voidGauntlet(stack)?2:mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
+  String id=IDS[divClaws(stack)?6:fourWinds(stack)?5:malachite(stack)?4:abyssHand(stack)?3:voidGauntlet(stack)?2:mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.79F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
    pose.translate(center/16F,6.15F/16F,0);
    pose.mulPose(Axis.XP.rotationDegrees(180));pose.scale(width,1F,1F);
-   mesh(stack,id,"_cuff",pose,out,light);
+   mesh(stack,id,divClaws(stack)?"_held":"_cuff",pose,out,light);
   }finally{pose.popPose();}
  }
  private static final class WornLayer extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>>{
@@ -77,7 +78,7 @@ public final class AcademyWornWeapons {
   e.setCanceled(true);if(p.isInvisible())return;
   var side=main?p.getMainArm():p.getMainArm().getOpposite();
   float swing=p.getAttackAnim(e.getPartialTick());
-  var swinging=fourWinds(stack)?TugarinPairClient.slash(p,e.getPartialTick()):p.swingingArm;
+  var swinging=(fourWinds(stack)||divClaws(stack))?TugarinPairClient.slash(p,e.getPartialTick()):p.swingingArm;
   firstArm(e,p,stack,side,swinging==e.getHand()?swing:0);
   if(main&&pair(stack)&&p.getOffhandItem().isEmpty())firstArm(e,p,stack,side.getOpposite(),swinging==InteractionHand.OFF_HAND?swing:0);
  }
@@ -86,7 +87,8 @@ public final class AcademyWornWeapons {
   float punch=(float)Math.sin(Math.sqrt(swing)*Math.PI);
   pose.pushPose();try{
    float wind=WeaponMotionClient.ease(swing/.22F)*(1-WeaponMotionClient.ease((swing-.22F)/.22F));
-   pose.translate(sign*(.43-.13*punch+.06*wind),-.36+.11*punch-.08*wind-e.getEquipProgress()*.45,-1.04-.30*punch+.12*wind);
+   if(divClaws(stack))pose.translate(sign*(.48-.08*punch+.04*wind),-.25+.08*punch-.05*wind-e.getEquipProgress()*.38,-1.18-.24*punch+.10*wind);
+   else pose.translate(sign*(.43-.13*punch+.06*wind),-.36+.11*punch-.08*wind-e.getEquipProgress()*.45,-1.04-.30*punch+.12*wind);
    pose.mulPose(Axis.YP.rotationDegrees(sign*(8+20*punch-16*wind)));
    pose.mulPose(Axis.XP.rotationDegrees(7-18*punch+20*wind));
    pose.mulPose(Axis.ZP.rotationDegrees(sign*(-8+13*punch)));
