@@ -51,7 +51,7 @@ public final class TugarinPairClient {
     @SubscribeEvent public static void afterPlayer(RenderPlayerEvent.Post e){var p=e.getEntity();var state=SWINGS.get(p);if(state!=null&&state.original!=null){p.swingingArm=state.original;state.original=null;}}
     @SubscribeEvent public static void hand(RenderHandEvent e){var mc=Minecraft.getInstance();var p=mc.player;if(p==null)return;
         boolean pair=TugarinPair.holdsPair(p),main=e.getHand()==InteractionHand.MAIN_HAND;
-        if(!pair)return;
+        if(!pair||AcademyWornWeapons.isWorn(p.getMainHandItem()))return;
         e.setCanceled(true);if(pair&&!main&&!secondVisible(p))return;
         boolean left=main?p.getMainArm()==HumanoidArm.LEFT:p.getMainArm()==HumanoidArm.RIGHT;var pose=e.getPoseStack();pose.pushPose();
         float swing=pair?(slash(p,e.getPartialTick())==e.getHand()?p.getAttackAnim(e.getPartialTick()):0):e.getSwingProgress();
