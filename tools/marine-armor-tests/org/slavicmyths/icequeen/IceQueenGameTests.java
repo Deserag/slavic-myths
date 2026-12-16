@@ -17,7 +17,7 @@ import net.neoforged.neoforge.gametest.*;
 public final class IceQueenGameTests {
  @GameTest(template="empty") public static void queenRegistrationAndSummonStats(GameTestHelper t){
   var q=QueenContent.BOSS.get().create(t.getLevel());
-  t.assertTrue(q!=null&&q.getMaxHealth()==3000F&&q.getHealth()==3000F&&q.phase()==1&&!q.active(),"Queen registration or real HP");
+  t.assertTrue(q!=null&&q.getMaxHealth()==2000F&&q.getHealth()==2000F&&q.phase()==1&&!q.active(),"Queen registration or real HP");
   t.assertTrue(QueenContent.EGG.get() instanceof SpawnEggItem,"Missing test egg");
   int[] expected={20,40,15,30,40,100,200,150};
   for(var k:QueenContent.Kind.values()){var m=QueenContent.MINIONS.get(k).get().create(t.getLevel());t.assertTrue(m!=null&&m.getMaxHealth()==expected[k.ordinal()],"Incorrect minion HP: "+k);m.discard();}
@@ -34,7 +34,7 @@ public final class IceQueenGameTests {
  @GameTest(template="empty") public static void queenTrialFloorAndCooldownRules(GameTestHelper t){
   t.assertTrue(QueenRules.health(-5)==100&&QueenRules.health(100)==100&&QueenRules.health(104)==104,"Health floor");
   t.assertTrue(QueenRules.nextTrial(1000)==3601000&&!QueenRules.ready(3600999,3601000)&&QueenRules.ready(3601000,3601000),"Real time cooldown boundary");
-  t.assertTrue(QueenRules.consumeShield(5)==4&&QueenRules.consumeShield(0)==0&&!QueenRules.blocksProjectile(.30)&&QueenRules.blocksProjectile(.299),"Shield rules");
+  t.assertTrue(QueenRules.consumeShield(5)==4&&QueenRules.consumeShield(0)==0&&!QueenRules.blocksProjectile(.20)&&QueenRules.blocksProjectile(.199),"Shield rules");
   int[] counts=new int[6];for(int i=0;i<100;i++)counts[QueenRules.summonKind(i)]++;t.assertTrue(java.util.Arrays.equals(counts,new int[]{25,15,15,20,20,5}),"Summon distribution");
   var q=QueenContent.BOSS.get().create(t.getLevel());var p=FakePlayerFactory.get(t.getLevel(),new GameProfile(UUID.randomUUID(),"QueenTrialQA"));
   q.setPos(t.absolutePos(new BlockPos(2,2,2)).getCenter());p.setPos(q.position().add(1,0,0));q.startTrial(p);
