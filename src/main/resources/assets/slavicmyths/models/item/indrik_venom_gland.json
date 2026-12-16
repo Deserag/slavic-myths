@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/venom_gland"
+    "layer0": "slavicmyths:item/indrik_venom_gland"
   }
 }
