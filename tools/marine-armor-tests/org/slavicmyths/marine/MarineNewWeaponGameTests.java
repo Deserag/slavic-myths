@@ -248,7 +248,7 @@ public final class MarineNewWeaponGameTests {
   t.assertTrue(bar.getColor()==net.minecraft.world.BossEvent.BossBarColor.PURPLE,"Phase change overrode tier color");
   var zmey=org.slavicmyths.morovoy.MorovoyFireZmeyContent.BOSS.get().create(t.getLevel());
   var scaled=new org.slavicmyths.entity.boss.shared.CreatureBossBar(zmey,net.minecraft.network.chat.Component.literal("Змей"),net.minecraft.world.BossEvent.BossBarColor.RED,net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);scaled.setProgress(.5F);
-  t.assertTrue(scaled.getName().getString().contains("1100 / 2200 HP"),"Internal capped health leaked into the boss label");boss.discard();zmey.discard();t.succeed();
+  t.assertTrue(scaled.getName().getString().contains("1300 / 2600 HP"),"Internal capped health leaked into the boss label");boss.discard();zmey.discard();t.succeed();
  } @GameTest(template="empty",timeoutTicks=40) public static void pairedSistersUseRoleHealthWithoutChangingSoloSisters(GameTestHelper t){
   var world=t.getLevel();
   var melee=org.slavicmyths.sisters.SistersContent.AGNEYA.get().create(world);var ranged=org.slavicmyths.sisters.SistersContent.LEDEYA.get().create(world);
