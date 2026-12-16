@@ -59,7 +59,15 @@ function Invoke-QaNative {
 Push-Location $qaRoot
 try{
  $gradle=Join-Path $qaRoot 'gradlew.bat'
- if(-not $SkipBuild){Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','clean','build','--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2') -Stage 'build'}
+ # A skipped clean must never mean a skipped build: main may have changed
+ # since the previous run. Gradle can reuse up-to-date outputs automatically.
+ $buildTasks=@('clean','build')
+ if($SkipBuild){
+  $buildTasks=@('build')
+  Write-Host 'SkipBuild: incremental build; clean omitted, source/JAR refresh retained'
+ }
+ $buildArguments=@('--no-daemon','--console=plain')+$buildTasks+@('--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2')
+ Invoke-QaNative -Executable $gradle -Arguments $buildArguments -Stage 'build'
  $python=Find-QaPython
  Write-Host ('Python: '+$python.Executable+' '+($python.Prefix -join ' '))
  Invoke-QaNative -Executable $python.Executable -Arguments (@($python.Prefix)+@('-X','utf8','tools/verify_current_resources.py')) -Stage 'resources'
