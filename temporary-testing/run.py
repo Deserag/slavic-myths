@@ -107,6 +107,11 @@ def catalog(run):
         profiles.append((name, "performanceRegion", [
             "-PperfQaSeed=" + str(seed), "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
             "-PperfQaSide=8"], "region"))
+    # Four non-overlapping 256-chunk tiles, same seed; one 512x512 block square.
+    for x, z in ((0, 0), (16, 0), (0, 16), (16, 16)):
+        profiles.append(("perf-large-region-%d-%d" % (x,z), "performanceRegion", [
+            "-PperfQaSeed=30001", "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z),
+            "-PperfQaSide=16"], "region"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
         result[name] = (gradle("-I", "tools/performance-qa.gradle",
@@ -122,6 +127,7 @@ GROUPS = {
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
     "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-accessory-load", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
+GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
 ARTIFACTS = {
