@@ -31,6 +31,13 @@ allprojects { p -> afterEvaluate {
     } else if (!(selected in ['ocean26Checks','marineArmorTests','accessories278Checks','pharaohkaTests'])) {
         throw new GradleException('Unknown performance QA run: '+selected)
     }
+    if (selected == 'accessories278Checks') {
+        def suite = (p.findProperty('perfQaAccessorySuite') ?: 'all').toString()
+        def survey = '**/StructureFrequencyGameTests.java'
+        if (suite == 'without-frequency') p.sourceSets.accessories278Check.java.exclude(survey)
+        else if (suite == 'frequency-only') p.sourceSets.accessories278Check.java.include(survey)
+        else if (suite != 'all') throw new GradleException('Unknown accessory QA suite: '+suite)
+    }
     def profile = p.neoForge.runs.getByName(selected)
     profile.gameDirectory = directory
     profile.systemProperty 'slavicmyths.perfqa.output', output.absolutePath
