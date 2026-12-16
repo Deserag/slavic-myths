@@ -75,6 +75,12 @@ jasper_steel_ingot	resources	badlands
 agate_gold_ingot	resources	badlands
 ancient_serpent_steel	resources	legendary_trophies
 cursed_steel	resources	boss_material
+tryaseya_ingot	resources	boss_material
+gneteya_ingot	resources	boss_material
+ledeya_ingot	resources	boss_material
+agneya_ingot	resources	boss_material
+neveya_ingot	resources	boss_material
+lomeya_ingot	resources	boss_material
 bog_iron_lump	resources	metals
 silver_nugget	resources	metals
 amber	resources	metals
@@ -1207,12 +1213,6 @@ ledeya_helmet	armor	sisters_set
 gneteya_chestplate	armor	sisters_set
 agneya_leggings	armor	sisters_set
 tryaseya_boots	armor	sisters_set
-tryaseya_ingot	trophies	boss_material
-gneteya_ingot	trophies	boss_material
-ledeya_ingot	trophies	boss_material
-agneya_ingot	trophies	boss_material
-neveya_ingot	trophies	boss_material
-lomeya_ingot	trophies	boss_material
 nether_soul_iv	magic	components
 nether_soul_v	hidden	legacy_soul
 hunter_bow_core	trophies	boss_material
