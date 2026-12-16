@@ -1,0 +1,60 @@
+name: Marine performance regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance-marine-regression.yml'
+      - 'tools/marine-armor-tests/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: marine-performance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  marine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Validate runner
+        run: python temporary-testing/run.py --self-test
+      - name: Execute isolated marine tests and record performance
+        run: python temporary-testing/run.py perf-swim
+      - name: Print diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          for p in pathlib.Path('qa-reports').glob('*/summary.json'):
+              print('PERF_QA_SUMMARY',p.read_text(encoding='utf-8'))
+              for folder in p.parent.iterdir():
+                  if not folder.is_dir():
+                      continue
+                  src=folder/'tick-summary.json'
+                  if src.is_file():
+                      print('PERF_QA_DIAGNOSTIC',src.read_text(encoding='utf-8'))
+                  for name in ('console.log','latest.log'):
+                      log=folder/name
+                      if log.is_file():
+                          pattern=r'error:|failed at |required tests (?:passed|failed)|Caused by:|Can.t keep up'
+                          print('\n'.join(x for x in log.read_text(encoding='utf-8',errors='replace').splitlines() if re.search(pattern,x,re.I)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-swim
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 14
