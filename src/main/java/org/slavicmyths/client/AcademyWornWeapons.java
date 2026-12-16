@@ -35,7 +35,7 @@ public final class AcademyWornWeapons {
  private static boolean pair(ItemStack stack){return AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
  private static ModelResourceLocation model(String id,String suffix){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+suffix));}
  public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS){e.register(model(id,"_held"));e.register(model(id,"_cuff"));}}
- public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){var r=e.getSkin(skin);if(r!=null)r.addLayer(new WornLayer(r));}}
+ public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){PlayerRenderer r=e.getSkin(skin);if(r!=null)r.addLayer(new WornLayer(r));}}
  private static ModelPart arm(PlayerModel<?> model,HumanoidArm side){return side==HumanoidArm.LEFT?model.leftArm:model.rightArm;}
  private static void mesh(ItemStack stack,String id,String suffix,PoseStack pose,MultiBufferSource out,int light){
   var mc=Minecraft.getInstance();
