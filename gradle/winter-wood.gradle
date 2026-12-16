@@ -189,12 +189,6 @@ tasks.named('processResources') {
         }
         javax.imageio.ImageIO.write(fruitLeaves,'png',new File(output,a+'textures/block/date_palm_leaves_berries.png'))
         write(a+'models/item/date.json',groovy.json.JsonOutput.toJson([parent:'minecraft:item/generated',textures:[layer0:'slavicmyths:item/date']]))
-        def fruit=new java.awt.image.BufferedImage(16,16,java.awt.image.BufferedImage.TYPE_INT_ARGB)
-        for(int y=2;y<14;y++)for(int x=3;x<13;x++){
-            double d=(x-7.5)*(x-7.5)/16d+(y-7.5)*(y-7.5)/36d
-            if(d<=1)fruit.setRGB(x,y,(x<6?0xffe39743:x<9?0xffbe732e:0xff824217) as int)
-        }
-        javax.imageio.ImageIO.write(fruit,'png',new File(output,a+'textures/item/date.png'))
         ['en_us','ru_ru'].each { locale ->
             def lf=new File(output,a+'lang/'+locale+'.json')
             def lang=new groovy.json.JsonSlurper().parse(lf)
