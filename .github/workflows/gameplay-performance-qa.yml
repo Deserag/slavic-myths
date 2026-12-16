@@ -1,0 +1,53 @@
+name: Gameplay and world performance QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gameplay-performance-qa.yml'
+      - 'tools/performance-qa/**'
+      - 'tools/performance-qa.gradle'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  performance:
+    name: ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard:
+          - perf-ships
+          - perf-swim
+          - perf-accessories
+          - perf-region-near
+          - perf-region-east
+          - perf-region-west
+          - perf-region-distant
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Validate runner
+        run: python temporary-testing/run.py --self-test
+      - name: Run isolated gameplay or natural-region shard
+        run: python temporary-testing/run.py ${{ matrix.shard }}
+      - name: Upload diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.shard }}
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 14
