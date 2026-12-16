@@ -39,16 +39,16 @@ public final class GneteyaSkillsGameTests {
         t.assertTrue(target != null, "Missing hammer target");
         target.setNoAi(true);
         target.setNoGravity(true);
-        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100D);
-        target.setHealth(100F);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200D);
+        target.setHealth(200F);
         target.moveTo(t.absoluteVec(new Vec3(3, 3, 5)));
         t.getLevel().addFreshEntity(target);
         t.setBlock(new BlockPos(4, 2, 4), Blocks.STONE);
         long now = t.getLevel().getGameTime();
         player.setShiftKeyDown(true);
         GneteyaGreatHammer.boneFracture(player);
-        t.assertTrue(Math.abs(target.getHealth() - 66F) < .1F,
-            "Bone Fracture must deal 34 HP: " + target.getHealth());
+        t.assertTrue(Math.abs(target.getHealth() - 154F) < .1F,
+            "Bone Fracture must deal 46 HP: " + target.getHealth());
         t.assertTrue(target.hasEffect(MobEffects.MOVEMENT_SLOWDOWN)
                 && target.getEffect(MobEffects.MOVEMENT_SLOWDOWN).getAmplifier() == 1,
             "Bone Fracture did not apply Slowness II");
@@ -60,8 +60,8 @@ public final class GneteyaSkillsGameTests {
         player.setShiftKeyDown(false);
         hammer.use(t.getLevel(), player, InteractionHand.MAIN_HAND);
         hammer.getItem().releaseUsing(hammer, t.getLevel(), player, 72000 - 14);
-        t.assertTrue(Math.abs(target.getHealth() - 26F) < .1F,
-            "Sentence did not add the 6 HP hammer-debuff bonus: " + target.getHealth());
+        t.assertTrue(Math.abs(target.getHealth() - 100F) < .1F,
+            "Sentence did not apply 54 HP including the 8 HP hammer-debuff bonus: " + target.getHealth());
         t.assertTrue(PathData.data(player).getLong("GneteyaGreatHammerSentenceReady") == now + 360,
             "Sentence must independently recharge for 18 seconds");
         t.assertTrue(t.getLevel().getBlockState(t.absolutePos(new BlockPos(4, 2, 4))).is(Blocks.STONE),
