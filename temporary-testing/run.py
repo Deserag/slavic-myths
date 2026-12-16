@@ -86,6 +86,7 @@ def catalog(run):
     profiles = [
         ("perf-ships", "ocean26Checks", ["-Pocean26Check"], "profile-native"),
         ("perf-swim", "marineArmorTests", ["-PmarineArmorCheck"], "profile-native"),
+        ("perf-water-combat", "pharaohkaTests", ["-PpharaohkaCheck"], "profile-native"),
         ("perf-accessories", "accessories278Checks", ["-Paccessories278Check"], "profile-native"),
     ]
     for name, seed, x, z in (
@@ -110,7 +111,7 @@ GROUPS = {
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
-    "performance": ["perf-ships", "perf-swim", "perf-accessories", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
+    "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
