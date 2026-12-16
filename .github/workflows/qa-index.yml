@@ -14,6 +14,8 @@ on:
       - Marine performance regression
       - Worldgen and accessory performance regression
       - Inventory icon client QA
+      - QA scale census 4096
+      - QA real client journey and reopen
     types: [completed]
     branches: [main]
 permissions:

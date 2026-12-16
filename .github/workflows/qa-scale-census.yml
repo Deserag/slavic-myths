@@ -1,0 +1,75 @@
+name: QA scale census 4096
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-scale-census.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    name: Census row ${{ matrix.z }}
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        z: [0, 16, 32, 48]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Validate runner
+        run: python temporary-testing/run.py --self-test
+      - name: Execute four isolated sequential tiles
+        run: python temporary-testing/run.py perf-scale-0-${{ matrix.z }} perf-scale-16-${{ matrix.z }} perf-scale-32-${{ matrix.z }} perf-scale-48-${{ matrix.z }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scale-row-${{ matrix.z }}
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 30
+  aggregate:
+    name: Verify all 4096 unique chunks
+    if: always()
+    needs: census
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python temporary-testing/aggregate_census.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-row-*
+          path: downloaded
+      - name: Validate SHA and exact coverage
+        if: always()
+        run: python temporary-testing/aggregate_census.py --input downloaded --commit "$GITHUB_SHA"
+      - name: Publish table
+        if: always()
+        run: |
+          if [ -f qa-reports/scale-summary/census.md ]; then
+            cat qa-reports/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
+            cat qa-reports/scale-summary/census.md
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scale-census-summary
+          path: qa-reports/scale-summary/
+          retention-days: 30

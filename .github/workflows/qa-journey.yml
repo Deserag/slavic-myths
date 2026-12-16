@@ -1,0 +1,57 @@
+name: QA real client journey and reopen
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-journey.yml'
+      - 'temporary-testing/client/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-journey-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  journey:
+    timeout-minutes: 75
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Validate runner
+        run: python temporary-testing/run.py --self-test
+      - name: Install virtual display
+        run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1
+      - name: Compile isolated client probe
+        run: ./gradlew --no-daemon --console=plain --max-workers=1 -PwithoutJei -I tools/end-gallery/gallery.init.gradle -PjourneyQa -PendGalleryDir=qa-reports/journey-compile compileMergeSafetyJava
+      - name: Actual client journey
+        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 python temporary-testing/run.py perf-journey
+      - name: Print diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          for p in Path("qa-reports").glob("*/perf-journey/journey.json"):
+              print(p.read_text(encoding="utf-8"))
+          for p in Path("qa-reports").glob("*/perf-journey/console.log"):
+              for l in p.read_text(encoding="utf-8",errors="replace").splitlines():
+                  if "JOURNEY_QA" in l or "error:" in l or "Exception" in l:
+                      print(l)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-client-journey
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 30
