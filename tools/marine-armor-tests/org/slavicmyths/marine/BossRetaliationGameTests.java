@@ -7,6 +7,7 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("slavicmyths_marine_armor") @PrefixGameTestTemplate(false)
 public final class BossRetaliationGameTests {
  static Mob boss(GameTestHelper t,String id){return (Mob)net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths",id)).create(t.getLevel());}
+ public static Object controller(Object owner,String name)throws ReflectiveOperationException{var f=owner.getClass().getDeclaredField(name);f.setAccessible(true);return f.get(owner);}
  static java.lang.reflect.Method method(Class<?> type,String name,Class<?>... args)throws Exception{while(type!=null){try{var m=type.getDeclaredMethod(name,args);m.setAccessible(true);return m;}catch(NoSuchMethodException e){type=type.getSuperclass();}}throw new NoSuchMethodException(name);}
  @SuppressWarnings("unchecked") static void phase(Mob b)throws Exception{var f=b.getClass().getDeclaredField("PHASE");f.setAccessible(true);b.getEntityData().set((net.minecraft.network.syncher.EntityDataAccessor<Integer>)f.get(null),1);}
  @GameTest(template="empty",timeoutTicks=40)
@@ -47,7 +48,8 @@ public final class BossRetaliationGameTests {
    }else{
     // Exercise the shared damage path used by waves, spikes and thrown rocks.
     var actor=org.slavicmyths.earth.EarthContent.ACTOR.get().create(t.getLevel());
-    method(actor.getClass(),"damage",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.elemental.EarthSpirit.class,LivingEntity.class,float.class,double.class,Vec3.class).invoke(actor,t.getLevel(),b,cow,10F,0D,b.position());actor.discard();
+    var combat=controller(actor,"combat");
+    method(combat.getClass(),"damage",net.minecraft.server.level.ServerLevel.class,org.slavicmyths.entity.boss.elemental.EarthSpirit.class,LivingEntity.class,float.class,double.class,Vec3.class).invoke(combat,t.getLevel(),b,cow,10F,0D,b.position());actor.discard();
    }
    t.assertTrue(cow.getHealth()<100,id+" cannot damage mob attacker");cow.discard();b.discard();
   }}catch(Exception e){throw new RuntimeException(e);}t.succeed();
