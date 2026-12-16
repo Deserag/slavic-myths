@@ -1,4 +1,5 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.weapons.marine.MarineNewWeaponGameTests;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.phys.Vec3;
