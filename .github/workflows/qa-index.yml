@@ -18,6 +18,7 @@ on:
       - QA real client journey and reopen
       - QA cross-dimension census
       - QA recover historical census
+      - QA native structure witnesses
     types: [completed]
     branches: [main]
 permissions:

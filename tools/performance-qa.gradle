@@ -11,6 +11,7 @@ allprojects { p -> afterEvaluate {
     p.sourceSets {
         performanceQa {
             java.srcDir 'tools/performance-qa'
+            java.srcDir 'temporary-testing/server'
             resources.srcDir 'tools/world-load-qa-resources'
             compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
             runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
@@ -28,6 +29,15 @@ allprojects { p -> afterEvaluate {
                 systemProperty 'slavicmyths.perfqa.x', (p.findProperty('perfQaX') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.z', (p.findProperty('perfQaZ') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.side', (p.findProperty('perfQaSide') ?: '8').toString()
+            }
+        }
+    } else if (selected == 'performanceWitness') {
+        p.neoForge.runs {
+            performanceWitness {
+                type = 'server'
+                programArgument '--nogui'
+                systemProperty 'slavicmyths.perfqa.witness', p.property('perfQaWitness').toString()
+                systemProperty 'slavicmyths.perfqa.dimension', p.property('perfQaDimension').toString()
             }
         }
     } else if (selected == 'performanceAccessoryLoad') {
@@ -62,7 +72,7 @@ allprojects { p -> afterEvaluate {
                 throw new GradleException('Use a new isolated performance QA directory; refusing reuse')
             output.mkdirs()
             new File(directory,'eula.txt').text = 'eula=true\n'
-            if (selected == 'performanceRegion') {
+            if (selected in ['performanceRegion','performanceWitness']) {
                 long seed = Long.parseLong((p.findProperty('perfQaSeed') ?: '30001').toString())
                 new File(directory,'server.properties').text = "level-seed=${seed}\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port=0\nview-distance=2\nsimulation-distance=2\nmax-tick-time=60000\n"
             }

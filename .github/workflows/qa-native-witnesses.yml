@@ -1,0 +1,58 @@
+name: QA native structure witnesses
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-native-witnesses.yml'
+      - 'temporary-testing/server/NativeStructureWitness.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.case }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        case: [perf-accessories, perf-witness-broken-nether-bridge, perf-witness-nether-watchpost, perf-witness-nether-posad, perf-witness-zharenitsa-arena, perf-witness-great-lighthouse, perf-witness-star-observatory, perf-witness-sirin-palace, perf-witness-dragon-mother-island]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          test -x gradlew
+          test -z "$(git status --porcelain)"
+      - run: python temporary-testing/run.py --self-test
+      - name: Run isolated scenario
+        run: python temporary-testing/run.py ${{ matrix.case }}
+      - name: Diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          for p in Path("qa-reports").glob("*/*/native-witness.json"):
+              d=json.loads(p.read_text()); d["footprint_count"]=len(d.pop("footprint",[])); print("QA_NATIVE_RECEIPT",json.dumps(d))
+          for p in Path("qa-reports").glob("*/*/tick-summary.json"):
+              print("QA_TICK_SUMMARY",p.read_text())
+          for p in Path("qa-reports").glob("*/*/console.log"):
+              for l in p.read_text(errors="replace").splitlines():
+                  if "QA_NATIVE_WITNESS" in l or "failed at" in l or "required tests" in l or "error:" in l: print(l)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.case }}
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 30

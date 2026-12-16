@@ -70,6 +70,8 @@ DIMENSION_CASES = [
     ("end-outer-b", "the_end", 20261205, -128, 128),
 ]
 
+WITNESS_CASES = [("broken_nether_bridge", "the_nether"), ("nether_watchpost", "the_nether"), ("nether_posad", "the_nether"), ("zharenitsa_arena", "the_nether"), ("great_lighthouse", "the_end"), ("star_observatory", "the_end"), ("sirin_palace", "the_end"), ("dragon_mother_island", "the_end")]
+
 def catalog(run):
     result = {
         "inventory-tools": script("tools/audit/repository_tool_inventory.py"),
@@ -134,6 +136,10 @@ def catalog(run):
         profiles.append(("perf-dimension-" + label, "performanceRegion", [
             "-PperfQaDimension=minecraft:" + dimension, "-PperfQaSeed=" + str(seed),
             "-PperfQaX=" + str(x), "-PperfQaZ=" + str(z), "-PperfQaSide=16"], "region"))
+    for structure, dimension in WITNESS_CASES:
+        profiles.append(("perf-witness-" + structure.replace("_","-"), "performanceWitness", [
+            "-PperfQaDimension=minecraft:" + dimension, "-PperfQaWitness=" + structure,
+            "-PperfQaSeed=30001"], "witness"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
         result[name] = (gradle("-I", "tools/performance-qa.gradle",
@@ -154,6 +160,7 @@ GROUPS = {
 GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
 GROUPS["performance-scale"] = ["perf-scale-%d-%d" % (x,z) for z in range(0,64,16) for x in range(0,64,16)]
 GROUPS["performance-dimensions"] = ["perf-dimension-" + c[0] for c in DIMENSION_CASES]
+GROUPS["performance-witnesses"] = ["perf-witness-" + c[0].replace("_","-") for c in WITNESS_CASES]
 GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -233,6 +240,9 @@ def classify(kind, code, log):
             return "ERROR", metrics, "Incomplete or inconsistent icon audit"
         metrics.update(checked=checked, total=total, defects=defects, suspicious=suspicious)
         return ("FAIL" if defects else "PASS"), metrics, "GUI audit: %d definite defects, %d visual candidates" % (defects, suspicious)
+    if kind == "witness":
+        if len(re.findall(r"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:[a-z_]+ footprint=\d+", log)) != 1:
+            return "ERROR", metrics, "Missing native structure witness completion"
     if kind == "journey":
         if len(re.findall(r"JOURNEY_QA_COMPLETE stages=4 reopened=1", log)) != 1:
             return "ERROR", metrics, "No unique complete journey and reopen receipt"
@@ -268,7 +278,7 @@ def execute(name, spec, run):
             while p.poll() is None:
                 elapsed = time.monotonic() - start
                 percent, available = memory_state()
-                if kind in ("region", "journey"):
+                if kind in ("region", "journey", "witness"):
                     # Never suspend a JVM mid-tick. Tell the region scheduler not
                     # to issue another ticket, let the current chunk finish/release.
                     flag = ROOT / game_dir / "diagnostics/pressure.flag"
@@ -329,9 +339,9 @@ def execute(name, spec, run):
             src = source / rel
             if src.is_file() and src.stat().st_mtime >= epoch - 1:
                 shutil.copy2(src, folder / src.name)
-        if kind in ("region", "profile-native"):
+        if kind in ("region", "profile-native", "witness"):
             diagnostic = source / "diagnostics"
-            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json"):
+            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json", "native-witness.json"):
                 src = diagnostic / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
@@ -341,6 +351,18 @@ def execute(name, spec, run):
                     if data["ticks"] <= 0 or not (folder / "profile.jfr").is_file() or not (folder / "profile.jfr").stat().st_size:
                         raise ValueError("Missing complete tick/JFR profile")
                     metrics["tick_summary"] = data
+                    if kind == "witness":
+                        witness = json.loads((folder / "native-witness.json").read_text(encoding="utf-8"))
+                        params = dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
+                        points = [(c["x"],c["z"]) for c in witness["footprint"]]
+                        box = witness["bounds"]
+                        expected = {(x,z) for x in range(box[0]//16,box[3]//16+1) for z in range(box[2]//16,box[5]//16+1)}
+                        if (not witness["complete"] or witness.get("error") or witness["structure"] != "slavicmyths:"+params["perfQaWitness"]
+                                or witness["dimension"] != params["perfQaDimension"] or witness["seed"] != int(params["perfQaSeed"])
+                                or witness["pieces"]<1 or not points or len(points)!=len(set(points)) or set(points)!=expected
+                                or witness["referencing_chunks"]<=0):
+                            raise ValueError("Incomplete native structure witness")
+                        metrics["native_witness"] = witness
                     if name == "perf-accessory-load":
                         load = json.loads((folder / "accessory-load.json").read_text(encoding="utf-8"))
                         expected = ["empty_1", "equipped_1", "empty_4", "equipped_4", "empty_8", "equipped_8", "cleanup_recovery"]
@@ -455,6 +477,9 @@ def self_test():
     assert classify("journey", 0, "JOURNEY_QA_COMPLETE stages=4 reopened=1")[0] == "PASS"
     assert len(expand(["performance-scale"],catalog(OUT/"dummy")))==16
     assert len(expand(["performance-dimensions"],catalog(OUT/"dummy")))==10
+    assert len(expand(["performance-witnesses"],catalog(OUT/"dummy")))==8
+    assert classify("witness",0,"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:great_lighthouse footprint=32")[0]=="PASS"
+    assert classify("witness",0,"")[0]=="ERROR"
     assert len({tuple(c[1:]) for c in DIMENSION_CASES})==10
     icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
     assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd
