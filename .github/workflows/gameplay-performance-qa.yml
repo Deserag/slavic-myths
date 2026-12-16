@@ -21,6 +21,7 @@ jobs:
         shard:
           - perf-ships
           - perf-swim
+          - perf-water-combat
           - perf-accessories
           - perf-region-near
           - perf-region-east
