@@ -11,6 +11,7 @@ allprojects { p -> afterEvaluate {
     p.sourceSets {
         performanceQa {
             java.srcDir 'tools/performance-qa'
+            resources.srcDir 'tools/world-load-qa-resources'
             compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
             runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
         }
@@ -26,6 +27,14 @@ allprojects { p -> afterEvaluate {
                 systemProperty 'slavicmyths.perfqa.x', (p.findProperty('perfQaX') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.z', (p.findProperty('perfQaZ') ?: '0').toString()
                 systemProperty 'slavicmyths.perfqa.side', (p.findProperty('perfQaSide') ?: '8').toString()
+            }
+        }
+    } else if (selected == 'performanceAccessoryLoad') {
+        p.neoForge.runs {
+            performanceAccessoryLoad {
+                type = 'gameTestServer'
+                programArgument '--nogui'
+                systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_loadqa'
             }
         }
     } else if (!(selected in ['ocean26Checks','marineArmorTests','accessories278Checks','pharaohkaTests'])) {
