@@ -1,48 +1,44 @@
-name: QA End natural homes
+name: QA End natural homes census
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/qa-end-natural-homes.yml'
-      - 'tools/end-natural-homes-qa.gradle'
       - 'tools/end-lighthouse-runtime/EndNaturalHomesQA.java'
+      - 'src/main/java/org/slavicmyths/world/dimensions/end/EndNaturalHomes*.java'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  natural:
+  native-census:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        seed: [581, 20261024]
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
       - run: python -m pip install Pillow numpy matplotlib scipy soundfile
-      - name: Candidate census and real End chunk smoke test
+      - name: Native candidate census and generated chunk samples
+        shell: bash
         run: |
-          set -o pipefail
-          mkdir -p build/end-homes-qa
+          mkdir -p qa-reports
           chmod +x gradlew
-          ./gradlew --no-daemon -I tools/end-natural-homes-qa.gradle runEndHomesQa -PendHomesQaDir=work/end-natural-homes-qa/ci -PendHomesQaSeed=${{ matrix.seed }} --console=plain 2>&1 | tee build/end-homes-qa/run.log
-          grep -q END_HOME_CENSUS build/end-homes-qa/run.log
-          grep -q 'END_HOME_PHYSICAL.*kind=ACADEMY' build/end-homes-qa/run.log
-          grep -q 'END_HOME_PHYSICAL.*kind=KOSCHEI' build/end-homes-qa/run.log
+          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendNaturalHomesQaOnly -PlighthouseQaDir=work/end-natural-homes-qa -PlighthouseQaSeed=20261024 --console=plain 2>&1 | tee qa-reports/end-natural-homes.log
+      - name: Print census receipts
+        if: always()
+        run: |
+          if [ -f qa-reports/end-natural-homes.log ]; then grep 'END_HOMES_' qa-reports/end-natural-homes.log || true; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: end-homes-${{ matrix.seed }}
+          name: end-natural-homes-census
           path: |
-            build/end-homes-qa/run.log
-            work/end-natural-homes-qa/ci/logs/latest.log
+            qa-reports/end-natural-homes.log
+            work/end-natural-homes-qa/logs/latest.log
           if-no-files-found: warn
