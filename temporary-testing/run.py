@@ -38,6 +38,13 @@ def gradle(*args):
     wrapper = "gradlew.bat" if os.name == "nt" else "./gradlew"
     return [wrapper, "--no-daemon", "--console=plain", *args]
 
+def launch_command(cmd, windows):
+    if not windows or not cmd[0].lower().endswith(".bat"):
+        return cmd
+    # Pass a raw CreateProcess command line: cmd.exe does not understand
+    # the backslash-escaped quotes produced by a second list2cmdline pass.
+    return 'cmd.exe /d /s /c "' + subprocess.list2cmdline(cmd) + '"'
+
 def py(path, *args):
     return [sys.executable, path, *args]
 
@@ -218,7 +225,7 @@ def execute(name, spec, run):
     try:
         with log.open("wb") as stream, (folder / "system-samples.jsonl").open("a", encoding="utf-8", buffering=1) as journal:
             # A Windows batch wrapper needs cmd.exe; all arguments originate in this manifest.
-            launch = cmd if os.name != "nt" or not cmd[0].endswith(".bat") else ["cmd.exe", "/d", "/s", "/c", subprocess.list2cmdline(cmd)]
+            launch = launch_command(cmd, os.name == "nt")
             p = subprocess.Popen(launch, cwd=ROOT, stdout=stream, stderr=subprocess.STDOUT,
                                  start_new_session=os.name != "nt",
                                  creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0)
@@ -387,6 +394,10 @@ def self_test():
     assert any(arg.startswith("-Dorg.gradle.jvmargs=-Xmx1280m ") for arg in icon_cmd)
     assert "-PinventoryIcons" in icon_cmd and icon_cmd[-1] == "runClient"
     assert "-PwithoutJei" not in catalog(OUT / "dummy")["end-fps"][0]
+    probe = ["gradlew.bat", "--no-daemon", "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8", "runClient"]
+    assert launch_command(probe, True) == 'cmd.exe /d /s /c "gradlew.bat --no-daemon "-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8" runClient"'
+    assert launch_command(probe, False) == probe
+    assert launch_command(["python.exe", "script.py"], True) == ["python.exe", "script.py"]
     print("Runner self-test PASS")
 
 def main():
