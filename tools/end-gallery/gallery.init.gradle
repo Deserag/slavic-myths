@@ -14,15 +14,18 @@ gradle.projectsEvaluated {
     def dimensions = p.hasProperty('dimensionGallery')
     client.systemProperty 'slavicmyths.dimensionGallery', dimensions.toString()
     def bossVisuals = p.hasProperty('bossVisuals')
+    def inventoryIcons = p.hasProperty('inventoryIcons')
+    if (inventoryIcons && (dimensions || bossVisuals)) throw new GradleException('Inventory icons require a separate QA profile')
+    client.systemProperty 'slavicmyths.inventoryIcons', inventoryIcons.toString()
     client.systemProperty 'slavicmyths.academyStageTwo', p.hasProperty('academyStageTwo').toString()
     client.systemProperty 'slavicmyths.bossVisuals', bossVisuals.toString()
-    client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals).toString()
+    client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals && !inventoryIcons).toString()
     client.systemProperty 'slavicmyths.endGalleryNatural', p.hasProperty('endGalleryNatural') ? 'true' : 'false'
     client.gameDirectory = p.file(p.property('endGalleryDir'))
     client.systemProperty 'shipqa.isolated', 'true'
     client.systemProperty 'shipqa.visible', 'true'
-    if (!bossVisuals) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
+    if (!bossVisuals && !inventoryIcons) client.programArguments.addAll '--quickPlaySingleplayer', dimensions ? 'NetherAndEndGallery' : 'EndGallery'
     client.programArguments.addAll '--width', '960', '--height', '540'
-    client.jvmArgument(bossVisuals ? '-Xmx2200M' : '-Xmx2400M')
+    client.jvmArgument((bossVisuals || inventoryIcons) ? '-Xmx2200M' : '-Xmx2400M')
     client.jvmArgument '-XX:ActiveProcessorCount=4'
 }
