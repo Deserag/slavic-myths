@@ -15,6 +15,7 @@ import net.neoforged.neoforge.gametest.*;
 public final class StructureFrequencyGameTests {
  private static final List<String> IDS=List.of("slavicmyths:desert_trial_dungeon","slavicmyths:badlands_trial_dungeon","slavicmyths:winter_trial_dungeon","slavicmyths:savanna_trial_dungeon","slavicmyths:sun_temple","slavicmyths:basilisk_temple","minecraft:igloo","minecraft:desert_pyramid");
  private static final long[] SEEDS={5821555,20261205};
+ private static final int[] BASELINE_ACCEPTED={0,4,4,3,3,0,0,1};
  @GameTest(template="empty",timeoutTicks=2400) public static void normalWorldFrequencySurvey(GameTestHelper h){
   var w=h.getLevel();
   var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
@@ -29,6 +30,9 @@ public final class StructureFrequencyGameTests {
   final ChunkGenerator generator;
   int typeIndex,seedIndex,cell,biomes,accepted,witness,examined;
   boolean done;
+  long totalNanos,maxNanos;
+  int slowSamples;
+  int heightChecks;
   Structure structure;
   RandomSpreadStructurePlacement placement;
   RandomState state;
@@ -52,13 +56,34 @@ public final class StructureFrequencyGameTests {
     var c=placement.getPotentialStructureChunk(seed,x*placement.spacing(),z*placement.spacing());
     var b=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,state.sampler());
     if(structure.biomes().contains(b))biomes++;
-    if(generate(seed,c).isValid())accepted++;
+    // Check native height semantics independently, outside the per-candidate timing.
+    if(cell==0||cell==32){
+     var context=new Structure.GenerationContext(w.registryAccess(),generator,generator.getBiomeSource(),state,w.getStructureManager(),seed,c,w,structure.biomes()::contains);
+     try(var samples=org.slavicmyths.worldgen.StructureCoverageService.sampleTerrain(context)){
+      for(var map:List.of(Heightmap.Types.OCEAN_FLOOR_WG,Heightmap.Types.WORLD_SURFACE_WG)){
+       int px=c.getMiddleBlockX(),pz=c.getMiddleBlockZ();
+       int nativeHeight=generator.getBaseHeight(px,pz,map,w,state);
+       int cached=org.slavicmyths.worldgen.StructureCoverageService.singleBaseHeight(generator,px,pz,map,w,state);
+       h.assertTrue(nativeHeight==cached,"exact vanilla terrain height "+name+" "+c+" "+map);
+       h.assertTrue(cached==org.slavicmyths.worldgen.StructureCoverageService.singleBaseHeight(generator,px,pz,map,w,state),"cached height changed");
+       heightChecks++;
+      }
+     }
+    }
+    long before=System.nanoTime();
+    var start=generate(seed,c);long duration=System.nanoTime()-before;
+    totalNanos+=duration;maxNanos=Math.max(maxNanos,duration);
+    if(duration>50_000_000L)slowSamples++;
+    if(start.isValid())accepted++;
+    if(duration>500_000_000L)System.out.println("STRUCTURE_FREQUENCY_SLOW id="+name+" seed="+seed+" chunk="+c+" ms="+duration/1e6);
     examined++;
     if(++cell==64){
      cell=0;
      if(++seedIndex==SEEDS.length){
       System.out.println("STRUCTURE_FREQUENCY id="+name+" cells="+(64*SEEDS.length)+" centerBiomeSamples="+biomes+" accepted="+accepted+" spacingChunks="+placement.spacing()+" sampledKm2="+(2*Math.pow(8*16*placement.spacing()/1000.0,2)));
-      seedIndex=0;biomes=0;accepted=0;typeIndex++;
+      System.out.println("STRUCTURE_FREQUENCY_TIMING id="+name+" mean_ms="+totalNanos/1e6/(64*SEEDS.length)+" max_ms="+maxNanos/1e6+" over50="+slowSamples);
+      h.assertTrue(accepted==BASELINE_ACCEPTED[typeIndex],"fixed-seed placement regression "+name+" expected="+BASELINE_ACCEPTED[typeIndex]+" actual="+accepted);
+      seedIndex=0;biomes=0;accepted=0;totalNanos=0;maxNanos=0;slowSamples=0;typeIndex++;
      }
     }
     return;
@@ -71,7 +96,8 @@ public final class StructureFrequencyGameTests {
    h.assertTrue(found,"related/vanilla natural structure remains available in matching normal-world biome "+name);
    if(++witness==2){
     h.assertTrue(examined==IDS.size()*SEEDS.length*64,"complete frequency survey");
-    done=true;System.out.println("STRUCTURE_FREQUENCY_COMPLETE cells="+examined+" witnesses="+witness);
+    h.assertTrue(heightChecks==64,"complete exact height checks");
+    done=true;System.out.println("STRUCTURE_FREQUENCY_COMPLETE cells="+examined+" witnesses="+witness+" height_checks="+heightChecks);
     h.succeed();
    }
   }
