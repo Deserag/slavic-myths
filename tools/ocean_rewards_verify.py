@@ -27,7 +27,7 @@ rows = [line.split("\t") for line in catalog.splitlines() if line and not line.s
 for item in ids:
     match = [row for row in rows if row[0] == item]
     assert len(match) == 1, f"Creative catalog missing or duplicate: {item}"
-    assert match[0][1] == "resources"
+    assert match[0][1] == "trophies"
     path = resources / "models/item" / (item + ".json")
     model = json.loads(path.read_text(encoding="utf-8"))
     assert model["parent"] == "minecraft:item/generated"

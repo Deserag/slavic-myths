@@ -3,8 +3,9 @@ from pathlib import Path
 import json
 
 TAB_NAMES = {
-    'slavicmyths': ('Основное', 'Main'),
-    'resources': ('Материалы и трофеи', 'Materials & Trophies'),
+    'slavicmyths': ('Исследование и приключения', 'Exploration & Adventure'),
+    'resources': ('Материалы и компоненты', 'Materials & Components'),
+    'trophies': ('Трофеи и находки', 'Trophies & Finds'),
     'farming': ('Растения и земледелие', 'Plants & Farming'),
     'food': ('Еда и напитки', 'Food & Drinks'),
     'weapons': ('Оружие', 'Weapons'),
