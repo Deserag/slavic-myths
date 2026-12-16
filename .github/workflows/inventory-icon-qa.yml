@@ -1,0 +1,44 @@
+name: Inventory icon client QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/inventory-icon-qa.yml'
+      - 'tools/end-gallery/InventoryIconAudit.java'
+      - 'tools/end-gallery/gallery.init.gradle'
+      - 'temporary-testing/run.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build and graphics prerequisites
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1
+          chmod +x gradlew
+      - name: Validate QA orchestrator
+        run: python temporary-testing/run.py --self-test
+      - name: Compile isolated icon QA client
+        run: ./gradlew --no-daemon --console=plain -I tools/end-gallery/gallery.init.gradle -PinventoryIcons -PendGalleryDir=build/qa-inventory-compile compileMergeSafetyJava
+      - name: Render every registered item
+        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 python temporary-testing/run.py inventory-icons
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventory-icon-audit
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 14
