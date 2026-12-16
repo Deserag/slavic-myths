@@ -145,7 +145,7 @@ tasks.register('verifyDeadBogResources') {
             def image = javax.imageio.ImageIO.read(new File(assets, "textures/item/${id}.png"))
             require(image != null && image.width == 32 && image.height == 32 && image.colorModel.hasAlpha(), "32x32 transparent texture " + id)
             require(catalog.count { row -> row && row[0] == id } == 1 &&
-                    catalog.any { row -> row == [id, 'resources', 'deadbog'] }, "creative catalog " + id)
+                    catalog.any { row -> row == [id, 'trophies', 'deadbog'] }, "creative catalog " + id)
             locales.each { locale ->
                 def name = locale["item.slavicmyths.${id}"]
                 require(name instanceof String && !name.trim().isEmpty(), "missing item translation " + id)
