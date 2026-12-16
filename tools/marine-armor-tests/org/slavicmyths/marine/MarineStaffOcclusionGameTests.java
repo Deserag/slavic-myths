@@ -1,4 +1,7 @@
 package org.slavicmyths.marine;
+import org.slavicmyths.content.weapons.marine.MarineWeapons;
+import org.slavicmyths.content.weapons.marine.MarineWeaponAbilities;
+import org.slavicmyths.content.weapons.marine.MarineWeaponState;
 
 import java.util.UUID;
 import com.mojang.authlib.GameProfile;
@@ -36,9 +39,9 @@ public final class MarineStaffOcclusionGameTests {
             MarineWeaponAbilities.tick(
                 new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
         t.assertTrue(target.getHealth() == initial, "Abyss staff hit through a solid wall");
-        t.assertTrue(player.getPersistentData().getLong(MarineWeaponAbilities.PREFIX + "staffShot") == now + 40,
+        t.assertTrue(player.getPersistentData().getLong(MarineWeaponState.PREFIX + "staffShot") == now + 40,
             "Blocked travelling pulse should still consume the 40-tick cooldown");
-        t.assertTrue(player.getPersistentData().getInt(MarineWeaponAbilities.PREFIX + "shotTicks") <= 0,
+        t.assertTrue(player.getPersistentData().getInt(MarineWeaponState.PREFIX + "shotTicks") <= 0,
             "Staff projectile did not stop at the wall");
         target.discard();
         player.discard();
