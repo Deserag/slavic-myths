@@ -2,13 +2,50 @@ param(
  [ValidatePattern('^[a-z0-9-]+$')][string]$Name,
  [long]$Seed=30001,
  [ValidateSet('census','yaga-flat','yaga-slope','yaga-cliff','yaga-forest','yaga-restart','baseline','story','legacy','survey')][string]$Mode='census',
- [switch]$Resume,[switch]$SkipBuild
+ [switch]$Resume,[switch]$SkipBuild,[switch]$ReceiptOnly
 )
 $ErrorActionPreference='Stop'
 $qaRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $qaWork=[IO.Path]::GetFullPath((Join-Path $qaRoot 'work'))
 $qaDirectory=[IO.Path]::GetFullPath((Join-Path $qaWork ('issue300-'+$Name)))
 if(-not $Name -or -not $qaDirectory.StartsWith($qaWork+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid isolated world path'}
+function Test-QaReceipt {
+ $qaResult=Join-Path $qaDirectory $(if($Mode -eq 'census'){'census300.json'}elseif($Mode.StartsWith('yaga')){'yaga300-'+$Mode+'.json'}elseif($Mode -eq 'story'){'story300.json'}elseif($Mode -eq 'legacy'){'legacy300.json'}elseif($Mode -eq 'survey'){'survey300.json'}else{'worldgen300.json'})
+ if(-not (Test-Path -LiteralPath $qaResult)){throw 'Server produced no receipt'}
+ $qaReceipt=Get-Content -LiteralPath $qaResult -Raw | ConvertFrom-Json
+ if($qaReceipt.error){throw ('Native scenario failed: '+$qaReceipt.error)}
+ if($Mode -eq 'census'){
+  $samples=@($qaReceipt.samples)
+  if($samples.Count -ne 4){throw "Incomplete census: $($samples.Count)/4 regions; see $qaResult"}
+  $regions=@(foreach($sample in $samples){
+   $coords=@($sample.region)
+   if($coords.Count -ne 2){throw 'Invalid census coordinate pair'}
+   foreach($coord in $coords){
+    if(($coord -isnot [int] -and $coord -isnot [long] -and $coord -isnot [double] -and $coord -isnot [decimal]) -or ($coord -ne 0 -and $coord -ne 1)){
+     throw "Invalid census region coordinate: $coord"
+    }
+   }
+   '{0},{1}' -f ([int]$coords[0]),([int]$coords[1])
+  })
+  $regions=@($regions | Sort-Object -Unique)
+  if(($regions -join ';') -ne '0,0;0,1;1,0;1,1'){throw "Unexpected census regions: $($regions -join ';')"}
+  if([long]$qaReceipt.seed -ne $Seed){throw "Census seed mismatch: expected $Seed, got $($qaReceipt.seed)"}
+  $failed=@($samples | Where-Object {$_.status -notlike 'PASS*'})
+  if($failed.Count -gt 0){
+   $failed | ConvertTo-Json -Depth 12 | Out-Host
+   throw "Census failed in $($failed.Count)/4 regions; see $qaResult"
+  }
+  Write-Host 'PASS census: all four regions verified'
+ }
+ if($Mode -eq 'story' -and $qaReceipt.status -ne 'PASS_STORY_SERVICE_ONLY'){throw 'Story placement service failed'}
+ if($Mode.StartsWith('yaga') -and $qaReceipt.status -ne 'PASS_SCOPED_FIXTURE'){throw 'Yaga scenario has failed checks'}
+ Write-Output $qaResult
+}
+if($ReceiptOnly){
+ Write-Host 'Receipt-only validation; no build, no Minecraft launch'
+ Test-QaReceipt
+ return
+}
 $qaGames=Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^javaw?\.exe$' -and $_.CommandLine -match 'net\.neoforged\.devlaunch\.Main|org\.multimc\.EntryPoint|cpw\.mods\.bootstraplauncher' }
 if($qaGames){throw 'A Minecraft process already exists; no second process will be started'}
 $qaMarker=Join-Path $qaDirectory '.issue300-owned'
@@ -73,24 +110,5 @@ try{
  Invoke-QaNative -Executable $python.Executable -Arguments (@($python.Prefix)+@('-X','utf8','tools/verify_current_resources.py')) -Stage 'resources'
  Get-ChildItem -LiteralPath build/libs -Filter '*.jar' | Get-FileHash -Algorithm SHA256 | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $qaDirectory ('jar-'+$Mode+'.json'))
  Invoke-QaNative -Executable $gradle -Arguments @('--no-daemon','--console=plain','-I','tools/worldgen300.gradle','runWorldgen300Server',"-Pqa300Run=$Name","-Pqa300Mode=$Mode",'--max-workers=1','-Dorg.gradle.jvmargs=-Xmx1024M -XX:ActiveProcessorCount=2') -Stage 'runtime'
- $qaResult=Join-Path $qaDirectory $(if($Mode -eq 'census'){'census300.json'}elseif($Mode.StartsWith('yaga')){'yaga300-'+$Mode+'.json'}elseif($Mode -eq 'story'){'story300.json'}elseif($Mode -eq 'legacy'){'legacy300.json'}elseif($Mode -eq 'survey'){'survey300.json'}else{'worldgen300.json'})
- if(-not (Test-Path -LiteralPath $qaResult)){throw 'Server produced no receipt'}
- $qaReceipt=Get-Content -LiteralPath $qaResult -Raw | ConvertFrom-Json
- if($qaReceipt.error){throw ('Native scenario failed: '+$qaReceipt.error)}
- if($Mode -eq 'census'){
-  $samples=@($qaReceipt.samples)
-  if($samples.Count -ne 4){throw "Incomplete census: $($samples.Count)/4 regions; see $qaResult"}
-  $regions=@($samples | ForEach-Object {$_.region -join ','} | Sort-Object -Unique)
-  if(($regions -join ';') -ne '0,0;0,1;1,0;1,1'){throw "Unexpected census regions: $($regions -join ';')"}
-  if([long]$qaReceipt.seed -ne $Seed){throw "Census seed mismatch: expected $Seed, got $($qaReceipt.seed)"}
-  $failed=@($samples | Where-Object {$_.status -notlike 'PASS*'})
-  if($failed.Count -gt 0){
-   $failed | ConvertTo-Json -Depth 12 | Out-Host
-   throw "Census failed in $($failed.Count)/4 regions; see $qaResult"
-  }
-  Write-Host 'PASS census: all four regions verified'
- }
- if($Mode -eq 'story' -and $qaReceipt.status -ne 'PASS_STORY_SERVICE_ONLY'){throw 'Story placement service failed'}
- if($Mode.StartsWith('yaga') -and $qaReceipt.status -ne 'PASS_SCOPED_FIXTURE'){throw 'Yaga scenario has failed checks'}
- Write-Output $qaResult
+ Test-QaReceipt
 }finally{Pop-Location}
