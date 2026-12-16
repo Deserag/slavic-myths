@@ -26,7 +26,7 @@ import net.neoforged.neoforge.client.event.RenderHandEvent;
 import org.slavicmyths.content.weapons.academy.AcademyRewards;
 import org.slavicmyths.content.weapons.academy.AcademyWeaponSpec;
 
-/** The original reliefs are attached to the forearm, with a hollow cuff behind them.
+/** One fitted arm mesh per glove; inventory icons are never drawn on the player.
  * The second bracer is a render of the same real stack, not a second inventory item. */
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class AcademyWornWeapons {
@@ -34,7 +34,7 @@ public final class AcademyWornWeapons {
  public static boolean isWorn(ItemStack stack){var spec=AcademyRewards.spec(stack);return spec==AcademyWeaponSpec.MENTOR||spec==AcademyWeaponSpec.ALCHEMY;}
  private static boolean pair(ItemStack stack){return AcademyRewards.spec(stack)==AcademyWeaponSpec.MENTOR;}
  private static ModelResourceLocation model(String id,String suffix){return ModelResourceLocation.standalone(ResourceLocation.fromNamespaceAndPath("slavicmyths","item/"+id+suffix));}
- public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS){e.register(model(id,"_held"));e.register(model(id,"_cuff"));}}
+ public static void registerModels(ModelEvent.RegisterAdditional e){for(String id:IDS)e.register(model(id,"_cuff"));}
  public static void layers(EntityRenderersEvent.AddLayers e){for(var skin:e.getSkins()){PlayerRenderer r=e.getSkin(skin);if(r!=null)r.addLayer(new WornLayer(r));}}
  private static ModelPart arm(PlayerModel<?> model,HumanoidArm side){return side==HumanoidArm.LEFT?model.leftArm:model.rightArm;}
  private static void mesh(ItemStack stack,String id,String suffix,PoseStack pose,MultiBufferSource out,int light){
@@ -46,14 +46,9 @@ public final class AcademyWornWeapons {
   String id=IDS[mentor?0:1];float center=(side==HumanoidArm.LEFT?1:-1)*(slim?.5F:1F),width=slim?.8F:1F;
   pose.pushPose();try{
    // Native arm coordinates: shoulder pivot, y down, hand ends at y=10.
-   pose.translate(center/16F,(mentor?6.0F:6.4F)/16F,0);
-   pose.mulPose(Axis.XP.rotationDegrees(180));pose.scale(width,mentor?1F:.92F,1);
+   pose.translate(center/16F,6.15F/16F,0);
+   pose.mulPose(Axis.XP.rotationDegrees(180));pose.scale(width,1F,1F);
    mesh(stack,id,"_cuff",pose,out,light);
-   // Original textured relief on the outside of the forearm, not inside the fist.
-   pose.translate(0,0,2.46F/16F);
-   pose.scale(mentor?.99F:.93F,mentor?.91F:.76F,.15F);
-   pose.translate(-(mentor?.2857F:.6177F)/16F,-(mentor?-.4286F:1.3235F)/16F,0);
-   mesh(stack,id,"_held",pose,out,light);
   }finally{pose.popPose();}
  }
  private static final class WornLayer extends RenderLayer<AbstractClientPlayer,PlayerModel<AbstractClientPlayer>>{

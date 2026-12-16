@@ -57,12 +57,17 @@ for lang in ["ru_ru","en_us"]:
   key="skill.slavicmyths.academy."+icon
   assert data.get(key) and data.get(key+".desc"),(lang,key)
  for item in ids: assert data.get("item.slavicmyths."+item),(lang,item)
-# Worn geometry preserves the original item relief; every cuff has a hollow arm opening.
+# Worn geometry is a single fitted mesh with a hollow arm opening, not an icon laid over a cuff.
 for item in ["academy_mentor_bracers","academy_alchemist_gauntlet"]:
  cuff=json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())
- assert len(cuff["elements"])>=24
+ assert 24<=len(cuff["elements"])<=500
+ assert set(cuff["textures"].values())=={"slavicmyths:item/academy_materials"},item
  for el in cuff["elements"]:
-  assert not (el["from"][0]<8<el["to"][0] and el["from"][2]<8<el["to"][2]),item
+  assert not (el["from"][0]<10.25 and el["to"][0]>5.75 and el["from"][2]<10.25 and el["to"][2]>5.75),item
+ assert max(el["to"][2] for el in cuff["elements"])<=11.3,item
+worn_source=(src/"client/AcademyWornWeapons.java").read_text(encoding="utf-8")
+assert 'mesh(stack,id,"_held"' not in worn_source
+assert 'mesh(stack,id,"_cuff"' in worn_source
 anchor=json.loads((assets/"models/item/storm_anchor_held.json").read_text())
 with Image.open(assets/"textures/item/marine_redesign/storm_anchor.png") as im:
  expected={(x,y) for y in range(32) for x in range(32) if im.convert("RGBA").getpixel((x,y))[3]}
@@ -78,6 +83,8 @@ def check_coplanar(elements):
     bound="to" if side else "from"
     if abs(a[bound][axis]-b[bound][axis])>1e-6: continue
     assert not all(min(a["to"][k],b["to"][k])-max(a["from"][k],b["from"][k])>1e-6 for k in range(3) if k!=axis), (face,a,b)
+for item in ["academy_mentor_bracers","academy_alchemist_gauntlet"]:
+ check_coplanar(json.loads((assets/"models/item"/(item+"_cuff.json")).read_text())["elements"])
 check_coplanar(json.loads((assets/"models/item/morovoy_staff.json").read_text())["base"]["elements"])
 for form in ["dagger","sword","hammer","axe","spear","staff"]:
  check_coplanar(json.loads((assets/"models/item"/("academy_arsenal_"+form+"_held.json")).read_text())["elements"])
