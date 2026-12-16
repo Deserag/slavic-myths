@@ -1,3 +1,6 @@
 {
-  "parent": "slavicmyths:block/path_stone"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slavicmyths:item/path_stone"
+  }
 }
