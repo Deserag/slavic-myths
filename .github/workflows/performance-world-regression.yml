@@ -1,0 +1,79 @@
+name: Worldgen and accessory performance regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/performance-world-regression.yml'
+      - 'src/main/java/org/slavicmyths/worldgen/StructureCoverageService.java'
+      - 'src/main/java/org/slavicmyths/dungeon/DungeonStructure.java'
+      - 'src/main/java/org/slavicmyths/badlands/temple/BasiliskTempleStructure.java'
+      - 'src/main/resources/data/curios/tags/item/**'
+      - 'tools/accessories278-tests/org/slavicmyths/dungeon/StructureFrequencyGameTests.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard:
+          - perf-structure-frequency
+          - perf-accessories
+          - perf-large-region-0-0
+          - perf-large-region-16-0
+          - perf-large-region-0-16
+          - perf-large-region-16-16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Validate runner
+        run: python temporary-testing/run.py --self-test
+      - name: Run isolated regression
+        run: python temporary-testing/run.py ${{ matrix.shard }}
+      - name: Print diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          for p in pathlib.Path('qa-reports').glob('*/summary.json'):
+              print('PERF_QA_SUMMARY',p.read_text(encoding='utf-8'))
+              for folder in p.parent.iterdir():
+                  if not folder.is_dir():
+                      continue
+                  for name in ('tick-summary.json','region.json'):
+                      src=folder/name
+                      if src.is_file():
+                          data=json.loads(src.read_text(encoding='utf-8'))
+                          if name=='region.json':
+                              waits=sorted(c['full_wait_ms'] for c in data.pop('chunks',[]))
+                              if waits:
+                                  data['chunk_wait_max_ms']=waits[-1]
+                                  data['chunk_wait_p95_ms']=waits[(95*len(waits)+99)//100-1]
+                          print('PERF_QA_DIAGNOSTIC',folder.name,name,json.dumps(data,ensure_ascii=False))
+                  log=folder/'console.log'
+                  if log.is_file():
+                      pattern=r'error:|failed at |required tests (?:passed|failed)|STRUCTURE_FREQUENCY|RELATED_STRUCTURE_NOISE|PERF_REGION_COMPLETE|ACCESSORY_NATIVE_CATALOG_COUNT|Can.t keep up'
+                      print('\n'.join(x for x in log.read_text(encoding='utf-8',errors='replace').splitlines() if re.search(pattern,x,re.I)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.shard }}
+          path: qa-reports/*.zip
+          if-no-files-found: warn
+          retention-days: 14
