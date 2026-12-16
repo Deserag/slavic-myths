@@ -13,5 +13,49 @@
   },
   "textures": {
     "particle": "slavicmyths:item/steppe_redesign/skarapeya_whip"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_0"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0.16666666666666666
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_1"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0.3333333333333333
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_2"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0.5
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_3"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0.6666666666666666
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_4"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 0.8333333333333334
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_5"
+    },
+    {
+      "predicate": {
+        "slavicmyths:skarapeya_whip_pose": 1
+      },
+      "model": "slavicmyths:item/steppe_redesign/skarapeya_whip_pose_6"
+    }
+  ]
 }
