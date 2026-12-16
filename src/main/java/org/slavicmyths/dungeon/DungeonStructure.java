@@ -1,7 +1,6 @@
 package org.slavicmyths.dungeon;
 
 import org.slavicmyths.world.structures.StructureRegistry;
-import org.slavicmyths.world.structures.StructureTerrain;
 
 import java.util.*;
 import com.mojang.serialization.MapCodec;
@@ -35,7 +34,9 @@ public final class DungeonStructure extends Structure {
     private DungeonStructure(StructureSettings settings,String region){super(settings);this.region=region;this.badlands=region.equals("badlands");}
     @Override public StructureType<?> type(){return switch(region){case "badlands"->BADLANDS_TYPE.get();case "winter"->WINTER_TYPE.get();case "savanna"->SAVANNA_TYPE.get();default->TYPE.get();};}
     private int height(GenerationContext c,int x,int z,Heightmap.Types type){
-        if(badlands)return StructureTerrain.cachedHeight(c,x,z,type);
+        // Native height queries stop at the requested opacity predicate.
+        // In rough terrain most candidates fail the biome or slope check before
+        // asking for a second heightmap; don't construct the entire noise column.
         return singleHeight(c,x,z,type);
     }
     private int singleHeight(GenerationContext c,int x,int z,Heightmap.Types type){
