@@ -23,6 +23,7 @@ jobs:
           - perf-swim
           - perf-water-combat
           - perf-accessories
+          - perf-structure-frequency
           - perf-region-near
           - perf-region-east
           - perf-region-west
@@ -44,6 +45,30 @@ jobs:
         run: python temporary-testing/run.py --self-test
       - name: Run isolated gameplay or natural-region shard
         run: python temporary-testing/run.py ${{ matrix.shard }}
+      - name: Print measured results and failure evidence
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          for p in pathlib.Path('qa-reports').glob('*/summary.json'):
+              print('PERF_QA_SUMMARY', p.read_text(encoding='utf-8'))
+              for folder in p.parent.iterdir():
+                  if not folder.is_dir():
+                      continue
+                  for name in ('tick-summary.json', 'region.json'):
+                      src = folder / name
+                      if src.is_file():
+                          data = json.loads(src.read_text(encoding='utf-8'))
+                          if name == 'region.json':
+                              data.pop('chunks', None)
+                          print('PERF_QA_DIAGNOSTIC', folder.name, name, json.dumps(data, ensure_ascii=False))
+                  log = folder / 'console.log'
+                  if log.is_file():
+                      lines = log.read_text(encoding='utf-8', errors='replace').splitlines()
+                      pattern = r'error:|failed at |required tests (?:passed|failed)|STRUCTURE_FREQUENCY|RELATED_STRUCTURE_NOISE|PERF_REGION_COMPLETE|Can.t keep up'
+                      for line in [x for x in lines if re.search(pattern, x, re.I)][-80:]:
+                          print(line)
+          PY
       - name: Upload diagnostics even on failure
         if: always()
         uses: actions/upload-artifact@v4
