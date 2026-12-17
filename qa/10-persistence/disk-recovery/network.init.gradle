@@ -1,0 +1,23 @@
+import groovy.json.JsonOutput
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+ p.sourceSets { diskRecoveryQa { java.srcDir 'qa/10-persistence/disk-recovery/java' } }
+ p.sourceSets.diskRecoveryQa.compileClasspath += p.sourceSets.main.output+p.sourceSets.main.compileClasspath
+ p.sourceSets.diskRecoveryQa.runtimeClasspath += p.sourceSets.main.runtimeClasspath
+ p.tasks.named('compileDiskRecoveryQaJava'){dependsOn p.tasks.named('classes')}
+ p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.diskRecoveryQa)
+ def root=p.file('qa/output/disk-recovery').canonicalFile
+ p.neoForge.runs {
+  diskRecoveryQa { server();programArgument '--nogui';gameDirectory=new File(root,'server');jvmArgument '-Xmx2304m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.diskrecovery',root.absolutePath }
+ }
+} }
+gradle.projectsEvaluated { def p=gradle.rootProject
+ if(!p.hasProperty('exportDiskRecoveryQa')) throw new GradleException('Disk recovery profile must be exported')
+ p.tasks.named('runDiskRecoveryQa'){doFirst {
+  def output=p.file('qa/output/disk-recovery/launch.json');output.parentFile.mkdirs()
+  def launch=[javaLauncher.get().executablePath.asFile.absolutePath]
+  launch.addAll(allJvmArgs);launch.addAll(jvmArgumentProviders.collectMany { it.asArguments().toList() })
+  launch.addAll(['-cp',classpathProvider.asPath]);if(mainClass.present)launch.add(mainClass.get());launch.addAll(args)
+  output.text=JsonOutput.prettyPrint(JsonOutput.toJson([command:launch,environment:environmentProperty.get(),directory:gameDirectory.get().asFile.absolutePath]))
+  throw new org.gradle.api.tasks.StopExecutionException('Exported QA launch; game not started by Gradle')
+ }; def capture=actions.remove(0);actions.add(actions.size()-1,capture) }
+}
