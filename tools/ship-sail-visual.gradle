@@ -23,7 +23,7 @@ allprojects { afterEvaluate {
       if (project.findProperty('shipSailMp') == 'guest')
         programArguments.addAll('--username', 'ShipQASecond')
       programArguments.addAll('--width','1600','--height','1000')
-      jvmArgument '-Xmx3G'
+      jvmArgument (project.hasProperty('shipSailMp') ? '-Xmx2G' : '-Xmx3G')
       jvmArgument '-XX:ActiveProcessorCount=2'
       systemProperty 'shipsailvisual.output',
           file('build/ship-sail-visual/frames').absolutePath
