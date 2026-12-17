@@ -19,7 +19,8 @@ public final class SeaClientQa {
         String root=System.getProperty("slavicmyths.seaqa");if(root==null)return;
         var mc=Minecraft.getInstance();var dir=Path.of(root);
         mc.options.pauseOnLostFocus=false;mc.options.renderDistance().set(3);mc.options.framerateLimit().set(20);
-        if(joined&&mc.screen instanceof DisconnectedScreen){mc.options.keyUp.setDown(false);mc.stop();return;}
+        if(joined&&mc.screen instanceof DisconnectedScreen){System.out.println("SEA_CLIENT_DISCONNECTED stage="+last+" screen="+mc.screen.getTitle().getString());mc.options.keyUp.setDown(false);mc.stop();return;}
+        if(joined&&Files.isRegularFile(dir.resolve(Files.exists(dir.resolve("restart-mode"))?"restart-result.txt":"initial-result.txt"))){mc.options.keyUp.setDown(false);mc.stop();return;}
         if(mc.player==null||mc.level==null||mc.getSingleplayerServer()!=null)return;
         joined=true;String name=mc.getUser().getName();
         var req=dir.resolve("request.txt");if(!Files.isRegularFile(req))return;
