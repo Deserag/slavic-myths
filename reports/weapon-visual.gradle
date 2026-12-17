@@ -16,7 +16,9 @@ gradle.projectsEvaluated {
     client.systemProperty 'shipqa.visible', 'true'
     client.systemProperty 'slavicmyths.weaponVisual', 'true'
     client.programArguments.addAll '--width', '960', '--height', '540'
-    client.jvmArgument '-Xms256M'
-    client.jvmArgument '-Xmx1800M'
+    def heapMiB = (p.findProperty('weaponVisualHeapMiB') ?: '1536').toString().toInteger()
+    if (heapMiB < 1536 || heapMiB > 4096) throw new GradleException('weaponVisualHeapMiB must be 1536..4096')
+    client.jvmArgument '-Xms128M'
+    client.jvmArgument "-Xmx${heapMiB}M"
     client.jvmArgument '-XX:ActiveProcessorCount=2'
 }
