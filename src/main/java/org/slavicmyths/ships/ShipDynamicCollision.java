@@ -173,6 +173,27 @@ public final class ShipDynamicCollision {
 
 
 
+    /**
+     * Server movement validation must recognize the same physical moving shapes
+     * used by Entity.move. A broad ship proximity or a stale crew contact is
+     * not support: require an actual collision top under the player's feet.
+     */
+    public static boolean supportedWalker(Entity entity) {
+        if (!(entity instanceof net.minecraft.server.level.ServerPlayer player)
+                || !eligiblePlayer(player) || player.getAbilities().flying) return false;
+        AABB body = player.getBoundingBox();
+        double feet = body.minY;
+        AABB probe = new AABB(body.minX + .02D, feet - .24D, body.minZ + .02D,
+                body.maxX - .02D, feet + .08D, body.maxZ - .02D);
+        var shapes = new java.util.ArrayList<VoxelShape>();
+        collect(player, player.level(), probe, shapes);
+        for (VoxelShape shape : shapes)
+            for (AABB box : shape.toAabbs())
+                if (box.intersects(probe) && box.maxY >= feet - .24D
+                        && box.maxY <= feet + .08D) return true;
+        return false;
+    }
+
     private static AABB localBounds(AABB world, FirstShipEntity ship) {
         double minX = Double.POSITIVE_INFINITY, minZ = Double.POSITIVE_INFINITY;
         double maxX = Double.NEGATIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
