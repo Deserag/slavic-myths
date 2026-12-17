@@ -1,0 +1,28 @@
+{
+  "part": "equipment",
+  "chapter": "catalog_armor",
+  "section": "reference",
+  "title": "tales.entry.manual_end_armor.title",
+  "icon": "slavicmyths:end_lord_chestplate",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:end_wanderer_helmet",
+    "recipe/slavicmyths:end_wanderer_chestplate",
+    "recipe/slavicmyths:end_wanderer_leggings",
+    "recipe/slavicmyths:end_wanderer_boots",
+    "recipe/slavicmyths:end_lord_helmet",
+    "recipe/slavicmyths:end_lord_chestplate",
+    "recipe/slavicmyths:end_lord_leggings",
+    "recipe/slavicmyths:end_lord_boots",
+    "recipe/slavicmyths:academy_magister_helmet",
+    "recipe/slavicmyths:academy_magister_chestplate",
+    "recipe/slavicmyths:academy_magister_leggings",
+    "recipe/slavicmyths:academy_magister_boots"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:mother_of_dragons",
+    "slavicmyths:koschei",
+    "slavicmyths:academy_primordial_mor"
+  ]
+}
