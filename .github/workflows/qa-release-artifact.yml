@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/workflows/qa-release-artifact.yml'
       - 'qa/11-compatibility/release-artifact/**'
+      - 'qa/11-compatibility/export-runtime.gradle'
+      - 'gradle.properties'
+      - 'build.gradle'
+      - 'src/main/resources/META-INF/neoforge.mods.toml'
+      - 'src/main/resources/slavicmyths.ships.mixins.json'
   workflow_dispatch:
 permissions:
   contents: read
