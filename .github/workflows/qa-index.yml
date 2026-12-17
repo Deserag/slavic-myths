@@ -30,6 +30,8 @@ on:
       - QA multiplayer containers
       - QA multiplayer lifecycle and persistence
       - QA maritime crew cargo and reload
+      - QA production compatibility
+      - QA candidate release evidence
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes

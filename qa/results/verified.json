@@ -231,6 +231,13 @@
       "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
       "scope": "Stage 1 no client receipt; subsequent boss phase and fragment assertions not reached. QA-D006, unresolved test/product boundary."
+    },
+    {
+      "name": "Real TCP trophy pouch and chest conservation",
+      "status": "PASS",
+      "commit": "74bba629b2f03f46695f908fcf79ce1e10b96e97",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50017417573/job/154181971398",
+      "scope": "13-case suite completed successfully; two real clients, pouch isolation and reconnect, shared vanilla chest. Other specialized containers not covered."
     }
   ]
 }

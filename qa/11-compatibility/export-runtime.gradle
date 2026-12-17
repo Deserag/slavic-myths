@@ -1,0 +1,9 @@
+allprojects { p -> afterEvaluate {
+    p.tasks.register('exportQaRuntimeDependencies') {
+        doLast {
+            def files = p.configurations.runtimeClasspath.files.findAll { it.name.startsWith('curios-neoforge-') && it.name.endsWith('.jar') }
+            if (files.size()!=1) throw new GradleException('Expected exactly one Curios runtime JAR: '+files)
+            p.copy { from files; into p.file('qa/output/packaged-dependencies') }
+        }
+    }
+} }

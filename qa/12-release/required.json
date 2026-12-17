@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "policy": "A PASS requires all required workflows on exactly the candidate SHA and explicit acceptance of all planned coverage gaps. Old successes never substitute.",
+  "required": [
+    "production-java21.yml",
+    "qa-layout.yml",
+    "qa-scale-census.yml",
+    "qa-dimensions.yml",
+    "qa-worldgen-survey.yml",
+    "qa-end-natural-homes.yml",
+    "qa-end-natural-routes.yml",
+    "qa-end-progression.yml",
+    "qa-release-stability.yml",
+    "weapon-visual-regression.yml",
+    "inventory-icon-qa.yml",
+    "unified-classes-java21.yml",
+    "academy-rewards.yml",
+    "qa-multiplayer-foundation.yml",
+    "qa-multiplayer-skills.yml",
+    "qa-multiplayer-bosses.yml",
+    "qa-multiplayer-containers.yml",
+    "qa-maritime-multiplayer.yml",
+    "qa-multiplayer-lifecycle.yml",
+    "qa-compatibility.yml",
+    "qa-journey.yml"
+  ],
+  "unclosed_coverage": [
+    "Real historical world fixture: old version and source SHA required",
+    "Full marine dedicated-server crew/cargo restart",
+    "Full natural Academy/Koschei traversal and balance",
+    "Logout during live boss fight and cleanup",
+    "Actual portal use and normal-drop death",
+    "All weapon families, artistic acceptance and full current geometry",
+    "Worldgen distance/weight acceptance"
+  ]
+}

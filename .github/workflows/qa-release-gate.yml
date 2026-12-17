@@ -1,0 +1,38 @@
+name: QA candidate release evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-release-gate.yml'
+      - 'qa/12-release/**'
+  workflow_dispatch:
+    inputs:
+      strict:
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact-sha-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect exact commit evidence
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STRICT: ${{ inputs.strict || false }}
+        run: |
+          args=()
+          if [ "$STRICT" = true ]; then args+=(--strict); fi
+          python qa/12-release/gate.py --sha "$GITHUB_SHA" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-gate-evidence
+          path: qa/output/release-gate/result.json
+          if-no-files-found: error

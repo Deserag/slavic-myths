@@ -1,0 +1,87 @@
+name: QA production compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-compatibility.yml'
+      - 'qa/11-compatibility/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packaged-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [required-present, curios-missing]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Build production artifact and export dependency
+        run: chmod +x gradlew && ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/11-compatibility/export-runtime.gradle clean jar exportQaRuntimeDependencies --console=plain
+      - name: Install clean NeoForge and start actual JAR
+        run: python qa/11-compatibility/packaged_server.py --mode ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packaged-server-${{ matrix.mode }}
+          path: |
+            qa/output/packaged-${{ matrix.mode }}/*.log
+            qa/output/packaged-${{ matrix.mode }}/result.json
+            qa/output/packaged-${{ matrix.mode }}/logs/
+            qa/output/packaged-${{ matrix.mode }}/crash-reports/
+          if-no-files-found: warn
+  optional-jei:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mode: [with-jei, without-jei]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+      - name: Export native game launch
+        env:
+          QA_MODE: ${{ matrix.mode }}
+        run: |
+          flags=()
+          if [ "$QA_MODE" = without-jei ]; then flags+=(-PwithoutJei); fi
+          ./gradlew --no-daemon --max-workers=1 "${flags[@]}" -I qa/11-compatibility/client/network.init.gradle -PexportCompatQa runQaMpServer runQaMpA --console=plain
+      - name: Verify actual client recipe sync and optional JEI runtime
+        run: xvfb-run -a -s '-screen 0 1280x720x24' env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null LP_NUM_THREADS=2 python qa/11-compatibility/client/driver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optional-jei-${{ matrix.mode }}
+          path: |
+            qa/output/compat-client/*.log
+            qa/output/compat-client/*.txt
+            qa/output/compat-client/*/logs/latest.log
+            qa/output/compat-client/*/crash-reports/
+          if-no-files-found: warn
