@@ -67,6 +67,7 @@ public final class SeaServerQa {
         System.out.println("SEA_SUPPORT_PROBE deck="+onDeck+" air="+inAir+" outside="+outside);
         return onDeck&&!inAir&&!outside;
     }
+    private static String pose(ServerPlayer p){return "world="+p.position()+" local="+local(p)+" relativeY="+(p.getY()-ship.getY())+" grounded="+p.onGround()+" velocity="+p.getDeltaMovement()+" floor="+ShipDeckContact.contactFloor(ship,local(p).x(),local(p).z(),p.getY())+" support="+ShipDynamicCollision.supportedWalker(p)+" ship="+ship.position()+" yaw="+ship.shipYaw()+" moving="+ship.isMoving()+" speed="+ship.serverMovingSpeed();}
     private static boolean crew(ServerPlayer p){var l=local(p);return Math.abs(l.x()-crewX)<1.25&&Math.abs(l.z()-crewZ)<1.25&&Math.abs(p.getY()-ship.getY()-crewY)<1.0&&p.getVehicle()!=ship;}
     private static void finish(net.minecraft.server.MinecraftServer server,Path dir,String phase)throws Exception{done=true;write(dir.resolve(phase+"-result.txt"),String.join("\n",rows)+"\nSEA_QA_COMPLETE "+phase+"\n");server.halt(false);}
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
@@ -87,7 +88,7 @@ public final class SeaServerQa {
                     ship=found;config=ship.modularConfiguration();initialized=true;
                     check("SEA-06",config!=null&&config.shipClass()==ShipSectionPlan.ShipClass.MEDIUM&&ship.isNativeHull(),"same ship UUID and modular configuration restored");
                     check("SEA-07",cargo(w,Items.DIAMOND)==7&&cargo(w,Items.GOLD_INGOT)==13,"physical ship cargo restored exactly");
-                    check("SEA-08",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b),"captain seat and crew deck position restored without fixture teleport");
+                    System.out.println("SEA_RESTART_INITIAL captain="+(a.getVehicle()==ship)+" B "+pose(b));
                     ask(dir,20,"observe");return;
                 }
                 ua=a.getUUID();ub=b.getUUID();w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
@@ -106,13 +107,16 @@ public final class SeaServerQa {
                 b.teleportTo(w,ship.getX()+crewX,ship.getY()+crewY,ship.getZ()+crewZ,0,0);
                 startX=ship.getX();startZ=ship.getZ();initialized=true;ask(dir,1,"deny");return;
             }
+            if(initialized&&ship!=null&&(stage==1||stage==2||stage==3||stage==20)&&(ticks-requestedAt)%10==0)System.out.println("SEA_POSE stage="+stage+" tick="+ticks+" B "+pose(b));
             if(stage==1&&ack(dir,a,b,"deny")){
                 check("SEA-01",!ship.isMoving()&&Math.hypot(ship.getX()-startX,ship.getZ()-startZ)<.01,"non-captain network command rejected");
+                require(crew(b),"Guest already outside intended deck fixture before motion: "+pose(b));
                 require(a.startRiding(ship),"captain could not mount native hull");ask(dir,2,"forward");return;
             }
             if(stage==2&&ack(dir,a,b,"forward")){
                 check("SEA-02",ship.isMoving()&&Math.hypot(ship.getX()-startX,ship.getZ()-startZ)>.1,"client forward input detaches and moves native ship");
-                check("SEA-03",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b)&&supportProbe(w),"captain mounted, second client carried, actual moving support accepts deck and rejects air; B local="+local(b)+" y="+(b.getY()-ship.getY()));
+                boolean physicalProbe=supportProbe(w);
+                check("SEA-03",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b)&&physicalProbe,"captain mounted, second client carried, actual moving support accepts deck and rejects air; B local="+local(b)+" y="+(b.getY()-ship.getY()));
                 check("SEA-04",cargo(w,Items.DIAMOND)==7&&cargo(w,Items.GOLD_INGOT)==13,"moving palette preserves chest inventory");ask(dir,3,"observe");return;
             }
             if(stage==3&&ack(dir,a,b,"observe")){
@@ -120,6 +124,7 @@ public final class SeaServerQa {
                 write(dir.resolve("checkpoint.txt"),String.join("\n",ua.toString(),ub.toString(),shipId.toString(),xyz(anchor),xyz(cargoCell),crewX+","+crewZ+","+crewY)+"\n");finish(server,dir,"initial");return;
             }
             if(stage==20&&ack(dir,a,b,"observe")){
+                check("SEA-08",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b),"captain seat and crew deck position restored without fixture teleport; B "+pose(b));
                 check("SEA-09",ship.isAlive()&&w.getEntitiesOfClass(FirstShipEntity.class,ship.getBoundingBox().inflate(40),v->v.getUUID().equals(shipId)).size()==1,"both clients see one persisted ship");finish(server,dir,"restart");
             }
         }catch(Throwable failure){failure.printStackTrace();done=true;try{write(dir.resolve("failure.txt"),"stage="+stage+" "+failure);}catch(Exception ignored){}server.halt(false);}
