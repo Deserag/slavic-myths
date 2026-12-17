@@ -728,4 +728,164 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+
+    // EQ-W19–23: actual damage event path; normalize vanilla charge and i-frames
+    // to isolate per-hit rune behavior, not to measure natural sustained DPS.
+    private static Item endCombatWeapon(GameTestHelper t) {
+        return runeContractStack(t, "end_primordial_bone", 1).getItem();
+    }
+
+    private static net.minecraft.world.entity.monster.Pillager endCombatTarget(
+            GameTestHelper t, ServerPlayer p, double x, double z) {
+        var target = EntityType.PILLAGER.create(t.getLevel());
+        t.assertTrue(target != null, "Pillager fixture unavailable");
+        target.moveTo(p.getX() + x, p.getY(), p.getZ() + z);
+        target.setNoAi(true);
+        target.setNoGravity(true);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+        target.getAttribute(Attributes.ARMOR).setBaseValue(0);
+        target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+        target.setHealth(1000);
+        t.assertTrue(t.getLevel().addFreshEntity(target), "End target spawn rejected");
+        return target;
+    }
+
+    private static double endNativeAttack(GameTestHelper t, ServerPlayer p,
+            net.minecraft.world.entity.LivingEntity target) {
+        target.invulnerableTime = 0;
+        p.setSprinting(false);
+        p.fallDistance = 0;
+        p.attackStrengthTicker = 100;
+        float before = target.getHealth();
+        p.attack(target);
+        double loss = before - target.getHealth();
+        t.assertTrue(loss > 0, "End native attack did not damage target");
+        return loss;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSoulLeechWithLongevityFourWay(GameTestHelper t) {
+        for (int i = 0; i < 4; i++) {
+            var p = Accessories278GameTests.player(t);
+            p.moveTo(p.getX(), 200, p.getZ());
+            boolean rune = (i & 1) != 0, necklace = (i & 2) != 0;
+            weapon(t, p, endCombatWeapon(t), rune ? "stolen_soul_v" : null);
+            if (necklace) accessory(t, p, "necklace", "longevity_necklace");
+            var target = endCombatTarget(t, p, 2, 0);
+            try {
+                for (int hitIndex = 0; hitIndex < 2; hitIndex++) {
+                    p.setHealth(10);
+                    double loss = endNativeAttack(t, p, target);
+                    near(t, loss, 49, "Bone primary damage");
+                    double gain = rune ? Math.min(4, loss * .05) * (necklace ? 1.5 : 1) : 0;
+                    near(t, p.getHealth(), 10 + gain, "Soul healing combination " + i + " hit " + hitIndex);
+                }
+                weapon(t, p, endCombatWeapon(t), null);
+                p.setHealth(10);
+                endNativeAttack(t, p, target);
+                near(t, p.getHealth(), 10, "No leech after switching to plain stack");
+            } finally { target.discard(); }
+        }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSoulFifthHitAndHealingCap(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 200, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "stolen_soul_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        try {
+            for (int i = 1; i <= 6; i++) {
+                p.setHealth(10);
+                near(t, endNativeAttack(t, p, target), i == 5 ? 49 * 1.8 : 49, "Soul damage at hit " + i);
+                near(t, p.getHealth(), 10 + 49 * .05, "Soul bonus must not recursively leech");
+            }
+            // Separate high-damage event; not a claim of a native 100 HP Bone swing.
+            var capTarget = endCombatTarget(t, p, -2, 0);
+            try {
+                p.setHealth(10);
+                t.assertTrue(capTarget.hurt(p.damageSources().playerAttack(p), 100F), "Cap control did not land");
+                near(t, p.getHealth(), 14, "Soul healing cap");
+            } finally { capTarget.discard(); }
+        } finally { target.discard(); }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSleepThirdHitAndTargetIsolation(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 200, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "eternal_sleep_v");
+        var a = endCombatTarget(t, p, 2, 0);
+        var b = endCombatTarget(t, p, -2, 0);
+        var effect = org.slavicmyths.registry.ModEffects.DROWSINESS;
+        try {
+            endNativeAttack(t, p, a);
+            t.assertTrue(a.hasEffect(effect) && a.getEffect(effect).getAmplifier() == 0, "First mark");
+            endNativeAttack(t, p, a);
+            t.assertTrue(a.getEffect(effect) != null && a.getEffect(effect).getAmplifier() == 1, "Second mark");
+            endNativeAttack(t, p, b);
+            t.assertTrue(b.hasEffect(effect) && b.getEffect(effect).getAmplifier() == 0, "Target isolation");
+            endNativeAttack(t, p, b);
+            endNativeAttack(t, p, b);
+            var sleep = b.getEffect(effect);
+            t.assertTrue(sleep != null && sleep.getAmplifier() == 2 && sleep.getDuration() == 60, "Third hit sleep");
+            b.removeEffect(effect);
+            endNativeAttack(t, p, b);
+            t.assertTrue(!b.hasEffect(effect), "Target cooldown must block a fresh mark");
+        } finally { a.discard(); b.discard(); }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endOblivionArmorStacksAndCap(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 200, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "oblivion_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        target.getAttribute(Attributes.ARMOR).setBaseValue(20);
+        try {
+            for (int i = 1; i <= 6; i++) {
+                endNativeAttack(t, p, target);
+                var debuff = target.getEffect(org.slavicmyths.registry.ModEffects.END_OBLIVION);
+                t.assertTrue(debuff != null && debuff.getDuration() == 100, "Five-second debuff");
+                near(t, target.getAttributeValue(Attributes.ARMOR), 20 - Math.min(i, 5), "Armor at hit " + i);
+            }
+            target.removeEffect(org.slavicmyths.registry.ModEffects.END_OBLIVION);
+            near(t, target.getAttributeValue(Attributes.ARMOR), 20, "Armor restored");
+        } finally { target.discard(); }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endRiftThirdHitDelayedArea(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 200, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "rift_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        var nearby = endCombatTarget(t, p, 2, 2);
+        var outside = endCombatTarget(t, p, 2, 6);
+        for (int i = 0; i < 3; i++)
+            near(t, endNativeAttack(t, p, target), 49, "Rift primary hit " + i);
+        final double after = target.getHealth();
+        final long started = p.serverLevel().getServer().overworld().getGameTime();
+        t.runAfterDelay(38, () -> {
+            p.tick(); p.doTick();
+            t.assertTrue(p.serverLevel().getServer().overworld().getGameTime() < started + 40, "Early checkpoint");
+            near(t, target.getHealth(), after, "No rift before two seconds");
+            near(t, nearby.getHealth(), 1000, "No early area damage");
+        });
+        t.runAfterDelay(42, () -> {
+            try {
+                p.tick(); p.doTick();
+                t.assertTrue(p.serverLevel().getServer().overworld().getGameTime() >= started + 40, "Late checkpoint");
+                near(t, after - target.getHealth(), 49 * .6, "Rift target receives 60 percent");
+                near(t, 1000 - nearby.getHealth(), 49 * .6, "Rift damages nearby hostile");
+                near(t, outside.getHealth(), 1000, "Outside radius");
+            } finally { target.discard(); nearby.discard(); outside.discard(); }
+            t.succeed();
+        });
+    }
+
 }
