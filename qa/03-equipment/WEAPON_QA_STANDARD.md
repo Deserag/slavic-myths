@@ -56,3 +56,7 @@ EQ-W10–14 реализованы: сулица с переносом и вос
 ### Партия 4 — специальные действия и реальные кадры
 
 VIS-W03: отдельный изолированный клиентский harness qa/07-visual/skills. Шесть сцен, четыре комбинации клавиш хора сфер, лечение чаши, переключение формы Скарапеи. Ввод через очередь KeyMapping, без прямого вызова навыка; серверный receipt эффекта/кулдауна, 144 кадра. Художественная приёмка отдельно. Не включено в production JAR. Партия ожидает CI.
+
+### Native rune admission audit
+
+[Inventory result 2026-12-17](WEAPON_RUNE_ADMISSION_AUDIT_20261217.md): 199 IDs enumerated, 40/189 weapon role IDs lack sockets; two documented End support exceptions, 38 require contract review. Do not assume all weapons must get rune sockets; do not mark combat effects verified solely by admission.

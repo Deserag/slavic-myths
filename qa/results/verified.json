@@ -385,6 +385,13 @@
       "commit": "6ab26bfd678305f5e7239497b4116a5fc9050b49",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030086150",
       "scope": "6/7 passed, actual Nether roundtrip and End entry, exact drops and isolation. Final two-player respawn assertion failed; separated death and respawn pad for retest."
+    },
+    {
+      "name": "Native rune admission inventory (scope only)",
+      "status": "PASS",
+      "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
+      "scope": "All 199 IDs enumerated; 189 weapon role, 149 admitted, 40 zero slots and no compatible runes. Inventory completeness PASS, not universal compatibility."
     }
   ]
 }
