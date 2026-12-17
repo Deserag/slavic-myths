@@ -13,7 +13,7 @@ import org.slavicmyths.ships.*;
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class SeaClientQa {
     private static String last="";
-    private static int activeTicks;
+    private static int activeTicks,traceTicks;
     private static boolean joined;
     @SubscribeEvent public static void tick(ClientTickEvent.Post e)throws Exception{
         String root=System.getProperty("slavicmyths.seaqa");if(root==null)return;
@@ -28,9 +28,10 @@ public final class SeaClientQa {
         if(a.length!=4)return;
         boolean captain=name.equals("QaPlayerA"),forward=a[3].equals("forward")&&captain;
         mc.options.keyUp.setDown(forward);
-        if(last.equals(a[0]))return;
         var entity=mc.level.getEntity(Integer.parseInt(a[1]));
         if(!(entity instanceof FirstShipEntity ship)||!ship.getUUID().equals(UUID.fromString(a[2])))return;
+        if(!captain&&++traceTicks%10==0){var local=FirstShipHull.toLocal(mc.player.getX(),mc.player.getZ(),ship.getX(),ship.getZ(),ship.shipYaw());System.out.println("SEA_CLIENT_POSE stage="+a[0]+" world="+mc.player.position()+" local="+local+" relativeY="+(mc.player.getY()-ship.getY())+" ship="+ship.position()+" frame="+ship.clientPoseFrame()+" moving="+ship.isMoving()+" onGround="+mc.player.onGround()+" speed="+ship.visualMotionSpeed());}
+        if(last.equals(a[0]))return;
         if(a[3].equals("deny")&&!captain)PacketDistributor.sendToServer(new FirstShipNetwork.Command(ship.getId(),FirstShipNetwork.FORWARD));
         if(forward){if(mc.player.getVehicle()!=ship)return;if(++activeTicks<60)return;}
         String row=a[0]+"|"+mc.player.getUUID()+"|"+ship.getUUID()+"|"+a[3]+"|"+(mc.player.getVehicle()==ship);
