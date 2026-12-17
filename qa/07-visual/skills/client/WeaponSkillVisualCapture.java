@@ -40,7 +40,11 @@ public final class WeaponSkillVisualCapture {
             new Scene("choir-shift-left", "end_sphere_choir", Action.SHIFT_LEFT_CLICK, "speed"),
             new Scene("choir-shift-right", "end_sphere_choir", Action.SHIFT_RIGHT_CLICK, "strength"),
             new Scene("chalice-left", "end_living_star_chalice", Action.LEFT_CLICK, "heal"),
-            new Scene("blade-shift-right", "skarapeya_blade", Action.SHIFT_RIGHT_CLICK, "split"));
+            new Scene("blade-shift-right", "skarapeya_blade", Action.SHIFT_RIGHT_CLICK, "split"),
+            new Scene("kladenets-left", "end_kladenets", Action.LEFT_CLICK, "damage62"),
+            new Scene("kladenets-right", "end_kladenets", Action.RIGHT_CLICK, "damage82"),
+            new Scene("kladenets-shift-left", "end_kladenets", Action.SHIFT_LEFT_CLICK, "damage72heal"),
+            new Scene("kladenets-shift-right", "end_kladenets", Action.SHIFT_RIGHT_CLICK, "damage150"));
     private static final Path OUTPUT = Path.of("skill-frames");
     private static boolean requested, finished;
     private static int sceneIndex, phase, age, captured, frameIndex;
@@ -50,6 +54,8 @@ public final class WeaponSkillVisualCapture {
     private static volatile boolean prepared, serverShift;
     private static volatile String proof, failure;
     private static volatile boolean probePending;
+    private static net.minecraft.world.entity.monster.Pillager target; // server thread only
+    private static String hudProof;
 
     private static boolean enabled() {
         return Boolean.getBoolean("slavicmyths.weaponSkillVisual") && !finished;
@@ -71,7 +77,7 @@ public final class WeaponSkillVisualCapture {
     private static void prepare(Minecraft mc, Scene scene) throws Exception {
         release(mc);
         prepared = false; serverShift = false; proof = null; probePending = false;
-        frameIndex = 0;
+        frameIndex = 0; hudProof = null;
         var dir = OUTPUT.resolve(scene.name());
         Files.createDirectories(dir);
         Files.writeString(dir.resolve("states.tsv"),
@@ -97,7 +103,20 @@ public final class WeaponSkillVisualCapture {
                 p.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item));
                 p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                 p.removeAllEffects();
-                p.setHealth(scene.effect().equals("heal") ? 8 : p.getMaxHealth());
+                if (target != null) { target.discard(); target = null; }
+                p.setYRot(0); p.setXRot(0);
+                p.setHealth(scene.effect().equals("heal") || scene.effect().equals("damage72heal") ? 8 : p.getMaxHealth());
+                if (scene.item().equals("end_kladenets")) {
+                    target = net.minecraft.world.entity.EntityType.PILLAGER.create(w);
+                    require(target != null, "Kladenets target unavailable");
+                    target.moveTo(p.getX(), p.getY(), p.getZ()+3, 0, 0);
+                    target.setNoAi(true); target.setNoGravity(true); target.setPersistenceRequired();
+                    target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(1000);
+                    target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
+                    target.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
+                    target.setHealth(scene.effect().equals("damage150") ? 200 : 1000);
+                    require(w.addFreshEntity(target), "Kladenets target spawn failed");
+                }
                 if (scene.effect().equals("cleanse"))
                     p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 0));
                 require(deadline(p, scene) == 0, "Scene cooldown fixture already used: " + scene.name());
@@ -111,10 +130,17 @@ public final class WeaponSkillVisualCapture {
     private static long deadline(ServerPlayer p, Scene scene) {
         if (scene.effect().equals("split"))
             return p.getPersistentData().getLong(SteppeWeaponSpec.SKARAPEYA_BLADE.cooldownKey(scene.action().spec()));
-        var spec = scene.item().equals("end_sphere_choir") ? EndWeaponSpec.CHOIR : EndWeaponSpec.CHALICE;
+        var spec = endSpec(scene);
         return p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG)
                 .getCompound("EndWeaponCooldowns").getLong(spec.key(scene.action()));
     }
+    private static EndWeaponSpec endSpec(Scene scene) {
+        return java.util.Arrays.stream(EndWeaponSpec.values()).filter(s->s.id().equals(scene.item())).findFirst().orElseThrow();
+    }
+    private static String deadlineKey(Scene scene) {
+        return scene.effect().equals("split") ? SteppeWeaponSpec.SKARAPEYA_BLADE.cooldownKey(scene.action().spec()) : endSpec(scene).key(scene.action());
+    }
+    private static boolean targetHealth(float expected) {return target != null && target.isAlive() && Math.abs(target.getHealth()-expected)<.01;}
     private static boolean effect(ServerPlayer p, Scene scene) {
         return switch (scene.effect()) {
             case "resistance" -> p.hasEffect(MobEffects.DAMAGE_RESISTANCE)
@@ -126,6 +152,10 @@ public final class WeaponSkillVisualCapture {
                     && p.getEffect(MobEffects.DAMAGE_BOOST).getAmplifier() == 1;
             case "heal" -> Math.abs(p.getHealth() - Math.min(20, p.getMaxHealth())) < .01;
             case "split" -> SteppeWeapons.split(p.getMainHandItem());
+            case "damage62" -> targetHealth(938);
+            case "damage82" -> targetHealth(918);
+            case "damage72heal" -> targetHealth(928) && Math.abs(p.getHealth()-20)<.01;
+            case "damage150" -> targetHealth(50);
             default -> false;
         };
     }
@@ -146,12 +176,35 @@ public final class WeaponSkillVisualCapture {
                         proof = scene.name() + "\t" + scene.item() + "\t" + scene.action().name()
                                 + "\t" + scene.effect() + "\t" + now + "\t" + until + "\t"
                                 + p.getHealth() + "\t" + p.getMainHandItem().getDamageValue() + "\t"
-                                + p.isShiftKeyDown() + "\t" + SteppeWeapons.split(p.getMainHandItem());
+                                + p.isShiftKeyDown() + "\t" + SteppeWeapons.split(p.getMainHandItem())
+                                + "\t" + (target == null ? -1 : target.getHealth());
                     }
                 }
             } catch (Throwable ex) { failure = ex.toString(); }
             finally { probePending = false; }
         });
+    }
+    private static void hudProbe(Minecraft mc, Scene scene) {
+        if (hudProof != null || proof == null || !same(mc.player.getMainHandItem(),scene)) return;
+        var stack=mc.player.getMainHandItem();
+        boolean split=SteppeWeapons.split(stack);
+        if(scene.effect().equals("split") && !split)return;
+        var flags=new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(false,split,false,false);
+        var hud=org.slavicmyths.content.weapons.WeaponHudCatalog.slots(scene.item(),flags);
+        require(hud!=null && hud.size()==(scene.effect().equals("split")?3:4),"Wrong HUD count "+scene.name());
+        String key=deadlineKey(scene), label=scene.action().spec().label;
+        var slot=hud.stream().filter(s->s.label().equals(label)).findFirst().orElseThrow();
+        require(slot.cooldown().keys().contains(key),"Wrong HUD deadline key "+scene.name());
+        var tag=stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        long serverUntil=Long.parseLong(proof.split("\\t",-1)[5]), clientUntil=tag.getLong(key);
+        if(clientUntil!=serverUntil)return;
+        long now=mc.level.getGameTime();
+        long remaining=slot.cooldown().remaining(tag::getLong,now,k->-1,k->-1);
+        require(remaining==clientUntil-now,"HUD remaining mismatch "+scene.name());
+        if(scene.item().equals("end_kladenets")) {
+            for(var h:hud)require(mc.getResourceManager().getResource(ResourceLocation.fromNamespaceAndPath("slavicmyths","textures/gui/weapon_skills/"+h.icon()+".png")).isPresent(),"Missing Kladenets icon "+h.icon());
+        }
+        hudProof=scene.name()+"\t"+hud.size()+"\t"+label+"\t"+key+"\t"+serverUntil+"\t"+clientUntil+"\t"+now+"\t"+remaining;
     }
     private static void frame(Minecraft mc, String name, CameraType view) {
         require(pendingFrame == null, "Frame already pending");
@@ -170,6 +223,8 @@ public final class WeaponSkillVisualCapture {
             case "resistance" -> !mc.player.hasEffect(MobEffects.DAMAGE_RESISTANCE);
             case "speed" -> !mc.player.hasEffect(MobEffects.MOVEMENT_SPEED);
             case "strength" -> !mc.player.hasEffect(MobEffects.DAMAGE_BOOST);
+            case "damage62", "damage82", "damage150" -> mc.player.getMainHandItem().getDamageValue()==0;
+            case "damage72heal" -> Math.abs(mc.player.getHealth()-8)<.01 && mc.player.getMainHandItem().getDamageValue()==0;
             default -> false;
         };
     }
@@ -196,7 +251,7 @@ public final class WeaponSkillVisualCapture {
                 Files.createDirectories(OUTPUT);
                 mc.createWorldOpenFlows().createFreshLevel("WeaponSkillVisual-" + System.currentTimeMillis(),
                         new net.minecraft.world.level.LevelSettings("Isolated weapon skill QA", GameType.SURVIVAL,
-                                false, net.minecraft.world.Difficulty.PEACEFUL, true, new GameRules(),
+                                false, net.minecraft.world.Difficulty.NORMAL, true, new GameRules(),
                                 net.minecraft.world.level.WorldDataConfiguration.DEFAULT),
                         new net.minecraft.world.level.levelgen.WorldOptions(20261217L, false, false),
                         registry -> registry.registryOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET)
@@ -238,6 +293,7 @@ public final class WeaponSkillVisualCapture {
                 case 4 -> {
                     mc.options.keyAttack.setDown(false); mc.options.keyUse.setDown(false);
                     probe(mc, scene, true);
+                    hudProbe(mc,scene);
                     if (frameIndex < 20) {
                         int n = frameIndex++;
                         frame(mc, String.format(Locale.ROOT, "action-%02d.png", n),
@@ -246,8 +302,9 @@ public final class WeaponSkillVisualCapture {
                 }
                 case 5 -> {
                     probe(mc, scene, true);
-                    require(++age < 100 || proof != null, "No server effect receipt for " + scene.name());
-                    if (proof == null) return;
+                    hudProbe(mc,scene);
+                    require(++age < 100 || proof != null && hudProof != null, "No server/HUD receipt for " + scene.name());
+                    if (proof == null || hudProof == null) return;
                     if (scene.effect().equals("split") && !SteppeWeapons.split(mc.player.getMainHandItem())) return;
                     frame(mc, "post-first.png", CameraType.FIRST_PERSON); phase = 6;
                 }
@@ -255,6 +312,7 @@ public final class WeaponSkillVisualCapture {
                 case 7 -> {
                     require(proof != null, "Missing proof for " + scene.name());
                     Files.writeString(OUTPUT.resolve(scene.name()).resolve("receipt.tsv"), proof + "\n");
+                    Files.writeString(OUTPUT.resolve(scene.name()).resolve("hud-receipt.tsv"), hudProof + "\n");
                     System.out.println("WEAPON_SKILL_VISUAL_RECEIPT " + proof);
                     release(mc); sceneIndex++; phase = 0; progress = System.nanoTime();
                 }

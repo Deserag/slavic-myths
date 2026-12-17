@@ -55,6 +55,7 @@ jobs:
             qa/output/*/*.log
             qa/output/*/*.json
             qa/output/*/*/*.log
+            run-accessories278-20261025/weapon-input-hud-matrix.json
             run-accessories278-20261025/logs/latest.log
             run-accessories278-20261025/crash-reports/
             run-weapons-1321/logs/latest.log
