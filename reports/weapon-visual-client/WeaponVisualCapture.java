@@ -13,6 +13,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.BowItem;
+import net.minecraft.world.item.CrossbowItem;
+import net.minecraft.world.item.component.ChargedProjectiles;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.level.GameType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -22,11 +28,16 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 
 @EventBusSubscriber(modid="ship_client_safety",value=Dist.CLIENT)
 public final class WeaponVisualCapture {
-    private record Shot(String name, CameraType camera, InteractionHand hand, int ticks, boolean swing, float pitch) {}
+    private record Shot(String name, CameraType camera, InteractionHand hand, int ticks, boolean swing, float pitch, int count, int useTicks, int load) {
+        Shot(String name, CameraType camera, InteractionHand hand, int ticks, boolean swing, float pitch){this(name,camera,hand,ticks,swing,pitch,swing?8:1,0,0);}
+        String filename(int frame){return name+(count>1?String.format(Locale.ROOT,"-%02d",frame):"")+".png";}
+    }
     private static final List<Shot> shots=new ArrayList<>();
     private static List<String> ids;
     private static int itemIndex,shotIndex,ticks,frames;
-    private static boolean requested,finished,configured,ready;
+    private static boolean requested,finished,configured,ready,startedUse;
+    private static String mode;
+    private static int plannedItem=-1, captured;
     private static long progress=System.nanoTime();
     private static final Path OUTPUT=Path.of("weapon-frames");
     private static boolean enabled(){return Boolean.getBoolean("slavicmyths.weaponVisual")&&!finished;}
@@ -35,7 +46,7 @@ public final class WeaponVisualCapture {
         ids=Files.readAllLines(Path.of("weapon-ids.txt")).stream().map(String::strip).filter(s->!s.isEmpty()).toList();
         if(ids.isEmpty()||ids.stream().distinct().count()!=ids.size())throw new IllegalStateException("Empty or duplicate weapon manifest");
         for(String id:ids)if(!id.matches("[a-z0-9_]+"))throw new IllegalStateException("Invalid item ID "+id);
-        String mode=Files.readString(Path.of("weapon-mode.txt")).strip();
+        mode=Files.readString(Path.of("weapon-mode.txt")).strip();
         if(mode.equals("grip")||mode.equals("all")){
             for(var hand:InteractionHand.values())for(var camera:CameraType.values())
                 shots.add(new Shot("grip-"+hand.name().toLowerCase(Locale.ROOT)+"-"+camera.name().toLowerCase(Locale.ROOT),camera,hand,14,false,0));
@@ -47,9 +58,47 @@ public final class WeaponVisualCapture {
             for(var camera:new CameraType[]{CameraType.FIRST_PERSON,CameraType.THIRD_PERSON_FRONT})
                 shots.add(new Shot("swing-"+camera.name().toLowerCase(Locale.ROOT),camera,InteractionHand.MAIN_HAND,14,true,0));
         }
-        if(shots.isEmpty())throw new IllegalStateException("Unknown capture mode "+mode);
+        if(shots.isEmpty()&&!mode.equals("regression"))throw new IllegalStateException("Unknown capture mode "+mode);
         Files.createDirectories(OUTPUT);
         configured=true;
+    }
+
+    private static void regressionPlan(Minecraft mc, Item item, String id) throws Exception {
+        shots.clear();
+        for(var hand:InteractionHand.values())for(var camera:CameraType.values()){
+            String tag=hand.name().toLowerCase(Locale.ROOT)+"-"+camera.name().toLowerCase(Locale.ROOT);
+            shots.add(new Shot("grip-"+tag,camera,hand,14,false,0));
+            shots.add(new Shot("swing-"+tag,camera,hand,14,true,0));
+        }
+        for(int i=0;i<9;i++)shots.add(new Shot("flicker-"+i,CameraType.FIRST_PERSON,InteractionHand.MAIN_HAND,4,false,-12+i*3));
+        shots.add(new Shot("idle-fixed",CameraType.FIRST_PERSON,InteractionHand.MAIN_HAND,14,false,0,8,0,0));
+        boolean crossbow=item instanceof CrossbowItem, bow=item instanceof BowItem;
+        if(crossbow||bow){
+            int duration=crossbow?CrossbowItem.getChargeDuration(new ItemStack(item),mc.player):
+                item instanceof org.slavicmyths.combat.FieldBowItem field?field.drawTicks():30;
+            if(duration<3)throw new IllegalStateException("Invalid draw duration "+id+" "+duration);
+            for(var hand:InteractionHand.values())for(var camera:new CameraType[]{CameraType.FIRST_PERSON,CameraType.THIRD_PERSON_FRONT}){
+                String tag=hand.name().toLowerCase(Locale.ROOT)+"-"+camera.name().toLowerCase(Locale.ROOT);
+                int[] targets={Math.max(1,duration/5),Math.max(2,(int)Math.ceil(duration*.7)),duration+1};
+                for(int i=0;i<targets.length;i++)shots.add(new Shot("draw-"+i+"-"+tag,camera,hand,14,false,0,1,targets[i],0));
+                if(crossbow){
+                    shots.add(new Shot("loaded-arrow-"+tag,camera,hand,14,false,0,1,0,1));
+                    shots.add(new Shot("loaded-firework-"+tag,camera,hand,14,false,0,1,0,2));
+                }
+            }
+        }
+        Path dir=OUTPUT.resolve(id);
+        Files.createDirectories(dir);
+        List<String> expected=new ArrayList<>();
+        for(Shot shot:shots)for(int i=0;i<shot.count();i++)expected.add(shot.filename(i));
+        Files.write(dir.resolve("expected-frames.txt"),expected);
+        Files.writeString(dir.resolve("states.tsv"),"frame\titem\tview\thand\tuse_ticks\tcharged\tswing\tclient_tick\n");
+    }
+
+    private static ItemStack fresh(Item item, Shot shot){
+        var stack=new ItemStack(item);
+        if(shot.load()!=0)stack.set(DataComponents.CHARGED_PROJECTILES,ChargedProjectiles.of(List.of(new ItemStack(shot.load()==1?Items.ARROW:Items.FIREWORK_ROCKET))));
+        return stack;
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
@@ -83,15 +132,17 @@ public final class WeaponVisualCapture {
             }
             if(mc.player==null||mc.level==null||mc.getOverlay()!=null||mc.screen!=null||mc.getSingleplayerServer()==null)return;
             if(itemIndex==ids.size()){
-                Files.writeString(Path.of("weapon-complete.txt"),"checked="+itemIndex+" total="+ids.size()+" shots="+shots.size()+"\n");
-                System.out.printf("WEAPON_VISUAL_COMPLETE checked=%d total=%d shots=%d%n",itemIndex,ids.size(),shots.size());
+                Files.writeString(Path.of("weapon-complete.txt"),"checked="+itemIndex+" total="+ids.size()+" shots="+(mode.equals("regression")?captured:shots.size())+"\n");
+                System.out.printf("WEAPON_VISUAL_COMPLETE checked=%d total=%d shots=%d%n",itemIndex,ids.size(),mode.equals("regression")?captured:shots.size());
                 finished=true;mc.stop();return;
             }
             String id=ids.get(itemIndex);
-            var shot=shots.get(shotIndex);
             var item=BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("slavicmyths",id)).orElseThrow();
+            if(mode.equals("regression")&&plannedItem!=itemIndex){regressionPlan(mc,item,id);plannedItem=itemIndex;}
+            var shot=shots.get(shotIndex);
             if(ticks==0){
-                ready=false;frames=0;
+                ready=false;frames=0;startedUse=false;
+                if(mode.equals("regression")){mc.player.stopUsingItem();mc.player.setYRot(0);}
                 mc.options.setCameraType(shot.camera());
                 mc.player.setXRot(shot.pitch());
                 var server=mc.getSingleplayerServer();
@@ -99,16 +150,39 @@ public final class WeaponVisualCapture {
                 server.execute(()->{
                     var p=server.getPlayerList().getPlayer(uuid);
                     if(p==null)return;
-                    p.setItemInHand(InteractionHand.MAIN_HAND,shot.hand()==InteractionHand.MAIN_HAND?new ItemStack(item):ItemStack.EMPTY);
-                    p.setItemInHand(InteractionHand.OFF_HAND,shot.hand()==InteractionHand.OFF_HAND?new ItemStack(item):ItemStack.EMPTY);
+                    if(mode.equals("regression")){
+                        p.stopUsingItem();
+                        p.serverLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(false,server);
+                        p.serverLevel().getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false,server);
+                        p.serverLevel().setDayTime(6000);
+                        p.serverLevel().setWeatherParameters(12000,0,false,false);
+                    }
+                    p.setItemInHand(InteractionHand.MAIN_HAND,shot.hand()==InteractionHand.MAIN_HAND?fresh(item,shot):ItemStack.EMPTY);
+                    p.setItemInHand(InteractionHand.OFF_HAND,shot.hand()==InteractionHand.OFF_HAND?fresh(item,shot):ItemStack.EMPTY);
                     p.containerMenu.broadcastChanges();
                 });
                 ticks=1;return;
             }
             if(!mc.player.getItemInHand(shot.hand()).is(item)||!mc.player.getItemInHand(shot.hand()==InteractionHand.MAIN_HAND?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND).isEmpty())return;
+            if(mode.equals("regression")&&item instanceof CrossbowItem){
+                boolean loaded=CrossbowItem.isCharged(mc.player.getItemInHand(shot.hand()));
+                if(loaded!=(shot.load()!=0))return;
+                if(loaded&&!mc.player.getItemInHand(shot.hand()).getOrDefault(DataComponents.CHARGED_PROJECTILES,ChargedProjectiles.EMPTY).contains(shot.load()==1?Items.ARROW:Items.FIREWORK_ROCKET))return;
+            }
             if(ready)return;
             ticks++;
             if(ticks>=shot.ticks()){
+                if(shot.useTicks()>0){
+                    if(!startedUse){
+                        startedUse=true;
+                        mc.player.startUsingItem(shot.hand());
+                        var server=mc.getSingleplayerServer();
+                        var uuid=mc.player.getUUID();
+                        server.execute(()->{var p=server.getPlayerList().getPlayer(uuid);if(p!=null&&p.getItemInHand(shot.hand()).is(item))p.startUsingItem(shot.hand());});
+                        return;
+                    }
+                    if(!mc.player.isUsingItem()||mc.player.getUsedItemHand()!=shot.hand()||mc.player.getTicksUsingItem()<shot.useTicks())return;
+                }
                 if(shot.swing()&&frames==0)mc.player.swing(shot.hand());
                 ready=true;
             }
@@ -125,10 +199,17 @@ public final class WeaponVisualCapture {
             if(!BuiltInRegistries.ITEM.getKey(mc.player.getItemInHand(shot.hand()).getItem()).toString().equals("slavicmyths:"+id))return;
             Path dir=OUTPUT.resolve(id);
             Files.createDirectories(dir);
-            String name=shot.name()+(shot.swing()?String.format(Locale.ROOT,"-%02d",frames):"")+".png";
+            String name=shot.filename(frames);
             try(var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())){image.writeToFile(dir.resolve(name));}
+            if(mode.equals("regression")){
+                int use=mc.player.isUsingItem()&&mc.player.getUsedItemHand()==shot.hand()?mc.player.getTicksUsingItem():0;
+                var stack=mc.player.getItemInHand(shot.hand());
+                if(shot.useTicks()>0&&use<shot.useTicks())throw new IllegalStateException("Lost draw state "+id+" "+name);
+                Files.writeString(dir.resolve("states.tsv"),name+"\t"+id+"\t"+shot.camera()+"\t"+shot.hand()+"\t"+use+"\t"+CrossbowItem.isCharged(stack)+"\t"+mc.player.getAttackAnim(mc.getTimer().getGameTimeDeltaPartialTick(false))+"\t"+mc.player.tickCount+"\n",java.nio.file.StandardOpenOption.APPEND);
+                captured++;
+            }
             ready=false;progress=System.nanoTime();
-            if(shot.swing()&&++frames<8)return;
+            if(++frames<shot.count())return;
             ticks=0;
             if(++shotIndex==shots.size()){
                 shotIndex=0;
