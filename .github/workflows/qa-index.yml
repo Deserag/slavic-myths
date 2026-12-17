@@ -28,6 +28,8 @@ on:
       - QA multiplayer weapon skills
       - QA multiplayer boss progression
       - QA multiplayer containers
+      - QA multiplayer lifecycle and persistence
+      - QA maritime crew cargo and reload
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes
