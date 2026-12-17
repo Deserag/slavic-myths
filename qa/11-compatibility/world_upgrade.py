@@ -17,14 +17,14 @@ def jar(root):
 
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def wait(proc,log,predicate,seconds=300):
+def wait(proc,log,predicate,seconds=300,label="server receipt"):
     deadline=time.monotonic()+seconds
     while time.monotonic()<deadline:
         text=log.read_text(errors="replace")
         if predicate(text):return text
         if proc.poll() is not None:raise RuntimeError(f"server exited {proc.returncode}: {text[-4000:]}")
         time.sleep(1)
-    raise TimeoutError("Missing server receipt "+str(log))
+    raise TimeoutError(f"Missing {label} in {log}:\n{log.read_text(errors='replace')[-6000:]}")
 
 def command(proc,text):
     proc.stdin.write((text+"\n").encode());proc.stdin.flush()
@@ -33,34 +33,43 @@ def start(phase,world,artifact,curios):
     mods=RUN/"mods"
     for p in mods.glob("slavicmyths-*.jar"):p.unlink()
     shutil.copy2(artifact,mods/artifact.name)
-    (RUN/"server.properties").write_text(f"level-name={world}\nserver-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=peaceful\nview-distance=2\nsimulation-distance=2\n")
+    (RUN/"server.properties").write_text(f"level-name={world}\nserver-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=normal\nview-distance=2\nsimulation-distance=2\n")
     log=RUN/(phase+".log")
     with log.open("wb") as stream:
         proc=subprocess.Popen(["bash","run.sh","nogui"],cwd=RUN,stdin=subprocess.PIPE,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
     return proc,log
 
 CHECKS=[
-("ITEM_A","execute if data block 0 80 0 Items[{Slot:0b,id:\"slavicmyths:ovinnaya_zola\",count:7,components:{\"minecraft:custom_data\":{qa_migration:123}}}]"),
-("ITEM_B","execute if data block 0 80 0 Items[{Slot:1b,id:\"slavicmyths:silver_sword\",count:1}]"),
-("BLOCK","execute if block 1 80 0 minecraft:gold_block"),
-("ENTITY","execute positioned 2 80 0 if entity @e[type=slavicmyths:academy_magister,tag=qa_migration_entity,distance=..32]")
+("ITEM_A","execute if data block 8 80 8 Items[{Slot:0b,id:\"slavicmyths:ovinnaya_zola\",count:7,components:{\"minecraft:custom_data\":{qa_migration:123}}}]"),
+("ITEM_B","execute if data block 8 80 8 Items[{Slot:1b,id:\"slavicmyths:silver_sword\",count:1}]"),
+("BLOCK","execute if block 9 80 8 minecraft:gold_block"),
+("ENTITY","execute positioned 10 80 8 if entity @e[type=slavicmyths:academy_magister,tag=qa_migration_entity,distance=..32]")
 ]
 
 def phase(name,world,artifact,curios,create):
     proc,log=start(name,world,artifact,curios)
     try:
         wait(proc,log,lambda text:"Done (" in text,seconds=600)
-        command(proc,"forceload add 0 0")
-        time.sleep(3)
+        command(proc,"gamerule doMobSpawning false")
+        command(proc,"forceload add 8 8")
+        loaded_marker="QA_MIGRATION_"+name.upper()+"_CHUNK_LOADED"
+        deadline=time.monotonic()+120
+        while time.monotonic()<deadline:
+            command(proc,"execute if loaded 8 80 8 run say "+loaded_marker)
+            if loaded_marker in log.read_text(errors="replace"):break
+            if proc.poll() is not None:raise RuntimeError(f"{name} server exited {proc.returncode}")
+            time.sleep(2)
+        else:raise TimeoutError(f"{name} fixture chunk did not load: {log.read_text(errors='replace')[-4000:]}")
         if create:
-            command(proc,'setblock 0 80 0 minecraft:chest{Items:[{Slot:0b,id:"slavicmyths:ovinnaya_zola",count:7,components:{"minecraft:custom_data":{qa_migration:123}}},{Slot:1b,id:"slavicmyths:silver_sword",count:1}]}')
-            command(proc,"setblock 1 80 0 minecraft:gold_block")
-            command(proc,"fill 1 79 -1 4 79 1 minecraft:stone")
-            command(proc,'summon slavicmyths:academy_magister 2 80 0 {NoAI:1b,PersistenceRequired:1b,Tags:["qa_migration_entity"]}')
+            command(proc,"fill 7 79 7 12 79 10 minecraft:stone")
+            command(proc,'setblock 8 80 8 minecraft:chest{Items:[{Slot:0b,id:"slavicmyths:ovinnaya_zola",count:7,components:{"minecraft:custom_data":{qa_migration:123}}},{Slot:1b,id:"slavicmyths:silver_sword",count:1}]}')
+            command(proc,"setblock 9 80 8 minecraft:gold_block")
+            command(proc,'summon slavicmyths:academy_magister 10 80 8 {NoAI:1b,PersistenceRequired:1b,Tags:["qa_migration_entity"]}')
         for label,check in CHECKS:
             marker="QA_MIGRATION_"+name.upper()+"_"+label
             command(proc,check+" run say "+marker)
-            wait(proc,log,lambda text:marker in text,seconds=90)
+            wait(proc,log,lambda text:marker in text,seconds=90,label=f'{name} {label}: {check}')
+            print('QA_MIGRATION_CHECK',name,label,flush=True)
         command(proc,"save-all flush")
         command(proc,"stop")
         if proc.wait(timeout=120)!=0:raise RuntimeError(name+" shutdown failed")
