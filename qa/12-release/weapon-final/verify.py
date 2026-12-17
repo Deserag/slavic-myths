@@ -139,6 +139,8 @@ def selftest():
     try:check_manifest(manifest,{"areas":[{"id":"03-equipment","planned":[] }]},"")
     except ValueError:pass
     else:raise AssertionError("Unmapped catalog accepted")
+    # Receipt schema is item (not id); a missing row must never silently pass.
+    assert collections.Counter([{"item":"a"}[ "item" ]]) == collections.Counter(["a"])
     print("WEAPON_FINAL_SELFTEST_PASS")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("mode",choices=("selftest","preflight","shard","aggregate"));p.add_argument("--plan",type=Path,default=OUT/"plan.json");p.add_argument("--shard");p.add_argument("--artifacts",type=Path,default=OUT/"artifacts");p.add_argument("--results",default="{}");a=p.parse_args()

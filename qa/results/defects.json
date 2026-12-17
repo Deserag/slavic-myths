@@ -291,6 +291,28 @@
       "commit": "4941ab3715acb0360eb74fd7724e3a3c43171dc1",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50040220225/job/154260155749",
       "next": "30e1d097910cd7ed9b2481ff100d1a8947a4f259 uses explicit CompoundTag cast as existing lifecycle fixture. Await compile and actual runtime."
+    },
+    {
+      "id": "QA-WEAPON-TCP-NATIVES-001",
+      "area": "03-equipment",
+      "classification": "infrastructure",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "One of two simultaneously launched clients failed at early LWJGL native liblwjgl_stb.so extraction/load, then lifecycle driver timed out.",
+      "commit": "6ab34d11461d86a1f80427a52282718fd835a297",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50042289709/job/154267306360",
+      "next": "Isolate each weapon TCP client's LWJGL extraction path and JVM temporary directory; fail promptly on abnormal A exit. Shared extraction race is a hypothesis, not a proven root cause. Rerun."
+    },
+    {
+      "id": "QA-WEAPON-VISUAL-CAPTURE-001",
+      "area": "03-equipment",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Visual smoke stopped at first incomplete capture batch, actual cause unavailable in console summary.",
+      "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275158623",
+      "next": "Print per-batch console tails on failure, preserve complete artifacts and exact frame criteria; diagnose before changing models."
     }
   ]
 }

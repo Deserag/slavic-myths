@@ -8,8 +8,8 @@ gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
  def root=p.file('qa/output/weapon-lifecycle').canonicalFile
  p.neoForge.runs {
   qaMpServer { server();programArgument '--nogui';gameDirectory=new File(root,'server');jvmArgument '-Xmx1300m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpweaponlife',root.absolutePath }
-  qaMpA { client();gameDirectory=new File(root,'a');programArguments.addAll('--username','QaPlayerA','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpweaponlife',root.absolutePath }
-  qaMpB { client();gameDirectory=new File(root,'b');programArguments.addAll('--username','QaPlayerB','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpweaponlife',root.absolutePath }
+  qaMpA { client();gameDirectory=new File(root,'a');jvmArgument "-Dorg.lwjgl.system.SharedLibraryExtractPath=${new File(root,'a/natives').absolutePath}";jvmArgument "-Djava.io.tmpdir=${new File(root,'a/tmp').absolutePath}";programArguments.addAll('--username','QaPlayerA','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpweaponlife',root.absolutePath }
+  qaMpB { client();gameDirectory=new File(root,'b');jvmArgument "-Dorg.lwjgl.system.SharedLibraryExtractPath=${new File(root,'b/natives').absolutePath}";jvmArgument "-Djava.io.tmpdir=${new File(root,'b/tmp').absolutePath}";programArguments.addAll('--username','QaPlayerB','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpweaponlife',root.absolutePath }
  }
 } }
 gradle.projectsEvaluated { def p=gradle.rootProject

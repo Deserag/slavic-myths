@@ -92,6 +92,10 @@ jobs:
           LP_NUM_THREADS: '2'
         run: |
           xvfb-run -a -s '-screen 0 1280x720x24' python qa/07-visual/weapons/weapon_visual.py regression --batch-size 3 --id div_claws --id polkan_axe --id div_staff --id finist_bow --id serpent_crossbow --id volcanic_heart_flail --bundle qa/output/weapon-loadout-smoke.zip
+      - name: Expose failed visual batch diagnostics
+        if: failure()
+        run: |
+          find qa/output/weapon-visual-runs -name console.log -print -exec tail -n 120 {} \\;
       - uses: actions/upload-artifact@v4
         if: always()
         with:

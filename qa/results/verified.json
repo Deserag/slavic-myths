@@ -518,6 +518,20 @@
       "commit": "e7143ef9208b8d81c0704a0a546e8851da39febc",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50040572984/job/154261362872",
       "scope": "Compilation failed on same Tag→CompoundTag error before the correction 30e1d097910cd7ed9b2481ff100d1a8947a4f259. No runtime verdict for control/rift diagnostic. Do not duplicate product defect."
+    },
+    {
+      "name": "Weapon lifecycle real TCP attempt",
+      "status": "ERROR",
+      "commit": "6ab34d11461d86a1f80427a52282718fd835a297",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042289709/job/154267306360",
+      "scope": "Client A crashed before joining: UnsatisfiedLinkError liblwjgl_stb.so; B remained, disconnect stage timed out. No lifecycle runtime verdict."
+    },
+    {
+      "name": "Weapon visual regression after NBT fixture correction",
+      "status": "FAIL",
+      "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275158623",
+      "scope": "Incomplete first capture batch, no verified visual pass; cause unknown until artifact/log diagnostics. Not proof of a model defect."
     }
   ]
 }

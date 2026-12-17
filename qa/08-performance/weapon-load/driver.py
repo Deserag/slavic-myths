@@ -13,6 +13,8 @@ def main():
     (sdir/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25579\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=normal\nview-distance=3\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\nmax-tick-time=60000\n")
     for role in ("a","b"):
         p=root/role;p.mkdir(exist_ok=True)
+        (p/"natives").mkdir(exist_ok=True)
+        (p/"tmp").mkdir(exist_ok=True)
         (p/"options.txt").write_text("onboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:120\npauseOnLostFocus:false\n")
     s=d.start_server("load");a=d.client("A","load-a");b=d.client("B","load-b")
     result=root/"server-result.json"

@@ -14,9 +14,14 @@ def main():
     (sdir/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25579\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=peaceful\nview-distance=3\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\nmax-tick-time=60000\n")
     for role in ("a","b"):
         p=root/role;p.mkdir(exist_ok=True)
+        (p/"natives").mkdir(exist_ok=True)
+        (p/"tmp").mkdir(exist_ok=True)
         (p/"options.txt").write_text("onboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:20\npauseOnLostFocus:false\n")
     s=d.start_server("initial");a=d.client("A","initial-a");b=d.client("B","initial-b")
-    d.wait("A disconnected",lambda:a.poll() is not None and (root/"reconnect-ready").exists(),[s,b],seconds=900)
+    def disconnected():
+        if a.poll() not in (None,0):raise RuntimeError("Client A exited before disconnect: "+str(a.returncode))
+        return a.poll() == 0 and (root/"reconnect-ready").exists()
+    d.wait("A disconnected",disconnected,[s,b],seconds=900)
     if a.returncode!=0:raise RuntimeError("A did not exit cleanly")
     a=d.client("A","reconnect-a")
     d.wait("initial lifecycle receipt",lambda:(root/"initial-result.txt").is_file(),[s,a,b],seconds=900)
