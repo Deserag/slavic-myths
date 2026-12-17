@@ -118,26 +118,36 @@ public final class EndProgressionQA {
         player.getInventory().clearContent();t.succeed();
     }
 
+    // FakePlayer suppresses (and may return transient) advancement progress.
+    // Use the same native ServerPlayer/discard-only transport pattern as GuardianNativeQA.
+    private static final class ProgressConnection extends net.minecraft.network.Connection {
+        private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();
+        ProgressConnection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}
+        @Override public io.netty.channel.Channel channel(){return channel;}
+    }
+    private static final class ProgressListener extends net.minecraft.server.network.ServerGamePacketListenerImpl {
+        ProgressListener(net.minecraft.server.level.ServerPlayer p){super(p.getServer(),new ProgressConnection(),p,net.minecraft.server.network.CommonListenerCookie.createInitial(p.getGameProfile(),false));}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet){}
+        @Override public void send(net.minecraft.network.protocol.Packet<?> packet,net.minecraft.network.PacketSendListener listener){}
+    }
+    private static net.minecraft.server.level.ServerPlayer progressionPlayer(ServerLevel w,String name){
+        var p=new net.minecraft.server.level.ServerPlayer(w.getServer(),w,new GameProfile(UUID.randomUUID(),name),net.minecraft.server.level.ClientInformation.createDefault());
+        p.connection=new ProgressListener(p);p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        return p;
+    }
     @GameTest(template="empty")
     public static void dragonFragmentAfterKoscheiVictory(GameTestHelper t){
         var w=t.getLevel();
-        var player=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"PostKoscheiQA"));
-        var other=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"OtherKoscheiQA"));
+        var player=progressionPlayer(w,"PostKoscheiQA");
+        var other=progressionPlayer(w,"OtherKoscheiQA");
         player.getInventory().clearContent();other.getInventory().clearContent();
         t.assertTrue(KoscheiProgression.grantDragonFragment(player),"initial fragment missing");
         player.getInventory().clearContent();
         t.assertTrue(!org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"fixture already victorious");
         t.assertTrue(KoscheiProgression.grantDragonFragment(player),"lost fragment not recoverable before victory");
         player.getInventory().clearContent();
-        // Fake players suppress vanilla advancement awards. Seed the real advancement progress
-        // for this gate unit fixture; the TCP boss suite separately requires a native victory.
-        var advancement=w.getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","defeat_koschei"));
-        t.assertTrue(advancement!=null,"victory advancement definition absent");
-        var advancementProgress=player.getAdvancements().getOrStartProgress(advancement);
-        var remaining=new java.util.ArrayList<String>();
-        advancementProgress.getRemainingCriteria().forEach(remaining::add);
-        for(String criterion:remaining)advancementProgress.grantProgress(criterion);
-        t.assertTrue(org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"seeded victory advancement absent");
+        org.slavicmyths.progression.Knowledge.award(player,"defeat_koschei");
+        t.assertTrue(org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"Native ServerPlayer victory advancement absent");
         player.getInventory().clearContent();
         t.assertTrue(!KoscheiProgression.grantDragonFragment(player),"fragment granted again after Koschei victory");
         t.assertTrue(player.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get())==0,"unexpected fragment");
