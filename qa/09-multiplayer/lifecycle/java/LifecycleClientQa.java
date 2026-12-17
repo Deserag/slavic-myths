@@ -16,7 +16,7 @@ public final class LifecycleClientQa {
         String root=System.getProperty("slavicmyths.mplifecycle");if(root==null)return;
         var mc=Minecraft.getInstance();var dir=Path.of(root);
         mc.options.pauseOnLostFocus=false;mc.options.framerateLimit().set(20);mc.options.renderDistance().set(2);
-        if(joined&&mc.screen instanceof DisconnectedScreen){mc.stop();return;}
+        if(joined&&(mc.screen instanceof DisconnectedScreen||Files.isRegularFile(dir.resolve(Files.exists(dir.resolve("restart-mode"))?"restart-result.txt":"initial-result.txt")))){mc.stop();return;}
         if(mc.player==null||mc.level==null||mc.getSingleplayerServer()!=null)return;
         joined=true;String name=mc.getUser().getName();
         var req=dir.resolve("request.txt");if(!Files.isRegularFile(req))return;
