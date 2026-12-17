@@ -283,8 +283,8 @@ public final class TrophyHeadsClient {
   }
   private static long particleBudgetTick=Long.MIN_VALUE;private static int particleBudget;
   private static void particle(TrophyHeadBlock.Tile tile,TrophyHeads.Kind kind){
-   // Keep these two boss head palettes static even when players approach them.
-   if(kind==TrophyHeads.Kind.MOROVOY_RAVEN||kind==TrophyHeads.Kind.FIRE_SERPENT||kind==TrophyHeads.Kind.MOR_SERPENT||kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY)return;
+   // Particles have a fixed thematic palette and never change the underlying skull texture.
+   boolean morovoy=kind==TrophyHeads.Kind.MOROVOY_RAVEN||kind==TrophyHeads.Kind.FIRE_SERPENT||kind==TrophyHeads.Kind.MOR_SERPENT||kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY;
    if(!(tile.getLevel() instanceof ClientLevel world)||Minecraft.getInstance().isPaused()||Minecraft.getInstance().player==null)return;
    BlockPos pos=tile.getBlockPos();
    if(Minecraft.getInstance().player.distanceToSqr(pos.getX()+.5,pos.getY()+1.2,pos.getZ()+.5)>24*24)return;
@@ -298,7 +298,7 @@ public final class TrophyHeadsClient {
    if(particleBudget<=0)return;
    int period=switch(kind){
     case WINTER_OWL,NORTH_WOLVERINE->40;case GROVE_GUARDIAN->20;case POSTEN,ZHARENITSA->60;case MAGMA_LORD->200;case TUGARIN->9;case SKIM->10;case VOLKOLAK->9;case PODZEMNIK->11;
-    case LIKHO->8;case MOR_LIKHO->7;case MOROVOY_RAVEN->16;case FIRE_SERPENT->9;case MOR_SERPENT,MOROVOY_FIRE_ZMEY->12;case NINE_MOR_SERPENT->18;
+    case LIKHO->8;case MOR_LIKHO->7;case MOROVOY_RAVEN->40;case FIRE_SERPENT,MOR_SERPENT,MOROVOY_FIRE_ZMEY->32;case NINE_MOR_SERPENT->18;
    };
    if(!TrophyHeadFxRules.particleDue(now,tile.clientLastFxTick,period))return;
    tile.clientLastFxTick=now;
@@ -318,11 +318,18 @@ public final class TrophyHeadsClient {
     case MOROVOY_RAVEN->ParticleTypes.ASH;case MOR_SERPENT->ParticleTypes.SOUL;case MOROVOY_FIRE_ZMEY->ParticleTypes.DRAGON_BREATH;case NINE_MOR_SERPENT->ParticleTypes.SOUL;
     case FIRE_SERPENT->ParticleTypes.DRAGON_BREATH;
    };
-   int count=Math.min(particleBudget,kind==TrophyHeads.Kind.MAGMA_LORD||kind==TrophyHeads.Kind.POSTEN||kind==TrophyHeads.Kind.GROVE_GUARDIAN||kind==TrophyHeads.Kind.ZHARENITSA?1:5);particleBudget-=count;
+   int count=Math.min(particleBudget,kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY?2:morovoy?1:kind==TrophyHeads.Kind.MAGMA_LORD||kind==TrophyHeads.Kind.POSTEN||kind==TrophyHeads.Kind.GROVE_GUARDIAN||kind==TrophyHeads.Kind.ZHARENITSA?1:5);particleBudget-=count;
    for(int i=0;i<count;i++){
     net.minecraft.core.particles.ParticleOptions elemental=particle;
     if(kind==TrophyHeads.Kind.FIRE_SERPENT){var color=i%3==0?new org.joml.Vector3f(.21F,.03F,.38F):i%3==1?new org.joml.Vector3f(.65F,.18F,1F):new org.joml.Vector3f(1F,1F,1F);elemental=new net.minecraft.core.particles.DustParticleOptions(color,.9F);}
-    if(kind==TrophyHeads.Kind.MOR_SERPENT||kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY||kind==TrophyHeads.Kind.MOROVOY_RAVEN)elemental=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.12F,.77F,.20F),.85F);
+    if(kind==TrophyHeads.Kind.MOR_SERPENT)elemental=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(.12F,.77F,.20F),.85F);
+    if(kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY){
+     boolean mor=i==0;double side=mor?1D:0D;
+     var color=mor?new org.joml.Vector3f(.12F,.77F,.20F):new org.joml.Vector3f(.65F,.18F,1F);
+     elemental=new net.minecraft.core.particles.DustParticleOptions(color,.75F);
+     world.addParticle(elemental,pos.getX()+.5+facing.getClockWise().getStepX()*side+facing.getStepX()*.27,pos.getY()+.42,pos.getZ()+.5+facing.getClockWise().getStepZ()*side+facing.getStepZ()*.27,0,.018,0);
+     continue;
+    }
     if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
      int rgb=org.slavicmyths.entity.boss.mor.ninemor.NineMorSerpent.COLORS[world.random.nextInt(9)];
      elemental=new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(((rgb>>16)&255)/255F,((rgb>>8)&255)/255F,(rgb&255)/255F),.95F);
