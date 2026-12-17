@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'temporary-testing/index.py'
-      - 'temporary-testing/results/verified.json'
+      - 'qa/index.py'
+      - 'qa/results/verified.json'
       - '.github/workflows/qa-index.yml'
   workflow_run:
     workflows:
@@ -20,6 +20,7 @@ on:
       - QA recover historical census
       - QA native structure witnesses
       - QA release stability
+      - QA layout migration
     types: [completed]
     branches: [main]
 permissions:
@@ -41,16 +42,16 @@ jobs:
           python-version: '3.12'
       - name: Validate index and runner
         run: |
-          python temporary-testing/run.py --self-test
-          python temporary-testing/index.py --self-test
+          python qa/run.py --self-test
+          python qa/index.py --self-test
       - name: Collect current CI states and historic receipts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python temporary-testing/index.py --ci
-          cat qa-reports/index/index.md >> "$GITHUB_STEP_SUMMARY"
+          python qa/index.py --ci
+          cat qa/output/index/index.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: central-qa-index
-          path: qa-reports/index/
+          path: qa/output/index/
           retention-days: 90

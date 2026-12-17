@@ -42,15 +42,15 @@ jobs:
           python -m pip install Pillow numpy matplotlib scipy soundfile psutil
           chmod +x gradlew
       - name: Validate runner
-        run: python temporary-testing/run.py --self-test
+        run: python qa/run.py --self-test
       - name: Run isolated regression
-        run: python temporary-testing/run.py ${{ matrix.shard }}
+        run: python qa/run.py ${{ matrix.shard }}
       - name: Print diagnostics
         if: always()
         run: |
           python - <<'PY'
           import json, pathlib, re
-          for p in pathlib.Path('qa-reports').glob('*/summary.json'):
+          for p in pathlib.Path('qa/output').glob('*/summary.json'):
               print('PERF_QA_SUMMARY',p.read_text(encoding='utf-8'))
               for folder in p.parent.iterdir():
                   if not folder.is_dir():
@@ -74,6 +74,6 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.shard }}
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 14

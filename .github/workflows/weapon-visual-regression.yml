@@ -26,16 +26,16 @@ jobs:
       - run: python -m pip install Pillow psutil
       - name: Validate QA harness
         run: |
-          python temporary-testing/run.py --self-test
-          python reports/weapon_visual_selftest.py
+          python qa/run.py --self-test
+          python qa/07-visual/weapons/weapon_visual_selftest.py
       - name: Plan exact unique weapon coverage
         id: scope
         run: |
-          mkdir -p ci-weapon
+          mkdir -p qa/output/ci-weapon
           python - <<'PY'
           import json, os, sys
           from pathlib import Path
-          sys.path.insert(0, "reports")
+          sys.path.insert(0, "qa/07-visual/weapons")
           import weapon_visual as qa
           rows = qa.scan()
           ids = [r["id"] for r in rows if r["scope"] == "custom"]
@@ -46,8 +46,8 @@ jobs:
           batches += [{"name": f"part-{i//8+1:02d}", "ids": rest[i:i+8]} for i in range(0,len(rest),8)]
           covered = [i for b in batches for i in b["ids"]]
           assert len(covered) == len(set(covered)) == len(ids) and set(covered) == set(ids)
-          Path("ci-weapon/scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
-          Path("ci-weapon/plan.json").write_text(json.dumps(batches,indent=2),encoding="utf-8")
+          Path("qa/output/ci-weapon/scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          Path("qa/output/ci-weapon/plan.json").write_text(json.dumps(batches,indent=2),encoding="utf-8")
           with open(os.environ["GITHUB_OUTPUT"],"a") as out:
               print("matrix="+json.dumps({"include":batches},separators=(",",":")),file=out)
               print("total="+str(len(ids)),file=out)
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: weapon-scope-and-plan
-          path: ci-weapon/
+          path: qa/output/ci-weapon/
           if-no-files-found: error
           retention-days: 14
 
@@ -70,12 +70,12 @@ jobs:
         with:
           python-version: '3.12'
       - name: Strict geometry audit
-        run: python reports/weapon_visual.py geometry --strict-geometry --bundle ci-weapon/geometry.zip
+        run: python qa/07-visual/weapons/weapon_visual.py geometry --strict-geometry --bundle qa/output/ci-weapon/geometry.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: weapon-geometry
-          path: ci-weapon/
+          path: qa/output/ci-weapon/
           if-no-files-found: warn
           retention-days: 14
 
@@ -112,11 +112,11 @@ jobs:
           LP_NUM_THREADS: '2'
           WEAPON_IDS: ${{ toJSON(matrix.ids) }}
         run: |
-          mkdir -p ci-weapon
+          mkdir -p qa/output/ci-weapon
           xvfb-run -a -s '-screen 0 1280x720x24' python - <<'PY'
           import json, os, subprocess, sys
           ids=json.loads(os.environ["WEAPON_IDS"])
-          args=[sys.executable,"reports/weapon_visual.py","regression","--batch-size","4","--bundle","ci-weapon/visual-evidence.zip"]
+          args=[sys.executable,"qa/07-visual/weapons/weapon_visual.py","regression","--batch-size","4","--bundle","qa/output/ci-weapon/visual-evidence.zip"]
           for item in ids:
               args += ["--id", item]
           sys.exit(subprocess.call(args))
@@ -124,13 +124,13 @@ jobs:
       - name: Preserve diagnostics and capture receipts
         if: always()
         run: |
-          mkdir -p ci-weapon
+          mkdir -p qa/output/ci-weapon
           python - <<'PY'
           from pathlib import Path
           import shutil, json
-          root=Path("reports/weapon-visual-runs")
+          root=Path("qa/output/weapon-visual-runs")
           for p in root.glob("*/batch-*/console.log"):
-              dest=Path("ci-weapon")/p.parent.name
+              dest=Path("qa/output/ci-weapon")/p.parent.name
               dest.mkdir(exist_ok=True)
               shutil.copy2(p,dest/"console.log")
               for l in p.read_text(encoding="utf-8",errors="replace").splitlines()[-30:]:
@@ -138,12 +138,12 @@ jobs:
               for f in [p.parent/"regression-result.json", p.parent/"weapon-complete.txt", p.parent/"weapon-ids.txt", p.parent/"logs/latest.log"]:
                   if f.is_file(): shutil.copy2(f,dest/f.name)
           for p in root.glob("*/batch-*/crash-reports/*.txt"):
-              shutil.copy2(p,Path("ci-weapon")/(p.parent.parent.name+"-"+p.name))
+              shutil.copy2(p,Path("qa/output/ci-weapon")/(p.parent.parent.name+"-"+p.name))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: weapon-visual-${{ matrix.name }}
-          path: ci-weapon/
+          path: qa/output/ci-weapon/
           if-no-files-found: warn
           retention-days: 14

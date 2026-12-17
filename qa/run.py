@@ -16,7 +16,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "qa-reports"
+OUT = ROOT / "qa/output"
 try:
     import psutil
 except ImportError:
@@ -84,10 +84,10 @@ def catalog(run):
         "book": offline("-I", "tools/book-offline.gradle", "checkBookOffline"),
         "weapon-catalog": offline("-PbarrelOfflineCheck", "-I", "tools/refactoring/weapon-audit.gradle", "exportWeaponPresentationOffline"),
         "weapon-assets": script("tools/weapon_presentation_check.py", "--built-jar"),
-        "weapon-qa-selftest": script("reports/weapon_visual_selftest.py"),
-        "weapon-geometry": (py("reports/weapon_visual.py", "geometry", "--strict-geometry", "--bundle", str(run / "weapon-geometry" / "visual-evidence.zip")), "exit", None, 1800),
-        "weapon-visual-smoke": (py("reports/weapon_visual.py", "regression", "--batch-size", "3", "--id", "div_claws", "--id", "polkan_axe", "--id", "div_staff", "--id", "finist_bow", "--id", "serpent_crossbow", "--id", "volcanic_heart_flail", "--bundle", str(run / "weapon-visual-smoke" / "visual-evidence.zip")), "weapon-visual", None, 7200),
-        "weapon-visual-regression": (py("reports/weapon_visual.py", "regression", "--batch-size", "5", "--bundle", str(run / "weapon-visual-regression" / "visual-evidence.zip")), "weapon-visual", None, 28800),
+        "weapon-qa-selftest": script("qa/07-visual/weapons/weapon_visual_selftest.py"),
+        "weapon-geometry": (py("qa/07-visual/weapons/weapon_visual.py", "geometry", "--strict-geometry", "--bundle", str(run / "weapon-geometry" / "visual-evidence.zip")), "exit", None, 1800),
+        "weapon-visual-smoke": (py("qa/07-visual/weapons/weapon_visual.py", "regression", "--batch-size", "3", "--id", "div_claws", "--id", "polkan_axe", "--id", "div_staff", "--id", "finist_bow", "--id", "serpent_crossbow", "--id", "volcanic_heart_flail", "--bundle", str(run / "weapon-visual-smoke" / "visual-evidence.zip")), "weapon-visual", None, 7200),
+        "weapon-visual-regression": (py("qa/07-visual/weapons/weapon_visual.py", "regression", "--batch-size", "5", "--bundle", str(run / "weapon-visual-regression" / "visual-evidence.zip")), "weapon-visual", None, 28800),
         "soul-progression": script("tools/soul-progression/verify.py"),
         "runes": offline("-PruneReworkOfflineCheck", "-PruneFoundationOfflineCheck", "-PrareRuneOfflineCheck", "verifyRuneRework", "verifyRuneFoundation", "verifyRareRunes"),
         "storage": offline("-PstorageOverhaulOfflineCheck", "verifyStorageOperationsOffline", "verifyStorageOverhaulResources"),
@@ -96,7 +96,7 @@ def catalog(run):
         "armor-fixture": script("tools/prepare_armor287_audit_fixture.py"),
         "armor": native("armor287Check", "runArmor287Checks", "run-armor287-20261026"),
         "accessories": native("accessories278Check", "runAccessories278Checks", "run-accessories278-20261025"),
-        "artifacts-fixture": script("temporary-testing/prepare_artifacts_fixture.py"),
+        "artifacts-fixture": script("qa/03-equipment/prepare_artifacts_fixture.py"),
         "artifacts": native("artifacts284Check", "runArtifacts284Checks", "run-artifacts284-20261025"),
         "classes": native("unifiedClassGameCheck", "runUnifiedClassGameChecks", "run-unified-class-qa"),
         "combat": native("combatRuntimeCheck", "runCombatFixes", "run-combat-1344"),
@@ -159,13 +159,13 @@ def catalog(run):
         profiles.append(("perf-soak-"+label,"performanceSoak",["-PperfQaPlayers="+str(players),"-PperfQaTicks="+str(ticks)],"soak"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
-        result[name] = (gradle("-I", "tools/performance-qa.gradle",
+        result[name] = (gradle("-I", "qa/08-performance/performance-qa.gradle",
                                "-PperfQaDirectory=" + directory, "-PperfQaRun=" + profile,
                                *extra, "--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2",
                                "run" + profile[0].upper() + profile[1:]), kind, directory,
                         (12000 if kind=="soak" else 3600))
     directory = run / "world-perf-journey"
-    result["perf-journey"] = (py("temporary-testing/journey_driver.py", str(directory.relative_to(ROOT))), "journey", str(directory), 4500)
+    result["perf-journey"] = (py("qa/10-persistence/journey_driver.py", str(directory.relative_to(ROOT))), "journey", str(directory), 4500)
     return result
 
 GROUPS = {
@@ -594,8 +594,8 @@ def main():
             print(name, tests[name][0])
         return 0
     if psutil is None:
-        parser.error("psutil required for memory protection; install temporary-testing/requirements.txt")
-    OUT.mkdir(exist_ok=True)
+        parser.error("psutil required for memory protection; install qa/requirements.txt")
+    OUT.mkdir(parents=True, exist_ok=True)
     lock = OUT / ".runner.lock"
     if lock.exists() and lock.stat().st_mtime < psutil.boot_time():
         # A previous boot cannot have live children; do not remove same-boot locks.

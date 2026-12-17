@@ -1,0 +1,44 @@
+name: QA layout migration
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-layout.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Dependencies
+        run: python -m pip install -r qa/requirements.txt
+      - name: Validate migrated layout and complete catalog
+        run: |
+          python qa/layout_check.py
+          python qa/run.py --self-test
+          python qa/index.py --self-test
+          python qa/05-worldgen/aggregate_census.py --self-test
+          python qa/07-visual/weapons/weapon_visual_selftest.py
+          python qa/index.py
+          cat qa/output/index/index.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify repository inventory and production build
+        run: python qa/run.py inventory-tools inventory-data build resources
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-layout-migration
+          path: |
+            qa/output/index/
+            qa/output/*.zip
+          if-no-files-found: warn
+          retention-days: 30

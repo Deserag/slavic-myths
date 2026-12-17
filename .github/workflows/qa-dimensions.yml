@@ -31,18 +31,18 @@ jobs:
           python -m pip install Pillow numpy matplotlib scipy soundfile psutil
           test -x gradlew
           test -z "$(git status --porcelain)"
-      - run: python temporary-testing/run.py --self-test
+      - run: python qa/run.py --self-test
       - name: Natural generation
-        run: python temporary-testing/run.py ${{ matrix.case }}
+        run: python qa/run.py ${{ matrix.case }}
       - name: Print receipts
         if: always()
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          for p in Path("qa-reports").glob("*/summary.json"):
+          for p in Path("qa/output").glob("*/summary.json"):
               print("QA_DIMENSION_SUMMARY",p.read_text())
-          for p in Path("qa-reports").glob("*/*/region.json"):
+          for p in Path("qa/output").glob("*/*/region.json"):
               d=json.loads(p.read_text()); d.pop("chunks",None)
               print("QA_DIMENSION_REGION",json.dumps(d))
           PY
@@ -50,6 +50,6 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.case }}
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 30

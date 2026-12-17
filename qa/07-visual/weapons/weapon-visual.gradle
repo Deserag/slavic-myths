@@ -2,7 +2,7 @@ gradle.projectsEvaluated {
     def p = gradle.rootProject
     p.sourceSets { mergeSafety {
         java.srcDir 'tools/tests/ships/client-safety/java'
-        java.srcDir 'reports/weapon-visual-client'
+        java.srcDir 'qa/07-visual/weapons/client'
         resources.srcDir 'tools/tests/ships/client-safety/resources'
     } }
     p.sourceSets.mergeSafety.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath

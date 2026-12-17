@@ -28,14 +28,14 @@ jobs:
       - name: Native progression contracts
         shell: bash
         run: |
-          mkdir -p qa-reports
+          mkdir -p qa/output
           chmod +x gradlew
-          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendProgressionQaOnly -PlighthouseQaDir=work/end-progression-qa -PlighthouseQaSeed=20261024 --console=plain 2>&1 | tee qa-reports/end-progression.log
+          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendProgressionQaOnly -PlighthouseQaDir=work/end-progression-qa -PlighthouseQaSeed=20261024 --console=plain 2>&1 | tee qa/output/end-progression.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: end-progression
           path: |
-            qa-reports/end-progression.log
+            qa/output/end-progression.log
             work/end-progression-qa/logs/latest.log
           if-no-files-found: warn

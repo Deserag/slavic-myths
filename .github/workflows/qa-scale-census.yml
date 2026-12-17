@@ -31,14 +31,14 @@ jobs:
           python -m pip install Pillow numpy matplotlib scipy soundfile psutil
           chmod +x gradlew
       - name: Validate runner
-        run: python temporary-testing/run.py --self-test
+        run: python qa/run.py --self-test
       - name: Execute four isolated sequential tiles
-        run: python temporary-testing/run.py perf-scale-0-${{ matrix.z }} perf-scale-16-${{ matrix.z }} perf-scale-32-${{ matrix.z }} perf-scale-48-${{ matrix.z }}
+        run: python qa/run.py perf-scale-0-${{ matrix.z }} perf-scale-16-${{ matrix.z }} perf-scale-32-${{ matrix.z }} perf-scale-48-${{ matrix.z }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: scale-row-${{ matrix.z }}
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 30
   aggregate:
@@ -52,24 +52,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python temporary-testing/aggregate_census.py --self-test
+      - run: python qa/05-worldgen/aggregate_census.py --self-test
       - uses: actions/download-artifact@v4
         with:
           pattern: scale-row-*
           path: downloaded
       - name: Validate SHA and exact coverage
         if: always()
-        run: python temporary-testing/aggregate_census.py --input downloaded --commit "$GITHUB_SHA"
+        run: python qa/05-worldgen/aggregate_census.py --input downloaded --commit "$GITHUB_SHA"
       - name: Publish table
         if: always()
         run: |
-          if [ -f qa-reports/scale-summary/census.md ]; then
-            cat qa-reports/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
-            cat qa-reports/scale-summary/census.md
+          if [ -f qa/output/scale-summary/census.md ]; then
+            cat qa/output/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
+            cat qa/output/scale-summary/census.md
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: scale-census-summary
-          path: qa-reports/scale-summary/
+          path: qa/output/scale-summary/
           retention-days: 30

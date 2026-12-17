@@ -39,14 +39,14 @@ jobs:
       - name: Native reward and crafting contracts
         shell: bash
         run: |
-          mkdir -p qa-reports
+          mkdir -p qa/output
           chmod +x gradlew
-          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendRewardsQaOnly -PlighthouseQaDir=work/end-rewards-qa --console=plain 2>&1 | tee qa-reports/end-rewards.log
+          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendRewardsQaOnly -PlighthouseQaDir=work/end-rewards-qa --console=plain 2>&1 | tee qa/output/end-rewards.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: end-rewards
           path: |
-            qa-reports/end-rewards.log
+            qa/output/end-rewards.log
             work/end-rewards-qa/logs/latest.log
           if-no-files-found: warn

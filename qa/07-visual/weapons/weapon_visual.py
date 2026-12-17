@@ -18,12 +18,12 @@ import time
 import uuid
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 ASSETS = [ROOT / "src/main/resources/assets", ROOT / "src/generated/resources/assets"]
 CATALOG = ASSETS[0] / "slavicmyths/creative_catalog.tsv"
 # tools/badlands_assets.gradle generates these recolors at build time.
 GENERATED_VARIANTS = {"badlands_sword":"desert_sword","badlands_axe":"desert_axe","badlands_mace":"desert_mace","badlands_scythe":"desert_scythe","badlands_berdysh":"desert_halberd","badlands_spear":"steppe_spear","badlands_bow":"winter_hunt_bow","badlands_crossbow":"ice_crossbow"}
-OUT = ROOT / "reports/weapon-visual-runs"
+OUT = ROOT / "qa/output/weapon-visual-runs"
 DIRECTIONS = {"west": (0, 0), "east": (0, 1), "down": (1, 0), "up": (1, 1), "north": (2, 0), "south": (2, 1)}
 
 
@@ -469,7 +469,7 @@ def launch(run, ids, mode, batch_size, client_heap=1536):
         if vm.percent>=80 or vm.available<required_free:
             raise RuntimeError("QA_MEMORY_GUARD: before %s RAM %.1f%%, available %.0f MiB, required %.0f MiB"%(batch.name,vm.percent,vm.available/2**20,required_free/2**20))
         args=["gradlew.bat" if os.name=="nt" else "./gradlew","--no-daemon","--console=plain","--max-workers=1",
-              "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8","-PwithoutJei","-PweaponVisualHeapMiB="+str(client_heap),"-I","reports/weapon-visual.gradle",
+              "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8","-PwithoutJei","-PweaponVisualHeapMiB="+str(client_heap),"-I","qa/07-visual/weapons/weapon-visual.gradle",
               "-PweaponVisualDir="+batch.relative_to(ROOT).as_posix(),"runClient"]
         if os.name=="nt":
             # cmd.exe must receive one raw command line; Python argv quoting is not cmd quoting.

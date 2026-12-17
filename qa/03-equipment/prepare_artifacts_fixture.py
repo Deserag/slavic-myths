@@ -1,7 +1,7 @@
 """Prepare the historical 34-item artifact registry/recipe test input, not a balance baseline."""
 import json
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "src/main/resources"
 IDS = ["thunder_stone","gusli","skatert","flying_broom","flying_mortar","pestle","mor_flask","oko_likha","wolf_call","tracker_sense","sivka_whistle","ilya_call_token","dobrynya_call_emblem","alyosha_call_whistle","finist_call_feather","kartaus_black_seal","kalin_battle_seal","gorynych_mor_breath_bottle","gorynych_flame_breath_bottle","gorynych_storm_breath_bottle","warding_charm","volkhv_amulet","fading_flame_charm","mor_ward","cleansing_powder","purified_water_bottle","spring_tear","flame_vial","purification_stone","beast_challenge_horn","mor_horn","obereg_ohotnika","hunter_charm","amulet_two_winters"]
 def main():

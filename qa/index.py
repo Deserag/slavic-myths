@@ -8,13 +8,14 @@ import pathlib
 import urllib.parse
 import urllib.request
 from collections import Counter
+from fnmatch import fnmatchcase
 import run
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRACKED = (
     "production-java21.yml", "gameplay-performance-qa.yml",
     "performance-marine-regression.yml", "performance-world-regression.yml",
-    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml", "qa-dimensions.yml", "qa-recover-census.yml", "qa-native-witnesses.yml", "qa-release-stability.yml",
+    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml", "qa-dimensions.yml", "qa-recover-census.yml", "qa-native-witnesses.yml", "qa-release-stability.yml", "qa-layout.yml", "weapon-visual-regression.yml",
 )
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
@@ -100,6 +101,10 @@ def markdown(d):
     lines=["# Slavic Myths QA index", "", "Generated UTC: "+d["generated_utc"],
            "", "PASS means the named check passed on its recorded SHA, not full release approval.",
            "", "## Runnable scenarios", ""]
+    for area in d["areas"]:
+        names=[n for n,s in d["scenarios"].items() if s["area"]==area["id"]]
+        lines.append("- **"+area["id"]+" "+area["title"]+"**: "+str(len(names))+" runnable; "+str(len(area["planned"]))+" planned.")
+    lines+=["","## Execution groups",""]
     for g,ids in d["groups"].items():
         lines.append("- **"+g+"**: "+", ".join(ids))
     lines += ["","## Verified historical receipts",""]
@@ -124,6 +129,31 @@ def markdown(d):
                          (" — dirty" if r["dirty"] else "")+(" — incomplete" if not r["finished_utc"] else ""))
     return "\n".join(lines)+"\n"
 
+def load_areas(specs):
+    manifest=json.loads((ROOT/"qa/catalog.json").read_text(encoding="utf-8"))
+    owners={}
+    planned=set()
+    for area in manifest["areas"]:
+        if not (ROOT/"qa"/area["folder"]).is_dir():
+            raise ValueError("Missing QA area "+area["folder"])
+        for pattern in area["runner_patterns"]:
+            matches=[n for n in specs if fnmatchcase(n,pattern)]
+            if not matches:
+                raise ValueError("Unmatched test pattern "+pattern)
+            for name in matches:
+                if name in owners:
+                    raise ValueError("Duplicate owner for "+name)
+                owners[name]=area["id"]
+        for item in area["planned"]:
+            if item["id"] in planned or item["id"] in specs:
+                raise ValueError("Duplicate planned ID "+item["id"])
+            planned.add(item["id"])
+            if item["status"]!="PLANNED" or not item["pass_criteria"]:
+                raise ValueError("Invalid planned test "+item["id"])
+    if set(owners)!=set(specs):
+        raise ValueError("Unclassified tests: "+str(sorted(set(specs)-set(owners))))
+    return manifest,owners
+
 def self_test():
     assert state("in_progress",None)=="RUNNING"
     assert state("completed","success")=="PASS"
@@ -135,6 +165,7 @@ def self_test():
     assert all(n in specs for names in run.GROUPS.values() for n in names)
     assert all(dep in specs for deps in run.DEPS.values() for dep in deps)
     assert len(specs)==len(set(specs))
+    load_areas(specs)
     print("QA index self-test PASS")
 
 def main():
@@ -142,16 +173,17 @@ def main():
     p.add_argument("--ci",action="store_true")
     p.add_argument("--repo",default=os.environ.get("GITHUB_REPOSITORY","Deserag/slavic-myths"))
     p.add_argument("--branch",default="main")
-    p.add_argument("--out",type=pathlib.Path,default=ROOT/"qa-reports"/"index")
+    p.add_argument("--out",type=pathlib.Path,default=ROOT/"qa/output"/"index")
     p.add_argument("--self-test",action="store_true")
     a=p.parse_args()
     if a.self_test:
         self_test()
         return
     specs=run.catalog(run.OUT/"index")
-    d={"schema":1,"generated_utc":now(),"groups":run.GROUPS,"dependencies":run.DEPS,
-       "scenarios":{n:{"command":s[0],"kind":s[1],"directory":s[2],"timeout_s":s[3]} for n,s in specs.items()},
-       "verified_history":json.loads((ROOT/"temporary-testing/results/verified.json").read_text(encoding="utf-8"))["receipts"],
+    manifest,owners=load_areas(specs)
+    d={"schema":2,"generated_utc":now(),"areas":manifest["areas"],"groups":run.GROUPS,"dependencies":run.DEPS,
+       "scenarios":{n:{"area":owners[n],"command":s[0],"kind":s[1],"directory":s[2],"timeout_s":s[3]} for n,s in specs.items()},
+       "verified_history":json.loads((ROOT/"qa/results/verified.json").read_text(encoding="utf-8"))["receipts"],
        "local_runs":local_index(run.OUT)}
     if a.ci:
         token=os.environ.get("GH_TOKEN")

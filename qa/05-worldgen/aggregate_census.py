@@ -105,7 +105,7 @@ def main():
     parser.add_argument("--input",type=Path)
     parser.add_argument("--commit")
     parser.add_argument("--legacy-gradlew-mode",action="store_true",help="Only for the known historical workflow that chmodded gradlew; never allow other dirty paths")
-    parser.add_argument("--out",type=Path,default=Path("qa-reports/scale-summary"))
+    parser.add_argument("--out",type=Path,default=Path("qa/output/scale-summary"))
     args=parser.parse_args()
     if args.self_test:
         self_test();return 0

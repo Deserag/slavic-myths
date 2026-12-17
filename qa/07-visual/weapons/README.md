@@ -2,26 +2,26 @@
 
 Из корня репозитория (Windows, Python 3 и Java 21 для NeoForge). Установить зависимости существующего QA:
 ```powershell
-py -m pip install -r temporary-testing/requirements.txt
+py -m pip install -r qa/requirements.txt
 ```
 
 | Критерий | Команда |
 |---|---|
-| Список собственных моделей, исключения и нераспознанные случаи | `py reports/weapon_visual.py scope` |
-| Геометрия, грани, пересечения в одной плоскости, дубли | `py reports/weapon_visual.py geometry` |
-| Кандидаты на редизайн (излишняя блочность) | `py reports/weapon_visual.py shape` |
-| Хват, размер, положение в основной/второй руке, три ракурса | `py reports/weapon_visual.py grip` |
-| Серия кадров при изменении наклона камеры (визуальный поиск мерцания) | `py reports/weapon_visual.py flicker` |
-| Базовый взмах, последовательность кадров в двух ракурсах | `py reports/weapon_visual.py motion` |
-| Все реализованные проверки | `py reports/weapon_visual.py all` |
+| Список собственных моделей, исключения и нераспознанные случаи | `py qa/07-visual/weapons/weapon_visual.py scope` |
+| Геометрия, грани, пересечения в одной плоскости, дубли | `py qa/07-visual/weapons/weapon_visual.py geometry` |
+| Кандидаты на редизайн (излишняя блочность) | `py qa/07-visual/weapons/weapon_visual.py shape` |
+| Хват, размер, положение в основной/второй руке, три ракурса | `py qa/07-visual/weapons/weapon_visual.py grip` |
+| Серия кадров при изменении наклона камеры (визуальный поиск мерцания) | `py qa/07-visual/weapons/weapon_visual.py flicker` |
+| Базовый взмах, последовательность кадров в двух ракурсах | `py qa/07-visual/weapons/weapon_visual.py motion` |
+| Все реализованные проверки | `py qa/07-visual/weapons/weapon_visual.py all` |
 
 ```powershell
-py reports/weapon_visual.py all --group legendary_end --batch-size 6
-py reports/weapon_visual.py all --id morovoy_staff --id academy_mentor_bracers --id four_winds_fists
-py reports/weapon_visual.py grip --id spear --include-shared
+py qa/07-visual/weapons/weapon_visual.py all --group legendary_end --batch-size 6
+py qa/07-visual/weapons/weapon_visual.py all --id morovoy_staff --id academy_mentor_bracers --id four_winds_fists
+py qa/07-visual/weapons/weapon_visual.py grip --id spear --include-shared
 ```
 
-Результат: reports/weapon-visual-runs/<run>/index.html, scope.json, batch-*/console.log и weapon-frames. Рядом с каталогом создаётся ZIP с HTML, JSON, кадрами и журналами, без тестовых миров. Для анализа отправляйте ZIP целиком. Каталоги и архивы запусков игнорируются Git. Изолированный клиент создаёт отдельный плоский мир на группу (по 10 предметов), ограничивает heap, ждёт снижения нагрузки перед стартом, прекращает прогон при критическом RAM. Не запускать одновременно с другим QA-клиентом. Не взаимодействовать с QA-окном во время захвата.
+Результат: qa/output/weapon-visual-runs/<run>/index.html, scope.json, batch-*/console.log и weapon-frames. Рядом с каталогом создаётся ZIP с HTML, JSON, кадрами и журналами, без тестовых миров. Для анализа отправляйте ZIP целиком. Каталоги и архивы запусков игнорируются Git. Изолированный клиент создаёт отдельный плоский мир на группу (по 10 предметов), ограничивает heap, ждёт снижения нагрузки перед стартом, прекращает прогон при критическом RAM. Не запускать одновременно с другим QA-клиентом. Не взаимодействовать с QA-окном во время захвата.
 
 ## Отбор
 Источник IDs — weapons в creative_catalog.tsv; JSON elements, локальные родители, separate_transforms, OBJ, overrides и builtin/entity, а также существующие _held/_cuff. Flat generated/handheld без найденной геометрии исключаются (включая риколоры); одинаковая геометрия и трансформации во всех группах — один представитель, остальные перечислены с причиной. Восемь генерируемых вариантов Badlands, которые используют существующие геометрии, исключены по данным tools/badlands_assets.gradle; лук и арбалет помечены как варианты с отличиями трансформаций/предикатов. --include-shared возвращает исключённые повторные и генерируемые варианты. Динамические Java-рендеры без builtin/entity или соответствующего именованного ресурса могут остаться за границей отбора: список исключений подлежит проверке по клиентским регистрациям. Неопределённые модели не считаются успешно проверенными. Сканирование scope/geometry/shape выполняет общий набор метрик и выдаёт один и тот же подробный отчёт.

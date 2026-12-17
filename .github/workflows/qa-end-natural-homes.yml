@@ -30,18 +30,18 @@ jobs:
       - name: Native candidate census and generated chunk samples
         shell: bash
         run: |
-          mkdir -p qa-reports
+          mkdir -p qa/output
           chmod +x gradlew
-          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendNaturalHomesQaOnly -PlighthouseQaDir=work/end-natural-homes-qa -PlighthouseQaSeed=20261024 --console=plain 2>&1 | tee qa-reports/end-natural-homes.log
+          ./gradlew --no-daemon -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendNaturalHomesQaOnly -PlighthouseQaDir=work/end-natural-homes-qa -PlighthouseQaSeed=20261024 --console=plain 2>&1 | tee qa/output/end-natural-homes.log
       - name: Print census receipts
         if: always()
         run: |
-          if [ -f qa-reports/end-natural-homes.log ]; then grep 'END_HOMES_' qa-reports/end-natural-homes.log || true; fi
+          if [ -f qa/output/end-natural-homes.log ]; then grep 'END_HOMES_' qa/output/end-natural-homes.log || true; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: end-natural-homes-census
           path: |
-            qa-reports/end-natural-homes.log
+            qa/output/end-natural-homes.log
             work/end-natural-homes-qa/logs/latest.log
           if-no-files-found: warn

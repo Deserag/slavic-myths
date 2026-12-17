@@ -227,4 +227,4 @@ apply from: 'gradle/koschei-assets.gradle'
 apply from: 'gradle/dream-eater-assets.gradle'
 
 // Local, disposable QA; never part of ordinary builds.
-if (project.hasProperty('temporaryQaLoad')) apply from: 'temporary-testing/load.gradle'
+if (project.hasProperty('temporaryQaLoad')) apply from: 'qa/08-performance/effects/load.gradle'

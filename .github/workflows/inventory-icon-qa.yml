@@ -6,7 +6,7 @@ on:
       - '.github/workflows/inventory-icon-qa.yml'
       - 'tools/end-gallery/InventoryIconAudit.java'
       - 'tools/end-gallery/gallery.init.gradle'
-      - 'temporary-testing/run.py'
+      - 'qa/run.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,15 +30,15 @@ jobs:
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1
           chmod +x gradlew
       - name: Validate QA orchestrator
-        run: python temporary-testing/run.py --self-test
+        run: python qa/run.py --self-test
       - name: Compile isolated icon QA client
         run: ./gradlew --no-daemon --console=plain -I tools/end-gallery/gallery.init.gradle -PinventoryIcons -PendGalleryDir=build/qa-inventory-compile compileMergeSafetyJava
       - name: Render every registered item
-        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 python temporary-testing/run.py inventory-icons
+        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 python qa/run.py inventory-icons
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: inventory-icon-audit
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 14

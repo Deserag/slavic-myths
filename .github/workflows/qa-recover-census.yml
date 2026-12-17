@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: 9b025fb32f6b0e7fc82dd06e8f605fd6f1cea042
-          path: qa-reports/historical-checkout
+          path: qa/output/historical-checkout
       - name: Reproduce historical executable permission change
         run: |
-          cd qa-reports/historical-checkout
+          cd qa/output/historical-checkout
           test -z "$(git status --porcelain)"
           chmod +x gradlew
           git diff --summary
@@ -37,19 +37,19 @@ jobs:
           run-id: 49779469465
           pattern: scale-row-*
           path: downloaded
-      - run: python temporary-testing/aggregate_census.py --self-test
+      - run: python qa/05-worldgen/aggregate_census.py --self-test
       - name: Recover historical exact coverage with explicitly scoped mode exception
-        run: python temporary-testing/aggregate_census.py --input downloaded --commit 9b025fb32f6b0e7fc82dd06e8f605fd6f1cea042 --legacy-gradlew-mode
+        run: python qa/05-worldgen/aggregate_census.py --input downloaded --commit 9b025fb32f6b0e7fc82dd06e8f605fd6f1cea042 --legacy-gradlew-mode
       - name: Publish report
         if: always()
         run: |
-          if [ -f qa-reports/scale-summary/census.md ]; then
-            cat qa-reports/scale-summary/census.md
-            cat qa-reports/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f qa/output/scale-summary/census.md ]; then
+            cat qa/output/scale-summary/census.md
+            cat qa/output/scale-summary/census.md >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: recovered-scale-census
-          path: qa-reports/scale-summary/
+          path: qa/output/scale-summary/
           retention-days: 30

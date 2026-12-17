@@ -2,16 +2,16 @@
 allprojects { p -> afterEvaluate {
     def selected = (p.findProperty('perfQaRun') ?: 'performanceRegion').toString()
     def raw = p.findProperty('perfQaDirectory')
-    if (!raw) throw new GradleException('Pass -PperfQaDirectory=<new directory under qa-reports>')
+    if (!raw) throw new GradleException('Pass -PperfQaDirectory=<new directory under qa/output>')
     def directory = p.file(raw).canonicalFile
-    def allowed = p.file('qa-reports').canonicalFile
+    def allowed = p.file('qa/output').canonicalFile
     if (!directory.toPath().startsWith(allowed.toPath()) || directory == allowed)
-        throw new GradleException('Performance QA must use an isolated directory under qa-reports')
+        throw new GradleException('Performance QA must use an isolated directory under qa/output')
     def output = new File(directory, 'diagnostics')
     p.sourceSets {
         performanceQa {
-            java.srcDir 'tools/performance-qa'
-            java.srcDir 'temporary-testing/server'
+            java.srcDir 'qa/08-performance/server'
+            java.srcDir 'qa/05-worldgen/server'
             resources.srcDir 'tools/world-load-qa-resources'
             compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
             runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath

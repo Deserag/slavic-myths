@@ -31,20 +31,20 @@ jobs:
           python -m pip install Pillow numpy matplotlib scipy soundfile psutil
           test -x gradlew
           test -z "$(git status --porcelain)"
-      - run: python temporary-testing/run.py --self-test
+      - run: python qa/run.py --self-test
       - name: Run isolated stability scenario
-        run: python temporary-testing/run.py ${{ matrix.case }}
+        run: python qa/run.py ${{ matrix.case }}
       - name: Diagnostics
         if: always()
         run: |
           python - <<'PY'
           from pathlib import Path
           import json
-          for p in Path("qa-reports").glob("*/*/native-witness.json"):
+          for p in Path("qa/output").glob("*/*/native-witness.json"):
               d=json.loads(p.read_text()); d["footprint_count"]=len(d.pop("footprint",[])); print("QA_NATIVE_RECEIPT",json.dumps(d))
-          for p in Path("qa-reports").glob("*/*/soak.json"):
+          for p in Path("qa/output").glob("*/*/soak.json"):
               print("QA_SOAK_RECEIPT",p.read_text())
-          for p in Path("qa-reports").glob("*/*/console.log"):
+          for p in Path("qa/output").glob("*/*/console.log"):
               for l in p.read_text(errors="replace").splitlines():
                   if "QA_NATIVE_WITNESS" in l or "QA_SOAK" in l or "Caused by:" in l or "FATAL" in l or "error:" in l: print(l)
           PY
@@ -52,6 +52,6 @@ jobs:
         if: always()
         with:
           name: ${{ matrix.case }}
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 30

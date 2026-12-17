@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/qa-journey.yml'
-      - 'temporary-testing/client/**'
+      - 'qa/10-persistence/client/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,21 +29,21 @@ jobs:
           python -m pip install Pillow numpy matplotlib scipy soundfile psutil
           chmod +x gradlew
       - name: Validate runner
-        run: python temporary-testing/run.py --self-test
+        run: python qa/run.py --self-test
       - name: Install virtual display
         run: sudo apt-get update && sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
       - name: Compile isolated client probe
-        run: ./gradlew --no-daemon --console=plain --max-workers=1 -PwithoutJei -I tools/end-gallery/gallery.init.gradle -PjourneyQa -PendGalleryDir=qa-reports/journey-compile compileMergeSafetyJava
+        run: ./gradlew --no-daemon --console=plain --max-workers=1 -PwithoutJei -I tools/end-gallery/gallery.init.gradle -PjourneyQa -PendGalleryDir=qa/output/journey-compile compileMergeSafetyJava
       - name: Actual client journey
-        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null python temporary-testing/run.py perf-journey
+        run: xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null python qa/run.py perf-journey
       - name: Print diagnostics
         if: always()
         run: |
           python - <<'PY'
           from pathlib import Path
-          for p in Path("qa-reports").glob("*/perf-journey/journey.json"):
+          for p in Path("qa/output").glob("*/perf-journey/journey.json"):
               print(p.read_text(encoding="utf-8"))
-          for p in Path("qa-reports").glob("*/perf-journey/console.log"):
+          for p in Path("qa/output").glob("*/perf-journey/console.log"):
               for l in p.read_text(encoding="utf-8",errors="replace").splitlines():
                   if "JOURNEY_QA" in l or "error:" in l or "Exception" in l:
                       print(l)
@@ -52,6 +52,6 @@ jobs:
         if: always()
         with:
           name: real-client-journey
-          path: qa-reports/*.zip
+          path: qa/output/*.zip
           if-no-files-found: warn
           retention-days: 30

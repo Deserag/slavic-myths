@@ -3,7 +3,7 @@ gradle.projectsEvaluated {
     p.sourceSets { mergeSafety {
         java.srcDir 'tools/tests/ships/client-safety/java'
         java.srcDir 'tools/end-gallery'
-        if (p.hasProperty('journeyQa')) java.srcDir 'temporary-testing/client'
+        if (p.hasProperty('journeyQa')) java.srcDir 'qa/10-persistence/client'
         resources.srcDir 'tools/tests/ships/client-safety/resources'
     } }
     p.sourceSets.mergeSafety.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath

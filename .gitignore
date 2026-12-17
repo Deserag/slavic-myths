@@ -78,3 +78,4 @@ Thumbs.db
 
 # Local automated QA reports; never commit raw runs.
 /qa-reports/
+/qa/output/

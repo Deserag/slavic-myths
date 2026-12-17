@@ -2,22 +2,22 @@
 
 Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell:
 
-    py -m pip install -r temporary-testing/requirements.txt
-    py temporary-testing/run.py --self-test
-    py temporary-testing/run.py --list
-    py temporary-testing/run.py quick
-    py temporary-testing/run.py all
-    py temporary-testing/run.py effects-load
-    py temporary-testing/run.py bosses weapons armor
-    py temporary-testing/run.py visual
+    py -m pip install -r qa/requirements.txt
+    py qa/run.py --self-test
+    py qa/run.py --list
+    py qa/run.py quick
+    py qa/run.py all
+    py qa/run.py effects-load
+    py qa/run.py bosses weapons armor
+    py qa/run.py visual
 
 На Linux вместо py используйте python3. --plan показывает команды без запуска. all = quick + equipment + server; визуальный клиент (visual, end-fps, academy-fps) запускается только явно, требует графического окружения и использует существующую галерею, которая также сохраняет кадры. Это не полноценный тест естественного боя: часть анимаций галереи устанавливается тестовым кодом.
 
-Каждый запуск создаёт qa-reports/<UTC>-<id>/summary.json, отдельные console.log и result.json, свежие логи Minecraft и аварийные отчёты, а при наличии psutil — выборки CPU/RAM и пиковый суммарный RSS дерева процессов. CPU относится ко всей системе, RSS — к дереву Gradle, не к одной JVM. ZIP рядом с папкой содержит отчёты, но не тестовые миры и кадры. Отправьте ZIP в чат для разбора; автоматической публикации нет. Отчёт сохраняет SHA, состояние Git, команды, Java, ОС, длительность и статус каждого сценария. PASS означает завершение заявленной проверки, а не приёмку мода. FAIL — ненулевой exit code; ERROR — невозможность запуска, таймаут или отсутствие подтверждающих маркеров; SKIP — невыполненная зависимость/прерывание. Сбой одного теста не блокирует независимые тесты. Перед отправкой проверьте логи на приватные локальные пути.
+Каждый запуск создаёт qa/output/<UTC>-<id>/summary.json, отдельные console.log и result.json, свежие логи Minecraft и аварийные отчёты, а при наличии psutil — выборки CPU/RAM и пиковый суммарный RSS дерева процессов. CPU относится ко всей системе, RSS — к дереву Gradle, не к одной JVM. ZIP рядом с папкой содержит отчёты, но не тестовые миры и кадры. Отправьте ZIP в чат для разбора; автоматической публикации нет. Отчёт сохраняет SHA, состояние Git, команды, Java, ОС, длительность и статус каждого сценария. PASS означает завершение заявленной проверки, а не приёмку мода. FAIL — ненулевой exit code; ERROR — невозможность запуска, таймаут или отсутствие подтверждающих маркеров; SKIP — невыполненная зависимость/прерывание. Сбой одного теста не блокирует независимые тесты. Перед отправкой проверьте логи на приватные локальные пути.
 
 Нагрузочный GameTest: 0/16/64/128 коров, три настоящих эффекта мода (kurgan_curse, cut, auka_frost); 30 тиков прогрева, 40 измерений на этап, очистка акторов. Записывает сглаженное серверное MSPT, максимум выборок сглаженного MSPT и реальное время 40 тиков. Это не raw p95, не TPS напрямую и не проверка клиентских частиц. 50 мс — ориентир предупреждения, а не универсальный критерий FAIL. Нагрузка ограничена, без генерации бесконечных сущностей. Серверное окружение отдельное. Никаких изменений реального сохранения.
 
-Существующие native-профили используют свои ранее заведённые изолированные run-* каталоги; не запускайте QA одновременно с другим Gradle/GameTest или обычной игрой в том же checkout. Не переносите туда пользовательские миры. Новый тест использует уникальный каталог внутри qa-reports. Код временного теста подключается только при -PtemporaryQaLoad. Старые fixtures и их ожидаемые результаты не меняются. Тестовые файлы не входят в src/main, а отчёты не входят в Git. При аварийном завершении процесса удалять .runner.lock только после проверки, что все тестовые процессы остановлены.
+Существующие native-профили используют свои ранее заведённые изолированные run-* каталоги; не запускайте QA одновременно с другим Gradle/GameTest или обычной игрой в том же checkout. Не переносите туда пользовательские миры. Новый тест использует уникальный каталог внутри qa/output. Код временного теста подключается только при -PtemporaryQaLoad. Старые fixtures и их ожидаемые результаты не меняются. Тестовые файлы не входят в src/main, а отчёты не входят в Git. При аварийном завершении процесса удалять .runner.lock только после проверки, что все тестовые процессы остановлены.
 
 Покрытие V1: сборка, ресурсы, инвентаризации, книга, оружие/HUD, руны, хранилища, броня, аксессуары, классы, боевые регрессии, награды, отдельные боссы, нагрузка эффектов и существующая End-галерея. Дополнительные сценарии всех боссов/биомов, полноценная проверка навигации и сохранения, нагрузка частиц и навыков в клиенте, пороги регрессии по эталонной машине — отдельные последующие этапы. Не считать непроведённые сценарии PASS.
 
@@ -25,8 +25,8 @@ Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell
 
 По результатам локального прогона 15.12.2026 (пик RAM 98,7%) запускатор требует psutil. Перед каждым сценарием блокирует старт при RAM >=85% или доступной памяти <2 ГиБ. Два последовательных замера при RAM >=95% или доступной памяти <512 МиБ останавливают дерево текущего теста и весь прогон. Это консервативная защита, не гарантия предотвращения системного сбоя. Каждые 10 секунд выводится прогресс, посекундные замеры записываются в system-samples.jsonl. Старый lock предыдущей загрузки ОС восстанавливается автоматически; в рамках текущей загрузки lock снимается только вручную после проверки отсутствия процессов QA. ZIP создаётся потоково в конце нормального или защитного завершения; при отключении питания сохраняются уже записанные файлы, ZIP может отсутствовать.
 
-    py temporary-testing/run.py --remaining qa-reports/<run>/summary.json
-    py temporary-testing/run.py --retry-failed qa-reports/<run>/summary.json
+    py qa/run.py --remaining qa/output/<run>/summary.json
+    py qa/run.py --retry-failed qa/output/<run>/summary.json
 
 Это новые прогоны на текущем HEAD, старые результаты не перезаписываются. Для armor автоматически выполняется существующий tools/prepare_armor287_audit_fixture.py (исторический состав 34 предметов, не полный актуальный каталог); он пишет локальный вход в docs/implementation/armor287-20261026. Перед коммитом проверять git status, сгенерированные результаты не добавлять. Нативный прогон изменённого теста оружия ещё не выполнен.
 
@@ -38,24 +38,24 @@ Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell
 - `run.py` — единственный рекомендуемый запускатор текущего релизного набора.
 - `index.py` — реестр сценариев и зависимостей из того же каталога, сбор локальных summary.json и статусов CI; не запускает игру.
 - `results/verified.json` — подтверждённые исторические результаты с SHA, ссылкой на первичный прогон и областью проверки.
-- `qa-reports/index/index.json` и `index.md` — генерируемый сводный реестр; CI публикует его артефактом и Job Summary.
+- `qa/output/index/index.json` и `index.md` — генерируемый сводный реестр; CI публикует его артефактом и Job Summary.
 
-    py temporary-testing/index.py --self-test
-    py temporary-testing/index.py
-    py temporary-testing/run.py --plan performance-large
-    py temporary-testing/run.py performance-large
+    py qa/index.py --self-test
+    py qa/index.py
+    py qa/run.py --plan performance-large
+    py qa/run.py performance-large
 
-Для CI-индекса используется read-only GH_TOKEN с actions:read, команда `python temporary-testing/index.py --ci`. Workflow Central QA index автоматически обновляет сводку после завершения отслеживаемых прогонов и доступен вручную. Индекс перечисляет все зарегистрированные workflow, а детальные статусы собирает для пяти основных релизных workflow. Специализированные тесты и Gradle-адаптеры пока остаются в tools/ и .github/workflows/: массовое физическое перемещение во время активных прогонов не выполняется. Новые релизные сценарии регистрировать в run.py; архивы и тестовые миры не коммитить. Исторический PASS не переносить на новый SHA.
+Для CI-индекса используется read-only GH_TOKEN с actions:read, команда `python qa/index.py --ci`. Workflow Central QA index автоматически обновляет сводку после завершения отслеживаемых прогонов и доступен вручную. Индекс перечисляет все зарегистрированные workflow, а детальные статусы собирает для пяти основных релизных workflow. Специализированные тесты и Gradle-адаптеры пока остаются в tools/ и .github/workflows/: массовое физическое перемещение во время активных прогонов не выполняется. Новые релизные сценарии регистрировать в run.py; архивы и тестовые миры не коммитить. Исторический PASS не переносить на новый SHA.
 
 Следующий этап после успешного завершения всех шести заданий повторного worldgen-прогона 49775246118: 4096 целевых чанков независимыми плитками, реальные длительные маршруты (плавание, бег, полёт), длительная нагрузка и сохранение/повторная загрузка. Эти проверки пока НЕ ЗАПУЩЕНЫ. Производительность оценивается отдельно от функционального PASS. Для релиза требуется повторный регресс на едином зафиксированном SHA.
 
 
 ## Этап 2 — расширенная нагрузка и реальное перемещение
 
-    py temporary-testing/run.py --plan performance-scale
-    py temporary-testing/run.py performance-scale
-    py temporary-testing/run.py perf-journey
-    py temporary-testing/aggregate_census.py --self-test
+    py qa/run.py --plan performance-scale
+    py qa/run.py performance-scale
+    py qa/run.py perf-journey
+    py qa/05-worldgen/aggregate_census.py --self-test
 
 16 плиток по 256 чанков (сид 30001, квадрат 1024×1024 блоков, Overworld); CI делит их на 4 ряда, максимум два ряда одновременно, плитки последовательно в отдельном JVM/мире. Итоговый census.json требует ровно 4096 уникальных координат и совпадающий чистый SHA. Не считать внешнюю ссылку началом структуры. Высокая память: пауза новых запросов/управления при 90% или <1 ГиБ, возобновление <85% и >=2 ГиБ, защитная остановка при критическом пороге.
 
@@ -64,7 +64,7 @@ Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell
 
 ## Этап 3: десять независимых регионов
 
-`py temporary-testing/run.py performance-dimensions` — 4 участка обычного мира, 3 Ада, 3 Края, по 256 FULL чанков, разные сиды и координаты. Всего 2560 целевых чанков. CI запускает не больше двух заданий этой матрицы одновременно. Отдельно восстанавливаем исходную перепись 4096 из архивов: исходный gradlew имел mode 100644, CI делал chmod. Для новых прогонов gradlew закоммичен executable; только для исторического SHA существует явное исключение ровно одного статуса M gradlew, с воспроизведением mode-only diff. Исторический архив не содержит хэша изменённого файла, поэтому результат маркируется как восстановленный с ограничением provenance, не как чистый новый прогон.
+`py qa/run.py performance-dimensions` — 4 участка обычного мира, 3 Ада, 3 Края, по 256 FULL чанков, разные сиды и координаты. Всего 2560 целевых чанков. CI запускает не больше двух заданий этой матрицы одновременно. Отдельно восстанавливаем исходную перепись 4096 из архивов: исходный gradlew имел mode 100644, CI делал chmod. Для новых прогонов gradlew закоммичен executable; только для исторического SHA существует явное исключение ровно одного статуса M gradlew, с воспроизведением mode-only diff. Исторический архив не содержит хэша изменённого файла, поэтому результат маркируется как восстановленный с ограничением provenance, не как чистый новый прогон.
 
 
 ### Повторная проверка сохранения
@@ -74,34 +74,34 @@ Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell
 
 ## Целевые нативные постройки Ада и Края
 
-`py temporary-testing/run.py performance-witnesses` — восемь независимых проверок: разрушенный мост, дозорная башня, посад, арена Жареницы; маяк, обсерватория, дворец Сирин, остров Матери драконов. Выбор кандидатов через random_spread и biomeSource, максимум 32 на структуру, один FULL ticket, затем весь bounding box до 384 чанков; проверка native start, references, контейнеры не вскрываются. NO_VALID_NATIVE_START в пределах бюджета — незавершённое покрытие, а не утверждение, что структура никогда не появляется. Пауза при давлении RAM, независимые миры и JFR. CI также повторяет функциональные аксессуары после исправления теста миграции.
+`py qa/run.py performance-witnesses` — восемь независимых проверок: разрушенный мост, дозорная башня, посад, арена Жареницы; маяк, обсерватория, дворец Сирин, остров Матери драконов. Выбор кандидатов через random_spread и biomeSource, максимум 32 на структуру, один FULL ticket, затем весь bounding box до 384 чанков; проверка native start, references, контейнеры не вскрываются. NO_VALID_NATIVE_START в пределах бюджета — незавершённое покрытие, а не утверждение, что структура никогда не появляется. Пауза при давлении RAM, независимые миры и JFR. CI также повторяет функциональные аксессуары после исправления теста миграции.
 
 
 ## Release stability: 10 additional checks
 
-`py temporary-testing/run.py performance-retries`: four failed native witness scenarios on bounded 128-candidate retry, three alternative-seed cases and observatory original seed; optional one candidate planning pass per tick, then actual FULL native generation. Two exact End crash regression regions at seed 30001, chunk -214,-97 and surrounding 8x8; previous crash was SignBlockEntity.markUpdated during natural academy generation, current main already includes NBT-based detached sign initialization. No worldgen rarity or geometry change. `py temporary-testing/run.py performance-soak`: dedicated server 4 simulated players for 600 and 72000 ticks, 16 for 72000, 8 for 144000; vanilla pacing, fixed flat arena, native player entities + Curios/effects, periodic churn, per-window wall/heap/GC data, 200 recovery ticks. No actual network clients; this is server-side load, not a network multiplayer acceptance. Long test counts are target ticks, not a promise of elapsed time. All new receipts require marker and JFR; no PASS from mere exit. 
+`py qa/run.py performance-retries`: four failed native witness scenarios on bounded 128-candidate retry, three alternative-seed cases and observatory original seed; optional one candidate planning pass per tick, then actual FULL native generation. Two exact End crash regression regions at seed 30001, chunk -214,-97 and surrounding 8x8; previous crash was SignBlockEntity.markUpdated during natural academy generation, current main already includes NBT-based detached sign initialization. No worldgen rarity or geometry change. `py qa/run.py performance-soak`: dedicated server 4 simulated players for 600 and 72000 ticks, 16 for 72000, 8 for 144000; vanilla pacing, fixed flat arena, native player entities + Curios/effects, periodic churn, per-window wall/heap/GC data, 200 recovery ticks. No actual network clients; this is server-side load, not a network multiplayer acceptance. Long test counts are target ticks, not a promise of elapsed time. All new receipts require marker and JFR; no PASS from mere exit. 
 
 
 ## Регрессионная проверка оружия (17.12.2026)
 
 Из корня репозитория:
 
-    py temporary-testing/run.py --plan weapon-qa
-    py temporary-testing/run.py weapon-qa-selftest
-    py temporary-testing/run.py weapon-visual-smoke
-    py temporary-testing/run.py weapon-qa
+    py qa/run.py --plan weapon-qa
+    py qa/run.py weapon-qa-selftest
+    py qa/run.py weapon-visual-smoke
+    py qa/run.py weapon-qa
 
-Сначала рекомендуется smoke на шести проблемных оружиях (когти Дива, секира степного князя, посох Дива, лук Финиста, змеиный арбалет и вулканический кистень). Полный набор включает self-test проверяющего кода, строгий геометрический аудит каталога и регрессионный клиентский захват уникальных моделей пачками по пять. Обычные повторяющиеся модели исключаются с указанием представителя; явно выбранные ID можно запускать отдельно через reports/weapon_visual.py.
+Сначала рекомендуется smoke на шести проблемных оружиях (когти Дива, секира степного князя, посох Дива, лук Финиста, змеиный арбалет и вулканический кистень). Полный набор включает self-test проверяющего кода, строгий геометрический аудит каталога и регрессионный клиентский захват уникальных моделей пачками по пять. Обычные повторяющиеся модели исключаются с указанием представителя; явно выбранные ID можно запускать отдельно через qa/07-visual/weapons/weapon_visual.py.
 
 Клиент создаёт одноразовый мир, фиксирует дневное освещение, проверяет основную и вторую руки, три ракурса, 8 кадров каждого из шести взмахов, 9 углов камеры и 8 кадров неподвижной камеры. 71 кадр на предмет, 83 на лук, 91 на арбалет. Для луков/арбалетов захват привязан к фактическим клиентским pulling/pull, а не только к длительности. Арбалет дополнительно проверяется с компонентом заряженной стрелы и фейерверка. Тестовые состояния создаются в изолированном мире, это не тест фактического попадания или расхода боеприпасов.
 
 Проверяются уникальные имена и количество кадров, размер и декодирование PNG, отсутствие одноцветного кадра, совпадение ID предмета/камеры/руки, изменение прогресса атаки, тики, предикаты натяжения, покрытие объявленных draw override и состояние заряжания. В отчёте сохраняются покадровые значения и различия неподвижных кадров (эвристика, не автоматическое заключение о мерцании). Геометрический тест отделяет противоположные стыки от совпадающих сонаправленных граней, учитывает повороты JSON-кубоидов и точные дубли OBJ. Произвольные частичные пересечения OBJ остаются вне этого алгоритма.
 
-Отчёты: qa-reports/<run>/weapon-*/visual-evidence.zip, внутри index.html, scope.json, PNG, states.tsv и regression-result.json. Миров в архиве нет. Не трогать тестовое окно и не запускать обычный клиент/другой QA одновременно.
+Отчёты: qa/output/<run>/weapon-*/visual-evidence.zip, внутри index.html, scope.json, PNG, states.tsv и regression-result.json. Миров в архиве нет. Не трогать тестовое окно и не запускать обычный клиент/другой QA одновременно.
 
 PASS клиентского захвата означает полное доказательство выполнения заявленных сценариев, не принятие дизайна. Каждый предмет требует просмотра: совпадение силуэта с инвентарной иконкой, объём, хват, направление когтей/клинков, отсутствие клиппинга и мерцания, непрерывность цепи, плавность взмаха, правильная ориентация стрелы и арбалета. Проверка всех специальных форм, переключения режимов, навыков ПКМ/Shift, реального выстрела/перезарядки и FPS отдельно от этих кадров ещё необходима. До первого успешного прогона на текущем SHA не считать оружие принятым.
 
 
 ### Память при визуальном QA
 
-Прогон smoke от 17.12.2026: 13/13 self-test PASS, compileJava и compileMergeSafetyJava завершились, но при загрузке клиента защита остановила процесс на 96% RAM. Это не дефект оружия. Для следующего запуска Gradle ограничен 1024 МиБ heap и двумя активными процессорами, клиент — 1536 МиБ heap (ранее 1800). Перед каждой пачкой требуется не менее 4096 МиБ доступной памяти и загрузка RAM ниже 80%; при большем heap требуется больше свободной памяти. Закройте другие клиенты Minecraft, лишние вкладки и тяжёлые программы. При необходимости большего heap можно отдельно запустить `py reports/weapon_visual.py regression --id finist_bow --client-heap-mib 2048` (требуется не менее 4608 МиБ доступной памяти). Не отключайте защиту. QA_MEMORY_GUARD и QA_BATCH_TIMEOUT классифицируются как ERROR, а не как отказ модели. Новые лимиты требуют повторного клиентского прогона; меньший heap сам по себе не гарантирует успешный запуск.
+Прогон smoke от 17.12.2026: 13/13 self-test PASS, compileJava и compileMergeSafetyJava завершились, но при загрузке клиента защита остановила процесс на 96% RAM. Это не дефект оружия. Для следующего запуска Gradle ограничен 1024 МиБ heap и двумя активными процессорами, клиент — 1536 МиБ heap (ранее 1800). Перед каждой пачкой требуется не менее 4096 МиБ доступной памяти и загрузка RAM ниже 80%; при большем heap требуется больше свободной памяти. Закройте другие клиенты Minecraft, лишние вкладки и тяжёлые программы. При необходимости большего heap можно отдельно запустить `py qa/07-visual/weapons/weapon_visual.py regression --id finist_bow --client-heap-mib 2048` (требуется не менее 4608 МиБ доступной памяти). Не отключайте защиту. QA_MEMORY_GUARD и QA_BATCH_TIMEOUT классифицируются как ERROR, а не как отказ модели. Новые лимиты требуют повторного клиентского прогона; меньший heap сам по себе не гарантирует успешный запуск.
