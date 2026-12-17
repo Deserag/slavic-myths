@@ -15,7 +15,7 @@ function folkArt(){
  cleansing:['#a4a99b','#e2dfc7','cross'],vitality:['#a94b3b','#e2a56d','heart']};
  const motifs={leaf:['011','110','100'],bolt:['010','110','011'],down:['010','111','010'],up:['010','111','010'],skull:['111','101','010'],moon:['110','100','110'],cross:['010','111','010'],drop:['010','111','111'],hour:['111','010','111'],snow:['101','010','101'],flower:['010','111','010'],heart:['101','111','010'],grain:['101','010','101'],shield:['111','101','010'],wing:['100','110','011'],flame:['010','110','111']};
  const P={edge:'#563c2b',wood:'#805338',woodL:'#b58450',woodD:'#69432d',clay:'#9e6142',clayL:'#c48758',clayD:'#794831',cloth:'#c8ae80',clothL:'#e5d1a5',clothD:'#a68a62',red:'#a44335',redL:'#d06c4e',bone:'#e1d3b0',cord:'#987044'};
- const prep=['herbal_powder','bone_powder','healing_extract','berry_extract','poison_concentrate','cleansing_base','ointment_base','mystic_base','blood_base','powder_protection'];
+ const prep=['clay_vessel','herbal_powder','bone_powder','healing_extract','berry_extract','poison_concentrate','cleansing_base','ointment_base','mystic_base','blood_base','powder_protection'];
  const poison=['poison','paralysis','weakness','necrotic','sleep','mor','bleed','exhaustion','frost'];
  const rel=['last_breath','cleanse','food','blood','guard','ghost','rebirth','death_call','nature','frost'];
  const tmpl=['vitality','vampirism','cleansing','healer','poisoner','last_chance'];
@@ -71,6 +71,7 @@ function folkArt(){
  else if(id==='ritual_needle')needle(c);
  else if(id.startsWith('ritual_')){pouch(c,effect[k]);c.rect(5,12,6,1,P.red);c.px(7,12,P.redL);}
  else switch(id){
+ case 'clay_vessel':{c.poly([[5,3],[11,3],[14,6],[14,12],[12,14],[4,14],[2,12],[2,6]],P.edge);c.poly([[5,4],[11,4],[13,7],[13,12],[11,13],[5,13],[3,12],[3,7]],P.clay);c.rect(4,3,8,1,P.clayL);c.rect(3,4,10,2,P.edge);c.rect(4,4,8,1,P.clayD);c.rect(3,7,2,4,P.clayL);c.rect(12,7,1,5,P.clayD);c.rect(5,11,6,1,P.clayL);c.rect(5,13,6,1,P.clayD);break;}
  case 'herbal_powder':pouch(c,effect.heal);break;case 'bone_powder':pouch(c,effect.cleanse);break;
  case 'healing_extract':jar(c,effect.heal);break;case 'berry_extract':jar(c,effect.bleed);break;
  case 'poison_concentrate':jar(c,effect.poison,0,0);break;case 'cleansing_base':parcel(c,effect.cleanse);break;

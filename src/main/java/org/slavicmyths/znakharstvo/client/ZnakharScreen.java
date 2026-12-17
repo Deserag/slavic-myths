@@ -232,7 +232,7 @@ public final class ZnakharScreen extends AbstractContainerScreen<ZnakharMenu> {
         String station=ZnakharRecipes.station(r);
         lines.add(Component.literal(station.isEmpty()?"Знахарский стол":station).withStyle(net.minecraft.ChatFormatting.GOLD));
         if(r.id().equals("berry_extract")){
-            lines.add(Component.literal("Любые 3 ягоды + стеклянная бутылка"));
+            lines.add(Component.literal("Любые 3 ягоды + глиняный сосуд"));
         }else for(var p:r.input())lines.add(Component.literal(p.count()+" × "+p.stack().getHoverName().getString()));
         for(var p:r.catalysts())lines.add(Component.literal(p.stack().getHoverName().getString()+" — "+catalystHint(p)).withStyle(net.minecraft.ChatFormatting.GRAY));
         if(r.id().equals("doll_bound"))lines.add(Component.literal("Игла должна содержать образец").withStyle(net.minecraft.ChatFormatting.YELLOW));

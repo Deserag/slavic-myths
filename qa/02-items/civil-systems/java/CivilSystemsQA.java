@@ -100,7 +100,7 @@ public final class CivilSystemsQA {
         p.addEffect(new MobEffectInstance(MobEffects.POISON,200));p.addEffect(new MobEffectInstance(MobEffects.WITHER,200));
         held(p,cleanse,1);cleanse.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(!p.hasEffect(MobEffects.POISON)&&p.hasEffect(MobEffects.WITHER),"Cleanse removed wrong effects");
-        t.assertTrue(count(p,cleanse)==0&&count(p,Items.GLASS_BOTTLE)==1,"Bottle return or consumption incorrect");
+        t.assertTrue(count(p,cleanse)==0&&count(p,ZnakharContent.item("clay_vessel"))==1,"Clay vessel return or consumption incorrect");
         p.removeAllEffects();p.getInventory().clearContent();t.succeed();
     }
     @GameTest(template="empty")
@@ -109,15 +109,15 @@ public final class CivilSystemsQA {
         held(p,strong,1);strong.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         var effect=p.getEffect(MobEffects.HEALTH_BOOST);
         t.assertTrue(effect!=null&&effect.getAmplifier()==3&&effect.getDuration()==28800,"Wrong top vitality effect");
-        t.assertTrue(count(p,strong)==0&&count(p,Items.GLASS_BOTTLE)==1,"Strong potion did not return exactly one bottle");
+        t.assertTrue(count(p,strong)==0&&count(p,ZnakharContent.item("clay_vessel"))==1,"Strong potion did not return exactly one clay vessel");
         // Preserve the returned container if Inventory.add reused the emptied hand slot.
-        // Overwriting that slot with the weaker potion would make the test itself lose the bottle.
-        if(p.getMainHandItem().is(Items.GLASS_BOTTLE)){
-            t.assertTrue(p.getInventory().getItem(1).isEmpty(),"Fixture bottle destination not empty");
+        // Overwriting that slot with the weaker potion would make the test itself lose the clay vessel.
+        if(p.getMainHandItem().is(ZnakharContent.item("clay_vessel"))){
+            t.assertTrue(p.getInventory().getItem(1).isEmpty(),"Fixture vessel destination not empty");
             p.getInventory().setItem(1,p.getMainHandItem().copy());p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
         }
         held(p,weak,1);weak.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
-        t.assertTrue(count(p,weak)==1&&p.getEffect(MobEffects.HEALTH_BOOST).getAmplifier()==3&&count(p,Items.GLASS_BOTTLE)==1,"Weaker effect consumed or replaced strong effect");
+        t.assertTrue(count(p,weak)==1&&p.getEffect(MobEffects.HEALTH_BOOST).getAmplifier()==3&&count(p,ZnakharContent.item("clay_vessel"))==1,"Weaker effect consumed or replaced strong effect");
         p.removeAllEffects();p.getInventory().clearContent();t.succeed();
     }
     @GameTest(template="empty")

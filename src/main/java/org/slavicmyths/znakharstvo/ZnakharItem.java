@@ -25,7 +25,7 @@ public final class ZnakharItem extends Item {
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (effect == null || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.pass(stack);
+        if (effect == null || player.isSpectator() || player.getCooldowns().isOnCooldown(this)) return InteractionResultHolder.pass(stack);
         if (!level.isClientSide) {
             switch (effect) {
                 case VITAL -> {
@@ -54,7 +54,7 @@ public final class ZnakharItem extends Item {
             player.getCooldowns().addCooldown(this, 40);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
-                if (bottle) { ItemStack empty = new ItemStack(Items.GLASS_BOTTLE); if (!player.getInventory().add(empty)) player.drop(empty, false); }
+                if (bottle) { ItemStack empty = new ItemStack(ZnakharContent.item("clay_vessel")); if (!player.getInventory().add(empty)) player.drop(empty, false); }
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

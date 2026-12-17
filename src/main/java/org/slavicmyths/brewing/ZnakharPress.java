@@ -10,7 +10,7 @@ import org.slavicmyths.kitchen.KitchenII;
 import org.slavicmyths.kitchen.KitchenTile;
 import org.slavicmyths.znakharstvo.ZnakharContent;
 
-/** Bottle-first extract mode; the existing four-fruit pressing route is unchanged. */
+/** Clay-vessel extract mode. Existing four-fruit pressing and already-loaded legacy glass are preserved. */
 final class ZnakharPress {
     private static final String MODE="ZNAKHAR_PRESS";
     private static final int BOTTLE=8;
@@ -23,8 +23,8 @@ final class ZnakharPress {
     static boolean interact(BrewTile t,Player p,InteractionHand hand){
         ItemStack held=p.getItemInHand(hand);
         if(t.total>0&&MODE.equals(t.mode)){hint(p,"Экстракт готовится: "+Math.max(0,(t.total-t.progress+19)/20)+" с");return true;}
-        if(!t.items.get(BOTTLE).is(Items.GLASS_BOTTLE)){
-            if(!held.is(Items.GLASS_BOTTLE))return false;
+        if(!t.items.get(BOTTLE).is(ZnakharContent.item("clay_vessel"))&&!t.items.get(BOTTLE).is(Items.GLASS_BOTTLE)){
+            if(!held.is(ZnakharContent.item("clay_vessel")))return false;
             if(t.items.stream().anyMatch(s->!s.isEmpty())){hint(p,"Сначала освободите пресс.");return true;}
             t.items.set(BOTTLE,held.copyWithCount(1));held.consume(1,p);t.pressActions=0;t.setChanged();
             hint(p,"Добавьте ромашку, тысячелистник и алоэ или три любые ягоды.");return true;

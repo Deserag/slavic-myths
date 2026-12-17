@@ -9,7 +9,7 @@ import net.minecraft.world.item.Rarity;
 public final class ZnakharCatalog {
     private static final List<String> POISONS=List.of("poison","paralysis","weakness","necrotic","sleep","mor","bleed","exhaustion","frost");
     private static final List<String> STAFFS=List.of("heal","cleanse","vital","reflection");
-    private static final List<String> PREPARATIONS=List.of("herbal_powder","bone_powder","healing_extract","berry_extract","poison_concentrate","cleansing_base","ointment_base","mystic_base","blood_base","powder_protection");
+    private static final List<String> PREPARATIONS=List.of("clay_vessel","herbal_powder","bone_powder","healing_extract","berry_extract","poison_concentrate","cleansing_base","ointment_base","mystic_base","blood_base","powder_protection");
     public static int category(String id){
         if(id.startsWith("vitality_")||id.startsWith("decoction_"))return 1;
         if(id.startsWith("bandage_"))return 2;
