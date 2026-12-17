@@ -46,6 +46,7 @@ public final class InventoryIconAudit {
     private record Entry(String id,String tab,Item item){}
     private record Pixels(int changed,int magenta,int dark,double area){}
 
+    private static boolean znakharOnly(){return Boolean.getBoolean("slavicmyths.znakharVisual");}
     private static boolean enabled(){
         return Boolean.getBoolean("slavicmyths.inventoryIcons")&&!finished;
     }
@@ -85,11 +86,13 @@ public final class InventoryIconAudit {
                 for(Item item:BuiltInRegistries.ITEM){
                     var id=BuiltInRegistries.ITEM.getKey(item);
                     if(!id.getNamespace().equals("slavicmyths"))continue;
+                    if(znakharOnly()&&!id.getPath().startsWith("znakhar_"))continue;
                     var entry=CreativeCatalog.entry(id.getPath());
                     entries.add(new Entry(id.toString(),entry==null?"uncatalogued_or_dedicated":entry.tab(),item));
                 }
                 entries.sort(Comparator.comparing(Entry::id));
                 if(entries.isEmpty())throw new IllegalStateException("Mod registry is empty");
+                if(znakharOnly()&&entries.size()!=org.slavicmyths.znakharstvo.ZnakharContent.ITEMS.size()+1)throw new IllegalStateException("Znakhar registry/tab coverage mismatch: "+entries.size());
                 Files.createDirectories(PAGES);
                 audit=new AuditScreen(entries);
                 mc.setScreen(audit);
@@ -213,7 +216,8 @@ public final class InventoryIconAudit {
                 finished=true;
                 System.out.println("INVENTORY_ICON_AUDIT_COMPLETE checked="+rows.size()+" total="+audit.entries.size()
                     +" defects="+defects()+" suspicious="+suspects());
-                mc.stop();
+                if(znakharOnly())ZnakharVisualAudit.begin(mc,defects()==0&&suspects()==0);
+                else mc.stop();
             }
         }catch(Exception ex){fail(mc,ex);}
     }
@@ -228,7 +232,7 @@ public final class InventoryIconAudit {
         report.put("complete",complete);report.put("total",audit==null?0:audit.entries.size());
         report.put("checked",rows.size());report.put("defects",defects());report.put("suspicious",suspects());
         report.put("error",error);
-        report.put("scope","Default ItemStack of every registered slavicmyths item, actual GUI pixels; variants, held appearance and artistic acceptance not asserted. Hidden/dedicated items included and catalog tab recorded.");
+        report.put("scope",znakharOnly()?"Every registered znakhar item and table, actual GUI pixels; held screenshots in separate report.":"Default ItemStack of every registered slavicmyths item, actual GUI pixels; variants, held appearance and artistic acceptance not asserted. Hidden/dedicated items included and catalog tab recorded.");
         report.put("items",rows);
         Path temp=REPORT.resolveSibling(REPORT.getFileName()+".tmp");
         try(var writer=Files.newBufferedWriter(temp)){REPORT_JSON.toJson(report,writer);}

@@ -22,6 +22,8 @@ gradle.projectsEvaluated {
     client.systemProperty 'slavicmyths.journeyResume', p.hasProperty('journeyResume').toString()
     if (inventoryIcons && (dimensions || bossVisuals)) throw new GradleException('Inventory icons require a separate QA profile')
     client.systemProperty 'slavicmyths.inventoryIcons', inventoryIcons.toString()
+    client.systemProperty 'slavicmyths.znakharVisual', p.hasProperty('znakharVisual').toString()
+    if (p.hasProperty('znakharVisual') && !inventoryIcons) throw new GradleException('Znakhar visual QA requires inventoryIcons')
     client.systemProperty 'slavicmyths.academyStageTwo', p.hasProperty('academyStageTwo').toString()
     client.systemProperty 'slavicmyths.bossVisuals', bossVisuals.toString()
     client.systemProperty 'slavicmyths.endGallery', (!dimensions && !bossVisuals && !inventoryIcons && !journey).toString()
