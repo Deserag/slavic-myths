@@ -8,7 +8,7 @@ import signal
 import subprocess
 import time
 
-ROOT=pathlib.Path(__file__).resolve().parents[2]
+ROOT=pathlib.Path(__file__).resolve().parents[3]
 RUN=ROOT/"qa/output/disk-recovery"
 SERVER=RUN/"server"
 
