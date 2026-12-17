@@ -4,10 +4,13 @@
   "section": "catalogue",
   "title": "tales.entry.items_gusliitem_1.title",
   "icon": "slavicmyths:gusli",
-  "initial": 0,
+  "initial": 1,
   "subjects": [
-    "item/slavicmyths:gusli"
+    "item/slavicmyths:gusli",
+    "recipe/slavicmyths:gusli"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:items_folk_gusli"
+  ]
 }

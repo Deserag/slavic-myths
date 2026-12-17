@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:folk_gusli"
+    },
+    {
+      "item": "slavicmyths:thunder_stone"
+    },
+    {
+      "item": "slavicmyths:silver_ingot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:gusli",
+    "count": 1
+  }
+}

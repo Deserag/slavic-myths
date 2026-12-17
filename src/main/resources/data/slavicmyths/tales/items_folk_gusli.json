@@ -1,0 +1,16 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.items_folk_gusli.title",
+  "icon": "slavicmyths:folk_gusli",
+  "initial": 1,
+  "subjects": [
+    "item/slavicmyths:folk_gusli",
+    "recipe/slavicmyths:folk_gusli"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:items_gusliitem_1"
+  ]
+}
