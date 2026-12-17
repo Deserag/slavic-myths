@@ -42,6 +42,90 @@
       "commit": "7fdf88ea25f0b024512246473333aa5e40d0d740",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/49762919082",
       "scope": "8/10 jobs passed; ships 34/34, water combat 58/58, clean accessory workload 4200 samples, no sampled tick over 50 ms; two historical failed jobs later addressed."
+    },
+    {
+      "name": "Soak 1h / 4 simulated players",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552658",
+      "scope": "72000 ticks, 60 windows, mean 0.446 MSPT, maximum 12.150 ms, zero sampled ticks >50 ms, peak heap 803209216 bytes; synthetic server workload, not real multiplayer."
+    },
+    {
+      "name": "Soak 1h / 16 simulated players",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552691",
+      "scope": "72000 ticks, 60 windows, mean 0.428 MSPT, maximum 16.749 ms, zero sampled ticks >50 ms, peak heap 937426944 bytes; synthetic server workload, not real multiplayer."
+    },
+    {
+      "name": "Soak smoke / 4 simulated players",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552674",
+      "scope": "600 ticks, mean 0.825 MSPT, maximum 3.476 ms, zero sampled ticks >50 ms; synthetic workload."
+    },
+    {
+      "name": "Native Nether watchpost",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552211",
+      "scope": "Seed 5821555; 1 FULL footprint chunk; 38 planning rejections before a native valid start; not a frequency survey."
+    },
+    {
+      "name": "Native dragon mother island",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552560",
+      "scope": "Seed 20261205; 289 FULL footprint chunks, native start; not walkthrough or boss spawn proof."
+    },
+    {
+      "name": "Native Sirin palace",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552608",
+      "scope": "Seed 5821555; 289 FULL footprint chunks, native start; not walkthrough or boss spawn proof."
+    },
+    {
+      "name": "Native star observatory",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552680",
+      "scope": "Seed 30001; 289 FULL footprint chunks, native start; not walkthrough or boss spawn proof."
+    },
+    {
+      "name": "End sign crash exact chunk",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552534",
+      "scope": "Exact crash chunk region regression passed; historical SHA, not global absence of crashes."
+    },
+    {
+      "name": "End sign crash neighbors",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552627",
+      "scope": "Neighbor region regression passed; historical SHA, not global absence of crashes."
+    },
+    {
+      "name": "QA layout migration",
+      "status": "PASS",
+      "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084141/job/154114208432",
+      "scope": "89 runnable scenarios, 22 moved sources; runner/index/census self-tests, inventory-tools, inventory-data, build and resources passed."
+    },
+    {
+      "name": "Academy asset verification",
+      "status": "FAIL",
+      "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084035/job/154114208770",
+      "scope": "verify_assets.py line 70: expected literal cuff mesh call absent; current renderer uses conditional suffix for div_claws. Test contract needs review; no visual failure inferred."
+    },
+    {
+      "name": "Unified class native progression",
+      "status": "FAIL",
+      "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084151/job/154114208439",
+      "scope": "Static 19488 checks passed; native expandedtalebook required test failed: Book payload too large 953547. Do not waive size bound without contract review."
     }
   ]
 }
