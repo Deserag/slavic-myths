@@ -1,7 +1,8 @@
 {
   "textures": {
-    "all": "slavicmyths:block/unfading_brazier_lit",
-    "particle": "slavicmyths:block/unfading_brazier_lit"
+    "all": "slavicmyths:block/folk_unfading_brazier",
+    "particle": "slavicmyths:block/folk_unfading_brazier",
+    "ember": "slavicmyths:block/folk_unfading_brazier_lit"
   },
   "elements": [
     {
@@ -221,7 +222,7 @@
       ],
       "faces": {
         "up": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
@@ -230,7 +231,7 @@
           ]
         },
         "down": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
@@ -239,7 +240,7 @@
           ]
         },
         "north": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
@@ -248,7 +249,7 @@
           ]
         },
         "south": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
@@ -257,7 +258,7 @@
           ]
         },
         "east": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
@@ -266,7 +267,7 @@
           ]
         },
         "west": {
-          "texture": "#all",
+          "texture": "#ember",
           "uv": [
             0,
             0,
