@@ -2,6 +2,11 @@
 
 Актуальная реализация определяется текущим HEAD и `src/main/`, а не историческим номером ТЗ. Последнее прямое решение владельца и утверждённые критерии конкретной задачи имеют приоритет.
 
+## Игрокам и подготовка альфы
+- [Руководство по игре](PLAYER_GUIDE.md) — установка, первые шаги, системы и ограничения.
+- [Аудит Книги сказаний](TALE_BOOK_AUDIT.md) — покрытие, известные пробелы, правила дополнения и проверок.
+- [Регламент публикации](VERSIONING.md) и [политика веток](BRANCH_POLICY.md).
+
 ## Начать здесь
 - [AGENTS.md](../AGENTS.md) — обязательные правила работы; [политика веток](BRANCH_POLICY.md), [workflow](PROJECT_WORKFLOW.md), [Codex](CODEX_PROJECT_PLAYBOOK.md).
 - [Требования](requirements/README.md), [единый визуальный стандарт](requirements/EQUIPMENT_VISUAL_STANDARD.md), [управление оружием](requirements/WEAPON_SKILL_INPUT_STANDARD_20261122.md).
