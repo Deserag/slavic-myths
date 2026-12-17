@@ -132,4 +132,26 @@ public final class TrophyHeadRecoveryGameTests {
         }
         t.succeed();
     }
+
+    @GameTest(template="empty") public static void giantTrophyCollisionIsNotFullCube(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        for(var face:Direction.Plane.HORIZONTAL){
+            var owl=(TrophyHeadBlock)TrophyHeads.BLOCKS.get(TrophyHeads.Kind.WINTER_OWL).get();
+            var state=owl.defaultBlockState().setValue(TrophyHeadBlock.FACING,face);
+            world.setBlock(root,state,3);owl.setPlacedBy(world,root,state,null,new ItemStack(owl.asItem()));
+            var horn=TrophyHeadBlock.owlPos(root,face,18);
+            var shape=world.getBlockState(horn).getShape(world,horn);
+            t.assertTrue(!shape.isEmpty()&&shape.toAabbs().stream().mapToDouble(b->b.getXsize()*b.getYsize()*b.getZsize()).sum()<.5,"Oversized owl horn collision: "+face);
+            world.destroyBlock(root,false);
+            var bird=org.slavicmyths.marine.StratimBirdContent.HEAD.get();
+            var birdState=bird.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,face);
+            world.setBlock(root,birdState,3);bird.setPlacedBy(world,root,birdState,null,new ItemStack(bird.asItem()));
+            t.assertTrue(!world.getBlockState(root.relative(face.getClockWise())).is(bird),"Unused bird side occupied");
+            t.assertTrue(!world.getBlockState(root.relative(face).above()).is(bird),"Unused upper beak cell occupied");
+            t.assertTrue(world.getBlockState(root.above()).is(bird),"Crest cell missing");
+            world.destroyBlock(root,false);
+            t.assertTrue(!world.getBlockState(root.above()).is(bird)&&!world.getBlockState(root.relative(face)).is(bird),"Orphan bird cell");
+        }
+        t.succeed();
+    }
 }

@@ -27,14 +27,14 @@ public final class TrophyHeadReserveBlock extends Block {
     private static final VoxelShape CELL_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public TrophyHeadReserveBlock(BlockBehaviour.Properties properties) {
-        super(properties.requiresCorrectToolForDrops());
+        super(properties.requiresCorrectToolForDrops().dynamicShape());
         registerDefaultState(stateDefinition.any().setValue(CELL, TrophyHeadBlock.Cell.A).setValue(Y_OFFSET, 1));
     }
 
     @Override protected MapCodec<? extends Block> codec() { return CODEC; }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(CELL, Y_OFFSET); }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) { return CELL_SHAPE; }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) { var cell=state.getValue(CELL);var core=world.getBlockState(anchor(pos,state));if(!core.is(TrophyHeads.BLOCKS.get(TrophyHeads.Kind.NINE_MOR_SERPENT).get())||core.getValue(CELL)!=TrophyHeadBlock.Cell.A)return net.minecraft.world.phys.shapes.Shapes.empty();return TrophyCollisionShapes.nine(core.getValue(TrophyHeadBlock.FACING),cell.dx,state.getValue(Y_OFFSET),cell.dz); }
 
     public static BlockPos anchor(BlockPos pos, BlockState state) {
         TrophyHeadBlock.Cell cell = state.getValue(CELL);

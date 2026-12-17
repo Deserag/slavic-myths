@@ -22,7 +22,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 
-/** Two-wide, two-high, two-deep skull with one owner tile. Legacy depth states remain readable. */
+/** One-wide, two-high, two-deep skull with one owner tile. Legacy depth states remain readable. */
 public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final IntegerProperty SIDE=IntegerProperty.create("side",0,1);
     public static final IntegerProperty LAYER=IntegerProperty.create("layer",0,1);
@@ -56,11 +56,12 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
     private static boolean isOwner(BlockState s){
         return s.getValue(SIDE)==0&&s.getValue(LAYER)==0&&s.getValue(DEPTH)==0;
     }
-    public static boolean legacy(BlockState state){return state.getValue(DEPTH)>=2;}
+    public static boolean legacy(BlockState state){return state.getValue(SIDE)!=0||state.getValue(DEPTH)>=2||state.getValue(LAYER)==1&&state.getValue(DEPTH)==1;}
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx){
         Level level=ctx.getLevel();BlockPos pos=ctx.getClickedPos();
         Direction face=ctx.getHorizontalDirection().getOpposite();
-        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
+        for(int x=0;x<1;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
+            if(y==1&&z==1)continue;
             BlockPos p=at(pos,face,x,y,z);
             if(!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p)
                 ||!level.getBlockState(p).canBeReplaced(ctx)
@@ -73,7 +74,8 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
         LivingEntity placer,ItemStack stack){
         if(level.isClientSide)return;
         Direction face=state.getValue(FACING);
-        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
+        for(int x=0;x<1;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
+            if(y==1&&z==1)continue;
             if(x==0&&y==0&&z==0)continue;
             level.setBlock(at(pos,face,x,y,z),
                 state.setValue(SIDE,x).setValue(LAYER,y).setValue(DEPTH,z),3);
@@ -81,7 +83,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
     }
     @Override public RenderShape getRenderShape(BlockState s){return RenderShape.ENTITYBLOCK_ANIMATED;}
     @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
-        return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():Block.box(0,0,0,16,16,16);
+        return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():org.slavicmyths.trophy.TrophyCollisionShapes.stratim(s.getValue(FACING),s.getValue(LAYER),s.getValue(DEPTH));
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){
         return isOwner(state)?new Tile(pos,state):null;
@@ -93,7 +95,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
                 BlockPos base=owner(pos,s);
                 Direction face=s.getValue(FACING);
                 // Breaking any auxiliary cell first destroys the owning cell exactly once.
-                // Only that owner has a loot-table drop; other 11 cells never yield an item.
+                // Only that owner has a loot-table drop; other cells never yield an item.
                 if(!pos.equals(base)){
                     BlockState root=level.getBlockState(base);
                     if(root.is(this)&&isOwner(root)&&root.getValue(FACING)==face)

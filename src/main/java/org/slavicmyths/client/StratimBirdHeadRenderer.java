@@ -17,7 +17,7 @@ public final class StratimBirdHeadRenderer implements BlockEntityRenderer<Strati
     private static final ResourceLocation TEXTURE=
         ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
     private final StratimBirdModel model=new StratimBirdModel();
-    private final TrophyModelFit fit=TrophyModelFit.measure(24,i->{var capture=new TrophyHeadsClient.Capture();var pose=new PoseStack();pose.scale(1,-1,1);model.renderTrophy(pose,capture,15728880,0,i*17F);return capture.bounds();},2,2,2);
+    private final TrophyModelFit fit=TrophyModelFit.measure(24,i->{var capture=new TrophyHeadsClient.Capture();var pose=new PoseStack();pose.scale(1,-1,1);model.renderTrophy(pose,capture,15728880,0,i*17F);return capture.bounds();},1,2,2);
     public StratimBirdHeadRenderer(BlockEntityRendererProvider.Context context){}
     @Override public void render(StratimBirdHeadBlock.Tile tile,float partial,PoseStack pose,
         MultiBufferSource out,int light,int overlay){
@@ -27,9 +27,9 @@ public final class StratimBirdHeadRenderer implements BlockEntityRenderer<Strati
             case NORTH->0;case EAST->270;case SOUTH->180;case WEST->90;default->0;
         };
         pose.pushPose();
-        // Center of the resized 2x2x2 volume.
-        pose.translate(.5+(face.getClockWise().getStepX()+face.getStepX())*.5,
-            0,.5+(face.getClockWise().getStepZ()+face.getStepZ())*.5);
+        // Center of the 1x2x2 volume.
+        pose.translate(.5+(face.getStepX())*.5,
+            0,.5+(face.getStepZ())*.5);
         pose.mulPose(Axis.YP.rotationDegrees(angle));
         fit.apply(pose);pose.scale(1,-1,1);
         model.renderTrophy(pose,out.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
