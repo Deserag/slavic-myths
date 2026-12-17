@@ -35,12 +35,23 @@ public final class PortalServerQa {
         boolean ok=(who.equals(B)||one(dir,a,ua,da,action))&&(who.equals(A)||one(dir,b,ub,db,action));
         if(!ok){require(ticks-requestedAt<1800,"no client receipt "+stage);return false;}if(ackedAt==0){ackedAt=ticks;return false;}return ticks-ackedAt>=20;
     }
-    private static void platform(ServerLevel w,BlockPos p){w.getChunk(p);for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++){w.setBlock(p.offset(x,-1,z),Blocks.OBSIDIAN.defaultBlockState(),2);for(int y=0;y<4;y++)w.setBlock(p.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);}}
+    private static void platform(ServerLevel w,BlockPos p){for(int dx:new int[]{-3,3})for(int dz:new int[]{-3,3})w.getChunk(p.offset(dx,0,dz));for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++){w.setBlock(p.offset(x,-1,z),Blocks.OBSIDIAN.defaultBlockState(),2);for(int y=0;y<4;y++)w.setBlock(p.offset(x,y,z),Blocks.AIR.defaultBlockState(),2);}}
     private static void portal(ServerLevel w,BlockPos p){
         platform(w,p);
+        // Complete the obsidian frame before ignition. Inserting portal blocks into a
+        // partially built frame lets vanilla shape updates invalidate the test portal.
         for(int x=-1;x<=2;x++)for(int y=-1;y<=3;y++){
-            var state=(x==-1||x==2||y==-1||y==3)?Blocks.OBSIDIAN.defaultBlockState():Blocks.NETHER_PORTAL.defaultBlockState().setValue(NetherPortalBlock.AXIS,Direction.Axis.X);
-            w.setBlock(p.offset(x,y,0),state,2);
+            boolean frame=x==-1||x==2||y==-1||y==3;
+            if(frame)w.setBlockAndUpdate(p.offset(x,y,0),Blocks.OBSIDIAN.defaultBlockState());
+        }
+        w.setBlockAndUpdate(p,Blocks.FIRE.defaultBlockState());
+        assertPortal(w,p);
+    }
+    private static void assertPortal(ServerLevel w,BlockPos p){
+        for(int x=0;x<=1;x++)for(int y=0;y<=2;y++){
+            var state=w.getBlockState(p.offset(x,y,0));
+            require(state.is(Blocks.NETHER_PORTAL)&&state.getValue(NetherPortalBlock.AXIS)==Direction.Axis.X,
+                "Invalid native portal fixture "+w.dimension().location()+" "+p.offset(x,y,0)+" "+state);
         }
     }
     private static void at(ServerPlayer p,BlockPos pos){p.teleportTo(p.serverLevel(),pos.getX()+.5,pos.getY(),pos.getZ()+.5,0,0);}
@@ -70,7 +81,7 @@ public final class PortalServerQa {
                 // Give the client time to load the distant portal chunk before entering the frame.
                 at(a,portalOw.offset(0,0,2));requestedAt=ticks;stage=9;return;
             }
-            if(stage==9){if(ticks-requestedAt<60)return;at(a,portalOw);ask(dir,2,"both",NETHER,OW,"observe");return;}
+            if(stage==9){if(ticks-requestedAt<60)return;assertPortal(w,portalOw);at(a,portalOw);ask(dir,2,"both",NETHER,OW,"observe");return;}
             if((stage==2||stage==4||stage==5)&&(ticks-requestedAt)%100==0){
                 System.out.println("PORTAL_QA_WAIT stage="+stage+" A="+dim(a)+" "+a.position()+" block="+a.serverLevel().getBlockState(a.blockPosition())+" B="+dim(b)+" "+b.position()+" block="+b.serverLevel().getBlockState(b.blockPosition()));
             }
@@ -79,7 +90,7 @@ public final class PortalServerQa {
                 // Leave the portal while its normal cooldown expires; no dimension teleport is performed by QA.
                 var safe=portalNether.offset(0,0,5);platform(nether,safe);at(a,safe);requestedAt=ticks;stage=3;return;
             }
-            if(stage==3){if(ticks-requestedAt<340)return;at(a,portalNether);ask(dir,4,"both",OW,OW,"observe");return;}
+            if(stage==3){if(ticks-requestedAt<340)return;assertPortal(nether,portalNether);at(a,portalNether);ask(dir,4,"both",OW,OW,"observe");return;}
             if(stage==4&&ack(dir,a,b,"both",OW,OW,"observe")){
                 check("PD-02",dim(a).equals(OW)&&dim(b).equals(OW)&&held(a,ua)==7,"return through actual Nether portal after cooldown");
                 at(b,endPortal);ask(dir,5,"both",OW,END,"observe");return;
