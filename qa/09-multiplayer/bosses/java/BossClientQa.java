@@ -34,7 +34,7 @@ public final class BossClientQa {
         var peer=mc.level.players().stream().filter(p->!p.getUUID().equals(mc.player.getUUID())).findFirst().orElse(null);
         if(peer==null){waiting(a[0],"peer absent");return;}
         var entity=mc.level.getEntity(Integer.parseInt(a[2]));
-        if(!(entity instanceof LivingEntity boss)||!boss.getUUID().equals(UUID.fromString(a[3]))||!boss.isAlive()){waiting(a[0],"boss missing/dead or UUID mismatch");return;}
+        if(!(entity instanceof LivingEntity boss)||!boss.getUUID().equals(UUID.fromString(a[3]))||!boss.isAlive()){waiting(a[0],"expected id="+a[2]+" uuid="+a[3]+" actual="+(entity==null?"null":entity.getType()+" uuid="+entity.getUUID()+" alive="+entity.isAlive()+" pos="+entity.position())+" player="+mc.player.position()+" dimension="+mc.level.dimension().location()+" nearby="+mc.level.getEntitiesOfClass(Magister.class,mc.player.getBoundingBox().inflate(32)).stream().map(m->m.getId()+"/"+m.getUUID()+"/"+m.getHealth()+"/"+m.position()).toList());return;}
         int phase=boss instanceof Magister m?m.phase():boss instanceof Koschei k?k.phase():-1;
         if(phase!=Integer.parseInt(a[4])){waiting(a[0],"phase="+phase+" expected="+a[4]);return;}
         String item=BuiltInRegistries.ITEM.getKey(mc.player.getMainHandItem().getItem()).toString();
