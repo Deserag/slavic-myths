@@ -6,6 +6,7 @@ on:
       - '.github/workflows/znakhar-visual-qa.yml'
       - 'tools/znakhar_folk_art.cjs'
       - 'tools/end-gallery/ZnakharVisualAudit.java'
+      - 'src/main/java/org/slavicmyths/znakharstvo/**'
       - 'src/main/resources/assets/slavicmyths/models/item/znakhar_*.json'
       - 'src/main/resources/assets/slavicmyths/textures/item/znakhar_*.png'
       - 'src/main/resources/assets/slavicmyths/textures/block/znakhar_table_*.png'
@@ -50,9 +51,9 @@ jobs:
           assert all(x['id'].startswith('slavicmyths:znakhar_') for x in icons['items'])
           receipt = json.loads((root/'znakhar-visual/receipt.json').read_text())
           assert receipt['status'] == 'PASS_CAPTURE_ONLY', receipt
-          assert receipt['expected_frames'] == len(set(receipt['frames'])) == 42, receipt
+          assert receipt['expected_frames'] == len(set(receipt['frames'])) == 48, receipt
           assert all((root/'znakhar-visual'/f'{name}.png').stat().st_size > 0 for name in receipt['frames'])
-          print('ZNAKHAR_VISUAL_CAPTURE_PASS: 99 inventory entries, 42 actual client frames; artistic acceptance pending')
+          print('ZNAKHAR_VISUAL_CAPTURE_PASS: 99 inventory entries, 48 actual client frames; artistic acceptance pending')
           PY
       - uses: actions/upload-artifact@v4
         if: always()

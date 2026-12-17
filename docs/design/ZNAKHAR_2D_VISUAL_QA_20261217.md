@@ -5,3 +5,5 @@ All 98 handheld/consumable items use native single-layer texture models (93 gene
 Static source check: `node tools/znakhar_folk_art.cjs --check`.
 
 Dedicated workflow: `Znakharstvo visual QA`, isolated client with registry-driven 99 icon entries, 17 representative items in first/third person plus offhand checks on the five tools, and three table captures (world, native menu, open recipe book). 42 frames total. Native inventory pixel test and actual screenshot receipt are checked; a capture PASS does not certify aesthetics, clipping, animations, effect quality or balance. No production Java gameplay changes, no End/Academy or other section changes. The default global inventory audit retains its scope.
+
+Follow-up: six action screenshots (heal, cleanse, vitality staff in first/third person) are added to the 42 static captures, for 48 total. Uses the real client interaction, checks the integrated server effect and cooldown before capture. Screenshots require artistic review; particle visibility and timing are not asserted by the receipt.

@@ -125,6 +125,82 @@ public final class CivilSystemsQA {
         t.assertTrue(count(p,weak)==1&&p.getEffect(MobEffects.HEALTH_BOOST).getAmplifier()==3&&count(p,ZnakharContent.item("clay_vessel"))==1,"Weaker effect consumed or replaced strong effect");
         p.removeAllEffects();p.getInventory().clearContent();t.succeed();
     }
+
+    @GameTest(template="empty")
+    public static void znakharAllRecipesAndVitalityTiers(GameTestHelper t){
+        var recipes=ZnakharRecipes.all();var outputs=new HashSet<String>();
+        t.assertTrue(recipes.size()==104,"Expected 104 recipe variants");
+        for(var r:recipes){
+            t.assertTrue(ZnakharRecipes.valid(r)&&r.count()>0&&r.count()<=r.result().getMaxStackSize(),"Invalid result "+r.id());
+            outputs.add(r.id());
+            for(var part:r.input())t.assertTrue(part.count()>0&&!part.id().equals("minecraft:glass_bottle")&&!part.stack().isEmpty(),"Invalid input "+r.id()+" "+part.id());
+            for(var part:r.catalysts())t.assertTrue(part.count()>0&&!part.stack().isEmpty(),"Invalid catalyst "+r.id());
+        }
+        t.assertTrue(outputs.size()==93,"Unexpected output coverage");
+        var p=player(t);int[] duration={3600,7200,14400,28800};
+        for(int power=1;power<=4;power++)for(int time=1;time<=4;time++){
+            p.removeAllEffects();p.getInventory().clearContent();
+            var dose=ZnakharContent.item("vitality_"+power+"_"+time);
+            held(p,dose,2);dose.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
+            var active=p.getEffect(MobEffects.HEALTH_BOOST);
+            t.assertTrue(active!=null&&active.getAmplifier()==power-1&&active.getDuration()==duration[time-1],"Vitality tier "+power+"/"+time);
+            t.assertTrue(count(p,dose)==1&&count(p,ZnakharContent.item("clay_vessel"))==1,"Exactly one dose and vessel "+power+"/"+time);
+        }
+        p.removeAllEffects();p.getInventory().clearContent();t.succeed();
+    }
+    @GameTest(template="empty")
+    public static void znakharAllCoatingTiersAndNoOverwrite(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();int[] hits={10,25,50};long[] ticks={3600,7200,14400};
+        for(String kind:List.of("poison","paralysis","weakness","necrotic","sleep","mor","bleed","exhaustion","frost"))for(int tier=1;tier<=3;tier++){
+            var coating=ZnakharContent.item("coating_"+kind+(tier==1?"":"_"+tier));
+            var weapon=new ItemStack(Items.IRON_SWORD);
+            p.setItemInHand(InteractionHand.OFF_HAND,weapon);held(p,coating,2);
+            coating.use(level,p,InteractionHand.MAIN_HAND);
+            var data=weapon.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getCompound("SlavicZnakharCoating");
+            t.assertTrue(data.getString("Kind").equals(kind)&&data.getInt("Hits")==hits[tier-1]&&data.getLong("Until")-level.getServer().overworld().getGameTime()==ticks[tier-1],"Coating tier "+kind+"/"+tier);
+            t.assertTrue(count(p,coating)==1,"Coating consumption "+kind+"/"+tier);
+            for(int i=0;i<20;i++)p.getCooldowns().tick();
+            coating.use(level,p,InteractionHand.MAIN_HAND);
+            t.assertTrue(count(p,coating)==1&&!p.getCooldowns().isOnCooldown(coating),"Existing coating overwritten or wasted "+kind+"/"+tier);
+            t.assertTrue(weapon.copy().getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getCompound("SlavicZnakharCoating").equals(data),"Coating state lost on stack copy");
+        }
+        p.getInventory().clearContent();t.succeed();
+    }
+    @GameTest(template="empty")
+    public static void znakharStaffCapacityAndNoWaste(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();var hand=InteractionHand.MAIN_HAND;
+        var staff=ZnakharContent.item("staff_heal");var refill=ZnakharContent.item("charge_heal");held(p,staff,1);
+        p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(refill,12));
+        staff.use(level,p,hand);
+        t.assertTrue(p.getOffhandItem().getCount()==2,"Staff capacity is ten");
+        staff.use(level,p,hand);
+        t.assertTrue(p.getOffhandItem().getCount()==2,"Full staff must not consume refills");
+        p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+        staff.use(level,p,hand);
+        t.assertTrue(!p.getCooldowns().isOnCooldown(staff),"Full-health staff must not start cooldown");
+        var stack=p.getMainHandItem();
+        t.assertTrue(stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getInt("SlavicZnakharCharges")==10,"Full-health staff must keep charge");
+        p.setHealth(8);staff.use(level,p,hand);
+        t.assertTrue(p.getHealth()==14&&p.getCooldowns().isOnCooldown(staff),"Actual staff heal and cooldown");
+        t.assertTrue(stack.copy().getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getInt("SlavicZnakharCharges")==9,"One charge spent and survives stack copy");
+        p.getInventory().clearContent();t.succeed();
+    }
+    @GameTest(template="empty")
+    public static void znakharRedundantBuffsDoNotConsume(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();
+        var guard=ZnakharContent.item("decoction_guard");
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE,3000,1));
+        held(p,guard,2);guard.use(level,p,InteractionHand.MAIN_HAND);
+        t.assertTrue(count(p,guard)==2&&count(p,ZnakharContent.item("clay_vessel"))==0&&!p.getCooldowns().isOnCooldown(guard),"Stronger guard must not waste dose");
+        var swift=ZnakharContent.item("bandage_swift");
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,1000,1));
+        held(p,swift,2);swift.use(level,p,InteractionHand.MAIN_HAND);
+        t.assertTrue(count(p,swift)==1&&p.hasEffect(MobEffects.DIG_SPEED)&&p.getEffect(MobEffects.MOVEMENT_SPEED).getAmplifier()==1,"Mixed buff should apply useful half only");
+        var food=ZnakharContent.item("bandage_food");p.getFoodData().setFoodLevel(20);p.getFoodData().setSaturation(20F);
+        held(p,food,2);food.use(level,p,InteractionHand.MAIN_HAND);
+        t.assertTrue(count(p,food)==2&&!p.getCooldowns().isOnCooldown(food),"Fully saturated food must not be wasted");
+        p.removeAllEffects();p.getInventory().clearContent();t.succeed();
+    }
     @GameTest(template="empty")
     public static void firstRitualWrongOrderAndExactReward(GameTestHelper t){
         var p=player(t);var pos=t.absolutePos(new BlockPos(1,1,1));
