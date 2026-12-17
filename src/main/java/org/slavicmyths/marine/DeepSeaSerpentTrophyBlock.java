@@ -31,7 +31,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.util.RandomSource;
 
 /**
- * Six actual footprint cells (2 x 3) for the head, two actual cells (1 x 2) for the crest.
+ * Four actual footprint cells (2 x 2) for the head, two actual cells (1 x 2) for the crest.
  * Part 0, rear-left, owns the BlockEntity and exactly one item drop.
  */
 public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -46,7 +46,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
 
     public DeepSeaSerpentTrophyBlock(boolean head) {
         this(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN)
-            .strength(4F).sound(SoundType.CORAL_BLOCK).noOcclusion(),head);
+            .strength(4F).sound(SoundType.CORAL_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),head);
     }
     public DeepSeaSerpentTrophyBlock(Properties p,boolean head) {
         super(p);
@@ -55,7 +55,8 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
     }
     public boolean isHead(){return head;}
     public int width(){return head?2:1;}
-    public int length(){return head?3:2;}
+    public int length(){return 2;}
+    public boolean legacy(net.minecraft.world.level.block.state.BlockState state){return state.getValue(PART)>=width()*length();}
     @Override protected MapCodec<? extends DeepSeaSerpentTrophyBlock> codec(){
         return head?HEAD_CODEC:CREST_CODEC;
     }
@@ -100,7 +101,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
     @Override public VoxelShape getShape(net.minecraft.world.level.block.state.BlockState s,
-        BlockGetter w,BlockPos p,CollisionContext c){return SHAPE;}
+        BlockGetter w,BlockPos p,CollisionContext c){return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():SHAPE;}
     @Override public BlockEntity newBlockEntity(BlockPos p,net.minecraft.world.level.block.state.BlockState s) {
         return s.getValue(PART)==0?new Tile(p,s):null;
     }
@@ -113,7 +114,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
     }
     @Override protected void onRemove(net.minecraft.world.level.block.state.BlockState old,
         Level world,BlockPos pos,net.minecraft.world.level.block.state.BlockState next,boolean moved) {
-        if(!old.is(next.getBlock()) && !world.isClientSide && !REMOVING.get()) {
+        if(!old.is(next.getBlock()) && !world.isClientSide && !REMOVING.get() && !legacy(old)) {
             REMOVING.set(true);
             try {
                 Direction f=old.getValue(FACING);
@@ -125,7 +126,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
                     if(owner.is(this) && owner.getValue(PART)==0 && owner.getValue(FACING)==f)
                         world.destroyBlock(anchor,true);
                 }
-                for(int i=0;i<width()*length();i++){
+                for(int i=0;i<width()*(head?3:2);i++){
                     BlockPos other=at(anchor,f,i);
                     if(other.equals(pos))continue;
                     var check=world.getBlockState(other);
@@ -138,7 +139,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
     }
     @Override public net.minecraft.world.level.block.state.BlockState playerWillDestroy(
         Level level,BlockPos pos,net.minecraft.world.level.block.state.BlockState state,Player player) {
-        if(!level.isClientSide && player.isCreative() && state.getValue(PART)!=0) {
+        if(!level.isClientSide && player.isCreative() && state.getValue(PART)!=0 && !legacy(state)) {
             BlockPos origin=origin(pos,state.getValue(FACING),state.getValue(PART));
             var owner=level.getBlockState(origin);
             if(owner.is(this) && owner.getValue(PART)==0)level.destroyBlock(origin,false);

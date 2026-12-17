@@ -22,7 +22,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 
-/** Real 2-wide x 2-high x 3-long skull: one owner tile, six cells, no empty head sections. */
+/** Two-wide, two-high, two-deep skull with one owner tile. Legacy depth states remain readable. */
 public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock implements EntityBlock {
     public static final IntegerProperty SIDE=IntegerProperty.create("side",0,1);
     public static final IntegerProperty LAYER=IntegerProperty.create("layer",0,1);
@@ -31,7 +31,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
     private static final MapCodec<StratimBirdHeadBlock> CODEC=simpleCodec(StratimBirdHeadBlock::new);
     public StratimBirdHeadBlock(){
         this(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
-            .strength(3.5F).sound(SoundType.BONE_BLOCK).noOcclusion());
+            .strength(3.5F).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
     }
     public StratimBirdHeadBlock(Properties properties){
         super(properties);
@@ -56,10 +56,11 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
     private static boolean isOwner(BlockState s){
         return s.getValue(SIDE)==0&&s.getValue(LAYER)==0&&s.getValue(DEPTH)==0;
     }
+    public static boolean legacy(BlockState state){return state.getValue(DEPTH)>=2;}
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx){
         Level level=ctx.getLevel();BlockPos pos=ctx.getClickedPos();
         Direction face=ctx.getHorizontalDirection().getOpposite();
-        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<3;z++){
+        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
             BlockPos p=at(pos,face,x,y,z);
             if(!level.hasChunkAt(p)||!level.getWorldBorder().isWithinBounds(p)
                 ||!level.getBlockState(p).canBeReplaced(ctx)
@@ -72,7 +73,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
         LivingEntity placer,ItemStack stack){
         if(level.isClientSide)return;
         Direction face=state.getValue(FACING);
-        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<3;z++){
+        for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++){
             if(x==0&&y==0&&z==0)continue;
             level.setBlock(at(pos,face,x,y,z),
                 state.setValue(SIDE,x).setValue(LAYER,y).setValue(DEPTH,z),3);
@@ -80,13 +81,13 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
     }
     @Override public RenderShape getRenderShape(BlockState s){return RenderShape.ENTITYBLOCK_ANIMATED;}
     @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext ctx){
-        return Block.box(0,0,0,16,16,16);
+        return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():Block.box(0,0,0,16,16,16);
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){
         return isOwner(state)?new Tile(pos,state):null;
     }
     @Override protected void onRemove(BlockState s,Level level,BlockPos pos,BlockState replacement,boolean moving){
-        if(!s.is(replacement.getBlock()) && !level.isClientSide && !REMOVING.get()){
+        if(!s.is(replacement.getBlock()) && !level.isClientSide && !REMOVING.get() && !legacy(s)){
             REMOVING.set(true);
             try{
                 BlockPos base=owner(pos,s);
@@ -114,7 +115,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
         super.onRemove(s,level,pos,replacement,moving);
     }
     @Override public BlockState playerWillDestroy(Level l,BlockPos p,BlockState s,Player player){
-        if(!l.isClientSide&&player.isCreative()){
+        if(!l.isClientSide&&player.isCreative()&&!legacy(s)){
             BlockPos root=owner(p,s);
             if(!root.equals(p)&&l.getBlockState(root).is(this))l.destroyBlock(root,false);
         }

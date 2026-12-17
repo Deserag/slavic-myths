@@ -26,7 +26,7 @@ public final class DisplayTrophyBlock extends HorizontalDirectionalBlock {
  public static boolean valid(DisplayTrophies.Kind k,int c){return c>=0&&c<18&&c%3<k.width&&c/9<k.height&&c/3%3<k.depth;}
  public static BlockPos pos(BlockPos root,Direction f,int c){return root.relative(f.getClockWise(),c%3).relative(f.getOpposite(),c/3%3).above(c/9);}
  public static BlockPos root(BlockPos p,BlockState s){return p.subtract(pos(BlockPos.ZERO,s.getValue(FACING),s.getValue(CELL)));}
- private boolean owns(BlockState s,Direction face,int c){return s.is(this)&&s.getValue(FACING)==face&&s.getValue(CELL)==c;}
+ public boolean owns(BlockState s,Direction face,int c){return s.is(this)&&s.getValue(FACING)==face&&s.getValue(CELL)==c;}
  @Override public BlockState getStateForPlacement(BlockPlaceContext c){
   var w=c.getLevel();var p=c.getClickedPos();var face=c.getHorizontalDirection().getOpposite();
   for(int n=0;n<18;n++)if(valid(kind,n)){
