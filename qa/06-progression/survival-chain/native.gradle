@@ -1,0 +1,23 @@
+allprojects { afterEvaluate {
+ sourceSets { survivalChainQa {
+  java.srcDirs 'tools/hell-qa-runtime','qa/06-progression/survival-chain/java'
+  java.include 'HellQaMod.java','SurvivalChainQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  resources.srcDir 'tools/hell-qa-runtime-resources'
+ } }
+ sourceSets.survivalChainQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.survivalChainQa.runtimeClasspath += sourceSets.main.runtimeClasspath - sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_hellqa'){sourceSet sourceSets.survivalChainQa}
+ neoForge.runs { survivalChainQa {
+  type='gameTestServer';sourceSet=sourceSets.survivalChainQa;loadedMods.set([qa])
+  jvmArgument '-Xmx2G';jvmArgument '-XX:ActiveProcessorCount=2'
+  gameDirectory=file('work/survival-chain-qa')
+  systemProperty 'hellqa.seed','20261024'
+  systemProperty 'neoforge.enabledGameTestNamespaces','slavicmyths_hellqa'
+ } }
+ tasks.named('runSurvivalChainQa'){dependsOn tasks.named('jar');doFirst {
+  def dir=neoForge.runs.survivalChainQa.gameDirectory.get().asFile
+  def mods=new File(dir,'mods');mods.mkdirs()
+  copy {from tasks.named('jar').get().archiveFile.get().asFile;into mods}
+  new File(dir,'server.properties').text='server-ip=127.0.0.1\nserver-port=25589\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\n'
+ }}
+} }
