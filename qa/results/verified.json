@@ -126,6 +126,55 @@
       "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084151/job/154114208439",
       "scope": "Static 19488 checks passed; native expandedtalebook required test failed: Book payload too large 953547. Do not waive size bound without contract review."
+    },
+    {
+      "name": "Weapon geometry/client batch 1",
+      "status": "PASS",
+      "commit": "a10625fa5f72a1e54b3bad6936140a7dd7edfad1",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50002703158",
+      "scope": "17 IDs, strict geometry and client capture checks passed; artistic review not performed."
+    },
+    {
+      "name": "Weapon geometry/client batch 2",
+      "status": "PASS",
+      "commit": "1bd5e9de362bf26fe4d926417622ed0808cf6a0a",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50003571897",
+      "scope": "10 IDs; strict geometry and client capture passed; artistic review not performed."
+    },
+    {
+      "name": "Weapon geometry batch 3",
+      "status": "PASS",
+      "commit": "263bee1f64246719042ee2503e5e3900b9f2b3bd",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50004653577",
+      "scope": "Geometry job 154139031290 passed for 12 IDs; client job not yet complete."
+    },
+    {
+      "name": "Tale snapshot compressed and classes",
+      "status": "PASS",
+      "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50001953724",
+      "scope": "4 required GameTests passed; 1011 entries, 237 creatures, 3021 items, 1440 recipe links, wireBytes=116537; full and delta roundtrip, malformed/oversize rejection."
+    },
+    {
+      "name": "Academy assets repaired",
+      "status": "PASS",
+      "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50001953667",
+      "scope": "Updated worn mesh contract and dependency install; verify job passed."
+    },
+    {
+      "name": "Production after third geometry batch",
+      "status": "PASS",
+      "commit": "263bee1f64246719042ee2503e5e3900b9f2b3bd",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50004653744",
+      "scope": "Production workflow passed."
+    },
+    {
+      "name": "4096 FULL chunk census",
+      "status": "PASS",
+      "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084172",
+      "scope": "4096 unique FULL chunks, 16/16 tiles, aggregate verification passed. Functional coverage, not performance or walkthrough acceptance."
     }
   ]
 }

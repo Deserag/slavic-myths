@@ -1,0 +1,54 @@
+name: QA End native routes
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-end-natural-routes.yml'
+      - 'qa/05-worldgen/natural-homes/**'
+      - 'tools/end-lighthouse-qa.gradle'
+      - 'src/main/java/org/slavicmyths/world/dimensions/end/EndNaturalHomes*.java'
+      - 'src/main/java/org/slavicmyths/world/dimensions/end/academy/**'
+      - 'src/main/java/org/slavicmyths/world/structures/koschei/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-routes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        seed: [30001, 5821555, 20261205]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native routes and generation markers
+        shell: bash
+        env:
+          QA_SEED: ${{ matrix.seed }}
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/end-routes
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendNaturalRoutesQaOnly -PlighthouseQaDir=qa/output/end-routes/world-${QA_SEED} -PlighthouseQaSeed=${QA_SEED} --console=plain 2>&1 | tee qa/output/end-routes/console.log
+          grep -F "END_ACADEMY_ROUTES_PASS seed=${QA_SEED} routes=4" qa/output/end-routes/console.log
+          grep -F "END_KOSCHEI_ROUTES_PASS seed=${QA_SEED} routes=10" qa/output/end-routes/console.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: end-native-routes-${{ matrix.seed }}
+          path: |
+            qa/output/end-routes/console.log
+            qa/output/end-routes/world-*/logs/latest.log
+            qa/output/end-routes/world-*/crash-reports/
+          if-no-files-found: warn

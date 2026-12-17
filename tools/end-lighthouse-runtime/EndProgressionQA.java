@@ -118,6 +118,29 @@ public final class EndProgressionQA {
         player.getInventory().clearContent();t.succeed();
     }
 
+    @GameTest(template="empty")
+    public static void dragonFragmentAfterKoscheiVictory(GameTestHelper t){
+        var w=t.getLevel();
+        var player=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"PostKoscheiQA"));
+        var other=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"OtherKoscheiQA"));
+        player.getInventory().clearContent();other.getInventory().clearContent();
+        t.assertTrue(KoscheiProgression.grantDragonFragment(player),"initial fragment missing");
+        player.getInventory().clearContent();
+        t.assertTrue(!org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"fixture already victorious");
+        t.assertTrue(KoscheiProgression.grantDragonFragment(player),"lost fragment not recoverable before victory");
+        player.getInventory().clearContent();
+        org.slavicmyths.progression.Knowledge.award(player,"defeat_koschei");
+        t.assertTrue(org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"victory advancement absent");
+        player.getInventory().clearContent();
+        t.assertTrue(!KoscheiProgression.grantDragonFragment(player),"fragment granted again after Koschei victory");
+        t.assertTrue(player.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get())==0,"unexpected fragment");
+        t.assertTrue(!org.slavicmyths.progression.Knowledge.knows(other,"defeat_koschei"),"victory leaked to another player");
+        t.assertTrue(KoscheiProgression.grantDragonFragment(other),"another player locked by first victory");
+        other.getInventory().clearContent();
+        System.out.println("END_PROGRESSION_POST_KOSCHEI_PASS recovery before victory, blocked after victory, independent player");
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=200)
     public static void destroyedResidentsReleaseOnlyUnfinishedSites(GameTestHelper t){
         var w=t.getLevel();var arena=t.absolutePos(new BlockPos(1,2,1));
