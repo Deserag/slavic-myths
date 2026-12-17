@@ -4,7 +4,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/qa-multiplayer-foundation.yml'
-      - 'qa/09-multiplayer/**'
+      - 'qa/09-multiplayer/driver.py'
+      - 'qa/09-multiplayer/network.init.gradle'
+      - 'qa/09-multiplayer/java/**'
   workflow_dispatch:
 permissions:
   contents: read
