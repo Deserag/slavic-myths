@@ -746,6 +746,8 @@ public final class WeaponLoadoutGameTests {
         target.getAttribute(Attributes.ARMOR).setBaseValue(0);
         target.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(1);
         target.setHealth(1000);
+        target.setPersistenceRequired();
+        t.getLevel().getChunk(target.blockPosition());
         t.assertTrue(t.getLevel().addFreshEntity(target), "End target spawn rejected");
         return target;
     }
@@ -812,6 +814,26 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+
+    // ClassControl.resistant includes max health >=100; use a legal control
+    // target and refill health between isolated hits, never weaken the rule.
+    private static void endControlTarget(GameTestHelper t, ServerPlayer p,
+            net.minecraft.world.entity.monster.Pillager target) {
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(80);
+        target.setHealth(80);
+        t.assertTrue(!org.slavicmyths.combat.CombatTargeting.controlResistant(target)
+                && org.slavicmyths.combat.CombatTargeting.canControl(p, target)
+                && !org.slavicmyths.combat.CombatTargeting.bossMode(target),
+                "Fixture must be a non-resistant controllable mob");
+    }
+
+    private static double endControlAttack(GameTestHelper t, ServerPlayer p,
+            net.minecraft.world.entity.monster.Pillager target) {
+        target.setHealth(80);
+        target.setTarget(null);
+        return endNativeAttack(t, p, target);
+    }
+
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void endSleepThirdHitAndTargetIsolation(GameTestHelper t) {
         var p = Accessories278GameTests.player(t);
@@ -819,20 +841,21 @@ public final class WeaponLoadoutGameTests {
         weapon(t, p, endCombatWeapon(t), "eternal_sleep_v");
         var a = endCombatTarget(t, p, 2, 0);
         var b = endCombatTarget(t, p, -2, 0);
+        endControlTarget(t, p, a); endControlTarget(t, p, b);
         var effect = org.slavicmyths.registry.ModEffects.DROWSINESS;
         try {
-            endNativeAttack(t, p, a);
+            endControlAttack(t, p, a);
             t.assertTrue(a.hasEffect(effect) && a.getEffect(effect).getAmplifier() == 0, "First mark");
-            endNativeAttack(t, p, a);
+            endControlAttack(t, p, a);
             t.assertTrue(a.getEffect(effect) != null && a.getEffect(effect).getAmplifier() == 1, "Second mark");
-            endNativeAttack(t, p, b);
+            endControlAttack(t, p, b);
             t.assertTrue(b.hasEffect(effect) && b.getEffect(effect).getAmplifier() == 0, "Target isolation");
-            endNativeAttack(t, p, b);
-            endNativeAttack(t, p, b);
+            endControlAttack(t, p, b);
+            endControlAttack(t, p, b);
             var sleep = b.getEffect(effect);
             t.assertTrue(sleep != null && sleep.getAmplifier() == 2 && sleep.getDuration() == 60, "Third hit sleep");
             b.removeEffect(effect);
-            endNativeAttack(t, p, b);
+            endControlAttack(t, p, b);
             t.assertTrue(!b.hasEffect(effect), "Target cooldown must block a fresh mark");
         } finally { a.discard(); b.discard(); }
         t.succeed();
@@ -870,15 +893,26 @@ public final class WeaponLoadoutGameTests {
             near(t, endNativeAttack(t, p, target), 49, "Rift primary hit " + i);
         final double after = target.getHealth();
         final long started = p.serverLevel().getServer().overworld().getGameTime();
+        var root = org.slavicmyths.rpg.PathData.data(p).getCompound("EndRuneV");
+        var pending = root.getCompound("rift_pending");
+        t.assertTrue(pending.hasUUID("target") && pending.getUUID("target").equals(target.getUUID()), "Rift pending target missing after three hits");
+        near(t, pending.getLong("due") - started, 40, "Rift delay");
+        near(t, pending.getFloat("damage"), 29.4, "Rift pending damage");
         t.runAfterDelay(38, () -> {
             p.tick(); p.doTick();
             t.assertTrue(p.serverLevel().getServer().overworld().getGameTime() < started + 40, "Early checkpoint");
             near(t, target.getHealth(), after, "No rift before two seconds");
             near(t, nearby.getHealth(), 1000, "No early area damage");
+            t.assertTrue(root.contains("rift_pending"), "Rift pending cleared before deadline");
         });
         t.runAfterDelay(42, () -> {
             try {
+                System.out.println("WEAPON_LOADOUT_RIFT beforeTick alive=" + target.isAlive()
+                        + " loaded=" + (p.serverLevel().getEntity(target.getUUID()) == target)
+                        + " distance=" + p.distanceToSqr(target) + " pending=" + root.contains("rift_pending")
+                        + " eligible=" + p.isAlive() + " now=" + p.serverLevel().getServer().overworld().getGameTime());
                 p.tick(); p.doTick();
+                System.out.println("WEAPON_LOADOUT_RIFT afterTick pending=" + root.contains("rift_pending") + " health=" + target.getHealth());
                 t.assertTrue(p.serverLevel().getServer().overworld().getGameTime() >= started + 40, "Late checkpoint");
                 near(t, after - target.getHealth(), 49 * .6, "Rift target receives 60 percent");
                 near(t, 1000 - nearby.getHealth(), 49 * .6, "Rift damages nearby hostile");
@@ -916,16 +950,17 @@ public final class WeaponLoadoutGameTests {
         weapon(t, p, endCombatWeapon(t), "displacement_v");
         var target = endCombatTarget(t, p, 2, 0);
         var other = endCombatTarget(t, p, -2, 0);
+        endControlTarget(t, p, target); endControlTarget(t, p, other);
         final double y = target.getY(), x = target.getX(), z = target.getZ();
         try {
             for (int i = 1; i <= 10; i++) {
-                near(t, endNativeAttack(t, p, target), 49, "Displacement hit " + i);
+                near(t, endControlAttack(t, p, target), 49, "Displacement hit " + i);
                 near(t, target.getY(), i == 10 ? y + 100 : y, "Teleport threshold " + i);
             }
             near(t, target.getX(), x, "Teleport retains X");
             near(t, target.getZ(), z, "Teleport retains Z");
             near(t, target.fallDistance, 0, "No artificial fall distance");
-            for (int i = 0; i < 10; i++) endNativeAttack(t, p, other);
+            for (int i = 0; i < 10; i++) endControlAttack(t, p, other);
             near(t, other.getY(), y, "Cooldown must block teleport on another target");
             var state = org.slavicmyths.rpg.PathData.data(p).getCompound("EndRuneV");
             near(t, state.getLong("displacement_v_ready") - p.serverLevel().getServer().overworld().getGameTime(),
