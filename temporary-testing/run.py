@@ -234,6 +234,13 @@ def terminate(p):
 def classify(kind, code, log):
     metrics = {}
     if code != 0:
+        if kind == "weapon-visual":
+            guard = re.search(r"(?m)^(?:RuntimeError: )?(QA_MEMORY_GUARD: [^\r\n]+)$", log)
+            if guard:
+                return "ERROR", metrics, guard.group(1)
+            timeout = re.search(r"(?m)^(?:RuntimeError: )?(QA_BATCH_TIMEOUT: [^\r\n]+)$", log)
+            if timeout:
+                return "ERROR", metrics, timeout.group(1)
         return "FAIL", metrics, "Nonzero exit code; see log"
     if kind in ("native", "load", "profile-native") and not NATIVE_OK.search(log):
         return "ERROR", metrics, "No positive GameTest completion marker"
@@ -510,6 +517,9 @@ def self_test():
     assert classify("load", 0, logs.rsplit("\n", 1)[0])[0] == "ERROR"
     assert classify("client", 0, "END_BOSS_VISUAL_COMPLETE")[0] == "ERROR"
     assert classify("weapon-visual", 0, "no receipt")[0] == "ERROR"
+    assert classify("weapon-visual", 1, "RuntimeError: QA_MEMORY_GUARD: during batch-001 RAM 96.0%")[0] == "ERROR"
+    assert classify("weapon-visual", 1, "RuntimeError: QA_BATCH_TIMEOUT: batch-001")[0] == "ERROR"
+    assert "QA_MEMORY_GUARD" in classify("weapon-visual", 1, "RuntimeError: QA_MEMORY_GUARD: before batch-001 RAM 82.0%")[2]
     assert classify("weapon-visual", 0, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=0 art_review=required")[0] == "ERROR"
     assert classify("weapon-visual", 0, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required")[0] == "PASS"
     assert classify("weapon-visual", 1, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required")[0] == "FAIL"
