@@ -1,0 +1,54 @@
+name: QA civilian server load and recovery
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-civil-load.yml'
+      - 'qa/08-performance/civil-load/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-civil-load-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  load:
+    name: ${{ matrix.label }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {label: smoke-1, groups: 1, ticks: 1200}
+          - {label: sustained-2, groups: 2, ticks: 12000}
+          - {label: sustained-4, groups: 4, ticks: 36000}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Native normal-paced server workload
+        run: |
+          set -o pipefail
+          mkdir -p qa/output
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/08-performance/civil-load/native.gradle -PcivilLoadGroups=${{ matrix.groups }} -PcivilLoadTicks=${{ matrix.ticks }} runCivilLoadQa --console=plain 2>&1 | tee qa/output/civil-load-console.log
+      - name: Validate tick coverage, production and performance budget
+        run: python qa/08-performance/civil-load/verify.py ${{ matrix.groups }} ${{ matrix.ticks }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civil-load-${{ matrix.label }}
+          path: |
+            qa/output/civil-load-console.log
+            qa/output/civil-load-*/diagnostics/
+            qa/output/civil-load-*/logs/
+            qa/output/civil-load-*/crash-reports/
+          if-no-files-found: warn
