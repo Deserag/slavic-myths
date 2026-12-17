@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-weapon-final.yml'
       - 'qa/12-release/weapon-final/**'
+      - 'src/main/java/org/slavicmyths/content/weapons/end/EndWeaponSkills.java'
   workflow_dispatch:
 permissions:
   contents: read

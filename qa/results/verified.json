@@ -532,6 +532,13 @@
       "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275158623",
       "scope": "Incomplete first capture batch, no verified visual pass; cause unknown until artifact/log diagnostics. Not proof of a model defect."
+    },
+    {
+      "name": "Weapon loadout regression blocked by cooldown helper visibility",
+      "status": "ERROR",
+      "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275159131",
+      "scope": "Both native jobs failed javac on package-private ExchangeAccessoryEffects reference; no runtime verdict. Replace call with existing public ExchangeAccessories.skillCooldown overload."
     }
   ]
 }

@@ -279,7 +279,7 @@
       "summary": "EQ-W33: End resonator ignores spellcaster headband reduction, actual 160 vs 120 ticks. EndWeaponSkills.cast bypasses shared ExchangeAccessoryEffects.skillCooldown.",
       "commit": "b8168939237be3adf91d4ec65f77f5c9246535cb",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50039464669/job/154257549311",
-      "next": "8fb99983bc52b7bd3f3bf30ae8eb0af94119acdc routes End weapon cast through shared cooldown helper then existing armor modifier; confirm EQ-W33 160/144/120/108 and TCP WC-08. Other weapon families not modified."
+      "next": "8fb99983bc52b7bd3f3bf30ae8eb0af94119acdc routes End weapon cast through shared cooldown helper then existing armor modifier; confirm EQ-W33 160/144/120/108 and TCP WC-08. Other weapon families not modified. Original patch blocked javac on helper visibility; now routed via public facade. Runtime verdict still pending."
     },
     {
       "id": "QA-WEAPON-FORM-COMPILE-001",
@@ -313,6 +313,17 @@
       "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275158623",
       "next": "Print per-batch console tails on failure, preserve complete artifacts and exact frame criteria; diagnose before changing models."
+    },
+    {
+      "id": "QA-WEAPON-END-COOLDOWN-COMPILE-001",
+      "area": "03-equipment",
+      "classification": "product",
+      "severity": "critical",
+      "status": "OPEN",
+      "summary": "EndWeaponSkills cooldown patch calls package-private ExchangeAccessoryEffects from another package; production compilation blocked.",
+      "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275159131",
+      "next": "Use public ExchangeAccessories.skillCooldown(p,held,key,magic,ticks) existing facade. Formula unchanged; require javac and EQ-W33 rerun."
     }
   ]
 }
