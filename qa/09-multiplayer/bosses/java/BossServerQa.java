@@ -81,7 +81,11 @@ public final class BossServerQa {
                 if(list.isEmpty()){require(ticks-requestedAt<1200,"Magister did not spawn from native encounter");return;}
                 require(list.size()==1,"duplicate Magister at spawn");magister=list.getFirst();
                 // Native resident, deterministic phase fixture: keep retaliation off while retaining phase AI.
-                server.setDifficulty(Difficulty.PEACEFUL,true);position(a,b,w);
+                server.setDifficulty(Difficulty.PEACEFUL,true);
+                // The native encounter may spawn offset from the QA floor. Preserve site UUID,
+                // but bind and place the resident at the controlled combat fixture.
+                magister.bind(arena);magister.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
+                magister.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);position(a,b,w);
                 nearThreshold(magister,magister.getMaxHealth()*.65F);
                 request(dir,1,A,magister,1,SWORD);return;
             }
