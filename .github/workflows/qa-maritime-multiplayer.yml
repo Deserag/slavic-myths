@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/qa-maritime-multiplayer.yml'
       - 'qa/09-multiplayer/maritime/**'
+      - 'tools/ship-sail-visual.gradle'
+      - 'tools/ship-sail-visual/**'
   workflow_dispatch:
 
 permissions:
@@ -117,4 +119,5 @@ jobs:
             /tmp/ship-sail-visual/
             build/ship-sail-visual/
             work/ship-sail-visual-isolated/logs/
+            work/ship-sail-visual-guest-isolated/logs/
           retention-days: 14
