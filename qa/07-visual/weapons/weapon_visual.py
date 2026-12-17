@@ -549,8 +549,17 @@ def main():
         print("REPORT:",run/"index.html", "\\nZIP:",bundle,flush=True)
     if any(r["scope"]=="review_scope" or "INVALID_GEOMETRY" in r["warnings"] for r in rows):
         return 2
-    if args.strict_geometry and any(m.get("coplanar_candidates") or m.get("duplicate_faces") for r in rows for m in r["metrics"]):
-        return 3
+    if args.strict_geometry:
+        failures=[]
+        for r in rows:
+            for index,m in enumerate(r["metrics"]):
+                if m.get("coplanar_candidates") or m.get("duplicate_faces"):
+                    failure={"id":r["id"],"part":index,"coplanar_candidates":m.get("coplanar_candidates",0),"duplicate_faces":m.get("duplicate_faces",0)}
+                    failures.append(failure)
+                    print("QA_GEOMETRY_FAILURE",json.dumps(failure,ensure_ascii=False),flush=True)
+        if failures:
+            print("QA_GEOMETRY_FAILURE_COUNT",len(failures),flush=True)
+            return 3
     if args.criterion=="regression":
         print("WEAPON_REGRESSION_CAPTURE_COMPLETE checked=%d art_review=required"%len(ids),flush=True)
     return 0

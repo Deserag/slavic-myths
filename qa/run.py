@@ -286,7 +286,11 @@ def classify(kind, code, log):
         if len(re.findall(r"QA_WORLD_SURVEY_COMPLETE sets=\d+ cells=\d+", log)) != 1:
             return "ERROR", metrics, "Missing complete native survey receipt"
     if kind == "witness":
-        if len(re.findall(r"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:[a-z_]+ footprint=\d+", log)) != 1:
+        completed = re.findall(r"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:[a-z_]+ footprint=\d+", log)
+        exhausted = re.findall(r"QA_NATIVE_WITNESS_INCOMPLETE slavicmyths:[a-z_]+ NO_VALID_NATIVE_START within (\d+) bounded candidates", log)
+        if not completed and len(exhausted) == 1:
+            return "INCONCLUSIVE", {"bounded_candidates": int(exhausted[0])}, "No valid native start within fixed candidate budget"
+        if len(completed) != 1:
             return "ERROR", metrics, "Missing native structure witness completion"
     if kind == "journey":
         if len(re.findall(r"JOURNEY_QA_COMPLETE stages=4 reopened=1", log)) != 1:
@@ -390,6 +394,22 @@ def execute(name, spec, run):
                 src = diagnostic / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
+            if status == "INCONCLUSIVE" and kind == "witness":
+                try:
+                    witness=json.loads((folder/"native-witness.json").read_text(encoding="utf-8"))
+                    params=dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
+                    count=metrics["bounded_candidates"]
+                    if (witness["complete"] or witness["error"]!=f"NO_VALID_NATIVE_START within {count} bounded candidates"
+                            or witness["structure"]!="slavicmyths:"+params["perfQaWitness"]
+                            or witness["dimension"]!=params["perfQaDimension"] or witness["seed"]!=int(params["perfQaSeed"])
+                            or witness["candidates"]!=count or witness["owner"] is not None
+                            or any(row["valid_start"] for row in witness["attempts"])
+                            or (not witness["preflight"] and len(witness["attempts"])!=count)
+                            or (witness["preflight"] and witness["plan_rejected"]+len(witness["attempts"])!=count)):
+                        raise ValueError("Invalid bounded no-start receipt")
+                    metrics["native_witness"]=witness
+                except (OSError,KeyError,TypeError,ValueError) as exc:
+                    status,reason="ERROR",str(exc)
             if status == "PASS":
                 try:
                     data = json.loads((folder / "tick-summary.json").read_text(encoding="utf-8"))
@@ -561,6 +581,8 @@ def self_test():
     assert classify("soak",0,"")[0]=="ERROR"
     assert classify("witness",0,"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:great_lighthouse footprint=32")[0]=="PASS"
     assert classify("witness",0,"")[0]=="ERROR"
+    assert classify("witness",0,"QA_NATIVE_WITNESS_INCOMPLETE slavicmyths:sirin_palace NO_VALID_NATIVE_START within 32 bounded candidates")[0]=="INCONCLUSIVE"
+    assert classify("witness",1,"QA_NATIVE_WITNESS_INCOMPLETE slavicmyths:sirin_palace NO_VALID_NATIVE_START within 32 bounded candidates")[0]=="FAIL"
     assert len({tuple(c[1:]) for c in DIMENSION_CASES})==10
     icon_cmd = catalog(OUT / "dummy")["inventory-icons"][0]
     assert "--max-workers=1" in icon_cmd and "-PwithoutJei" in icon_cmd

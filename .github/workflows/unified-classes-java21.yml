@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'src/main/java/org/slavicmyths/rpg/classes/**'
+      - 'src/main/java/org/slavicmyths/tales/**'
       - 'src/main/java/org/slavicmyths/client/Class*.java'
       - 'src/main/resources/assets/slavicmyths*/**'
       - 'tools/unified-class*/**'

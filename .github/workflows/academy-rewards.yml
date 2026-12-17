@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install Pillow
+      - run: python -m pip install -r qa/requirements.txt
       - run: python tools/academy-qa/verify_assets.py
       - name: Verify independent reward metadata
         run: |

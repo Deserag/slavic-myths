@@ -66,8 +66,14 @@ for item in ["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gau
   assert not (el["to"][1]>4.15 and el["from"][0]<10 and el["to"][0]>6 and el["from"][2]<10 and el["to"][2]>6),item
  assert max(el["to"][2] for el in cuff["elements"])<=11.4,item
 worn_source=(src/"client/AcademyWornWeapons.java").read_text(encoding="utf-8")
-assert 'mesh(stack,id,"_held"' not in worn_source
-assert 'mesh(stack,id,"_cuff"' in worn_source
+compact=re.sub(r'\s+','',worn_source)
+assert 'mesh(stack,id,"_held"' not in compact
+assert 'mesh(stack,id,divClaws(stack)?"_held":"_cuff",pose,out,light)' in compact,"worn mesh must use cuffs except Div claws"
+assert 'e.register(model(id,id.equals("div_claws")?"_held":"_cuff"))' in compact,"registered mesh suffix must match renderer"
+assert 'IDS[divClaws(stack)?6:fourWinds(stack)?5:malachite(stack)?4:abyssHand(stack)?3:voidGauntlet(stack)?2:mentor?0:1]' in compact,"worn ID selection mismatch"
+worn_ids=re.findall(r'"([^"]+)"',re.search(r'IDS=\{([^}]+)\}',compact).group(1))
+assert worn_ids==["academy_mentor_bracers","academy_alchemist_gauntlet","end_void_gauntlet","mor_abyss_hand","badlands_malachite_gauntlets","four_winds_fists","div_claws"]
+assert json.loads((assets/"models/item/div_claws_held.json").read_text())["elements"],"missing Div claws mesh"
 anchor=json.loads((assets/"models/item/storm_anchor_held.json").read_text())
 with Image.open(assets/"textures/item/marine_redesign/storm_anchor.png") as im:
  assert im.convert("RGBA").getchannel("A").getextrema()==(0,255)

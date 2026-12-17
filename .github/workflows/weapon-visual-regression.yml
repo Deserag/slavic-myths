@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/weapon-visual-regression.yml'
+      - 'qa/07-visual/weapons/**'
+      - 'qa/requirements.txt'
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install Pillow psutil
+      - run: python -m pip install -r qa/requirements.txt
       - name: Validate QA harness
         run: |
           python qa/run.py --self-test
@@ -100,10 +102,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Install virtual display and QA dependencies
         run: |
-          python -m pip install Pillow psutil
+          python -m pip install -r qa/requirements.txt
           sudo apt-get update
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri mesa-utils libopenal1 libflite1
           chmod +x gradlew
+          python -c 'import numpy, scipy, soundfile, matplotlib, PIL, psutil'
           free -m
       - name: Capture actual Minecraft frames
         env:

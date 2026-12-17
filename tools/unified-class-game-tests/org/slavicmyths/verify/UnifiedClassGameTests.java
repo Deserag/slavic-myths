@@ -62,7 +62,31 @@ public final class UnifiedClassGameTests {
         org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.encode(wire,new org.slavicmyths.tales.TaleNetwork.Snapshot(snapshot,true,true));
         int bytes=wire.readableBytes();
         h.assertTrue(bytes<900000,"Book payload too large "+bytes);
-        h.assertTrue(org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(wire).data().equals(snapshot),"book codec roundtrip");wire.release();
+        try{
+            var decoded=org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(wire);
+            h.assertTrue(decoded.data().equals(snapshot)&&decoded.open()&&decoded.full()&&!wire.isReadable(),"full book codec roundtrip");
+        }finally{wire.release();}
+        var delta=new net.minecraft.nbt.CompoundTag();delta.putString("test","incremental update");
+        var deltaWire=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),p.registryAccess());
+        try{
+            org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.encode(deltaWire,new org.slavicmyths.tales.TaleNetwork.Snapshot(delta,false,false));
+            var decoded=org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(deltaWire);
+            h.assertTrue(decoded.data().equals(delta)&&!decoded.open()&&!decoded.full()&&!deltaWire.isReadable(),"delta book codec roundtrip");
+        }finally{deltaWire.release();}
+        var badWire=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),p.registryAccess());
+        try{
+            badWire.writeByteArray(new byte[]{1,2,3});badWire.writeBoolean(false);badWire.writeBoolean(false);
+            boolean rejected=false;
+            try{org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(badWire);}catch(IllegalArgumentException ex){rejected=true;}
+            h.assertTrue(rejected,"malformed compressed book accepted");
+        }finally{badWire.release();}
+        var oversizedWire=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),p.registryAccess());
+        try{
+            oversizedWire.writeVarInt(850001);
+            boolean rejected=false;
+            try{org.slavicmyths.tales.TaleNetwork.Snapshot.CODEC.decode(oversizedWire);}catch(RuntimeException ex){rejected=true;}
+            h.assertTrue(rejected,"oversized book packet accepted");
+        }finally{oversizedWire.release();}
         System.out.println("TALE_EXPANSION_PASS entries="+ids.size()+" creatures="+entities.size()+" items="+items.size()+" pages="+pages+" recipeLinks="+recipeLinks+" wireBytes="+bytes);
         h.succeed();
     }
