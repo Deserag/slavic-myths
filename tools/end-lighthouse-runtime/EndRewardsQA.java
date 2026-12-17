@@ -140,4 +140,93 @@ public final class EndRewardsQA {
         System.out.println("END_REWARDS_POST_KOSCHEI_PASS recorded victory blocks recovery");
         t.succeed();
     }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void serpentFortressSteelIsAvailable(GameTestHelper t){
+        var w=t.getLevel();
+        var steel=item("slavicmyths:ancient_serpent_steel");
+        t.assertTrue(steel!=Items.AIR,"steel not registered");
+        var plan=new org.slavicmyths.serpenthill.HillPlan(20261217L);
+        t.assertTrue(plan.rewardContainers().stream().anyMatch(c->c.x()==45&&c.y()==81&&c.z()==44),"main chest missing from authored fortress");
+        var route=org.slavicmyths.loot.OverworldRewards276.fortress(45,81,44,false);
+        t.assertTrue(route.equals("rewards276/overworld/fortress_main"),"main chest routes to wrong loot table");
+        var key=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,ResourceLocation.fromNamespaceAndPath("slavicmyths",route));
+        var table=w.getServer().reloadableRegistries().getLootTable(key);
+        var params=new net.minecraft.world.level.storage.loot.LootParams.Builder(w)
+            .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,t.absolutePos(new net.minecraft.core.BlockPos(1,2,1)).getCenter())
+            .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        int min=99,max=0;
+        for(int i=0;i<256;i++){
+            int n=table.getRandomItems(params,20261217L+i).stream().filter(s->s.is(steel)).mapToInt(ItemStack::getCount).sum();
+            t.assertTrue(n>=2&&n<=6,"fortress main steel outside 2..6 at seed "+i+": "+n);
+            min=Math.min(min,n);max=Math.max(max,n);
+        }
+        var cacheKey=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
+            ResourceLocation.fromNamespaceAndPath("slavicmyths",org.slavicmyths.loot.OverworldRewards276.fortress(83,81,55,false)));
+        var cache=w.getServer().reloadableRegistries().getLootTable(cacheKey);int hits=0;
+        for(int i=0;i<256;i++){
+            int n=cache.getRandomItems(params,20262217L+i).stream().filter(s->s.is(steel)).mapToInt(ItemStack::getCount).sum();
+            t.assertTrue(n>=0&&n<=2,"cache steel outside 0..2: "+n);if(n>0)hits++;
+        }
+        t.assertTrue(hits>0&&hits<256,"ordinary cache steel probability collapsed");
+        var at=t.absolutePos(new net.minecraft.core.BlockPos(1,2,1));
+        w.setBlock(at,net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState(),3);
+        var chest=(net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity)w.getBlockEntity(at);
+        t.assertTrue(chest!=null,"native chest missing");chest.setLootTable(key,20261217L);
+        chest.unpackLootTable(player(t));
+        var before=new ArrayList<ItemStack>();int total=0;
+        for(int i=0;i<chest.getContainerSize();i++){var stack=chest.getItem(i);before.add(stack.copy());if(stack.is(steel))total+=stack.getCount();}
+        t.assertTrue(total>=2&&total<=6&&chest.getLootTable()==null,"native main chest failed to yield steel");
+        chest.unpackLootTable(player(t));
+        for(int i=0;i<before.size();i++)t.assertTrue(ItemStack.matches(before.get(i),chest.getItem(i)),"second player rerolled chest slot "+i);
+        chest.clearContent();w.removeBlock(at,false);
+        System.out.println("END_INGREDIENT_STEEL_PASS main=256 range="+min+".."+max+" cacheHits="+hits+"/256 actualChest="+total);
+        t.succeed();
+    }
+    @GameTest(template="empty")
+    public static void serpentBossMaterialCallbacks(GameTestHelper t){
+        var p=player(t);
+        var sea=boss(t,org.slavicmyths.marine.DeepSeaSerpentContent.BOSS.get());
+        var fire=boss(t,org.slavicmyths.morovoy.MorovoyFireZmeyContent.BOSS.get());
+        try{
+            var a=event(sea,p);net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(a);
+            t.assertTrue(!a.isCanceled()&&count(a,item("slavicmyths:deep_sea_serpent_scale"))==5,"marine scale callback missing or duplicated");
+            var b=event(fire,p);org.slavicmyths.sisters.BossLootV25.drops(b);
+            int n=count(b,item("slavicmyths:morovoy_fire_zmey_bone"));
+            t.assertTrue(n>=2&&n<=3,"fire serpent bone callback missing or duplicated");
+            var replay=event(fire,p);org.slavicmyths.sisters.BossLootV25.drops(replay);
+            t.assertTrue(count(replay,item("slavicmyths:morovoy_fire_zmey_bone"))==0,"same fire serpent reward replayed");
+            System.out.println("END_INGREDIENT_BOSS_PASS marine=5 fire="+n+" replay=0");
+        }finally{sea.discard();fire.discard();}
+        t.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void gorynychScaleClaimAndRecovery(GameTestHelper t){
+        var p=player(t);var w=t.getLevel();var id=UUID.randomUUID();
+        var ledger=org.slavicmyths.gorynych.GorynychLedger.get(w);var row=ledger.row(id);
+        var scale=item("slavicmyths:gorynych_scale");
+        row.putInt("State",org.slavicmyths.gorynych.GorynychRules.PURIFIED);
+        ledger.participant(id,p.getUUID());
+        t.assertTrue(!org.slavicmyths.gorynych.GorynychRewards.claim(p,id),"unqualified survival player claimed scale");
+        org.slavicmyths.quest185.Quest185Story.data(p).putBoolean("Likho",true);
+        var claims=org.slavicmyths.gorynych.GorynychLedger.part(org.slavicmyths.rpg.PathData.data(p),"Guardian194Claims");
+        claims.putBoolean("Fire",true);claims.putBoolean("Water",true);
+        p.getInventory().add(new ItemStack(org.slavicmyths.quest185.Quest185Content.WARD.get()));
+        t.assertTrue(org.slavicmyths.serpenthill.HillEvents.protectedPlayer(p),"survival gate fixture not eligible");
+        t.assertTrue(org.slavicmyths.gorynych.GorynychRewards.claim(p,id),"qualified survival claim rejected");
+        t.assertTrue(p.getInventory().countItem(scale)==4,"initial scale claim did not yield four");
+        t.assertTrue(!org.slavicmyths.gorynych.GorynychRewards.claim(p,id),"initial claim replayed");
+        p.getInventory().clearContent();
+        org.slavicmyths.gorynych.GorynychRewards.interact(p,id);
+        t.assertTrue(p.getInventory().countItem(scale)==0,"shedding bypassed cooldown");
+        var personal=org.slavicmyths.gorynych.GorynychLedger.part(org.slavicmyths.rpg.PathData.data(p),"Gorynych196");
+        var receipt=org.slavicmyths.gorynych.GorynychLedger.part(personal,id.toString());
+        receipt.putLong("ShedAt",w.getGameTime());
+        org.slavicmyths.gorynych.GorynychRewards.interact(p,id);
+        t.assertTrue(p.getInventory().countItem(scale)==1,"scale recovery after cooldown failed");
+        org.slavicmyths.gorynych.GorynychRewards.interact(p,id);
+        t.assertTrue(p.getInventory().countItem(scale)==1,"shedding replay bypassed new cooldown");
+        System.out.println("END_INGREDIENT_GORYNYCH_PASS initial=4 lost=4 recovered=1 cooldown guarded");
+        t.succeed();
+    }
 }
