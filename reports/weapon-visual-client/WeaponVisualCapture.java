@@ -9,6 +9,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
@@ -74,13 +75,10 @@ public final class WeaponVisualCapture {
         shots.add(new Shot("idle-fixed",CameraType.FIRST_PERSON,InteractionHand.MAIN_HAND,14,false,0,8,0,0));
         boolean crossbow=item instanceof CrossbowItem, bow=item instanceof BowItem;
         if(crossbow||bow){
-            int duration=crossbow?CrossbowItem.getChargeDuration(new ItemStack(item),mc.player):
-                item instanceof org.slavicmyths.combat.FieldBowItem field?field.drawTicks():30;
-            if(duration<3)throw new IllegalStateException("Invalid draw duration "+id+" "+duration);
+            // Trigger each draw stage from the actual registered item predicate, not an assumed duration.
             for(var hand:InteractionHand.values())for(var camera:new CameraType[]{CameraType.FIRST_PERSON,CameraType.THIRD_PERSON_FRONT}){
                 String tag=hand.name().toLowerCase(Locale.ROOT)+"-"+camera.name().toLowerCase(Locale.ROOT);
-                int[] targets={Math.max(1,duration/5),Math.max(2,(int)Math.ceil(duration*.7)),duration+1};
-                for(int i=0;i<targets.length;i++)shots.add(new Shot("draw-"+i+"-"+tag,camera,hand,14,false,0,1,targets[i],0));
+                for(int i=0;i<3;i++)shots.add(new Shot("draw-"+i+"-"+tag,camera,hand,14,false,0,1,1,0));
                 if(crossbow){
                     shots.add(new Shot("loaded-arrow-"+tag,camera,hand,14,false,0,1,0,1));
                     shots.add(new Shot("loaded-firework-"+tag,camera,hand,14,false,0,1,0,2));
@@ -92,7 +90,28 @@ public final class WeaponVisualCapture {
         List<String> expected=new ArrayList<>();
         for(Shot shot:shots)for(int i=0;i<shot.count();i++)expected.add(shot.filename(i));
         Files.write(dir.resolve("expected-frames.txt"),expected);
-        Files.writeString(dir.resolve("states.tsv"),"frame\titem\tview\thand\tuse_ticks\tcharged\tswing\tclient_tick\n");
+        Files.writeString(dir.resolve("states.tsv"),"frame\titem\tview\thand\tuse_ticks\tcharged\tswing\tclient_tick\tpull\tpulling\n");
+    }
+
+    private static float property(Minecraft mc, ItemStack stack, String name){
+        var property=ItemProperties.getProperty(stack,ResourceLocation.withDefaultNamespace(name));
+        if(property==null)throw new IllegalStateException("Missing model predicate "+name+" on "+stack);
+        float result=property.call(stack,mc.level,mc.player,0);
+        if(!Float.isFinite(result))throw new IllegalStateException("Nonfinite model predicate "+name);
+        return result;
+    }
+
+    private static float drawTarget(Shot shot){
+        return shot.name().startsWith("draw-0-")?.15F:shot.name().startsWith("draw-1-")?.73F:.96F;
+    }
+
+    private static void stopDraw(Minecraft mc){
+        mc.options.keyUse.setDown(false);
+        if(mc.player==null)return;
+        mc.player.stopUsingItem();
+        var server=mc.getSingleplayerServer();
+        var uuid=mc.player.getUUID();
+        if(server!=null)server.execute(()->{var p=server.getPlayerList().getPlayer(uuid);if(p!=null)p.stopUsingItem();});
     }
 
     private static ItemStack fresh(Item item, Shot shot){
@@ -142,7 +161,7 @@ public final class WeaponVisualCapture {
             var shot=shots.get(shotIndex);
             if(ticks==0){
                 ready=false;frames=0;startedUse=false;
-                if(mode.equals("regression")){mc.player.stopUsingItem();mc.player.setYRot(0);}
+                if(mode.equals("regression")){mc.options.keyUse.setDown(false);mc.player.stopUsingItem();mc.player.setYRot(0);}
                 mc.options.setCameraType(shot.camera());
                 mc.player.setXRot(shot.pitch());
                 var server=mc.getSingleplayerServer();
@@ -176,12 +195,15 @@ public final class WeaponVisualCapture {
                     if(!startedUse){
                         startedUse=true;
                         mc.player.startUsingItem(shot.hand());
+                        mc.options.keyUse.setDown(true);
                         var server=mc.getSingleplayerServer();
                         var uuid=mc.player.getUUID();
                         server.execute(()->{var p=server.getPlayerList().getPlayer(uuid);if(p!=null&&p.getItemInHand(shot.hand()).is(item))p.startUsingItem(shot.hand());});
                         return;
                     }
                     if(!mc.player.isUsingItem()||mc.player.getUsedItemHand()!=shot.hand()||mc.player.getTicksUsingItem()<shot.useTicks())return;
+                    var stack=mc.player.getItemInHand(shot.hand());
+                    if(property(mc,stack,"pulling")<1||property(mc,stack,"pull")<drawTarget(shot))return;
                 }
                 if(shot.swing()&&frames==0)mc.player.swing(shot.hand());
                 ready=true;
@@ -204,9 +226,13 @@ public final class WeaponVisualCapture {
             if(mode.equals("regression")){
                 int use=mc.player.isUsingItem()&&mc.player.getUsedItemHand()==shot.hand()?mc.player.getTicksUsingItem():0;
                 var stack=mc.player.getItemInHand(shot.hand());
-                if(shot.useTicks()>0&&use<shot.useTicks())throw new IllegalStateException("Lost draw state "+id+" "+name);
-                Files.writeString(dir.resolve("states.tsv"),name+"\t"+id+"\t"+shot.camera()+"\t"+shot.hand()+"\t"+use+"\t"+CrossbowItem.isCharged(stack)+"\t"+mc.player.getAttackAnim(mc.getTimer().getGameTimeDeltaPartialTick(false))+"\t"+mc.player.tickCount+"\n",java.nio.file.StandardOpenOption.APPEND);
+                float pull=shot.useTicks()>0?property(mc,stack,"pull"):0;
+                float pulling=shot.useTicks()>0?property(mc,stack,"pulling"):0;
+                if(shot.useTicks()>0&&(use<shot.useTicks()||pull<drawTarget(shot)||pulling<1))throw new IllegalStateException("Lost draw state "+id+" "+name);
+                if(mc.options.getCameraType()!=shot.camera())throw new IllegalStateException("Camera changed "+id+" "+name);
+                Files.writeString(dir.resolve("states.tsv"),name+"\t"+id+"\t"+shot.camera()+"\t"+shot.hand()+"\t"+use+"\t"+CrossbowItem.isCharged(stack)+"\t"+mc.player.getAttackAnim(mc.getTimer().getGameTimeDeltaPartialTick(false))+"\t"+mc.player.tickCount+"\t"+pull+"\t"+pulling+"\n",java.nio.file.StandardOpenOption.APPEND);
                 captured++;
+                if(shot.useTicks()>0)stopDraw(mc);
             }
             ready=false;progress=System.nanoTime();
             if(++frames<shot.count())return;
@@ -220,7 +246,7 @@ public final class WeaponVisualCapture {
     }
 
     private static void fail(Minecraft mc,Exception ex){
-        finished=true;ex.printStackTrace();
+        finished=true;mc.options.keyUse.setDown(false);ex.printStackTrace();
         System.err.println("WEAPON_VISUAL_ERROR "+ex);
         mc.stop();
     }
