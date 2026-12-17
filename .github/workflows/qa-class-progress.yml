@@ -1,0 +1,49 @@
+name: QA class progression and reward integrity
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-class-progress.yml'
+      - 'qa/06-progression/class-progress/**'
+      - 'src/main/java/org/slavicmyths/rpg/classes/ClassState.java'
+      - 'src/main/java/org/slavicmyths/rpg/classes/ClassXpService.java'
+      - 'src/main/java/org/slavicmyths/rpg/classes/ClassCatalog.java'
+      - 'src/main/java/org/slavicmyths/rpg/classes/ClassXpEvents.java'
+      - 'src/main/java/org/slavicmyths/progression/ClassAchievementHooks.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-class-progress-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  class-progress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native progression and reward ledger assertions
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/class-progress
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/06-progression/class-progress/native.gradle runClassProgressQa --console=plain 2>&1 | tee qa/output/class-progress/native.log
+          grep -E 'All 8 required tests passed' qa/output/class-progress/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: class-progress-native
+          path: |
+            qa/output/class-progress/
+            work/class-progress-qa/logs/
+            work/class-progress-qa/crash-reports/
+          if-no-files-found: warn
