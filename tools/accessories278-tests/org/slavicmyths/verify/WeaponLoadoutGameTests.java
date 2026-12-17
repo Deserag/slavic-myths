@@ -603,4 +603,129 @@ public final class WeaponLoadoutGameTests {
         // Missing admission is reported for independent review, not silently converted into a product defect.
         t.succeed();
     }
+
+    // EQ-W15: fixed inventory from the approved End/Academy four-socket contract,
+    // not from the production classification used by capacity().
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endWeaponRuneCapacityContract(GameTestHelper t) {
+        for (String id : List.of("end_kladenets", "end_watcher_lantern", "end_dream_grimoire",
+                "end_primordial_bone", "end_whale_resonator", "end_world_eye",
+                "end_oblivion_chain", "end_rift_rings", "end_void_gauntlet", "end_heaven_wing",
+                "academy_dream_grimoire", "academy_reality_tome", "academy_mentor_bracers",
+                "academy_archive_quill", "academy_alchemist_gauntlet", "academy_arsenal_ring")) {
+            ItemStack stack = runeContractStack(t, id, 1);
+            t.assertTrue(Runes.capacity(stack) == 4 && Runes.max(stack) == 4,
+                    id + " must support four sockets, actual=" + Runes.capacity(stack));
+        }
+        for (String id : List.of("end_living_star_chalice", "end_sphere_choir")) {
+            ItemStack stack = runeContractStack(t, id, 1);
+            t.assertTrue(Runes.capacity(stack) == 0 && Runes.max(stack) == 0,
+                    id + " is a support relic and must have no sockets");
+            for (String rune : Runes.IDS) {
+                t.assertTrue(!Runes.compatible(stack, rune), id + " wrongly admits " + rune);
+            }
+            var inv = new net.minecraft.world.SimpleContainer(2);
+            inv.setItem(0, stack);
+            inv.setItem(1, new ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 3));
+            t.assertTrue(Runes.preview(inv, 0).isEmpty(), id + " must not preview a socket");
+        }
+        System.out.println("WEAPON_LOADOUT_END_CAPACITY attacking=16 support=2");
+        t.succeed();
+    }
+
+    private static ItemStack runeContractStack(GameTestHelper t, String id, int count) {
+        var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths", id));
+        t.assertTrue(item != net.minecraft.world.item.Items.AIR, "Missing contract item " + id);
+        return new ItemStack(item, count);
+    }
+
+    // EQ-W16: exercise the actual authoritative operation (not only a writable
+    // ItemStack). Three pre-existing sockets are a fixture, not a forge test.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endWeaponFourthSocketIsLast(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.giveExperienceLevels(100);
+        var blade = runeContractStack(t, "end_kladenets", 1);
+        Runes.write(blade, 3, List.of());
+        var inv = new net.minecraft.world.SimpleContainer(2);
+        inv.setItem(0, blade);
+        inv.setItem(1, new ItemStack(ModItems.PERUNITE.get(), 6));
+        p.getInventory().setItem(9, new ItemStack(ModItems.OVINNIK_CLAW.get(), 2));
+        t.assertTrue(Runes.blocker(p, inv, 0) == null, "Fourth socket must be forgeable");
+        t.assertTrue(Runes.slots(Runes.preview(inv, 0)) == 4 && Runes.slots(blade) == 3,
+                "Preview must offer four slots without modifying the input");
+        Runes.operation(p, inv, 0);
+        t.assertTrue(Runes.slots(blade) == 4 && Runes.list(blade).isEmpty(),
+                "Actual forge must open exactly the fourth socket");
+        int material = inv.getItem(1).getCount();
+        int extra = p.getInventory().countItem(ModItems.OVINNIK_CLAW.get());
+        int xp = p.experienceLevel;
+        t.assertTrue(Runes.blocker(p, inv, 0) != null && Runes.preview(inv, 0).isEmpty(),
+                "Fifth socket must be refused");
+        Runes.operation(p, inv, 0);
+        t.assertTrue(Runes.slots(blade) == 4 && inv.getItem(1).getCount() == material
+                && p.getInventory().countItem(ModItems.OVINNIK_CLAW.get()) == extra
+                && p.experienceLevel == xp, "Rejected fifth socket consumed resources or changed state");
+        System.out.println("WEAPON_LOADOUT_END_FORGE slots=4 fifthRejected=true");
+        t.succeed();
+    }
+
+    // EQ-W17: actual installation, rejection without loss, and removal. The
+    // four already-open sockets isolate rune admission from socket forging.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endWeaponTierVInstallRejectRemove(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.giveExperienceLevels(100);
+        var blade = runeContractStack(t, "end_kladenets", 1);
+        Runes.write(blade, 4, List.of());
+        blade.setDamageValue(17);
+        var inv = new net.minecraft.world.SimpleContainer(2);
+        inv.setItem(0, blade);
+        inv.setItem(1, runeContractStack(t, "rune_rift_v", 2));
+        t.assertTrue(Runes.blocker(p, inv, 1) == null, "Rift V must be installable on Kladenets");
+        var preview = Runes.preview(inv, 1);
+        t.assertTrue(Runes.list(preview).equals(List.of("rift_v")) && Runes.list(blade).isEmpty(),
+                "Installation preview changed input or omitted rune");
+        Runes.operation(p, inv, 1);
+        t.assertTrue(Runes.list(blade).equals(List.of("rift_v")) && inv.getItem(1).getCount() == 1
+                && blade.getDamageValue() == 17, "Installing V must consume exactly one rune and preserve damage");
+        for (String rejected : List.of("rift_v", "displacement_v")) {
+            inv.setItem(1, runeContractStack(t, "rune_" + rejected, 1));
+            int xp = p.experienceLevel;
+            t.assertTrue(Runes.blocker(p, inv, 1) != null && Runes.preview(inv, 1).isEmpty(),
+                    "A second V rune must be refused: " + rejected);
+            Runes.operation(p, inv, 1);
+            t.assertTrue(Runes.list(blade).equals(List.of("rift_v")) && inv.getItem(1).getCount() == 1
+                    && p.experienceLevel == xp && blade.getDamageValue() == 17,
+                    "Rejected V installation changed inventory, experience or durability: " + rejected);
+        }
+        var returned = runeContractStack(t, "rune_rift_v", 1).getItem();
+        int before = p.getInventory().countItem(returned);
+        Runes.operation(p, inv, 2);
+        t.assertTrue(Runes.list(blade).isEmpty() && Runes.slots(blade) == 4
+                && blade.getDamageValue() == 17 && p.getInventory().countItem(returned) == before + 1,
+                "Removal must return exactly one rune and preserve sockets/durability");
+        int xp = p.experienceLevel;
+        Runes.operation(p, inv, 2);
+        t.assertTrue(p.getInventory().countItem(returned) == before + 1 && p.experienceLevel == xp,
+                "Repeated removal must not duplicate a rune or consume XP");
+        System.out.println("WEAPON_LOADOUT_END_V_TRANSACTION installed=1 rejected=2 removed=1");
+        t.succeed();
+    }
+
+    // EQ-W18: isolate the independent IV/V conflict rule from item-category
+    // admission. compatible=true intentionally tests the conflict layer only.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void tierFourAndFiveConflictBothDirections(GameTestHelper t) {
+        for (String iv : List.of("earth_lord_iv", "perun_rage_iv", "mastery_iv")) {
+            t.assertTrue(Runes.installationReason(1, 4, 4, List.of(), iv, true).isEmpty(),
+                    "IV control must be a registered admissible identity: " + iv);
+            t.assertTrue(Runes.installationReason(1, 4, 4, List.of(iv), "rift_v", true).equals("v_occupied"),
+                    "IV then V must conflict: " + iv);
+            t.assertTrue(Runes.installationReason(1, 4, 4, List.of("rift_v"), iv, true).equals("v_occupied"),
+                    "V then IV must conflict: " + iv);
+        }
+        t.succeed();
+    }
+
 }

@@ -60,3 +60,7 @@ VIS-W03: отдельный изолированный клиентский harn
 ### Native rune admission audit
 
 [Inventory result 2026-12-17](WEAPON_RUNE_ADMISSION_AUDIT_20261217.md): 199 IDs enumerated, 40/189 weapon role IDs lack sockets; two documented End support exceptions, 38 require contract review. Do not assume all weapons must get rune sockets; do not mark combat effects verified solely by admission.
+
+### Партия 5 — контракт рун V и нативные транзакции
+
+EQ-W15–18: независимый контракт из docs/design/END_RUNES_V_IMPLEMENTATION.md. 16 явно перечисленных атакующих предметов End/Academy должны иметь четыре сокета, два support-реликта — ноль. Проверяются серверные операции открытия четвёртого и отказа пятого, установка/отказ/извлечение V на Кладенце, сохранение прочности и отсутствие дублирования; IV/V в обе стороны изолированно. Предоткрытые сокеты — fixture, не тест всей кузнечной цепочки; клиентский UI и боевой эффект V не покрыты. NOT_TESTED до CI. 38 остальных zero-slot ID остаются на предметном контрактном аудите; баланс не изменён.
