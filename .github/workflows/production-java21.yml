@@ -57,6 +57,8 @@ jobs:
           for task in compileAccessories278CheckJava compileWeaponCheckJava compileClassCheckJava verifyRuneRework verifyTugarinModels verifyQualityCorrections compilePosadCheckJava compileDesertCheckJava compileBadlandsCheckJava compileBossRewardAuditCheckJava verifyDungeonPlan; do
             grep -q "^$task" build/cleanup-all-fixture-tasks.txt
           done
+      - name: Trophy geometry and icon integrity
+        run: python qa/07-visual/trophies/check_models.py
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Resource and production JAR integrity
