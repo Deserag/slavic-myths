@@ -25,7 +25,8 @@ public final class ClassXpService {
     }
     /** Permanent rewards fail closed when full; old keys are never evicted and rewarded again. */
     public static boolean once(ServerPlayer p,AwardSource source,String key,int amount) {
-        if(!eligible(p)||key.length()>192)return false;
+        // Reject invalid grants before consuming a permanent reward key.
+        if(amount<=0||amount>ClassDefinitions.MAX_XP_GRANT||!eligible(p)||key==null||key.length()>192)return false;
         var ledger=ledger(p);String id=source.name()+":"+key;
         if(ledger.contains(id)||ledger.size()>=2048)return false;
         ledger.putBoolean(id,true);grant(p,amount);return true;
