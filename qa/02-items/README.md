@@ -24,3 +24,7 @@ Workflow `qa-economy.yml`: четыре независимых статичес�
 ## FARM-HOME: agriculture and household storage
 
 `qa-homestead.yml` adds 10 native tests: 13 crop planting/seed consumption/maturation/sickle cycles, 3x3 fertilizer and watering, capped grain Fortune, raspberry and hops two-part harvests, sack quick move, barrel filtering and NBT, drying continuation from saved progress, and shelf/rack rotation/part destruction with exact drops. Native fixtures are not a full survival journey or real client GUI proof. Initial run: https://github.com/Deserag/slavic-myths/actions/runs/50034002112.
+
+## FURNITURE: noncombat furniture and decorative crafting
+
+`qa-furniture.yml` adds 8 native GameTests: noncombat furniture registry, orientation, shapes and fireproof materials; shelves and supports; table pairing; wardrobe halves and survival destruction; seat exclusivity and cleanup; table food persistence and drop conservation; crate inventory quick move and reload; 45 wood inputs × 16 carving patterns and actual menu consumption/full inventory/close. Weapon racks, training dummies and battle signals intentionally excluded. Not a visual audit or a real TCP client GUI test.
