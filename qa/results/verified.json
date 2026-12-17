@@ -343,6 +343,48 @@
       "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
       "scope": "155 GameTests, 151 passed. Frost snapshot, two crossbow charging assertions and commander failed. Sulitsa tests and registry inventory not among failures."
+    },
+    {
+      "name": "Economy static and native",
+      "status": "PASS",
+      "commit": "203142b8668a9f0207cc6ddc8c2b61adc8480c30",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50027395359",
+      "scope": "4 static jobs and 5 native GameTests passed; 1326 recipes, 1325 unconditional loaded, 2682 references, 22 tags, 2014 loot tables and 528 advancements."
+    },
+    {
+      "name": "Civil systems native",
+      "status": "PASS",
+      "commit": "9ce719a4a2944204702d21714bbada141a05e6a2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030198817",
+      "scope": "10/10; 46 medicinal recipes, 35 results, 34 tier-one trades, ritual and tool state; corrected returned bottle fixture."
+    },
+    {
+      "name": "Ordinary creature contracts",
+      "status": "PASS",
+      "commit": "4340284acef1eb48a5c5073a6df034fc73dd7513",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50029986660",
+      "scope": "10/10; 20 registered species, NBT, relationships and spawn contracts. 10000 seeded family-plan samples: bear 634, deer 1073. Not natural population balance."
+    },
+    {
+      "name": "Previous-build migration",
+      "status": "PASS",
+      "commit": "a1da81aed073cdfac006e89a609d3d8c64112bc4",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50023305163",
+      "scope": "Earlier-build save migration and candidate verification succeeded; fixture scope."
+    },
+    {
+      "name": "Multiplayer lifecycle restart",
+      "status": "PASS",
+      "commit": "101432dd0cc99186d2beb3580a7f376ef91f06fa",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50023862319",
+      "scope": "Complete restart lifecycle succeeded; original shutdown root cause not independently established."
+    },
+    {
+      "name": "Native portals and normal death",
+      "status": "FAIL",
+      "commit": "6ab26bfd678305f5e7239497b4116a5fc9050b49",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030086150",
+      "scope": "6/7 passed, actual Nether roundtrip and End entry, exact drops and isolation. Final two-player respawn assertion failed; separated death and respawn pad for retest."
     }
   ]
 }
