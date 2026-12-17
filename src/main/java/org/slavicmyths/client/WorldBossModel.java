@@ -8,7 +8,26 @@ import net.minecraft.client.model.geom.ModelPart;
 import org.slavicmyths.hunt.*;
 /** All pivots and surfaces are generated from the reviewed geometry manifest. */
 public final class WorldBossModel extends EntityModel<WorldBoss> implements BossGeometrySink{
- public ModelPart trophyHead(){if(parts.containsKey("mouthGlow"))parts.get("mouthGlow").visible=false;return parts.get("head");}
+ private boolean trophyTrimmed;
+ public ModelPart trophyHead(){
+  if(parts.containsKey("mouthGlow"))parts.get("mouthGlow").visible=false;
+  if(likho&&!trophyTrimmed){
+   trophyTrimmed=true;
+   // Long hair belongs to the living boss, not to the detached skull.
+   float[] lengths={4.3F,7.3F,4.3F,7.3F,6.3F,9.3F,6.3F,9.3F,10F,12F,14F,16F,10F,12F,37F,31F,34F,37F,31F,34F,37F,31F};
+   for(int i=0;i<22;i++){
+    ModelPart hair=parts.get("hair"+i),lock=parts.get("lock"+i);
+    if(i<8){hair.visible=i==0||i==3||i==4||i==7;hair.x=(i==0||i==4?-2.25F:1.55F);hair.z=-1.05F;}
+    lock.yScale=Math.min(1F,(i>=14?6.8F:6F)/lengths[i]);
+   }
+   add("trophyCrown","head",-2.15F,-3.6F,-1.1F,new float[]{0,0,0,4.3F,1.4F,3.3F},2,0,0,0);
+   add("trophyBack","head",-2.15F,-2.5F,.65F,new float[]{0,0,0,4.3F,5.5F,1.6F},2,0,0,0);
+   add("trophyTempleL","head",-2.4F,-2.5F,-.85F,new float[]{0,0,0,.65F,5.2F,2.4F},2,0,0,0);
+   add("trophyTempleR","head",1.75F,-2.5F,-.85F,new float[]{0,0,0,.65F,5.2F,2.4F},2,0,0,0);
+   if(higher){for(String name:new String[]{"sclera","iris","irisRing","pupil"})parts.get(name).visible=false;}
+  }
+  return parts.get("head");
+ }
  public ModelPart trophyHeadPart(String name){return parts.get(name);}
  private int texWidth=64,texHeight=32;
  private final FolkModelGeometry geometry=new FolkModelGeometry();

@@ -76,7 +76,7 @@ public final class TrophyHeadsClient {
     float radius=0;for(var vertex:capture.vertices)radius=Math.max(radius,(float)Math.hypot(vertex[0],vertex[2]));
     scale=Math.min(.96F/(2*radius+(kind==TrophyHeads.Kind.GROVE_GUARDIAN?.08F:0)),.9F/(bounds[4]-bounds[1]));
    }else if(kind==TrophyHeads.Kind.WINTER_OWL)scale=Math.min(2.8F/(bounds[3]-bounds[0]),Math.min(1.8F/(bounds[5]-bounds[2]),1.85F/(bounds[4]-bounds[1])));
-   else scale=Math.min(.94F/(bounds[3]-bounds[0]),Math.min(.94F/(bounds[5]-bounds[2]),(kind==TrophyHeads.Kind.PODZEMNIK?.85F:kind.height-.1F)/(bounds[4]-bounds[1])));
+   else scale=Math.min(.94F/(bounds[3]-bounds[0]),Math.min(.94F/(bounds[5]-bounds[2]),(kind==TrophyHeads.Kind.PODZEMNIK?.85F:kind==TrophyHeads.Kind.LIKHO||kind==TrophyHeads.Kind.MOR_LIKHO?.86F:kind.height-.1F)/(bounds[4]-bounds[1])));
   }
   public void render(PoseStack pose,VertexConsumer out,int light,int overlay){render(pose,out,light,overlay,0xffffffff);}
   public void render(PoseStack pose,VertexConsumer out,int light,int overlay,int color){
@@ -236,7 +236,8 @@ public final class TrophyHeadsClient {
     Direction facing=tile.getBlockState().getValue(TrophyHeadBlock.FACING);
     if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT){boolean ew=facing.getAxis()==Direction.Axis.X;pose.translate((ew?TrophyHeads.NINE_DEPTH:TrophyHeads.NINE_WIDTH)*.5,0,(ew?TrophyHeads.NINE_WIDTH:TrophyHeads.NINE_DEPTH)*.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-TrophyHeads.NINE_WIDTH*.5,0,-TrophyHeads.NINE_DEPTH*.5);}
     else if(block.kind==TrophyHeads.Kind.WINTER_OWL){pose.translate(.5+facing.getClockWise().getStepX()+facing.getOpposite().getStepX()*.5,0,.5+facing.getClockWise().getStepZ()+facing.getOpposite().getStepZ()*.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-.5,0,-.5);}
-    else{double pivot=block.kind.wide()&&block.kind!=TrophyHeads.Kind.MOROVOY_RAVEN?1.0:.5;pose.translate(pivot,0,pivot);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-pivot,0,-pivot);}
+    else if(block.kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY){pose.translate(.5+(facing.getClockWise().getStepX()+facing.getOpposite().getStepX())*.5,0,.5+(facing.getClockWise().getStepZ()+facing.getOpposite().getStepZ())*.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-1,0,-1);}
+    else{pose.translate(.5,0,.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-.5,0,-.5);}
     float gazeX=0,gazeY=0;
     if(animated){
      var player=Minecraft.getInstance().player;
@@ -305,7 +306,7 @@ public final class TrophyHeadsClient {
    double dx=(world.getRandom().nextDouble()-.5)*.17,dz=(world.getRandom().nextDouble()-.5)*.17;
    double height=switch(kind){
     case WINTER_OWL->1.3;case NORTH_WOLVERINE->.6;case POSTEN,GROVE_GUARDIAN,ZHARENITSA->.65;case MAGMA_LORD->.65;case TUGARIN->.37;case SKIM->.66;case VOLKOLAK->.77;case PODZEMNIK->.95;
-    case LIKHO,MOR_LIKHO->1.25;case MOROVOY_RAVEN,FIRE_SERPENT,MOR_SERPENT,MOROVOY_FIRE_ZMEY,NINE_MOR_SERPENT->.55;
+    case LIKHO,MOR_LIKHO->.58;case MOROVOY_RAVEN,FIRE_SERPENT,MOR_SERPENT,MOROVOY_FIRE_ZMEY,NINE_MOR_SERPENT->.55;
    };
    var particle=switch(kind){
     case WINTER_OWL,NORTH_WOLVERINE->ParticleTypes.SNOWFLAKE;case POSTEN->ParticleTypes.SOUL;case GROVE_GUARDIAN->ParticleTypes.ASH;case ZHARENITSA->ParticleTypes.SMALL_FLAME;case MAGMA_LORD->ParticleTypes.SMALL_FLAME;case TUGARIN->ParticleTypes.DRAGON_BREATH;

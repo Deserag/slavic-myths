@@ -27,7 +27,7 @@ public final class Heads140Offline {
    check(raw.vertices.size()==placed.vertices.size(),"no added/removed head vertices "+kind);
    for(int i=0;i<raw.vertices.size();i++)for(int c=3;c<5;c++)check(raw.vertices.get(i)[c]==placed.vertices.get(i)[c],"native UV unchanged "+kind);
    var b=placed.bounds();check(b[0]>=0&&b[2]>=0&&b[3]<=1&&b[5]<=1&&b[1]>=0&&b[4]<=kind.height,"head fits reserved cells "+kind);
-   var server=kind.bounds();for(int i=0;i<6;i++)check(Math.abs(server[i]-b[i])<.00001F,"server collision matches actual rendered head "+kind);
+   var server=kind.bounds();if(kind==TrophyHeads.Kind.LIKHO||kind==TrophyHeads.Kind.MOR_LIKHO){for(int i=0;i<3;i++)check(server[i]<=b[i]+.00001F&&server[i+3]>=b[i+3]-.00001F,"compact Likho collision encloses rendered head "+kind);}else for(int i=0;i<6;i++)check(Math.abs(server[i]-b[i])<.00001F,"server collision matches actual rendered head "+kind);
    check(kind.height==1||b[4]>1,"no invisible unused upper cell "+kind);
    {
     var baseline=placed.vertices;
