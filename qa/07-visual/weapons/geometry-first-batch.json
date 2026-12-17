@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "baseline_sha": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
+  "scope": "First targeted model corrections; removed fully hidden faces or adjusted only intersecting parts. Full rotated audit still required.",
+  "cases": [
+    {
+      "id": "ancient_carolingian_sword",
+      "model": "ancient_carolingian_sword_held",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "ancient_chekan",
+      "model": "ancient_chekan_held",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "ancient_spear",
+      "model": "ancient_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "battle_axe",
+      "model": "battle_axe",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "captain_sabre",
+      "model": "captain_sabre_held",
+      "before": 2,
+      "after": 0,
+      "rotated": 1
+    },
+    {
+      "id": "chekan",
+      "model": "chekan_held",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "club",
+      "model": "club",
+      "before": 4,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "diamond_spear",
+      "model": "diamond_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "gold_spear",
+      "model": "gold_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "iron_spear",
+      "model": "iron_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "netherite_spear",
+      "model": "netherite_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "perunite_spear",
+      "model": "perunite_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "restored_carolingian_sword",
+      "model": "restored_carolingian_sword_held",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "restored_spear",
+      "model": "restored_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "silver_mace",
+      "model": "silver_mace",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "steppe_spear",
+      "model": "steppe_spear",
+      "before": 2,
+      "after": 0,
+      "rotated": 0
+    },
+    {
+      "id": "zhara_spear",
+      "model": "zhara_spear_held",
+      "before": 1,
+      "after": 0,
+      "rotated": 0
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+name: QA targeted weapon geometry fixes
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-weapon-geometry-fixes.yml'
+      - 'qa/07-visual/weapons/geometry-first-batch.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strict targeted geometry audit
+        run: |
+          python qa/07-visual/weapons/weapon_visual_selftest.py
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          cases=json.loads(Path("qa/07-visual/weapons/geometry-first-batch.json").read_text())["cases"]
+          args=[sys.executable,"qa/07-visual/weapons/weapon_visual.py","geometry","--strict-geometry","--bundle","qa/output/targeted-geometry/geometry.zip"]
+          for case in cases: args.extend(["--id",case["id"]])
+          subprocess.run(args,check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-weapon-geometry
+          path: qa/output/targeted-geometry/
+          if-no-files-found: warn
+  client:
+    needs: geometry
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          test -x gradlew
+      - name: Capture changed weapons
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          LP_NUM_THREADS: '2'
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          cases=json.loads(Path("qa/07-visual/weapons/geometry-first-batch.json").read_text())["cases"]
+          args=[sys.executable,"qa/07-visual/weapons/weapon_visual.py","regression","--batch-size","4","--bundle","qa/output/targeted-geometry/visual.zip"]
+          for case in cases: args.extend(["--id",case["id"]])
+          subprocess.run(args,check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: targeted-weapon-frames
+          path: qa/output/targeted-geometry/
+          if-no-files-found: warn
