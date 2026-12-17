@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install audit dependencies
+        run: python -m pip install -r qa/requirements.txt
       - name: Strict targeted geometry audit
         run: |
           python qa/07-visual/weapons/weapon_visual_selftest.py
