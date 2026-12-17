@@ -52,6 +52,17 @@
       "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50006284737/job/154144479167",
       "next": "Check actual advancement ID and FakePlayer advancement behavior; reproduce with real player. Do not conclude progression broken or weaken assertion."
+    },
+    {
+      "id": "QA-D006",
+      "area": "09-multiplayer",
+      "classification": "unverified_product_or_fixture",
+      "severity": "blocker",
+      "status": "OPEN",
+      "summary": "Boss matrix stage 1: no client receipt after requesting first Magister attack; later cases blocked",
+      "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
+      "next": "Inspect captured client/server logs and entity visibility, actual phase, attack range and cooldown; instrument wait reasons before retry. Do not mark later cases FAIL as product defects."
     }
   ]
 }

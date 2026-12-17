@@ -217,6 +217,20 @@
       "commit": "860ab59e8ac9ccb8c1166733ec111275a28155d6",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50008736725/job/154152652703",
       "scope": "11/11 assertions, 9 client receipts. Selected End weapons, two clients, cooldown isolation/mirror, invalid actions, menu rejection, natural expiry. Not all families or mouse router."
+    },
+    {
+      "name": "Two-hour eight simulated players soak",
+      "status": "PASS",
+      "commit": "ce58b6766fde3d793febbcf31299008af97706de",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49983373187/job/154069552518",
+      "scope": "QA_SOAK_COMPLETE players=8 ticks=144000; release stability workflow 10/10 jobs passed on historical SHA. Synthetic players, not actual TCP load."
+    },
+    {
+      "name": "Two-client boss phase and victory matrix",
+      "status": "FAIL",
+      "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
+      "scope": "Stage 1 no client receipt; subsequent boss phase and fragment assertions not reached. QA-D006, unresolved test/product boundary."
     }
   ]
 }
