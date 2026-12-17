@@ -53,6 +53,20 @@ public final class SeaServerQa {
     private static String xyz(BlockPos p){return p.getX()+","+p.getY()+","+p.getZ();}
     private static BlockPos parse(String s){var v=s.split(",");return new BlockPos(Integer.parseInt(v[0]),Integer.parseInt(v[1]),Integer.parseInt(v[2]));}
     private static FirstShipHull.Point local(ServerPlayer p){return FirstShipHull.toLocal(p.getX(),p.getZ(),ship.getX(),ship.getZ(),ship.shipYaw());}
+    private static boolean supportProbe(ServerLevel w){
+        var probe=net.neoforged.neoforge.common.util.FakePlayerFactory.get(w,
+            new com.mojang.authlib.GameProfile(UUID.randomUUID(),"SeaSupportQA"));
+        probe.getAbilities().flying=false;
+        var point=FirstShipHull.toWorld(crewX,crewZ,ship.getX(),ship.getZ(),ship.getYRot());
+        probe.setPos(point.x(),ship.getY()+crewY,point.z());
+        boolean onDeck=ShipDynamicCollision.supportedWalker(probe);
+        probe.setPos(point.x(),ship.getY()+crewY+30,point.z());
+        boolean inAir=ShipDynamicCollision.supportedWalker(probe);
+        probe.setPos(ship.getX()+100,ship.getY()+crewY,ship.getZ()+100);
+        boolean outside=ShipDynamicCollision.supportedWalker(probe);
+        System.out.println("SEA_SUPPORT_PROBE deck="+onDeck+" air="+inAir+" outside="+outside);
+        return onDeck&&!inAir&&!outside;
+    }
     private static boolean crew(ServerPlayer p){var l=local(p);return Math.abs(l.x()-crewX)<1.25&&Math.abs(l.z()-crewZ)<1.25&&Math.abs(p.getY()-ship.getY()-crewY)<1.0&&p.getVehicle()!=ship;}
     private static void finish(net.minecraft.server.MinecraftServer server,Path dir,String phase)throws Exception{done=true;write(dir.resolve(phase+"-result.txt"),String.join("\n",rows)+"\nSEA_QA_COMPLETE "+phase+"\n");server.halt(false);}
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
@@ -98,11 +112,11 @@ public final class SeaServerQa {
             }
             if(stage==2&&ack(dir,a,b,"forward")){
                 check("SEA-02",ship.isMoving()&&Math.hypot(ship.getX()-startX,ship.getZ()-startZ)>.1,"client forward input detaches and moves native ship");
-                check("SEA-03",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b),"captain mounted, second client carried on deck");
+                check("SEA-03",a.getVehicle()==ship&&ship.getFirstPassenger()==a&&crew(b)&&supportProbe(w),"captain mounted, second client carried, actual moving support accepts deck and rejects air; B local="+local(b)+" y="+(b.getY()-ship.getY()));
                 check("SEA-04",cargo(w,Items.DIAMOND)==7&&cargo(w,Items.GOLD_INGOT)==13,"moving palette preserves chest inventory");ask(dir,3,"observe");return;
             }
             if(stage==3&&ack(dir,a,b,"observe")){
-                check("SEA-05",ship.isAlive()&&a.getVehicle()==ship&&crew(b),"both clients observe same hull before shutdown");
+                check("SEA-05",ship.isAlive()&&a.getVehicle()==ship&&crew(b)&&ShipDynamicCollision.supportedWalker(b),"both clients observe same hull and crew physically supported before shutdown");
                 write(dir.resolve("checkpoint.txt"),String.join("\n",ua.toString(),ub.toString(),shipId.toString(),xyz(anchor),xyz(cargoCell),crewX+","+crewZ+","+crewY)+"\n");finish(server,dir,"initial");return;
             }
             if(stage==20&&ack(dir,a,b,"observe")){
