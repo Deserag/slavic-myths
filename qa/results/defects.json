@@ -224,6 +224,17 @@
       "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
       "next": "e7143ef9208b8d81c0704a0a546e8851da39febc: persistent loaded targets, verify actual pending target/due/damage and pre/post tick diagnostics; preserve 29.4 expectation. Determine product vs synthetic owner/tick fixture."
+    },
+    {
+      "id": "QA-WEAPON-CONSTELLATIONS-001",
+      "area": "03-equipment",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "EQ-W28 successful three casts, first delayed star rain 0 HP instead of 12 HP; same synthetic-player delayed effect limitation as EQ-W23 is possible, not confirmed.",
+      "commit": "c18ff9cb43c22bf2488100c5ee02b30ec0113709",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50038435753/job/154254019946",
+      "next": "Compare latest native diagnostics and reproduce on actual connected player with natural ticks; preserve 12 HP expectation."
     }
   ]
 }
