@@ -1469,4 +1469,232 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+
+    // EQ-W61: current registered IDs, not the historical 172-ID baseline.
+    // The discovery report separates native use, packet interception and
+    // declared HUD, including context-sensitive input and extra abilities.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void currentWeaponInputHudMatrix(GameTestHelper t) throws java.io.IOException {
+        var rows = new com.google.gson.JsonArray();
+        var ids = org.slavicmyths.content.weapons.WeaponDefinitionCatalog.ids();
+        var actionTypes = org.slavicmyths.combat.WeaponInputHandler.Action.values();
+        var hitTypes = net.minecraft.world.phys.HitResult.Type.values();
+        int combinations = 0, explicitHud = 0, nativeFallback = 0;
+        var flags = new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(false, false, false, false);
+        for (String id : ids) {
+            var key = ResourceLocation.fromNamespaceAndPath("slavicmyths", id);
+            var entry = org.slavicmyths.content.weapons.RegisteredWeaponCatalog.find(key);
+            t.assertTrue(entry != null && BuiltInRegistries.ITEM.getKey(entry.item()).equals(key),
+                    "Missing registered canonical weapon " + id);
+            var stack = entry.newStack();
+            var row = new com.google.gson.JsonObject();
+            row.addProperty("id", id);
+            row.addProperty("role", entry.descriptor().role().name());
+            row.addProperty("family", entry.family().name());
+            row.addProperty("native_animation", entry.item().getUseAnimation(stack).name());
+            var inputs = new com.google.gson.JsonArray();
+            for (var action : actionTypes) {
+                var cell = new com.google.gson.JsonObject();
+                cell.addProperty("action", action.name());
+                cell.addProperty("wire_id", action.id());
+                cell.addProperty("extra", org.slavicmyths.combat.abilities.LegendaryAbilityLookup.supports(stack, action.spec()));
+                for (var type : hitTypes) {
+                    cell.addProperty(type.name(), stack.getItem() instanceof org.slavicmyths.combat.WeaponInputHandler handler
+                            && handler.intercepts(stack, action, type));
+                    combinations++;
+                }
+                inputs.add(cell);
+            }
+            row.add("inputs", inputs);
+            var slots = org.slavicmyths.content.weapons.WeaponHudCatalog.slots(id, flags);
+            row.addProperty("hud_source", slots == null ? "NATIVE_FALLBACK" : "CATALOG");
+            if (slots == null) nativeFallback++; else explicitHud++;
+            var hud = new com.google.gson.JsonArray();
+            if (slots != null) for (var slot : slots) {
+                var cell = new com.google.gson.JsonObject();
+                cell.addProperty("icon", slot.icon()); cell.addProperty("label", slot.label());
+                cell.addProperty("clock", slot.cooldown().kind().name());
+                cell.add("keys", new com.google.gson.Gson().toJsonTree(slot.cooldown().keys()));
+                hud.add(cell);
+            }
+            for (var extra : org.slavicmyths.combat.abilities.LegendaryAbilityLookup.skills(stack)) {
+                var cell = new com.google.gson.JsonObject();
+                cell.addProperty("icon", extra.icon); cell.addProperty("label", extra.label());
+                cell.addProperty("clock", "EXTRA"); cell.addProperty("key", extra.key());
+                hud.add(cell);
+            }
+            row.add("hud", hud); rows.add(row);
+        }
+        t.assertTrue(ids.size() >= 199 && rows.size() == ids.size(), "Current catalogue unexpectedly shrank");
+        t.assertTrue(combinations == ids.size() * 4 * hitTypes.length, "Incomplete contextual input coverage");
+        java.nio.file.Files.writeString(java.nio.file.Path.of("weapon-input-hud-matrix.json"),
+                new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(rows));
+        System.out.println("WEAPON_HUD_MATRIX ids=" + ids.size() + " contextCells=" + combinations
+                + " explicitHud=" + explicitHud + " nativeFallback=" + nativeFallback);
+        t.succeed();
+    }
+
+    private static void assertHudDeadline(GameTestHelper t,
+            org.slavicmyths.content.weapons.WeaponHudSlot slot, String label, String key) {
+        t.assertTrue(slot.label().equals(label) && slot.cooldown().kind()
+                == org.slavicmyths.content.weapons.WeaponHudSlot.Kind.KEY
+                && slot.cooldown().keys().equals(List.of(key)), "HUD binding " + label + " expected " + key + ": " + slot);
+        near(t, slot.cooldown().remaining(k -> k.equals(key) ? 135 : 999, 100, k -> -1, k -> -1), 35, "Own deadline");
+        near(t, slot.cooldown().remaining(k -> k.equals(key) ? 100 : 999, 100, k -> -1, k -> -1), 0, "Ready at deadline");
+        near(t, slot.cooldown().remaining(k -> k.equals(key) ? 90 : 999, 100, k -> -1, k -> -1), -10, "Expired deadline");
+    }
+
+    // EQ-W62: independently enumerate the current End contract (44 skills).
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endHudFourActionContracts(GameTestHelper t) {
+        String[] full = {"end_kladenets","end_watcher_lantern","end_dream_grimoire","end_whale_resonator",
+                "end_world_eye","end_living_star_chalice","end_sphere_choir","end_rift_rings"};
+        String[] melee = {"end_primordial_bone","end_oblivion_chain","end_void_gauntlet","end_heaven_wing"};
+        var labels = List.of("L","R","S+L","S+R");
+        var flags = new org.slavicmyths.content.weapons.WeaponHudCatalog.Flags(false,false,false,false);
+        for (var group : List.of(full, melee)) for (String id : group) {
+            boolean four = group == full;
+            var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",id)));
+            t.assertTrue(stack.getItem() instanceof org.slavicmyths.combat.WeaponInputHandler, "Missing handler " + id);
+            var handler = (org.slavicmyths.combat.WeaponInputHandler)stack.getItem();
+            var hud = org.slavicmyths.content.weapons.WeaponHudCatalog.slots(id,flags);
+            t.assertTrue(hud != null && hud.size() == (four ? 4 : 3), "Incorrect HUD count " + id);
+            for (var action : org.slavicmyths.combat.WeaponInputHandler.Action.values()) {
+                int i = action.id();
+                boolean expected = four || i != 0;
+                for (var type : net.minecraft.world.phys.HitResult.Type.values())
+                    t.assertTrue(handler.intercepts(stack,action,type) == expected, "Input mismatch " + id + "/" + action + "/" + type);
+                if (!expected) continue;
+                var slot = hud.get(i - (four ? 0 : 1));
+                t.assertTrue(slot.icon().equals(id + "_skill_" + i), "Wrong icon " + id + "/" + i);
+                assertHudDeadline(t,slot,labels.get(i),"EndWeapon_" + id + "_" + i);
+            }
+        }
+        System.out.println("WEAPON_END_HUD_CONTRACT ids=12 active=44 nativeMelee=4");
+        t.succeed();
+    }
+
+    // EQ-W63: all academy reward modes, including six ring and two armor forms.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void academyHudAllFormsContracts(GameTestHelper t) {
+        String[][] icons = {
+            {"DREAM","dream_moon_bolt","dream_mirror","dream_lullaby","dream_nightmare"},
+            {"REALITY","reality_rune_bolt","reality_rune_ring","reality_elements","reality_rift"},
+            {"MENTOR","mentor_fist","mentor_shock","mentor_counter","mentor_rage"},
+            {"ARCHIVE","archive_quill","archive_books","archive_cage","archive_pages"},
+            {"ALCHEMY","alchemy_flask","alchemy_cloud","alchemy_acid","alchemy_mix"},
+            {"DAGGER","ring_dagger_daggers","ring_switch","ring_dagger_backstab","ring_dagger_dagger_throw"},
+            {"SWORD","ring_sword_sword","ring_switch","ring_sword_sword_wave","ring_sword_parry"},
+            {"HAMMER","ring_hammer_hammer","ring_switch","ring_hammer_hammer_crush","ring_hammer_hammer_wave"},
+            {"AXE","ring_axe_axe","ring_switch","ring_axe_axe_break","ring_axe_axe_throw"},
+            {"SPEAR","ring_spear_spear","ring_switch","ring_spear_spear_thrust","ring_spear_spear_throw"},
+            {"STAFF","ring_staff_staff","ring_switch","ring_staff_staff_rift","ring_staff_staff_trap"},
+            {"CREATOR","armor_creator_orb","armor_creator_summon","armor_creator_breath","armor_switch"},
+            {"DEVOURER","armor_devourer_claws","armor_devourer_tentacles","armor_devourer_maw","armor_switch"}
+        };
+        var labels = List.of("L","R","S+L","S+R");
+        var all = org.slavicmyths.content.weapons.academy.AcademyRewardMode.values();
+        t.assertTrue(all.length == icons.length, "Academy forms changed; update explicit contract");
+        for (var row : icons) {
+            var mode = org.slavicmyths.content.weapons.academy.AcademyRewardMode.valueOf(row[0]);
+            var hud = mode.hud();
+            t.assertTrue(hud.size() == 4, "Four slots " + mode);
+            for (int i=0;i<4;i++) {
+                String icon=row[i+1], key=icon.equals("ring_switch")?"AcademyRingSwitch":
+                        icon.equals("armor_switch")?"AcademyArmorSwitch":"AcademyReward_"+icon;
+                t.assertTrue(hud.get(i).icon().equals("academy/"+icon),"Wrong academy icon "+mode+"/"+i);
+                assertHudDeadline(t,hud.get(i),labels.get(i),key);
+            }
+            if (!mode.itemId().equals("academy_primordial_set")) {
+                var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",mode.itemId())));
+                t.assertTrue(stack.getItem() instanceof org.slavicmyths.combat.WeaponInputHandler, "Missing academy handler " + mode);
+                var handler = (org.slavicmyths.combat.WeaponInputHandler)stack.getItem();
+                for(var action:org.slavicmyths.combat.WeaponInputHandler.Action.values())
+                    for(var type:net.minecraft.world.phys.HitResult.Type.values())
+                        t.assertTrue(handler.intercepts(stack,action,type),"Academy input not intercepted "+mode+"/"+action);
+            }
+        }
+        System.out.println("WEAPON_ACADEMY_HUD_CONTRACT modes=13 active=52");
+        t.succeed();
+    }
+
+    // EQ-W64: independent effect numbers for all four actual Kladenets actions.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void kladenetsAllFourNativeEffects(GameTestHelper t) {
+        double[] expected = {62,82,72,92,150};
+        int[] cooldown = {15,160,300,600,600};
+        var actions = org.slavicmyths.combat.WeaponInputHandler.Action.values();
+        for (int i=0;i<expected.length;i++) {
+            var p=Accessories278GameTests.player(t);
+            p.moveTo(p.getX(),240,p.getZ());p.setYRot(0);p.setXRot(0);
+            var s=weapon(t,p,runeContractStack(t,"end_kladenets",1).getItem(),null);
+            var target=endCombatTarget(t,p,0,3);
+            var action=actions[Math.min(i,3)];
+            if(i==4)target.setHealth(200);
+            float before=target.getHealth();
+            p.setHealth(8);
+            try {
+                var handler=(org.slavicmyths.combat.WeaponInputHandler)s.getItem();
+                p.setShiftKeyDown(!action.shifted());
+                handler.onWeaponAction(p,s,action);
+                near(t,target.getHealth(),before,"Wrong shift cannot cast");
+                near(t,s.getDamageValue(),0,"Wrong shift cannot consume durability");
+                endSkillCast(t,p,s,action);
+                near(t,before-target.getHealth(),expected[i],"Kladenets "+action+" execution="+(i==4));
+                near(t,p.getHealth(),i==2?20:8,"Kladenets heal only on Shift+L");
+                near(t,s.getDamageValue(),1,"One successful wear");
+                var key="EndWeapon_end_kladenets_"+action.id();
+                long now=p.serverLevel().getGameTime();
+                var tag=s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                        net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+                near(t,tag.getLong(key)-now,cooldown[i],"HUD deadline "+action);
+                target.invulnerableTime=0;
+                endSkillCast(t,p,s,action);
+                near(t,before-target.getHealth(),expected[i],"Cooldown rejects repeat");
+                near(t,s.getDamageValue(),1,"Cooldown rejects wear");
+            } finally {target.discard();}
+        }
+        t.succeed();
+    }
+
+    // EQ-W65: switching stacks must not transfer or erase the real ledger.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void kladenetsHudSwitchAndNaturalExpiry(GameTestHelper t) {
+        var p=Accessories278GameTests.player(t);
+        p.moveTo(p.getX(),240,p.getZ());p.setYRot(0);p.setXRot(0);p.setNoGravity(true);
+        var s=weapon(t,p,runeContractStack(t,"end_kladenets",1).getItem(),null);
+        var target=endCombatTarget(t,p,0,3);
+        var action=org.slavicmyths.combat.WeaponInputHandler.Action.LEFT_CLICK;
+        endSkillCast(t,p,s,action);
+        near(t,target.getHealth(),938,"Initial hit");
+        var key="EndWeapon_end_kladenets_0";
+        var tag=s.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        long deadline=tag.getLong(key);
+        var bone=weapon(t,p,endCombatWeapon(t),null);
+        for(int i=0;i<6;i++)formTick(p);
+        var btag=bone.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        t.assertTrue(!btag.contains(key),"Foreign weapon must not receive Kladenets deadline");
+        var replacement=weapon(t,p,s.getItem(),null);
+        for(int i=0;i<6;i++)formTick(p);
+        var rtag=replacement.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        near(t,rtag.getLong(key),deadline,"Fresh stack receives original player deadline");
+        target.invulnerableTime=0;
+        endSkillCast(t,p,replacement,action);
+        near(t,target.getHealth(),938,"Switch cannot reset cooldown");
+        near(t,replacement.getDamageValue(),0,"Blocked replacement has no wear");
+        t.runAfterDelay(18,()->{
+            try {
+                t.assertTrue(p.serverLevel().getGameTime()>=deadline,"Real deadline must expire");
+                target.invulnerableTime=0;
+                endSkillCast(t,p,replacement,action);
+                near(t,target.getHealth(),876,"Successful repeat after natural deadline");
+                near(t,replacement.getDamageValue(),1,"Repeat consumes one wear");
+            } finally {target.discard();}
+            t.succeed();
+        });
+    }
+
 }
