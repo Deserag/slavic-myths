@@ -434,6 +434,13 @@
       "commit": "a016ec433d76a69fca685b033030fca16dbf956d",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034002112",
       "scope": "10/10 native GameTests; 13 crops, fertilizer and watering, grain Fortune cap, raspberries/hops, sack/barrel, drying continuation, shelf/rack rotation and drop conservation."
+    },
+    {
+      "name": "Settlement population and civilian economy",
+      "status": "PASS",
+      "commit": "3cf40d45e72351a3f0040e52b253574cd76d5870",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50035195939",
+      "scope": "8/8 native GameTests; 17 roster members, 12 roles, 79 civilian offers across 30 tier matrices, 10 paid farmer purchases delivered 80 seeds, XP 20, restock, grievance isolation, spawn retry and no replacement after discard."
     }
   ]
 }
