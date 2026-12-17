@@ -420,6 +420,20 @@
       "commit": "4d767bc42cba0e03fff6dd19ceee98d35d3ccd58",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030094160",
       "scope": "4/4 jobs: mandatory dependency present/missing and optional JEI present/absent. NeoForge fatal missing Curios can exit zero; diagnostic rejection contract verified."
+    },
+    {
+      "name": "Native resource harvesting",
+      "status": "PASS",
+      "commit": "f7b7c0c58fb82718c9fde499308042f31b579862",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50032256621",
+      "scope": "9/9 GameTests; nine ore loot ranges and Fortune III, Silk Touch, silver conversion, four actual 3x3 breaking scenarios exactly 9 blocks, 9 drops and 9 durability each."
+    },
+    {
+      "name": "Agriculture and household storage",
+      "status": "PASS",
+      "commit": "a016ec433d76a69fca685b033030fca16dbf956d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034002112",
+      "scope": "10/10 native GameTests; 13 crops, fertilizer and watering, grain Fortune cap, raspberries/hops, sack/barrel, drying continuation, shelf/rack rotation and drop conservation."
     }
   ]
 }
