@@ -216,4 +216,183 @@ public final class WeaponLoadoutGameTests {
                 "Rune leaked between same-item stacks");
         t.succeed();
     }
+
+    // These controls use an actual released arrow and a native collision. A fixed
+    // post-release trajectory removes random spread and speed as confounders.
+    private static net.minecraft.world.entity.monster.Pillager rangedTarget(GameTestHelper t, ServerPlayer p) {
+        p.moveTo(p.getX(), 200, p.getZ());
+        p.setYRot(0);
+        p.setXRot(0);
+        p.setShiftKeyDown(false);
+        var target = EntityType.PILLAGER.create(t.getLevel());
+        t.assertTrue(target != null, "Ranged target creation failed");
+        target.moveTo(p.getX(), p.getY(), p.getZ() + 5);
+        target.setNoAi(true);
+        target.setNoGravity(true);
+        target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(1000);
+        target.getAttribute(Attributes.ARMOR).setBaseValue(0);
+        target.setHealth(1000);
+        t.getLevel().getChunk(target.blockPosition());
+        t.assertTrue(t.getLevel().addFreshEntity(target), "Ranged target spawn failed");
+        return target;
+    }
+
+    private static java.util.List<net.minecraft.world.entity.projectile.AbstractArrow> arrows(
+            GameTestHelper t, ServerPlayer p) {
+        return t.getLevel().getEntitiesOfClass(net.minecraft.world.entity.projectile.AbstractArrow.class,
+                p.getBoundingBox().inflate(10), a -> a.getOwner() == p && !a.isRemoved());
+    }
+
+    private static double finistShot(GameTestHelper t, String launchRune, String impactRune, boolean ring) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        var bow = weapon(t, p, org.slavicmyths.finist.FinistItems.BOW.get(), launchRune);
+        if (ring) accessory(t, p, "ring", "archer_ring");
+        p.getInventory().setItem(9, new ItemStack(net.minecraft.world.item.Items.ARROW, 2));
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var world = t.getLevel();
+        try {
+            t.assertTrue(bow.getItem().use(world, p, hand).getResult().consumesAction() && p.isUsingItem(),
+                    "Finist bow did not start native use");
+            bow.getItem().releaseUsing(bow, world, p, bow.getUseDuration(p) - 18);
+            p.stopUsingItem();
+            var shots = arrows(t, p);
+            t.assertTrue(shots.size() == 1, "Expected exactly one released arrow, got " + shots.size());
+            var arrow = shots.getFirst();
+            try {
+                t.assertTrue(p.getInventory().getItem(9).getCount() == 1, "Expected one ordinary arrow consumed");
+                t.assertTrue(bow.getDamageValue() == 1, "Expected one point of bow durability consumed");
+                t.assertTrue(!arrow.isCritArrow() && arrow.getDeltaMovement().length() > 0.1,
+                        "Partial draw must launch a moving noncritical arrow");
+                var aim = target.getBoundingBox().getCenter().subtract(arrow.position()).normalize();
+                t.assertTrue(arrow.getDeltaMovement().normalize().dot(aim) > .85, "Arrow launched away from target");
+                // Real release, owner, ammo, weapon snapshot and base damage remain intact.
+                // Only standardize aim/speed so all four cases use the same impact.
+                arrow.setDeltaMovement(aim.scale(2));
+                if (!java.util.Objects.equals(launchRune, impactRune))
+                    weapon(t, p, org.slavicmyths.finist.FinistItems.BOW.get(), impactRune);
+                for (int tick = 0; tick < 16 && !arrow.isRemoved() && target.getHealth() == 1000; tick++)
+                    arrow.tick();
+                double damage = 1000 - target.getHealth();
+                t.assertTrue(damage > 0, "Released arrow did not hit native target");
+                System.out.println("WEAPON_LOADOUT_FINIST launch=" + launchRune + " impact=" + impactRune
+                        + " archerRing=" + ring + " actualHP=" + damage);
+                return damage;
+            } finally { arrow.discard(); }
+        } finally { target.discard(); }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void finistBowRuneAndArcherRingFourWay(GameTestHelper t) {
+        double base = finistShot(t, null, null, false);
+        near(t, finistShot(t, "trial_might", "trial_might", false), base * 1.10, "Bow rune alone");
+        near(t, finistShot(t, null, null, true), base + 2, "Archer ring alone");
+        near(t, finistShot(t, "trial_might", "trial_might", true), (base + 2) * 1.10,
+                "Bow rune and archer ring exactly once");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void finistBowRuneSnapshotAfterSwitch(GameTestHelper t) {
+        double plain = finistShot(t, null, null, true);
+        near(t, finistShot(t, "trial_might", null, true), plain * 1.10,
+                "Runed arrow keeps launch rune after switching to plain bow");
+        near(t, finistShot(t, null, "trial_might", true), plain,
+                "Plain arrow must not borrow a later equipped rune");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void finistBowNoAmmoAndShortDraw(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        var bow = weapon(t, p, org.slavicmyths.finist.FinistItems.BOW.get(), "trial_might");
+        accessory(t, p, "ring", "archer_ring");
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var world = t.getLevel();
+        try {
+            t.assertTrue(!bow.getItem().use(world, p, hand).getResult().consumesAction() && !p.isUsingItem(),
+                    "Bow started without ammo or quiver");
+            t.assertTrue(arrows(t, p).isEmpty() && bow.getDamageValue() == 0,
+                    "Rejected use created a projectile or consumed durability");
+            p.getInventory().setItem(9, new ItemStack(net.minecraft.world.item.Items.ARROW, 2));
+            t.assertTrue(bow.getItem().use(world, p, hand).getResult().consumesAction() && p.isUsingItem(),
+                    "Bow refused available ammo");
+            bow.getItem().releaseUsing(bow, world, p, bow.getUseDuration(p) - 1);
+            p.stopUsingItem();
+            t.assertTrue(arrows(t, p).isEmpty() && bow.getDamageValue() == 0
+                    && p.getInventory().getItem(9).getCount() == 2 && target.getHealth() == 1000,
+                    "Undercharged shot spent resources or damaged target");
+        } finally { target.discard(); }
+        t.succeed();
+    }
+
+    private static double frostShot(GameTestHelper t, String launchRune, String impactRune, String slot, String id) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        weapon(t, p, FrostContent.STAFF.get(), launchRune);
+        if (id != null) accessory(t, p, slot, id);
+        p.attackStrengthTicker = 100;
+        try {
+            FrostSkills.action(p, 0);
+            t.assertTrue(FrostSkills.data(p).getLong("BoltReady") > FrostSkills.now(p),
+                    "Native cast did not set cooldown");
+            var shots = t.getLevel().getEntitiesOfClass(
+                    org.slavicmyths.entity.boss.winter.morozko.FrostShard.class,
+                    p.getBoundingBox().inflate(10), a -> a.getOwner() == p && !a.isRemoved());
+            t.assertTrue(shots.size() == 1, "Expected exactly one native FrostShard");
+            var shot = shots.getFirst();
+            try {
+                if (!java.util.Objects.equals(launchRune, impactRune))
+                    weapon(t, p, FrostContent.STAFF.get(), impactRune);
+                for (int tick = 0; tick < 16 && !shot.isRemoved() && target.getHealth() == 1000; tick++)
+                    shot.tick();
+                double damage = 1000 - target.getHealth();
+                t.assertTrue(damage > 0, "Frost bolt failed native collision");
+                near(t, org.slavicmyths.morozko.FrostCold.data(target).getDouble("Value"), 11,
+                        "Native frost bolt cold accumulation");
+                System.out.println("WEAPON_LOADOUT_FROST launch=" + launchRune + " impact=" + impactRune
+                        + " accessory=" + id + " actualHP=" + damage);
+                return damage;
+            } finally { shot.discard(); }
+        } finally { target.discard(); }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void frostBoltRuneAndWinterNecklaceFourWay(GameTestHelper t) {
+        double base = frostShot(t, null, null, null, null);
+        near(t, base, 26, "Base frost bolt damage");
+        near(t, frostShot(t, "trial_ice", "trial_ice", null, null), base * 1.30, "Ice rune alone");
+        near(t, frostShot(t, null, null, "necklace", "eternal_winter_necklace"),
+                base * 1.35, "Winter necklace alone");
+        near(t, frostShot(t, "trial_ice", "trial_ice", "necklace", "eternal_winter_necklace"),
+                base * 1.30 * 1.35, "Ice rune and winter necklace exactly once");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void frostBoltRuneSnapshotAfterSwitch(GameTestHelper t) {
+        double base = frostShot(t, null, null, "necklace", "eternal_winter_necklace");
+        near(t, frostShot(t, "trial_ice", null, "necklace", "eternal_winter_necklace"), base * 1.30,
+                "Delayed frost projectile must retain launch rune");
+        near(t, frostShot(t, null, "trial_ice", "necklace", "eternal_winter_necklace"), base,
+                "Delayed plain frost projectile must not acquire later rune");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void damageAccessoryDoesNotCrossWeaponCategories(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        weapon(t, p, ModItems.NIGHTINGALE_DAGGER.get(), "trial_might");
+        double base = hit(t, p);
+        t.assertTrue(base > 0, "Melee control attack did not land");
+        accessory(t, p, "ring", "archer_ring");
+        near(t, hit(t, p), base, "Archer ring must not boost dagger");
+        double frost = frostShot(t, "trial_ice", "trial_ice", null, null);
+        near(t, frostShot(t, "trial_ice", "trial_ice", "belt", "heavyweight_belt"), frost,
+                "Physical belt must not boost tagged frost magic");
+        near(t, frostShot(t, "trial_ice", "trial_ice", "ring", "archer_ring"), frost,
+                "Arrow ring must not boost non-arrow frost magic");
+        t.succeed();
+    }
 }
