@@ -35,6 +35,22 @@ def wait(label,condition,alive=(),seconds=240):
         time.sleep(1)
     raise TimeoutError(label)
 
+def diagnostics():
+    # Keep the original assertion/exit status. Thread dumps are diagnostic only.
+    for label,proc in children:
+        print("MP_DIAGNOSTIC",label,"pid",proc.pid,"exit",proc.poll(),flush=True)
+        if proc.poll() is None:
+            try:
+                result=subprocess.run(["jcmd",str(proc.pid),"Thread.print"],capture_output=True,timeout=12)
+                (RUN/(label+"-threads.txt")).write_bytes(result.stdout+result.stderr)
+            except (OSError,subprocess.TimeoutExpired) as exc:
+                print("MP_THREAD_DUMP_UNAVAILABLE",label,str(exc),flush=True)
+    for path in sorted(RUN.glob("*.log")):
+        try:
+            print("MP_LOG_TAIL",path.name,flush=True)
+            print("\n".join(path.read_text(errors="replace").splitlines()[-100:]),flush=True)
+        except OSError as exc:print("MP_LOG_UNAVAILABLE",str(exc),flush=True)
+
 def receipt(phase):
     p=RUN/(phase+"-server.txt")
     return p.is_file() and p.read_text().endswith("MP_QA_COMPLETE "+phase+"\n")
