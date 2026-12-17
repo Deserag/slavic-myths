@@ -59,14 +59,19 @@ public final class EndNaturalHomesFeature extends Feature<NoneFeatureConfigurati
                     if(state.isAir())continue;
                     planned++;
                     var previous=world.getBlockState(pos);
-                    if(!previous.isAir()){
+                    boolean replaceFoundationChorus=campus==null&&dy<0&&state.is(Blocks.END_STONE)
+                        &&(previous.is(Blocks.CHORUS_PLANT)||previous.is(Blocks.CHORUS_FLOWER));
+                    if(!previous.isAir()&&!replaceFoundationChorus){
                         if(!previous.equals(state)&&!(campus==null&&dy<0&&previous.is(Blocks.END_STONE))){
                             obstructed=true;conflicts++;
                             if(firstFailure==null)firstFailure="conflict "+pos.toShortString()+" expected="+state+" actual="+previous;
                         }
                         continue;
                     }
-                    if(!put(world,pos,state)){obstructed=true;failedWrites++;if(firstFailure==null)firstFailure="write refused "+pos.toShortString()+" expected="+state+" actual="+world.getBlockState(pos);continue;}
+                    if(!(replaceFoundationChorus
+                        ? world.ensureCanWrite(pos)&&world.getBlockState(pos).equals(previous)
+                            &&world.setBlock(pos,state,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE)
+                        : put(world,pos,state))){obstructed=true;failedWrites++;if(firstFailure==null)firstFailure="write refused "+pos.toShortString()+" expected="+state+" actual="+world.getBlockState(pos);continue;}
                     placed=true;
                     if(campus!=null&&state.getBlock() instanceof net.minecraft.world.level.block.WallSignBlock)AcademyGenerationJobs.writePlannedSign(world,pos,campus,dx,dy,dz);
                     if(material!=null)KoscheiCastleLoot.initialize(world,pos,material);
