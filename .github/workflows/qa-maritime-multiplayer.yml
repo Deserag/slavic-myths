@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   native-ship:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: python -m pip install -r qa/requirements.txt
       - name: Native ocean crew cargo and persistence
-        run: chmod +x gradlew && ./gradlew --no-daemon --max-workers=1 -Pocean26Check runOcean26Checks --console=plain
+        run: chmod +x gradlew && ./gradlew --no-daemon --max-workers=1 --max-workers=1 -Pocean26Check runOcean26Checks --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,9 +36,10 @@ jobs:
             run-ocean*/crash-reports/
           if-no-files-found: warn
   isolated-ship-client:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 50
     env:
+      LP_NUM_THREADS: '2'
       LIBGL_ALWAYS_SOFTWARE: 'true'
       ALSOFT_DRIVERS: 'null'
     steps:
@@ -58,30 +59,30 @@ jobs:
         run: |
           chmod +x gradlew
           mkdir -p /tmp/ship-sail-visual
-          ./gradlew --no-daemon -I tools/ship-sail-visual.gradle clean build compileShipSailVisualJava --console=plain
+          ./gradlew --no-daemon --max-workers=1 -I tools/ship-sail-visual.gradle clean build compileShipSailVisualJava --console=plain
           sha256sum build/libs/*.jar | tee /tmp/ship-sail-visual/jar.sha256
           git rev-parse HEAD | tee /tmp/ship-sail-visual/source.txt
       - name: Actual client interactions in a separate temporary singleplayer world
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 12m ./gradlew --no-daemon -I tools/ship-sail-visual.gradle runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/client.log
+          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 12m ./gradlew --no-daemon --max-workers=1 -I tools/ship-sail-visual.gradle runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/client.log
       - name: Reopen the saved world in a fresh client process
         run: |
           set -o pipefail
-          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 8m ./gradlew --no-daemon -I tools/ship-sail-visual.gradle -PshipSailRelog=true runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/relog.log
+          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 8m ./gradlew --no-daemon --max-workers=1 -I tools/ship-sail-visual.gradle -PshipSailRelog=true runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/relog.log
       - name: Two real clients on the moving ship over loopback TCP
         run: |
           set -euo pipefail
-          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 9m ./gradlew --no-daemon -I tools/ship-sail-visual.gradle -PshipSailMp=host runShipSailVisual --console=plain > /tmp/ship-sail-visual/mp-host.log 2>&1 &
+          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 9m ./gradlew --no-daemon --max-workers=1 -I tools/ship-sail-visual.gradle -PshipSailMp=host runShipSailVisual --console=plain > /tmp/ship-sail-visual/mp-host.log 2>&1 &
           host_pid=$!
-          trap 'kill "$host_pid" 2>/dev/null || true' EXIT
+          trap 'status=$?; if [ "$status" -ne 0 ]; then tail -n 150 /tmp/ship-sail-visual/mp-host.log || true; fi; kill "$host_pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 180); do
             if [ -f build/ship-sail-visual/multiplayer/listening.txt ]; then break; fi
             if ! kill -0 "$host_pid" 2>/dev/null; then cat /tmp/ship-sail-visual/mp-host.log; exit 1; fi
             sleep 1
           done
           test -f build/ship-sail-visual/multiplayer/listening.txt
-          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 7m ./gradlew --no-daemon -I tools/ship-sail-visual.gradle -PshipSailMp=guest runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/mp-guest.log
+          xvfb-run -a -s '-screen 0 1600x1000x24' timeout 7m ./gradlew --no-daemon --max-workers=1 -I tools/ship-sail-visual.gradle -PshipSailMp=guest runShipSailVisual --console=plain 2>&1 | tee /tmp/ship-sail-visual/mp-guest.log
           wait "$host_pid"
           cat /tmp/ship-sail-visual/mp-host.log
       - name: Verify all 72 genuine framebuffer captures
