@@ -16,3 +16,7 @@ Workflow `qa-economy.yml`: четыре независимых статичес�
 ## CIV: небоевые игровые механики
 
 `qa-civil-systems.yml` — 10 нативных GameTests: лечебные рецепты, знахарский стол, катализатор, применение лечения/очищения и отваров, первый ритуал, гражданские торговые предложения и уровни, режимы инструментов Чуди и геометрия 3×3. Проверка 3×3 пока не включает полный цикл разрушения блоков и выпадения добычи; торговля проверяется на MerchantOffer, а не через TCP-клиент. Оружие, боевые сборки и модели вне scope.
+
+## RES: native resource harvesting
+
+`qa-resource-gameplay.yml` adds nine native tests: nine ores with normal/Fortune III/Silk Touch loot, silver conservation and crafting, and four actual 3x3 harvesting cases (pickaxe/shovel, wall/floor), checking drops, tool wear and untouched neighboring blocks. Initial run required; no release acceptance inferred.
