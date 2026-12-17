@@ -35,6 +35,7 @@ on:
       - QA candidate release evidence
       - QA previous-build world upgrade
       - QA combat logout and reconnect
+      - QA native portals and normal death
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes

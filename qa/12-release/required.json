@@ -25,14 +25,15 @@
     "qa-journey.yml",
     "qa-maritime-dedicated.yml",
     "qa-world-upgrade.yml",
-    "qa-combat-logout.yml"
+    "qa-combat-logout.yml",
+    "qa-portal-death.yml"
   ],
   "unclosed_coverage": [
     "Earlier-build world upgrade written; pre-port historical player world still requires fixture",
     "Dedicated marine crew/cargo restart written; await verified result and broader vessel variants",
     "Full natural Academy/Koschei traversal and balance",
     "Active Magister logout/reconnect written; await evidence and broader combat session coverage",
-    "Actual portal use and normal-drop death",
+    "Actual vanilla portals and normal-drop death written; await evidence and custom portal variants",
     "All weapon families, artistic acceptance and full current geometry",
     "Worldgen distance/weight acceptance"
   ]

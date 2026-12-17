@@ -238,6 +238,41 @@
       "commit": "74bba629b2f03f46695f908fcf79ce1e10b96e97",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50017417573/job/154181971398",
       "scope": "13-case suite completed successfully; two real clients, pouch isolation and reconnect, shared vanilla chest. Other specialized containers not covered."
+    },
+    {
+      "name": "Native ocean GameTest matrix",
+      "status": "PASS",
+      "commit": "f8f9fe73613284ea5fbaaf235acc2ee656dc59a2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50018633088/job/154186071319",
+      "scope": "34/34 required GameTests passed; server-side fixture players, not actual dedicated TCP."
+    },
+    {
+      "name": "Packaged NeoForge with Curios",
+      "status": "PASS",
+      "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876105",
+      "scope": "Actual NeoForge 21.1.255 installed; production JAR + Curios 9.5.1, ready and graceful exit, world saved, no dev QA classes."
+    },
+    {
+      "name": "Real client JEI-present",
+      "status": "PASS",
+      "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876725",
+      "scope": "COMPAT_CLIENT_RECEIPT: JEI loaded, Curios loaded, 64 rune and 33 kitchen recipe entries, QA plugin runtime checks passed."
+    },
+    {
+      "name": "Lifecycle dimensions and disk restart",
+      "status": "FAIL",
+      "commit": "f8f9fe73613284ea5fbaaf235acc2ee656dc59a2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50018632985/job/154186069372",
+      "scope": "Initial receipt reached; dedicated server process did not exit within 120s after initial phase. No second-process receipt; inspect artifacts before diagnosing product/fixture. QA-D007."
+    },
+    {
+      "name": "Packaged required-dependency negative case",
+      "status": "FAIL",
+      "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876761",
+      "scope": "Expected explicit nonzero dependency failure assertion failed. Server not accepted as ready; inspect console before classifying launcher behavior. QA-D008."
     }
   ]
 }

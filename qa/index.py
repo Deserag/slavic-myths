@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 TRACKED = (
     "production-java21.yml", "gameplay-performance-qa.yml",
     "performance-marine-regression.yml", "performance-world-regression.yml",
-    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml", "qa-dimensions.yml", "qa-recover-census.yml", "qa-native-witnesses.yml", "qa-release-stability.yml", "qa-layout.yml", "qa-worldgen-survey.yml", "qa-end-natural-routes.yml", "qa-multiplayer-foundation.yml", "qa-multiplayer-skills.yml", "qa-multiplayer-bosses.yml", "qa-multiplayer-containers.yml", "qa-multiplayer-lifecycle.yml", "qa-maritime-multiplayer.yml", "qa-maritime-dedicated.yml", "qa-compatibility.yml", "qa-release-gate.yml", "qa-world-upgrade.yml", "qa-combat-logout.yml", "qa-end-progression.yml", "qa-end-natural-homes.yml", "qa-weapon-geometry-fixes.yml", "weapon-visual-regression.yml",
+    "inventory-icon-qa.yml", "qa-scale-census.yml", "qa-journey.yml", "qa-dimensions.yml", "qa-recover-census.yml", "qa-native-witnesses.yml", "qa-release-stability.yml", "qa-layout.yml", "qa-worldgen-survey.yml", "qa-end-natural-routes.yml", "qa-multiplayer-foundation.yml", "qa-multiplayer-skills.yml", "qa-multiplayer-bosses.yml", "qa-multiplayer-containers.yml", "qa-multiplayer-lifecycle.yml", "qa-maritime-multiplayer.yml", "qa-maritime-dedicated.yml", "qa-compatibility.yml", "qa-release-gate.yml", "qa-world-upgrade.yml", "qa-combat-logout.yml", "qa-portal-death.yml", "qa-end-progression.yml", "qa-end-natural-homes.yml", "qa-weapon-geometry-fixes.yml", "weapon-visual-regression.yml",
 )
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat()
