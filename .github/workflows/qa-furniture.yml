@@ -1,0 +1,47 @@
+name: QA decorative furniture and functional blocks
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-furniture.yml'
+      - 'qa/02-items/furniture/**'
+      - 'src/main/java/org/slavicmyths/furniture/**'
+      - 'src/main/java/org/slavicmyths/woodcarving/**'
+      - 'src/main/java/org/slavicmyths/kitchen/TableTile.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-furniture-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  furniture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native furniture and decorative crafting assertions
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/furniture
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/02-items/furniture/native.gradle runFurnitureQa --console=plain 2>&1 | tee qa/output/furniture/native.log
+          grep -E 'All 8 required tests passed' qa/output/furniture/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: furniture-native
+          path: |
+            qa/output/furniture/
+            work/furniture-qa/logs/
+            work/furniture-qa/crash-reports/
+          if-no-files-found: warn
