@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "wood": "slavicmyths:block/ancient_idol",
-    "face": "slavicmyths:block/idol_front",
-    "end": "slavicmyths:block/hearth_top",
-    "particle": "slavicmyths:block/ancient_idol"
+    "wood": "slavicmyths:block/folk_idol_wood",
+    "face": "slavicmyths:block/folk_idol_face",
+    "end": "slavicmyths:block/folk_badnyak_end",
+    "particle": "slavicmyths:block/folk_idol_wood"
   },
   "elements": [
     {
@@ -90,7 +90,13 @@
           "texture": "#wood"
         },
         "north": {
-          "texture": "#face"
+          "texture": "#face",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "texture": "#wood"

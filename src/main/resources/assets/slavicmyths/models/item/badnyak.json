@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "ambientocclusion": true,
   "textures": {
-    "wood": "minecraft:block/stripped_spruce_log",
+    "wood": "slavicmyths:block/folk_idol_wood",
     "dark": "minecraft:block/dark_oak_planks",
     "rim": "minecraft:block/spruce_planks",
     "bone": "minecraft:block/bone_block_side",
@@ -10,12 +10,12 @@
     "white": "minecraft:block/white_wool",
     "iron": "minecraft:block/iron_block",
     "green": "minecraft:block/mossy_cobblestone",
-    "string": "minecraft:block/sandstone_top",
-    "end": "minecraft:block/oak_log_top",
-    "bark": "minecraft:block/oak_log",
+    "string": "slavicmyths:block/folk_badnyak_thread",
+    "end": "slavicmyths:block/folk_badnyak_end",
+    "bark": "slavicmyths:block/folk_idol_wood",
     "food": "minecraft:block/orange_terracotta",
     "clay": "minecraft:block/terracotta",
-    "particle": "minecraft:block/stripped_spruce_log"
+    "particle": "slavicmyths:block/folk_idol_wood"
   },
   "elements": [
     {
@@ -37,10 +37,22 @@
           "texture": "#bark"
         },
         "east": {
-          "texture": "#bark"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#bark"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
           "texture": "#bark"
@@ -63,22 +75,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -95,22 +143,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#end"
+          "texture": "#end",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },

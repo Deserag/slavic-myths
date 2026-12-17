@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "slavicmyths:block/earth_pillar_stone"
+    "all": "slavicmyths:block/folk_earth_pillar_stone"
   }
 }

@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "slavicmyths:block/tainted_spring_node_lit",
-    "particle": "slavicmyths:block/tainted_spring_node_lit"
+    "all": "slavicmyths:block/folk_tainted_spring_node_lit",
+    "particle": "slavicmyths:block/folk_tainted_spring_node_lit"
   },
   "elements": [
     {

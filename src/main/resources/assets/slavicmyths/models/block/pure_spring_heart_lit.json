@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "slavicmyths:block/pure_spring_heart_lit",
-    "particle": "slavicmyths:block/pure_spring_heart_lit"
+    "all": "slavicmyths:block/folk_pure_spring_heart_lit",
+    "particle": "slavicmyths:block/folk_pure_spring_heart_lit"
   },
   "elements": [
     {
