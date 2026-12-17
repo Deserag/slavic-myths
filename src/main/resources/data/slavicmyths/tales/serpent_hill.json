@@ -9,5 +9,7 @@
     "structure/slavicmyths:serpent_hill"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:zmey_gorynych"
+  ]
 }

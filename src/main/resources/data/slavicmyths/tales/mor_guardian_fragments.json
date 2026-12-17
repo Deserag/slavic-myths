@@ -5,10 +5,16 @@
   "title": "tales.entry.mor_guardian_fragments.title",
   "icon": "slavicmyths:mor_fire_amulet_fragment",
   "initial": 0,
-  "subjects": [],
+  "subjects": [
+    "recipe/slavicmyths:mor_ward"
+  ],
   "advancements": [
     "slavicmyths:claimed_fire_fragment",
     "slavicmyths:claimed_water_fragment"
   ],
-  "links": []
+  "links": [
+    "slavicmyths:cleansed_flame_guardian",
+    "slavicmyths:cleansed_spring_keeper",
+    "slavicmyths:serpent_hill"
+  ]
 }

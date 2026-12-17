@@ -40,7 +40,6 @@
   "tales.recipe.back": "Back to entry",
   "tales.recipe.station": "Station",
   "tales.recipe.catalysts": "Catalysts",
-  "tales.recipe.mode": "Mode",
   "tales.recipe.mode.KEEP": "Kept",
   "tales.recipe.mode.CONSUME": "Consumed",
   "tales.recipe.mode.DAMAGE": "Durability cost",

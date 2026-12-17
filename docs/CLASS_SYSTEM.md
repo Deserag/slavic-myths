@@ -1,4 +1,6 @@
-# Будущая система классов — НЕ РЕАЛИЗОВАНА
+# Историческая концепция системы классов (0.x)
+
+**Не описание текущего мода.** Система классов реализована; актуальное руководство — [PLAYER_GUIDE.md](PLAYER_GUIDE.md), текущий источник — [ClassDefinitions.java](../src/main/java/org/slavicmyths/rpg/classes/ClassDefinitions.java) и [ClassState.java](../src/main/java/org/slavicmyths/rpg/classes/ClassState.java). Следующий текст сохранён как историческая концепция.
 
 ## Зачем
 
