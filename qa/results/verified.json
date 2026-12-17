@@ -511,6 +511,13 @@
       "commit": "4941ab3715acb0360eb74fd7724e3a3c43171dc1",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50040220225/job/154260155749",
       "scope": "Native accessories compilation failed: ItemStack.saveOptional returns Tag, parseOptional requires CompoundTag. No runtime test result. Corrected in 30e1d097910cd7ed9b2481ff100d1a8947a4f259."
+    },
+    {
+      "name": "Delayed rune diagnostic regression (historical pre-compile-fix SHA)",
+      "status": "FAIL",
+      "commit": "e7143ef9208b8d81c0704a0a546e8851da39febc",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50040572984/job/154261362872",
+      "scope": "Compilation failed on same Tag→CompoundTag error before the correction 30e1d097910cd7ed9b2481ff100d1a8947a4f259. No runtime verdict for control/rift diagnostic. Do not duplicate product defect."
     }
   ]
 }
