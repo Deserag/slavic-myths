@@ -56,9 +56,9 @@ public final class TrophyHeadsClient {
     }
     nineTrophy.poseTrophy(0);
     if(!captured||!Float.isFinite(trophyBounds[0])||trophyBounds[3]<=trophyBounds[0]||trophyBounds[4]<=trophyBounds[1]||trophyBounds[5]<=trophyBounds[2])throw new IllegalStateException("Empty nine-Mor trophy geometry");
-    nineRenderScale=Math.min(1.62F,Math.min((TrophyHeads.NINE_WIDTH-.2F)/(trophyBounds[3]-trophyBounds[0]),Math.min((TrophyHeads.NINE_DEPTH-.2F)/(trophyBounds[5]-trophyBounds[2]),(TrophyHeads.NINE_HEIGHT-.3F)/(trophyBounds[4]-trophyBounds[1]))));
+    nineRenderScale=Math.min((TrophyHeads.NINE_WIDTH-.2F)/(trophyBounds[3]-trophyBounds[0]),Math.min((TrophyHeads.NINE_DEPTH-.2F)/(trophyBounds[5]-trophyBounds[2]),(TrophyHeads.NINE_HEIGHT-.16F)/(trophyBounds[4]-trophyBounds[1])));
     nineCenterX=(trophyBounds[0]+trophyBounds[3])*.5F;nineCenterY=(trophyBounds[1]+trophyBounds[4])*.5F;nineCenterZ=(trophyBounds[2]+trophyBounds[5])*.5F;
-    nineBottomShift=.15F+nineRenderScale*(trophyBounds[4]-nineCenterY);
+    nineBottomShift=.04F+nineRenderScale*(trophyBounds[4]-nineCenterY);
    }else{nineRenderScale=1;nineBottomShift=0;nineCenterX=nineCenterY=nineCenterZ=0;}
    this.lid=lid;this.morEye=morEye;this.glow=glow;this.detail=detail;this.accent=accent;this.pupilLeft=pupilLeft;this.pupilRight=pupilRight;
    pupilLeftBaseX=pupilLeft==null?0:pupilLeft.x;pupilLeftBaseY=pupilLeft==null?0:pupilLeft.y;
@@ -106,7 +106,7 @@ public final class TrophyHeadsClient {
   public void renderNineEyes(PoseStack pose,VertexConsumer out){
    if(nineTrophy==null)return;
    pose.pushPose();pose.translate(TrophyHeads.NINE_WIDTH*.5F,nineBottomShift,TrophyHeads.NINE_DEPTH*.5F);pose.scale(nineRenderScale,-nineRenderScale,-nineRenderScale);pose.translate(-nineCenterX,-nineCenterY,-nineCenterZ);
-   nineTrophy.renderEmissiveEyes(pose,out);pose.popPose();
+   nineTrophy.renderTrophyEyes(pose,out);pose.popPose();
   }
   public void pose(float time){pose(time,0,0);}
   private Head ears(ModelPart left,ModelPart right){earLeft=left;earRight=right;earLeftBaseZ=left.zRot;earRightBaseZ=right.zRot;return this;}
@@ -203,7 +203,7 @@ public final class TrophyHeadsClient {
   case MOROVOY_RAVEN->{var head=new MorovoyRavenModel().trophyHead();yield new Head(kind,head,"textures/entity/morovoy_raven.png",null,null,null,head.getChild("jaw"),null);}
   case FIRE_SERPENT,MOR_SERPENT->{String side=kind==TrophyHeads.Kind.FIRE_SERPENT?"right":"left";var head=org.slavicmyths.morovoy.MorovoyFireZmeyMesh.create().getChild("body").getChild("neck_" + side + "_base").getChild("neck_" + side + "_mid").getChild("neck_" + side + "_tip").getChild("head_" + side);yield new Head(kind,head,"textures/entity/morovoy_fire_zmey_albedo.png",null,null,null,head.getChild("jaw_"+side),null);}
   case MOROVOY_FIRE_ZMEY->{var pair=TrophyWideModelV4.createTwin();yield new Head(kind,pair,"textures/entity/morovoy_fire_zmey_albedo.png");}
-  case NINE_MOR_SERPENT->{var model=new org.slavicmyths.ninemor.NineMorModel();yield new Head(kind,model.trophyBody(),"textures/entity/nine_mor_white.png");}
+  case NINE_MOR_SERPENT->{var model=new org.slavicmyths.ninemor.NineMorModel();yield new Head(kind,model.trophyHead(4),"textures/entity/nine_mor_white.png");}
  };}
  public static Head magmaHead(ModelPart head){return new Head(TrophyHeads.Kind.MAGMA_LORD,head,"textures/entity/burning_islands/magma_lord.png",null,null,null,head.getChild("jaw"),head.getChild("shard_head0"));}
  private static final Map<TrophyHeads.Kind,Head> HEADS=new EnumMap<>(TrophyHeads.Kind.class);
@@ -235,7 +235,8 @@ public final class TrophyHeadsClient {
    try{
     Direction facing=tile.getBlockState().getValue(TrophyHeadBlock.FACING);
     if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT){boolean ew=facing.getAxis()==Direction.Axis.X;pose.translate((ew?TrophyHeads.NINE_DEPTH:TrophyHeads.NINE_WIDTH)*.5,0,(ew?TrophyHeads.NINE_WIDTH:TrophyHeads.NINE_DEPTH)*.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-TrophyHeads.NINE_WIDTH*.5,0,-TrophyHeads.NINE_DEPTH*.5);}
-    else{double pivot=block.kind.wide()&&block.kind!=TrophyHeads.Kind.MOROVOY_RAVEN?1.0:.5;pose.translate(pivot,0,pivot);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-pivot,0,-pivot);if(block.kind==TrophyHeads.Kind.WINTER_OWL)pose.translate(-1,0,-.5);}
+    else if(block.kind==TrophyHeads.Kind.WINTER_OWL){pose.translate(.5+facing.getClockWise().getStepX()+facing.getOpposite().getStepX()*.5,0,.5+facing.getClockWise().getStepZ()+facing.getOpposite().getStepZ()*.5);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-.5,0,-.5);}
+    else{double pivot=block.kind.wide()&&block.kind!=TrophyHeads.Kind.MOROVOY_RAVEN?1.0:.5;pose.translate(pivot,0,pivot);pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));pose.translate(-pivot,0,-pivot);}
     float gazeX=0,gazeY=0;
     if(animated){
      var player=Minecraft.getInstance().player;
@@ -335,7 +336,22 @@ public final class TrophyHeadsClient {
  }
  public static final class ItemRenderer extends BlockEntityWithoutLevelRenderer {
   public ItemRenderer(){super(Minecraft.getInstance().getBlockEntityRenderDispatcher(),Minecraft.getInstance().getEntityModels());}
-  @Override public void renderByItem(ItemStack stack,ItemDisplayContext context,PoseStack pose,MultiBufferSource buffer,int light,int overlay){if(stack.getItem() instanceof BlockItem item&&item.getBlock() instanceof TrophyHeadBlock block){var h=head(block.kind);pose.pushPose();if(context==ItemDisplayContext.GUI){if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT){pose.translate(.5F,.48F,.5F);pose.scale(.25F,.25F,.25F);pose.translate(-TrophyHeads.NINE_WIDTH*.5F,-TrophyHeads.NINE_HEIGHT*.5F,-TrophyHeads.NINE_DEPTH*.5F);}else if(block.kind==TrophyHeads.Kind.WINTER_OWL){pose.translate(.5F,.5F,.5F);float fit=.82F/Math.max(h.scale*(h.bounds[3]-h.bounds[0]),Math.max(h.scale*(h.bounds[4]-h.bounds[1]),h.scale*(h.bounds[5]-h.bounds[2])));pose.scale(fit,fit,fit);pose.translate(-.5F,-.04F-h.scale*(h.bounds[4]-h.bounds[1])*.5F,-.5F);}else{float fit=block.kind.wide()?.40F:.72F;pose.translate(.5F,.5F,.5F);pose.scale(fit,fit,fit);pose.translate(block.kind.wide()?-1F:-.5F,-.5F,block.kind.wide()?-1F:-.5F);}}h.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(h.texture)),light,overlay);pose.popPose();}}
+  private static final Map<TrophyHeads.Kind,float[]> GUI_BOUNDS=new EnumMap<>(TrophyHeads.Kind.class);
+  @Override public void renderByItem(ItemStack stack,ItemDisplayContext context,PoseStack pose,MultiBufferSource buffer,int light,int overlay){
+   if(!(stack.getItem() instanceof BlockItem item)||!(item.getBlock() instanceof TrophyHeadBlock block))return;
+   var h=head(block.kind);pose.pushPose();
+   try{
+    h.pose(0); 
+    if(context==ItemDisplayContext.GUI){
+     float[] b=GUI_BOUNDS.computeIfAbsent(block.kind,k->{var capture=new Capture();h.render(new PoseStack(),capture,15728880,0);return capture.bounds();});
+     float width=b[3]-b[0],height=b[4]-b[1],depth=b[5]-b[2];
+     float fit=.92F/Math.max((float)Math.hypot(width,depth),height+.32F*depth);
+     pose.translate(.5F,.5F,.5F);pose.scale(fit,fit,fit);pose.translate(-(b[0]+b[3])*.5F,-(b[1]+b[4])*.5F,-(b[2]+b[5])*.5F);
+    }
+    h.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(h.texture)),light,overlay);
+    if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT)h.renderNineEyes(pose,buffer.getBuffer(RenderType.eyes(h.texture)));
+   }finally{h.resetPose();pose.popPose();}
+  }
  }
  @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerBlockEntityRenderer(TrophyHeads.TILE.get(),Renderer::new);}
  @SubscribeEvent public static void items(RegisterClientExtensionsEvent e){

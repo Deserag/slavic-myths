@@ -42,45 +42,41 @@ public final class NineMorModel extends EntityModel<NineMorSerpent> {
     public ModelPart trophyHead(int index) { return heads[index]; }
     public ModelPart trophyNeck(int index) { return necks[index]; }
     public ModelPart trophyBody() { return body; }
+    /** Trophy only: nine detached skulls, packed in three stepped rows; no torso or necks. */
     public void poseTrophy(float time) {
         root.getAllParts().forEach(ModelPart::resetPose);
-        for (int i = 0; i < 9; i++) {
-            float phase = time * (.037F + i * .002F) + i * .93F;
-            necks[i].yRot = Mth.sin(phase) * .10F;
-            necks[i].xRot = Mth.cos(phase * .79F) * .035F;
-            neckMids[i].yRot = Mth.cos(phase * .83F) * .13F;
-            neckMids[i].xRot = Mth.sin(phase * .71F) * .045F;
-            neckTips[i].yRot = Mth.sin(phase * 1.13F) * .11F;
-            heads[i].yRot = Mth.sin(phase * .77F) * .15F;
-            heads[i].xRot = Mth.cos(phase * .91F) * .055F;
-            jaws[i].xRot = .05F + Math.max(0F, Mth.sin(time * .085F + i * 1.37F)) * .38F;
+        for (int i=0;i<9;i++) {
+            int row=i/3,col=i%3;
+            float phase=time*.045F+i*.83F;
+            heads[i].setPos((col-1)*6.8F,(1-row)*5.8F,(1-row)*2.1F);
+            heads[i].yRot=Mth.sin(phase)*.045F;
+            heads[i].xRot=Mth.cos(phase)*.025F;
+            jaws[i].xRot=.04F+Math.max(0F,Mth.sin(time*.085F+i*1.37F))*.16F;
         }
     }
     public void renderTrophy(PoseStack stack, VertexConsumer consumer, int light, int overlay) {
-        stack.pushPose();
-        body.translateAndRotate(stack);
-        body.getChild("shell").render(stack, consumer, light, overlay, 0xFF474853);
-        dorsalPlates.render(stack, consumer, light, overlay, 0xFF79727C);
-        spineSpurs.render(stack, consumer, light, overlay, 0xFF756968);
-        chestGuard.render(stack, consumer, light, overlay, 0xFF76616B);
-        for (int i = 0; i < 9; i++) {
-            stack.pushPose();
-            heads[i].visible = false;
-            necks[i].render(stack, consumer, light, overlay, 0xFF575761);
-            heads[i].visible = true;
-            necks[i].translateAndRotate(stack);
-            neckMids[i].translateAndRotate(stack);
-            neckTips[i].translateAndRotate(stack);
-            heads[i].render(stack, consumer, light, overlay, hideColor(i));
+        for(int i=0;i<9;i++){
+            // Render each decorative child once: no overlapping tint passes.
+            accents[i].visible=false;eyeSockets[i].visible=false;eyeIrises[i].visible=false;
+            eyePupils[i].visible=false;cheekPlates[i].visible=false;
+            try { heads[i].render(stack,consumer,light,overlay,hideColor(i)); }
+            finally { accents[i].visible=true;eyeSockets[i].visible=true;eyeIrises[i].visible=true;eyePupils[i].visible=true;cheekPlates[i].visible=true; }
             stack.pushPose();
             heads[i].translateAndRotate(stack);
-            accents[i].render(stack, consumer, light, overlay, 0xFF8F8175);
-            eyeSockets[i].render(stack, consumer, light, overlay, 0xFF18171F);
-            cheekPlates[i].render(stack, consumer, light, overlay, 0xFF665A61);
-            stack.popPose();
+            accents[i].render(stack,consumer,light,overlay,0xFF8F8175);
+            eyeSockets[i].render(stack,consumer,light,overlay,0xFF18171F);
+            cheekPlates[i].render(stack,consumer,light,overlay,0xFF665A61);
+            eyeIrises[i].render(stack,consumer,light,overlay,brighten(NineMorSerpent.COLORS[i],.04F));
+            eyePupils[i].render(stack,consumer,light,overlay,0xFF18171F);
             stack.popPose();
         }
-        stack.popPose();
+    }
+    public void renderTrophyEyes(PoseStack stack,VertexConsumer consumer){
+        for(int i=0;i<9;i++){
+            stack.pushPose();heads[i].translateAndRotate(stack);
+            eyeIrises[i].render(stack,consumer,0xF000F0,net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,brighten(NineMorSerpent.COLORS[i],.04F));
+            stack.popPose();
+        }
     }
 
     private final ModelPart[] jaws = new ModelPart[9];

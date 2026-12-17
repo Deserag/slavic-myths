@@ -26,7 +26,7 @@ public final class OceanZmeyHeadRenderer implements BlockEntityRenderer<OceanZme
         if(!(tile.getBlockState().getBlock() instanceof OceanZmeyHeadBlock block))return;
         Direction facing=tile.getBlockState().getValue(OceanZmeyHeadBlock.FACING);
         float angle=switch(facing){
-            case NORTH->0;case EAST->90;case SOUTH->180;case WEST->270;default->0;
+            case NORTH->0;case EAST->270;case SOUTH->180;case WEST->90;default->0;
         };
         float age=tile.getLevel().getGameTime()+partial;
         pose.pushPose();

@@ -49,6 +49,25 @@ public final class DisplayTrophyBlock extends HorizontalDirectionalBlock {
   if(s.getValue(CELL)!=0){if(w.hasChunkAt(at)&&owns(w.getBlockState(at),f,0))w.destroyBlock(at,true);return;}
   for(int n=1;n<18;n++)if(valid(kind,n)){BlockPos other=pos(at,f,n);if(w.hasChunkAt(other)&&owns(w.getBlockState(other),f,n))w.removeBlock(other,false);}
  }
+ @Override public void animateTick(BlockState state,Level world,BlockPos pos,net.minecraft.util.RandomSource random){
+  if(state.getValue(CELL)!=0||random.nextInt(8)!=0)return;
+  Direction f=state.getValue(FACING);
+  double side=(random.nextDouble()-.5)*kind.width*.72;
+  double forward=.32+random.nextDouble()*.35;
+  double cx=pos.getX()+.5+f.getClockWise().getStepX()*((kind.width-1)*.5+side)+f.getStepX()*forward;
+  double cz=pos.getZ()+.5+f.getClockWise().getStepZ()*((kind.width-1)*.5+side)+f.getStepZ()*forward;
+  var particle=switch(kind){
+   case ANT_QUEEN->net.minecraft.core.particles.ParticleTypes.MYCELIUM;
+   case BLACK_HYENA->net.minecraft.core.particles.ParticleTypes.SMOKE;
+   case JACKAL->net.minecraft.core.particles.ParticleTypes.ASH;
+   case SKARAPEYA->net.minecraft.core.particles.ParticleTypes.SPORE_BLOSSOM_AIR;
+   case INDRIK->net.minecraft.core.particles.ParticleTypes.ENCHANT;
+   case BASILISK->net.minecraft.core.particles.ParticleTypes.WITCH;
+   case ASPID->net.minecraft.core.particles.ParticleTypes.SMALL_FLAME;
+   case SKY_WHALE->net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL;
+  };
+  world.addParticle(particle,cx,pos.getY()+kind.height*.6,cz,0,.018,0);
+ }
  @Override public BlockState rotate(BlockState s,Rotation r){return s.setValue(FACING,r.rotate(s.getValue(FACING)));}
  @Override public BlockState mirror(BlockState s,Mirror m){return rotate(s,m.getRotation(s.getValue(FACING)));}
  @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){return shapes[s.getValue(FACING).get2DDataValue()][s.getValue(CELL)];}

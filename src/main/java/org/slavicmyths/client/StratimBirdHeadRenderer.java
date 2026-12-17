@@ -24,7 +24,7 @@ public final class StratimBirdHeadRenderer implements BlockEntityRenderer<Strati
         if(tile.getLevel()==null)return;
         Direction face=tile.getBlockState().getValue(StratimBirdHeadBlock.FACING);
         float angle=switch(face){
-            case NORTH->0;case EAST->90;case SOUTH->180;case WEST->270;default->0;
+            case NORTH->0;case EAST->270;case SOUTH->180;case WEST->90;default->0;
         };
         pose.pushPose();
         // Center of the resized 2x2x2 volume.

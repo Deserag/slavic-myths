@@ -27,7 +27,7 @@ public final class PolozTrophyRenderer implements BlockEntityRenderer<PolozTroph
   pose.pushPose();
   try{
    pose.translate(.5+offset.getX()+facing.getClockWise().getStepX()*.5,0,.5+offset.getZ()+facing.getClockWise().getStepZ()*.5);
-   pose.mulPose(Axis.YP.rotationDegrees(180-facing.toYRot()));
+   pose.mulPose(Axis.YP.rotationDegrees(-facing.toYRot()));
    fit.apply(pose);
    head.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,overlay);
    for(int side:new int[]{-1,1})head.getChild("eye"+side).render(pose,buffer.getBuffer(RenderType.eyes(TEXTURE)),0xF000F0,overlay);
