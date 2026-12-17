@@ -98,7 +98,7 @@
       "summary": "Dedicated maritime suite unexpected client disconnect at stage 3; restart not reached",
       "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
-      "next": "Candidate collision fix awaiting real crew verification: https://github.com/Deserag/slavic-myths/actions/runs/50030592395 failed before client join with native SIGBUS/LWJGL load failure. Separate per-client native extraction and temp paths, retry https://github.com/Deserag/slavic-myths/actions/runs/50034150931. Cause of JVM crash not proven."
+      "next": "Native extraction isolation allowed both TCP clients to connect; latest dedicated test https://github.com/Deserag/slavic-myths/actions/runs/50034150931+ passed 6/9. Failed SEA-03, SEA-05, SEA-08: crew not maintained at moving deck position or restored after restart. Collision-support candidate insufficient; do not mark fixed."
     },
     {
       "id": "QA-D010",
