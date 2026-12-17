@@ -36,7 +36,7 @@ public final class TrophyWideModelV4 {
         PartDefinition root = mesh.getRoot();
         CubeListBuilder cubes = CubeListBuilder.create();
         int surfaceIndex = 0;
-        for (TrophyNativePreviewV4.Box b : TrophyNativePreviewV4.build(false)) {
+        for (var b : org.slavicmyths.trophy.TrophyTwinGeometry.boxes()) {
             int[] uv = tile(b.material());
             cubes.texOffs(uv[0], uv[1]).addBox(
                 (float)(b.x() - 16), (float)(-b.y() - b.h()), (float)(b.z() - 16),

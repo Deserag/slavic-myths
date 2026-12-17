@@ -25,7 +25,7 @@ public final class TrophyHeadRecoveryGameTests {
         var state=block.defaultBlockState().setValue(TrophyHeadBlock.FACING,direction);
         world.setBlock(root,state,3);
         block.setPlacedBy(world,root,state,null,new ItemStack(item));
-        t.assertTrue(!state.requiresCorrectToolForDrops(),"Trophy requires an unrelated tool: "+kind);
+        assertToolGate(t,state,kind.id);
         BlockPos target=kind==TrophyHeads.Kind.WINTER_OWL?TrophyHeadBlock.owlPos(root,direction,cell):
             kind==TrophyHeads.Kind.MOROVOY_RAVEN?root.relative(direction,cell):
             kind==TrophyHeads.Kind.MOROVOY_FIRE_ZMEY?root.relative(direction.getClockWise(),cell):root.above(cell);
@@ -76,7 +76,7 @@ public final class TrophyHeadRecoveryGameTests {
             var state=block.defaultBlockState();world.setBlock(root,state,3);
             var items=Block.getDrops(state,world,root,world.getBlockEntity(root),null,ItemStack.EMPTY);
             t.assertTrue(items.stream().filter(x->x.is(item)).mapToInt(ItemStack::getCount).sum()==1,"Missing anchor loot: "+kind);
-            t.assertTrue(!state.requiresCorrectToolForDrops(),"Tool gate on trophy: "+kind);
+            assertToolGate(t,state,kind.id);
             world.removeBlock(root,false);
         }t.succeed();
     }
@@ -87,10 +87,49 @@ public final class TrophyHeadRecoveryGameTests {
             var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(key);
             t.assertTrue(block!=net.minecraft.world.level.block.Blocks.AIR,"Missing trophy registration: "+id);
             var state=block.defaultBlockState();world.setBlock(root,state,3);
-            t.assertTrue(!state.requiresCorrectToolForDrops(),"Tool gate on independent trophy: "+id);
+            assertToolGate(t,state,id);
             var items=Block.getDrops(state,world,root,world.getBlockEntity(root),null,ItemStack.EMPTY);
             t.assertTrue(items.stream().filter(x->x.is(block.asItem())).mapToInt(ItemStack::getCount).sum()==1,"Missing loot: "+id);
             world.removeBlock(root,false);
         }t.succeed();
+    }
+
+    private static void assertToolGate(GameTestHelper t,net.minecraft.world.level.block.state.BlockState state,String id){
+        t.assertTrue(state.requiresCorrectToolForDrops(),"Missing harvest requirement: "+id);
+        for(var item:java.util.List.of(net.minecraft.world.item.Items.WOODEN_PICKAXE,net.minecraft.world.item.Items.STONE_PICKAXE,net.minecraft.world.item.Items.GOLDEN_PICKAXE))
+            t.assertTrue(!new ItemStack(item).isCorrectToolForDrops(state),"Weak pickaxe accepted: "+id);
+        for(var item:java.util.List.of(net.minecraft.world.item.Items.IRON_PICKAXE,net.minecraft.world.item.Items.DIAMOND_PICKAXE,net.minecraft.world.item.Items.NETHERITE_PICKAXE))
+            t.assertTrue(new ItemStack(item).isCorrectToolForDrops(state),"Valid pickaxe rejected: "+id);
+    }
+    @GameTest(template="empty") public static void twinSecondaryCellRespectsHarvestTier(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        var block=(TrophyHeadBlock)TrophyHeads.BLOCKS.get(TrophyHeads.Kind.MOROVOY_FIRE_ZMEY).get();
+        var state=block.defaultBlockState();var item=block.asItem();
+        for(var tool:java.util.List.of(net.minecraft.world.item.Items.AIR,net.minecraft.world.item.Items.WOODEN_PICKAXE,net.minecraft.world.item.Items.STONE_PICKAXE,net.minecraft.world.item.Items.GOLDEN_PICKAXE,net.minecraft.world.item.Items.IRON_PICKAXE,net.minecraft.world.item.Items.DIAMOND_PICKAXE,net.minecraft.world.item.Items.NETHERITE_PICKAXE)){
+            var player=t.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,new ItemStack(tool));
+            world.setBlock(root,state,3);block.setPlacedBy(world,root,state,null,new ItemStack(item));
+            var target=root.east();var secondary=world.getBlockState(target);
+            boolean correct=player.hasCorrectToolForDrops(secondary);
+            t.assertTrue(secondary.onDestroyedByPlayer(world,target,player,correct,world.getFluidState(target)),"Secondary cannot break");
+            t.assertTrue(!world.getBlockState(root).is(block),"Anchor left behind");
+            var drops=world.getEntitiesOfClass(ItemEntity.class,new AABB(root).inflate(4),e->e.getItem().is(item));
+            t.assertTrue(drops.stream().mapToInt(e->e.getItem().getCount()).sum()==(correct?1:0),"Secondary tool bypass: "+tool);
+            drops.forEach(ItemEntity::discard);
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void marineHeadsUseSingleCell(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        for(var block:java.util.List.of(org.slavicmyths.marine.OceanZmeyContent.HEAD.get(),org.slavicmyths.marine.DeepSeaSerpentContent.HEAD.get())){
+            for(var face:Direction.Plane.HORIZONTAL){
+                var state=block.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,face);
+                world.setBlock(root,state,3);block.setPlacedBy(world,root,state,null,new ItemStack(block.asItem()));
+                for(var neighbor:Direction.Plane.HORIZONTAL)t.assertTrue(!world.getBlockState(root.relative(neighbor)).is(block),"Invisible marine cell");
+                t.assertTrue(state.getShape(world,root).bounds().getXsize()<1&&state.getShape(world,root).bounds().getZsize()<1,"Oversized marine collision");
+                world.removeBlock(root,false);
+            }
+        }
+        t.succeed();
     }
 }

@@ -31,7 +31,7 @@ import net.neoforged.api.distmarker.OnlyIn;
 import net.minecraft.util.RandomSource;
 
 /**
- * Four actual footprint cells (2 x 2) for the head, two actual cells (1 x 2) for the crest.
+ * One actual footprint cell for the head, two cells (1 x 2) for the crest.
  * Part 0, rear-left, owns the BlockEntity and exactly one item drop.
  */
 public final class OceanZmeyHeadBlock extends HorizontalDirectionalBlock implements EntityBlock {
@@ -41,6 +41,9 @@ public final class OceanZmeyHeadBlock extends HorizontalDirectionalBlock impleme
     private static final MapCodec<OceanZmeyHeadBlock> CREST_CODEC =
         simpleCodec(p -> new OceanZmeyHeadBlock(p,false));
     private static final VoxelShape SHAPE=Block.box(0,0,0,16,15,16);
+    // Conservative envelope of the native head sampled over 32 idle/active poses.
+    private static final VoxelShape HEAD_NS=Block.box(5,0,2.5,11,15,13.5);
+    private static final VoxelShape HEAD_EW=Block.box(2.5,0,5,13.5,15,11);
     private static final ThreadLocal<Boolean> REMOVING=ThreadLocal.withInitial(()->false);
     private final boolean head;
 
@@ -54,8 +57,8 @@ public final class OceanZmeyHeadBlock extends HorizontalDirectionalBlock impleme
         registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(PART,0));
     }
     public boolean isHead(){return head;}
-    public int width(){return head?2:1;}
-    public int length(){return 2;}
+    public int width(){return 1;}
+    public int length(){return head?1:2;}
     public boolean legacy(net.minecraft.world.level.block.state.BlockState state){return state.getValue(PART)>=width()*length();}
     @Override protected MapCodec<? extends OceanZmeyHeadBlock> codec(){
         return head?HEAD_CODEC:CREST_CODEC;
@@ -101,7 +104,7 @@ public final class OceanZmeyHeadBlock extends HorizontalDirectionalBlock impleme
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
     @Override public VoxelShape getShape(net.minecraft.world.level.block.state.BlockState s,
-        BlockGetter w,BlockPos p,CollisionContext c){return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():SHAPE;}
+        BlockGetter w,BlockPos p,CollisionContext c){return legacy(s)?net.minecraft.world.phys.shapes.Shapes.empty():!head?SHAPE:s.getValue(FACING).getAxis()==Direction.Axis.X?HEAD_EW:HEAD_NS;}
     @Override public BlockEntity newBlockEntity(BlockPos p,net.minecraft.world.level.block.state.BlockState s) {
         return s.getValue(PART)==0?new Tile(p,s):null;
     }
@@ -126,8 +129,10 @@ public final class OceanZmeyHeadBlock extends HorizontalDirectionalBlock impleme
                     if(owner.is(this) && owner.getValue(PART)==0 && owner.getValue(FACING)==f)
                         org.slavicmyths.trophy.TrophyHarvest.removeAnchor(world,anchor);
                 }
-                for(int i=0;i<width()*(head?3:2);i++){
-                    BlockPos other=at(anchor,f,i);
+                for(int i=0;i<(head?6:2);i++){
+                    // Old 2x3 head cells remain valid migration candidates, but are never placed again.
+                    BlockPos other=head?anchor.relative(f,i/2).relative(f.getClockWise(),i%2):at(anchor,f,i);
+                    if(!world.hasChunkAt(other))continue;
                     if(other.equals(pos))continue;
                     var check=world.getBlockState(other);
                     if(check.is(this) && check.getValue(PART)==i && check.getValue(FACING)==f)

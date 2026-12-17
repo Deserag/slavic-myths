@@ -13,12 +13,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import org.slavicmyths.marine.OceanZmeyContent;
 import org.slavicmyths.marine.OceanZmeyHeadBlock;
 
-/** 2x2 skull and 1x2 crest; both render across their actual multi-cell footprints. */
+/** 1x1 skull and 1x2 crest; both render across their actual multi-cell footprints. */
 public final class OceanZmeyHeadRenderer implements BlockEntityRenderer<OceanZmeyHeadBlock.Tile> {
     private static final ResourceLocation WHITE=
         ResourceLocation.withDefaultNamespace("textures/block/white_concrete.png");
     private final OceanZmeyModel model=new OceanZmeyModel();
-    private final TrophyModelFit fit=TrophyModelFit.measure(32,i->{var capture=new TrophyHeadsClient.Capture();var pose=new PoseStack();pose.scale(1,-1,1);model.renderHead(pose,capture,15728880,0,(i%16)*19F,i>=16);return capture.bounds();},2,1,2);
+    private final TrophyModelFit fit=TrophyModelFit.measure(32,i->{var capture=new TrophyHeadsClient.Capture();var pose=new PoseStack();pose.scale(1,-1,1);model.renderHead(pose,capture,15728880,0,(i%16)*19F,i>=16);return capture.bounds();},1,1,1);
     public OceanZmeyHeadRenderer(BlockEntityRendererProvider.Context ctx){}
     @Override public void render(OceanZmeyHeadBlock.Tile tile,float partial,PoseStack pose,
         MultiBufferSource out,int light,int overlay){
@@ -30,7 +30,7 @@ public final class OceanZmeyHeadRenderer implements BlockEntityRenderer<OceanZme
         };
         float age=tile.getLevel().getGameTime()+partial;
         pose.pushPose();
-        // Owner block is rear-left, rotation around CENTER of the full 2x2 / 1x2 grid.
+        // Owner block is rear-left, rotation around CENTER of the actual head / crest grid.
         pose.translate(.5,block.isHead()?0:.15,.5);
         pose.translate(facing.getClockWise().getStepX()*(block.width()-1)*.5
                 +facing.getStepX()*(block.length()-1)*.5,0,
@@ -38,7 +38,7 @@ public final class OceanZmeyHeadRenderer implements BlockEntityRenderer<OceanZme
                 +facing.getStepZ()*(block.length()-1)*.5);
         pose.mulPose(Axis.YP.rotationDegrees(angle));
         if(block.isHead()){
-            // Uniform native mesh fit preserves the animated head in its 2x1x2 envelope.
+            // Uniform native mesh fit preserves the animated head in its 1x1x1 envelope.
             fit.apply(pose);pose.scale(1,-1,1);
             model.renderHead(pose,out.getBuffer(RenderType.entityCutoutNoCull(WHITE)),
                 light,overlay,age,tile.active()||tile.reactive());

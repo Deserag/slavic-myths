@@ -93,7 +93,7 @@ public final class TrophyHeadsClient {
      pose.scale(.45F,-.45F,-.45F);
      pose.translate(-(bounds[0]+bounds[3])/2,-bounds[4],-(bounds[2]+bounds[5])/2);
     }else{
-     pose.translate(1,.03,1);
+     pose.translate(1,-org.slavicmyths.trophy.TrophyTwinGeometry.BASE_Y/16D,1);
      pose.scale(1,-1,-1);
     }
    }else{
