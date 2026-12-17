@@ -85,6 +85,28 @@
       "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876761",
       "next": "Inspect console and actual exit; distinguish loader clean failure from bad return code or missing admission contract."
+    },
+    {
+      "id": "QA-D009",
+      "area": "09-multiplayer",
+      "classification": "unverified_product_or_fixture",
+      "severity": "blocker",
+      "status": "OPEN",
+      "summary": "Dedicated maritime suite unexpected client disconnect at stage 3; restart not reached",
+      "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
+      "next": "Inspect both client and dedicated server artifacts, stage receipts and disconnect reason; no claim of ship cargo defect yet."
+    },
+    {
+      "id": "QA-D010",
+      "area": "07-visual",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Historical full weapon capture part-06 incomplete batch; no current full SHA confirmation",
+      "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630/job/154130752876",
+      "next": "Inspect partial capture artifacts and rerun full visual audit on final candidate; preserve historical failures."
     }
   ]
 }

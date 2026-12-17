@@ -273,6 +273,27 @@
       "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876761",
       "scope": "Expected explicit nonzero dependency failure assertion failed. Server not accepted as ready; inspect console before classifying launcher behavior. QA-D008."
+    },
+    {
+      "name": "Real client JEI absent",
+      "status": "PASS",
+      "commit": "56db025ad5132e9b1f5158057819a817d299a15d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50019155862/job/154187876954",
+      "scope": "COMPAT_CLIENT_RECEIPT: JEI absent, Curios present, 64 rune and 33 kitchen recipe entries, TCP join successful."
+    },
+    {
+      "name": "Dedicated marine ship restart",
+      "status": "FAIL",
+      "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
+      "scope": "Unexpected disconnect at stage 3; no restart receipt. Earlier assertion logs and process artifacts must be inspected. QA-D009."
+    },
+    {
+      "name": "Historical full custom weapon capture",
+      "status": "FAIL",
+      "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630/job/154130752876",
+      "scope": "18 of 19 capture jobs passed, one part-06 incomplete batch; strict geometry failed on historical pre-fix SHA; current complete audit required. QA-D010."
     }
   ]
 }
