@@ -35,13 +35,23 @@ public final class ZnakharItem extends Item {
                         return InteractionResultHolder.fail(stack);
                     player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, VITAL_SECONDS[duration-1]*20, power-1));
                 }
-                case HEAL -> player.heal(6F);
-                case FOOD -> player.getFoodData().eat(6, .6F);
+                case HEAL -> {
+                    if(player.getHealth()>=player.getMaxHealth())return InteractionResultHolder.fail(stack);
+                    float before=player.getHealth();
+                    player.heal(6F);
+                    if(player.getHealth()<=before)return InteractionResultHolder.fail(stack);
+                }
+                case FOOD -> {
+                    var food=player.getFoodData();
+                    if(food.getFoodLevel()>=20&&food.getSaturationLevel()>=20F)return InteractionResultHolder.fail(stack);
+                    food.eat(6,.6F);
+                }
                 case CLEANSE -> {
                     // Do not bypass boss-specific curses or mandatory encounter mechanics.
-                    player.removeEffect(MobEffects.POISON);
-                    player.removeEffect(MobEffects.WEAKNESS);
-                    player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    boolean removed=player.removeEffect(MobEffects.POISON);
+                    removed|=player.removeEffect(MobEffects.WEAKNESS);
+                    removed|=player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    if(!removed)return InteractionResultHolder.fail(stack);
                 }
                 case GUARD -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, bottle?2400:400, 0));
                 case SWIFT -> {
@@ -51,6 +61,13 @@ public final class ZnakharItem extends Item {
                 case WARM -> { player.setTicksFrozen(0); player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0)); }
                 case STRENGTH -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 0));
             }
+            ZnakharFeedback.burst(player,switch(effect){
+                case HEAL -> ZnakharFeedback.Tone.HEAL;
+                case CLEANSE -> ZnakharFeedback.Tone.CLEANSE;
+                case VITAL -> ZnakharFeedback.Tone.VITAL;
+                default -> ZnakharFeedback.Tone.HERBAL;
+            });
+            ZnakharFeedback.sound(player,bottle);
             player.getCooldowns().addCooldown(this, 40);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);

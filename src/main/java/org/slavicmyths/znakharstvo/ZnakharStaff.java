@@ -45,12 +45,23 @@ public final class ZnakharStaff extends Item {
             case VITAL -> !p.hasEffect(MobEffects.HEALTH_BOOST);
         };
     }
-    private void apply(Player p) {
-        switch(kind) {
-            case HEAL -> p.heal(6F);
-            case CLEANSE -> {p.removeEffect(MobEffects.POISON);p.removeEffect(MobEffects.WEAKNESS);p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);}
+    private boolean apply(Player p) {
+        boolean applied=switch(kind) {
+            case HEAL -> {float before=p.getHealth();p.heal(6F);yield p.getHealth()>before;}
+            case CLEANSE -> {
+                boolean removed=p.removeEffect(MobEffects.POISON);
+                removed|=p.removeEffect(MobEffects.WEAKNESS);
+                removed|=p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                yield removed;
+            }
             case VITAL -> p.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST,1200,0));
-        }
+        };
+        if(applied)ZnakharFeedback.burst(p,switch(kind){
+            case HEAL -> ZnakharFeedback.Tone.HEAL;
+            case CLEANSE -> ZnakharFeedback.Tone.CLEANSE;
+            case VITAL -> ZnakharFeedback.Tone.VITAL;
+        });
+        return applied;
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand) {
         ItemStack staff=player.getItemInHand(hand);
@@ -59,7 +70,7 @@ public final class ZnakharStaff extends Item {
         if(other.is(ZnakharContent.item("charge_"+kind.id))) {
             int amount=Math.min(CAPACITY-charges(staff),other.getCount());
             if(amount<=0)return InteractionResultHolder.fail(staff);
-            if(!level.isClientSide){setCharges(staff,charges(staff)+amount);if(!player.getAbilities().instabuild)other.shrink(amount);}
+            if(!level.isClientSide){setCharges(staff,charges(staff)+amount);if(!player.getAbilities().instabuild)other.shrink(amount);ZnakharFeedback.sound(player,false);}
             return InteractionResultHolder.sidedSuccess(staff,level.isClientSide);
         }
         if(charges(staff)==0&&!player.getAbilities().instabuild)return InteractionResultHolder.fail(staff);
@@ -67,9 +78,10 @@ public final class ZnakharStaff extends Item {
             // Only self and explicitly allied players; no arbitrary neutral or hostile targets.
             var targets=level.getEntitiesOfClass(Player.class,player.getBoundingBox().inflate(5),p->p.isAlive()&&!p.isSpectator()&&(p==player||player.isAlliedTo(p))&&player.distanceToSqr(p)<=25&&useful(p));
             boolean used=false;
-            if(useful(player)){apply(player);used=true;}
-            for(Player p:targets)if(p!=player){apply(p);used=true;}
+            if(useful(player))used=apply(player);
+            for(Player p:targets)if(p!=player)used|=apply(p);
             if(!used)return InteractionResultHolder.fail(staff);
+            ZnakharFeedback.sound(player,false);
             if(!player.getAbilities().instabuild)setCharges(staff,charges(staff)-1);
             int duration=player instanceof net.minecraft.server.level.ServerPlayer serverPlayer?org.slavicmyths.content.accessories.ExchangeAccessories.skillCooldown(serverPlayer,"znakhar_staff_"+kind.id,true,100):100;
             player.getCooldowns().addCooldown(this,duration);

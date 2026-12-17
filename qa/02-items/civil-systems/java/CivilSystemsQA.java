@@ -92,13 +92,18 @@ public final class CivilSystemsQA {
     @GameTest(template="empty")
     public static void healingAndCleanseConsumeOnlyOnSuccessfulUse(GameTestHelper t){
         var p=player(t);var heal=ZnakharContent.item("bandage_heal");
-        p.setHealth(8);held(p,heal,2);heal.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
+        held(p,heal,2);heal.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
+        t.assertTrue(count(p,heal)==2&&!p.getCooldowns().isOnCooldown(heal),"Full-health use must not consume or start cooldown");
+        p.setHealth(8);heal.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(p.getHealth()==14&&count(p,heal)==1,"Healing amount or consumption");
         heal.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(p.getHealth()==14&&count(p,heal)==1,"Cooldown did not stop repeated use");
         var cleanse=ZnakharContent.item("decoction_cleanse");
-        p.addEffect(new MobEffectInstance(MobEffects.POISON,200));p.addEffect(new MobEffectInstance(MobEffects.WITHER,200));
+        p.addEffect(new MobEffectInstance(MobEffects.WITHER,200));
         held(p,cleanse,1);cleanse.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
+        t.assertTrue(count(p,cleanse)==1&&p.hasEffect(MobEffects.WITHER)&&count(p,ZnakharContent.item("clay_vessel"))==0&&!p.getCooldowns().isOnCooldown(cleanse),"No eligible debuff: no consumption or free vessel");
+        p.addEffect(new MobEffectInstance(MobEffects.POISON,200));
+        cleanse.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(!p.hasEffect(MobEffects.POISON)&&p.hasEffect(MobEffects.WITHER),"Cleanse removed wrong effects");
         t.assertTrue(count(p,cleanse)==0&&count(p,ZnakharContent.item("clay_vessel"))==1,"Clay vessel return or consumption incorrect");
         p.removeAllEffects();p.getInventory().clearContent();t.succeed();

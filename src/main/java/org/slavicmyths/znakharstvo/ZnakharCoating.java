@@ -91,6 +91,7 @@ public final class ZnakharCoating extends Item {
         write(weapon,coating);
         if(!p.getAbilities().instabuild)bag.shrink(1);
         p.getInventory().setChanged();p.getCooldowns().addCooldown(this,20);
+        ZnakharFeedback.sound(p,false);
         p.displayClientMessage(Component.translatableWithFallback("znakharstvo.slavicmyths.coating.applied","Покрытие нанесено: %s",kind.name),true);
         return true;
     }
