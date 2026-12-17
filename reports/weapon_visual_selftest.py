@@ -106,6 +106,48 @@ class CaptureTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check({"overrides":[{"predicate":{"pulling":1},"model":"slavicmyths:item/test"}]})
 
+    def ranged_fixture(self):
+        for hand in ("main_hand","off_hand"):
+            for view in ("first_person","third_person_front"):
+                tag=hand+"-"+view
+                for i,power in enumerate((.2,.75,1.0)):
+                    name="draw-%d-%s.png"%(i,tag)
+                    self.names.append(name)
+                    self.rows.append(dict(frame=name,item="qa_fixture",view=view.upper(),hand=hand.upper(),
+                        use_ticks=(5,18,30)[i],charged="false",swing=0,client_tick=200+i,pull=power,pulling=1))
+                for ammo in ("arrow","firework"):
+                    name="loaded-"+ammo+"-"+tag+".png"
+                    self.names.append(name)
+                    self.rows.append(dict(frame=name,item="qa_fixture",view=view.upper(),hand=hand.upper(),
+                        use_ticks=0,charged="true",swing=0,client_tick=300,pull=0,pulling=0))
+        for name in self.names:
+            if not (self.directory/name).exists():
+                Image.open(self.directory/self.names[0]).save(self.directory/name)
+        self.write_rows()
+        (self.directory/"expected-frames.txt").write_text("\n".join(self.names)+"\n",encoding="utf-8")
+        return {"overrides":[{"predicate":{"pulling":1,"pull":p},"model":"test"} for p in (0,.58,.9)]+[{"predicate":{"charged":1},"model":"test"}]}
+
+    def test_ranged_complete(self):
+        model=self.ranged_fixture()
+        result=self.check(model)
+        self.assertEqual((result["frames"],result["draw_states"],result["charged_states"]),(91,12,8))
+
+    def test_ranged_wrong_predicate(self):
+        model=self.ranged_fixture()
+        row=next(row for row in self.rows if row["frame"].startswith("draw-1-"))
+        row["pull"]=.2
+        self.write_rows()
+        with self.assertRaises(ValueError):
+            self.check(model)
+
+    def test_ranged_wrong_charge(self):
+        model=self.ranged_fixture()
+        row=next(row for row in self.rows if row["frame"].startswith("loaded-arrow-"))
+        row["charged"]="false"
+        self.write_rows()
+        with self.assertRaises(ValueError):
+            self.check(model)
+
     def test_blank_frame(self):
         Image.new("RGB",(320,180)).save(self.directory/self.names[0])
         with self.assertRaises(ValueError):
