@@ -497,6 +497,20 @@
       "commit": "10c9f1cd91ec5796ca5af062058e9b835eed2597",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042186607",
       "scope": "4/4 native linked transactions; paid trade to bread and meal, flax to healing with clay-vessel press, book and ritual with no duplicate XP, blocked kitchen continuation. Supplied starter stock and stations; not natural full playthrough."
+    },
+    {
+      "name": "Weapon rune armor and multi-accessory loadout matrix",
+      "status": "FAIL",
+      "commit": "b8168939237be3adf91d4ec65f77f5c9246535cb",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50039464669/job/154257549311",
+      "scope": "174/179 native tests; EQ-W30,31,32,34 not among failures. EQ-W33 cooldown configuration 2 actual 160 expected 120. Four older V failures on old fixtures."
+    },
+    {
+      "name": "Transformable weapons and paired projectile conservation",
+      "status": "FAIL",
+      "commit": "4941ab3715acb0360eb74fd7724e3a3c43171dc1",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50040220225/job/154260155749",
+      "scope": "Native accessories compilation failed: ItemStack.saveOptional returns Tag, parseOptional requires CompoundTag. No runtime test result. Corrected in 30e1d097910cd7ed9b2481ff100d1a8947a4f259."
     }
   ]
 }
