@@ -1,0 +1,44 @@
+name: QA agriculture and household storage
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-homestead.yml'
+      - 'qa/02-items/homestead/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-homestead-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  homestead:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native farming and household assertions
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/homestead
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/02-items/homestead/native.gradle runHomesteadQa --console=plain 2>&1 | tee qa/output/homestead/native.log
+          grep -E 'All 10 required tests passed' qa/output/homestead/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homestead-native
+          path: |
+            qa/output/homestead/
+            work/homestead-qa/logs/
+            work/homestead-qa/crash-reports/
+          if-no-files-found: warn
