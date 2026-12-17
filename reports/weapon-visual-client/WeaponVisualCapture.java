@@ -35,7 +35,7 @@ public final class WeaponVisualCapture {
     }
     private static final List<Shot> shots=new ArrayList<>();
     private static List<String> ids;
-    private static int itemIndex,shotIndex,ticks,frames;
+    private static int itemIndex,shotIndex,ticks,frames,settledTicks;
     private static boolean requested,finished,configured,ready,startedUse;
     private static String mode;
     private static int plannedItem=-1, captured;
@@ -160,7 +160,7 @@ public final class WeaponVisualCapture {
             if(mode.equals("regression")&&plannedItem!=itemIndex){regressionPlan(mc,item,id);plannedItem=itemIndex;}
             var shot=shots.get(shotIndex);
             if(ticks==0){
-                ready=false;frames=0;startedUse=false;
+                ready=false;frames=0;startedUse=false;settledTicks=0;
                 if(mode.equals("regression")){mc.options.keyUse.setDown(false);mc.player.stopUsingItem();mc.player.setYRot(0);}
                 mc.options.setCameraType(shot.camera());
                 mc.player.setXRot(shot.pitch());
@@ -191,6 +191,12 @@ public final class WeaponVisualCapture {
             if(ready)return;
             ticks++;
             if(ticks>=shot.ticks()){
+                // The main-hand equip height follows attack-strength recovery, which can exceed 14 ticks for heavy weapons.
+                // Wait for recovery and a further six ticks before the first frame; never delay subsequent swing frames.
+                if(mode.equals("regression")&&frames==0&&!startedUse){
+                    if(mc.player.getAttackStrengthScale(0)<.999F||mc.player.swinging||mc.player.isUsingItem()){settledTicks=0;return;}
+                    if(++settledTicks<6)return;
+                }
                 if(shot.useTicks()>0){
                     if(!startedUse){
                         startedUse=true;
