@@ -130,6 +130,17 @@
       "commit": "4aa4c96226d773728da953c62143eb72a691e758",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
       "next": "Reproduced also at 2c851fa4: https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218501707. Separate class owner; inspect actual summon ownership/attribute refresh and fixture isolation."
+    },
+    {
+      "id": "QA-WEAPON-FROST-001",
+      "area": "03-equipment",
+      "classification": "product",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Frost projectile lost launch-time ice rune after weapon switch: expected 45.63 HP, actual 35.10 HP. Reproduced twice; captured weapon at all three launch factories, with owner UUID guard against reflected projectile rune borrowing. Await rerun.",
+      "commit": "b956857384e90e4c975472394a022a284a06b30d",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50029425160/job/154223013770",
+      "next": "Verify both switch directions and unchanged elemental four-way values; no balance change."
     }
   ]
 }

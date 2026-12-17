@@ -329,6 +329,20 @@
       "commit": "2c851fa41eff3749f4c21429d6a0e687c237db41",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218502000",
       "scope": "57/57 required GameTests, 17 native trophy placements and one recovery each; 42 primary weapon damage IDs across 126 armor cases. No sustained DPS or art acceptance."
+    },
+    {
+      "name": "Ranged and elemental weapon loadouts",
+      "status": "FAIL",
+      "commit": "b956857384e90e4c975472394a022a284a06b30d",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50029425160/job/154223013770",
+      "scope": "150 GameTests, 148 passed. Frost launch rune snapshot failure 35.10 vs 45.63 and commander failure. Finist snapshot and elemental four-way verified."
+    },
+    {
+      "name": "Thrown weapons, crossbows and compatibility inventory",
+      "status": "FAIL",
+      "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
+      "scope": "155 GameTests, 151 passed. Frost snapshot, two crossbow charging assertions and commander failed. Sulitsa tests and registry inventory not among failures."
     }
   ]
 }

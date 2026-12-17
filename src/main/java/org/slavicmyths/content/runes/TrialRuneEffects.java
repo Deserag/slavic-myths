@@ -60,6 +60,7 @@ final class TrialRuneEffects {
     private static boolean primary(DamageSource s){return s.is(DamageTypes.PLAYER_ATTACK)||s.is(DamageTypeTags.IS_PROJECTILE)||s.getMsgId().endsWith("weapon_skill")||s.getMsgId().equals("kalin_sabre");}
 
     private static ItemStack weapon(ServerPlayer p,DamageSource source){
+  if(source.getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.morozko.FrostShard shard)return shard.launchWeapon(p);
   if(source.getDirectEntity() instanceof org.slavicmyths.combat.WeaponProjectile thrown)return thrown.getPickupItemStackOrigin();
   if(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow){
    var snapshot=org.slavicmyths.item.ItemState.snapshot(p.registryAccess(),arrow.getPersistentData().getCompound("SlavicBow"));
