@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "policy": "Keep historical observations, separate test infrastructure from product defects; verify reproduction and closure by SHA and receipt. UNVERIFIED is not a confirmed defect.",
+  "defects": [
+    {
+      "id": "QA-D001",
+      "area": "07-visual",
+      "classification": "test_infrastructure",
+      "severity": "blocker",
+      "status": "FIXED_VERIFIED",
+      "summary": "Missing numpy prevented client launch",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50002703158"
+    },
+    {
+      "id": "QA-D002",
+      "area": "02-items",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "FIXED_VERIFIED",
+      "summary": "Academy asset test expected obsolete literal cuff renderer",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/49997084035",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50001953667"
+    },
+    {
+      "id": "QA-D003",
+      "area": "06-progression",
+      "classification": "product",
+      "severity": "major",
+      "status": "FIXED_VERIFIED",
+      "summary": "Tale snapshot exceeded existing wire budget",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/49997084151",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50001953724"
+    },
+    {
+      "id": "QA-D004",
+      "area": "07-visual",
+      "classification": "product",
+      "severity": "major",
+      "status": "PARTIALLY_VERIFIED",
+      "summary": "Coplanar weapon model surfaces; three targeted audits passed, full current SHA and art review pending",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50004653577"
+    }
+  ]
+}

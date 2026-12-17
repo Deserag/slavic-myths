@@ -1,0 +1,25 @@
+import groovy.json.JsonOutput
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+ p.sourceSets { multiplayerQa { java.srcDir 'qa/09-multiplayer/java' } }
+ p.sourceSets.multiplayerQa.compileClasspath += p.sourceSets.main.output+p.sourceSets.main.compileClasspath
+ p.sourceSets.multiplayerQa.runtimeClasspath += p.sourceSets.main.runtimeClasspath
+ p.tasks.named('compileMultiplayerQaJava'){dependsOn p.tasks.named('classes')}
+ p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.multiplayerQa)
+ def root=p.file('qa/output/multiplayer-foundation').canonicalFile
+ p.neoForge.runs {
+  qaMpServer { server();programArgument '--nogui';gameDirectory=new File(root,'server');jvmArgument '-Xmx1300m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpqa',root.absolutePath }
+  qaMpA { client();gameDirectory=new File(root,'a');programArguments.addAll('--username','QaPlayerA','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpqa',root.absolutePath }
+  qaMpB { client();gameDirectory=new File(root,'b');programArguments.addAll('--username','QaPlayerB','--quickPlayMultiplayer','127.0.0.1:25579','--width','640','--height','480');jvmArgument '-Xmx1500m';jvmArgument '-XX:ActiveProcessorCount=2';systemProperty 'slavicmyths.mpqa',root.absolutePath }
+ }
+} }
+gradle.projectsEvaluated { def p=gradle.rootProject
+ if(!p.hasProperty('exportMpQa')) throw new GradleException('MP QA profiles must be exported, not launched by Gradle')
+ ['QaMpServer','QaMpA','QaMpB'].each { name -> p.tasks.named('run'+name){doFirst {
+  def output=p.file('qa/output/multiplayer-foundation/'+name+'.json');output.parentFile.mkdirs()
+  def launch=[javaLauncher.get().executablePath.asFile.absolutePath]
+  launch.addAll(allJvmArgs);launch.addAll(jvmArgumentProviders.collectMany { it.asArguments().toList() })
+  launch.addAll(['-cp',classpathProvider.asPath]);if(mainClass.present)launch.add(mainClass.get());launch.addAll(args)
+  output.text=JsonOutput.prettyPrint(JsonOutput.toJson([command:launch,environment:environmentProperty.get(),directory:gameDirectory.get().asFile.absolutePath]))
+  throw new org.gradle.api.tasks.StopExecutionException('Exported QA launch; game not started by Gradle')
+ }; def capture=actions.remove(0);actions.add(actions.size()-1,capture) }}
+}
