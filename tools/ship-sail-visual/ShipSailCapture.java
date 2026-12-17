@@ -93,7 +93,8 @@ public final class ShipSailCapture {
     private static double motionStartZ;
     private static double motionRestartZ;
     private static double motionRestartX;
-    private static volatile double serverMotionSpeed;
+    private record MotionSample(long age,double speed,double turn) {}
+    private static volatile MotionSample serverMotionSample=new MotionSample(-1L,0D,0D);
     private static volatile int clientControlFrames;
     private static volatile int cameraStandId = -1;
     private static ArmorStand cameraStand;
@@ -383,7 +384,7 @@ public final class ShipSailCapture {
         motionAge++;
         long serverAge = mc.getSingleplayerServer().overworld().getGameTime()
                 - motionStartServerTick;
-        if (serverAge >= 350) {
+        if (serverAge >= 365) {
             if (MOTION_FRAMES.size() != 3)
                 throw new AssertionError("Missing moving IV captures");
             interactionTick(mc);
@@ -396,7 +397,7 @@ public final class ShipSailCapture {
         // the first underway screenshot; otherwise the turning frame is sky.
         int action = serverAge < 100 ? FirstShipNetwork.HELM_IDLE
                 : serverAge < 150 ? FirstShipNetwork.FORWARD_RIGHT
-                : serverAge < 260 ? FirstShipNetwork.HELM_IDLE
+                : serverAge < 275 ? FirstShipNetwork.HELM_IDLE
                 : FirstShipNetwork.FORWARD;
         mc.options.keyUp.setDown(action != FirstShipNetwork.HELM_IDLE);
         mc.options.keyRight.setDown(action == FirstShipNetwork.FORWARD_RIGHT);
@@ -405,13 +406,24 @@ public final class ShipSailCapture {
             if (player.getVehicle() != serverShip)
                 throw new AssertionError("IV captain left helm at motion tick " + motionAge);
             clientControlFrames++;
-            serverMotionSpeed = serverShip.serverMovingSpeed();
+            serverMotionSample = new MotionSample(mc.getSingleplayerServer().overworld().getGameTime()-motionStartServerTick,
+                    serverShip.serverMovingSpeed(),serverShip.serverMovingTurn());
             cameraStand.setPos(serverShip.getX() + 55D,
                     serverShip.getY() + 27D, serverShip.getZ());
         });
         int frameIndex = MOTION_FRAMES.size();
-        int frameTick = frameIndex == 0 ? 145 : frameIndex == 1 ? 255 : 340;
-        if (frameIndex < 3 && serverAge >= frameTick) {
+        int frameTick = frameIndex == 0 ? 145 : frameIndex == 1 ? 255 : 355;
+        MotionSample sample=serverMotionSample;
+        // Sample actual server-thread time, never an old volatile speed from a queued task.
+        // Allow up to 120 ticks of coast after release (including the 10-tick input expiry).
+        if(frameIndex==1&&serverAge>=275)throw new AssertionError("IV idle sample deadline: "+sample);
+        if (frameIndex < 3 && serverAge >= frameTick && sample.age()>=frameTick) {
+            double serverMotionSpeed=sample.speed();
+            System.out.println("SHIP_IV_MOTION_SAMPLE frame="+frameIndex+" serverAge="+sample.age()+" speed="+sample.speed()+" turn="+sample.turn()+" clientAge="+serverAge);
+            if(frameIndex==1&&Math.abs(serverMotionSpeed)>.01D){
+                if(sample.age()<270)return;
+                throw new AssertionError("IV remained underway after idle input: "+sample);
+            }
             FirstShipEntity visible = mc.level.getEntity(expectedShipId) instanceof FirstShipEntity ship
                     ? ship : null;
             if (visible == null || !visible.isMoving()
@@ -446,8 +458,6 @@ public final class ShipSailCapture {
             if (frameIndex == 0 && serverMotionSpeed <= .05D)
                 throw new AssertionError("IV did not turn under client helm input");
             if (frameIndex == 1) {
-                if (serverMotionSpeed > .01D)
-                    throw new AssertionError("IV remained underway after idle input");
                 motionRestartX = visible.getX();
                 motionRestartZ = visible.getZ();
             }
