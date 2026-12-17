@@ -294,6 +294,27 @@
       "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630/job/154130752876",
       "scope": "18 of 19 capture jobs passed, one part-06 incomplete batch; strict geometry failed on historical pre-fix SHA; current complete audit required. QA-D010."
+    },
+    {
+      "name": "Weapon loadout native accessory suite",
+      "status": "PASS",
+      "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779789",
+      "scope": "All 140 required GameTests passed; suite includes two new native loadout controls."
+    },
+    {
+      "name": "Weapon native regression with historical trophy fixture",
+      "status": "FAIL",
+      "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779770",
+      "scope": "57 complete; 1 required failure trophyNativePlacementAndUpperRemoval: obstruction outside current compact footprint. Remaining 56 passed."
+    },
+    {
+      "name": "Weapon visual smoke and strict geometry",
+      "status": "PASS",
+      "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779219",
+      "scope": "Strict geometry passed; actual capture checked=6; art review required."
     }
   ]
 }

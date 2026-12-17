@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-weapon-loadouts.yml'
       - 'tools/accessories278-tests/org/slavicmyths/verify/WeaponLoadoutGameTests.java'
+      - 'tools/weapon-tests/**'
   workflow_dispatch:
 permissions:
   contents: read

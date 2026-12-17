@@ -38,3 +38,5 @@
 ## Точка продолжения
 
 Первый workflow [50024113273](https://github.com/Deserag/slavic-myths/actions/runs/50024113273), SHA ec809e63b1f093c873db6037cdde523ab62e9b06: strict geometry и capture 6 ID PASS (art review required); accessories job PASS; weapons job FAIL (runner сообщает только nonzero exit; причина пока не установлена). Две новые четырёхсостоянийные проверки находятся в WeaponLoadoutGameTests.java. Следующее: вывести подробный лог нативного набора в job, установить причину FAIL, расширить тесты урона/лечения/снятия/изолированных игроков; полный visual regression отдельно. Реестр: ../catalog.json, история: ../results/defects.json и ../results/verified.json.
+
+Уточнение по артефактам 50024113273: weapons 56/57, единственный отказ — устаревший тест трофея (проверял 3x3x3 вместо 3x2x2 после be4f2ee8); accessories 140/140. Исправлен только контракт теста, новый результат обязателен. Расширенная группа и полный visual regression запущены на 4aa4c962: [loadouts](https://github.com/Deserag/slavic-myths/actions/runs/50027768322), [visual](https://github.com/Deserag/slavic-myths/actions/runs/50027768321).

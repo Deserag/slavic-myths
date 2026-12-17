@@ -107,6 +107,17 @@
       "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630/job/154130752876",
       "next": "Inspect partial capture artifacts and rerun full visual audit on final candidate; preserve historical failures."
+    },
+    {
+      "id": "QA-WEAPON-TROPHY-001",
+      "area": "03-equipment",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Historical weapon suite: obsolete trophy footprint after approved resize, obstruction placed outside the actual Nine-Mor volume; fixture updated to independent compact dimensions, rerun required.",
+      "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779770",
+      "next": "Verify rejection within 3x2x2, acceptance outside, exact occupied cells and one drop; owl 3x2x2. No production changes."
     }
   ]
 }

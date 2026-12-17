@@ -69,18 +69,19 @@ public final class Issue217GameTests {
    var stack=new ItemStack(TrophyHeads.ITEMS.get(kind).get());p.setItemInHand(InteractionHand.MAIN_HAND,stack);
    // A blocked large footprint must reject the entire placement without consuming an item.
    if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
-    var obstruction=root.offset(2,2,2);w.setBlock(obstruction,Blocks.STONE.defaultBlockState(),3);
+    // Approved compact north/south footprint: 3 x 2 x 2 (width, height, depth).
+    var obstruction=root.offset(2,1,1);w.setBlock(obstruction,Blocks.STONE.defaultBlockState(),3);
     var rejected=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
     t.assertTrue(!rejected.consumesAction()&&stack.getCount()==1&&w.getBlockState(root).isAir(),"Obstructed nine-head trophy was accepted");
     w.setBlock(obstruction,Blocks.AIR.defaultBlockState(),3);
    }
-   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT)w.setBlock(root.offset(3,2,2),Blocks.STONE.defaultBlockState(),3);
+   if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT)w.setBlock(root.offset(3,1,1),Blocks.STONE.defaultBlockState(),3);
    var result=stack.useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit));
    t.assertTrue(result.consumesAction(),"Head placement rejected "+kind);
    if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
-    t.assertTrue(w.getBlockState(root.offset(3,2,2)).is(Blocks.STONE),"Nine-head trophy overwrote outside obstacle");
-    w.setBlock(root.offset(3,2,2),Blocks.AIR.defaultBlockState(),3);
-    for(int x=0;x<5;x++)for(int z=0;z<5;z++)for(int y=0;y<6;y++)if(x>=3||z>=3||y>=3)t.assertTrue(w.getBlockState(root.offset(x,y,z)).isAir(),"Nine-head trophy exceeded compact footprint");
+    t.assertTrue(w.getBlockState(root.offset(3,1,1)).is(Blocks.STONE),"Nine-head trophy overwrote outside obstacle");
+    w.setBlock(root.offset(3,1,1),Blocks.AIR.defaultBlockState(),3);
+    for(int x=0;x<5;x++)for(int z=0;z<5;z++)for(int y=0;y<6;y++)if(x>=3||z>=2||y>=2)t.assertTrue(w.getBlockState(root.offset(x,y,z)).isAir(),"Nine-head trophy exceeded compact footprint");
    }
    var block=TrophyHeads.BLOCKS.get(kind).get();
    t.assertTrue(w.getBlockState(root).is(block)&&w.getBlockEntity(root)!=null,"Native head tile missing "+kind);
@@ -88,10 +89,10 @@ public final class Issue217GameTests {
    var occupied=new LinkedHashMap<BlockPos,net.minecraft.world.level.block.Block>();
    occupied.put(root,block);
    if(kind==TrophyHeads.Kind.NINE_MOR_SERPENT){
-    for(int x=0;x<3;x++)for(int z=0;z<3;z++)for(int y=0;y<3;y++)
+    for(int x=0;x<(facing.getAxis()==Direction.Axis.X?2:3);x++)for(int z=0;z<(facing.getAxis()==Direction.Axis.X?3:2);z++)for(int y=0;y<2;y++)
      occupied.put(root.offset(x,y,z),y==0?block:TrophyHeads.NINE_RESERVE.get());
    }else if(kind==TrophyHeads.Kind.WINTER_OWL){
-    for(int x=0;x<4;x++)for(int z=0;z<3;z++)for(int y=0;y<3;y++)
+    for(int x=0;x<3;x++)for(int z=0;z<2;z++)for(int y=0;y<2;y++)
      occupied.put(root.relative(facing.getClockWise(),x).relative(facing.getOpposite(),z).above(y),block);
    }else if(kind==TrophyHeads.Kind.MOROVOY_RAVEN){
     occupied.put(root.relative(facing),block);
