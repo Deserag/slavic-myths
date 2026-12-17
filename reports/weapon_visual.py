@@ -79,13 +79,114 @@ def geometry(node, seen=(), context="held"):
     return parts
 
 
+def subtract(a, b):
+    return tuple(x-y for x,y in zip(a,b))
+
+
+def dot(a,b):
+    return sum(x*y for x,y in zip(a,b))
+
+
+def cross(a,b):
+    return (a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+
+
+def unit(a):
+    length=math.sqrt(dot(a,a))
+    return tuple(x/length for x in a) if length>1e-10 else None
+
+
+def rotated_point(p, rotation):
+    if not rotation or not rotation.get("angle"):
+        return tuple(p)
+    axis="xyz".index(rotation["axis"])
+    i,j=(axis+1)%3,(axis+2)%3
+    c,s=math.cos(math.radians(rotation["angle"])),math.sin(math.radians(rotation["angle"]))
+    origin=rotation["origin"]
+    q=list(subtract(p,origin))
+    a,b=q[i],q[j]
+    q[i],q[j]=a*c-b*s,a*s+b*c
+    if rotation.get("rescale"):
+        q[i]/=c
+        q[j]/=c
+    return tuple(x+y for x,y in zip(q,origin))
+
+
+def polygon_area(p):
+    return sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(p,p[1:]+p[:1]))/2
+
+
+def intersection_area(a,b):
+    # Convex polygon clipping in the common face plane.
+    if polygon_area(b)<0:
+        b=b[::-1]
+    eps=1e-7
+    p=a[:]
+    for u,v in zip(b,b[1:]+b[:1]):
+        def side(x):
+            return (v[0]-u[0])*(x[1]-u[1])-(v[1]-u[1])*(x[0]-u[0])
+        out=[]
+        for q,r in zip(p,p[1:]+p[:1]):
+            d,e=side(q),side(r)
+            if d>=-eps:
+                out.append(q)
+            if (d>eps and e < -eps) or (d < -eps and e>eps):
+                out.append(tuple(x+(y-x)*d/(d-e) for x,y in zip(q,r)))
+        p=out
+        if len(p)<3:
+            return 0
+    return abs(polygon_area(p))
+
+
+def rotated_overlaps(elements):
+    """Count same-facing coplanar face pairs involving a rotated cuboid."""
+    planes=collections.defaultdict(list)
+    for i,e in enumerate(elements):
+        a,b=e["from"],e["to"]
+        if len(a)!=3 or len(b)!=3 or not all(math.isfinite(x) for x in a+b) or any(x>=y for x,y in zip(a,b)):
+            continue
+        r=e.get("rotation")
+        for d in e.get("faces",{}):
+            if d not in DIRECTIONS:
+                continue
+            axis,side=DIRECTIONS[d]
+            j,k=(axis+1)%3,(axis+2)%3
+            points=[]
+            for u,v in ((0,0),(1,0),(1,1),(0,1)):
+                p=list(a)
+                p[axis]=(a,b)[side][axis]
+                p[j]=(a,b)[u][j]
+                p[k]=(a,b)[v][k]
+                points.append(rotated_point(p,r))
+            if not side:
+                points.reverse()
+            n=unit(cross(subtract(points[1],points[0]),subtract(points[2],points[0])))
+            if n is None:
+                continue
+            key=tuple(round(x,6) for x in n)+(round(dot(n,points[0]),6),)
+            planes[key].append((i,bool(r and r.get("angle")),points,n))
+    count=0
+    for group in planes.values():
+        rotated=[a for a in group if a[1]]
+        for i,_,a,n in rotated:
+            u=unit(subtract(a[1],a[0]))
+            v=cross(n,u)
+            project=lambda points:[(dot(p,u),dot(p,v)) for p in points]
+            pa=project(a)
+            for j,is_rotated,b,_ in group:
+                if i==j or is_rotated and j<i:
+                    continue
+                count+=int(intersection_area(pa,project(b))>1e-5)
+    return count
+
+
 def element_metrics(elements):
     planes = collections.defaultdict(list)
     coords, boxy, face_count, invalid, rotated = [], 0, 0, 0, 0
     exact = coplanar = 0
     for e in elements:
         a, b = e["from"], e["to"]
-        if len(a) != 3 or len(b) != 3 or not all(math.isfinite(x) for x in a+b) or any(x>y for x,y in zip(a,b)):
+        if len(a) != 3 or len(b) != 3 or not all(math.isfinite(x) for x in a+b) or any(x>y or x < -16 or y > 32 for x,y in zip(a,b)):
             invalid += 1
             continue
         coords.extend((a,b))
@@ -110,16 +211,18 @@ def element_metrics(elements):
                     coplanar += 1
                     exact += int(old==rect and olddir==direction)
             planes[key].append((rect,direction))
+    rotated_conflicts=rotated_overlaps(elements) if rotated else 0
+    coplanar+=rotated_conflicts
     bounds = [round(max(c[i] for c in coords)-min(c[i] for c in coords),4) for i in range(3)] if coords else []
     return dict(elements=len(elements), faces=face_count, bounds_unrotated=bounds, compact_box_fraction=round(boxy/max(1,len(elements)),3),
-                coplanar_candidates=coplanar, duplicate_faces=exact, invalid_elements=invalid, rotated_elements=rotated)
+                coplanar_candidates=coplanar, duplicate_faces=exact, invalid_elements=invalid, rotated_elements=rotated, rotated_conflicts=rotated_conflicts)
 
 
 def obj_metrics(location):
     p=resource(location,kind="",suffix="")
     if not p:
         raise ValueError("Missing OBJ "+location)
-    vertices, faces, seen, duplicates, invalid = [], 0, set(), 0, 0
+    vertices, faces, seen, duplicates, invalid, opposing = [], 0, {}, 0, 0, 0
     for line in p.read_text(encoding="utf-8").splitlines():
         bits=line.split()
         if not bits: continue
@@ -132,13 +235,20 @@ def obj_metrics(location):
             indices=[int(x.split("/")[0]) for x in bits[1:]]
             try:
                 if len(indices)<3 or any(i==0 or i>len(vertices) or i < -len(vertices) for i in indices): raise ValueError("Invalid face")
-                poly=tuple(sorted(vertices[i-1 if i>0 else i] for i in indices))
-                duplicates+=int(poly in seen)
-                seen.add(poly)
+                points=[vertices[i-1 if i>0 else i] for i in indices]
+                poly=tuple(sorted(points))
+                normal=unit(cross(subtract(points[1],points[0]),subtract(points[2],points[0])))
+                if normal is None:
+                    invalid+=1
+                    continue
+                if poly in seen:
+                    duplicates+=int(any(dot(normal,n)>0.999999 for n in seen[poly]))
+                    opposing+=int(any(dot(normal,n)<-0.999999 for n in seen[poly]))
+                seen.setdefault(poly,[]).append(normal)
             except (ValueError,IndexError):
                 invalid+=1
     if not vertices or not faces: raise ValueError("Empty OBJ "+location)
-    return dict(vertices=len(vertices),faces=faces,duplicate_faces=duplicates,invalid_elements=invalid,
+    return dict(vertices=len(vertices),faces=faces,duplicate_faces=duplicates,opposing_exact_faces=opposing,invalid_elements=invalid,
                 bounds=[round(max(v[i] for v in vertices)-min(v[i] for v in vertices),5) for i in range(3)]), sorted(seen)
 
 
@@ -171,10 +281,10 @@ def scan():
                     shape=[(e["from"],e["to"],e.get("rotation"),sorted(e.get("faces",{}))) for e in data]
                     shapes.append((kind,sorted(digest(e) for e in shape),transform))
                     if m["coplanar_candidates"]: row["warnings"].append("COPLANAR_REVIEW")
-                    if m["rotated_elements"]: row["warnings"].append("ROTATED_SURFACES_REQUIRE_REVIEW")
                     if m["elements"]>=40 and m["compact_box_fraction"]>=.35: row["warnings"].append("BLOCKY_SHAPE_REVIEW")
                 elif kind=="obj":
                     m,shape=obj_metrics(data);row["metrics"].append(m)
+                    if m["opposing_exact_faces"]: row["warnings"].append("OBJ_OPPOSING_FACE_REVIEW")
                     shapes.append((kind,shape,transform))
                 elif kind=="renderer":
                     row["warnings"].append("CUSTOM_RENDERER_REVIEW")
@@ -387,7 +497,7 @@ def main():
     parser.add_argument("--id",action="append")
     parser.add_argument("--batch-size",type=int,default=10)
     parser.add_argument("--bundle",type=Path,help="Copy the evidence ZIP to a requested path")
-    parser.add_argument("--strict-geometry",action="store_true",help="Fail on same-facing coplanar candidates and exact duplicate faces; rotated/OBJ partial overlaps require separate review")
+    parser.add_argument("--strict-geometry",action="store_true",help="Fail on same-facing cuboid coplanar candidates (including rotations) and exact OBJ duplicates; partial OBJ intersections require review")
     parser.add_argument("--include-shared",action="store_true",help="Include shared geometry only if explicitly requested")
     args=parser.parse_args()
     if args.batch_size<1:parser.error("batch size must be positive")
