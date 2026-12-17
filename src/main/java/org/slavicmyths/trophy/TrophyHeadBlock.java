@@ -30,7 +30,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   @Override public String getSerializedName(){return name;}
  }
  public static final EnumProperty<Cell> CELL=EnumProperty.create("cell",Cell.class);
- private static boolean nineCell(Cell cell){return cell.dx<TrophyHeads.NINE_WIDTH&&cell.dz<TrophyHeads.NINE_WIDTH;}
+ public static boolean nineCell(Cell cell,Direction face){return cell.dx<(face.getAxis()==Direction.Axis.X?TrophyHeads.NINE_DEPTH:TrophyHeads.NINE_WIDTH)&&cell.dz<(face.getAxis()==Direction.Axis.X?TrophyHeads.NINE_WIDTH:TrophyHeads.NINE_DEPTH);}
  private boolean nineMor(){return kind==TrophyHeads.Kind.NINE_MOR_SERPENT;}
  private static BlockPos nineAnchor(BlockPos pos,BlockState state){Cell cell=state.getValue(CELL);return pos.offset(-cell.dx,0,-cell.dz);}
 
@@ -47,6 +47,9 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  public static int owlIndex(BlockState s){return s.getValue(CELL).ordinal()+(s.getValue(HALF)==DoubleBlockHalf.UPPER?24:0);}
  private BlockState owlCell(BlockState s,int index){return s.setValue(CELL,Cell.values()[index%24]).setValue(HALF,index>=24?DoubleBlockHalf.UPPER:DoubleBlockHalf.LOWER);}
  private static BlockPos owlAnchor(BlockPos p,BlockState s){return p.subtract(owlPos(BlockPos.ZERO,s.getValue(FACING),owlIndex(s)));}
+ public static boolean validOwlCell(int i){return i>=0&&i<24&&i%4<3&&i/4%3<2;}
+ private boolean oldTallKind(){return kind==TrophyHeads.Kind.LIKHO||kind==TrophyHeads.Kind.MOR_LIKHO||kind==TrophyHeads.Kind.PODZEMNIK;}
+ public boolean legacy(BlockState s){return owl()&&!validOwlCell(owlIndex(s))||nineMor()&&!nineCell(s.getValue(CELL),s.getValue(FACING))||oldTallKind()&&s.getValue(HALF)==DoubleBlockHalf.UPPER;}
  private boolean ravenLong(){return kind==TrophyHeads.Kind.MOROVOY_RAVEN;}
  public TrophyHeadBlock(TrophyHeads.Kind k){this(k,Properties.of().strength(3).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));}
  private TrophyHeadBlock(TrophyHeads.Kind k,Properties p){super(p);kind=k;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER).setValue(QUARTER,Quarter.NW).setValue(CELL,Cell.A));}
@@ -56,10 +59,10 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  @Override public BlockState rotate(BlockState s,Rotation r){return s.setValue(FACING,r.rotate(s.getValue(FACING)));}
  @Override public BlockState mirror(BlockState s,Mirror m){return rotate(s,m.getRotation(s.getValue(FACING)));}
  @Override public BlockState getStateForPlacement(BlockPlaceContext c){
-  if(owl()){var w=c.getLevel();var anchor=c.getClickedPos();Direction face=c.getHorizontalDirection().getOpposite();for(int i=0;i<36;i++){BlockPos at=owlPos(anchor,face,i);if(!w.hasChunkAt(at)||at.getY()<w.getMinBuildHeight()||at.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(at)||!w.getBlockState(at).canBeReplaced(c)||c.getPlayer()!=null&&!c.getPlayer().mayUseItemAt(at,c.getClickedFace(),c.getItemInHand()))return null;}return defaultBlockState().setValue(FACING,face);}
+  if(owl()){var w=c.getLevel();var anchor=c.getClickedPos();Direction face=c.getHorizontalDirection().getOpposite();for(int i=0;i<36;i++){if(!validOwlCell(i))continue;BlockPos at=owlPos(anchor,face,i);if(!w.hasChunkAt(at)||at.getY()<w.getMinBuildHeight()||at.getY()>=w.getMaxBuildHeight()||!w.getWorldBorder().isWithinBounds(at)||!w.getBlockState(at).canBeReplaced(c)||c.getPlayer()!=null&&!c.getPlayer().mayUseItemAt(at,c.getClickedFace(),c.getItemInHand()))return null;}return defaultBlockState().setValue(FACING,face);}
   if(nineMor()){
-   var world=c.getLevel();BlockPos anchor=c.getClickedPos();
-   for(Cell cell:Cell.values())if(nineCell(cell))for(int y=0;y<TrophyHeads.NINE_HEIGHT;y++){BlockPos at=anchor.offset(cell.dx,y,cell.dz);
+   var world=c.getLevel();BlockPos anchor=c.getClickedPos();Direction face=c.getHorizontalDirection().getOpposite();
+   for(Cell cell:Cell.values())if(nineCell(cell,face))for(int y=0;y<TrophyHeads.NINE_HEIGHT;y++){BlockPos at=anchor.offset(cell.dx,y,cell.dz);
     if(!world.hasChunkAt(at)||at.getY()>=world.getMaxBuildHeight()||!world.getWorldBorder().isWithinBounds(at)||!world.getBlockState(at).canBeReplaced(c)||c.getPlayer()!=null&&!c.getPlayer().mayUseItemAt(at,c.getClickedFace(),c.getItemInHand()))return null;
    }
    return defaultBlockState().setValue(FACING,c.getHorizontalDirection().getOpposite());
@@ -89,11 +92,11 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  }
  @Override public void setPlacedBy(Level w,BlockPos p,BlockState s,LivingEntity e,ItemStack stack){
   if(w.isClientSide)return;
-  if(owl()){for(int i=1;i<36;i++)w.setBlock(owlPos(p,s.getValue(FACING),i),owlCell(s,i),3);return;}
+  if(owl()){for(int i=1;i<36;i++)if(validOwlCell(i))w.setBlock(owlPos(p,s.getValue(FACING),i),owlCell(s,i),3);return;}
   if(nineMor()){
-   for(Cell cell:Cell.values())if(cell!=Cell.A&&nineCell(cell))w.setBlock(p.offset(cell.dx,0,cell.dz),s.setValue(CELL,cell),3);
+   for(Cell cell:Cell.values())if(cell!=Cell.A&&nineCell(cell,s.getValue(FACING)))w.setBlock(p.offset(cell.dx,0,cell.dz),s.setValue(CELL,cell),3);
    BlockState reserve=TrophyHeads.NINE_RESERVE.get().defaultBlockState();
-   for(int y=1;y<TrophyHeads.NINE_HEIGHT;y++)for(Cell cell:Cell.values())if(nineCell(cell)){
+   for(int y=1;y<TrophyHeads.NINE_HEIGHT;y++)for(Cell cell:Cell.values())if(nineCell(cell,s.getValue(FACING))){
     w.setBlock(p.offset(cell.dx,y,cell.dz),reserve.setValue(TrophyHeadReserveBlock.CELL,cell).setValue(TrophyHeadReserveBlock.Y_OFFSET,y),3);
    }
    return;
@@ -120,13 +123,14 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
    default->Shapes.empty();
   };
  }
- @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){if(owl()||nineMor())return Block.box(0,0,0,16,16,16);if(ravenLong())return ravenShape(s);if(kind.wide())return Block.box(0,0,0,16,12,16);if(singleZmeyHead())return ZMEY_SHAPE;var b=kind.bounds();int offset=s.getValue(HALF)==DoubleBlockHalf.UPPER?1:0;double bottom=Math.max(0,b[1]-offset),top=Math.min(1,b[4]-offset);if(top<=bottom)return Shapes.empty();if(s.getValue(FACING).getAxis()==Direction.Axis.X)return Shapes.box(b[2],bottom,b[0],b[5],top,b[3]);return Shapes.box(b[0],bottom,b[2],b[3],top,b[5]);}
+ @Override public VoxelShape getShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){if(legacy(s))return Shapes.empty();if(owl()||nineMor())return Block.box(0,0,0,16,16,16);if(ravenLong())return ravenShape(s);if(kind.wide())return Block.box(0,0,0,16,12,16);if(singleZmeyHead())return ZMEY_SHAPE;var b=kind.bounds();int offset=s.getValue(HALF)==DoubleBlockHalf.UPPER?1:0;double bottom=Math.max(0,b[1]-offset),top=Math.min(1,b[4]-offset);if(top<=bottom)return Shapes.empty();if(s.getValue(FACING).getAxis()==Direction.Axis.X)return Shapes.box(b[2],bottom,b[0],b[5],top,b[3]);return Shapes.box(b[0],bottom,b[2],b[3],top,b[5]);}
  @Override public VoxelShape getCollisionShape(BlockState s,BlockGetter w,BlockPos p,CollisionContext c){if(ravenLong())return ravenShape(s);if(kind.wide())return Block.box(0,0,0,16,12,16);return singleZmeyHead()?ZMEY_SHAPE:super.getCollisionShape(s,w,p,c);}
  /** The factory and BlockState.hasBlockEntity must agree for every possible state. */
  public boolean ownsBlockEntity(BlockState s){return (!owl()||owlIndex(s)==0)&&s.getValue(HALF)==DoubleBlockHalf.LOWER&&(!kind.wide()||s.getValue(QUARTER)==Quarter.NW)&&(!nineMor()||s.getValue(CELL)==Cell.A);}
  @Override public BlockEntity newBlockEntity(BlockPos p,BlockState s){return ownsBlockEntity(s)?new Tile(p,s):null;}
  private BlockPos anchor(BlockPos p,BlockState s){return s.getValue(HALF)==DoubleBlockHalf.UPPER?p.below():p;}
  @Override public BlockState playerWillDestroy(Level w,BlockPos p,BlockState s,Player player){
+  if(legacy(s))return super.playerWillDestroy(w,p,s,player);
   if(owl()){if(!w.isClientSide&&player.isCreative()&&owlIndex(s)!=0){BlockPos at=owlAnchor(p,s);BlockState core=w.getBlockState(at);if(core.is(this)&&owlIndex(core)==0&&core.getValue(FACING)==s.getValue(FACING))w.destroyBlock(at,false);}return super.playerWillDestroy(w,p,s,player);}
   if(nineMor()&&!w.isClientSide&&player.isCreative()&&s.getValue(CELL)!=Cell.A){BlockPos at=nineAnchor(p,s);if(w.getBlockState(at).is(this))w.destroyBlock(at,false);}
   if(ravenLong()&&!w.isClientSide&&player.isCreative()&&s.getValue(QUARTER)==Quarter.NE){
@@ -136,7 +140,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   if(kind.wide()&&!ravenLong()&&!w.isClientSide&&player.isCreative()&&s.getValue(QUARTER)!=Quarter.NW){BlockPos anchor=wideAnchor(p,s);if(w.getBlockState(anchor).is(this))w.destroyBlock(anchor,false);}if(!w.isClientSide&&player.isCreative()&&s.getValue(HALF)==DoubleBlockHalf.UPPER){var at=p.below();var lower=w.getBlockState(at);if(lower.is(this)&&lower.getValue(HALF)==DoubleBlockHalf.LOWER)w.destroyBlock(at,false);}return super.playerWillDestroy(w,p,s,player);}
  @Override protected void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving){
   super.onRemove(s,w,p,next,moving);
-  if(w.isClientSide||s.is(next.getBlock()))return;
+  if(w.isClientSide||s.is(next.getBlock())||legacy(s))return;
   if(owl()){BlockPos root=owlAnchor(p,s);Direction face=s.getValue(FACING);if(owlIndex(s)!=0){BlockState core=w.getBlockState(root);if(core.is(this)&&owlIndex(core)==0&&core.getValue(FACING)==face)w.destroyBlock(root,true);}else{breakBurst(w,p);for(int i=1;i<36;i++){BlockPos at=owlPos(root,face,i);BlockState other=w.getBlockState(at);if(other.is(this)&&owlIndex(other)==i&&other.getValue(FACING)==face)w.removeBlock(at,false);}}return;}
   if(nineMor()){
    if(s.getValue(CELL)==Cell.A){
@@ -181,7 +185,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
    return;
   }
   if(s.getValue(HALF)==DoubleBlockHalf.LOWER)breakBurst(w,p);
-  if(kind.height==1)return;
+  if(kind.height==1){if(oldTallKind()&&s.getValue(HALF)==DoubleBlockHalf.LOWER){var upper=w.getBlockState(p.above());if(upper.is(this)&&upper.getValue(HALF)==DoubleBlockHalf.UPPER&&upper.getValue(FACING)==s.getValue(FACING))w.removeBlock(p.above(),false);}return;}
   var at=s.getValue(HALF)==DoubleBlockHalf.LOWER?p.above():p.below();
   var other=w.getBlockState(at);
   if(other.is(this)&&other.getValue(HALF)!=s.getValue(HALF)&&other.getValue(FACING)==s.getValue(FACING)){
@@ -202,7 +206,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
 public net.minecraft.world.phys.AABB getRenderBoundingBox(){
  TrophyHeadBlock block=(TrophyHeadBlock)getBlockState().getBlock();
  if(block.owl())return new net.minecraft.world.phys.AABB(worldPosition).inflate(4);
- if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT)return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(TrophyHeads.NINE_WIDTH-1,TrophyHeads.NINE_HEIGHT-1,TrophyHeads.NINE_WIDTH-1);
+ if(block.kind==TrophyHeads.Kind.NINE_MOR_SERPENT){boolean eastWest=getBlockState().getValue(FACING).getAxis()==Direction.Axis.X;return new net.minecraft.world.phys.AABB(worldPosition).expandTowards((eastWest?TrophyHeads.NINE_DEPTH:TrophyHeads.NINE_WIDTH)-1,TrophyHeads.NINE_HEIGHT-1,(eastWest?TrophyHeads.NINE_WIDTH:TrophyHeads.NINE_DEPTH)-1);}
  if(block.kind==TrophyHeads.Kind.MOROVOY_RAVEN){Direction face=getBlockState().getValue(FACING);return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(face.getStepX(),0,face.getStepZ()).inflate(.125);}
  return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(block.kind.wide()?1:0,block.kind.height-1,block.kind.wide()?1:0);
 }}

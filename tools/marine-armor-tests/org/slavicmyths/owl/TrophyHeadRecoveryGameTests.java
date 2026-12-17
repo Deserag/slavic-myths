@@ -56,13 +56,13 @@ public final class TrophyHeadRecoveryGameTests {
         t.assertTrue(TrophyHeadDrops.kind("winter_owl",false,false)==TrophyHeads.Kind.WINTER_OWL,"Missing owl reward");
         t.assertTrue(TrophyHeadDrops.kind("winter_owl_spirit",false,false)==null,"Spirit must not drop boss trophy");
         for(Direction direction:new Direction[]{Direction.NORTH,Direction.EAST,Direction.SOUTH,Direction.WEST}){
-            recover(t,TrophyHeads.Kind.WINTER_OWL,35,direction);
+            recover(t,TrophyHeads.Kind.WINTER_OWL,18,direction);
         }
         recover(t,TrophyHeads.Kind.WINTER_OWL,0,Direction.NORTH);t.succeed();
     }
     @GameTest(template="empty") public static void olderTrophiesRecover(GameTestHelper t){
         recover(t,TrophyHeads.Kind.NORTH_WOLVERINE,0,Direction.NORTH);
-        recover(t,TrophyHeads.Kind.LIKHO,1,Direction.NORTH);
+        recover(t,TrophyHeads.Kind.LIKHO,0,Direction.NORTH);
         recover(t,TrophyHeads.Kind.MOROVOY_RAVEN,1,Direction.NORTH);
         recover(t,TrophyHeads.Kind.MOROVOY_RAVEN,0,Direction.NORTH);
         recover(t,TrophyHeads.Kind.MOROVOY_FIRE_ZMEY,1,Direction.NORTH);

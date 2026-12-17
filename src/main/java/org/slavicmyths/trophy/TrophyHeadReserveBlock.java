@@ -36,13 +36,20 @@ public final class TrophyHeadReserveBlock extends Block {
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
     @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) { return CELL_SHAPE; }
 
-    private BlockPos anchor(BlockPos pos, BlockState state) {
+    public static BlockPos anchor(BlockPos pos, BlockState state) {
         TrophyHeadBlock.Cell cell = state.getValue(CELL);
         return pos.offset(-cell.dx, -state.getValue(Y_OFFSET), -cell.dz);
     }
 
+    public static boolean legacy(BlockState state, Level world, BlockPos pos) {
+        if(state.getValue(Y_OFFSET)>=TrophyHeads.NINE_HEIGHT)return true;
+        BlockPos at=anchor(pos,state);if(!world.hasChunkAt(at))return false;
+        BlockState core=world.getBlockState(at);
+        return !core.is(TrophyHeads.BLOCKS.get(TrophyHeads.Kind.NINE_MOR_SERPENT).get())||core.getValue(CELL)!=TrophyHeadBlock.Cell.A||!TrophyHeadBlock.nineCell(state.getValue(CELL),core.getValue(TrophyHeadBlock.FACING));
+    }
+
     @Override public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
-        if (!world.isClientSide && player.isCreative()) {
+        if (!world.isClientSide && player.isCreative() && !legacy(state,world,pos)) {
             BlockPos anchor = anchor(pos, state);
             if (world.hasChunkAt(anchor)) {
                 BlockState core = world.getBlockState(anchor);
@@ -54,7 +61,7 @@ public final class TrophyHeadReserveBlock extends Block {
 
     @Override protected void onRemove(BlockState state, Level world, BlockPos pos, BlockState next, boolean moving) {
         super.onRemove(state, world, pos, next, moving);
-        if (world.isClientSide || next.is(this)) return;
+        if (world.isClientSide || next.is(this) || legacy(state,world,pos)) return;
         BlockPos anchor = anchor(pos, state);
         if (!world.hasChunkAt(anchor)) return;
         BlockState core = world.getBlockState(anchor);

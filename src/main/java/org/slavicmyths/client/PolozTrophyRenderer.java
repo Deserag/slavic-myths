@@ -15,25 +15,25 @@ import org.slavicmyths.poloz.*;
 public final class PolozTrophyRenderer implements BlockEntityRenderer<PolozTrophy.Tile> {
  private static final net.minecraft.resources.ResourceLocation TEXTURE=PolozContent.id("textures/entity/great_poloz_head.png");
  private final ModelPart head=PolozRenderer.head();
+ private final TrophyModelFit fit=TrophyModelFit.measure(24,i->{float time=i*17F;head.yRot=(float)Math.sin(time*.026F)*.046F;head.getChild("jaw").xRot=-.08F-.24F*(.5F+.5F*(float)Math.sin(time*.078F));try{var cap=new TrophyHeadsClient.Capture();head.render(new PoseStack(),cap,15728880,0);return cap.bounds();}finally{head.yRot=0;head.getChild("jaw").xRot=0;}},2,2,3);
  public PolozTrophyRenderer(BlockEntityRendererProvider.Context c){}
 
  @Override public void render(PolozTrophy.Tile tile,float partial,PoseStack pose,MultiBufferSource buffer,int light,int overlay){
   float time=tile.getLevel()==null?0:tile.getLevel().getGameTime()+partial;
   var facing=tile.getBlockState().getValue(PolozTrophy.FACING);
-  var offset=PolozTrophy.offset(facing,13);
+  var offset=PolozTrophy.offset(facing,1);
   head.yRot=(float)Math.sin(time*.026F)*.046F;
   head.getChild("jaw").xRot=-.08F-.24F*(.5F+.5F*(float)Math.sin(time*.078F));
   pose.pushPose();
   try{
-   pose.translate(.5+offset.getX(),0,.5+offset.getZ());
+   pose.translate(.5+offset.getX()+facing.getClockWise().getStepX()*.5,0,.5+offset.getZ()+facing.getClockWise().getStepZ()*.5);
    pose.mulPose(Axis.YP.rotationDegrees(180-facing.toYRot()));
-   pose.translate(0,0,.2);
-   pose.scale(3,3.5F,3);
+   fit.apply(pose);
    head.render(pose,buffer.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),light,overlay);
    for(int side:new int[]{-1,1})head.getChild("eye"+side).render(pose,buffer.getBuffer(RenderType.eyes(TEXTURE)),0xF000F0,overlay);
   }finally{pose.popPose();head.yRot=0;head.getChild("jaw").xRot=0;}
   if(tile.getLevel() instanceof ClientLevel world&&!Minecraft.getInstance().isPaused()&&Minecraft.getInstance().player!=null){
-   double cx=tile.getBlockPos().getX()+.5+offset.getX(),cy=tile.getBlockPos().getY()+1.65,cz=tile.getBlockPos().getZ()+.5+offset.getZ();
+   double cx=tile.getBlockPos().getX()+.5+offset.getX(),cy=tile.getBlockPos().getY()+.9,cz=tile.getBlockPos().getZ()+.5+offset.getZ();
    if(Minecraft.getInstance().player.distanceToSqr(cx,cy,cz)<24*24){
     long tick=world.getGameTime();
     if(TrophyHeadFxRules.particleDue(tick,tile.clientLastFxTick,14)){
