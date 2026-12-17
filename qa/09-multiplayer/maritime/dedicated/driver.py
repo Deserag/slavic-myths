@@ -15,6 +15,19 @@ def main():
     for role in ("a","b"):
         p=root/role;p.mkdir(exist_ok=True)
         (p/"options.txt").write_text("onboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:20\npauseOnLostFocus:false\n")
+    # Each client extracts native libraries into its own directory. A previous
+    # run crashed in the dynamic loader while both clients initialized LWJGL.
+    for role, name in (("a","QaMpA"),("b","QaMpB")):
+        spec_path=root/(name+".json")
+        spec=json.loads(spec_path.read_text(encoding="utf-8"))
+        native=(root/role/"native-libs").resolve()
+        temp=(root/role/"tmp").resolve()
+        native.mkdir(exist_ok=True);temp.mkdir(exist_ok=True)
+        spec["command"][1:1]=["-Djava.io.tmpdir="+str(temp),
+            "-Dorg.lwjgl.system.SharedLibraryExtractPath="+str(native),
+            "-XX:ErrorFile="+str(root/role/"hs_err_pid%p.log"),
+            "-XX:-CreateCoredumpOnCrash"]
+        spec_path.write_text(json.dumps(spec,indent=2)+"\n",encoding="utf-8")
     s=d.start_server("initial");a=d.client("A","initial-a");b=d.client("B","initial-b")
     d.wait("initial lifecycle receipt",lambda:(root/"initial-result.txt").is_file(),[s,a,b],seconds=900)
     for p in (s,a,b):
@@ -43,6 +56,9 @@ if __name__=="__main__":
     try:main()
     except BaseException:
         d.diagnostics()
+        for role in ('a','b','server'):
+            for report in d.RUN.joinpath(role).glob('hs_err_pid*.log'):
+                d.RUN.joinpath(role+'-'+report.name).write_bytes(report.read_bytes())
         raise
     finally:
         for label,p in reversed(d.children):
