@@ -315,6 +315,13 @@
       "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779219",
       "scope": "Strict geometry passed; actual capture checked=6; art review required."
+    },
+    {
+      "name": "Expanded weapon loadout suite",
+      "status": "FAIL",
+      "commit": "4aa4c96226d773728da953c62143eb72a691e758",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
+      "scope": "144 GameTests complete, 143 passed; sole failure commanderActualSummonHealthAndDamage, expected 26 actual 20. Six specialized loadout cases did not appear among failures. No current SHA full PASS."
     }
   ]
 }

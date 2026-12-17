@@ -118,6 +118,17 @@
       "commit": "ec809e63b1f093c873db6037cdde523ab62e9b06",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50024113273/job/154204779770",
       "next": "Verify rejection within 3x2x2, acceptance outside, exact occupied cells and one drop; owl 3x2x2. No production changes."
+    },
+    {
+      "id": "QA-WEAPON-COMMANDER-001",
+      "area": "03-equipment",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Existing commander summon health check reports 20 instead of 26 HP on accessory job with new loadout tests; cause unknown; previous run passed. Separate RPG class owner should reproduce in isolation.",
+      "commit": "4aa4c96226d773728da953c62143eb72a691e758",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
+      "next": "Inspect commander summon ownership/attribute refresh and test isolation; do not change class balance or weaken assertion."
     }
   ]
 }

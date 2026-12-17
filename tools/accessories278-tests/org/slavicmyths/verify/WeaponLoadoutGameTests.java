@@ -395,4 +395,202 @@ public final class WeaponLoadoutGameTests {
                 "Arrow ring must not boost non-arrow frost magic");
         t.succeed();
     }
+
+    private static double sulitsaShot(GameTestHelper t, boolean runeAtLaunch, boolean runeAfterLaunch,
+                                       String accessorySlot, String accessoryId) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths", "iron_sulitsa"));
+        t.assertTrue(item instanceof org.slavicmyths.combat.ThrowingWeaponItem, "Iron sulitsa registry mismatch");
+        var stack = weapon(t, p, item, runeAtLaunch ? "trial_might" : null);
+        if (accessoryId != null) accessory(t, p, accessorySlot, accessoryId);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        var world = t.getLevel();
+        try {
+            t.assertTrue(item.use(world, p, hand).getResult().consumesAction() && p.isUsingItem(),
+                    "Sulitsa did not begin use");
+            item.releaseUsing(stack, world, p, stack.getUseDuration(p) - 20);
+            p.stopUsingItem();
+            var shots = world.getEntitiesOfClass(org.slavicmyths.combat.WeaponProjectile.class,
+                    p.getBoundingBox().inflate(10), a -> a.getOwner() == p && !a.isRemoved());
+            t.assertTrue(stack.isEmpty() && shots.size() == 1, "Throw must transfer exactly one stack");
+            var shot = shots.getFirst();
+            try {
+                var origin = shot.getPickupItemStackOrigin().copy();
+                t.assertTrue(origin.is(item) && origin.getDamageValue() == 1
+                        && Runes.has(origin, "trial_might") == runeAtLaunch, "Thrown weapon lost component state");
+                t.assertTrue(p.getCooldowns().isOnCooldown(item), "Throw cooldown absent");
+                weapon(t, p, ModItems.NIGHTINGALE_DAGGER.get(), runeAfterLaunch ? "trial_might" : null);
+                var aim = target.getBoundingBox().getCenter().subtract(shot.position()).normalize();
+                t.assertTrue(shot.getDeltaMovement().normalize().dot(aim) > .85, "Sulitsa launched in wrong direction");
+                shot.setDeltaMovement(aim.scale(2.5));
+                for (int tick = 0; tick < 16 && !shot.isRemoved() && target.getHealth() == 1000; tick++)
+                    shot.tick();
+                double damage = 1000 - target.getHealth();
+                t.assertTrue(damage > 0 && !shot.isRemoved(), "Sulitsa native collision or recovery failed");
+                // Force the recovery-ready state only after the actual hit, as in the older pickup regression.
+                shot.setNoPhysics(true);
+                shot.shakeTime = 0;
+                shot.playerTouch(p);
+                shot.playerTouch(p);
+                t.assertTrue(shot.isRemoved() && p.getInventory().countItem(item) == 1, "Repeated pickup duplicated weapon");
+                var recovered = p.getInventory().items.stream().filter(x -> x.is(item)).findFirst().orElseThrow();
+                t.assertTrue(ItemStack.matches(origin, recovered), "Recovered weapon lost rune or durability");
+                System.out.println("WEAPON_LOADOUT_SULITSA launch=" + runeAtLaunch + " current=" + runeAfterLaunch
+                        + " accessory=" + accessoryId + " actualHP=" + damage);
+                return damage;
+            } finally { shot.discard(); }
+        } finally { target.discard(); }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void sulitsaRuneAndHeavyweightFourWay(GameTestHelper t) {
+        double base = sulitsaShot(t, false, false, null, null);
+        near(t, base, 7, "Iron sulitsa base projectile damage");
+        near(t, sulitsaShot(t, true, false, null, null), base * 1.10, "Thrown rune with empty original hand");
+        near(t, sulitsaShot(t, false, false, "belt", "heavyweight_belt"), base * 1.30, "Throw with physical belt");
+        near(t, sulitsaShot(t, true, false, "belt", "heavyweight_belt"), base * 1.43,
+                "Thrown rune and belt exactly once");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void sulitsaDoesNotBorrowRuneOrArcherRing(GameTestHelper t) {
+        double base = sulitsaShot(t, false, false, null, null);
+        near(t, sulitsaShot(t, false, true, null, null), base, "Throw must not borrow a later dagger rune");
+        near(t, sulitsaShot(t, true, false, "ring", "archer_ring"), base * 1.10,
+                "Arrow-only ring must not boost thrown melee weapon");
+        t.succeed();
+    }
+
+    private static ItemStack chargeCrossbow(GameTestHelper t, ServerPlayer p, String id, String rune) {
+        var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("slavicmyths", id));
+        t.assertTrue(item instanceof net.minecraft.world.item.CrossbowItem, "Crossbow registry mismatch " + id);
+        var crossbow = weapon(t, p, item, rune);
+        p.getInventory().setItem(9, new ItemStack(net.minecraft.world.item.Items.ARROW, 2));
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+        t.assertTrue(item.use(t.getLevel(), p, hand).getResult().consumesAction() && p.isUsingItem(),
+                "Crossbow did not begin loading " + id);
+        item.releaseUsing(crossbow, t.getLevel(), p, crossbow.getUseDuration(p) - 30);
+        p.stopUsingItem();
+        t.assertTrue(net.minecraft.world.item.CrossbowItem.isCharged(crossbow)
+                && p.getInventory().countItem(net.minecraft.world.item.Items.ARROW) == 1
+                && arrows(t, p).isEmpty(), "Native charge must consume one arrow, without firing");
+        return crossbow;
+    }
+
+    private static double serpentCrossbowShot(GameTestHelper t, String rune, boolean ring) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        try {
+            var stack = chargeCrossbow(t, p, "serpent_crossbow", rune);
+            if (ring) accessory(t, p, "ring", "archer_ring");
+            stack.getItem().use(t.getLevel(), p, net.minecraft.world.InteractionHand.MAIN_HAND);
+            var shots = arrows(t, p);
+            t.assertTrue(shots.size() == 1 && !net.minecraft.world.item.CrossbowItem.isCharged(stack)
+                    && p.getInventory().countItem(net.minecraft.world.item.Items.ARROW) == 1
+                    && stack.getDamageValue() == 1, "Crossbow fire count, charge or durability mismatch");
+            var shot = shots.getFirst();
+            try {
+                var aim = target.getBoundingBox().getCenter().subtract(shot.position()).normalize();
+                t.assertTrue(shot.getDeltaMovement().normalize().dot(aim) > .85, "Crossbow fired away from target");
+                shot.setCritArrow(false);
+                shot.setDeltaMovement(aim.scale(2));
+                for (int tick = 0; tick < 16 && !shot.isRemoved() && target.getHealth() == 1000; tick++) shot.tick();
+                double damage = 1000 - target.getHealth();
+                t.assertTrue(damage > 0, "Crossbow did not hit");
+                System.out.println("WEAPON_LOADOUT_CROSSBOW rune=" + rune + " ring=" + ring + " actualHP=" + damage);
+                return damage;
+            } finally { shot.discard(); }
+        } finally { target.discard(); }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void serpentCrossbowRuneAndArcherFourWay(GameTestHelper t) {
+        double base = serpentCrossbowShot(t, null, false);
+        t.assertTrue(base >= 32, "Regular serpent crossbow lost its minimum 32 HP");
+        near(t, serpentCrossbowShot(t, "trial_might", false), base * 1.10, "Crossbow rune");
+        near(t, serpentCrossbowShot(t, null, true), base + 2, "Crossbow ring");
+        near(t, serpentCrossbowShot(t, "trial_might", true), (base + 2) * 1.10, "Crossbow combined bonuses");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void threeBreathCrossbowModesAndVolleyAccounting(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        try {
+            var stack = chargeCrossbow(t, p, "three_breath_crossbow", "trial_might");
+            accessory(t, p, "ring", "archer_ring");
+            var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+            p.setShiftKeyDown(true);
+            for (int expected : new int[]{1, 2, 0}) {
+                stack.getItem().use(t.getLevel(), p, hand);
+                t.assertTrue(org.slavicmyths.gorynych.SerpentCrossbow.state(stack).getInt("Mode") == expected
+                        && net.minecraft.world.item.CrossbowItem.isCharged(stack)
+                        && stack.getDamageValue() == 0 && arrows(t, p).isEmpty(),
+                        "Shift mode selection consumed loaded ammo or fired");
+            }
+            p.setShiftKeyDown(false);
+            stack.getItem().use(t.getLevel(), p, hand);
+            var shots = arrows(t, p);
+            try {
+                t.assertTrue(shots.size() == 3 && !net.minecraft.world.item.CrossbowItem.isCharged(stack)
+                        && p.getInventory().countItem(net.minecraft.world.item.Items.ARROW) == 1
+                        && stack.getDamageValue() == 3, "Special fan must fire 3 rounds from one charge");
+                var lanes = new java.util.HashSet<Integer>();
+                var volleyIds = new java.util.HashSet<java.util.UUID>();
+                for (var shot : shots) {
+                    var n = shot.getPersistentData();
+                    t.assertTrue(n.hasUUID(org.slavicmyths.gorynych.CrossbowDamage.VOLLEY)
+                            && n.getInt("GorynychImpactMode") == 1, "Volley identity or mode missing");
+                    int lane = n.getInt("GorynychMuzzleLane");
+                    lanes.add(lane);
+                    volleyIds.add(n.getUUID(org.slavicmyths.gorynych.CrossbowDamage.VOLLEY));
+                    t.assertTrue(lane == 0 || shot.pickup == net.minecraft.world.entity.projectile.AbstractArrow.Pickup.CREATIVE_ONLY,
+                            "Bonus arrow can be recovered in survival");
+                }
+                t.assertTrue(lanes.equals(java.util.Set.of(0, 1, 2)) && volleyIds.size() == 1,
+                        "Fan volley needs three distinct lanes and one shared identity");
+            } finally { shots.forEach(x -> x.discard()); }
+        } finally { target.discard(); }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void weaponRuneCompatibilityInventory(GameTestHelper t) {
+        var catalog = org.slavicmyths.content.weapons.RegisteredWeaponCatalog.all();
+        var seen = new java.util.HashSet<String>();
+        int noSlots = 0, noCompatible = 0;
+        var gson = new com.google.gson.Gson();
+        for (var entry : catalog) {
+            var stack = entry.newStack();
+            t.assertTrue(seen.add(entry.id()) && !stack.isEmpty(), "Duplicate or missing registered weapon " + entry.id());
+            int capacity = Runes.capacity(stack);
+            t.assertTrue(capacity >= 0, "Negative rune capacity for " + entry.id());
+            var compatible = new java.util.ArrayList<String>();
+            for (String rune : Runes.IDS) {
+                if (Runes.compatible(stack, rune)
+                        && Runes.installationReason(1, capacity, 1, List.of(), rune, true).isEmpty()) compatible.add(rune);
+            }
+            boolean normal = entry.descriptor().role() == org.slavicmyths.content.weapons.WeaponDefinitionCatalog.Role.WEAPON;
+            if (normal && capacity == 0) noSlots++;
+            if (normal && compatible.isEmpty()) noCompatible++;
+            var row = new java.util.LinkedHashMap<String,Object>();
+            row.put("id", entry.id());
+            row.put("family", entry.family().name());
+            row.put("role", entry.descriptor().role().name());
+            row.put("category", Runes.category(stack));
+            row.put("capacity", capacity);
+            row.put("explicitNoReforging", Runes.tagged(stack, "no_reforging"));
+            row.put("compatibleRunes", compatible);
+            System.out.println("WEAPON_LOADOUT_COMPAT " + gson.toJson(row));
+        }
+        t.assertTrue(seen.equals(org.slavicmyths.content.weapons.WeaponDefinitionCatalog.ids()) && !seen.isEmpty(),
+                "Rune admission inventory missed declared IDs");
+        System.out.println("WEAPON_LOADOUT_COMPAT_COMPLETE ids=" + seen.size()
+                + " weaponRoleWithoutSlots=" + noSlots + " weaponRoleWithoutCompatibleRunes=" + noCompatible);
+        // Missing admission is reported for independent review, not silently converted into a product defect.
+        t.succeed();
+    }
 }
