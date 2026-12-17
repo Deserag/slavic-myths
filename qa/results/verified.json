@@ -196,6 +196,20 @@
       "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50006284737/job/154144479167",
       "scope": "4 other required tests passed; new dragonfragmentafterkoscheivictory failed at victory advancement absent. Actual post-victory grant not reached. QA-D005."
+    },
+    {
+      "name": "Real dedicated multiplayer and restart foundation",
+      "status": "PASS",
+      "commit": "9b3cab4f6a372de33bcc86fab8f9434bd573613e",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50007614208/job/154148896991",
+      "scope": "MP_FOUNDATION_COMPLETE: two separate TCP players, two server processes, five client processes, initial/reconnect/restart phases, distinct UUIDs, item/helmet/position/NBT and saved world marker. No skill activation, combat, containers, ships or full class persistence."
+    },
+    {
+      "name": "Native Academy and Koschei connectors",
+      "status": "PASS",
+      "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50006284794",
+      "scope": "3/3 seeds, 4 Academy and 10 castle route probes per seed, 42 route probes with zero failures. Native blocks, markers and clearance; not full site coverage or real player traversal."
     }
   ]
 }
