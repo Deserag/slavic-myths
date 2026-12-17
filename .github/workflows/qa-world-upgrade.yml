@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/qa-world-upgrade.yml'
       - 'qa/11-compatibility/world_upgrade.py'
+      - 'qa/11-compatibility/export-runtime.gradle'
+      - 'gradle.properties'
+      - 'src/main/resources/META-INF/neoforge.mods.toml'
   workflow_dispatch:
 permissions:
   contents: read
