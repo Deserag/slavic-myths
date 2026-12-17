@@ -74,7 +74,13 @@ public final class TsarPikeHeadBlock extends HorizontalDirectionalBlock implemen
         return RenderShape.ENTITYBLOCK_ANIMATED;
     }
     @Override public VoxelShape getShape(BlockState state,BlockGetter world,BlockPos p,CollisionContext ctx){
-        return state.getValue(FRONT)?FRONT_SHAPE:REAR_SHAPE;
+        boolean front=state.getValue(FRONT);
+        return switch(state.getValue(FACING)){
+            case EAST->front?Block.box(0,2,2,16,12,14):Block.box(0,0,1,15,14,15);
+            case SOUTH->front?FRONT_SHAPE:Block.box(1,0,0,15,14,15);
+            case WEST->front?Block.box(0,2,2,16,12,14):Block.box(1,0,1,16,14,15);
+            default->front?FRONT_SHAPE:REAR_SHAPE;
+        };
     }
     @Override public BlockEntity newBlockEntity(BlockPos pos,BlockState state){
         return state.getValue(FRONT)?null:new Tile(pos,state);

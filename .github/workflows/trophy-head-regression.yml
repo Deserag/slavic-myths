@@ -1,0 +1,57 @@
+name: Trophy head regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/trophy-head-regression.yml'
+      - 'gradle/verification/marine-winter.gradle'
+      - 'tools/marine-armor-tests/org/slavicmyths/owl/TrophyHeadRecoveryGameTests.java'
+      - 'src/main/java/org/slavicmyths/trophy/**'
+      - 'src/main/java/org/slavicmyths/poloz/PolozTrophy.java'
+      - 'src/main/java/org/slavicmyths/marine/*HeadBlock.java'
+      - 'src/main/java/org/slavicmyths/marine/*TrophyBlock.java'
+      - 'src/main/java/org/slavicmyths/client/*HeadRenderer.java'
+      - 'src/main/java/org/slavicmyths/client/*TrophyRenderer.java'
+      - 'src/main/java/org/slavicmyths/client/Trophy*.java'
+      - 'src/main/java/org/slavicmyths/posad/boss/BaukHead*.java'
+      - 'src/main/resources/data/minecraft/tags/block/**'
+      - 'src/main/resources/data/slavicmyths/loot_table/blocks/*head.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: trophy-head-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  trophies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          chmod +x gradlew
+      - name: Trophy GameTests
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew -PtrophyHeadCheck runTrophyHeadTests --no-daemon --console=plain 2>&1 | tee trophy-tests.log
+          if grep -Eqi 'Failed to start the minecraft server|ModLoadingCrashException|[1-9][0-9]* required tests failed|ExceptionInInitializerError' trophy-tests.log; then exit 1; fi
+          grep -Eq 'All [0-9]+ required tests passed' trophy-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trophy-head-regression
+          path: |
+            trophy-tests.log
+            run-trophy-head-check/logs/latest.log
+          if-no-files-found: warn

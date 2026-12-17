@@ -25,7 +25,7 @@ public final class TsarPikeHeadRenderer implements BlockEntityRenderer<TsarPikeH
         if(tile.getLevel()==null)return;
         Direction facing=tile.getBlockState().getValue(TsarPikeHeadBlock.FACING);
         float rotation=switch(facing){
-            case NORTH->0F; case EAST->90F; case SOUTH->180F; case WEST->270F;
+            case NORTH->0F; case EAST->270F; case SOUTH->180F; case WEST->90F;
             default->0F;
         };
         float time=tile.getLevel().getGameTime()+partial;

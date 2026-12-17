@@ -92,3 +92,21 @@ if (project.hasProperty('wolverineCheck')) {
     } }
 }
 
+
+// Isolated trophy recovery and collision regression suite; only one test class.
+if (project.hasProperty('trophyHeadCheck')) {
+    sourceSets { trophyHeadCheck {
+        java.srcDir 'tools/marine-armor-tests'
+        java.include 'org/slavicmyths/owl/TrophyHeadRecoveryGameTests.java'
+        resources.srcDir 'tools/marine-armor-test-resources'
+    } }
+    sourceSets.trophyHeadCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.trophyHeadCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileTrophyHeadCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.trophyHeadCheck)
+    neoForge.runs { trophyHeadTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-trophy-head-check')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_marine_armor'
+    } }
+}

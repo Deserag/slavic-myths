@@ -25,9 +25,9 @@ public final class ZhelvaTrophyRenderer implements BlockEntityRenderer<ZhelvaTro
         Direction facing = tile.getBlockState().getValue(ZhelvaTrophyBlock.FACING);
         float rotation = switch (facing) {
             case NORTH -> 0;
-            case EAST -> 90;
+            case EAST -> 270;
             case SOUTH -> 180;
-            case WEST -> 270;
+            case WEST -> 90;
             default -> 0;
         };
         pose.pushPose();

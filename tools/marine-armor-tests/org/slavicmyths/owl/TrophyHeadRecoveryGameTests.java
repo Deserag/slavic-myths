@@ -154,4 +154,21 @@ public final class TrophyHeadRecoveryGameTests {
         }
         t.succeed();
     }
+
+    @GameTest(template="empty") public static void baukShapesFollowFacing(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        var bauk=org.slavicmyths.registry.ModBlocks.BAUK_HEAD.get();
+        for(var face:Direction.Plane.HORIZONTAL){
+            var state=bauk.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,face);
+            world.setBlock(root,state,3);bauk.setPlacedBy(world,root,state,null,new ItemStack(bauk.asItem()));
+            var front=root.relative(face);
+            for(var pos:java.util.List.of(root,front)){
+                var shape=world.getBlockState(pos).getShape(world,pos);
+                t.assertTrue(!shape.isEmpty()&&shape.toAabbs().stream().mapToDouble(b->b.getXsize()*b.getYsize()*b.getZsize()).sum()<.85,"Bauk retains full-cell collision");
+            }
+            world.destroyBlock(root,false);
+            t.assertTrue(!world.getBlockState(front).is(bauk),"Orphan Bauk front cell");
+        }
+        t.succeed();
+    }
 }

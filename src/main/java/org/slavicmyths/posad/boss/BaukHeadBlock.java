@@ -31,7 +31,6 @@ public final class BaukHeadBlock extends HorizontalDirectionalBlock {
     public static final MapCodec<BaukHeadBlock> CODEC = simpleCodec(BaukHeadBlock::new);
     public static final BooleanProperty JAW_OPEN = BooleanProperty.create("jaw_open");
     public static final BooleanProperty FRONT = BooleanProperty.create("front");
-    private static final VoxelShape PART_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public BaukHeadBlock(BlockBehaviour.Properties properties) {
         super(properties.requiresCorrectToolForDrops());
@@ -59,7 +58,7 @@ public final class BaukHeadBlock extends HorizontalDirectionalBlock {
     }
 
     @Override public RenderShape getRenderShape(BlockState state) { return state.getValue(FRONT) ? RenderShape.INVISIBLE : RenderShape.MODEL; }
-    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) { return PART_SHAPE; }
+    @Override protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) { return BaukHeadShapes.get(state.getValue(FACING),state.getValue(FRONT)); }
 
     @Override protected void onPlace(BlockState state, Level world, BlockPos pos, BlockState previous, boolean moved) {
         super.onPlace(state, world, pos, previous, moved);
