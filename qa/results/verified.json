@@ -322,6 +322,13 @@
       "commit": "4aa4c96226d773728da953c62143eb72a691e758",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
       "scope": "144 GameTests complete, 143 passed; sole failure commanderActualSummonHealthAndDamage, expected 26 actual 20. Six specialized loadout cases did not appear among failures. No current SHA full PASS."
+    },
+    {
+      "name": "Native weapon regression after trophy contract fix",
+      "status": "PASS",
+      "commit": "2c851fa41eff3749f4c21429d6a0e687c237db41",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218502000",
+      "scope": "57/57 required GameTests, 17 native trophy placements and one recovery each; 42 primary weapon damage IDs across 126 armor cases. No sustained DPS or art acceptance."
     }
   ]
 }

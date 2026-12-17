@@ -1,0 +1,56 @@
+name: QA weapon special skill visuals
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-weapon-skill-visual.yml'
+      - 'qa/07-visual/skills/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-weapon-skill-visual-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+          mkdir -p qa/output/weapon-skill-visual
+      - name: Actual key mapping, server activation and frame capture
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          LP_NUM_THREADS: '2'
+        run: |
+          set -o pipefail
+          xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon --console=plain --max-workers=1 "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8" -PwithoutJei -I qa/07-visual/skills/weapon-skill-visual.gradle -PweaponSkillVisualDir=qa/output/weapon-skill-visual runClient 2>&1 | tee qa/output/weapon-skill-visual/console.log
+      - name: Verify native server receipts and exact frames
+        run: python qa/07-visual/skills/verify.py qa/output/weapon-skill-visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-special-skill-frames
+          path: |
+            qa/output/weapon-skill-visual/skill-frames/
+            qa/output/weapon-skill-visual/skill-visual-*.txt
+            qa/output/weapon-skill-visual/skill-visual-*.json
+            qa/output/weapon-skill-visual/console.log
+            qa/output/weapon-skill-visual/logs/latest.log
+            qa/output/weapon-skill-visual/crash-reports/
+          if-no-files-found: warn
