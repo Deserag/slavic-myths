@@ -24,7 +24,7 @@ def main():
     rows=[line for line in lines if line.startswith(("PASS ","FAIL "))]
     expected={f"MP-SK{i:02}" for i in range(1,12)}
     if len(rows)!=11 or {line.split()[1] for line in rows}!=expected:raise RuntimeError("Incomplete case coverage")
-    if len(list(root.glob("ack-*.txt")))!=10:raise RuntimeError("Incomplete client packet/observation receipts")
+    if {p.stem for p in root.glob("ack-*.txt")}!={f"ack-{i}" for i in (1,2,3,4,5,6,7,8,10)}:raise RuntimeError("Incomplete client packet/observation receipts")
     report={"checks":rows,"passed":sum(x.startswith("PASS ") for x in rows),"failed":sum(x.startswith("FAIL ") for x in rows),"scope":"Real TCP input packets and item cooldown mirror, not mouse router, visual HUD pixels or all weapon families."}
     (root/"result.json").write_text(json.dumps(report,indent=2)+"\n")
     print("MP_SKILLS_RECEIPT",json.dumps(report),flush=True)

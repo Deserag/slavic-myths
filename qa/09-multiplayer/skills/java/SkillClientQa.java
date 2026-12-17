@@ -35,7 +35,7 @@ public final class SkillClientQa {
         if(action!=-100)PacketDistributor.sendToServer(new WeaponInputNetwork.Input(action));
         var peer=mc.level.players().stream().filter(p->!p.getUUID().equals(mc.player.getUUID())).findFirst().orElse(null);
         String row=a[0]+"|"+mc.player.getUUID()+"|"+mirror+"|"+(peer==null?"none":peer.getUUID());
-        var out=dir.resolve("ack-"+a[0]+".txt"),tmp=dir.resolve("ack-"+a[0]+".tmp");
+        Path out=dir.resolve("ack-"+a[0]+".txt"),tmp=dir.resolve("ack-"+a[0]+".tmp");
         Files.writeString(tmp,row);Files.move(tmp,out,StandardCopyOption.REPLACE_EXISTING);last=a[0];
         System.out.println("MP_SKILL_CLIENT "+row+" action="+action);
     }
