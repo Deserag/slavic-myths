@@ -15,13 +15,15 @@ permissions:
   actions: read
 jobs:
   exact-sha-evidence:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Test release gate false-positive protection
+        run: python qa/12-release/gate_test.py
       - name: Collect exact commit evidence
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -30,6 +32,14 @@ jobs:
           args=()
           if [ "$STRICT" = true ]; then args+=(--strict); fi
           python qa/12-release/gate.py --sha "$GITHUB_SHA" "${args[@]}"
+      - name: Publish explicit candidate verdict
+        if: always()
+        run: |
+          if [ -f qa/output/release-gate/result.json ]; then
+            python -c 'import json; d=json.load(open("qa/output/release-gate/result.json")); print("## Candidate status: "+d["status"]); print("Workflow results: "+str(d["counts"])); print("Open defects: "+str(len(d["open_defects"]))); print("Coverage gaps: "+str(len(d["unclosed_coverage"])))' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '## Candidate status: ERROR — evidence report missing' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
