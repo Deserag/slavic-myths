@@ -471,11 +471,21 @@ public final class WeaponLoadoutGameTests {
         var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
         t.assertTrue(item.use(t.getLevel(), p, hand).getResult().consumesAction() && p.isUsingItem(),
                 "Crossbow did not begin loading " + id);
-        item.releaseUsing(crossbow, t.getLevel(), p, crossbow.getUseDuration(p) - 30);
+        // Follow the item's own complete use window and onUseTick hook, rather than assuming
+        // a vanilla 30-tick charge for a custom crossbow.
+        int duration = crossbow.getUseDuration(p);
+        t.assertTrue(duration > 1 && duration < 200, "Unexpected charge duration " + duration);
+        for (int left = duration; left > 1; left--) item.onUseTick(t.getLevel(), p, crossbow, left);
+        item.releaseUsing(crossbow, t.getLevel(), p, 1);
         p.stopUsingItem();
-        t.assertTrue(net.minecraft.world.item.CrossbowItem.isCharged(crossbow)
-                && p.getInventory().countItem(net.minecraft.world.item.Items.ARROW) == 1
-                && arrows(t, p).isEmpty(), "Native charge must consume one arrow, without firing");
+        boolean charged = net.minecraft.world.item.CrossbowItem.isCharged(crossbow);
+        int ammo = p.getInventory().countItem(net.minecraft.world.item.Items.ARROW);
+        int spawned = arrows(t, p).size();
+        System.out.println("WEAPON_LOADOUT_CHARGE id=" + id + " duration=" + duration
+                + " charged=" + charged + " arrowsRemaining=" + ammo + " spawned=" + spawned);
+        t.assertTrue(charged && ammo == 1 && spawned == 0,
+                "Native charge must consume one arrow, without firing: " + id + " duration=" + duration
+                        + " charged=" + charged + " ammo=" + ammo + " spawned=" + spawned);
         return crossbow;
     }
 

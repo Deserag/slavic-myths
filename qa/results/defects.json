@@ -141,6 +141,17 @@
       "commit": "b956857384e90e4c975472394a022a284a06b30d",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50029425160/job/154223013770",
       "next": "Verify both switch directions and unchanged elemental four-way values; no balance change."
+    },
+    {
+      "id": "QA-WEAPON-CROSSBOW-001",
+      "area": "03-equipment",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Both custom crossbow tests stopped at charge assertion using assumed 30 ticks without native onUseTick; fixture now follows full declared use duration with per-tick hook and reports charge/ammo/spawn state.",
+      "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
+      "next": "Determine product versus fixture using diagnostic rerun; keep exact ammo, charge and volley assertions."
     }
   ]
 }
