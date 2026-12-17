@@ -21,6 +21,7 @@ on:
       - QA native structure witnesses
       - QA release stability
       - QA layout migration
+      - QA worldgen bounded survey
     types: [completed]
     branches: [main]
 permissions:

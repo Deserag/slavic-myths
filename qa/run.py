@@ -155,6 +155,10 @@ def catalog(run):
     for name, x, z, side in (("perf-end-sign-crash-chunk",-214,-97,1),("perf-end-sign-crash-neighbors",-218,-101,8)):
         profiles.append((name,"performanceRegion",["-PperfQaDimension=minecraft:the_end","-PperfQaSeed=30001",
             "-PperfQaX="+str(x),"-PperfQaZ="+str(z),"-PperfQaSide="+str(side)],"region"))
+    for dimension in ("the_nether", "the_end"):
+        for seed in (30001, 5821555, 20261205):
+            profiles.append(("perf-survey-"+dimension+"-"+str(seed), "performanceSurvey",
+                ["-PperfQaDimension=minecraft:"+dimension, "-PperfQaSeed="+str(seed)], "survey"))
     for label, players, ticks in SOAK_CASES:
         profiles.append(("perf-soak-"+label,"performanceSoak",["-PperfQaPlayers="+str(players),"-PperfQaTicks="+str(ticks)],"soak"))
     for name, profile, extra, kind in profiles:
@@ -181,6 +185,7 @@ GROUPS["performance-scale"] = ["perf-scale-%d-%d" % (x,z) for z in range(0,64,16
 GROUPS["performance-dimensions"] = ["perf-dimension-" + c[0] for c in DIMENSION_CASES]
 GROUPS["performance-witnesses"] = ["perf-witness-" + c[0].replace("_","-") for c in WITNESS_CASES]
 GROUPS["performance-retries"] = ["perf-retry-" + c[0].replace("_","-") for c in WITNESS_RETRIES]+["perf-end-sign-crash-chunk","perf-end-sign-crash-neighbors"]
+GROUPS["worldgen-survey"] = ["perf-survey-"+d+"-"+str(s) for d in ("the_nether","the_end") for s in (30001,5821555,20261205)]
 GROUPS["performance-soak"] = ["perf-soak-"+c[0] for c in SOAK_CASES]
 GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
@@ -277,6 +282,9 @@ def classify(kind, code, log):
     if kind == "soak":
         if len(re.findall(r"QA_SOAK_COMPLETE players=\d+ ticks=\d+", log)) != 1:
             return "ERROR", metrics, "Missing complete dedicated server soak receipt"
+    if kind == "survey":
+        if len(re.findall(r"QA_WORLD_SURVEY_COMPLETE sets=\d+ cells=\d+", log)) != 1:
+            return "ERROR", metrics, "Missing complete native survey receipt"
     if kind == "witness":
         if len(re.findall(r"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:[a-z_]+ footprint=\d+", log)) != 1:
             return "ERROR", metrics, "Missing native structure witness completion"
@@ -315,7 +323,7 @@ def execute(name, spec, run):
             while p.poll() is None:
                 elapsed = time.monotonic() - start
                 percent, available = memory_state()
-                if kind in ("region", "journey", "witness", "soak"):
+                if kind in ("region", "journey", "witness", "soak", "survey"):
                     # Never suspend a JVM mid-tick. Tell the region scheduler not
                     # to issue another ticket, let the current chunk finish/release.
                     flag = ROOT / game_dir / "diagnostics/pressure.flag"
@@ -376,9 +384,9 @@ def execute(name, spec, run):
             src = source / rel
             if src.is_file() and src.stat().st_mtime >= epoch - 1:
                 shutil.copy2(src, folder / src.name)
-        if kind in ("region", "profile-native", "witness", "soak"):
+        if kind in ("region", "profile-native", "witness", "soak", "survey"):
             diagnostic = source / "diagnostics"
-            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json", "native-witness.json", "soak.json"):
+            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json", "native-witness.json", "soak.json", "native-survey.json"):
                 src = diagnostic / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
@@ -388,6 +396,16 @@ def execute(name, spec, run):
                     if data["ticks"] <= 0 or not (folder / "profile.jfr").is_file() or not (folder / "profile.jfr").stat().st_size:
                         raise ValueError("Missing complete tick/JFR profile")
                     metrics["tick_summary"] = data
+                    if kind == "survey":
+                        import importlib.util
+                        module_path = ROOT / "qa/05-worldgen/validate_survey.py"
+                        module_spec = importlib.util.spec_from_file_location("validate_survey", module_path)
+                        module = importlib.util.module_from_spec(module_spec)
+                        module_spec.loader.exec_module(module)
+                        params = dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
+                        survey = json.loads((folder/"native-survey.json").read_text(encoding="utf-8"))
+                        metrics["survey"] = module.validate(survey, params["perfQaDimension"], int(params["perfQaSeed"]))
+                        reason = "Native bounded survey receipt complete; rare absent types remain INCONCLUSIVE"
                     if kind == "soak":
                         soak = json.loads((folder/"soak.json").read_text(encoding="utf-8"))
                         params = dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
@@ -533,6 +551,9 @@ def self_test():
     assert classify("journey", 0, "")[0] == "ERROR"
     assert classify("journey", 0, "JOURNEY_QA_COMPLETE stages=4 reopened=1")[0] == "PASS"
     assert len(expand(["performance-scale"],catalog(OUT/"dummy")))==16
+    assert len(expand(["worldgen-survey"],catalog(OUT/"dummy")))==6
+    assert classify("survey",0,"QA_WORLD_SURVEY_COMPLETE sets=4 cells=100")[0]=="PASS"
+    assert classify("survey",0,"")[0]=="ERROR"
     assert len(expand(["performance-dimensions"],catalog(OUT/"dummy")))==10
     assert len(expand(["performance-witnesses"],catalog(OUT/"dummy")))==8
     assert len(expand(["performance-retries","performance-soak"],catalog(OUT/"dummy")))==10

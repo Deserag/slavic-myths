@@ -111,7 +111,8 @@
         "perf-dimension-*",
         "perf-witness-*",
         "perf-retry-*",
-        "perf-end-sign-crash-*"
+        "perf-end-sign-crash-*",
+        "perf-survey-*"
       ],
       "scope": [
         "Все структуры",

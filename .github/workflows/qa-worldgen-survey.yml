@@ -1,0 +1,60 @@
+name: QA worldgen bounded survey
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-worldgen-survey.yml'
+      - 'qa/05-worldgen/server/NativeStructureSurvey.java'
+      - 'qa/05-worldgen/validate_survey.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  survey:
+    name: perf-survey-${{ matrix.dimension }}-${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        dimension: [the_nether, the_end]
+        seed: [30001, 5821555, 20261205]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          test -x gradlew
+          test -z "$(git status --porcelain)"
+      - name: Validate runner and receipt contract
+        run: |
+          python qa/run.py --self-test
+          python qa/index.py --self-test
+          python qa/05-worldgen/validate_survey.py
+      - name: Native survey
+        run: python qa/run.py perf-survey-${{ matrix.dimension }}-${{ matrix.seed }}
+      - name: Show summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for p in Path("qa/output").glob("*/*/result.json"):
+              d=json.loads(p.read_text())
+              print("QA_SURVEY_RESULT", json.dumps(d.get("metrics",{}).get("survey",{})))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-survey-${{ matrix.dimension }}-${{ matrix.seed }}
+          path: qa/output/*.zip
+          if-no-files-found: warn
+          retention-days: 30
