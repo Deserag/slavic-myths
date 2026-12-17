@@ -58,6 +58,44 @@ function folkArt(){
  else{line(6,2,10,2,P.red,2);line(6,2,5,5,P.red);line(10,2,11,5,P.red);poly([[5,4],[11,4],[14,8],[13,12],[10,15],[6,15],[2,11],[2,8]],P.edge);poly([[5,5],[11,5],[13,8],[12,12],[10,14],[6,14],[3,11],[3,8]],P.woodL);rect(5,7,6,6,P.wood);motif(c,e[2],6,8,e[1]);px(5,6,P.clothL);px(11,12,P.woodD);}
  }
  function template(c,e){let {rect,poly,line,px}=c;poly([[3,2],[12,2],[14,4],[13,13],[11,14],[3,14],[2,12],[2,4]],P.edge);rect(3,3,9,10,P.cloth);rect(3,3,8,1,P.clothL);rect(4,12,8,1,P.clothD);line(4,4,4,11,P.red);line(11,4,11,11,P.red);motif(c,e[2],6,6,e[0]);rect(7,11,2,2,P.red);px(7,11,P.redL);}
+ // Keep the original pixel silhouette; replace the uniform dark stroke with
+ // material-specific directional shading. Interior recesses and motifs remain intact.
+ function softenOutline(c,id){
+   const {n,d}=c, old=d.slice(), edge=0x563c2b;
+   const rgb=(x,y)=>{const i=(y*n+x)*4;return old[i]*65536+old[i+1]*256+old[i+2];};
+   const visible=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&old[(y*n+x)*4+3]!==0;
+   const families={
+     clay:[P.clayL,P.clay,P.clayD],
+     linen:[P.clothL,P.cloth,P.clothD],
+     wood:[P.woodL,P.wood,P.woodD],
+     bone:[P.bone,'#c7b797','#ad9c7d'],
+     cord:['#c19a67',P.cord,'#81603d']
+   };
+   const family=id.startsWith('coating_')||id.startsWith('decoction_')||id.startsWith('vitality_')||['clay_vessel','healing_extract','berry_extract','poison_concentrate','ointment_base','blood_base'].includes(id)?'clay':
+      id==='ritual_needle'?'bone':
+      id.startsWith('staff_')||id==='mystic_base'?'wood':
+      id.startsWith('relic_')?(['relic_death_call','relic_last_breath','relic_ghost'].includes(id)?'bone':['relic_nature','relic_food'].includes(id)?'cord':'wood'):'linen';
+   const colors=families[family];
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+     if(!visible(x,y)||rgb(x,y)!==edge)continue;
+     // Cardinal neighbours describe the visible face at this edge.
+     const left=!visible(x-1,y),right=!visible(x+1,y),top=!visible(x,y-1),bottom=!visible(x,y+1);
+     if(!(left||right||top||bottom))continue;
+     const shade=top||left?((bottom||right)?1:0):2;
+     c.px(x,y,colors[shade]);
+   }
+   return c;
+ }
+ function hasDarkOutline(c){
+   const {n,d}=c;
+   const opaque=(x,y)=>x>=0&&y>=0&&x<n&&y<n&&d[(y*n+x)*4+3]>0;
+   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+     const i=(y*n+x)*4;
+     if(opaque(x,y)&&d[i]===86&&d[i+1]===60&&d[i+2]===43&&
+       (!opaque(x-1,y)||!opaque(x+1,y)||!opaque(x,y-1)||!opaque(x,y+1)))return true;
+   }
+   return false;
+ }
  function render(id){let c=canvas(id.startsWith('staff_')?32:16);let k=id.split('_').slice(1).join('_');
  if(id.startsWith('coating_')){let m=id.match(/^coating_(\w+?)(?:_([23]))?$/);jar(c,effect[m[1]],Number(m[2]||1));}
  else if(id.startsWith('vitality_')){let [,p,d]=id.split('_');jar(c,effect.vital,+p,+d);}
@@ -78,7 +116,7 @@ function folkArt(){
  case 'ointment_base':jar(c,effect.cleanse,0,0,'bowl');break;case 'mystic_base':{c.poly([[2,5],[9,2],[14,5],[14,11],[8,14],[2,11]],P.edge);c.poly([[3,5],[9,3],[13,5],[8,8]],P.woodL);c.poly([[3,7],[8,9],[13,6],[13,10],[8,13],[3,10]],P.wood);motif(c,'snow',7,4,P.woodD);c.rect(7,9,2,2,P.cord);break;}
  case 'blood_base':jar(c,effect.blood,0,0,'bowl');break;case 'powder_protection':pouch(c,effect.guard);break;
  default:throw Error(id);}
- return c;}
+ return softenOutline(c,id);}
  function block(side){let c=canvas(),{rect,px,line}=c;rect(0,0,16,16,P.wood);for(let y=0;y<16;y++){if(y%5===0)rect(0,y,16,1,P.woodD);else for(let x=0;x<16;x++)if((x*7+y*11)%13===0)px(x,y,P.woodL);}
  if(side==='top'){rect(0,0,16,1,P.woodL);rect(0,15,16,1,P.edge);rect(1,2,7,8,P.cloth);rect(1,2,7,1,P.red);rect(1,9,7,1,P.red);motif(c,'cross',3,5,P.red);rect(10,2,5,5,P.edge);rect(11,3,3,3,P.clay);px(12,4,'#82944a');line(10,7,14,11,P.cord);line(10,10,13,13,'#6d823f',2);px(12,10,'#b4bd72');rect(2,12,4,2,P.bone);line(3,12,6,13,P.red);}
  else{rect(0,0,16,2,P.woodL);rect(0,2,16,1,P.edge);rect(1,3,2,13,P.woodD);rect(13,3,2,13,P.woodD);rect(4,3,8,10,P.cloth);rect(4,3,8,1,P.red);rect(4,11,8,1,P.red);motif(c,'cross',6,6,P.red);rect(4,13,8,1,P.edge);line(0,14,15,14,P.woodD);}return c;}
@@ -89,7 +127,7 @@ function folkArt(){
  function chunk(t,d){let a=[...t].map(x=>x.charCodeAt(0)).concat(d);return [...u32(d.length),...a,...u32(crc(a))];}
  function png(c){let a=[];for(let y=0;y<c.n;y++)a.push(0,...c.d.slice(y*c.n*4,(y+1)*c.n*4));let s=1,t=0;for(let v of a){s=(s+v)%65521;t=(t+s)%65521;}let n=a.length,z=[0x78,0x01,1,n&255,n>>8,~n&255,(~n>>8)&255,...a,...u32((t<<16)|s)];return b64([137,80,78,71,13,10,26,10,...chunk('IHDR',[...u32(c.n),...u32(c.n),8,6,0,0,0]),...chunk('IDAT',z),...chunk('IEND',[])]);}
  function model(id){return JSON.stringify({parent:id.startsWith('staff_')||id==='ritual_needle'?'minecraft:item/handheld':'minecraft:item/generated',textures:{layer0:'slavicmyths:item/znakhar_'+id}},null,2)+'\n';}
- return {ids,render,block,png,model};
+ return {ids,render,block,png,model,hasDarkOutline};
 }
 if(typeof module!=='undefined')module.exports=folkArt;
 if(typeof require!=='undefined' && require.main===module){
@@ -97,7 +135,7 @@ if(typeof require!=='undefined' && require.main===module){
  const art=folkArt(), root=path.resolve(__dirname,'..','src','main','resources','assets','slavicmyths'), check=process.argv.includes('--check');
  const seen=new Set();let count=0;
  function file(p,data){p=path.join(root,p);if(check)assert.deepEqual(fs.readFileSync(p),data,p);else{fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,data);}count++;}
- for(const id of art.ids){let sprite=art.render(id),b=art.png(sprite);assert(!seen.has(b),'Duplicate sprite '+id);seen.add(b);
+ for(const id of art.ids){let sprite=art.render(id),b=art.png(sprite);assert(!art.hasDarkOutline(sprite),'Uniform dark outline '+id);assert(!seen.has(b),'Duplicate sprite '+id);seen.add(b);
  assert(sprite.d.some((v,i)=>i%4===3&&v===255),'Empty '+id);
  assert(sprite.d.some((v,i)=>i%4===3&&v===0),'No transparency '+id);
  file('textures/item/znakhar_'+id+'.png',Buffer.from(b,'base64'));
