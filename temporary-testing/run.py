@@ -84,6 +84,9 @@ def catalog(run):
         "book": offline("-I", "tools/book-offline.gradle", "checkBookOffline"),
         "weapon-catalog": offline("-PbarrelOfflineCheck", "-I", "tools/refactoring/weapon-audit.gradle", "exportWeaponPresentationOffline"),
         "weapon-assets": script("tools/weapon_presentation_check.py", "--built-jar"),
+        "weapon-geometry": (py("reports/weapon_visual.py", "geometry", "--strict-geometry", "--bundle", str(run / "weapon-geometry" / "visual-evidence.zip")), "exit", None, 1800),
+        "weapon-visual-smoke": (py("reports/weapon_visual.py", "regression", "--batch-size", "3", "--id", "div_claws", "--id", "polkan_axe", "--id", "div_staff", "--id", "finist_bow", "--id", "serpent_crossbow", "--id", "volcanic_heart_flail", "--bundle", str(run / "weapon-visual-smoke" / "visual-evidence.zip")), "weapon-visual", None, 7200),
+        "weapon-visual-regression": (py("reports/weapon_visual.py", "regression", "--batch-size", "5", "--bundle", str(run / "weapon-visual-regression" / "visual-evidence.zip")), "weapon-visual", None, 28800),
         "soul-progression": script("tools/soul-progression/verify.py"),
         "runes": offline("-PruneReworkOfflineCheck", "-PruneFoundationOfflineCheck", "-PrareRuneOfflineCheck", "verifyRuneRework", "verifyRuneFoundation", "verifyRareRunes"),
         "storage": offline("-PstorageOverhaulOfflineCheck", "verifyStorageOperationsOffline", "verifyStorageOverhaulResources"),
@@ -169,6 +172,7 @@ GROUPS = {
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
+    "weapon-qa": ["weapon-geometry", "weapon-visual-regression"],
     "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-accessory-load", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
@@ -232,6 +236,12 @@ def classify(kind, code, log):
         return "FAIL", metrics, "Nonzero exit code; see log"
     if kind in ("native", "load", "profile-native") and not NATIVE_OK.search(log):
         return "ERROR", metrics, "No positive GameTest completion marker"
+    if kind == "weapon-visual":
+        matches = re.findall(r"WEAPON_REGRESSION_CAPTURE_COMPLETE checked=(\d+) art_review=required", log)
+        if len(matches) != 1 or int(matches[0]) <= 0:
+            return "ERROR", metrics, "No verified complete weapon screenshot receipt"
+        metrics.update(checked=int(matches[0]), art_review="REQUIRED")
+        return "PASS", metrics, "Capture and state validation passed; visual approval still required"
     if kind == "region":
         matches = re.findall(r"PERF_REGION_COMPLETE checked=(\d+) total=(\d+) starts=(\d+)", log)
         if len(matches) != 1:
@@ -498,6 +508,10 @@ def self_test():
     assert classify("load", 0, logs)[0] == "PASS"
     assert classify("load", 0, logs.rsplit("\n", 1)[0])[0] == "ERROR"
     assert classify("client", 0, "END_BOSS_VISUAL_COMPLETE")[0] == "ERROR"
+    assert classify("weapon-visual", 0, "no receipt")[0] == "ERROR"
+    assert classify("weapon-visual", 0, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=0 art_review=required")[0] == "ERROR"
+    assert classify("weapon-visual", 0, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required")[0] == "PASS"
+    assert classify("weapon-visual", 1, "WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required")[0] == "FAIL"
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=3 total=4 defects=0 suspicious=0")[0] == "ERROR"
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=1 suspicious=1")[0] == "FAIL"
     assert classify("icons", 0, "INVENTORY_ICON_AUDIT_COMPLETE checked=4 total=4 defects=0 suspicious=1")[0] == "PASS"
