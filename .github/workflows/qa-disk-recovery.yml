@@ -1,0 +1,45 @@
+name: QA actual disk recovery and chunk unload
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-disk-recovery.yml'
+      - 'qa/10-persistence/disk-recovery/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-disk-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  disk-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Export isolated native server launcher
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/10-persistence/disk-recovery/network.init.gradle -PexportDiskRecoveryQa runDiskRecoveryQa --console=plain
+      - name: Unload, save, terminate and reopen the same world
+        run: python qa/10-persistence/disk-recovery/driver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: disk-recovery-evidence
+          path: |
+            qa/output/disk-recovery/*.txt
+            qa/output/disk-recovery/*.log
+            qa/output/disk-recovery/result.json
+            qa/output/disk-recovery/server/logs/
+            qa/output/disk-recovery/server/crash-reports/
+          if-no-files-found: warn
