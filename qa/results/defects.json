@@ -269,6 +269,28 @@
       "commit": "0965074bc7498a1f9cb8469c35b22bdb21bd5288",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50034151111",
       "next": "Removed duplicate option; retest https://github.com/Deserag/slavic-myths/actions/runs/50042803801"
+    },
+    {
+      "id": "QA-WEAPON-END-COOLDOWN-001",
+      "area": "03-equipment",
+      "classification": "product",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "EQ-W33: End resonator ignores spellcaster headband reduction, actual 160 vs 120 ticks. EndWeaponSkills.cast bypasses shared ExchangeAccessoryEffects.skillCooldown.",
+      "commit": "b8168939237be3adf91d4ec65f77f5c9246535cb",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50039464669/job/154257549311",
+      "next": "8fb99983bc52b7bd3f3bf30ae8eb0af94119acdc routes End weapon cast through shared cooldown helper then existing armor modifier; confirm EQ-W33 160/144/120/108 and TCP WC-08. Other weapon families not modified."
+    },
+    {
+      "id": "QA-WEAPON-FORM-COMPILE-001",
+      "area": "03-equipment",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "New form fixture compilation error Tag cannot be converted to CompoundTag; prevents runtime tests.",
+      "commit": "4941ab3715acb0360eb74fd7724e3a3c43171dc1",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50040220225/job/154260155749",
+      "next": "30e1d097910cd7ed9b2481ff100d1a8947a4f259 uses explicit CompoundTag cast as existing lifecycle fixture. Await compile and actual runtime."
     }
   ]
 }
