@@ -103,7 +103,7 @@ public final class PortalServerQa {
                 if(b==deadB||!b.isAlive()){require(ticks-requestedAt<1800,"B respawn timeout");return;}
                 check("PD-04",dim(b).equals(OW)&&held(b,ub)==0&&dropped(end,dropB,ub)==13,"normal death: exact B items dropped in End and not retained");
                 check("PD-05",a.isAlive()&&held(a,ua)==7&&held(a,ub)==0,"A inventory unaffected by B death");
-                dropA=home.offset(0,0,5);platform(w,dropA);at(a,dropA);deadA=a;a.kill();ask(dir,7,A,OW,OW,"respawn");return;
+                dropA=home.offset(8,0,8);platform(w,dropA);at(a,dropA);deadA=a;a.kill();ask(dir,7,A,OW,OW,"respawn");return;
             }
             if(stage==7&&ack(dir,a,b,A,OW,OW,"respawn")){
                 if(a==deadA||!a.isAlive()){require(ticks-requestedAt<1800,"A respawn timeout");return;}
@@ -111,7 +111,9 @@ public final class PortalServerQa {
                 ask(dir,8,"both",OW,OW,"observe");return;
             }
             if(stage==8&&ack(dir,a,b,"both",OW,OW,"observe")){
-                check("PD-07",a.isAlive()&&b.isAlive()&&a.getUUID().equals(ua)&&b.getUUID().equals(ub)&&dropped(w,dropA,ua)==7,"both clients observe successful independent respawn");
+                int groundA=dropped(w,dropA,ua),heldA=held(a,ua),heldB=held(b,ua);
+                check("PD-07",a.isAlive()&&b.isAlive()&&a.getUUID().equals(ua)&&b.getUUID().equals(ub)&&dim(a).equals(OW)&&dim(b).equals(OW)&&groundA==7&&heldA==0&&heldB==0,
+                    "both clients observe successful independent respawn; ground="+groundA+" held="+heldA+"/"+heldB+" alive="+a.isAlive()+"/"+b.isAlive()+" A="+a.position()+" B="+b.position()+" dim="+dim(a)+"/"+dim(b));
                 done=true;write(dir.resolve("portal-result.txt"),String.join("\n",rows)+"\nMP_PORTAL_COMPLETE passed="+passed+" failed="+failed+"\n");server.halt(false);
             }
         }catch(Throwable failure){failure.printStackTrace();done=true;try{write(dir.resolve("failure.txt"),"stage="+stage+" "+failure);}catch(Exception ignored){}server.halt(false);}
