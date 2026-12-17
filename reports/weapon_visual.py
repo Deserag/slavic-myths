@@ -242,6 +242,13 @@ def check_regression_item(directory, item_id):
             for view in ("first_person", "third_person_front")}
     if len(expected) != len(names) or names not in (base, base | draw, base | draw | load):
         raise ValueError("Invalid or incomplete shot plan: " + item_id)
+    model = json_model("slavicmyths:item/" + item_id) or {}
+    predicates = [o.get("predicate", {}) for o in model.get("overrides", [])]
+    draw_predicates = [p for p in predicates if p.get("pulling", 0) >= 1]
+    if draw_predicates and not draw <= names:
+        raise ValueError("Ranged model without draw captures: " + item_id)
+    if any(p.get("charged", 0) >= 1 for p in predicates) and not load <= names:
+        raise ValueError("Crossbow model without loaded captures: " + item_id)
     if {p.name for p in directory.glob("*.png")} != names:
         raise ValueError("Missing or unexpected screenshots: " + item_id)
     with (directory / "states.tsv").open(encoding="utf-8", newline="") as stream:
@@ -255,6 +262,15 @@ def check_regression_item(directory, item_id):
             raise ValueError("Wrong equipped item: " + item_id)
         use = int(row["use_ticks"])
         swing = float(row["swing"])
+        pull, pulling = float(row["pull"]), float(row["pulling"])
+        if not math.isfinite(pull) or not math.isfinite(pulling):
+            raise ValueError("Nonfinite item predicate: " + item_id)
+        if name.startswith("draw-"):
+            stage = int(name.split("-")[1])
+            if pulling < 1 or pull < (.15, .73, .96)[stage] - 1e-6:
+                raise ValueError("Draw predicate not reached: " + item_id + " " + name)
+        elif pull != 0 or pulling != 0:
+            raise ValueError("Unexpected pulling predicate: " + item_id)
         if use < 0 or not math.isfinite(swing) or not 0 <= swing <= 1:
             raise ValueError("Invalid recorded motion state: " + item_id + " " + name)
         if name.startswith("draw-") != (use > 0):
@@ -273,6 +289,15 @@ def check_regression_item(directory, item_id):
                 t = [int(by_name["draw-%d-%s-%s.png" % (i, hand, view)]["use_ticks"]) for i in range(3)]
                 if not t[0] < t[1] < t[2]:
                     raise ValueError("Draw stages not increasing: " + item_id)
+                if draw_predicates:
+                    selected = []
+                    for i in range(3):
+                        row = by_name["draw-%d-%s-%s.png" % (i, hand, view)]
+                        p = float(row["pull"])
+                        matches = [j for j, pred in enumerate(draw_predicates) if p >= pred.get("pull", 0)]
+                        selected.append(matches[-1] if matches else -1)
+                    if selected[0] != 0 or selected[-1] != len(draw_predicates)-1 or len(set(selected)) != min(3,len(draw_predicates)):
+                        raise ValueError("Incomplete coverage of model draw overrides: " + item_id + " " + str(selected))
     for hand in ("main_hand", "off_hand"):
         for view in ("first_person", "third_person_back", "third_person_front"):
             seq = [by_name["swing-%s-%s-%02d.png" % (hand, view, i)] for i in range(8)]
