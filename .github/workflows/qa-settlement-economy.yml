@@ -1,0 +1,44 @@
+name: QA settlement population and civilian economy
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-settlement-economy.yml'
+      - 'qa/06-progression/settlements/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-settlement-economy-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  settlements:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native settlement and economy assertions
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/settlements
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/06-progression/settlements/native.gradle runSettlementQa --console=plain 2>&1 | tee qa/output/settlements/native.log
+          grep -E 'All 8 required tests passed' qa/output/settlements/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settlement-native
+          path: |
+            qa/output/settlements/
+            work/settlement-qa/logs/
+            work/settlement-qa/crash-reports/
+          if-no-files-found: warn
