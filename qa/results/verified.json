@@ -490,6 +490,13 @@
       "commit": "c18ff9cb43c22bf2488100c5ee02b30ec0113709",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50038435753/job/154254019946",
       "scope": "170/174 native tests. EQ-W24,26,27,29 not among failures; EQ-W21,23,25,28 failed. Old high-HP control fixtures already corrected in later SHA; delayed rift and constellation rain require diagnosis."
+    },
+    {
+      "name": "Linked survival progression",
+      "status": "PASS",
+      "commit": "10c9f1cd91ec5796ca5af062058e9b835eed2597",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042186607",
+      "scope": "4/4 native linked transactions; paid trade to bread and meal, flax to healing with clay-vessel press, book and ritual with no duplicate XP, blocked kitchen continuation. Supplied starter stock and stations; not natural full playthrough."
     }
   ]
 }
