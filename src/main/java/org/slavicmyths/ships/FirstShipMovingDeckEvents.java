@@ -49,11 +49,12 @@ public final class FirstShipMovingDeckEvents {
             // A newly dismounted player has already been placed at the
             // CURRENT hull pose by vanilla. Reapplying the previous hull
             // transform on that first free tick caused a visible snap.
-            boolean newClientFrame = player.level().isClientSide && finalClientFrame && continuing
+            boolean pendingClientFrame = player.level().isClientSide && continuing
                     && ship.clientPoseFrame() != last.poseFrame();
-            double oldX = newClientFrame ? ship.clientPreviousX() : ship.getX();
-            double oldZ = newClientFrame ? ship.clientPreviousZ() : ship.getZ();
-            double oldYaw = newClientFrame ? ship.clientPreviousYaw() : ship.getYRot();
+            boolean newClientFrame = finalClientFrame && pendingClientFrame;
+            double oldX = pendingClientFrame ? ship.clientPreviousX() : ship.getX();
+            double oldZ = pendingClientFrame ? ship.clientPreviousZ() : ship.getZ();
+            double oldYaw = pendingClientFrame ? ship.clientPreviousYaw() : ship.getYRot();
             Vec3 feet = player.position();
             FirstShipHull.Point relative = FirstShipHull.toLocal(
                     feet.x, feet.z, oldX, oldZ, oldYaw);
@@ -162,6 +163,10 @@ public final class FirstShipMovingDeckEvents {
                 player.setOnGround(true);
                 player.fallDistance = 0F;
             }
+            // Vanilla last-good coordinates must follow the authoritative platform step,
+            // not count platform travel again when the next walking packet arrives.
+            if(player instanceof net.minecraft.server.level.ServerPlayer serverPlayer && serverPlayer.connection!=null)
+                serverPlayer.connection.resetPosition();
             LAST.put(player, new Contact(ship.getId(), floor, ship.clientPoseFrame()));
         }
     }
