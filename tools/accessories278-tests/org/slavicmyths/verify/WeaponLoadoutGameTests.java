@@ -1070,4 +1070,149 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+
+    // EQ-W30–34: combinations across independently occupied Curios/armor slots.
+    private static ItemStack endArmorFixture(GameTestHelper t, ServerPlayer p,
+            EquipmentSlot slot, String id, String rune) {
+        var stack = id == null ? ItemStack.EMPTY : runeContractStack(t, id, 1);
+        if (rune != null) {
+            t.assertTrue(Runes.compatible(stack, rune), "Illegal armor rune: " + rune);
+            Runes.write(stack, 1, List.of(rune));
+        }
+        p.setItemSlot(slot, stack);
+        p.tick(); p.doTick();
+        return stack;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSoulTwoAccessoriesEightWay(GameTestHelper t) {
+        for (int mask = 0; mask < 8; mask++) {
+            var p = Accessories278GameTests.player(t);
+            p.moveTo(p.getX(), 200, p.getZ());
+            boolean soul = (mask & 1) != 0, belt = (mask & 2) != 0, necklace = (mask & 4) != 0;
+            weapon(t, p, endCombatWeapon(t), soul ? "stolen_soul_v" : null);
+            if (belt) accessory(t, p, "belt", "heavyweight_belt");
+            if (necklace) accessory(t, p, "necklace", "longevity_necklace");
+            var target = endCombatTarget(t, p, 2, 0);
+            try {
+                double damage = 49 * (belt ? 1.3 : 1);
+                p.setHealth(10);
+                near(t, endNativeAttack(t, p, target), damage, "Three-factor damage mask " + mask);
+                near(t, p.getHealth(), 10 + (soul ? Math.min(4, damage * .05) * (necklace ? 1.5 : 1) : 0),
+                        "Three-factor healing mask " + mask);
+                accessory(t, p, "belt", null);
+                p.setHealth(10);
+                near(t, endNativeAttack(t, p, target), 49, "Belt removal leaves baseline damage");
+                near(t, p.getHealth(), 10 + (soul ? 2.45 * (necklace ? 1.5 : 1) : 0),
+                        "Belt removal must retain other bonuses");
+                accessory(t, p, "necklace", null);
+                p.setHealth(10);
+                near(t, endNativeAttack(t, p, target), 49, "Necklace removal leaves damage");
+                near(t, p.getHealth(), 10 + (soul ? 2.45 : 0), "Necklace removal leaves soul only");
+                weapon(t, p, endCombatWeapon(t), null);
+                p.setHealth(10);
+                near(t, endNativeAttack(t, p, target), 49, "Plain weapon");
+                near(t, p.getHealth(), 10, "No healing after all removals");
+            } finally { target.discard(); }
+        }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endLordLeggingsAndWeaponMasterRing(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        weapon(t, p, endCombatWeapon(t), "stolen_soul_v");
+        double base = p.getAttributeValue(Attributes.ATTACK_SPEED);
+        near(t, base, .95, "Bone attack speed");
+        endArmorFixture(t, p, EquipmentSlot.LEGS, "end_lord_leggings", null);
+        // ADD_MULTIPLIED_BASE acts on the post-addition attribute subtotal.
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), .95 * 1.15, "Lord leggings");
+        accessory(t, p, "ring", "weapon_master_ring");
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), .95 * 1.15 * 1.25, "Leggings and ring");
+        for (int i = 0; i < 4; i++) { p.tick(); p.doTick(); }
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), .95 * 1.15 * 1.25, "No duplicate modifiers");
+        endArmorFixture(t, p, EquipmentSlot.LEGS, null, null);
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), .95 * 1.25, "Only ring remains");
+        accessory(t, p, "ring", null);
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), .95, "Attack speed restored");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endArmorHealthAndVitalityBelt(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        weapon(t, p, endCombatWeapon(t), "stolen_soul_v");
+        double base = p.getMaxHealth();
+        endArmorFixture(t, p, EquipmentSlot.CHEST, "academy_magister_chestplate", null);
+        near(t, p.getMaxHealth(), base + 10, "Magister chestplate HP");
+        accessory(t, p, "belt", "vitality_belt");
+        near(t, p.getMaxHealth(), (base + 10) * 1.30, "Chestplate and vitality");
+        p.setHealth(p.getMaxHealth());
+        endArmorFixture(t, p, EquipmentSlot.CHEST, null, null);
+        near(t, p.getMaxHealth(), base * 1.30, "Only vitality remains");
+        t.assertTrue(p.getHealth() <= p.getMaxHealth(), "Removing armor clamps health");
+        accessory(t, p, "belt", null);
+        near(t, p.getMaxHealth(), base, "Original maximum restored");
+        t.assertTrue(p.getHealth() <= base, "Removing belt clamps health");
+        t.succeed();
+    }
+
+    // EQ-W33: tooltip promises -25% for magical active skills and -10% for
+    // weapon skills from the leggings. Independent contract; do not lower
+    // this expectation just because an End cast currently uses another path.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endMagisterAndSpellcasterCooldownMatrix(GameTestHelper t) {
+        int[] expected = {160, 144, 120, 108};
+        var action = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        for (int i = 0; i < 4; i++) {
+            var p = Accessories278GameTests.player(t);
+            p.moveTo(p.getX(), 200, p.getZ());
+            var held = weapon(t, p, runeContractStack(t, "end_whale_resonator", 1).getItem(), "sky_resonance_v");
+            if ((i & 1) != 0) endArmorFixture(t, p, EquipmentSlot.LEGS, "academy_magister_leggings", null);
+            if ((i & 2) != 0) accessory(t, p, "head", "spellcaster_headband");
+            var target = endCombatTarget(t, p, 0, 5);
+            try {
+                endSkillCast(t, p, held, action);
+                near(t, 1000 - target.getHealth(), 66, "Successful resonator cast");
+                var key = "EndWeapon_end_whale_resonator_1";
+                var data = held.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                        net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+                long ready = data.getLong(key);
+                near(t, ready - p.serverLevel().getGameTime(), expected[i], "End cooldown configuration " + i);
+                endArmorFixture(t, p, EquipmentSlot.LEGS, null, null);
+                accessory(t, p, "head", null);
+                target.invulnerableTime = 0;
+                endSkillCast(t, p, held, action);
+                near(t, target.getHealth(), 934, "Removing modifiers must not bypass existing cooldown");
+                t.assertTrue(held.getDamageValue() == 1, "Blocked repeat does not consume durability");
+            } finally { target.discard(); }
+        }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endPhaseTrailBootsAndRemoval(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 200, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "stolen_soul_v");
+        double base = p.getAttributeValue(Attributes.MOVEMENT_SPEED);
+        endArmorFixture(t, p, EquipmentSlot.FEET, "academy_magister_boots", "phase_trail_v");
+        near(t, p.getAttributeValue(Attributes.MOVEMENT_SPEED), base * 1.15 * 1.15, "Boot speed and passive rune");
+        var attacker = endCombatTarget(t, p, 2, 0);
+        try {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 200));
+            p.invulnerableTime = 0;
+            t.assertTrue(p.hurt(p.damageSources().mobAttack(attacker), 10F), "Hostile hit must land");
+            p.tick(); p.doTick();
+            t.assertTrue(!p.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN), "Phase removes slowness");
+            near(t, p.getAttributeValue(Attributes.MOVEMENT_SPEED), base * 1.15 * 1.75, "Four-second phase speed");
+            endArmorFixture(t, p, EquipmentSlot.FEET, "academy_magister_boots", null);
+            near(t, p.getAttributeValue(Attributes.MOVEMENT_SPEED), base * 1.15, "Plain boots remove rune modifier");
+            endArmorFixture(t, p, EquipmentSlot.FEET, null, null);
+            near(t, p.getAttributeValue(Attributes.MOVEMENT_SPEED), base, "All speed modifiers removed");
+        } finally { attacker.discard(); }
+        t.succeed();
+    }
+
 }
