@@ -80,7 +80,7 @@ def shard(plan_path,shard_id):
     subprocess.run(cmd,cwd=ROOT,check=True)
     with zipfile.ZipFile(dest) as z:
         records=[item for name in z.namelist() if name.endswith("/regression-result.json") for item in json.loads(z.read(name))]
-        require({r["id"] for r in records}==set(chosen) and len(records)==len(chosen),"Visual result IDs differ from shard plan")
+        require({r["item"] for r in records}==set(chosen) and len(records)==len(chosen),"Visual result IDs differ from shard plan")
         require(all(r["frames"]>0 for r in records),"Missing frame records")
     save(OUT/f"receipt-{shard_id}.json",{"sha":sha(),"shard":shard_id,"ids":chosen,"records":records,"art_status":"REVIEW_REQUIRED"})
 def aggregate(plan_path,artifacts,results):
@@ -94,6 +94,9 @@ def aggregate(plan_path,artifacts,results):
         if len(matches)!=1:errors.append(f"Missing or duplicate visual shard {n}");continue
         row=load(matches[0])
         if row["sha"]!=sha() or row["shard"]!=n or row["ids"]!=group["ids"]:errors.append(f"Wrong SHA or IDs in visual shard {n}");continue
+        records=row.get("records",[])
+        if collections.Counter(r.get("item") for r in records)!=collections.Counter(group["ids"]) or any(r.get("frames",0)<=0 or r.get("art_status")!="REVIEW_REQUIRED" for r in records):
+            errors.append(f"Invalid visual record set in shard {n}");continue
         seen.extend(row["ids"])
     if collections.Counter(seen)!=collections.Counter(plan["selected_ids"]):errors.append("Visual capture coverage incomplete")
     required=("preflight","native","lifecycle","coop","skill_visual","load","visual_full")
