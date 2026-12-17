@@ -54,9 +54,17 @@ def main():
                 log=(root/"console.log").read_text(errors="replace")
                 print(f"PACKAGED_DEPENDENCY_EXIT code={code} ready={ready}",flush=True)
                 print(log[-12000:],flush=True)
-                if code is None or code==0:raise RuntimeError(f"Expected explicit nonzero dependency failure; actual exit={code}")
-                if not re.search(r"(?is)(requires.{0,160}curios|curios.{0,160}(?:missing|not installed|not found|required)|missing mandatory dependencies.{0,600}curios)",log):raise RuntimeError("Failure did not identify required Curios")
-            receipt={"mode":args.mode,"status":"PASS","neo_version":version,"jar":jar.name,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest(),"installed_mods":sorted(p.name for p in mods.iterdir()),"exit":process.returncode,"ready":ready}
+                if code is None:raise RuntimeError("Dependency rejection did not terminate server")
+                # NeoForge 21.1.255/Minecraft Main logs a fatal loader error yet can return 0.
+                # Require the exact dependency diagnosis AND refusal to start, not only exit code.
+                clean=re.sub(r"\x1b\[[0-9;]*m","",log)
+                if not re.search(r"(?is)Mod slavicmyths requires curios",clean) or not re.search(r"(?is)curios is not installed|Actual version: '\[MISSING\]'",clean):
+                    raise RuntimeError("Failure did not identify required Curios")
+                if not re.search(r"(?is)Failed to start the minecraft server|Mod loading has failed",clean):
+                    raise RuntimeError("Missing fatal server-start failure")
+                if (root/"world/level.dat").exists():raise RuntimeError("Server created a world despite missing Curios")
+                if code==0:print("PACKAGED_DEPENDENCY_WARNING upstream launcher returned zero despite fatal refusal",flush=True)
+            receipt={"mode":args.mode,"status":"PASS","neo_version":version,"jar":jar.name,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest(),"installed_mods":sorted(p.name for p in mods.iterdir()),"exit":process.returncode,"ready":ready,"exit_contract":("UPSTREAM_ZERO_EXIT" if args.mode=="curios-missing" and process.returncode==0 else "NORMAL")}
             (root/"result.json").write_text(json.dumps(receipt,indent=2)+"\n")
             print("PACKAGED_SERVER_RECEIPT",json.dumps(receipt),flush=True)
         finally:
