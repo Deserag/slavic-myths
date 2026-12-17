@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/znakhar_coating_frost"
+    "layer0": "slavicmyths:item/znakhar_coating_frost_3"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "slavicmyths:item/znakhar_vitality_3"
+    "layer0": "slavicmyths:item/znakhar_vitality_3_4"
   }
 }
