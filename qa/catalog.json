@@ -494,6 +494,48 @@
           "title": "HUD: синхронизация дедлайнов десяти клиентских сцен",
           "status": "NOT_TESTED",
           "pass_criteria": "Точное совпадение server/client deadline, 4 слота Энда / 3 Скарапеи, label и key, live resource manager четырёх PNG Кладенца, 240 frames всего. Art review отдельно."
+        },
+        {
+          "id": "EQ-W71",
+          "title": "Производительность: парный контроль без сложного оружия",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Два реальных TCP клиента, 32 одинаковые цели, железные мечи; 200 warmup + 600 measured normal-paced ticks; серверные mean/p95/p99/max MSPT и клиентские frame intervals."
+        },
+        {
+          "id": "EQ-W72",
+          "title": "Производительность: сложные модели резонатора и цепи без боя",
+          "status": "NOT_TESTED",
+          "pass_criteria": "600 тиков с теми же клиентами/ареной/целями; резонатор/цепь, руны и аксессуары, относительный FPS и p95 frame time; без универсального FPS порога."
+        },
+        {
+          "id": "EQ-W73",
+          "title": "Производительность: длительный совместный бой",
+          "status": "NOT_TESTED",
+          "pass_criteria": "12000 measured ticks, 20 окон по 600; два реальных TCP игрока, >=50/20 успешных кастов и >=100/50 damage events; естественные кулдауны, нормальное pacing. Provisional alpha budget mean<=35, p95<=50, p99<=100 ms, <=5% >50ms."
+        },
+        {
+          "id": "EQ-W74",
+          "title": "Производительность: клиентские частицы и frame time при навыках",
+          "status": "NOT_TESTED",
+          "pass_criteria": "У обоих клиентов положительные particle samples при бое, actual rendered frame intervals, FPS/p95/p99/max frame ms и относительные показатели по сравнению с baseline; отдельные клиентские JFR."
+        },
+        {
+          "id": "EQ-W75",
+          "title": "Производительность: нативные броски и естественное разрешение снарядов",
+          "status": "NOT_TESTED",
+          "pass_criteria": "1200 тиков, 30 native knife throws, 30 projectile entity joins, наблюдение live projectile/drop counts; 200 ticks drain без удаления снарядов, 0 remaining tracked projectiles."
+        },
+        {
+          "id": "EQ-W76",
+          "title": "Производительность: восстановление после нагрузки",
+          "status": "NOT_TESTED",
+          "pass_criteria": "600 normal-paced ticks с исходными мечами, без активных кастов; ожидаемые выпавшие ножи очищаются тестом перед recovery; 0 оставшихся fixture mobs/projectiles/drops после окончания."
+        },
+        {
+          "id": "EQ-W77",
+          "title": "Производительность: heap, GC и JFR при длительной нагрузке",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Каждое окно heap start/end/peak и GC delta/count, клиентские heap/GC, три непустых JFR. Наблюдение не доказывает отсутствие утечки; никаких принудительных GC."
         }
       ]
     },
