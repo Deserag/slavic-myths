@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   previous-build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -41,5 +41,6 @@ jobs:
           path: |
             qa/output/world-upgrade/*.log
             qa/output/world-upgrade/result.json
+            qa/output/world-upgrade/original-world-manifest.json
             qa/output/world-upgrade/crash-reports/
           if-no-files-found: warn
