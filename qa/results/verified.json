@@ -210,6 +210,13 @@
       "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50006284794",
       "scope": "3/3 seeds, 4 Academy and 10 castle route probes per seed, 42 route probes with zero failures. Native blocks, markers and clearance; not full site coverage or real player traversal."
+    },
+    {
+      "name": "Real TCP weapon skill matrix",
+      "status": "PASS",
+      "commit": "860ab59e8ac9ccb8c1166733ec111275a28155d6",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50008736725/job/154152652703",
+      "scope": "11/11 assertions, 9 client receipts. Selected End weapons, two clients, cooldown isolation/mirror, invalid actions, menu rejection, natural expiry. Not all families or mouse router."
     }
   ]
 }

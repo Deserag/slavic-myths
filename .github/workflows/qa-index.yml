@@ -26,6 +26,7 @@ on:
       - QA End native routes
       - QA multiplayer foundation
       - QA multiplayer weapon skills
+      - QA multiplayer boss progression
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes
