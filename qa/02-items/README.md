@@ -20,3 +20,7 @@ Workflow `qa-economy.yml`: четыре независимых статичес�
 ## RES: native resource harvesting
 
 `qa-resource-gameplay.yml` adds nine native tests: nine ores with normal/Fortune III/Silk Touch loot, silver conservation and crafting, and four actual 3x3 harvesting cases (pickaxe/shovel, wall/floor), checking drops, tool wear and untouched neighboring blocks. Initial run required; no release acceptance inferred.
+
+## FARM-HOME: agriculture and household storage
+
+`qa-homestead.yml` adds 10 native tests: 13 crop planting/seed consumption/maturation/sickle cycles, 3x3 fertilizer and watering, capped grain Fortune, raspberry and hops two-part harvests, sack quick move, barrel filtering and NBT, drying continuation from saved progress, and shelf/rack rotation/part destruction with exact drops. Native fixtures are not a full survival journey or real client GUI proof. Initial run: https://github.com/Deserag/slavic-myths/actions/runs/50034002112.
