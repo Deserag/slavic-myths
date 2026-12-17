@@ -138,7 +138,7 @@ final class TrialRuneEffects {
  }
 
     public static void rescue(LivingDeathEvent e){
-  if(!(e.getEntity() instanceof ServerPlayer p)||!armor(p,"trial_immortal")||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
+  if(e.isCanceled()||!(e.getEntity() instanceof ServerPlayer p)||!armor(p,"trial_immortal")||e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY))return;
   long now=p.serverLevel().getServer().overworld().getGameTime();var data=PathData.data(p);if(data.getLong("TrialImmortalUntil")>now)return;
   data.putLong("TrialImmortalUntil",now+6000);e.setCanceled(true);p.setHealth(p.getMaxHealth()*.3F);
  }

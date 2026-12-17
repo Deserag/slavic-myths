@@ -677,6 +677,91 @@ public final class Accessories278GameTests {
         t.assertTrue(held.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(),"actual storm pulse cast");
         for(int i=0;i<24;i++)p.getCooldowns().tick();t.assertTrue(!p.getCooldowns().isOnCooldown(held.getItem()),"spellcaster reduces native storm pulse cooldown to twenty four ticks");t.succeed();
     }
+    @GameTest(template="empty") public static void znakharRegisteredRecipesAndContainers(GameTestHelper t){
+        var recipes=org.slavicmyths.znakharstvo.ZnakharRecipes.all();
+        t.assertTrue(recipes.size()>=104,"all existing recipe variants retained");
+        for(var recipe:recipes){
+            t.assertTrue(org.slavicmyths.znakharstvo.ZnakharRecipes.valid(recipe),"unregistered ingredient or result: "+recipe.id());
+            t.assertTrue(recipe.input().stream().noneMatch(part->part.id().equals("minecraft:glass_bottle")),"legacy glass ingredient: "+recipe.id());
+        }
+        var p=player(t);var vessel=item("znakhar_clay_vessel");
+        var dose=new ItemStack(item("znakhar_vitality_1_1"),2);
+        p.setItemSlot(EquipmentSlot.MAINHAND,dose);
+        dose.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        t.assertTrue(dose.getCount()==1,"one decoction consumed");
+        t.assertTrue(p.getInventory().countItem(vessel)==1&&p.getInventory().countItem(Items.GLASS_BOTTLE)==0,"only empty clay vessel returned");
+        dose.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        t.assertTrue(dose.getCount()==1&&p.getInventory().countItem(vessel)==1,"cooldown cannot generate another vessel");
+        var doll=new ItemStack(item("znakhar_doll_bound"));
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,doll,n->n.putUUID("ZnakharSample",UUID.randomUUID()));
+        var compound=new ItemStack(item("znakhar_ritual_weakness"),2);
+        p.setItemSlot(EquipmentSlot.MAINHAND,compound);p.setItemSlot(EquipmentSlot.OFFHAND,doll);
+        compound.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        t.assertTrue(compound.getCount()==1&&p.getInventory().countItem(item("cloth_bag"))==1,"one ritual compound consumed and cloth bag returned");
+        compound.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND);
+        t.assertTrue(compound.getCount()==1&&p.getInventory().countItem(item("cloth_bag"))==1&&p.getInventory().countItem(Items.GLASS_BOTTLE)==0,"loaded doll cannot generate extra containers");
+        t.succeed();
+    }
+    @GameTest(template="empty",timeoutTicks=240) public static void znakharActualClayPress(GameTestHelper t){
+        var p=player(t);var level=t.getLevel();var hand=net.minecraft.world.InteractionHand.MAIN_HAND;
+        var pos=t.absolutePos(new net.minecraft.core.BlockPos(1,2,1));
+        var block=BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","fruit_press"));
+        level.setBlockAndUpdate(pos,block.defaultBlockState());
+        var press=(org.slavicmyths.brewing.BrewTile)level.getBlockEntity(pos);
+        t.assertTrue(press!=null,"real press block entity");
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(Items.GLASS_BOTTLE));
+        press.interact(p,hand);
+        t.assertTrue(p.getMainHandItem().is(Items.GLASS_BOTTLE)&&press.items.get(8).isEmpty(),"new glass cannot enter extract mode");
+        p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item("znakhar_clay_vessel")));
+        press.interact(p,hand);
+        t.assertTrue(p.getMainHandItem().isEmpty()&&press.items.get(8).is(item("znakhar_clay_vessel")),"clay vessel accepted once");
+        for(String herb:List.of("chamomile","yarrow","wild_aloe")){
+            p.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(item(herb)));press.interact(p,hand);
+            t.assertTrue(p.getMainHandItem().isEmpty(),"herb accepted: "+herb);
+        }
+        press.interact(p,hand);
+        t.assertTrue(press.total==160&&press.pending.is(item("znakhar_healing_extract"))&&press.items.get(8).isEmpty(),"press consumes vessel and starts real timer");
+        t.runAfterDelay(165,()->{
+            t.assertTrue(press.total==0&&press.items.get(1).is(item("znakhar_healing_extract")),"native ticking completes extract");
+            press.interact(p,hand);
+            t.assertTrue(p.getInventory().countItem(item("znakhar_healing_extract"))==1,"extract collected once");
+            t.succeed();
+        });
+    }
+    @GameTest(template="empty") public static void znakharDollRejectsDisabledPvp(GameTestHelper t){
+        var caster=player(t);var victim=player(t);var level=t.getLevel();var server=level.getServer();boolean old=server.isPvpAllowed();
+        victim.moveTo(caster.position().add(2,0,0));level.addNewPlayer(victim);
+        try{
+            t.assertTrue(level.getEntity(victim.getUUID())==victim,"target loaded within ritual distance");
+            server.setPvpAllowed(false);
+            var doll=new ItemStack(item("znakhar_doll_bound"));
+            net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,doll,n->{n.putUUID("ZnakharSample",victim.getUUID());n.putString("ZnakharRitualCharge","weakness");});
+            caster.setItemSlot(EquipmentSlot.MAINHAND,doll);
+            doll.getItem().use(level,caster,net.minecraft.world.InteractionHand.MAIN_HAND);
+            t.assertTrue(!victim.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS),"disabled PvP cannot be bypassed by ritual");
+            t.assertTrue(doll.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getString("ZnakharRitualCharge").equals("weakness"),"rejected cast keeps charge");
+        }finally{server.setPvpAllowed(old);level.removePlayerImmediately(victim,Entity.RemovalReason.DISCARDED);}
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void znakharRescueDoesNotSpendOtherProtections(GameTestHelper t){
+        var p=player(t);
+        runeGear(p,EquipmentSlot.HEAD,Items.DIAMOND_HELMET,"trial_immortal");
+        var jewel=new ItemStack(item("bath_ward"));
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,jewel,n->n.putString("ZnakharJewelryEffect","last_chance"));
+        equip(p,"charm",0,jewel);
+        var relic=new ItemStack(item("znakhar_relic_ghost"));p.getInventory().setItem(9,relic);
+        var event=new net.neoforged.neoforge.event.entity.living.LivingDeathEvent(p,p.damageSources().generic());
+        org.slavicmyths.znakharstvo.ZnakharRelics.rescue(event);
+        t.assertTrue(event.isCanceled()&&relic.isEmpty(),"first rescue consumes its relic");
+        float health=p.getHealth();
+        org.slavicmyths.content.accessories.znakharstvo.ZnakharJewelry.rescue(event);
+        org.slavicmyths.content.runes.TrialRunes.rescue(event);
+        near(t,p.getHealth(),health,"canceled death does not overwrite rescue health");
+        t.assertTrue(org.slavicmyths.rpg.PathData.data(p).getLong("TrialImmortalUntil")==0,"armor rune cooldown not spent");
+        t.assertTrue(p.getPersistentData().getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG).getLong("ZnakharJewelryReady_last_chance")==0,"jewelry cooldown not spent");
+        t.succeed();
+    }
+
     @GameTest(template="empty") public static void znakharActualChargedHealingCooldown(GameTestHelper t){
         var p=player(t);var held=new ItemStack(org.slavicmyths.znakharstvo.ZnakharContent.item("staff_heal"));p.setItemSlot(EquipmentSlot.MAINHAND,held);equip(p,"head",0,new ItemStack(item("spellcaster_headband")));p.setHealth(5);
         t.assertTrue(!held.getItem().use(t.getLevel(),p,net.minecraft.world.InteractionHand.MAIN_HAND).getResult().consumesAction(),"empty healing staff cannot cast");

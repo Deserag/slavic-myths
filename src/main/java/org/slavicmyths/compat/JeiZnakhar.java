@@ -31,8 +31,8 @@ import org.slavicmyths.znakharstvo.client.ZnakharScreen;
         r.addRecipes(TYPE,ZnakharRecipes.all().stream().filter(ZnakharRecipes::valid).filter(x->ZnakharRecipes.station(x).isEmpty()).toList());
         r.addRecipes(PRESS,ZnakharRecipes.all().stream().filter(ZnakharRecipes::valid).filter(x->ZnakharRecipes.station(x).equals("Пресс")).toList());
         // Vat and metal pot use existing JEI categories.
-        r.addIngredientInfo(new ItemStack(ZnakharContent.item("healing_extract")),VanillaTypes.ITEM_STACK,Component.literal("Пресс: стеклянная бутылка, ромашка, тысячелистник и алоэ. ПКМ пустой рукой — 8 секунд."));
-        r.addIngredientInfo(new ItemStack(ZnakharContent.item("berry_extract")),VanillaTypes.ITEM_STACK,Component.literal("Пресс: стеклянная бутылка и три любые ягоды. ПКМ пустой рукой — 8 секунд."));
+        r.addIngredientInfo(new ItemStack(ZnakharContent.item("healing_extract")),VanillaTypes.ITEM_STACK,Component.literal("Пресс: глиняный сосуд, ромашка, тысячелистник и алоэ. ПКМ пустой рукой — 8 секунд."));
+        r.addIngredientInfo(new ItemStack(ZnakharContent.item("berry_extract")),VanillaTypes.ITEM_STACK,Component.literal("Пресс: глиняный сосуд и три любые ягоды. ПКМ пустой рукой — 8 секунд."));
         r.addIngredientInfo(new ItemStack(ZnakharContent.item("relic_rebirth")),VanillaTypes.ITEM_STACK,Component.literal("Один дар во время естественного визита Жар-птицы, вместе с её обычными дарами."));
         r.addIngredientInfo(new ItemStack(ZnakharContent.item("relic_death_call")),VanillaTypes.ITEM_STACK,Component.literal("Награда за Девятиглавого Змея."));
         r.addIngredientInfo(new ItemStack(ZnakharContent.item("relic_nature")),VanillaTypes.ITEM_STACK,Component.literal("Награда за Лешего."));
@@ -60,7 +60,7 @@ import org.slavicmyths.znakharstvo.client.ZnakharScreen;
             if(press&&r.id().equals("berry_extract")){
                 var berries=Ingredient.of(org.slavicmyths.kitchen.KitchenII.tag("berries"));
                 for(int i=0;i<3;i++)b.addSlot(RecipeIngredientRole.INPUT,48+i*18,24).addIngredients(berries);
-                b.addSlot(RecipeIngredientRole.INPUT,48,42).addItemStack(new ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE));
+                b.addSlot(RecipeIngredientRole.INPUT,48,42).addItemStack(new ItemStack(ZnakharContent.item("clay_vessel")));
             }else for(int i=0;i<r.input().size();i++)b.addSlot(RecipeIngredientRole.INPUT,48+i%3*18,24+i/3*18).addItemStack(r.input().get(i).stack());
             b.addSlot(RecipeIngredientRole.OUTPUT,133,42).addItemStack(r.result());
         }

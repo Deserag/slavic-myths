@@ -72,6 +72,7 @@ public final class ZnakharContent {
         ITEMS.put("ritual_lift", ModItems.ITEMS.register("znakhar_ritual_lift", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.LIFT)));
         ITEMS.put("ritual_heal", ModItems.ITEMS.register("znakhar_ritual_heal", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.HEAL)));
         ITEMS.put("ritual_death", ModItems.ITEMS.register("znakhar_ritual_death", () -> new ZnakharDolls.Compound(ZnakharDolls.Kind.DEATH)));
+        add("clay_vessel", "Глиняный сосуд", null, 0, 0, false);
         add("herbal_powder", "Травяной порошок", null, 0, 0, false);
         add("bone_powder", "Костный порошок", null, 0, 0, false);
         add("healing_extract", "Лечебный экстракт", null, 0, 0, false);

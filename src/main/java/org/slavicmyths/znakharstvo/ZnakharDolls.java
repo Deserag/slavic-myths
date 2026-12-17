@@ -86,7 +86,7 @@ public final class ZnakharDolls {
             if(!doll.is(ZnakharContent.item("doll_bound"))||!hasSample(doll)||Kind.byId(tag(doll).getString(CHARGE))!=null||player.isSpectator())return InteractionResultHolder.fail(item);
             if(!level.isClientSide){
                 CustomData.update(DataComponents.CUSTOM_DATA,doll,n->n.putString(CHARGE,kind.id));
-                if(!player.getAbilities().instabuild){item.shrink(1);ItemStack bottle=new ItemStack(Items.GLASS_BOTTLE);if(!player.getInventory().add(bottle))player.drop(bottle,false);}
+                if(!player.getAbilities().instabuild){item.shrink(1);ItemStack bag=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","cloth_bag")));if(!player.getInventory().add(bag))player.drop(bag,false);}
             }
             return InteractionResultHolder.sidedSuccess(item,level.isClientSide);
         }
