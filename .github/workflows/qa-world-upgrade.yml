@@ -1,0 +1,45 @@
+name: QA previous-build world upgrade
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-world-upgrade.yml'
+      - 'qa/11-compatibility/world_upgrade.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  previous-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ce58b6766fde3d793febbcf31299008af97706de
+          path: qa/output/migration-baseline-src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Build actual previous revision
+        working-directory: qa/output/migration-baseline-src
+        run: chmod +x gradlew && ./gradlew --no-daemon --max-workers=1 -PwithoutJei clean jar --console=plain
+      - name: Build candidate and export dependencies
+        run: chmod +x gradlew && ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/11-compatibility/export-runtime.gradle clean jar exportQaRuntimeDependencies --console=plain
+      - name: Create previous world and upgrade disposable copy
+        run: python qa/11-compatibility/world_upgrade.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-upgrade-evidence
+          path: |
+            qa/output/world-upgrade/*.log
+            qa/output/world-upgrade/result.json
+            qa/output/world-upgrade/crash-reports/
+          if-no-files-found: warn

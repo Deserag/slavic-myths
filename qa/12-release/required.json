@@ -23,13 +23,15 @@
     "qa-multiplayer-lifecycle.yml",
     "qa-compatibility.yml",
     "qa-journey.yml",
-    "qa-maritime-dedicated.yml"
+    "qa-maritime-dedicated.yml",
+    "qa-world-upgrade.yml",
+    "qa-combat-logout.yml"
   ],
   "unclosed_coverage": [
-    "Real historical world fixture: old version and source SHA required",
+    "Earlier-build world upgrade written; pre-port historical player world still requires fixture",
     "Dedicated marine crew/cargo restart written; await verified result and broader vessel variants",
     "Full natural Academy/Koschei traversal and balance",
-    "Logout during live boss fight and cleanup",
+    "Active Magister logout/reconnect written; await evidence and broader combat session coverage",
     "Actual portal use and normal-drop death",
     "All weapon families, artistic acceptance and full current geometry",
     "Worldgen distance/weight acceptance"

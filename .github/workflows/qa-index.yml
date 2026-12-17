@@ -33,6 +33,8 @@ on:
       - QA maritime dedicated restart
       - QA production compatibility
       - QA candidate release evidence
+      - QA previous-build world upgrade
+      - QA combat logout and reconnect
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes

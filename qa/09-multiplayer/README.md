@@ -30,3 +30,5 @@ Workflow `qa-multiplayer-foundation.yml`, `network.init.gradle`, `driver.py`, Ja
 ## Пятая и шестая серии
 
 `qa-maritime-multiplayer.yml` повторно использует существующие Ocean GameTests и настоящие клиентские сценарии кораблей на main. `lifecycle/` — 15 проверок смерти/keepInventory, независимой смены измерений через серверный teleport, классов, Curios, кулдаунов, реального перезапуска, ledger структуры, ступы с грузом и синтетического старого вложенного NBT. Нет полного портального маршрута, старого реального мира, logout в бою или выделенного морского экипажа после рестарта.
+
+`combat-logout/`: six actual two-client checks during active Magister encounter, deterministic server-side hit establishes combat, disconnect A, retarget B, reconnect A, no stale target reference and inventory conserved. Distinct from full boss phase matrix.
