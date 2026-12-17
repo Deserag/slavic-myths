@@ -187,12 +187,24 @@ public final class SurvivalChainQA {
         p.getMainHandItem().useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit(tablePos.below())));
         t.assertTrue(w.getBlockState(tablePos).is(ZnakharContent.TABLE.get())&&count(p,mod("znakhar_table"))==0,"Crafted workshop placement");
         p.setPos(Vec3.atCenterOf(tablePos));var menu=new ZnakharMenu(42,p.getInventory(),tablePos);
-        herbal(t,p,menu,"healing_extract",1);herbal(t,p,menu,"bandage_heal",2);
+        var pressPos=o.west(1);place(t,pressPos,org.slavicmyths.brewing.Brewing.BLOCKS.get("fruit_press").get());
+        var press=(org.slavicmyths.brewing.BrewTile)w.getBlockEntity(pressPos);
+        for(var ingredient:List.of(ZnakharContent.item("clay_vessel"),mod("chamomile"),mod("yarrow"),mod("wild_aloe"))){
+            int before=count(p,ingredient);hand(t,p,ingredient,1);press.interact(p,InteractionHand.MAIN_HAND);
+            t.assertTrue(count(p,ingredient)==before-1,"Press did not consume "+ingredient);
+        }
+        emptyHand(t,p);press.interact(p,InteractionHand.MAIN_HAND);
+        t.assertTrue(press.total==160&&press.pending.is(ZnakharContent.item("healing_extract")),"Press did not start healing extract");
+        for(int i=0;i<160;i++)org.slavicmyths.brewing.BrewTile.tick(press);
+        var extract=press.getItem(1);t.assertTrue(extract.is(ZnakharContent.item("healing_extract"))&&extract.getCount()==1&&press.total==0,"Press output missing");
+        give(t,p,press.removeItem(1,1));
+        t.assertTrue(press.getItem(1).isEmpty(),"Extract duplicated");
+        herbal(t,p,menu,"bandage_heal",2);
         t.assertTrue(count(p,cloth)==1&&count(p,ZnakharContent.item("healing_extract"))==0&&count(p,ZnakharContent.item("clay_vessel"))==1,"Herbal intermediate conservation");
         menu.removed(p);var bandage=ZnakharContent.item("bandage_heal");p.setHealth(8);hand(t,p,bandage,2);bandage.use(w,p,InteractionHand.MAIN_HAND);
         t.assertTrue(p.getHealth()==14&&count(p,bandage)==1,"Crafted bandage not usable");
         bandage.use(w,p,InteractionHand.MAIN_HAND);t.assertTrue(count(p,bandage)==1&&p.getHealth()==14,"Bandage cooldown bypass");
-        for(var at:List.of(o,wheelPos,loomPos,bench,tablePos))place(t,at,Blocks.AIR);
+        for(var at:List.of(o,wheelPos,loomPos,bench,tablePos,pressPos))place(t,at,Blocks.AIR);
         System.out.println("SURVIVAL_CHAIN flax_medicine stalk=24 fiber=24 thread=12 cloth=3 bandages=2 used=1");t.succeed();
     }
     @GameTest(template="empty",batch="survival_ritual",timeoutTicks=200)
@@ -211,7 +223,7 @@ public final class SurvivalChainQA {
         t.assertTrue(altar.getStep()==1&&p.getMainHandItem().isEmpty(),"Ritual first payment");
         var restored=new AltarTileEntity(altarPos,altar.getBlockState());restored.setLevel(w);restored.loadWithComponents(altar.saveWithoutMetadata(w.registryAccess()),w.registryAccess());
         t.assertTrue(restored.getStep()==1,"Ritual checkpoint lost");
-        for(int i=1;i<FirstRitual.STEPS;i++){hand(t,p,FirstRitual.ingredient(i),1);restored.offer(p,InteractionHand.MAIN_HAND);t.assertTrue(p.getMainHandItem().isEmpty(),"Ritual input "+i);}
+        for(int i=1;i<FirstRitual.STEPS;i++){var input=FirstRitual.ingredient(i);int before=count(p,input);hand(t,p,input,1);restored.offer(p,InteractionHand.MAIN_HAND);t.assertTrue(count(p,input)==before-1,"Ritual input "+i);}
         t.assertTrue(restored.getStep()==0&&count(p,FirstRitual.result().getItem())==1&&Knowledge.knows(p,"first_ritual"),"Ritual completion");
         TaleService.reconcile(p);var tales=TaleData.get(w);
         t.assertTrue(tales.stage(p.getUUID(),"slavicmyths:rituals")>=3&&!Knowledge.knows(other,"first_ritual"),"Ritual book discovery or player isolation");
