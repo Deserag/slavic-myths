@@ -73,13 +73,15 @@ public final class BossServerQa {
                 var spawn=w.getSharedSpawnPos();int x=(spawn.getX()>>4)*16+8,z=(spawn.getZ()>>4)*16+8,y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);w.getChunk(x>>4,z>>4);
                 arena=new BlockPos(x,y,z);
                 for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++){w.setBlock(arena.offset(dx,-1,dz),Blocks.STONE.defaultBlockState(),2);for(int dy=0;dy<5;dy++)w.setBlock(arena.offset(dx,dy,dz),Blocks.AIR.defaultBlockState(),2);}
-                for(var p:List.of(a,b)){p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();equip(p,Items.DIAMOND_SWORD);p.removeAllEffects();}
+                server.setDifficulty(Difficulty.NORMAL,true);
+                for(var p:List.of(a,b)){p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();equip(p,Items.DIAMOND_SWORD);p.removeAllEffects();p.getAbilities().invulnerable=true;p.onUpdateAbilities();}
                 position(a,b,w);site=UUID.randomUUID();other=UUID.randomUUID();
                 var records=ManualStructureRecords.get(w);var arrival=arena.offset(0,-50,39);
                 records.add(site,"site/academy_main",0,arrival,new BoundingBox(x-5,y-1,z-5,x+5,y+5,z+5));
                 initialized=true;requestedAt=ticks;return;
             }
             if(stage==0&&trackingHandshake){
+                require(magister.isAlive()&&w.getEntity(magister.getUUID())==magister,"Native boss removed before tracking acknowledgement: "+magister.getRemovalReason());
                 if(!ack(dir,a,b,magister,1,"observe",true))return;
                 require(magister.isAlive()&&w.getEntity(magister.getUUID())==magister,"Native boss lost before attack");
                 nearThreshold(magister,magister.getMaxHealth()*.65F);request(dir,1,A,magister,1,SWORD);return;
@@ -88,8 +90,8 @@ public final class BossServerQa {
                 var list=w.getEntitiesOfClass(Magister.class,a.getBoundingBox().inflate(15),m->site.equals(m.siteId())&&m.isAlive());
                 if(list.isEmpty()){require(ticks-requestedAt<1200,"Magister did not spawn from native encounter");return;}
                 require(list.size()==1,"duplicate Magister at spawn");magister=list.getFirst();
-                // Native resident, deterministic phase fixture: keep retaliation off while retaining phase AI.
-                server.setDifficulty(Difficulty.PEACEFUL,true);
+                // Keep native encounter difficulty and phase AI. Only fixture players are protected.
+                require(w.getDifficulty()==Difficulty.NORMAL,"Native encounter difficulty changed");
                 // The native encounter may spawn offset from the QA floor. Preserve site UUID,
                 // but bind and place the resident at the controlled combat fixture.
                 magister.bind(arena);magister.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
@@ -117,7 +119,7 @@ public final class BossServerQa {
             }
             if(stage==5&&ack(dir,a,b,magister,3,SWORD,false)){
                 check("MP-B05",!magister.isAlive()&&progress.count(site)==1&&progress.has(site,AcademyProgress.Seal.MAGISTER)&&progress.count(other)==0,"one global seal for site, unrelated site unchanged");
-                server.setDifficulty(Difficulty.NORMAL,true);requestedAt=ticks;stage=6;return;
+                requestedAt=ticks;stage=6;return;
             }
             if(stage==6){
                 if(ticks-requestedAt<120)return;
