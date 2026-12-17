@@ -1,0 +1,35 @@
+name: Alpha documentation checks
+on:
+  push:
+    branches: [main, release]
+    paths:
+      - 'README.md'
+      - 'docs/**'
+      - 'tools/audit_alpha_documentation.py'
+      - 'tools/audit_tale_localization.py'
+      - 'src/main/resources/assets/**/lang/*.json'
+      - 'src/main/resources/data/slavicmyths/tales/**'
+      - '.github/workflows/alpha-documentation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/audit_alpha_documentation.py --self-test
+      - run: python tools/audit_alpha_documentation.py
+  tale-localization:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tools/audit_tale_localization.py --strict
