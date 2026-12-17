@@ -24,7 +24,7 @@ import org.slavicmyths.worldgen.ManualStructureRecords;
 public final class BossServerQa {
     private static final String A="QaPlayerA",B="QaPlayerB",VICTORY="defeat_koschei",SWORD="minecraft:diamond_sword",NEEDLE="slavicmyths:koschei_death_needle";
     private static int ticks,stage,requestedAt,ackedAt,passed,failed,blocked;
-    private static boolean initialized,done;
+    private static boolean initialized,done,trackingHandshake;
     private static UUID site,other;
     private static BlockPos arena;
     private static Magister magister;
@@ -48,13 +48,16 @@ public final class BossServerQa {
     }
     private static boolean ack(Path dir,ServerPlayer p,ServerPlayer peer,LivingEntity boss,int phase,String action,boolean both)throws Exception{
         boolean ok=ackOne(dir,p,peer,boss,phase,action)&&(!both||ackOne(dir,peer,p,boss,phase,action));
-        if(!ok){require(ticks-requestedAt<1200,"no client receipt stage "+stage);return false;}
+        if(!ok){if((ticks-requestedAt)%100==0)System.out.println("MP_BOSS_SERVER_WAIT stage="+stage+" id="+boss.getId()+" uuid="+boss.getUUID()+" alive="+boss.isAlive()+" removed="+boss.isRemoved()+" reason="+boss.getRemovalReason()+" level="+boss.level().dimension().location()+" pos="+boss.position()+" health="+boss.getHealth()+" phase="+(boss instanceof Magister m?m.phase():boss instanceof Koschei k?k.phase():-1)+" A="+p.position()+" B="+peer.position()+" indexed="+(p.serverLevel().getEntity(boss.getUUID())==boss));require(ticks-requestedAt<1200,"no client receipt stage "+stage);return false;}
         if(ackedAt==0){ackedAt=ticks;return false;}return ticks-ackedAt>=25;
     }
     private static void nearThreshold(LivingEntity boss,float threshold){boss.setHealth(threshold+.1F);before=boss.getHealth();}
     private static int fragments(ServerPlayer p){return p.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get());}
     private static int needles(ServerPlayer p){return p.getInventory().countItem(KoscheiContent.NEEDLE.get());}
     private static void removeFragment(ServerPlayer p){for(int i=0;i<p.getInventory().getContainerSize();i++)if(p.getInventory().getItem(i).is(KoscheiContent.DRAGON_FRAGMENT.get()))p.getInventory().setItem(i,ItemStack.EMPTY);}
+    @SubscribeEvent public static void track(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking event){
+        if(System.getProperty("slavicmyths.mpbosses")!=null&&event.getTarget() instanceof Magister m)System.out.println("MP_BOSS_TRACK player="+event.getEntity().getUUID()+" id="+m.getId()+" uuid="+m.getUUID()+" pos="+m.position());
+    }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         String root=System.getProperty("slavicmyths.mpbosses");if(root==null||done)return;
         ticks++;var server=event.getServer();var dir=Path.of(root);
@@ -67,7 +70,7 @@ public final class BossServerQa {
                 require(server.getPlayerList().getPlayers().size()==2&&!a.getUUID().equals(b.getUUID())&&!a.connection.getConnection().isMemoryConnection()&&!b.connection.getConnection().isMemoryConnection(),"two TCP clients required");
                 w.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
                 w.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,server);
-                var spawn=w.getSharedSpawnPos();int x=spawn.getX(),z=spawn.getZ(),y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);
+                var spawn=w.getSharedSpawnPos();int x=(spawn.getX()>>4)*16+8,z=(spawn.getZ()>>4)*16+8,y=w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,x,z);w.getChunk(x>>4,z>>4);
                 arena=new BlockPos(x,y,z);
                 for(int dx=-5;dx<=5;dx++)for(int dz=-5;dz<=5;dz++){w.setBlock(arena.offset(dx,-1,dz),Blocks.STONE.defaultBlockState(),2);for(int dy=0;dy<5;dy++)w.setBlock(arena.offset(dx,dy,dz),Blocks.AIR.defaultBlockState(),2);}
                 for(var p:List.of(a,b)){p.setGameMode(GameType.SURVIVAL);p.getInventory().clearContent();equip(p,Items.DIAMOND_SWORD);p.removeAllEffects();}
@@ -75,6 +78,11 @@ public final class BossServerQa {
                 var records=ManualStructureRecords.get(w);var arrival=arena.offset(0,-50,39);
                 records.add(site,"site/academy_main",0,arrival,new BoundingBox(x-5,y-1,z-5,x+5,y+5,z+5));
                 initialized=true;requestedAt=ticks;return;
+            }
+            if(stage==0&&trackingHandshake){
+                if(!ack(dir,a,b,magister,1,"observe",true))return;
+                require(magister.isAlive()&&w.getEntity(magister.getUUID())==magister,"Native boss lost before attack");
+                nearThreshold(magister,magister.getMaxHealth()*.65F);request(dir,1,A,magister,1,SWORD);return;
             }
             if(stage==0){
                 var list=w.getEntitiesOfClass(Magister.class,a.getBoundingBox().inflate(15),m->site.equals(m.siteId())&&m.isAlive());
@@ -86,8 +94,9 @@ public final class BossServerQa {
                 // but bind and place the resident at the controlled combat fixture.
                 magister.bind(arena);magister.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
                 magister.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);position(a,b,w);
-                nearThreshold(magister,magister.getMaxHealth()*.65F);
-                request(dir,1,A,magister,1,SWORD);return;
+                trackingHandshake=true;
+                System.out.println("MP_BOSS_NATIVE_SPAWN id="+magister.getId()+" uuid="+magister.getUUID()+" pos="+magister.position()+" health="+magister.getHealth());
+                request(dir,0,"both",magister,1,"observe");return;
             }
             if(stage==1&&ack(dir,a,b,magister,1,SWORD,false)){
                 check("MP-B01",magister.getHealth()<before&&magister.phase()==2&&progress.count(site)==0,"A damage and phase 1->2 without victory");
