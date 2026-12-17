@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   boss-progression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -25,13 +25,16 @@ jobs:
       - name: Dependencies
         run: |
           python -m pip install -r qa/requirements.txt
-          sudo apt-get update
-          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
           chmod +x gradlew
       - name: Export three JVM launches
         run: ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/09-multiplayer/bosses/network.init.gradle -PexportMpBosses runQaMpServer runQaMpA runQaMpB --console=plain
       - name: Real TCP boss phase and victory matrix
         run: xvfb-run -a -s '-screen 0 1280x720x24' env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null LP_NUM_THREADS=2 python qa/09-multiplayer/bosses/driver.py
+      - name: Boss tracking evidence
+        if: always()
+        run: grep -hE 'MP_BOSS_(TRACK|NATIVE_SPAWN|SERVER_WAIT|WAIT|CLIENT|RESULT)' qa/output/multiplayer-bosses/*.log || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
