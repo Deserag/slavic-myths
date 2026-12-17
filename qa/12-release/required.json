@@ -37,7 +37,8 @@
     "qa-furniture.yml",
     "qa-survival-chain.yml",
     "qa-civil-load.yml",
-    "qa-disk-recovery.yml"
+    "qa-disk-recovery.yml",
+    "qa-release-artifact.yml"
   ],
   "unclosed_coverage": [
     "Earlier-build world upgrade written; pre-port historical player world still requires fixture",
