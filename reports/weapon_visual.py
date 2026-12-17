@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Source geometry audit and isolated Minecraft held-item screenshot batches."""
 import argparse
+import csv
 import collections
 import datetime
 import hashlib
 import html
 import json
 import math
+import shutil
 import os
 from pathlib import Path
 import re
@@ -102,7 +104,7 @@ def element_metrics(elements):
             axis, side = DIRECTIONS[direction]
             i,j = [k for k in range(3) if k != axis]
             rect = (a[i],b[i],a[j],b[j])
-            key = (axis, round((a,b)[side][axis],6))
+            key = (direction, round((a,b)[side][axis],6))
             for old, olddir in planes[key]:
                 if min(old[1],rect[1])-max(old[0],rect[0])>1e-6 and min(old[3],rect[3])-max(old[2],rect[2])>1e-6:
                     coplanar += 1
@@ -158,7 +160,7 @@ def scan():
             if model is None: raise ValueError("Missing root item model")
             parts=geometry(model)
             # Dedicated renderers may bypass the held JSON; include known fitted cuffs and custom attachments.
-            for suffix in ("_cuff","_held"):
+            for suffix in ("_cuff","_held","_handle87","_ball87"):
                 extra=json_model("slavicmyths:item/"+id+suffix)
                 if extra is not None: parts+=geometry(extra)
             unique={digest(p):p for p in parts}
@@ -169,6 +171,7 @@ def scan():
                     shape=[(e["from"],e["to"],e.get("rotation"),sorted(e.get("faces",{}))) for e in data]
                     shapes.append((kind,sorted(digest(e) for e in shape),transform))
                     if m["coplanar_candidates"]: row["warnings"].append("COPLANAR_REVIEW")
+                    if m["rotated_elements"]: row["warnings"].append("ROTATED_SURFACES_REQUIRE_REVIEW")
                     if m["elements"]>=40 and m["compact_box_fraction"]>=.35: row["warnings"].append("BLOCKY_SHAPE_REVIEW")
                 elif kind=="obj":
                     m,shape=obj_metrics(data);row["metrics"].append(m)
@@ -211,7 +214,98 @@ def report(run,rows,criterion):
         pics="".join('<a href="'+esc(p.relative_to(run).as_posix())+'"><img loading="lazy" src="'+esc(p.relative_to(run).as_posix())+'" alt="'+esc(p.stem)+'"><br>'+esc(p.stem)+'</a>' for p in imgs)
         cards.append('<details '+('open' if r["scope"]=="custom" else '')+'><summary>'+esc(r["id"])+' — '+esc(r["scope"])+' — '+esc(", ".join(r["warnings"]))+'</summary><pre>'+esc(json.dumps(r,ensure_ascii=False,indent=2))+'</pre><div class="shots">'+pics+'</div></details>')
     counts=collections.Counter(r["scope"] for r in rows)
-    (run/"index.html").write_text('<!doctype html><meta charset="utf-8"><title>Weapon visual QA</title><style>body{font:15px system-ui;margin:24px;background:#eee;color:#222}details{background:white;margin:8px 0;padding:12px}summary{cursor:pointer}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}img{width:100%;height:auto}pre{white-space:pre-wrap}</style><h1>Weapon visual QA — '+esc(criterion)+'</h1><p>'+esc(dict(counts))+'</p><p>Warnings are candidates for review, not artistic acceptance. Missing screenshots are not a pass. Default stack only.</p>'+''.join(cards),encoding="utf-8")
+    (run/"index.html").write_text('<!doctype html><meta charset="utf-8"><title>Weapon visual QA</title><style>body{font:15px system-ui;margin:24px;background:#eee;color:#222}details{background:white;margin:8px 0;padding:12px}summary{cursor:pointer}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}img{width:100%;height:auto}pre{white-space:pre-wrap}</style><h1>Weapon visual QA — '+esc(criterion)+'</h1><p>'+esc(dict(counts))+'</p><p>Warnings are candidates for review, not artistic acceptance. Missing screenshots are not a pass. Regression mode also captures ranged draw and loaded crossbow states. Appearance and grip still require review of actual frames.</p>'+''.join(cards),encoding="utf-8")
+
+
+def required_regression_frames():
+    names = set()
+    for hand in ("main_hand", "off_hand"):
+        for camera in ("first_person", "third_person_back", "third_person_front"):
+            tag = hand + "-" + camera
+            names.add("grip-" + tag + ".png")
+            names.update("swing-" + tag + "-%02d.png" % i for i in range(8))
+    names.update("flicker-%d.png" % i for i in range(9))
+    names.update("idle-fixed-%02d.png" % i for i in range(8))
+    return names
+
+
+def check_regression_item(directory, item_id):
+    from PIL import Image, ImageChops
+    expected = (directory / "expected-frames.txt").read_text(encoding="utf-8").splitlines()
+    names = set(expected)
+    base = required_regression_frames()
+    draw = {"draw-%d-%s-%s.png" % (i, hand, view)
+            for i in range(3) for hand in ("main_hand", "off_hand")
+            for view in ("first_person", "third_person_front")}
+    load = {"loaded-%s-%s-%s.png" % (ammo, hand, view)
+            for ammo in ("arrow", "firework") for hand in ("main_hand", "off_hand")
+            for view in ("first_person", "third_person_front")}
+    if len(expected) != len(names) or names not in (base, base | draw, base | draw | load):
+        raise ValueError("Invalid or incomplete shot plan: " + item_id)
+    if {p.name for p in directory.glob("*.png")} != names:
+        raise ValueError("Missing or unexpected screenshots: " + item_id)
+    with (directory / "states.tsv").open(encoding="utf-8", newline="") as stream:
+        states = list(csv.DictReader(stream, delimiter="\t"))
+    if [row["frame"] for row in states] != expected:
+        raise ValueError("Missing, duplicate or reordered state receipts: " + item_id)
+    by_name = {}
+    for row in states:
+        name = row["frame"]
+        if row["item"] != item_id:
+            raise ValueError("Wrong equipped item: " + item_id)
+        use = int(row["use_ticks"])
+        swing = float(row["swing"])
+        if use < 0 or not math.isfinite(swing) or not 0 <= swing <= 1:
+            raise ValueError("Invalid recorded motion state: " + item_id + " " + name)
+        if name.startswith("draw-") != (use > 0):
+            raise ValueError("Draw state mismatch: " + item_id + " " + name)
+        if row["charged"] != ("true" if name.startswith("loaded-") else "false"):
+            raise ValueError("Crossbow charge mismatch: " + item_id + " " + name)
+        if name.startswith(("grip-", "swing-", "draw-", "loaded-")):
+            if row["hand"].lower() + "-" + row["view"].lower() not in name:
+                raise ValueError("Wrong hand or camera receipt: " + item_id + " " + name)
+        elif row["hand"] != "MAIN_HAND" or row["view"] != "FIRST_PERSON":
+            raise ValueError("Wrong fixed-view receipt: " + item_id + " " + name)
+        by_name[name] = row
+    if draw <= names:
+        for hand in ("main_hand", "off_hand"):
+            for view in ("first_person", "third_person_front"):
+                t = [int(by_name["draw-%d-%s-%s.png" % (i, hand, view)]["use_ticks"]) for i in range(3)]
+                if not t[0] < t[1] < t[2]:
+                    raise ValueError("Draw stages not increasing: " + item_id)
+    for hand in ("main_hand", "off_hand"):
+        for view in ("first_person", "third_person_back", "third_person_front"):
+            seq = [by_name["swing-%s-%s-%02d.png" % (hand, view, i)] for i in range(8)]
+            ticks = [int(x["client_tick"]) for x in seq]
+            if any(b <= a for a, b in zip(ticks, ticks[1:])) or max(float(x["swing"]) for x in seq) < .25:
+                raise ValueError("Swing sequence not sampled across ticks: " + item_id)
+    size = None
+    hashes = {}
+    for name in expected:
+        p = directory / name
+        with Image.open(p) as im:
+            if im.format != "PNG" or im.width < 320 or im.height < 180 or (size and im.size != size):
+                raise ValueError("Invalid screenshot size or format: " + str(p))
+            size = im.size
+            im.verify()
+        with Image.open(p) as im:
+            rgb = im.convert("RGB")
+            if all(lo == hi for lo, hi in rgb.getextrema()):
+                raise ValueError("Blank screenshot: " + str(p))
+            hashes[name] = hashlib.sha256(rgb.tobytes()).hexdigest()
+    changes = []
+    previous = None
+    for i in range(8):
+        with Image.open(directory / ("idle-fixed-%02d.png" % i)) as im:
+            current = im.convert("RGB")
+        if previous is not None:
+            diff = ImageChops.difference(current, previous)
+            histogram = diff.histogram()
+            changes.append(round(sum(n * (i % 256) for i,n in enumerate(histogram)) / (current.width * current.height * 3 * 255), 6))
+        previous = current
+    return dict(item=item_id, frames=len(names), size=list(size), draw_states=len(draw & names),
+                charged_states=len(load & names), idle_difference=changes,
+                unique_frame_hashes=len(set(hashes.values())), art_status="REVIEW_REQUIRED")
 
 
 def launch(run, ids, mode, batch_size):
@@ -248,30 +342,41 @@ def launch(run, ids, mode, batch_size):
         expected=ids[start:start+batch_size]
         receipt=batch/"weapon-complete.txt"
         required=6 if mode=="grip" else 9 if mode=="flicker" else 16 if mode=="motion" else 31
-        if p.returncode or not receipt.is_file() or not receipt.read_text().startswith("checked=%d total=%d "%(len(expected),len(expected))) or any(len(list((batch/"weapon-frames"/id).glob("*.png")))!=required for id in expected):
+        if p.returncode or not receipt.is_file() or not receipt.read_text().startswith("checked=%d total=%d "%(len(expected),len(expected))):
             raise RuntimeError("Incomplete batch: "+str(batch))
+        if mode=="regression":
+            results=[check_regression_item(batch/"weapon-frames"/id,id) for id in expected]
+            total=sum(x["frames"] for x in results)
+            if receipt.read_text().strip() != "checked=%d total=%d shots=%d"%(len(expected),len(expected),total):
+                raise RuntimeError("Frame receipt mismatch: "+str(batch))
+            (batch/"regression-result.json").write_text(json.dumps(results,indent=2),encoding="utf-8")
+        elif any(len(list((batch/"weapon-frames"/id).glob("*.png")))!=required for id in expected):
+            raise RuntimeError("Incomplete screenshot count: "+str(batch))
         print("CAPTURED",batch.name,flush=True)
 
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument("criterion",choices=["scope","geometry","shape","grip","flicker","motion","all"])
+    parser.add_argument("criterion",choices=["scope","geometry","shape","grip","flicker","motion","all","regression"])
     parser.add_argument("--group",action="append")
     parser.add_argument("--id",action="append")
     parser.add_argument("--batch-size",type=int,default=10)
+    parser.add_argument("--bundle",type=Path,help="Copy the evidence ZIP to a requested path")
+    parser.add_argument("--strict-geometry",action="store_true",help="Fail on same-facing coplanar candidates and exact duplicate faces; rotated/OBJ partial overlaps require separate review")
     parser.add_argument("--include-shared",action="store_true",help="Include shared geometry only if explicitly requested")
     args=parser.parse_args()
     if args.batch_size<1:parser.error("batch size must be positive")
     rows=scan()
     rows=[r for r in rows if (not args.group or r["group"] in args.group) and (not args.id or r["id"] in args.id)]
     if not rows:parser.error("No matching weapon IDs")
+    if args.id and set(args.id)!={r["id"] for r in rows}:parser.error("Unknown or filtered weapon ID")
     run=OUT/(datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")+"-"+uuid.uuid4().hex[:8])
     run.mkdir(parents=True)
     (run/"scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
-    ids=[r["id"] for r in rows if r["scope"]=="custom" or args.include_shared and r["scope"] in ("excluded_shared_geometry","excluded_generated_variant")]
+    ids=[r["id"] for r in rows if r["scope"]=="custom" or (args.include_shared or args.id) and r["scope"] in ("excluded_shared_geometry","excluded_generated_variant")]
     print("SCOPE",dict(collections.Counter(r["scope"] for r in rows)),flush=True)
     try:
-        if args.criterion in ("grip","flicker","motion","all"):
+        if args.criterion in ("grip","flicker","motion","all","regression"):
             if not ids:raise RuntimeError("No custom geometry selected")
             launch(run,ids,args.criterion,args.batch_size)
     finally:
@@ -279,11 +384,18 @@ def main():
         bundle=run.with_suffix(".zip")
         with zipfile.ZipFile(bundle,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
             for path in run.rglob("*"):
-                if path.is_file() and (path.parent==run or "weapon-frames" in path.parts or path.name in ("console.log","weapon-ids.txt","weapon-mode.txt","weapon-complete.txt")):
+                if path.is_file() and (path.parent==run or "weapon-frames" in path.parts or path.name in ("console.log","weapon-ids.txt","weapon-mode.txt","weapon-complete.txt","regression-result.json")):
                     archive.write(path,path.relative_to(run).as_posix())
+        if args.bundle:
+            args.bundle.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copy2(bundle,args.bundle)
         print("REPORT:",run/"index.html", "\\nZIP:",bundle,flush=True)
     if any(r["scope"]=="review_scope" or "INVALID_GEOMETRY" in r["warnings"] for r in rows):
         return 2
+    if args.strict_geometry and any(m.get("coplanar_candidates") or m.get("duplicate_faces") for r in rows for m in r["metrics"]):
+        return 3
+    if args.criterion=="regression":
+        print("WEAPON_REGRESSION_CAPTURE_COMPLETE checked=%d art_review=required"%len(ids),flush=True)
     return 0
 
 
