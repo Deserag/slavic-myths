@@ -51,8 +51,10 @@ def main():
             else:
                 if ready:raise RuntimeError("Missing Curios unexpectedly reached ready state")
                 code=process.poll()
-                if code is None or code==0:raise RuntimeError("Expected explicit nonzero dependency failure")
                 log=(root/"console.log").read_text(errors="replace")
+                print(f"PACKAGED_DEPENDENCY_EXIT code={code} ready={ready}",flush=True)
+                print(log[-12000:],flush=True)
+                if code is None or code==0:raise RuntimeError(f"Expected explicit nonzero dependency failure; actual exit={code}")
                 if not re.search(r"(?is)(requires.{0,160}curios|curios.{0,160}(?:missing|not installed|not found|required)|missing mandatory dependencies.{0,600}curios)",log):raise RuntimeError("Failure did not identify required Curios")
             receipt={"mode":args.mode,"status":"PASS","neo_version":version,"jar":jar.name,"sha256":hashlib.sha256(jar.read_bytes()).hexdigest(),"installed_mods":sorted(p.name for p in mods.iterdir()),"exit":process.returncode,"ready":ready}
             (root/"result.json").write_text(json.dumps(receipt,indent=2)+"\n")
