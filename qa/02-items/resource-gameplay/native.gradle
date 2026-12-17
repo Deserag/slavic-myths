@@ -1,0 +1,23 @@
+allprojects { afterEvaluate {
+ sourceSets { resourceGameplayQa {
+  java.srcDirs 'tools/hell-qa-runtime','qa/02-items/resource-gameplay/java'
+  java.include 'HellQaMod.java','ResourceGameplayQA.java','org/slavicmyths/hellqa/mixin/SeedMixin.java'
+  resources.srcDir 'tools/hell-qa-runtime-resources'
+ } }
+ sourceSets.resourceGameplayQa.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+ sourceSets.resourceGameplayQa.runtimeClasspath += sourceSets.main.runtimeClasspath - sourceSets.main.output
+ def qa=neoForge.mods.create('slavicmyths_hellqa'){sourceSet sourceSets.resourceGameplayQa}
+ neoForge.runs { resourceGameplayQa {
+  type='gameTestServer';sourceSet=sourceSets.resourceGameplayQa;loadedMods.set([qa])
+  jvmArgument '-Xmx2G';jvmArgument '-XX:ActiveProcessorCount=2'
+  gameDirectory=file('work/resource-gameplay-qa')
+  systemProperty 'hellqa.seed','20261024'
+  systemProperty 'neoforge.enabledGameTestNamespaces','slavicmyths_hellqa'
+ } }
+ tasks.named('runResourceGameplayQa'){dependsOn tasks.named('jar');doFirst {
+  def dir=neoForge.runs.resourceGameplayQa.gameDirectory.get().asFile
+  def mods=new File(dir,'mods');mods.mkdirs()
+  copy {from tasks.named('jar').get().archiveFile.get().asFile;into mods}
+  new File(dir,'server.properties').text='server-ip=127.0.0.1\nserver-port=25589\nonline-mode=false\nview-distance=2\nsimulation-distance=2\nspawn-protection=0\n'
+ }}
+} }
