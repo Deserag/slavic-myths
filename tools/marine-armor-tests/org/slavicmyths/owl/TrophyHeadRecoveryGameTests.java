@@ -171,4 +171,63 @@ public final class TrophyHeadRecoveryGameTests {
         }
         t.succeed();
     }
+
+    private static void breakWithTool(GameTestHelper t,BlockPos target,BlockPos root,Block block,net.minecraft.world.item.Item tool,boolean expected){
+        var world=t.getLevel();var player=t.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        var stack=new ItemStack(tool);player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,stack);
+        var state=world.getBlockState(target);var tile=world.getBlockEntity(target);
+        boolean correct=player.hasCorrectToolForDrops(state);
+        t.assertTrue(correct==expected,"Incorrect harvest gate: "+tool+" "+state);
+        t.assertTrue(state.onDestroyedByPlayer(world,target,player,correct,world.getFluidState(target)),"Cannot destroy "+state);
+        if(correct)state.getBlock().playerDestroy(world,player,target,state,tile,stack);
+        t.assertTrue(!world.getBlockState(root).is(block),"Owner survives harvest: "+block);
+        var drops=world.getEntitiesOfClass(ItemEntity.class,new AABB(root).inflate(4),e->e.getItem().is(block.asItem()));
+        t.assertTrue(drops.stream().mapToInt(e->e.getItem().getCount()).sum()==(expected?1:0),"Unexpected trophy count: "+block+" "+tool);
+        drops.forEach(ItemEntity::discard);
+    }
+    @GameTest(template="empty") public static void displayHeadToolAndCellMatrix(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        for(var kind:org.slavicmyths.trophy.DisplayTrophies.Kind.values()){
+            var block=(org.slavicmyths.trophy.DisplayTrophyBlock)org.slavicmyths.trophy.DisplayTrophies.BLOCKS.get(kind).get();
+            for(var face:Direction.Plane.HORIZONTAL){
+                var state=block.defaultBlockState().setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING,face);
+                assertToolGate(t,state,kind.id);
+                for(var tool:java.util.List.of(net.minecraft.world.item.Items.STONE_PICKAXE,net.minecraft.world.item.Items.IRON_PICKAXE)){
+                    world.setBlock(root,state,3);block.setPlacedBy(world,root,state,null,new ItemStack(block.asItem()));
+                    var target=root;
+                    for(int cell=0;cell<18;cell++)if(org.slavicmyths.trophy.DisplayTrophyBlock.valid(kind,cell)){
+                        var pos=org.slavicmyths.trophy.DisplayTrophyBlock.pos(root,face,cell);
+                        t.assertTrue(world.getBlockState(pos).is(block)&&!world.getBlockState(pos).getShape(world,pos).isEmpty(),"Empty display cell: "+kind+" "+cell);
+                        target=pos;
+                    }
+                    breakWithTool(t,target,root,block,tool,tool==net.minecraft.world.item.Items.IRON_PICKAXE);
+                    for(int cell=0;cell<18;cell++)if(org.slavicmyths.trophy.DisplayTrophyBlock.valid(kind,cell))
+                        t.assertTrue(!world.getBlockState(org.slavicmyths.trophy.DisplayTrophyBlock.pos(root,face,cell)).is(block),"Orphan display cell: "+kind);
+                }
+            }
+        }
+        t.succeed();
+    }
+    @GameTest(template="empty") public static void nineMorUpperReserveHarvest(GameTestHelper t){
+        var world=t.getLevel();var root=t.absolutePos(new BlockPos(4,2,4));
+        var block=(TrophyHeadBlock)TrophyHeads.BLOCKS.get(TrophyHeads.Kind.NINE_MOR_SERPENT).get();
+        var reserve=TrophyHeads.NINE_RESERVE.get();
+        for(var face:Direction.Plane.HORIZONTAL){
+            var state=block.defaultBlockState().setValue(TrophyHeadBlock.FACING,face);
+            for(var tool:java.util.List.of(net.minecraft.world.item.Items.STONE_PICKAXE,net.minecraft.world.item.Items.IRON_PICKAXE)){
+                world.setBlock(root,state,3);block.setPlacedBy(world,root,state,null,new ItemStack(block.asItem()));
+                var target=root.above();
+                var upper=world.getBlockState(target);
+                t.assertTrue(upper.is(reserve)&&!upper.getShape(world,target).isEmpty(),"Nine-Mor upper collision missing");
+                assertToolGate(t,upper,"nine_mor_reserve");
+                breakWithTool(t,target,root,block,tool,tool==net.minecraft.world.item.Items.IRON_PICKAXE);
+                for(var cell:TrophyHeadBlock.Cell.values())if(TrophyHeadBlock.nineCell(cell,face))
+                    for(int y=0;y<TrophyHeads.NINE_HEIGHT;y++){
+                        var remaining=world.getBlockState(root.offset(cell.dx,y,cell.dz));
+                        t.assertTrue(!remaining.is(block)&&!remaining.is(reserve),"Orphan Nine-Mor cell: "+cell);
+                    }
+            }
+        }
+        t.succeed();
+    }
 }
