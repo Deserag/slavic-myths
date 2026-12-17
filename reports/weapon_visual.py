@@ -320,9 +320,19 @@ def report(run,rows,criterion):
     esc=lambda x:html.escape(str(x),quote=True)
     cards=[]
     for r in rows:
+        model=json_model("slavicmyths:item/"+r["id"]) or {}
+        gui=model.get("perspectives",{}).get("gui",model)
+        icon=gui.get("textures",{}).get("layer0")
+        source=resource(icon,kind="textures",suffix=".png") if isinstance(icon,str) and not icon.startswith("#") else None
+        reference=""
+        if source:
+            dest=run/"inventory-reference"/(r["id"]+".png")
+            dest.parent.mkdir(exist_ok=True)
+            shutil.copy2(source,dest)
+            reference='<p>Inventory source texture (not a GUI capture): <img style="width:96px;image-rendering:pixelated;vertical-align:middle" src="'+esc(dest.relative_to(run).as_posix())+'" alt="Inventory source"></p>'
         imgs=sorted(run.glob("batch-*/weapon-frames/"+r["id"]+"/*.png"))
         pics="".join('<a href="'+esc(p.relative_to(run).as_posix())+'"><img loading="lazy" src="'+esc(p.relative_to(run).as_posix())+'" alt="'+esc(p.stem)+'"><br>'+esc(p.stem)+'</a>' for p in imgs)
-        cards.append('<details '+('open' if r["scope"]=="custom" else '')+'><summary>'+esc(r["id"])+' — '+esc(r["scope"])+' — '+esc(", ".join(r["warnings"]))+'</summary><pre>'+esc(json.dumps(r,ensure_ascii=False,indent=2))+'</pre><div class="shots">'+pics+'</div></details>')
+        cards.append('<details '+('open' if r["scope"]=="custom" else '')+'><summary>'+esc(r["id"])+' — '+esc(r["scope"])+' — '+esc(", ".join(r["warnings"]))+'</summary>'+reference+'<pre>'+esc(json.dumps(r,ensure_ascii=False,indent=2))+'</pre><div class="shots">'+pics+'</div></details>')
     counts=collections.Counter(r["scope"] for r in rows)
     (run/"index.html").write_text('<!doctype html><meta charset="utf-8"><title>Weapon visual QA</title><style>body{font:15px system-ui;margin:24px;background:#eee;color:#222}details{background:white;margin:8px 0;padding:12px}summary{cursor:pointer}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}img{width:100%;height:auto}pre{white-space:pre-wrap}</style><h1>Weapon visual QA — '+esc(criterion)+'</h1><p>'+esc(dict(counts))+'</p><p>Warnings are candidates for review, not artistic acceptance. Missing screenshots are not a pass. Regression mode also captures ranged draw and loaded crossbow states. Appearance and grip still require review of actual frames.</p>'+''.join(cards),encoding="utf-8")
 
@@ -509,6 +519,8 @@ def main():
     run.mkdir(parents=True)
     (run/"scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
     ids=[r["id"] for r in rows if r["scope"]=="custom" or (args.include_shared or args.id) and r["scope"] in ("excluded_shared_geometry","excluded_generated_variant")]
+    if args.id and args.criterion in ("grip","flicker","motion","all","regression") and set(args.id)!=set(ids):
+        parser.error("Selected weapon has no resolved custom geometry; inspect scope first")
     print("SCOPE",dict(collections.Counter(r["scope"] for r in rows)),flush=True)
     try:
         if args.criterion in ("grip","flicker","motion","all","regression"):
@@ -519,7 +531,7 @@ def main():
         bundle=run.with_suffix(".zip")
         with zipfile.ZipFile(bundle,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as archive:
             for path in run.rglob("*"):
-                if path.is_file() and (path.parent==run or "weapon-frames" in path.parts or path.name in ("console.log","weapon-ids.txt","weapon-mode.txt","weapon-complete.txt","regression-result.json")):
+                if path.is_file() and (path.parent==run or "weapon-frames" in path.parts or "inventory-reference" in path.parts or path.name in ("console.log","weapon-ids.txt","weapon-mode.txt","weapon-complete.txt","regression-result.json")):
                     archive.write(path,path.relative_to(run).as_posix())
         if args.bundle:
             args.bundle.parent.mkdir(parents=True,exist_ok=True)
