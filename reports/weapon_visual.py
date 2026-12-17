@@ -456,20 +456,24 @@ def check_regression_item(directory, item_id):
                 unique_frame_hashes=len(set(hashes.values())), art_status="REVIEW_REQUIRED")
 
 
-def launch(run, ids, mode, batch_size):
+def launch(run, ids, mode, batch_size, client_heap=1536):
     import psutil
     for start in range(0,len(ids),batch_size):
         batch=run/("batch-%03d"%(start//batch_size+1));batch.mkdir()
         (batch/"weapon-ids.txt").write_text("\n".join(ids[start:start+batch_size])+"\n",encoding="utf-8")
         (batch/"weapon-mode.txt").write_text(mode,encoding="utf-8")
-        while psutil.virtual_memory().percent>=90 or psutil.virtual_memory().available<2*1024**3:
-            print("RAM pressure: waiting before next isolated batch",flush=True);time.sleep(10)
+        # Gradle, Minecraft and native graphics memory coexist during startup.
+        # Fail before launching rather than waiting indefinitely or disabling protection.
+        required_free=max(4*1024**3,(client_heap+2560)*1024**2)
+        vm=psutil.virtual_memory()
+        if vm.percent>=80 or vm.available<required_free:
+            raise RuntimeError("QA_MEMORY_GUARD: before %s RAM %.1f%%, available %.0f MiB, required %.0f MiB"%(batch.name,vm.percent,vm.available/2**20,required_free/2**20))
         args=["gradlew.bat" if os.name=="nt" else "./gradlew","--no-daemon","--console=plain","--max-workers=1",
-              "-Dorg.gradle.jvmargs=-Xmx1280m","-PwithoutJei","-I","reports/weapon-visual.gradle",
+              "-Dorg.gradle.jvmargs=-Xmx1024m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8","-PwithoutJei","-PweaponVisualHeapMiB="+str(client_heap),"-I","reports/weapon-visual.gradle",
               "-PweaponVisualDir="+batch.relative_to(ROOT).as_posix(),"runClient"]
         if os.name=="nt":
             # cmd.exe must receive one raw command line; Python argv quoting is not cmd quoting.
-            args="cmd.exe /d /s /c "+subprocess.list2cmdline(args)
+            args='cmd.exe /d /s /c "'+subprocess.list2cmdline(args)+'"'
         print("START",batch.name,ids[start:start+batch_size],flush=True)
         with (batch/"console.log").open("wb") as stream:
             p=subprocess.Popen(args,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT)
@@ -477,8 +481,10 @@ def launch(run, ids, mode, batch_size):
             try:
                 while p.poll() is None:
                     vm=psutil.virtual_memory()
-                    if vm.percent>=95 or vm.available<512*1024**2 or time.monotonic()>deadline:
-                        raise RuntimeError("Memory guard or batch timeout")
+                    if vm.percent>=95 or vm.available<512*1024**2:
+                        raise RuntimeError("QA_MEMORY_GUARD: during %s RAM %.1f%%, available %.0f MiB"%(batch.name,vm.percent,vm.available/2**20))
+                    if time.monotonic()>deadline:
+                        raise RuntimeError("QA_BATCH_TIMEOUT: "+batch.name)
                     time.sleep(2)
             finally:
                 if p.poll() is None:
@@ -509,6 +515,7 @@ def main():
     parser.add_argument("--group",action="append")
     parser.add_argument("--id",action="append")
     parser.add_argument("--batch-size",type=int,default=10)
+    parser.add_argument("--client-heap-mib",type=int,default=1536,choices=range(1536,4097,256),metavar="MiB",help="Isolated client heap; default 1536 MiB")
     parser.add_argument("--bundle",type=Path,help="Copy the evidence ZIP to a requested path")
     parser.add_argument("--strict-geometry",action="store_true",help="Fail on same-facing cuboid coplanar candidates (including rotations) and exact OBJ duplicates; partial OBJ intersections require review")
     parser.add_argument("--include-shared",action="store_true",help="Include shared geometry only if explicitly requested")
@@ -528,7 +535,7 @@ def main():
     try:
         if args.criterion in ("grip","flicker","motion","all","regression"):
             if not ids:raise RuntimeError("No custom geometry selected")
-            launch(run,ids,args.criterion,args.batch_size)
+            launch(run,ids,args.criterion,args.batch_size,args.client_heap_mib)
     finally:
         report(run,rows,args.criterion)
         bundle=run.with_suffix(".zip")
