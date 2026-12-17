@@ -84,6 +84,7 @@ def catalog(run):
         "book": offline("-I", "tools/book-offline.gradle", "checkBookOffline"),
         "weapon-catalog": offline("-PbarrelOfflineCheck", "-I", "tools/refactoring/weapon-audit.gradle", "exportWeaponPresentationOffline"),
         "weapon-assets": script("tools/weapon_presentation_check.py", "--built-jar"),
+        "weapon-qa-selftest": script("reports/weapon_visual_selftest.py"),
         "weapon-geometry": (py("reports/weapon_visual.py", "geometry", "--strict-geometry", "--bundle", str(run / "weapon-geometry" / "visual-evidence.zip")), "exit", None, 1800),
         "weapon-visual-smoke": (py("reports/weapon_visual.py", "regression", "--batch-size", "3", "--id", "div_claws", "--id", "polkan_axe", "--id", "div_staff", "--id", "finist_bow", "--id", "serpent_crossbow", "--id", "volcanic_heart_flail", "--bundle", str(run / "weapon-visual-smoke" / "visual-evidence.zip")), "weapon-visual", None, 7200),
         "weapon-visual-regression": (py("reports/weapon_visual.py", "regression", "--batch-size", "5", "--bundle", str(run / "weapon-visual-regression" / "visual-evidence.zip")), "weapon-visual", None, 28800),
@@ -172,7 +173,7 @@ GROUPS = {
     "equipment": ["soul-progression", "runes", "storage", "armor-runes", "weapons", "armor", "accessories", "artifacts", "classes", "combat"],
     "server": ["bosses", "boss-rewards", "nether-bosses", "effects-load"],
     "visual": ["end-fps", "academy-fps", "inventory-icons"],
-    "weapon-qa": ["weapon-geometry", "weapon-visual-regression"],
+    "weapon-qa": ["weapon-qa-selftest", "weapon-geometry", "weapon-visual-regression"],
     "performance": ["perf-ships", "perf-swim", "perf-water-combat", "perf-accessories", "perf-structure-frequency", "perf-accessory-load", "perf-region-near", "perf-region-east", "perf-region-west", "perf-region-distant"],
 }
 GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,0),(16,0),(0,16),(16,16))]
@@ -183,7 +184,7 @@ GROUPS["performance-retries"] = ["perf-retry-" + c[0].replace("_","-") for c in 
 GROUPS["performance-soak"] = ["perf-soak-"+c[0] for c in SOAK_CASES]
 GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
-DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
+DEPS = {"weapon-geometry": ["weapon-qa-selftest"], "weapon-visual-smoke": ["weapon-qa-selftest"], "weapon-visual-regression": ["weapon-qa-selftest"], "resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
 ARTIFACTS = {
     "inventory-tools": ["build/reports/refactoring/repository-tools.json"],
     "inventory-data": ["build/reports/refactoring/repository-data.json"],
