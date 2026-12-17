@@ -144,6 +144,7 @@ public final class SlavicMyths {
         org.slavicmyths.furniture.Furniture.init();
         org.slavicmyths.woodcarving.Woodcarving.init();
         org.slavicmyths.trophy.TrophyHeads.init();
+        org.slavicmyths.trophy.DisplayTrophies.init();
         org.slavicmyths.content.accessories.Accessories.init();
         org.slavicmyths.content.accessories.EarlyAccessories.init();
         org.slavicmyths.content.accessories.PeacefulAccessories.init();

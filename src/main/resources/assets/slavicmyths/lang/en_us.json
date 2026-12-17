@@ -10148,5 +10148,13 @@
   "tales.recipe.mode.MALTING": "Malting",
   "tales.recipe.mode.INFUSION": "Infusion",
   "tales.recipe.mode.WORT": "Wort",
-  "tales.recipe.mode.MUST": "Must"
+  "tales.recipe.mode.MUST": "Must",
+  "block.slavicmyths.ant_queen_head": "Ant Queen Head",
+  "block.slavicmyths.black_hyena_head": "Black Hyena Leader Head",
+  "block.slavicmyths.steppe_jackal_head": "Steppe Pack Jackal Head",
+  "block.slavicmyths.skarapeya_head": "Skarapeya Head",
+  "block.slavicmyths.indrik_zmey_head": "Indrik Serpent Head",
+  "block.slavicmyths.basilisk_head": "Basilisk Head",
+  "block.slavicmyths.aspid_head": "Copper-armored Aspid Head",
+  "block.slavicmyths.great_sky_whale_head": "Great Sky Whale Head"
 }

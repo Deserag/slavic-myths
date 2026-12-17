@@ -169,7 +169,8 @@ public final class JackalPacks extends SavedData {
     void died(SavannaAnimal a,ServerLevel w){
         if(!validMember(a))return;
         Pack p=packs.get(a.packId);p.dead|=1<<a.packSlot;p.hp[a.packSlot]=0;setDirty();
-        // Intentionally no reward yet. Future randomized member-specific assignments belong here, not completion.
+        // One head per completed pack, not one per member.
+        if(p.dead==ALL&&w.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT))a.spawnAtLocation(org.slavicmyths.trophy.DisplayTrophies.ITEMS.get(org.slavicmyths.trophy.DisplayTrophies.Kind.JACKAL).get());
         refresh(p,w,a);
     }
     void removed(SavannaAnimal a,ServerLevel w){

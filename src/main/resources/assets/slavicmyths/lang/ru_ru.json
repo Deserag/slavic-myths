@@ -10164,5 +10164,13 @@
   "tales.recipe.mode.MALTING": "Соложение",
   "tales.recipe.mode.INFUSION": "Настой",
   "tales.recipe.mode.WORT": "Сусло",
-  "tales.recipe.mode.MUST": "Муст"
+  "tales.recipe.mode.MUST": "Муст",
+  "block.slavicmyths.ant_queen_head": "Голова Королевы муравьёв",
+  "block.slavicmyths.black_hyena_head": "Голова вожака чёрных гиен",
+  "block.slavicmyths.steppe_jackal_head": "Голова степного шакала стаи",
+  "block.slavicmyths.skarapeya_head": "Голова Скарапеи",
+  "block.slavicmyths.indrik_zmey_head": "Голова Индрика-змея",
+  "block.slavicmyths.basilisk_head": "Голова Василиска",
+  "block.slavicmyths.aspid_head": "Голова Меднобронного Аспида",
+  "block.slavicmyths.great_sky_whale_head": "Голова Великого небесного кита"
 }
