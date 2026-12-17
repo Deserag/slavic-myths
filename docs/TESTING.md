@@ -2,6 +2,10 @@
 
 Актуальная конфигурация определяется [build.gradle](../build.gradle) и [gradle.properties](../gradle.properties). Java 21. Команды выполнять из корня репозитория в PowerShell; проверять текущий HEAD. Предыдущий smoke-план Forge 1.16.5 находится [в архиве](https://github.com/Deserag/slavic-myths/blob/3d5bb9a4cbed8a5807eda387828fe4c19a7d25af/docs/TESTING.md) и не является инструкцией для этой версии.
 
+## Актуальный централизованный QA
+
+С 17.12.2026 основная навигация — [qa/README.md](../qa/README.md), [12 направлений и сценарии](../qa/catalog.json), [план приёмки](../qa/roadmap.md), [дефекты](../qa/results/defects.json), [проверенные результаты](../qa/results/verified.json). Автоматические игровые запуски выполняются в GitHub Actions. Для просмотра сценариев без запуска игры: `python qa/run.py --list`, `python qa/run.py --plan performance`; самопроверка запускатора — `python qa/run.py --self-test`. Не переносить исторический PASS на новый SHA. Сводка допуска к выпуску — [ALPHA_ACCEPTANCE.md](release/ALPHA_ACCEPTANCE.md).
+
 ## Существующие проверки
 
 ```powershell
