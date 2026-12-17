@@ -24,7 +24,7 @@ def main():
     rows=[line for line in lines if line.startswith(("PASS ","FAIL ","BLOCKED "))]
     expected={f"MP-B{i:02}" for i in range(1,18)}
     if len(rows)!=17 or {line.split()[1] for line in rows}!=expected:raise RuntimeError("Incomplete case coverage")
-    expected_acks={f"ack-{i}-QaPlayer{role}" for i,roles in [(1,"A"),(2,"AB"),(3,"B"),(4,"AB"),(5,"A"),(7,"A"),(8,"B"),(9,"A"),(10,"B"),(11,"AB"),(12,"A"),(13,"B")] for role in roles}
+    expected_acks={f"ack-{i}-QaPlayer{role}" for i,roles in [(0,"AB"),(1,"A"),(2,"AB"),(3,"B"),(4,"AB"),(5,"A"),(7,"A"),(8,"B"),(9,"A"),(10,"B"),(11,"AB"),(12,"A"),(13,"B")] for role in roles}
     if {p.stem for p in root.glob("ack-*.txt")}!=expected_acks:raise RuntimeError("Incomplete client attack/observation receipts")
     report={"checks":rows,"passed":sum(x.startswith("PASS ") for x in rows),"failed":sum(x.startswith("FAIL ") for x in rows),"blocked":sum(x.startswith("BLOCKED ") for x in rows),"scope":"Real TCP attacks; native Magister encounter on fixture site; Koschei spawned in test arena; HP staged just above thresholds, retaliation suppressed; fragment grant API and real victory, not full natural battle or loot balance."}
     (root/"result.json").write_text(json.dumps(report,indent=2)+"\n")
