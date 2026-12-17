@@ -52,7 +52,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  public boolean legacy(BlockState s){return owl()&&!validOwlCell(owlIndex(s))||nineMor()&&!nineCell(s.getValue(CELL),s.getValue(FACING))||oldTallKind()&&s.getValue(HALF)==DoubleBlockHalf.UPPER;}
  private boolean ravenLong(){return kind==TrophyHeads.Kind.MOROVOY_RAVEN;}
  public TrophyHeadBlock(TrophyHeads.Kind k){this(k,Properties.of().strength(3).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));}
- private TrophyHeadBlock(TrophyHeads.Kind k,Properties p){super(p);kind=k;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER).setValue(QUARTER,Quarter.NW).setValue(CELL,Cell.A));}
+ private TrophyHeadBlock(TrophyHeads.Kind k,Properties p){super(p.requiresCorrectToolForDrops());kind=k;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(HALF,DoubleBlockHalf.LOWER).setValue(QUARTER,Quarter.NW).setValue(CELL,Cell.A));}
  private static final MapCodec<TrophyHeadBlock> CODEC=com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(i->i.group(Codec.STRING.xmap(TrophyHeads.Kind::valueOf,Enum::name).fieldOf("kind").forGetter(b->b.kind),propertiesCodec()).apply(i,TrophyHeadBlock::new));
  @Override protected MapCodec<TrophyHeadBlock> codec(){return CODEC;}
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){b.add(FACING,HALF,QUARTER,CELL);}
@@ -141,7 +141,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
  @Override protected void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving){
   super.onRemove(s,w,p,next,moving);
   if(w.isClientSide||s.is(next.getBlock())||legacy(s))return;
-  if(owl()){BlockPos root=owlAnchor(p,s);Direction face=s.getValue(FACING);if(owlIndex(s)!=0){BlockState core=w.getBlockState(root);if(core.is(this)&&owlIndex(core)==0&&core.getValue(FACING)==face)w.destroyBlock(root,true);}else{breakBurst(w,p);for(int i=1;i<36;i++){BlockPos at=owlPos(root,face,i);BlockState other=w.getBlockState(at);if(other.is(this)&&owlIndex(other)==i&&other.getValue(FACING)==face)w.removeBlock(at,false);}}return;}
+  if(owl()){BlockPos root=owlAnchor(p,s);Direction face=s.getValue(FACING);if(owlIndex(s)!=0){BlockState core=w.getBlockState(root);if(core.is(this)&&owlIndex(core)==0&&core.getValue(FACING)==face)org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,root);}else{breakBurst(w,p);for(int i=1;i<36;i++){BlockPos at=owlPos(root,face,i);BlockState other=w.getBlockState(at);if(other.is(this)&&owlIndex(other)==i&&other.getValue(FACING)==face)w.removeBlock(at,false);}}return;}
   if(nineMor()){
    if(s.getValue(CELL)==Cell.A){
     breakBurst(w,p);
@@ -156,7 +156,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
      if(other.is(TrophyHeads.NINE_RESERVE.get())&&other.getValue(TrophyHeadReserveBlock.CELL)==cell&&other.getValue(TrophyHeadReserveBlock.Y_OFFSET)==y)w.removeBlock(at,false);
     }
    }
-   else{BlockPos at=nineAnchor(p,s);if(w.getBlockState(at).is(this))w.destroyBlock(at,true);}
+   else{BlockPos at=nineAnchor(p,s);if(w.getBlockState(at).is(this))org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,at);}
    return;
   }
   if(ravenLong()){
@@ -167,7 +167,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
     if(other.is(this)&&other.getValue(QUARTER)==Quarter.NE&&other.getValue(FACING)==face)w.removeBlock(front,false);
    }else if(s.getValue(QUARTER)==Quarter.NE){
     BlockPos anchor=p.relative(face.getOpposite());BlockState other=w.getBlockState(anchor);
-    if(other.is(this)&&other.getValue(QUARTER)==Quarter.NW&&other.getValue(FACING)==face)w.destroyBlock(anchor,true);
+    if(other.is(this)&&other.getValue(QUARTER)==Quarter.NW&&other.getValue(FACING)==face)org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,anchor);
    }
    return;
   }
@@ -180,7 +180,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
     }
    }else{
     BlockPos anchor=wideAnchor(p,s);
-    BlockState core=w.getBlockState(anchor);if(core.is(this)&&core.getValue(QUARTER)==Quarter.NW&&core.getValue(FACING)==s.getValue(FACING))w.destroyBlock(anchor,true);
+    BlockState core=w.getBlockState(anchor);if(core.is(this)&&core.getValue(QUARTER)==Quarter.NW&&core.getValue(FACING)==s.getValue(FACING))org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,anchor);
    }
    return;
   }
@@ -189,7 +189,7 @@ public final class TrophyHeadBlock extends HorizontalDirectionalBlock implements
   var at=s.getValue(HALF)==DoubleBlockHalf.LOWER?p.above():p.below();
   var other=w.getBlockState(at);
   if(other.is(this)&&other.getValue(HALF)!=s.getValue(HALF)&&other.getValue(FACING)==s.getValue(FACING)){
-   if(s.getValue(HALF)==DoubleBlockHalf.UPPER)w.destroyBlock(at,true);else w.removeBlock(at,false);
+   if(s.getValue(HALF)==DoubleBlockHalf.UPPER)org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,at);else w.removeBlock(at,false);
   }
  }
  private void breakBurst(Level world,BlockPos anchor){
@@ -210,4 +210,8 @@ public net.minecraft.world.phys.AABB getRenderBoundingBox(){
  if(block.kind==TrophyHeads.Kind.MOROVOY_RAVEN){Direction face=getBlockState().getValue(FACING);return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(face.getStepX(),0,face.getStepZ()).inflate(.125);}
  return new net.minecraft.world.phys.AABB(worldPosition).expandTowards(block.kind.wide()?1:0,block.kind.height-1,block.kind.wide()?1:0);
 }}
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

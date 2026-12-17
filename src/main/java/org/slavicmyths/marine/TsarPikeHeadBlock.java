@@ -42,7 +42,7 @@ public final class TsarPikeHeadBlock extends HorizontalDirectionalBlock implemen
             .strength(3.5F).sound(SoundType.BONE_BLOCK).noOcclusion());
     }
     public TsarPikeHeadBlock(Properties properties){
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(FRONT,false));
     }
     @Override protected MapCodec<TsarPikeHeadBlock> codec(){return CODEC;}
@@ -94,7 +94,7 @@ public final class TsarPikeHeadBlock extends HorizontalDirectionalBlock implemen
                 BlockPos rear=pos.relative(face.getOpposite());
                 BlockState other=level.getBlockState(rear);
                 if(other.is(this)&&!other.getValue(FRONT)&&other.getValue(FACING)==face)
-                    level.destroyBlock(rear,true);
+                    org.slavicmyths.trophy.TrophyHarvest.removeAnchor(level,rear);
             }else{
                 BlockPos front=pos.relative(face);
                 BlockState other=level.getBlockState(front);
@@ -209,4 +209,8 @@ public final class TsarPikeHeadBlock extends HorizontalDirectionalBlock implemen
             return new net.minecraft.world.phys.AABB(worldPosition).inflate(.3);
         }
     }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

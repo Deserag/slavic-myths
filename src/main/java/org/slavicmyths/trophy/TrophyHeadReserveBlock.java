@@ -27,7 +27,7 @@ public final class TrophyHeadReserveBlock extends Block {
     private static final VoxelShape CELL_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public TrophyHeadReserveBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         registerDefaultState(stateDefinition.any().setValue(CELL, TrophyHeadBlock.Cell.A).setValue(Y_OFFSET, 1));
     }
 
@@ -65,6 +65,10 @@ public final class TrophyHeadReserveBlock extends Block {
         BlockPos anchor = anchor(pos, state);
         if (!world.hasChunkAt(anchor)) return;
         BlockState core = world.getBlockState(anchor);
-        if (core.is(TrophyHeads.BLOCKS.get(TrophyHeads.Kind.NINE_MOR_SERPENT).get()) && core.getValue(TrophyHeadBlock.CELL) == TrophyHeadBlock.Cell.A) world.destroyBlock(anchor, true);
+        if (core.is(TrophyHeads.BLOCKS.get(TrophyHeads.Kind.NINE_MOR_SERPENT).get()) && core.getValue(TrophyHeadBlock.CELL) == TrophyHeadBlock.Cell.A) org.slavicmyths.trophy.TrophyHarvest.removeAnchor(world,anchor);
     }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

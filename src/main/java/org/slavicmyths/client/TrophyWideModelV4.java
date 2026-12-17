@@ -35,11 +35,13 @@ public final class TrophyWideModelV4 {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
         CubeListBuilder cubes = CubeListBuilder.create();
+        int surfaceIndex = 0;
         for (TrophyNativePreviewV4.Box b : TrophyNativePreviewV4.build(false)) {
             int[] uv = tile(b.material());
             cubes.texOffs(uv[0], uv[1]).addBox(
                 (float)(b.x() - 16), (float)(-b.y() - b.h()), (float)(b.z() - 16),
-                (float)b.w(), (float)b.h(), (float)b.d());
+                (float)b.w(), (float)b.h(), (float)b.d(),
+                new net.minecraft.client.model.geom.builders.CubeDeformation(-.0005F * ++surfaceIndex));
         }
         root.addOrReplaceChild("twin", cubes, PartPose.ZERO);
         return LayerDefinition.create(mesh, 512, 512).bakeRoot().getChild("twin");

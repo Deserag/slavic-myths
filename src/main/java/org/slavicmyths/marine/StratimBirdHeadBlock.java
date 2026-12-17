@@ -34,7 +34,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
             .strength(3.5F).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK));
     }
     public StratimBirdHeadBlock(Properties properties){
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH)
             .setValue(SIDE,0).setValue(LAYER,0).setValue(DEPTH,0));
     }
@@ -97,7 +97,7 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
                 if(!pos.equals(base)){
                     BlockState root=level.getBlockState(base);
                     if(root.is(this)&&isOwner(root)&&root.getValue(FACING)==face)
-                        level.destroyBlock(base,true);
+                        org.slavicmyths.trophy.TrophyHarvest.removeAnchor(level,base);
                 }
                 for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<3;z++){
                     BlockPos otherPos=at(base,face,x,y,z);
@@ -128,4 +128,8 @@ public final class StratimBirdHeadBlock extends HorizontalDirectionalBlock imple
             return ClientboundBlockEntityDataPacket.create(this);
         }
     }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

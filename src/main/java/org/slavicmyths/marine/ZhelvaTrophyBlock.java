@@ -26,7 +26,7 @@ public final class ZhelvaTrophyBlock extends HorizontalDirectionalBlock implemen
             .strength(3.5F).sound(SoundType.STONE).noOcclusion());
     }
     public ZhelvaTrophyBlock(Properties properties) {
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
     @Override protected MapCodec<? extends ZhelvaTrophyBlock> codec() { return CODEC; }

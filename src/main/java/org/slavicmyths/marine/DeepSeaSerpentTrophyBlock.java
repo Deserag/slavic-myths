@@ -49,7 +49,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
             .strength(4F).sound(SoundType.CORAL_BLOCK).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK),head);
     }
     public DeepSeaSerpentTrophyBlock(Properties p,boolean head) {
-        super(p);
+        super(p.requiresCorrectToolForDrops());
         this.head=head;
         registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(PART,0));
     }
@@ -124,7 +124,7 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
                 if(part!=0){
                     var owner=world.getBlockState(anchor);
                     if(owner.is(this) && owner.getValue(PART)==0 && owner.getValue(FACING)==f)
-                        world.destroyBlock(anchor,true);
+                        org.slavicmyths.trophy.TrophyHarvest.removeAnchor(world,anchor);
                 }
                 for(int i=0;i<width()*(head?3:2);i++){
                     BlockPos other=at(anchor,f,i);
@@ -221,4 +221,8 @@ public final class DeepSeaSerpentTrophyBlock extends HorizontalDirectionalBlock 
             return new AABB(worldPosition).inflate(2);
         }
     }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

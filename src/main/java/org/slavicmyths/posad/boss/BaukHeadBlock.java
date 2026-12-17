@@ -34,7 +34,7 @@ public final class BaukHeadBlock extends HorizontalDirectionalBlock {
     private static final VoxelShape PART_SHAPE = Block.box(0, 0, 0, 16, 16, 16);
 
     public BaukHeadBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(JAW_OPEN, false).setValue(FRONT, false));
     }
 
@@ -91,11 +91,15 @@ public final class BaukHeadBlock extends HorizontalDirectionalBlock {
         if (state.getValue(FRONT)) {
             BlockPos anchor = pos.relative(face.getOpposite());
             BlockState other = world.getBlockState(anchor);
-            if (other.is(this) && !other.getValue(FRONT) && other.getValue(FACING) == face) world.destroyBlock(anchor, true);
+            if (other.is(this) && !other.getValue(FRONT) && other.getValue(FACING) == face) org.slavicmyths.trophy.TrophyHarvest.removeAnchor(world,anchor);
         } else {
             BlockPos front = pos.relative(face);
             BlockState other = world.getBlockState(front);
             if (other.is(this) && other.getValue(FRONT) && other.getValue(FACING) == face) world.removeBlock(front, false);
         }
     }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
+ }
 }

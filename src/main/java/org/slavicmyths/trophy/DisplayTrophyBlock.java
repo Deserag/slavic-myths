@@ -19,7 +19,7 @@ public final class DisplayTrophyBlock extends HorizontalDirectionalBlock {
  private final VoxelShape[][] shapes=new VoxelShape[4][18];
  private static final MapCodec<DisplayTrophyBlock> CODEC=com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(i->i.group(Codec.STRING.xmap(DisplayTrophies.Kind::valueOf,Enum::name).fieldOf("kind").forGetter(b->b.kind),propertiesCodec()).apply(i,DisplayTrophyBlock::new));
  public DisplayTrophyBlock(DisplayTrophies.Kind k){this(k,Properties.of().strength(3F).sound(SoundType.BONE_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK));}
- private DisplayTrophyBlock(DisplayTrophies.Kind k,Properties p){super(p);kind=k;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(CELL,0));for(Direction f:Direction.Plane.HORIZONTAL)for(int c=0;c<18;c++)shapes[f.get2DDataValue()][c]=shape(k,c,f);}
+ private DisplayTrophyBlock(DisplayTrophies.Kind k,Properties p){super(p.requiresCorrectToolForDrops());kind=k;registerDefaultState(stateDefinition.any().setValue(FACING,Direction.NORTH).setValue(CELL,0));for(Direction f:Direction.Plane.HORIZONTAL)for(int c=0;c<18;c++)shapes[f.get2DDataValue()][c]=shape(k,c,f);}
  @Override protected MapCodec<DisplayTrophyBlock> codec(){return CODEC;}
  @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState>b){b.add(FACING,CELL);}
  public static int cell(int x,int y,int z){return x+3*z+9*y;}
@@ -46,7 +46,7 @@ public final class DisplayTrophyBlock extends HorizontalDirectionalBlock {
  @Override protected void onRemove(BlockState s,Level w,BlockPos p,BlockState next,boolean moving){
   super.onRemove(s,w,p,next,moving);if(w.isClientSide||s.is(next.getBlock()))return;
   Direction f=s.getValue(FACING);BlockPos at=root(p,s);
-  if(s.getValue(CELL)!=0){if(w.hasChunkAt(at)&&owns(w.getBlockState(at),f,0))w.destroyBlock(at,true);return;}
+  if(s.getValue(CELL)!=0){if(w.hasChunkAt(at)&&owns(w.getBlockState(at),f,0))org.slavicmyths.trophy.TrophyHarvest.removeAnchor(w,at);return;}
   for(int n=1;n<18;n++)if(valid(kind,n)){BlockPos other=pos(at,f,n);if(w.hasChunkAt(other)&&owns(w.getBlockState(other),f,n))w.removeBlock(other,false);}
  }
  @Override public void animateTick(BlockState state,Level world,BlockPos pos,net.minecraft.util.RandomSource random){
@@ -78,5 +78,9 @@ public final class DisplayTrophyBlock extends HorizontalDirectionalBlock {
    VoxelShape piece=switch(f){case EAST->Block.box(16-Z,y,x,16-z,Y,X);case SOUTH->Block.box(16-X,y,16-Z,16-x,Y,16-z);case WEST->Block.box(z,y,16-X,Z,Y,16-x);default->Block.box(x,y,z,X,Y,Z);};result=Shapes.or(result,piece);
   }
   return result.optimize();
+ }
+
+ @Override public boolean onDestroyedByPlayer(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, net.minecraft.world.entity.player.Player player, boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+  return org.slavicmyths.trophy.TrophyHarvest.duringPlayerBreak(player,willHarvest,()->super.onDestroyedByPlayer(state,level,pos,player,willHarvest,fluid));
  }
 }
