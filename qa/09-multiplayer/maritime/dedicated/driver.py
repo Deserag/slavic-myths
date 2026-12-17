@@ -11,7 +11,7 @@ def main():
         raise RuntimeError("Refusing reused lifecycle world")
     sdir=root/"server";sdir.mkdir(parents=True,exist_ok=True)
     (sdir/"eula.txt").write_text("eula=true\n")
-    (sdir/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25579\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=peaceful\nview-distance=3\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\nmax-tick-time=60000\n")
+    (sdir/"server.properties").write_text("server-ip=127.0.0.1\nserver-port=25579\nonline-mode=false\nlevel-type=minecraft:flat\ngenerate-structures=false\ndifficulty=peaceful\nview-distance=3\nsimulation-distance=2\nspawn-protection=0\nmax-players=2\nallow-flight=false\nmax-tick-time=60000\n")
     for role in ("a","b"):
         p=root/role;p.mkdir(exist_ok=True)
         (p/"options.txt").write_text("onboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:20\npauseOnLostFocus:false\n")
