@@ -34,6 +34,9 @@ jobs:
         run: ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/09-multiplayer/maritime/dedicated/network.init.gradle -PexportSeaQa runQaMpServer runQaMpA runQaMpB --console=plain
       - name: Real TCP ship crew and cargo restart
         run: xvfb-run -a -s '-screen 0 1280x720x24' env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null LP_NUM_THREADS=2 python qa/09-multiplayer/maritime/dedicated/driver.py
+      - name: Ship crew movement evidence
+        if: always()
+        run: grep -hE 'SEA_(POSE|CLIENT_POSE|RESTART_INITIAL|SUPPORT_PROBE|QA_RESULT)' qa/output/maritime-dedicated/*.log || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
