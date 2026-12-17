@@ -6,16 +6,17 @@ on:
       - '.github/workflows/qa-weapon-geometry-fixes.yml'
       - 'qa/07-visual/weapons/geometry-first-batch.json'
       - 'qa/07-visual/weapons/geometry-second-batch.json'
+      - 'qa/07-visual/weapons/geometry-third-batch.json'
   workflow_dispatch:
     inputs:
       batch:
         type: choice
-        options: [first, second]
-        default: second
+        options: [first, second, third]
+        default: third
 permissions:
   contents: read
 env:
-  QA_GEOMETRY_BATCH: ${{ inputs.batch || 'second' }}
+  QA_GEOMETRY_BATCH: ${{ inputs.batch || 'third' }}
 jobs:
   geometry:
     runs-on: ubuntu-latest

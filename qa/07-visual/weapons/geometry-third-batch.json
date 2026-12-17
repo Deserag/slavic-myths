@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "baseline_sha": "1bd5e9de362bf26fe4d926417622ed0808cf6a0a",
+  "scope": "Resolve overlapping string sections at shared Y seams, maintain bow predicates and display transforms. Separate flail handle, resting chain and head surfaces; no motion-code changes. Include rotated face checks for mace and Morozko staff. Static preflight only; full client acceptance remains required.",
+  "cases": [
+    {
+      "id": "polkan_bow",
+      "models": [
+        "polkan_bow",
+        "polkan_bow_pull_0",
+        "polkan_bow_pull_1",
+        "polkan_bow_pull_2"
+      ],
+      "before": 499,
+      "after": 0
+    },
+    {
+      "id": "div_bow",
+      "models": [
+        "div_bow",
+        "div_bow_pull_0",
+        "div_bow_pull_1",
+        "div_bow_pull_2"
+      ],
+      "before": 499,
+      "after": 0
+    },
+    {
+      "id": "stone_flail",
+      "models": [
+        "stone_flail_held",
+        "stone_flail_handle87"
+      ],
+      "before": 18,
+      "after": 0
+    },
+    {
+      "id": "gold_flail",
+      "models": [
+        "gold_flail_held",
+        "gold_flail_handle87"
+      ],
+      "before": 18,
+      "after": 0
+    },
+    {
+      "id": "flail",
+      "models": [
+        "flail_held",
+        "flail_handle87",
+        "flail_ball87"
+      ],
+      "before": 22,
+      "after": 0
+    },
+    {
+      "id": "silver_flail",
+      "models": [
+        "silver_flail_held",
+        "silver_flail_handle87",
+        "silver_flail_ball87"
+      ],
+      "before": 22,
+      "after": 0
+    },
+    {
+      "id": "diamond_flail",
+      "models": [
+        "diamond_flail_held",
+        "diamond_flail_handle87",
+        "diamond_flail_ball87"
+      ],
+      "before": 30,
+      "after": 0
+    },
+    {
+      "id": "perunite_flail",
+      "models": [
+        "perunite_flail_held",
+        "perunite_flail_handle87",
+        "perunite_flail_ball87"
+      ],
+      "before": 22,
+      "after": 0
+    },
+    {
+      "id": "netherite_flail",
+      "models": [
+        "netherite_flail_held",
+        "netherite_flail_handle87"
+      ],
+      "before": 18,
+      "after": 0
+    },
+    {
+      "id": "zhara_flail",
+      "models": [
+        "zhara_flail_held",
+        "zhara_flail_handle87",
+        "zhara_flail_ball87"
+      ],
+      "before": 30,
+      "after": 0
+    },
+    {
+      "id": "mace",
+      "models": [
+        "mace"
+      ],
+      "before": 6,
+      "after": 0
+    },
+    {
+      "id": "morozko_staff",
+      "models": [
+        "morozko_staff_held"
+      ],
+      "before": 21,
+      "after": 0
+    }
+  ]
+}
