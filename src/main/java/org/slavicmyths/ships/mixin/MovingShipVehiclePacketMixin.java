@@ -15,6 +15,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class MovingShipVehiclePacketMixin {
     @Shadow public net.minecraft.server.level.ServerPlayer player;
 
+    // Vanilla noBlocksAround only sees world blocks. A detached native ship
+    // has real collision shapes but no stationary world blocks under its crew.
+    @Inject(method = "noBlocksAround", at = @At("RETURN"), cancellable = true)
+    private void slavicmyths$movingDeckSupport(net.minecraft.world.entity.Entity entity,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> callback) {
+        if (callback.getReturnValue()
+                && org.slavicmyths.ships.ShipDynamicCollision.supportedWalker(entity))
+            callback.setReturnValue(false);
+    }
+
     @Inject(method = "handleMoveVehicle", at = @At("HEAD"), cancellable = true)
     private void slavicmyths$ignoreNativeShipVehiclePose(ServerboundMoveVehiclePacket packet,
             CallbackInfo callback) {
