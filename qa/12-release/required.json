@@ -26,7 +26,17 @@
     "qa-maritime-dedicated.yml",
     "qa-world-upgrade.yml",
     "qa-combat-logout.yml",
-    "qa-portal-death.yml"
+    "qa-portal-death.yml",
+    "qa-economy.yml",
+    "qa-civil-systems.yml",
+    "qa-creature-contracts.yml",
+    "qa-resource-gameplay.yml",
+    "qa-homestead.yml",
+    "qa-settlement-economy.yml",
+    "qa-class-progress.yml",
+    "qa-furniture.yml",
+    "qa-survival-chain.yml",
+    "qa-civil-load.yml"
   ],
   "unclosed_coverage": [
     "Earlier-build world upgrade written; pre-port historical player world still requires fixture",
@@ -35,6 +45,8 @@
     "Active Magister logout/reconnect written; await evidence and broader combat session coverage",
     "Actual vanilla portals and normal-drop death written; await evidence and custom portal variants",
     "All weapon families, artistic acceptance and full current geometry",
-    "Worldgen distance/weight acceptance"
+    "Worldgen distance/weight acceptance",
+    "Full survival playthrough from fresh natural world: linked transactions currently use supplied raw inputs and prepared stations",
+    "Civil workload performance budget and real client FPS/long-term heap behavior require acceptance on final candidate"
   ]
 }
