@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/workflows/qa-disk-recovery.yml'
       - 'qa/10-persistence/disk-recovery/**'
+      - 'src/main/java/org/slavicmyths/storage/StorageTile.java'
+      - 'src/main/java/org/slavicmyths/kitchen/KitchenTile.java'
+      - 'src/main/java/org/slavicmyths/textile/TextileStation.java'
+      - 'src/main/java/org/slavicmyths/ritual/AltarTileEntity.java'
+      - 'src/main/java/org/slavicmyths/posad/PosadGrievances.java'
   workflow_dispatch:
 permissions:
   contents: read
