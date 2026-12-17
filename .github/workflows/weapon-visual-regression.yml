@@ -1,0 +1,149 @@
+name: Weapon visual regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weapon-visual-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weapon-visual-regression-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.scope.outputs.matrix }}
+      total: ${{ steps.scope.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow psutil
+      - name: Validate QA harness
+        run: |
+          python temporary-testing/run.py --self-test
+          python reports/weapon_visual_selftest.py
+      - name: Plan exact unique weapon coverage
+        id: scope
+        run: |
+          mkdir -p ci-weapon
+          python - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, "reports")
+          import weapon_visual as qa
+          rows = qa.scan()
+          ids = [r["id"] for r in rows if r["scope"] == "custom"]
+          smoke = ["div_claws", "polkan_axe", "div_staff", "finist_bow", "serpent_crossbow", "volcanic_heart_flail"]
+          assert set(smoke) <= set(ids), "Smoke item missing from custom model scope"
+          rest = [i for i in ids if i not in smoke]
+          batches = [{"name": "smoke", "ids": smoke}]
+          batches += [{"name": f"part-{i//8+1:02d}", "ids": rest[i:i+8]} for i in range(0,len(rest),8)]
+          covered = [i for b in batches for i in b["ids"]]
+          assert len(covered) == len(set(covered)) == len(ids) and set(covered) == set(ids)
+          Path("ci-weapon/scope.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding="utf-8")
+          Path("ci-weapon/plan.json").write_text(json.dumps(batches,indent=2),encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("matrix="+json.dumps({"include":batches},separators=(",",":")),file=out)
+              print("total="+str(len(ids)),file=out)
+          print("Unique weapon IDs:",len(ids),"batches:",len(batches))
+          print("Excluded/unresolved:",[(r["id"],r["scope"]) for r in rows if r["scope"]!="custom"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weapon-scope-and-plan
+          path: ci-weapon/
+          if-no-files-found: error
+          retention-days: 14
+
+  geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Strict geometry audit
+        run: python reports/weapon_visual.py geometry --strict-geometry --bundle ci-weapon/geometry.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-geometry
+          path: ci-weapon/
+          if-no-files-found: warn
+          retention-days: 14
+
+  client:
+    needs: plan
+    name: Client / ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install virtual display and QA dependencies
+        run: |
+          python -m pip install Pillow psutil
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri mesa-utils libopenal1 libflite1
+          chmod +x gradlew
+          free -m
+      - name: Capture actual Minecraft frames
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          LP_NUM_THREADS: '2'
+          WEAPON_IDS: ${{ toJSON(matrix.ids) }}
+        run: |
+          mkdir -p ci-weapon
+          xvfb-run -a -s '-screen 0 1280x720x24' python - <<'PY'
+          import json, os, subprocess, sys
+          ids=json.loads(os.environ["WEAPON_IDS"])
+          args=[sys.executable,"reports/weapon_visual.py","regression","--batch-size","4","--bundle","ci-weapon/visual-evidence.zip"]
+          for item in ids:
+              args += ["--id", item]
+          sys.exit(subprocess.call(args))
+          PY
+      - name: Preserve diagnostics and capture receipts
+        if: always()
+        run: |
+          mkdir -p ci-weapon
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, json
+          root=Path("reports/weapon-visual-runs")
+          for p in root.glob("*/batch-*/console.log"):
+              dest=Path("ci-weapon")/p.parent.name
+              dest.mkdir(exist_ok=True)
+              shutil.copy2(p,dest/"console.log")
+              for l in p.read_text(encoding="utf-8",errors="replace").splitlines()[-30:]:
+                  print(l)
+              for f in [p.parent/"regression-result.json", p.parent/"weapon-complete.txt", p.parent/"weapon-ids.txt", p.parent/"logs/latest.log"]:
+                  if f.is_file(): shutil.copy2(f,dest/f.name)
+          for p in root.glob("*/batch-*/crash-reports/*.txt"):
+              shutil.copy2(p,Path("ci-weapon")/(p.parent.parent.name+"-"+p.name))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-visual-${{ matrix.name }}
+          path: ci-weapon/
+          if-no-files-found: warn
+          retention-days: 14
