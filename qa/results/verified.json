@@ -476,6 +476,13 @@
       "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
       "scope": "166/168 native tests; EQ-W19,20,22 not among failures. EQ-W21 first mark and EQ-W23 delayed rift actual 0 expected 29.4 failed. Commander not among failures on this SHA; historical failure retained."
+    },
+    {
+      "name": "Class progression and reward integrity",
+      "status": "PASS",
+      "commit": "ef7be2d50c380a2bac74cdf064e6d88e9fb8d561",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50038161586",
+      "scope": "8/8 native GameTests; 48 lineages, 192 transitions, invalid reward amounts rejected without consuming permanent ledger, all XP/point and reward replay contracts."
     }
   ]
 }
