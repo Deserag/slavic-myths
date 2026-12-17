@@ -109,6 +109,13 @@ public final class CivilSystemsQA {
         held(p,strong,1);strong.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         var effect=p.getEffect(MobEffects.HEALTH_BOOST);
         t.assertTrue(effect!=null&&effect.getAmplifier()==3&&effect.getDuration()==28800,"Wrong top vitality effect");
+        t.assertTrue(count(p,strong)==0&&count(p,Items.GLASS_BOTTLE)==1,"Strong potion did not return exactly one bottle");
+        // Preserve the returned container if Inventory.add reused the emptied hand slot.
+        // Overwriting that slot with the weaker potion would make the test itself lose the bottle.
+        if(p.getMainHandItem().is(Items.GLASS_BOTTLE)){
+            t.assertTrue(p.getInventory().getItem(1).isEmpty(),"Fixture bottle destination not empty");
+            p.getInventory().setItem(1,p.getMainHandItem().copy());p.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        }
         held(p,weak,1);weak.use(t.getLevel(),p,InteractionHand.MAIN_HAND);
         t.assertTrue(count(p,weak)==1&&p.getEffect(MobEffects.HEALTH_BOOST).getAmplifier()==3&&count(p,Items.GLASS_BOTTLE)==1,"Weaker effect consumed or replaced strong effect");
         p.removeAllEffects();p.getInventory().clearContent();t.succeed();
