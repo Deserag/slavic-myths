@@ -1,0 +1,46 @@
+name: QA weapon performance and sustained combat
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-weapon-load.yml'
+      - 'qa/08-performance/weapon-load/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+      - name: Export three JVM launches
+        run: ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/08-performance/weapon-load/network.init.gradle -PexportMpWeaponLoad runQaMpServer runQaMpA runQaMpB --console=plain
+      - name: Paired render and tick measurements, 12000 combat ticks
+        run: xvfb-run -a -s '-screen 0 1280x720x24' env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null LP_NUM_THREADS=2 python qa/08-performance/weapon-load/driver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-load-receipts
+          path: |
+            qa/output/weapon-load/*.log
+            qa/output/weapon-load/*.txt
+            qa/output/weapon-load/*.json
+            qa/output/weapon-load/*.jfr
+            qa/output/weapon-load/*/logs/latest.log
+            qa/output/weapon-load/*/crash-reports/
+          if-no-files-found: warn
