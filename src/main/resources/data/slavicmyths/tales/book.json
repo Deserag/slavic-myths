@@ -10,5 +10,7 @@
     "recipe/slavicmyths:lore_book"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:welcome"
+  ]
 }

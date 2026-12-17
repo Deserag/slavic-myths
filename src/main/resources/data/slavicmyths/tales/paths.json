@@ -11,5 +11,7 @@
     "recipe/slavicmyths:path_stone"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:manual_class_paths"
+  ]
 }

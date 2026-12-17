@@ -11,5 +11,10 @@
   "advancements": [
     "slavicmyths:first_book_entry"
   ],
-  "links": []
+  "links": [
+    "slavicmyths:book",
+    "slavicmyths:yaga_search",
+    "slavicmyths:bayun_search",
+    "slavicmyths:manual_class_paths"
+  ]
 }
