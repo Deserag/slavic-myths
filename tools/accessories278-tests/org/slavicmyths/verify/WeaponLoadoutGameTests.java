@@ -130,4 +130,90 @@ public final class WeaponLoadoutGameTests {
         }
         t.succeed();
     }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void modDaggerHealingFourWay(GameTestHelper t) {
+        for (int i = 0; i < 4; i++) {
+            var p = Accessories278GameTests.player(t);
+            boolean rune = (i & 1) != 0;
+            boolean necklace = (i & 2) != 0;
+            weapon(t, p, ModItems.NIGHTINGALE_DAGGER.get(), rune ? "beast_hunger" : null);
+            if (necklace) accessory(t, p, "necklace", "longevity_necklace");
+            p.setHealth(10);
+            double damage = hit(t, p);
+            t.assertTrue(damage > 0, "Healing control attack did not land");
+            double expected = rune ? Math.min(4, damage * .10) * (necklace ? 1.5 : 1) : 0;
+            near(t, p.getHealth(), 10 + expected, "Healing configuration " + i);
+            hit(t, p);
+            near(t, p.getHealth(), 10 + expected, "Hunger cooldown or absent rune " + i);
+        }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void modDaggerLoadoutDoesNotLeakAcrossPlayers(GameTestHelper t) {
+        var a = Accessories278GameTests.player(t);
+        var b = Accessories278GameTests.player(t);
+        var dagger = ModItems.NIGHTINGALE_DAGGER.get();
+        weapon(t, a, dagger, "trial_might");
+        accessory(t, a, "belt", "heavyweight_belt");
+        weapon(t, b, dagger, null);
+        double base = hit(t, b);
+        t.assertTrue(base > 0, "Control player attack did not land");
+        near(t, hit(t, a), base * 1.43, "Equipped player bonus");
+        near(t, hit(t, b), base, "Second player must not receive bonus");
+        accessory(t, a, "belt", null);
+        near(t, hit(t, a), base * 1.10, "Removing first player's belt");
+        near(t, hit(t, b), base, "Second player unaffected by removal");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void frostStaffCooldownExpiresNaturally(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        weapon(t, p, FrostContent.STAFF.get(), "trial_time");
+        accessory(t, p, "head", "spellcaster_headband");
+        p.attackStrengthTicker = 100;
+        FrostSkills.action(p, 0);
+        long first = FrostSkills.data(p).getLong("BoltReady");
+        near(t, first - FrostSkills.now(p), 6, "First combined cooldown");
+        accessory(t, p, "head", null);
+        weapon(t, p, FrostContent.STAFF.get(), null);
+        t.runAfterDelay(2, () -> {
+            p.attackStrengthTicker = 100;
+            FrostSkills.shoot(p);
+            near(t, FrostSkills.data(p).getLong("BoltReady"), first, "Blocked before expiry after gear change");
+        });
+        t.runAfterDelay(8, () -> {
+            t.assertTrue(FrostSkills.now(p) >= first, "World time did not advance");
+            p.attackStrengthTicker = 100;
+            FrostSkills.action(p, 0);
+            near(t, FrostSkills.data(p).getLong("BoltReady") - FrostSkills.now(p), 16,
+                    "New cast after natural expiry uses current unmodified loadout");
+            t.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void modDaggerRuneDoesNotTransferToPlainStack(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var dagger = ModItems.NIGHTINGALE_DAGGER.get();
+        var plain = weapon(t, p, dagger, null);
+        double base = hit(t, p);
+        t.assertTrue(base > 0, "Control attack did not land");
+        var runed = weapon(t, p, dagger, "trial_might");
+        accessory(t, p, "belt", "heavyweight_belt");
+        near(t, hit(t, p), base * 1.43, "Runed stack with accessory");
+        p.setItemSlot(EquipmentSlot.MAINHAND, plain);
+        p.tick();
+        p.doTick();
+        near(t, hit(t, p), base * 1.30, "Plain stack with accessory");
+        p.setItemSlot(EquipmentSlot.MAINHAND, runed);
+        p.tick();
+        p.doTick();
+        near(t, hit(t, p), base * 1.43, "Returning original stack restores rune");
+        t.assertTrue(!Runes.has(plain, "trial_might") && Runes.has(runed, "trial_might"),
+                "Rune leaked between same-item stacks");
+        t.succeed();
+    }
 }

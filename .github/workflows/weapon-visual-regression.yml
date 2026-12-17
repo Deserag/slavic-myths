@@ -124,7 +124,7 @@ jobs:
               args += ["--id", item]
           sys.exit(subprocess.call(args))
           PY
-      - name: Preserve diagnostics and capture receipts
+      - name: Preserve diagnostics and capture receipts (full unique-model regression)
         if: always()
         run: |
           mkdir -p qa/output/ci-weapon

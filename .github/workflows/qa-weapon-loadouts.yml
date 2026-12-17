@@ -31,6 +31,19 @@ jobs:
           python -m pip install -r qa/requirements.txt
           chmod +x gradlew
       - run: python qa/run.py ${{ matrix.suite }}
+      - name: Expose native test result and failure details
+        if: always()
+        run: |
+          find qa/output -name summary.json -print -exec cat {} \;
+          find qa/output -name console.log -print -exec tail -n 180 {} \;
+          for log in run-weapons-1321/logs/latest.log run-accessories278-20261025/logs/latest.log; do
+            if [ -f "$log" ]; then
+              echo "::group::$log"
+              grep -Ei 'failed|exception|assert|error|all .* required tests passed|weaponloadout|gametest' "$log" | tail -n 140 || true
+              tail -n 50 "$log"
+              echo "::endgroup::"
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
