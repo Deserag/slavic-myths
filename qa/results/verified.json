@@ -539,6 +539,20 @@
       "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275159131",
       "scope": "Both native jobs failed javac on package-private ExchangeAccessoryEffects reference; no runtime verdict. Replace call with existing public ExchangeAccessories.skillCooldown overload."
+    },
+    {
+      "name": "Native ocean suite after CLI correction",
+      "status": "PASS",
+      "commit": "e47307906e24c5742a8f7c499284f4cf3a0bd0c0",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042803801/job/154269064173",
+      "scope": "34/34 required GameTests; native only, real client job remains failed."
+    },
+    {
+      "name": "Civilian workload three profiles",
+      "status": "PASS",
+      "commit": "f4c17713b8941fdeb9cc5b927611a8dcbf89c223",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042178629",
+      "scope": "3/3 profiles; 49,200 measured ticks, up to 64 entities and 48 production stations. PERF-03 p95 4.17213 ms, p99 6.952715 ms, max 17.832823 ms. JFR and exact production conservation; no leak-free or TCP client claim."
     }
   ]
 }
