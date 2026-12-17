@@ -469,6 +469,13 @@
       "commit": "8c0a49a23b25909333d83de1c9a76d36ddd6c604",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50037942536",
       "scope": "8/8 native GameTests; 117 noncombat furniture registrations, 468 rotations, 45 carving inputs/720 outputs, seats, shelves, wardrobes, table food and crate inventory."
+    },
+    {
+      "name": "End V combat effects and accessory healing",
+      "status": "FAIL",
+      "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
+      "scope": "166/168 native tests; EQ-W19,20,22 not among failures. EQ-W21 first mark and EQ-W23 delayed rift actual 0 expected 29.4 failed. Commander not among failures on this SHA; historical failure retained."
     }
   ]
 }
