@@ -41,6 +41,9 @@ def main():
 
 if __name__=="__main__":
     try:main()
+    except BaseException:
+        d.diagnostics()
+        raise
     finally:
         for label,p in reversed(d.children):
             if p.poll() is None:
