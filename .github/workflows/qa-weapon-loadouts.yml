@@ -1,0 +1,86 @@
+name: QA weapon combat and loadouts
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-weapon-loadouts.yml'
+      - 'tools/accessories278-tests/org/slavicmyths/verify/WeaponLoadoutGameTests.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: Native / ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [weapons, accessories]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          python -m pip install -r qa/requirements.txt
+          chmod +x gradlew
+      - run: python qa/run.py ${{ matrix.suite }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-loadout-${{ matrix.suite }}
+          path: |
+            qa/output/*/summary.json
+            qa/output/*/*.log
+            qa/output/*/*.json
+            qa/output/*/*/*.log
+            run-accessories278-20261025/logs/latest.log
+            run-accessories278-20261025/crash-reports/
+            run-weapons-1321/logs/latest.log
+            run-weapons-1321/crash-reports/
+          if-no-files-found: warn
+  visual-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+      - name: Self-test and strict geometry
+        run: |
+          python qa/07-visual/weapons/weapon_visual_selftest.py
+          python qa/07-visual/weapons/weapon_visual.py geometry --strict-geometry --bundle qa/output/weapon-loadout-geometry.zip
+      - name: Capture actual Minecraft frames for six regression weapons
+        if: always()
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          LP_NUM_THREADS: '2'
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' python qa/07-visual/weapons/weapon_visual.py regression --batch-size 3 --id div_claws --id polkan_axe --id div_staff --id finist_bow --id serpent_crossbow --id volcanic_heart_flail --bundle qa/output/weapon-loadout-smoke.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weapon-loadout-visual-smoke
+          path: |
+            qa/output/weapon-loadout-*.zip
+            qa/output/weapon-visual-runs/*/batch-*/console.log
+            qa/output/weapon-visual-runs/*/batch-*/regression-result.json
+          if-no-files-found: warn
