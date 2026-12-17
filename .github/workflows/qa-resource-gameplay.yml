@@ -1,0 +1,44 @@
+name: QA native resource drops and harvesting
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-resource-gameplay.yml'
+      - 'qa/02-items/resource-gameplay/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-resource-gameplay-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  resource-gameplay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Native resource and harvesting assertions
+        run: |
+          set -o pipefail
+          mkdir -p qa/output/resource-gameplay
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/02-items/resource-gameplay/native.gradle runResourceGameplayQa --console=plain 2>&1 | tee qa/output/resource-gameplay/native.log
+          grep -E 'All 9 required tests passed' qa/output/resource-gameplay/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resource-gameplay-native
+          path: |
+            qa/output/resource-gameplay/
+            work/resource-gameplay-qa/logs/
+            work/resource-gameplay-qa/crash-reports/
+          if-no-files-found: warn
