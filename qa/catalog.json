@@ -434,6 +434,66 @@
           "title": "Разлом: истёкший эффект после переподключения",
           "status": "NOT_TESTED",
           "pass_criteria": "После повторного подключения того же UUID просроченный pending удалён, дополнительный урон отсутствует."
+        },
+        {
+          "id": "EQ-W61",
+          "title": "Актуальная матрица четырёх действий и HUD всех зарегистрированных ID",
+          "status": "NOT_TESTED",
+          "pass_criteria": ">=199 канонических зарегистрированных ID, 4 действия × 3 типа HitResult, нативная анимация, extra handlers, HUD keys и fallback; JSON artifact. Discovery не заменяет проверку реальных эффектов."
+        },
+        {
+          "id": "EQ-W62",
+          "title": "Энд: 12 предметов, 44 активных навыка и 4 нативных ЛКМ",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Фиксированные 8 четырёхслотовых и 4 трёхслотовых предмета, точные input labels, icons, keys, arithmetic 35/0/-10 тиков."
+        },
+        {
+          "id": "EQ-W63",
+          "title": "Академия: HUD всех 13 форм",
+          "status": "NOT_TESTED",
+          "pass_criteria": "52 слота, точные icon IDs, labels, keys; 6 форм кольца, 2 формы брони; registered handlers для оружия."
+        },
+        {
+          "id": "EQ-W64",
+          "title": "Кладенец: все четыре нативных навыка, порог добивания",
+          "status": "NOT_TESTED",
+          "pass_criteria": "62/82/72/92/150 HP, лечение 12 на S+L, 15/160/300/600 ticks; неверный Shift и повтор на КД без урона/расхода."
+        },
+        {
+          "id": "EQ-W65",
+          "title": "Кладенец: смена стека и естественное истечение КД",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Свежий стек получает прежний deadline, Кость не получает чужой ключ; повтор до срока блокируется, после 18 тиков наносит 62 HP."
+        },
+        {
+          "id": "EQ-W66",
+          "title": "Кладенец: реальный клиентский ЛКМ",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Обычный KeyMapping/router, 62 HP, 1 durability, 24 actual frames, server/client deadline receipt."
+        },
+        {
+          "id": "EQ-W67",
+          "title": "Кладенец: реальный клиентский ПКМ",
+          "status": "NOT_TESTED",
+          "pass_criteria": "82 HP, 1 durability, 24 actual frames, server/client deadline receipt."
+        },
+        {
+          "id": "EQ-W68",
+          "title": "Кладенец: реальный клиентский Shift+ЛКМ",
+          "status": "NOT_TESTED",
+          "pass_criteria": "72 HP и восстановление с 8 до 20 HP, 1 durability, 24 frames, server/client deadline receipt."
+        },
+        {
+          "id": "EQ-W69",
+          "title": "Кладенец: реальный клиентский Shift+ПКМ",
+          "status": "NOT_TESTED",
+          "pass_criteria": "150 HP по цели 200/1000 HP, 1 durability, 24 frames, server/client deadline receipt."
+        },
+        {
+          "id": "EQ-W70",
+          "title": "HUD: синхронизация дедлайнов десяти клиентских сцен",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Точное совпадение server/client deadline, 4 слота Энда / 3 Скарапеи, label и key, live resource manager четырёх PNG Кладенца, 240 frames всего. Art review отдельно."
         }
       ]
     },
