@@ -28,7 +28,7 @@ public final class DisplayTrophies {
  }
  public static final Map<Kind,DeferredHolder<Block,Block>> BLOCKS=new EnumMap<>(Kind.class);
  public static final Map<Kind,DeferredHolder<Item,Item>> ITEMS=new EnumMap<>(Kind.class);
- static {for(Kind k:Kind.values()){var b=ModBlocks.BLOCKS.register(k.id,()->new DisplayTrophyBlock(k));BLOCKS.put(k,b);ITEMS.put(k,ModItems.ITEMS.register(k.id,()->new BlockItem(b.get(),new Item.Properties().rarity(Rarity.EPIC))));}}
+ static {for(Kind k:Kind.values()){DeferredHolder<Block,Block> b=ModBlocks.BLOCKS.register(k.id,()->new DisplayTrophyBlock(k));BLOCKS.put(k,b);ITEMS.put(k,ModItems.ITEMS.register(k.id,()->new BlockItem(b.get(),new Item.Properties().rarity(Rarity.EPIC))));}}
  public static void init(){}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void drops(LivingDropsEvent e){
   var mob=e.getEntity();if(mob.level().isClientSide||mob.isAlive()||!mob.level().getGameRules().getBoolean(GameRules.RULE_DOMOBLOOT))return;
