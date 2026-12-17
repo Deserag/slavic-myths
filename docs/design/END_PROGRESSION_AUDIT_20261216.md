@@ -23,3 +23,7 @@ Native census run 49802813000 matched all 44,100 candidate calculations but cras
 ## 2026-12-17 follow-up
 
 Run 49804627363: 3/3 tests PASS, including fragment recovery. Run 49804687362: candidate census and Academy samples PASS; castle samples matched 224/224 planned sampled blocks but tower chunk marker absent. Allow marker replacement of natural End stone only, below the footprint, and mark unsuccessful writes obstructed. Add full above-origin block-type census of both castle chunks, retaining the marker assertion. This is a targeted hypothesis, not a confirmed root cause until CI. Seven Academy encounter ledgers now release unfinished matching residents only on destructive removal; unload, wrong UUID and completed sites keep their records. New test covers all seven encounter handlers with four event scenarios each (28 checks); explicit callbacks do not prove actual chunk unload or disk restart. No spawn frequencies or rewards changed.
+
+## 2026-12-17 second follow-up
+
+Run 49990217976: 4/4 PASS, including 28 resident-removal cases. Run 49990217979: 2/3 PASS. Both castle chunks matched all 14,680 expected above-origin non-air block types; tower marker is air. The previous native-stone marker hypothesis is not supported. Add opt-in per-chunk placement receipts (first obstruction, rejected writes, marker before/after) and full foundation verification; preserve failed marker assertion. Permit marker creation for a fully matching already-placed chunk, not only one with new writes. This does not certify the underlying missing-marker cause until rerun.

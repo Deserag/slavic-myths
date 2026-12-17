@@ -34,6 +34,8 @@ public final class EndNaturalHomesFeature extends Feature<NoneFeatureConfigurati
         var campus=site.kind()==EndNaturalHomesLayout.Kind.ACADEMY?new AcademyCampusPlan(world.getSeed()^origin.asLong()):null;
         var pos=new BlockPos.MutableBlockPos();
         boolean placed=false,obstructed=false;
+        int conflicts=0,failedWrites=0,planned=0;
+        String firstFailure=null;
         for(int z=Math.max(z0,b.minZ());z<=Math.min(z0+15,b.maxZ());z++)
             for(int x=Math.max(x0,b.minX());x<=Math.min(x0+15,b.maxX());x++){
                 int dx=x-origin.getX(),dz=z-origin.getZ();
@@ -55,24 +57,35 @@ public final class EndNaturalHomesFeature extends Feature<NoneFeatureConfigurati
                         state=KoscheiCastlePalette.state(material);
                     }
                     if(state.isAir())continue;
+                    planned++;
                     var previous=world.getBlockState(pos);
                     if(!previous.isAir()){
-                        if(!previous.equals(state)&&!(campus==null&&dy<0&&previous.is(Blocks.END_STONE)))obstructed=true;
+                        if(!previous.equals(state)&&!(campus==null&&dy<0&&previous.is(Blocks.END_STONE))){
+                            obstructed=true;conflicts++;
+                            if(firstFailure==null)firstFailure="conflict "+pos.toShortString()+" expected="+state+" actual="+previous;
+                        }
                         continue;
                     }
-                    if(!put(world,pos,state)){obstructed=true;continue;}
+                    if(!put(world,pos,state)){obstructed=true;failedWrites++;if(firstFailure==null)firstFailure="write refused "+pos.toShortString()+" expected="+state+" actual="+world.getBlockState(pos);continue;}
                     placed=true;
                     if(campus!=null&&state.getBlock() instanceof net.minecraft.world.level.block.WallSignBlock)AcademyGenerationJobs.writePlannedSign(world,pos,campus,dx,dy,dz);
                     if(material!=null)KoscheiCastleLoot.initialize(world,pos,material);
                     if(!state.getFluidState().isEmpty())world.getChunk(pos).markPosForPostprocessing(pos.immutable());
                 }
             }
-        if(placed&&!obstructed){
-            var marker=site.marker(x0>>4,z0>>4);
-            var prior=world.getBlockState(marker);
-            // The marker is below the planned footprint; native End stone may occupy that position.
-            if(world.ensureCanWrite(marker)&&(prior.isAir()||prior.is(Blocks.END_STONE)))
-                world.setBlock(marker,Blocks.STRUCTURE_VOID.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        var marker=site.marker(x0>>4,z0>>4);
+        var prior=world.getBlockState(marker);
+        boolean markerWrite=false;
+        if(planned>0&&!obstructed){
+            // Already matching voxels are also valid, not just newly placed blocks.
+            if(prior.is(Blocks.STRUCTURE_VOID))markerWrite=true;
+            else if(world.ensureCanWrite(marker)&&(prior.isAir()||prior.is(Blocks.END_STONE)))
+                markerWrite=world.setBlock(marker,Blocks.STRUCTURE_VOID.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        }
+        if(Boolean.getBoolean("slavicmyths.qa.endHomes")&&planned>0){
+            System.out.println("END_HOMES_PLACEMENT kind="+site.kind()+" chunk="+(x0>>4)+","+(z0>>4)
+                +" planned="+planned+" placed="+placed+" conflicts="+conflicts+" failedWrites="+failedWrites
+                +" markerBefore="+prior+" markerAfter="+world.getBlockState(marker)+" markerWrite="+markerWrite+" firstFailure="+firstFailure);
         }
         return placed;
     }

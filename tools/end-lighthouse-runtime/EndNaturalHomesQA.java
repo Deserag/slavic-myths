@@ -94,7 +94,10 @@ public final class EndNaturalHomesQA {
     }
     private static void sample(ServerLevel world,Site site,int dx,int dz,AcademyCampusPlan campus,List<String> failures){
         var origin=site.origin();int cx=(origin.getX()+dx)>>4,cz=(origin.getZ()+dz)>>4;
-        var chunk=world.getChunk(cx,cz);int planned=0,matched=0;
+        System.setProperty("slavicmyths.qa.endHomes","true");
+        net.minecraft.world.level.chunk.LevelChunk chunk;
+        try{chunk=world.getChunk(cx,cz);}finally{System.clearProperty("slavicmyths.qa.endHomes");}
+        int planned=0,matched=0;
         for(int x=cx*16;x<cx*16+16;x+=4)for(int z=cz*16;z<cz*16+16;z+=4){
             int lx=x-origin.getX(),lz=z-origin.getZ();
             for(int y=Math.max(origin.getY(),site.bounds().minY());y<=site.bounds().maxY();y+=3){
@@ -112,9 +115,16 @@ public final class EndNaturalHomesQA {
         boolean marker=chunk.getBlockState(site.marker(cx,cz)).is(Blocks.STRUCTURE_VOID);
         System.out.println("END_HOMES_PHYSICAL seed="+world.getSeed()+" kind="+site.kind()+" origin="+origin+" chunk="+cx+","+cz+" planned="+planned+" matched="+matched+" marker="+marker);
         if(campus==null){
-            int full=0,correct=0;var examples=new ArrayList<String>();
+            int full=0,correct=0,foundation=0,foundationCorrect=0;var examples=new ArrayList<String>();
             for(int x=cx*16;x<cx*16+16;x++)for(int z=cz*16;z<cz*16+16;z++){
                 int lx=x-origin.getX(),lz=z-origin.getZ();var column=KoscheiCastlePlan.column(lx,lz);
+                double edge=Math.min(Math.hypot(lx,lz)/65,Math.hypot(Math.abs(lx)-KoscheiCastlePlan.TOWER_CENTER,Math.abs(lz)-KoscheiCastlePlan.TOWER_CENTER)/19);
+                int bottom=origin.getY()-Math.max(1,(int)(20*(1-edge)));
+                if(edge<=1)for(int y=bottom;y<origin.getY();y++){
+                    var pos=new BlockPos(x,y,z);var actual=chunk.getBlockState(pos);foundation++;
+                    if(actual.is(Blocks.END_STONE))foundationCorrect++;
+                    else if(examples.size()<8)examples.add("foundation "+pos.toShortString()+":"+actual);
+                }
                 for(int y=origin.getY();y<=site.bounds().maxY();y++){
                     var material=KoscheiCastlePlan.material(column,y-origin.getY());
                     if(material==null)continue;var expected=KoscheiCastlePalette.state(material);if(expected.isAir())continue;
@@ -123,8 +133,8 @@ public final class EndNaturalHomesQA {
                     else if(examples.size()<8)examples.add(pos.toShortString()+":"+expected+" -> "+actual);
                 }
             }
-            System.out.println("END_HOMES_CASTLE_FULL chunk="+cx+","+cz+" matched="+correct+"/"+full+" markerState="+chunk.getBlockState(site.marker(cx,cz))+" mismatches="+examples);
-            if(full==0||correct!=full)failures.add("full castle chunk="+cx+","+cz+" matched="+correct+"/"+full+" examples="+examples);
+            System.out.println("END_HOMES_CASTLE_FULL chunk="+cx+","+cz+" matched="+correct+"/"+full+" foundation="+foundationCorrect+"/"+foundation+" markerState="+chunk.getBlockState(site.marker(cx,cz))+" mismatches="+examples);
+            if(full==0||correct!=full||foundationCorrect!=foundation)failures.add("full castle chunk="+cx+","+cz+" matched="+correct+"/"+full+" examples="+examples);
         }
         if(planned==0||matched!=planned||!marker)failures.add("chunk="+cx+","+cz+" matched="+matched+"/"+planned+" marker="+marker+" markerState="+chunk.getBlockState(site.marker(cx,cz)));
     }
