@@ -536,6 +536,42 @@
           "title": "Производительность: heap, GC и JFR при длительной нагрузке",
           "status": "NOT_TESTED",
           "pass_criteria": "Каждое окно heap start/end/peak и GC delta/count, клиентские heap/GC, три непустых JFR. Наблюдение не доказывает отсутствие утечки; никаких принудительных GC."
+        },
+        {
+          "id": "EQ-W78",
+          "title": "Итоговая регрессия: preflight реестра и тестовых привязок",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Все EQ-W ID сопоставлены, нативные методы аннотированы GameTest, WL/WC уникальны, Python entrypoints разбираются, selftest отрицательных случаев."
+        },
+        {
+          "id": "EQ-W79",
+          "title": "Исторические свидетельства отдельно от текущего SHA",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Маппинг EQ-W к историческим job/commit; compile error и отдельные FAIL без переноса статусов; текущий результат NOT_TESTED до нового CI."
+        },
+        {
+          "id": "EQ-W80",
+          "title": "Полный визуальный захват моделей сканера",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Все custom ID и generated ranged transform variants из текущего scan разбиты на shards; exact per-ID regression receipts и actual frames; один SHA, art review required."
+        },
+        {
+          "id": "EQ-W81",
+          "title": "Сверка исключений и представителей визуального каталога",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Scope JSON со всеми строками, reasons, representative и warnings; существующие представители; нераспознанные Java-рендеры и art остаются на ручной проверке."
+        },
+        {
+          "id": "EQ-W82",
+          "title": "Единый автоматический gate оружия",
+          "status": "NOT_TESTED",
+          "pass_criteria": "Все пять существующих suite workflows, preflight и все visual shards проходят на одном checkout SHA; отсутствие или отказ любого обязательного job блокирует PASS."
+        },
+        {
+          "id": "EQ-W83",
+          "title": "Финальный отчёт незакрытых дефектов и покрытия",
+          "status": "NOT_TESTED",
+          "pass_criteria": "JSON/Markdown по SHA и run ID; отдельные suite verdict, capture, discovery, incomplete scopes, открытые QA-WEAPON defects; никакого автоматического release approval."
         }
       ]
     },

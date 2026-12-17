@@ -6,6 +6,7 @@ on:
       - '.github/workflows/qa-weapon-load.yml'
       - 'qa/08-performance/weapon-load/**'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:

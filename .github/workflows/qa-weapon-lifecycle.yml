@@ -6,6 +6,7 @@ on:
       - '.github/workflows/qa-weapon-lifecycle.yml'
       - 'qa/09-multiplayer/weapon-lifecycle/**'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:

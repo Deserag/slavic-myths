@@ -6,6 +6,7 @@ on:
       - '.github/workflows/qa-weapon-coop.yml'
       - 'qa/09-multiplayer/weapon-coop/**'
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 jobs:
