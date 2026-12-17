@@ -2,6 +2,7 @@
 """Offline regression of release evidence: no GitHub credentials or game needed."""
 import tempfile
 import unittest
+from urllib.parse import parse_qs, urlsplit
 from pathlib import Path
 from gate import evaluate, evaluate_workflow, validate_manifest
 
@@ -61,7 +62,9 @@ class GateTests(unittest.TestCase):
     def test_paginated_jobs_include_failure_on_second_page(self):
         def fetch(path):
             if "/workflows/" in path:return {"workflow_runs":[run()],"total_count":1}
-            if "page=1" in path:return {"jobs":[job(i) for i in range(100)],"total_count":101}
+            page=parse_qs(urlsplit(path).query)["page"]
+            if page==["1"]:return {"jobs":[job(i) for i in range(100)],"total_count":101}
+            self.assertEqual(page,["2"])
             return {"jobs":[job(101,conclusion="skipped")],"total_count":101}
         self.assertEqual(evaluate_workflow(fetch,NAME,SHA)["status"],"INCOMPLETE_JOBS")
 
