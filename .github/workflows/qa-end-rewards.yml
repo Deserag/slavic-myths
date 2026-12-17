@@ -10,6 +10,14 @@ on:
       - 'src/main/java/org/slavicmyths/content/weapons/academy/**'
       - 'src/main/java/org/slavicmyths/entity/boss/end/koschei/**'
       - 'src/main/resources/data/slavicmyths/recipe/koschei_death_needle.json'
+      - 'src/main/java/org/slavicmyths/gorynych/**'
+      - 'src/main/java/org/slavicmyths/serpenthill/**'
+      - 'src/main/java/org/slavicmyths/loot/OverworldRewards276.java'
+      - 'src/main/java/org/slavicmyths/marine/MarineRewards.java'
+      - 'src/main/java/org/slavicmyths/sisters/BossLootV25.java'
+      - 'src/main/java/org/slavicmyths/quest185/**'
+      - 'src/main/resources/data/slavicmyths/loot_table/chests/serpent_fortress.json'
+      - 'src/main/resources/data/slavicmyths/loot_table/rewards276/overworld/fortress_*.json'
   workflow_dispatch:
 permissions:
   contents: read
