@@ -1215,4 +1215,223 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+
+    // EQ-W35–39: preserve authoritative item components while changing forms.
+    // Skarapeya rune admission is unresolved; do not manufacture illegal sockets.
+    private static ItemStack markedFormWeapon(GameTestHelper t, ServerPlayer p, String id, String rune) {
+        var s = weapon(t, p, runeContractStack(t, id, 1).getItem(), rune);
+        s.setDamageValue(37);
+        s.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                net.minecraft.network.chat.Component.literal("QA form " + id));
+        s.enchant(t.getLevel().registryAccess()
+                .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.MENDING), 1);
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                s, n -> n.putString("QAForeign", "preserve"));
+        return s;
+    }
+
+    private static void assertFormComponents(GameTestHelper t, ItemStack actual, ItemStack original, int damage) {
+        var dc = net.minecraft.core.component.DataComponents.CUSTOM_NAME;
+        var ench = net.minecraft.core.component.DataComponents.ENCHANTMENTS;
+        t.assertTrue(actual.is(original.getItem()) && actual.getCount() == 1, "Original item identity/count");
+        t.assertTrue(actual.getDamageValue() == damage, "Expected durability " + damage);
+        t.assertTrue(java.util.Objects.equals(actual.get(dc), original.get(dc)), "Custom name lost");
+        t.assertTrue(java.util.Objects.equals(actual.get(ench), original.get(ench)), "Enchantments lost");
+        t.assertTrue(org.slavicmyths.item.ItemState.runes(actual).equals(org.slavicmyths.item.ItemState.runes(original)),
+                "Rune state changed during form switch");
+        t.assertTrue(actual.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getString("QAForeign").equals("preserve"),
+                "Unrelated custom data lost");
+    }
+
+    private static ItemStack formRoundTrip(GameTestHelper t, ItemStack s) {
+        var decoded = ItemStack.parseOptional(t.getLevel().registryAccess(), s.saveOptional(t.getLevel().registryAccess()));
+        t.assertTrue(ItemStack.matches(decoded, s), "Serialized stack did not round-trip");
+        return decoded;
+    }
+
+    private static void formTick(ServerPlayer p) { p.tick(); p.doTick(); }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void skarapeyaBladeSplitRoundTrip(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var s = markedFormWeapon(t, p, "skarapeya_blade", null);
+        var original = s.copy();
+        var action = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
+        var steppe = org.slavicmyths.content.weapons.steppe.SteppeWeapons.kind(s);
+        t.assertTrue(steppe != null && !org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Combined blade");
+        // Preserve an unrelated attribute in addition to the components above.
+        var marker = ResourceLocation.fromNamespaceAndPath("slavicmyths", "qa_form_marker");
+        var attributes = s.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,
+                net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
+        s.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,
+                attributes.withModifierAdded(Attributes.LUCK,
+                        new net.minecraft.world.entity.ai.attributes.AttributeModifier(marker, 2,
+                                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                        net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND));
+        formTick(p);
+        double reach = p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE);
+        near(t, p.getAttributeValue(Attributes.ATTACK_DAMAGE), 32, "Combined damage");
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), 1.25, "Combined speed");
+        endSkillCast(t, p, s, action);
+        formTick(p);
+        t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Split form not applied");
+        assertFormComponents(t, s, original, 37);
+        near(t, p.getAttributeValue(Attributes.ATTACK_DAMAGE), 24, "Split damage");
+        near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), 2, "Split speed");
+        near(t, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE), reach - .75, "Split removes reach bonus");
+        near(t, p.getAttributeValue(Attributes.LUCK), 2, "Foreign attribute survives");
+        endSkillCast(t, p, s, action);
+        t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Cooldown bypassed");
+        var saved = formRoundTrip(t, s);
+        p.setItemSlot(EquipmentSlot.MAINHAND, saved);
+        formTick(p);
+        t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(saved), "Split not saved");
+        t.runAfterDelay(12, () -> {
+            endSkillCast(t, p, saved, action);
+            formTick(p);
+            t.assertTrue(!org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(saved), "Combined form not restored");
+            assertFormComponents(t, saved, original, 37);
+            near(t, p.getAttributeValue(Attributes.ATTACK_DAMAGE), 32, "Restored damage");
+            near(t, p.getAttributeValue(Attributes.ATTACK_SPEED), 1.25, "Restored speed");
+            near(t, p.getAttributeValue(Attributes.ENTITY_INTERACTION_RANGE), reach, "Restored reach");
+            near(t, p.getAttributeValue(Attributes.LUCK), 2, "Foreign attribute after round trip");
+            near(t, p.getInventory().countItem(saved.getItem()), 1, "Exactly one blade in inventory");
+            t.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void skarapeyaBladePairedThrowConservation(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 220, p.getZ());
+        var s = markedFormWeapon(t, p, "skarapeya_blade", null);
+        var original = s.copy();
+        var split = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
+        var right = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        p.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(net.minecraft.world.item.Items.SHIELD));
+        endSkillCast(t, p, s, split);
+        t.assertTrue(!org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Occupied offhand must block split");
+        p.setItemSlot(EquipmentSlot.OFFHAND, ItemStack.EMPTY);
+        endSkillCast(t, p, s, split);
+        t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Split must succeed with free offhand");
+        endSkillCast(t, p, s, right);
+        var shots = org.slavicmyths.combat.WeaponProjectile.pairedInFlight(p);
+        t.assertTrue(shots.size() == 2, "Exactly two visual returning projectiles");
+        assertFormComponents(t, s, original, 39);
+        near(t, p.getInventory().countItem(s.getItem()), 1, "Throw retains exactly one owned blade");
+        for (var shot : shots) {
+            assertFormComponents(t, shot.getPickupItemStackOrigin(), original, 37);
+            t.assertTrue(shot.pickup == net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED,
+                    "Visual blade copy must never be recoverable as inventory loot");
+            shot.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+            shot.setNoGravity(true);
+        }
+        endSkillCast(t, p, s, right);
+        near(t, org.slavicmyths.combat.WeaponProjectile.pairedInFlight(p).size(), 2, "No duplicate throw on cooldown");
+        t.runAfterDelay(12, () -> {
+            endSkillCast(t, p, s, split);
+            t.assertTrue(org.slavicmyths.content.weapons.steppe.SteppeWeapons.split(s), "Cannot merge while pair in flight");
+            shots.forEach(x -> { x.recallPair(); x.tick(); });
+            // Synthetic player is not in player list: return resolves without a pickup.
+            t.assertTrue(shots.stream().allMatch(x -> x.isRemoved()), "Paired copies must resolve");
+            near(t, p.getInventory().countItem(s.getItem()), 1, "No duplication on resolution");
+            assertFormComponents(t, s, original, 39);
+            t.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void skarapeyaPoisonCycleKeepsComponents(GameTestHelper t) {
+        var ids = List.of("skarapeya_gusli", "skarapeya_whip", "skarapeya_needle");
+        var players = new java.util.ArrayList<ServerPlayer>();
+        var stacks = new java.util.ArrayList<ItemStack>();
+        var originals = new java.util.ArrayList<ItemStack>();
+        var action = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
+        for (String id : ids) {
+            var p = Accessories278GameTests.player(t);
+            var s = markedFormWeapon(t, p, id, null);
+            players.add(p); stacks.add(s); originals.add(s.copy());
+            near(t, org.slavicmyths.content.weapons.steppe.SteppeWeapons.poison(s), 0, "Default poison");
+            endSkillCast(t, p, s, action);
+            endSkillCast(t, p, s, action);
+            near(t, org.slavicmyths.content.weapons.steppe.SteppeWeapons.poison(s), 1, "Poison cooldown");
+        }
+        for (int n = 2; n <= 7; n++) {
+            final int mode = n;
+            t.runAfterDelay((n - 1) * 10, () -> {
+                for (int i = 0; i < ids.size(); i++) {
+                    var p = players.get(i); var s = stacks.get(i);
+                    endSkillCast(t, p, s, action);
+                    near(t, org.slavicmyths.content.weapons.steppe.SteppeWeapons.poison(s), mode % 7, "Seven poison modes");
+                    assertFormComponents(t, s, originals.get(i), 37);
+                    var saved = formRoundTrip(t, s);
+                    near(t, org.slavicmyths.content.weapons.steppe.SteppeWeapons.poison(saved), mode % 7, "Poison serialization");
+                }
+                if (mode == 7) t.succeed();
+            });
+        }
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void academyRingModeAndRuneRoundTrip(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var s = markedFormWeapon(t, p, "academy_arsenal_ring", "rift_v");
+        var original = s.copy();
+        var action = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        var before = org.slavicmyths.content.weapons.academy.AcademyRewardState.active(p);
+        endSkillCast(t, p, s, action);
+        var after = org.slavicmyths.content.weapons.academy.AcademyRewardState.active(p);
+        t.assertTrue(after != before && after != null, "Random switch must select different form");
+        assertFormComponents(t, s, original, 37);
+        var ledger = org.slavicmyths.content.weapons.academy.AcademyRewardState.ledger(p);
+        long deadline = ledger.getLong("AcademyRingSwitch");
+        near(t, deadline - org.slavicmyths.content.weapons.academy.AcademyRewardState.now(p), 300, "15 second switch cooldown");
+        var saved = formRoundTrip(t, s);
+        p.setItemSlot(EquipmentSlot.MAINHAND, saved);
+        formTick(p);
+        endSkillCast(t, p, saved, action);
+        t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewardState.active(p) == after,
+                "Same-player stack replacement cannot reset form cooldown");
+        var other = Accessories278GameTests.player(t);
+        weapon(t, other, s.getItem(), null);
+        t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewardState.active(other)
+                == org.slavicmyths.content.weapons.academy.AcademyRewardMode.DAGGER, "Other player starts in own form");
+        t.runAfterDelay(302, () -> {
+            endSkillCast(t, p, saved, action);
+            t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewardState.active(p) != after,
+                    "Natural cooldown expiry permits a different form");
+            assertFormComponents(t, saved, original, 37);
+            near(t, p.getInventory().countItem(saved.getItem()), 1, "One original ring");
+            t.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void academyRingCopiedStackDoesNotTransferPlayerMode(GameTestHelper t) {
+        var a = Accessories278GameTests.player(t);
+        var b = Accessories278GameTests.player(t);
+        var s = markedFormWeapon(t, a, "academy_arsenal_ring", "rift_v");
+        var action = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        endSkillCast(t, a, s, action);
+        var mode = org.slavicmyths.content.weapons.academy.AcademyRewardState.active(a);
+        t.assertTrue(mode != org.slavicmyths.content.weapons.academy.AcademyRewardMode.DAGGER, "First player changes form");
+        var moved = formRoundTrip(t, s);
+        a.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        b.setItemSlot(EquipmentSlot.MAINHAND, moved);
+        for (int i = 0; i < 6; i++) formTick(b);
+        var initial = org.slavicmyths.content.weapons.academy.AcademyRewardMode.DAGGER;
+        t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewardState.active(b) == initial, "Recipient owns mode");
+        t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewards.mode(moved, initial) == initial,
+                "Recipient stack must synchronize HUD mode");
+        assertFormComponents(t, moved, s, 37);
+        near(t, a.getInventory().countItem(s.getItem()), 0, "Sender no longer owns item");
+        near(t, b.getInventory().countItem(s.getItem()), 1, "Recipient owns exactly one");
+        endSkillCast(t, b, moved, action);
+        t.assertTrue(org.slavicmyths.content.weapons.academy.AcademyRewardState.active(b) != initial,
+                "Sender cooldown must not block recipient");
+        t.succeed();
+    }
+
 }
