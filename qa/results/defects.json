@@ -63,7 +63,7 @@
       "summary": "Boss matrix stage 1: no client receipt after requesting first Magister attack; later cases blocked",
       "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
-      "next": "Native spawn occurred, but client receipt missing/dead or UUID mismatch on repeat https://github.com/Deserag/slavic-myths/actions/runs/50023877049. Need tracking and identity proof."
+      "next": "Native Magister tracking handshake now required from both clients before attack. Chunk-centered arena; server identity/index, StartTracking and client entity details logged. Retest https://github.com/Deserag/slavic-myths/actions/runs/50042812078; cause not established."
     },
     {
       "id": "QA-D007",
@@ -98,7 +98,7 @@
       "summary": "Dedicated maritime suite unexpected client disconnect at stage 3; restart not reached",
       "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
-      "next": "Native extraction isolation allowed both TCP clients to connect; latest dedicated test https://github.com/Deserag/slavic-myths/actions/runs/50034150931+ passed 6/9. Failed SEA-03, SEA-05, SEA-08: crew not maintained at moving deck position or restored after restart. Collision-support candidate insufficient; do not mark fixed."
+      "next": "Dedicated ship 6/9 PASS; crew local Z=-12.4207 at relative Y=9.02; actual support probe was skipped by short-circuit in previous run. Independent support probe, pre-motion fixture check, 10-tick server/client traces, restart observation handshake; retest https://github.com/Deserag/slavic-myths/actions/runs/50042822665. Isolated client IV plank break also failed; native suite duplicate Gradle option corrected: https://github.com/Deserag/slavic-myths/actions/runs/50042803801."
     },
     {
       "id": "QA-D010",
@@ -235,6 +235,40 @@
       "commit": "c18ff9cb43c22bf2488100c5ee02b30ec0113709",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50038435753/job/154254019946",
       "next": "Compare latest native diagnostics and reproduce on actual connected player with natural ticks; preserve 12 HP expectation."
+    },
+    {
+      "id": "QA-D014",
+      "area": "08-performance",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Civil load CI missed Python dependencies",
+      "commit": "3381f7248aa6f5e6c61807c740111c587e2fbef1",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50040563948",
+      "next": "Install qa/requirements.txt; rerun https://github.com/Deserag/slavic-myths/actions/runs/50042178629"
+    },
+    {
+      "id": "QA-D015",
+      "area": "06-progression",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "FIXED_VERIFIED",
+      "summary": "Survival chain used obsolete extract station and incorrectly required empty hand after ritual reward",
+      "commit": "024372c9b9678bc525bac4ff7c90498e5629e8fd",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50039468714",
+      "next": "Use clay-vessel press and count consumed ritual ingredient",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50042186607"
+    },
+    {
+      "id": "QA-D016",
+      "area": "09-multiplayer",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Native ocean QA duplicate max-workers CLI option",
+      "commit": "0965074bc7498a1f9cb8469c35b22bdb21bd5288",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50034151111",
+      "next": "Removed duplicate option; retest https://github.com/Deserag/slavic-myths/actions/runs/50042803801"
     }
   ]
 }
