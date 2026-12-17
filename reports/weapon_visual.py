@@ -320,7 +320,10 @@ def report(run,rows,criterion):
     esc=lambda x:html.escape(str(x),quote=True)
     cards=[]
     for r in rows:
-        model=json_model("slavicmyths:item/"+r["id"]) or {}
+        try:
+            model=json_model("slavicmyths:item/"+r["id"]) or {}
+        except (OSError,ValueError,TypeError):
+            model={}
         gui=model.get("perspectives",{}).get("gui",model)
         icon=gui.get("textures",{}).get("layer0")
         source=resource(icon,kind="textures",suffix=".png") if isinstance(icon,str) and not icon.startswith("#") else None
