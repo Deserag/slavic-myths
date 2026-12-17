@@ -399,6 +399,27 @@
       "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676245",
       "scope": "458 real frames, 6 IDs, 24 draw states and 8 charged states; strict geometry and capture passed. Idle full-frame normalized differences <=0.00004. Sampled 24 actual frames: staff and axe volumetric, claws dual-hand pose, crossbow visible; Finist idle bow partly clipped by screen, flail head below view in idle. Art acceptance and special skills still pending."
+    },
+    {
+      "name": "End progression authority",
+      "status": "PASS",
+      "commit": "0ae34a4df66b515f075f73585f73e768f933657e",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030782411",
+      "scope": "5/5 native GameTests; actual native ServerPlayer advancement award, recovery before victory and blocked after recorded victory, independent player. Does not prove a real Koschei kill."
+    },
+    {
+      "name": "Native portals and independent respawn",
+      "status": "PASS",
+      "commit": "26405f18f339c61156a6301c22393a2b2a106698",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50031585236",
+      "scope": "Successful native portal/death test after separating death and respawn pad; two TCP clients."
+    },
+    {
+      "name": "Production compatibility",
+      "status": "PASS",
+      "commit": "4d767bc42cba0e03fff6dd19ceee98d35d3ccd58",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50030094160",
+      "scope": "4/4 jobs: mandatory dependency present/missing and optional JEI present/absent. NeoForge fatal missing Curios can exit zero; diagnostic rejection contract verified."
     }
   ]
 }
