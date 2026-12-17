@@ -1,0 +1,68 @@
+name: Znakharstvo visual QA
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/znakhar-visual-qa.yml'
+      - 'tools/znakhar_folk_art.cjs'
+      - 'tools/end-gallery/ZnakharVisualAudit.java'
+      - 'src/main/resources/assets/slavicmyths/models/item/znakhar_*.json'
+      - 'src/main/resources/assets/slavicmyths/textures/item/znakhar_*.png'
+      - 'src/main/resources/assets/slavicmyths/textures/block/znakhar_table_*.png'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify native sprites and item models
+        run: node tools/znakhar_folk_art.cjs --check
+      - name: Install build and graphics prerequisites
+        run: |
+          python -m pip install Pillow numpy matplotlib scipy soundfile psutil
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1
+          chmod +x gradlew
+      - name: Capture actual Znakharstvo inventory, hands and table
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ./gradlew --no-daemon --console=plain --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1280m -XX:ActiveProcessorCount=2 -Dfile.encoding=UTF-8' -PwithoutJei -I tools/end-gallery/gallery.init.gradle -PinventoryIcons -PznakharVisual -PendGalleryDir=build/qa-znakhar-visual runClient
+      - name: Verify capture receipts
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('build/qa-znakhar-visual')
+          icons = json.loads((root/'inventory-icons.json').read_text())
+          assert icons['complete'] and icons['checked'] == icons['total'] == 99, icons
+          assert icons['defects'] == icons['suspicious'] == 0, icons
+          assert all(x['id'].startswith('slavicmyths:znakhar_') for x in icons['items'])
+          receipt = json.loads((root/'znakhar-visual/receipt.json').read_text())
+          assert receipt['status'] == 'PASS_CAPTURE_ONLY', receipt
+          assert receipt['expected_frames'] == len(set(receipt['frames'])) == 42, receipt
+          assert all((root/'znakhar-visual'/f'{name}.png').stat().st_size > 0 for name in receipt['frames'])
+          print('ZNAKHAR_VISUAL_CAPTURE_PASS: 99 inventory entries, 42 actual client frames; artistic acceptance pending')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: znakhar-visual-qa
+          path: |
+            build/qa-znakhar-visual/inventory-icons.json
+            build/qa-znakhar-visual/inventory-icon-pages/
+            build/qa-znakhar-visual/znakhar-visual/
+            build/qa-znakhar-visual/logs/latest.log
+            build/qa-znakhar-visual/crash-reports/
+          if-no-files-found: warn
+          retention-days: 14

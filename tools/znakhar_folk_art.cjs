@@ -126,7 +126,23 @@ function folkArt(){
  function crc(a){let v=-1;for(let b of a){v^=b;for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0);}return (v^-1)>>>0;}
  function chunk(t,d){let a=[...t].map(x=>x.charCodeAt(0)).concat(d);return [...u32(d.length),...a,...u32(crc(a))];}
  function png(c){let a=[];for(let y=0;y<c.n;y++)a.push(0,...c.d.slice(y*c.n*4,(y+1)*c.n*4));let s=1,t=0;for(let v of a){s=(s+v)%65521;t=(t+s)%65521;}let n=a.length,z=[0x78,0x01,1,n&255,n>>8,~n&255,(~n>>8)&255,...a,...u32((t<<16)|s)];return b64([137,80,78,71,13,10,26,10,...chunk('IHDR',[...u32(c.n),...u32(c.n),8,6,0,0,0]),...chunk('IDAT',z),...chunk('IEND',[])]);}
- function model(id){return JSON.stringify({parent:id.startsWith('staff_')||id==='ritual_needle'?'minecraft:item/handheld':'minecraft:item/generated',textures:{layer0:'slavicmyths:item/znakhar_'+id}},null,2)+'\n';}
+ // All Znakhar items are native single-layer sprites, with normal vanilla edge extrusion.
+ // Staffs use the handheld pose; the smaller ritual needle must not resemble a dagger.
+ function model(id){
+   const staff=id.startsWith('staff_'),needle=id==='ritual_needle';
+   const m={parent:staff||needle?'minecraft:item/handheld':'minecraft:item/generated',textures:{layer0:'slavicmyths:item/znakhar_'+id}};
+   if(staff||needle){
+     const third=staff?0.80:0.48,first=staff?0.60:0.46;
+     const hand=(rotation,translation,s)=>({rotation,translation,scale:[s,s,s]});
+     m.display={
+       thirdperson_righthand:hand([0,-90,55],[0,staff?4:2.5,0.5],third),
+       thirdperson_lefthand:hand([0,90,-55],[0,staff?4:2.5,0.5],third),
+       firstperson_righthand:hand([0,-90,25],[1.13,staff?3.2:2.2,1.13],first),
+       firstperson_lefthand:hand([0,90,-25],[1.13,staff?3.2:2.2,1.13],first)
+     };
+   }
+   return JSON.stringify(m,null,2)+'\n';
+ }
  return {ids,render,block,png,model,hasDarkOutline};
 }
 if(typeof module!=='undefined')module.exports=folkArt;
@@ -139,6 +155,9 @@ if(typeof require!=='undefined' && require.main===module){
  assert(sprite.d.some((v,i)=>i%4===3&&v===255),'Empty '+id);
  assert(sprite.d.some((v,i)=>i%4===3&&v===0),'No transparency '+id);
  file('textures/item/znakhar_'+id+'.png',Buffer.from(b,'base64'));
+ const model=JSON.parse(art.model(id));
+ assert(['minecraft:item/generated','minecraft:item/handheld'].includes(model.parent),'Non-vanilla item geometry '+id);
+ assert(!model.elements&&!model.overrides&&Object.keys(model.textures).join(',')==='layer0','Non-sprite geometry '+id);
  file('models/item/znakhar_'+id+'.json',Buffer.from(art.model(id)));}
  for(const side of ['top','side'])file('textures/block/znakhar_table_'+side+'.png',Buffer.from(art.png(art.block(side)),'base64'));
  console.log('Znakhar folk art: '+(check?'verified ':'written ')+count+' files; '+seen.size+' unique item sprites');
