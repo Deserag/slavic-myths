@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "baseline_sha": "a10625fa5f72a1e54b3bad6936140a7dd7edfad1",
+  "scope": "Targeted corrections of overlapping unrotated surfaces. First batch preserved separately. Client visual acceptance requires actual frames.",
+  "cases": [
+    {
+      "id": "berdysh",
+      "models": [
+        "berdysh"
+      ],
+      "before": 23,
+      "after": 0
+    },
+    {
+      "id": "carved_staff",
+      "models": [
+        "carved_staff"
+      ],
+      "before": 12,
+      "after": 0
+    },
+    {
+      "id": "ice_captain_axes",
+      "models": [
+        "ice_captain_axes"
+      ],
+      "before": 44,
+      "after": 0
+    },
+    {
+      "id": "perunite_mace",
+      "models": [
+        "perunite_mace"
+      ],
+      "before": 9,
+      "after": 0
+    },
+    {
+      "id": "perunite_sword",
+      "models": [
+        "perunite_sword"
+      ],
+      "before": 34,
+      "after": 0
+    },
+    {
+      "id": "silver_dagger",
+      "models": [
+        "silver_dagger"
+      ],
+      "before": 24,
+      "after": 0
+    },
+    {
+      "id": "silver_spear",
+      "models": [
+        "silver_spear"
+      ],
+      "before": 25,
+      "after": 0
+    },
+    {
+      "id": "silver_sword",
+      "models": [
+        "silver_sword"
+      ],
+      "before": 24,
+      "after": 0
+    },
+    {
+      "id": "snow_wanderer_hammers",
+      "models": [
+        "snow_wanderer_hammers",
+        "snow_wanderer_hammers_held"
+      ],
+      "before": 8,
+      "after": 0
+    },
+    {
+      "id": "spear",
+      "models": [
+        "spear"
+      ],
+      "before": 26,
+      "after": 0
+    }
+  ]
+}

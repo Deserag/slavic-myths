@@ -5,9 +5,17 @@ on:
     paths:
       - '.github/workflows/qa-weapon-geometry-fixes.yml'
       - 'qa/07-visual/weapons/geometry-first-batch.json'
+      - 'qa/07-visual/weapons/geometry-second-batch.json'
   workflow_dispatch:
+    inputs:
+      batch:
+        type: choice
+        options: [first, second]
+        default: second
 permissions:
   contents: read
+env:
+  QA_GEOMETRY_BATCH: ${{ inputs.batch || 'second' }}
 jobs:
   geometry:
     runs-on: ubuntu-latest
@@ -23,9 +31,9 @@ jobs:
         run: |
           python qa/07-visual/weapons/weapon_visual_selftest.py
           python - <<'PY'
-          import json, subprocess, sys
+          import json, os, subprocess, sys
           from pathlib import Path
-          cases=json.loads(Path("qa/07-visual/weapons/geometry-first-batch.json").read_text())["cases"]
+          cases=json.loads(Path("qa/07-visual/weapons/geometry-"+os.environ["QA_GEOMETRY_BATCH"]+"-batch.json").read_text())["cases"]
           args=[sys.executable,"qa/07-visual/weapons/weapon_visual.py","geometry","--strict-geometry","--bundle","qa/output/targeted-geometry/geometry.zip"]
           for case in cases: args.extend(["--id",case["id"]])
           subprocess.run(args,check=True)
@@ -62,9 +70,9 @@ jobs:
           LP_NUM_THREADS: '2'
         run: |
           xvfb-run -a -s '-screen 0 1280x720x24' python - <<'PY'
-          import json, subprocess, sys
+          import json, os, subprocess, sys
           from pathlib import Path
-          cases=json.loads(Path("qa/07-visual/weapons/geometry-first-batch.json").read_text())["cases"]
+          cases=json.loads(Path("qa/07-visual/weapons/geometry-"+os.environ["QA_GEOMETRY_BATCH"]+"-batch.json").read_text())["cases"]
           args=[sys.executable,"qa/07-visual/weapons/weapon_visual.py","regression","--batch-size","4","--bundle","qa/output/targeted-geometry/visual.zip"]
           for case in cases: args.extend(["--id",case["id"]])
           subprocess.run(args,check=True)
