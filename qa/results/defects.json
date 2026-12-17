@@ -188,6 +188,17 @@
       "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
       "next": "See qa/03-equipment/WEAPON_RUNE_ADMISSION_AUDIT_20261217.md; verify family design before changing rune balance."
+    },
+    {
+      "id": "QA-D013",
+      "area": "06-progression",
+      "classification": "product",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Invalid class XP reward consumes permanent one-time reward key",
+      "commit": "f6452c9d2229bdf0d956685754f662d2eecbba3e",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037229586",
+      "next": "Validate amount before writing ledger; candidate ef7be2d50c380a2bac74cdf064e6d88e9fb8d561; verification https://github.com/Deserag/slavic-myths/actions/runs/50038161586 pending."
     }
   ]
 }
