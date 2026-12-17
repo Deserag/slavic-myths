@@ -27,3 +27,7 @@ Run 49804627363: 3/3 tests PASS, including fragment recovery. Run 49804687362: c
 ## 2026-12-17 second follow-up
 
 Run 49990217976: 4/4 PASS, including 28 resident-removal cases. Run 49990217979: 2/3 PASS. Both castle chunks matched all 14,680 expected above-origin non-air block types; tower marker is air. The previous native-stone marker hypothesis is not supported. Add opt-in per-chunk placement receipts (first obstruction, rejected writes, marker before/after) and full foundation verification; preserve failed marker assertion. Permit marker creation for a fully matching already-placed chunk, not only one with new writes. This does not certify the underlying missing-marker cause until rerun.
+
+## Reward audit follow-up
+
+Added separate native QA for all six needle ingredients and 12 negative recipe cases, 256 distinct End boss reward callback fixtures for Sirin, Stargazer, Whale and Chernorizets, 14 distinct Academy boss callbacks, reward eligibility and post-Koschei fragment recovery. These invoke real recipe/loot functions with synthetic ServerPlayer fixtures, not completed natural fights or clients. The source audit confirms Gorynych scale via purification claim and periodic shedding, deep-sea serpent scale via MarineRewards, Morovoy fire zmey bone via BossLootV25. Acquisition of ancient serpent steel and all physical encounter paths still needs dedicated validation. No balance changes.
