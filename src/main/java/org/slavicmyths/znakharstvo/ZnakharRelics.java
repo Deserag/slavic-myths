@@ -77,6 +77,9 @@ public final class ZnakharRelics {
         p.getInventory().setChanged();
         p.getCooldowns().addCooldown(ZnakharContent.item("relic_"+kind.id),kind.seconds*20);
         p.displayClientMessage(Component.literal(kind.name+" — активировано"),true);
+        // Death-rescue kinds already have their own totem effect below.
+        if(kind!=Kind.REBIRTH&&kind!=Kind.DEATH_CALL&&kind!=Kind.FROST&&kind!=Kind.GHOST)
+            ZnakharFeedback.burst(p,kind==Kind.CLEANSE?ZnakharFeedback.Tone.CLEANSE:kind==Kind.NATURE?ZnakharFeedback.Tone.HEAL:ZnakharFeedback.Tone.HERBAL);
         return true;
     }
     private static void effect(ServerPlayer p,net.minecraft.core.Holder<MobEffect> effect,int seconds,int amplifier){p.addEffect(new MobEffectInstance(effect,seconds*20,amplifier));}

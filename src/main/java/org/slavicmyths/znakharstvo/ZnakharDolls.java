@@ -86,6 +86,7 @@ public final class ZnakharDolls {
             if(!doll.is(ZnakharContent.item("doll_bound"))||!hasSample(doll)||Kind.byId(tag(doll).getString(CHARGE))!=null||player.isSpectator())return InteractionResultHolder.fail(item);
             if(!level.isClientSide){
                 CustomData.update(DataComponents.CUSTOM_DATA,doll,n->n.putString(CHARGE,kind.id));
+                ZnakharFeedback.sound(player,false);
                 if(!player.getAbilities().instabuild){item.shrink(1);ItemStack bag=new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","cloth_bag")));if(!player.getInventory().add(bag))player.drop(bag,false);}
             }
             return InteractionResultHolder.sidedSuccess(item,level.isClientSide);
@@ -126,6 +127,8 @@ public final class ZnakharDolls {
                     case HEAL -> target.heal(8F);
                     case DEATH -> target.hurt(MythDamageSources.periodic("rune_execute",p),Math.max(100,target.getMaxHealth()*4));
                 }
+                ZnakharFeedback.burst(target,k==Kind.HEAL?ZnakharFeedback.Tone.HEAL:ZnakharFeedback.Tone.RITUAL);
+                ZnakharFeedback.sound(p,false);
                 p.displayClientMessage(Component.literal(k.name+" — "+target.getName().getString()),true);
             }
             return InteractionResultHolder.sidedSuccess(doll,level.isClientSide);

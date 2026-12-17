@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-civil-systems.yml'
       - 'qa/02-items/civil-systems/**'
+      - 'src/main/java/org/slavicmyths/znakharstvo/**'
   workflow_dispatch:
 permissions:
   contents: read
