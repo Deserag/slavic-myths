@@ -64,7 +64,16 @@ public final class EndRewardsQA {
             t.assertTrue(!recipe.matches(CraftingInput.of(3,3,missing),w),"missing ingredient accepted "+ids.get(i));
             missing.set(i,new ItemStack(Items.DIRT));t.assertTrue(!recipe.matches(CraftingInput.of(3,3,missing),w),"incorrect substitute accepted "+ids.get(i));
         }
-        t.assertTrue(recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),"unexpected retained ingredient");
+        var remainder=recipe.getRemainingItems(input);
+        t.assertTrue(remainder.size()==input.size(),"incorrect remainder slot count");
+        for(int i=0;i<remainder.size();i++){
+            var stack=remainder.get(i);
+            if(i==ids.indexOf("minecraft:dragon_breath")){
+                t.assertTrue(stack.is(Items.GLASS_BOTTLE)&&stack.getCount()==1,"dragon breath must return exactly one empty bottle");
+            }else{
+                t.assertTrue(stack.isEmpty(),"unexpected retained ingredient in slot "+i+": "+stack);
+            }
+        }
         System.out.println("END_REWARDS_NEEDLE_PASS six registry ingredients, 12 rejection cases, output and remainder");
         t.succeed();
     }
