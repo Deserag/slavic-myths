@@ -96,7 +96,7 @@ public final class FlailClient {
                 if(!ItemStack.isSameItemSameComponents(owner.getItemInHand(held),stack)){draw(stack,name+"_held",pose,buffers,light,overlay);return;}
                 float charge=owner.isUsingItem()&&owner.getUsedItemHand()==held&&stack.getItem() instanceof org.slavicmyths.combat.FlailItem?Math.clamp((owner.getTicksUsingItem()+partial)/18f,0,1):0;
                 boolean attacking=owner.swinging&&owner.swingingArm==held;
-                FlailMotion.Pose motion=FlailMotion.sample(owner.tickCount+partial,owner.walkAnimation.speed(partial),charge,owner.getAttackAnim(partial),attacking,name.equals("ataman_flail"));
+                FlailMotion.Pose motion=FlailMotion.sample(owner.tickCount+partial,owner.walkAnimation.speed(partial),charge,owner.getAttackAnim(partial),attacking,name.equals("ataman_flail"),name.equals("volcanic_heart_flail"));
                 draw(stack,name+"_handle87",pose,buffers,light,overlay);
                 for(int i=0;i<FlailMotion.LINKS;i++){
                     pose.pushPose();place(pose,motion.links()[i],motion.directions()[i]);
