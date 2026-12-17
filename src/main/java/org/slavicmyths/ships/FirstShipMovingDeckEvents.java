@@ -166,5 +166,80 @@ public final class FirstShipMovingDeckEvents {
         }
     }
 
+    /** Convert a position packet using the same pose that has carried the local player.
+     * If the hull has just advanced but the final client carry has not run yet,
+     * the player still belongs to the preceding visual pose.
+     */
+    public static FirstShipNetwork.CrewMove relativeClientMove(Player player,
+            net.minecraft.network.protocol.game.ServerboundMovePlayerPacket packet) {
+        if (!player.level().isClientSide || !packet.hasPosition() || !crewEligible(player)) return null;
+        Contact last = LAST.get(player);
+        for (FirstShipEntity ship : nearby(player)) {
+            if (ship.isRemoved() || !ship.isMoving()) continue;
+            boolean continuing = last != null && last.shipId() == ship.getId();
+            boolean previous = continuing && last.poseFrame() != ship.clientPoseFrame();
+            double x = previous ? ship.clientPreviousX() : ship.getX();
+            double z = previous ? ship.clientPreviousZ() : ship.getZ();
+            double y = previous ? ship.yo : ship.getY();
+            double yaw = previous ? ship.clientPreviousYaw() : ship.getYRot();
+            var point = FirstShipHull.toLocal(packet.getX(player.getX()), packet.getZ(player.getZ()), x,z,yaw);
+            double height = packet.getY(player.getY()) - y;
+            if (!continuing && !nearDeck(ship,point,height)) continue;
+            return new FirstShipNetwork.CrewMove(ship.getId(),point.x(),height,point.z(),
+                    packet.hasRot(),packet.getYRot(player.getYRot()),packet.getXRot(player.getXRot()),packet.isOnGround());
+        }
+        return null;
+    }
+
+    private static boolean crewEligible(Player p) {
+        return p.isAlive() && !p.isPassenger() && !p.isSpectator()
+                && !p.getAbilities().flying && !p.isFallFlying();
+    }
+
+    private static java.util.List<FirstShipEntity> nearby(Player p) {
+        return p.level().getEntitiesOfClass(FirstShipEntity.class,
+                p.getBoundingBox().inflate(ShipBuildConfiguration.MAX_INTERACTION_REACH,50D,
+                        ShipBuildConfiguration.MAX_INTERACTION_REACH));
+    }
+
+    private static boolean nearDeck(FirstShipEntity ship,FirstShipHull.Point local,double height) {
+        for(int floor=0;floor<=4;floor++) {
+            double surface=ShipDeckContact.height(ship.modularConfiguration(),floor);
+            if(height>=surface-.56D&&height<=surface+2.6D
+                    &&ShipDeckContact.supports(ship,local.x(),local.z(),floor))return true;
+        }
+        return Double.isFinite(ShipDeckContact.stairSurfaceHeight(ship.modularConfiguration(),local.x(),local.z(),height));
+    }
+
+    /** Do not trust the client to establish a ship contact or to teleport.
+     * The server independently checks its existing contact, bounds the local
+     * displacement, then delegates to vanilla movement/collision validation.
+     * A normal step off the edge is allowed; the next packet resumes ordinary
+     * world-space movement when the client has lost deck contact.
+     */
+    public static void acceptRelativeMove(net.minecraft.server.level.ServerPlayer player,
+            FirstShipNetwork.CrewMove packet) {
+        if (!crewEligible(player) || !Double.isFinite(packet.x()) || !Double.isFinite(packet.y())
+                || !Double.isFinite(packet.z()) || !Float.isFinite(packet.yaw()) || !Float.isFinite(packet.pitch())) return;
+        if (!(player.level().getEntity(packet.shipId()) instanceof FirstShipEntity ship)
+                || ship.isRemoved() || !ship.isMoving()) return;
+        var current=FirstShipHull.toLocal(player.getX(),player.getZ(),ship.getX(),ship.getZ(),ship.getYRot());
+        double height=player.getY()-ship.getY();
+        if (!nearDeck(ship,current,height)) return;
+        double dx=packet.x()-current.x(),dy=packet.y()-height,dz=packet.z()-current.z();
+        if(dx*dx+dy*dy+dz*dz>9D) {
+            // Recover from a stale/invalid relative pose without accepting a teleport.
+            player.connection.teleport(player.getX(),player.getY(),player.getZ(),player.getYRot(),player.getXRot());
+            return;
+        }
+        var target=FirstShipHull.toWorld(packet.x(),packet.z(),ship.getX(),ship.getZ(),ship.getYRot());
+        double targetY=ship.getY()+packet.y();
+        // Vanilla retains its packet rate, movement, collision and floating checks.
+        var move=packet.rot()
+                ? new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot(target.x(),targetY,target.z(),packet.yaw(),packet.pitch(),packet.grounded())
+                : new net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.Pos(target.x(),targetY,target.z(),packet.grounded());
+        player.connection.handleMovePlayer(move);
+    }
+
     private FirstShipMovingDeckEvents() {}
 }
