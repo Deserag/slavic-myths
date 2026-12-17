@@ -1281,7 +1281,7 @@ public final class WeaponLoadoutGameTests {
     }
 
     private static ItemStack formRoundTrip(GameTestHelper t, ItemStack s) {
-        var decoded = ItemStack.parseOptional(t.getLevel().registryAccess(), s.saveOptional(t.getLevel().registryAccess()));
+        var decoded = ItemStack.parseOptional(t.getLevel().registryAccess(), (net.minecraft.nbt.CompoundTag) s.saveOptional(t.getLevel().registryAccess()));
         t.assertTrue(ItemStack.matches(decoded, s), "Serialized stack did not round-trip");
         return decoded;
     }
