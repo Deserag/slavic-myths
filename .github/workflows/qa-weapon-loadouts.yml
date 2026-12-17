@@ -6,6 +6,7 @@ on:
       - '.github/workflows/qa-weapon-loadouts.yml'
       - 'tools/accessories278-tests/org/slavicmyths/verify/WeaponLoadoutGameTests.java'
       - 'tools/weapon-tests/**'
+      - 'src/main/java/org/slavicmyths/content/weapons/end/EndWeaponSkills.java'
   workflow_dispatch:
 permissions:
   contents: read
