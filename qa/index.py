@@ -110,6 +110,9 @@ def markdown(d):
     lines += ["","## Verified historical receipts",""]
     for h in d["verified_history"]:
         lines.append("- "+h["name"]+" — "+h["status"]+" — "+h["commit"]+" — "+h.get("url","local report")+" — "+h.get("scope",""))
+    lines += ["","## Defect registry",""]
+    for issue in d["defects"]:
+        lines.append("- "+issue["id"]+" — "+issue["status"]+" — "+issue["classification"]+" — "+issue["summary"]+" — [evidence]("+issue["evidence"]+")")
     if "ci" in d:
         lines += ["","## Recent tracked CI runs","","| Workflow | SHA | State | Jobs |","|---|---|---|---|"]
         for r in d["ci"]["tracked_runs"]:
@@ -184,6 +187,7 @@ def main():
     d={"schema":2,"generated_utc":now(),"areas":manifest["areas"],"groups":run.GROUPS,"dependencies":run.DEPS,
        "scenarios":{n:{"area":owners[n],"command":s[0],"kind":s[1],"directory":s[2],"timeout_s":s[3]} for n,s in specs.items()},
        "verified_history":json.loads((ROOT/"qa/results/verified.json").read_text(encoding="utf-8"))["receipts"],
+       "defects":json.loads((ROOT/"qa/results/defects.json").read_text(encoding="utf-8"))["defects"],
        "local_runs":local_index(run.OUT)}
     if a.ci:
         token=os.environ.get("GH_TOKEN")

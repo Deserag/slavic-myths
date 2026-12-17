@@ -175,6 +175,27 @@
       "commit": "d4f7ac698ea22112b70d99e4e12caed6a41ddd97",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/49997084172",
       "scope": "4096 unique FULL chunks, 16/16 tiles, aggregate verification passed. Functional coverage, not performance or walkthrough acceptance."
+    },
+    {
+      "name": "Weapon batch 3 actual client capture",
+      "status": "PASS",
+      "commit": "263bee1f64246719042ee2503e5e3900b9f2b3bd",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50004653577/job/154139252206",
+      "scope": "Targeted client capture job passed; art review pending."
+    },
+    {
+      "name": "Bounded native world survey 6 seeds/dimensions",
+      "status": "PASS",
+      "commit": "8a184654c9033fd3a337f7295ece789a384ba2c0",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/49999886523",
+      "scope": "Six survey jobs passed coverage; rare absent types remain inconclusive, balance and distance acceptance not established."
+    },
+    {
+      "name": "End progression post-Koschei test",
+      "status": "FAIL",
+      "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50006284737/job/154144479167",
+      "scope": "4 other required tests passed; new dragonfragmentafterkoscheivictory failed at victory advancement absent. Actual post-victory grant not reached. QA-D005."
     }
   ]
 }

@@ -41,6 +41,17 @@
       "summary": "Coplanar weapon model surfaces; three targeted audits passed, full current SHA and art review pending",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630",
       "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50004653577"
+    },
+    {
+      "id": "QA-D005",
+      "area": "06-progression",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "dragonFragmentAfterKoscheiVictory fails before testing post-victory grant: victory advancement absent",
+      "commit": "e65a1f177346227f20923e83cda4883a0904e9ae",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50006284737/job/154144479167",
+      "next": "Check actual advancement ID and FakePlayer advancement behavior; reproduce with real player. Do not conclude progression broken or weaken assertion."
     }
   ]
 }

@@ -6,6 +6,7 @@ on:
     paths:
       - 'qa/index.py'
       - 'qa/results/verified.json'
+      - 'qa/results/defects.json'
       - '.github/workflows/qa-index.yml'
   workflow_run:
     workflows:
