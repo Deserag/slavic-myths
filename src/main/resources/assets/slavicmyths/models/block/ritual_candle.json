@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "holder": "slavicmyths:block/candle_holder",
-    "wax": "slavicmyths:block/candle_wax",
+    "holder": "slavicmyths:block/ritual_candle_holder_folk",
+    "wax": "slavicmyths:block/ritual_candle_wax_folk",
     "flame": "slavicmyths:block/candle_flame",
-    "particle": "slavicmyths:block/candle_holder"
+    "particle": "slavicmyths:block/ritual_candle_holder_folk"
   },
   "elements": [
     {
