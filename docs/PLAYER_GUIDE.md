@@ -2,6 +2,10 @@
 
 Актуальный вход на этапе подготовки альфы (17.12.2026). [MOD_CONTENT.md](../MOD_CONTENT.md) — историческое описание 1.9.7.66. Точная версия определяется [gradle.properties](../gradle.properties).
 
+## Подробные разделы
+
+[Полный указатель руководств](player/README.md): [установка](player/INSTALLATION.md), [прогрессия](player/PROGRESSION.md), [существа и боссы](player/ENCOUNTERS.md), [мир](player/WORLD_CATALOG.md), [экипировка](player/EQUIPMENT.md), [предметы](player/ITEM_CATALOG.md), [ремесло](player/CRAFTING.md), [транспорт](player/TRANSPORT.md), [классы](player/CLASSES.md).
+
 ## Установка
 Minecraft 1.21.1, NeoForge 21.1.255, Java 21, обязательный Curios API 9.5.1 для 1.21.1. JEI необязателен. Устанавливайте JAR, не ZIP исходников, в отдельный профиль. Не оставляйте две версии мода одновременно. Перед обновлением создавайте копию всего мира. Для мультиплеера согласуйте версии мода и зависимостей.
 
