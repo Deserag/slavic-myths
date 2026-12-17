@@ -1,0 +1,66 @@
+name: QA recipes resources progression economy
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-economy.yml'
+      - 'qa/02-items/economy/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qa-economy-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  resource-audits:
+    name: Audit / ${{ matrix.section }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [recipes, loot, progression, economy]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python qa/02-items/economy/audit.py --self-test
+      - run: python qa/02-items/economy/audit.py --section ${{ matrix.section }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economy-${{ matrix.section }}
+          path: qa/output/economy/*.json
+          if-no-files-found: warn
+  native-recipes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: python -m pip install -r qa/requirements.txt
+      - name: Export expected IDs from committed data
+        run: python qa/02-items/economy/audit.py --section native-manifest
+      - name: Native recipe manager, registries and recipe matching
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/02-items/economy/native.gradle runEconomyQa --console=plain 2>&1 | tee qa/output/economy/native.log
+          grep -E 'All 5 required tests passed' qa/output/economy/native.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: economy-native
+          path: |
+            qa/output/economy/
+            work/economy-qa/logs/
+            work/economy-qa/crash-reports/
+          if-no-files-found: warn
