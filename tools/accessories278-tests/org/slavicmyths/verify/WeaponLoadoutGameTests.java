@@ -888,4 +888,186 @@ public final class WeaponLoadoutGameTests {
         });
     }
 
+
+    // EQ-W24: three real hits, 70% area bonus, no collateral beyond radius.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSkyResonanceThirdHitArea(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 240, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "sky_resonance_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        var nearby = endCombatTarget(t, p, 2, 3);
+        var outside = endCombatTarget(t, p, 2, 7);
+        try {
+            for (int i = 1; i <= 4; i++) {
+                near(t, endNativeAttack(t, p, target), i == 3 ? 83.3 : 49, "Resonance hit " + i);
+                near(t, nearby.getHealth(), i >= 3 ? 965.7 : 1000, "Nearby resonance hit " + i);
+                near(t, outside.getHealth(), 1000, "Outside resonance radius");
+            }
+        } finally { target.discard(); nearby.discard(); outside.discard(); }
+        t.succeed();
+    }
+
+    // EQ-W25: check the real teleport, not only a saved hit counter.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endDisplacementTenthHitAndCooldown(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 160, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "displacement_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        var other = endCombatTarget(t, p, -2, 0);
+        final double y = target.getY(), x = target.getX(), z = target.getZ();
+        try {
+            for (int i = 1; i <= 10; i++) {
+                near(t, endNativeAttack(t, p, target), 49, "Displacement hit " + i);
+                near(t, target.getY(), i == 10 ? y + 100 : y, "Teleport threshold " + i);
+            }
+            near(t, target.getX(), x, "Teleport retains X");
+            near(t, target.getZ(), z, "Teleport retains Z");
+            near(t, target.fallDistance, 0, "No artificial fall distance");
+            for (int i = 0; i < 10; i++) endNativeAttack(t, p, other);
+            near(t, other.getY(), y, "Cooldown must block teleport on another target");
+            var state = org.slavicmyths.rpg.PathData.data(p).getCompound("EndRuneV");
+            near(t, state.getLong("displacement_v_ready") - p.serverLevel().getServer().overworld().getGameTime(),
+                    600, "Displacement cooldown duration");
+        } finally { target.discard(); other.discard(); }
+        t.succeed();
+    }
+
+    // EQ-W26: cone geometry and status. Does not claim periodic flame damage:
+    // that requires a real player in the server player list.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endDragonFlameAndFifthHitCone(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 250, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "dragon_heritage_v");
+        var target = endCombatTarget(t, p, 3, 0);
+        var front = endCombatTarget(t, p, 5, 1);
+        var rear = endCombatTarget(t, p, -1, 0);
+        var flame = org.slavicmyths.registry.ModEffects.END_DRAGON_FLAME;
+        try {
+            for (int i = 1; i <= 5; i++) {
+                near(t, endNativeAttack(t, p, target), i == 5 ? 78.4 : 49, "Dragon hit " + i);
+                var status = target.getEffect(flame);
+                t.assertTrue(status != null && status.getDuration() == 80, "Four-second dragon flame");
+                near(t, front.getHealth(), i == 5 ? 970.6 : 1000, "Front cone damage");
+                near(t, rear.getHealth(), 1000, "Rear entity outside cone");
+            }
+            t.assertTrue(front.hasEffect(flame) && !rear.hasEffect(flame), "Cone status targeting");
+        } finally { target.discard(); front.discard(); rear.discard(); }
+        t.succeed();
+    }
+
+    private static void endSkillCast(GameTestHelper t, ServerPlayer p, ItemStack held,
+            org.slavicmyths.combat.WeaponInputHandler.Action action) {
+        t.assertTrue(held == p.getMainHandItem()
+                && held.getItem() instanceof org.slavicmyths.combat.WeaponInputHandler,
+                "Invalid server skill fixture");
+        var handler = (org.slavicmyths.combat.WeaponInputHandler) held.getItem();
+        t.assertTrue(handler.intercepts(action), "Unsupported skill action " + action);
+        p.setShiftKeyDown(action.shifted());
+        handler.onWeaponAction(p, held, action);
+    }
+
+    // EQ-W27: fixed independent skill values plus documented rune multipliers.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endSpecialSkillRuneMultipliers(GameTestHelper t) {
+        var right = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        var shiftLeft = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_LEFT_CLICK;
+        String[] ids = {"end_whale_resonator", "end_rift_rings", "end_void_gauntlet", "end_world_eye"};
+        String[] runes = {"sky_resonance_v", "rift_v", "rift_v", "constellations_v"};
+        double[] base = {44, 42, 45, 36};
+        double[] multiplier = {1.5, 1.25, 1.25, 1.3};
+        for (int i = 0; i < ids.length; i++) {
+            for (boolean runed : new boolean[]{false, true}) {
+                var p = Accessories278GameTests.player(t);
+                p.moveTo(p.getX(), 260, p.getZ());
+                p.setYRot(0); p.setXRot(0);
+                var held = weapon(t, p, runeContractStack(t, ids[i], 1).getItem(), runed ? runes[i] : null);
+                var target = endCombatTarget(t, p, 0, 5);
+                try {
+                    endSkillCast(t, p, held, i == 2 ? shiftLeft : right);
+                    near(t, 1000 - target.getHealth(), base[i] * (runed ? multiplier[i] : 1),
+                            ids[i] + " skill damage runed=" + runed);
+                    t.assertTrue(held.getDamageValue() == 1, "Successful skill consumes one durability");
+                    float health = target.getHealth();
+                    target.invulnerableTime = 0;
+                    endSkillCast(t, p, held, i == 2 ? shiftLeft : right);
+                    near(t, target.getHealth(), health, "Blocked skill cannot damage target");
+                    t.assertTrue(held.getDamageValue() == 1, "Blocked skill consumes no durability");
+                } finally { target.discard(); }
+            }
+        }
+        t.succeed();
+    }
+
+    // EQ-W28: native successful active skills must cause three actual rain hits.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endConstellationsThreeSkillsAndRain(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 230, p.getZ());
+        p.setYRot(0); p.setXRot(0);
+        var held = weapon(t, p, endCombatWeapon(t), "constellations_v");
+        var target = endCombatTarget(t, p, 0, 5);
+        var right = org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        var leftShift = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_LEFT_CLICK;
+        var rightShift = org.slavicmyths.combat.WeaponInputHandler.Action.SHIFT_RIGHT_CLICK;
+        var root = org.slavicmyths.rpg.PathData.data(p);
+        endSkillCast(t, p, held, right);
+        near(t, 1000 - target.getHealth(), 62, "Bone first active skill");
+        t.assertTrue(!root.getCompound("EndRuneV").contains("constellation_rain"), "One skill must not proc");
+        target.invulnerableTime = 0;
+        endSkillCast(t, p, held, right);
+        t.assertTrue(held.getDamageValue() == 1, "Repeated cooldown action must not count");
+        endSkillCast(t, p, held, leftShift);
+        t.assertTrue(held.getDamageValue() == 2
+                && !root.getCompound("EndRuneV").contains("constellation_rain"), "Two skills must not proc");
+        target.invulnerableTime = 0;
+        endSkillCast(t, p, held, rightShift);
+        near(t, 1000 - target.getHealth(), 147, "Three active skills before rain");
+        t.assertTrue(held.getDamageValue() == 3, "Three successful casts");
+        target.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        final double before = target.getHealth();
+        final long time = p.serverLevel().getServer().overworld().getGameTime();
+        near(t, root.getCompound("EndRuneV").getLong("constellations_v_ready") - time, 400, "Rain cooldown");
+        for (int i = 1; i <= 3; i++) {
+            final int wave = i;
+            t.runAfterDelay(3 + 11 * (i - 1), () -> {
+                p.tick(); p.doTick();
+                near(t, before - target.getHealth(), wave * 12, "Star rain hit " + wave);
+                if (wave == 3) {
+                    t.assertTrue(!root.getCompound("EndRuneV").contains("constellation_rain"), "Rain must finish after three hits");
+                    target.discard();
+                    t.succeed();
+                }
+            });
+        }
+    }
+
+    // EQ-W29: verify actual Mor status spread and the maximum of five
+    // neighbours. Periodic damage itself needs a real player-list owner.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endPrimordialMorSpreadBound(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        p.moveTo(p.getX(), 270, p.getZ());
+        weapon(t, p, endCombatWeapon(t), "primordial_mor_v");
+        var target = endCombatTarget(t, p, 2, 0);
+        var neighbours = new java.util.ArrayList<net.minecraft.world.entity.monster.Pillager>();
+        for (int i = 0; i < 6; i++)
+            neighbours.add(endCombatTarget(t, p, 2 + i * .5, 2));
+        var outside = endCombatTarget(t, p, 2, 8);
+        var mor = org.slavicmyths.registry.ModEffects.VOID_BLIGHT;
+        try {
+            for (int i = 1; i <= 3; i++) {
+                endNativeAttack(t, p, target);
+                var e = target.getEffect(mor);
+                t.assertTrue(e != null && e.getDuration() == 120, "Mor duration after hit " + i);
+                long infected = neighbours.stream().filter(n -> n.hasEffect(mor)).count();
+                near(t, infected, i == 3 ? 5 : 0, "Mor spread cap at hit " + i);
+                t.assertTrue(!outside.hasEffect(mor), "Mor must not spread outside radius");
+            }
+        } finally { target.discard(); neighbours.forEach(n -> n.discard()); outside.discard(); }
+        t.succeed();
+    }
+
 }
