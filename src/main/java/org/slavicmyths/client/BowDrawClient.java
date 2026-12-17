@@ -26,6 +26,10 @@ public final class BowDrawClient {
                 HumanoidArm usingArm=player.getUsedItemHand()==InteractionHand.MAIN_HAND?player.getMainArm():player.getMainArm().getOpposite();
                 if(usingArm!=arm)return false;
                 float ticks=stack.getUseDuration(player)-(player.getUseItemRemainingTicks()-partialTick+1.0F);
+                if(stack.getItem() instanceof org.slavicmyths.finist.FinistBow){
+                    drawFinistPose(pose,arm==HumanoidArm.LEFT,equip,ticks,visualPower(ticks,30));
+                    return true;
+                }
                 if(stack.getItem() instanceof org.slavicmyths.content.weapons.desert.MirageBowItem || stack.getItem() instanceof org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Bow){
                     // OBJ bows use explicit hand transforms: Mirage points along -X,
                     // Badlands along +X. Both map to camera -Z. Do not apply flat-item yaw
@@ -35,12 +39,24 @@ public final class BowDrawClient {
                     drawObjPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                     return true;
                 }
-                int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30; // FinistBow.power uses30.
+                int duration=stack.getItem() instanceof FieldBowItem bow?bow.drawTicks():30;
                 float power=stack.getItem() instanceof org.slavicmyths.content.weapons.nether.InfernalBow infernal?infernal.drawPower(Math.max(0,(int)ticks)):visualPower(ticks,duration);
                 drawPose(pose,arm==HumanoidArm.LEFT,equip,ticks,power);
                 return true;
             }
         },WeaponCatalog.item("short_bow"),WeaponCatalog.item("heavy_bow"),FinistItems.BOW.get(),org.slavicmyths.content.weapons.nether.NetherWeapons.ITEMS.get("infernal_bow").get(), org.slavicmyths.content.weapons.nether.NetherWeapons.ITEMS.get("empowered_infernal_bow").get(),org.slavicmyths.registry.ModItems.MIRAGE_BOW.get(),org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.GREAT_BOW),org.slavicmyths.content.weapons.badlands.BadlandsWeapons.item(org.slavicmyths.content.weapons.badlands.BadlandsWeapons.Kind.BOW));
+    }
+
+    /** Finist's OBJ arrow is directed (-X,+Y,0). Its authored hand rotation leaves a 20-degree upward tilt.
+     * Correct that tilt in camera space; retain the mesh's grip and do not stretch the arrow with vanilla flat-item transforms.
+     */
+    public static void drawFinistPose(PoseStack pose,boolean left,float equip,float ticks,float power) {
+        int sign=left?-1:1;
+        // The mirrored left display has the same +X translation as the right after ItemTransform.apply.
+        float modelGripOffset=1.13F/16F;
+        pose.translate(sign*(.25F-.09F*power)-modelGripOffset,-.34F+.08F*power-equip*.6F,-1.02F+.05F*power);
+        pose.mulPose(Axis.XP.rotationDegrees(-20F));
+        if(power>.1F)pose.translate(0,Mth.sin((ticks-.1F)*1.3F)*(power-.1F)*.004F,0);
     }
 
     /** Shared OBJ draw transform: keep camera -Z invariant as the mesh changes. */
