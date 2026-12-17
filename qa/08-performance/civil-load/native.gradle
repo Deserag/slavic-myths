@@ -1,0 +1,31 @@
+allprojects { p -> afterEvaluate {
+    def groups = Integer.parseInt(p.property('civilLoadGroups').toString())
+    def ticks = Integer.parseInt(p.property('civilLoadTicks').toString())
+    def dir = p.file('qa/output/civil-load-'+groups+'-'+ticks).canonicalFile
+    def output = new File(dir,'diagnostics')
+    p.sourceSets { civilLoadQa {
+        java.srcDir 'qa/08-performance/civil-load/java'
+        compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+        runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    } }
+    p.tasks.named('compileCivilLoadQaJava') { dependsOn 'classes' }
+    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.civilLoadQa)
+    p.neoForge.runs { civilLoadQa {
+        type = 'server'
+        programArgument '--nogui'
+        gameDirectory = dir
+        systemProperty 'slavicmyths.civilload.output',output.absolutePath
+        systemProperty 'slavicmyths.civilload.groups',groups.toString()
+        systemProperty 'slavicmyths.civilload.ticks',ticks.toString()
+        jvmArgument '-Xms512M'
+        jvmArgument '-Xmx2304M'
+        jvmArgument '-XX:ActiveProcessorCount=3'
+        jvmArgument ('-XX:StartFlightRecording=settings=profile,disk=true,maxsize=128m,dumponexit=true,filename='+new File(output,'profile.jfr').absolutePath)
+    } }
+    p.tasks.named('runCivilLoadQa') { doFirst {
+        if(new File(dir,'world').exists())throw new GradleException('Refusing to reuse a load-test world')
+        output.mkdirs()
+        new File(dir,'eula.txt').text='eula=true\n'
+        new File(dir,'server.properties').text='level-seed=30001\nlevel-type=minecraft:flat\ngenerate-structures=false\nspawn-monsters=false\ndifficulty=peaceful\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port=0\nview-distance=2\nsimulation-distance=2\nmax-tick-time=60000\n'
+    } }
+} }
