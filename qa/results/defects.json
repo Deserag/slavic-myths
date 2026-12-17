@@ -201,6 +201,28 @@
       "commit": "f6452c9d2229bdf0d956685754f662d2eecbba3e",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037229586",
       "next": "Validate amount before writing ledger; candidate ef7be2d50c380a2bac74cdf064e6d88e9fb8d561; verification https://github.com/Deserag/slavic-myths/actions/runs/50038161586 pending."
+    },
+    {
+      "id": "QA-WEAPON-SLEEP-FIXTURE-001",
+      "area": "03-equipment",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "EQ-W21 uses max HP 1000, ClassControl.resistant returns true at >=100, thus first mark cannot be applied; EQ-W25 shares same fixture mistake.",
+      "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
+      "next": "Corrected control fixtures to 80 HP and refill between isolated native hits in e7143ef9208b8d81c0704a0a546e8851da39febc; await rerun."
+    },
+    {
+      "id": "QA-WEAPON-RIFT-001",
+      "area": "03-equipment",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "EQ-W23 delayed rift target damage 0 vs 29.4.",
+      "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
+      "next": "e7143ef9208b8d81c0704a0a546e8851da39febc: persistent loaded targets, verify actual pending target/due/damage and pre/post tick diagnostics; preserve 29.4 expectation. Determine product vs synthetic owner/tick fixture."
     }
   ]
 }
