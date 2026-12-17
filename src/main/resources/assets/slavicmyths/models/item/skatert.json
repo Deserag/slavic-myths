@@ -7,7 +7,7 @@
     "rim": "minecraft:block/spruce_planks",
     "bone": "minecraft:block/bone_block_side",
     "red": "minecraft:block/red_terracotta",
-    "white": "minecraft:block/white_wool",
+    "white": "slavicmyths:item/folk_skatert_cloth",
     "iron": "minecraft:block/iron_block",
     "green": "minecraft:block/mossy_cobblestone",
     "string": "minecraft:block/sandstone_top",
@@ -15,7 +15,7 @@
     "bark": "minecraft:block/oak_log",
     "food": "minecraft:block/orange_terracotta",
     "clay": "minecraft:block/terracotta",
-    "particle": "minecraft:block/stripped_spruce_log"
+    "particle": "slavicmyths:item/folk_skatert_cloth"
   },
   "elements": [
     {
@@ -31,22 +31,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "south": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "east": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "west": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "up": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -63,22 +99,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "south": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "east": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "west": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "up": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -95,150 +167,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "south": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "east": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "west": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            12,
+            16,
+            14
+          ]
         },
         "up": {
-          "texture": "#white"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#white"
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        6.8,
-        11
-      ],
-      "to": [
-        4.9,
-        6.95,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#red"
-        },
-        "south": {
-          "texture": "#red"
-        },
-        "east": {
-          "texture": "#red"
-        },
-        "west": {
-          "texture": "#red"
-        },
-        "up": {
-          "texture": "#red"
-        },
-        "down": {
-          "texture": "#red"
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        6.8,
-        11
-      ],
-      "to": [
-        6.9,
-        6.95,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#red"
-        },
-        "south": {
-          "texture": "#red"
-        },
-        "east": {
-          "texture": "#red"
-        },
-        "west": {
-          "texture": "#red"
-        },
-        "up": {
-          "texture": "#red"
-        },
-        "down": {
-          "texture": "#red"
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        6.8,
-        11
-      ],
-      "to": [
-        8.9,
-        6.95,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#red"
-        },
-        "south": {
-          "texture": "#red"
-        },
-        "east": {
-          "texture": "#red"
-        },
-        "west": {
-          "texture": "#red"
-        },
-        "up": {
-          "texture": "#red"
-        },
-        "down": {
-          "texture": "#red"
-        }
-      }
-    },
-    {
-      "from": [
-        10,
-        6.8,
-        11
-      ],
-      "to": [
-        10.9,
-        6.95,
-        12
-      ],
-      "faces": {
-        "north": {
-          "texture": "#red"
-        },
-        "south": {
-          "texture": "#red"
-        },
-        "east": {
-          "texture": "#red"
-        },
-        "west": {
-          "texture": "#red"
-        },
-        "up": {
-          "texture": "#red"
-        },
-        "down": {
-          "texture": "#red"
+          "texture": "#white",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }
