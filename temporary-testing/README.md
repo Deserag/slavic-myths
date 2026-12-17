@@ -80,3 +80,23 @@ Java 21, Python 3.10+, Git. Из корня репозитория в PowerShell
 ## Release stability: 10 additional checks
 
 `py temporary-testing/run.py performance-retries`: four failed native witness scenarios on bounded 128-candidate retry, three alternative-seed cases and observatory original seed; optional one candidate planning pass per tick, then actual FULL native generation. Two exact End crash regression regions at seed 30001, chunk -214,-97 and surrounding 8x8; previous crash was SignBlockEntity.markUpdated during natural academy generation, current main already includes NBT-based detached sign initialization. No worldgen rarity or geometry change. `py temporary-testing/run.py performance-soak`: dedicated server 4 simulated players for 600 and 72000 ticks, 16 for 72000, 8 for 144000; vanilla pacing, fixed flat arena, native player entities + Curios/effects, periodic churn, per-window wall/heap/GC data, 200 recovery ticks. No actual network clients; this is server-side load, not a network multiplayer acceptance. Long test counts are target ticks, not a promise of elapsed time. All new receipts require marker and JFR; no PASS from mere exit. 
+
+
+## Регрессионная проверка оружия (17.12.2026)
+
+Из корня репозитория:
+
+    py temporary-testing/run.py --plan weapon-qa
+    py temporary-testing/run.py weapon-qa-selftest
+    py temporary-testing/run.py weapon-visual-smoke
+    py temporary-testing/run.py weapon-qa
+
+Сначала рекомендуется smoke на шести проблемных оружиях (когти Дива, секира степного князя, посох Дива, лук Финиста, змеиный арбалет и вулканический кистень). Полный набор включает self-test проверяющего кода, строгий геометрический аудит каталога и регрессионный клиентский захват уникальных моделей пачками по пять. Обычные повторяющиеся модели исключаются с указанием представителя; явно выбранные ID можно запускать отдельно через reports/weapon_visual.py.
+
+Клиент создаёт одноразовый мир, фиксирует дневное освещение, проверяет основную и вторую руки, три ракурса, 8 кадров каждого из шести взмахов, 9 углов камеры и 8 кадров неподвижной камеры. 71 кадр на предмет, 83 на лук, 91 на арбалет. Для луков/арбалетов захват привязан к фактическим клиентским pulling/pull, а не только к длительности. Арбалет дополнительно проверяется с компонентом заряженной стрелы и фейерверка. Тестовые состояния создаются в изолированном мире, это не тест фактического попадания или расхода боеприпасов.
+
+Проверяются уникальные имена и количество кадров, размер и декодирование PNG, отсутствие одноцветного кадра, совпадение ID предмета/камеры/руки, изменение прогресса атаки, тики, предикаты натяжения, покрытие объявленных draw override и состояние заряжания. В отчёте сохраняются покадровые значения и различия неподвижных кадров (эвристика, не автоматическое заключение о мерцании). Геометрический тест отделяет противоположные стыки от совпадающих сонаправленных граней, учитывает повороты JSON-кубоидов и точные дубли OBJ. Произвольные частичные пересечения OBJ остаются вне этого алгоритма.
+
+Отчёты: qa-reports/<run>/weapon-*/visual-evidence.zip, внутри index.html, scope.json, PNG, states.tsv и regression-result.json. Миров в архиве нет. Не трогать тестовое окно и не запускать обычный клиент/другой QA одновременно.
+
+PASS клиентского захвата означает полное доказательство выполнения заявленных сценариев, не принятие дизайна. Каждый предмет требует просмотра: совпадение силуэта с инвентарной иконкой, объём, хват, направление когтей/клинков, отсутствие клиппинга и мерцания, непрерывность цепи, плавность взмаха, правильная ориентация стрелы и арбалета. Проверка всех специальных форм, переключения режимов, навыков ПКМ/Shift, реального выстрела/перезарядки и FPS отдельно от этих кадров ещё необходима. До первого успешного прогона на текущем SHA не считать оружие принятым.
