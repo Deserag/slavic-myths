@@ -67,7 +67,12 @@ public final class PortalServerQa {
                 initialized=true;ask(dir,1,"both",OW,OW,"observe");return;
             }
             if(stage==1&&ack(dir,a,b,"both",OW,OW,"observe")){
-                at(a,portalOw);ask(dir,2,"both",NETHER,OW,"observe");return;
+                // Give the client time to load the distant portal chunk before entering the frame.
+                at(a,portalOw.offset(0,0,2));requestedAt=ticks;stage=9;return;
+            }
+            if(stage==9){if(ticks-requestedAt<60)return;at(a,portalOw);ask(dir,2,"both",NETHER,OW,"observe");return;}
+            if((stage==2||stage==4||stage==5)&&(ticks-requestedAt)%100==0){
+                System.out.println("PORTAL_QA_WAIT stage="+stage+" A="+dim(a)+" "+a.position()+" block="+a.serverLevel().getBlockState(a.blockPosition())+" B="+dim(b)+" "+b.position()+" block="+b.serverLevel().getBlockState(b.blockPosition()));
             }
             if(stage==2&&ack(dir,a,b,"both",NETHER,OW,"observe")){
                 check("PD-01",dim(a).equals(NETHER)&&dim(b).equals(OW)&&held(a,ua)==7&&held(b,ub)==13,"actual Nether portal travel without cross-player state mixing");
