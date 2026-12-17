@@ -8,6 +8,10 @@
 - [Аудит Книги сказаний](TALE_BOOK_AUDIT.md) — покрытие, известные пробелы, правила дополнения и проверок.
 - [Регламент публикации](VERSIONING.md) и [политика веток](BRANCH_POLICY.md).
 
+## Карта всех документов
+- [Реестр и правила актуализации](DOCUMENTATION_MAP.md) · [машинный перечень Markdown](documentation_inventory.tsv). Старые отчёты сохраняются, но не подменяют действующие руководства.
+- [Допуск к альфе](release/ALPHA_ACCEPTANCE.md) — обязательные ворота перед переносом в release.
+
 ## Начать здесь
 - [AGENTS.md](../AGENTS.md) — обязательные правила работы; [политика веток](BRANCH_POLICY.md), [workflow](PROJECT_WORKFLOW.md), [Codex](CODEX_PROJECT_PLAYBOOK.md).
 - [Требования](requirements/README.md), [единый визуальный стандарт](requirements/EQUIPMENT_VISUAL_STANDARD.md), [управление оружием](requirements/WEAPON_SKILL_INPUT_STANDARD_20261122.md).
