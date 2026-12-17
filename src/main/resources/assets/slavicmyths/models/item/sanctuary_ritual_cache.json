@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "cache": "slavicmyths:item/sanctuary_ritual_cache",
-    "particle": "slavicmyths:item/sanctuary_ritual_cache"
+    "cache": "slavicmyths:item/folk_sanctuary_ritual_cache",
+    "particle": "slavicmyths:item/folk_sanctuary_ritual_cache"
   },
   "elements": [
     {
@@ -13,7 +13,7 @@
       ],
       "to": [
         15,
-        9,
+        9.5,
         15
       ],
       "faces": {
@@ -145,7 +145,7 @@
       "from": [
         7,
         7,
-        0
+        0.5
       ],
       "to": [
         9,

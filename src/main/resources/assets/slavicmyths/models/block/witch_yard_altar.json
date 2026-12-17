@@ -1,1 +1,9 @@
-{"parent": "minecraft:block/cube_all", "textures": {"all": "slavicmyths:block/witch_yard_altar"}}
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "slavicmyths:block/folk_witch_yard_altar",
+    "top": "slavicmyths:block/folk_altar_rim",
+    "bottom": "slavicmyths:block/folk_witch_yard_altar",
+    "particle": "slavicmyths:block/folk_witch_yard_altar"
+  }
+}

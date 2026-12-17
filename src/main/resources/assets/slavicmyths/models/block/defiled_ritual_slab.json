@@ -1,8 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "surface": "slavicmyths:block/defiled_ritual_slab",
-    "particle": "slavicmyths:block/defiled_ritual_slab"
+    "surface": "slavicmyths:block/folk_defiled_ritual_slab",
+    "side": "slavicmyths:block/folk_defiled_ritual_brazier",
+    "particle": "slavicmyths:block/folk_defiled_ritual_slab"
   },
   "elements": [
     {
@@ -18,22 +19,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#surface"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#surface"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#surface"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#surface"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#surface"
+          "texture": "#surface",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#surface"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     }
