@@ -197,7 +197,7 @@ public final class EndWeaponSkills {
     }
     public static void cast(ServerPlayer p,ItemStack held,EndWeaponSpec spec,Action action){
         if(held!=p.getMainHandItem()||!p.isAlive()||p.isSpectator()||p.isUsingItem()||p.containerMenu!=p.inventoryMenu||p.isShiftKeyDown()!=action.shifted()||!spec.intercepts(action)||ledger(p).getLong(spec.key(action))>now(p))return;
-        if(!castSkill(p,spec,action)){if(spec==EndWeaponSpec.KLADENETS&&action==Action.LEFT_CLICK)p.swing(InteractionHand.MAIN_HAND,true);return;}org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,spec.cooldown(action)));
+        if(!castSkill(p,spec,action)){if(spec==EndWeaponSpec.KLADENETS&&action==Action.LEFT_CLICK)p.swing(InteractionHand.MAIN_HAND,true);return;}org.slavicmyths.content.runes.end.EndRuneEffects.skillUsed(p,held,action);int cooldown=org.slavicmyths.content.accessories.ExchangeAccessoryEffects.skillCooldown(p,held,spec.key(action),spec.magic,spec.cooldown(action));ledger(p).putLong(spec.key(action),now(p)+org.slavicmyths.content.armor.end.EndArmorEffects.weaponCooldown(p,cooldown));
         if(held.isDamageableItem()&&!p.hasInfiniteMaterials())held.hurtAndBreak(1,p,EquipmentSlot.MAINHAND);
         if(!held.isEmpty())sync(p,held,spec);p.swing(InteractionHand.MAIN_HAND,true);
     }
