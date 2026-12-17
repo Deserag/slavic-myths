@@ -132,29 +132,31 @@
       "summary": "Existing commander summon health check reports 20 instead of 26 HP on accessory job with new loadout tests; cause unknown; previous run passed. Separate RPG class owner should reproduce in isolation.",
       "commit": "4aa4c96226d773728da953c62143eb72a691e758",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
-      "next": "Reproduced also at 2c851fa4: https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218501707. Separate class owner; inspect actual summon ownership/attribute refresh and fixture isolation."
+      "next": "Reproduced also at 2c851fa4: https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218501707. Separate class owner; inspect actual summon ownership/attribute refresh and fixture isolation. Reproduced on ba1ff53be1bc381df4e7e920b3132328df6dde54 in https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972993 (only failure of 163). Class progression owner; not modified by weapon QA."
     },
     {
       "id": "QA-WEAPON-FROST-001",
       "area": "03-equipment",
       "classification": "product",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Frost projectile lost launch-time ice rune after weapon switch: expected 45.63 HP, actual 35.10 HP. Reproduced twice; captured weapon at all three launch factories, with owner UUID guard against reflected projectile rune borrowing. Await rerun.",
       "commit": "b956857384e90e4c975472394a022a284a06b30d",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50029425160/job/154223013770",
-      "next": "Verify both switch directions and unchanged elemental four-way values; no balance change."
+      "next": "Verified on ba1ff53be1bc381df4e7e920b3132328df6dde54: 163 native tests ran, only commander failed. Keep regression on future SHA; not a natural TCP input proof.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972993"
     },
     {
       "id": "QA-WEAPON-CROSSBOW-001",
       "area": "03-equipment",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Both custom crossbow tests stopped at charge assertion using assumed 30 ticks without native onUseTick; fixture now follows full declared use duration with per-tick hook and reports charge/ammo/spawn state.",
       "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
-      "next": "Determine product versus fixture using diagnostic rerun; keep exact ammo, charge and volley assertions."
+      "next": "Verified on ba1ff53be1bc381df4e7e920b3132328df6dde54: 163 native tests ran, only commander failed. Keep regression on future SHA; not a natural TCP input proof.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972993"
     },
     {
       "id": "QA-D011",

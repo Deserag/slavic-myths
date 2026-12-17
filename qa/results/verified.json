@@ -441,6 +441,27 @@
       "commit": "3cf40d45e72351a3f0040e52b253574cd76d5870",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50035195939",
       "scope": "8/8 native GameTests; 17 roster members, 12 roles, 79 civilian offers across 30 tier matrices, 10 paid farmer purchases delivered 80 seeds, XP 20, restock, grievance isolation, spawn retry and no replacement after discard."
+    },
+    {
+      "name": "End V socket contracts and ranged loadout regression",
+      "status": "FAIL",
+      "commit": "ba1ff53be1bc381df4e7e920b3132328df6dde54",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972993",
+      "scope": "163 tests ran, 162 passed; sole failure commanderactualsummonhealthanddamage (20 vs 26). EQ-W15–18, Frost launch snapshot, both custom crossbows not among failures. V transaction receipt installed=1 rejected=2 removed=1. No claim of entire suite PASS."
+    },
+    {
+      "name": "Native weapons after V socket test addition",
+      "status": "PASS",
+      "commit": "ba1ff53be1bc381df4e7e920b3132328df6dde54",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241973184",
+      "scope": "57/57 required native weapon tests; historical SHA only."
+    },
+    {
+      "name": "Six-weapon visual regression after V socket test addition",
+      "status": "PASS",
+      "commit": "ba1ff53be1bc381df4e7e920b3132328df6dde54",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972651",
+      "scope": "Visual job succeeded; WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required. Not artistic acceptance."
     }
   ]
 }
