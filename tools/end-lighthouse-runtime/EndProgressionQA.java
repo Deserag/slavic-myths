@@ -129,8 +129,15 @@ public final class EndProgressionQA {
         t.assertTrue(!org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"fixture already victorious");
         t.assertTrue(KoscheiProgression.grantDragonFragment(player),"lost fragment not recoverable before victory");
         player.getInventory().clearContent();
-        org.slavicmyths.progression.Knowledge.award(player,"defeat_koschei");
-        t.assertTrue(org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"victory advancement absent");
+        // Fake players suppress vanilla advancement awards. Seed the real advancement progress
+        // for this gate unit fixture; the TCP boss suite separately requires a native victory.
+        var advancement=w.getServer().getAdvancements().get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","defeat_koschei"));
+        t.assertTrue(advancement!=null,"victory advancement definition absent");
+        var advancementProgress=player.getAdvancements().getOrStartProgress(advancement);
+        var remaining=new java.util.ArrayList<String>();
+        advancementProgress.getRemainingCriteria().forEach(remaining::add);
+        for(String criterion:remaining)advancementProgress.grantProgress(criterion);
+        t.assertTrue(org.slavicmyths.progression.Knowledge.knows(player,"defeat_koschei"),"seeded victory advancement absent");
         player.getInventory().clearContent();
         t.assertTrue(!KoscheiProgression.grantDragonFragment(player),"fragment granted again after Koschei victory");
         t.assertTrue(player.getInventory().countItem(KoscheiContent.DRAGON_FRAGMENT.get())==0,"unexpected fragment");
