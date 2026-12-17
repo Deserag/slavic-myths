@@ -109,6 +109,15 @@ public final class FirstShipNetwork {
     }
 
 
+    public record CrewMove(int shipId,double x,double y,double z,boolean rot,float yaw,float pitch,boolean grounded)
+            implements CustomPacketPayload {
+        public static final Type<CrewMove> TYPE=new Type<>(ResourceLocation.fromNamespaceAndPath("slavicmyths","first_ship_crew_move"));
+        public static final StreamCodec<FriendlyByteBuf,CrewMove> CODEC=StreamCodec.of(
+                (b,p)->{b.writeVarInt(p.shipId);b.writeDouble(p.x);b.writeDouble(p.y);b.writeDouble(p.z);b.writeBoolean(p.rot);b.writeFloat(p.yaw);b.writeFloat(p.pitch);b.writeBoolean(p.grounded);},
+                b->new CrewMove(b.readVarInt(),b.readDouble(),b.readDouble(),b.readDouble(),b.readBoolean(),b.readFloat(),b.readFloat(),b.readBoolean()));
+        @Override public Type<CrewMove> type(){return TYPE;}
+    }
+
     public static void sendMotionPose(FirstShipEntity ship) {
         PacketDistributor.sendToPlayersTrackingEntityAndSelf(ship, new MotionPose(ship.getId(),
                 ship.getX(), ship.getY(), ship.getZ(), ship.getYRot(),
@@ -125,7 +134,10 @@ public final class FirstShipNetwork {
     }
 
     public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar("2.6.6");
+        var registrar = event.registrar("2.6.7");
+        registrar.playToServer(CrewMove.TYPE,CrewMove.CODEC,(packet,context)->context.enqueueWork(()->{
+            if(context.player() instanceof ServerPlayer player) FirstShipMovingDeckEvents.acceptRelativeMove(player,packet);
+        }));
         registrar.playToServer(SailRefit.TYPE,SailRefit.CODEC,(packet,context)->context.enqueueWork(()->{
             if(context.player() instanceof ServerPlayer player&&player.containerMenu instanceof ShipyardMenu menu)
                 menu.applySails(player,packet.menuId(),packet.expected(),packet.requested(),packet.imported());
