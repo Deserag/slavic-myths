@@ -36,7 +36,12 @@ public final class ZnakharVisualAudit {
             if(id.startsWith("staff_")||id.equals("ritual_needle"))SCENES.add(new Scene(id,CameraType.FIRST_PERSON,true));
         }
     }
+    private static final List<String> ACTIONS=List.of("bandage_heal","decoction_cleanse","staff_vital");
+    private static final int ACTION_FRAMES=ACTIONS.size()*2;
     private static final List<String> captured=new ArrayList<>();
+    private static boolean actionSent;
+    private static volatile boolean actionSetup,actionConfirmed;
+    private static int expected(){return SCENES.size()+3+ACTION_FRAMES;}
     private static boolean active,done,inventoryPass,requested,ready;
     private static int stage,settle;
     private static long progress;
@@ -66,7 +71,7 @@ public final class ZnakharVisualAudit {
             catch(Exception e){mc.execute(()->finish(mc,e.toString()));}
         });
     }
-    private static void next(){stage++;settle=0;requested=false;ready=false;progress=System.nanoTime();}
+    private static void next(){stage++;settle=0;requested=false;ready=false;actionSent=false;actionSetup=false;actionConfirmed=false;progress=System.nanoTime();}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         if(!active||done)return;
         Minecraft mc=Minecraft.getInstance();
@@ -112,6 +117,41 @@ public final class ZnakharVisualAudit {
                     screen.mouseReleased(layout.tableX()+18,layout.top()+123,0);
                 }
                 if(!screen.isBookOpen()){settle=0;return;}
+            }else if(stage<expected()){
+                int index=stage-SCENES.size()-3;
+                String id=ACTIONS.get(index/2);var item=ZnakharContent.item(id);
+                if(!requested){
+                    requested=true;
+                    if(mc.screen!=null){mc.player.closeContainer();mc.setScreen(null);}
+                    mc.options.setCameraType(index%2==0?CameraType.FIRST_PERSON:CameraType.THIRD_PERSON_FRONT);
+                    server(mc,p->{
+                        p.removeAllEffects();p.getCooldowns().removeCooldown(item);
+                        p.setHealth(id.equals("bandage_heal")?8:p.getMaxHealth());
+                        if(id.equals("decoction_cleanse"))p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,200));
+                        p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item));
+                        p.setItemInHand(InteractionHand.OFF_HAND,ItemStack.EMPTY);
+                        p.getInventory().setChanged();p.inventoryMenu.broadcastChanges();
+                        actionSetup=true;
+                    });
+                }
+                if(!actionSetup||!mc.player.getMainHandItem().is(item)||mc.screen!=null)return;
+                if(!actionSent){
+                    if(++settle<12)return;
+                    actionSent=true;settle=0;
+                    var result=mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);
+                    if(result.shouldSwing())mc.player.swing(InteractionHand.MAIN_HAND);
+                    return;
+                }
+                if(++settle==2)server(mc,p->{
+                    boolean applied=switch(id){
+                        case "bandage_heal"->p.getHealth()>8;
+                        case "decoction_cleanse"->!p.hasEffect(net.minecraft.world.effect.MobEffects.POISON);
+                        default->p.hasEffect(net.minecraft.world.effect.MobEffects.HEALTH_BOOST);
+                    };
+                    actionConfirmed=applied&&p.getCooldowns().isOnCooldown(item);
+                });
+                if(actionConfirmed)ready=true;
+                return;
             }else{finish(mc,null);return;}
             if(++settle>=12)ready=true;
         }catch(Exception e){finish(mc,e.toString());}
@@ -120,8 +160,10 @@ public final class ZnakharVisualAudit {
         if(!active||done||!ready)return;
         Minecraft mc=Minecraft.getInstance();
         try{
-            String name=stage<SCENES.size()?SCENES.get(stage).name():
-                switch(stage-SCENES.size()){case 0->"table-world";case 1->"table-menu";case 2->"table-recipe-book";default->throw new IllegalStateException();};
+            int offset=stage-SCENES.size();
+            String name=stage<SCENES.size()?SCENES.get(stage).name():offset<3?
+                switch(offset){case 0->"table-world";case 1->"table-menu";case 2->"table-recipe-book";default->throw new IllegalStateException();}:
+                "action-"+ACTIONS.get((offset-3)/2)+"-"+((offset-3)%2==0?"first":"third");
             Files.createDirectories(OUT);
             try(var shot=Screenshot.takeScreenshot(mc.getMainRenderTarget())){shot.writeToFile(OUT.resolve(name+".png"));}
             captured.add(name);System.out.println("ZNAKHAR_VISUAL_FRAME "+name);next();
@@ -132,10 +174,10 @@ public final class ZnakharVisualAudit {
         try{
             Files.createDirectories(OUT);
             var report=new LinkedHashMap<String,Object>();
-            report.put("status",error==null&&inventoryPass&&captured.size()==SCENES.size()+3?"PASS_CAPTURE_ONLY":"FAIL");
+            report.put("status",error==null&&inventoryPass&&captured.size()==expected()?"PASS_CAPTURE_ONLY":"FAIL");
             report.put("error",error);report.put("inventory_pixels_pass",inventoryPass);
-            report.put("expected_frames",SCENES.size()+3);report.put("frames",captured);
-            report.put("scope","Actual integrated-client captures: representative held items and table; not automated artistic acceptance or effect/animation validation.");
+            report.put("expected_frames",expected());report.put("frames",captured);
+            report.put("scope","Actual integrated-client captures: representative held items and table; six action captures after server-confirmed use; not automated artistic acceptance of individual particles or poses.");
             Files.writeString(OUT.resolve("receipt.json"),new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(report));
         }catch(Exception e){e.printStackTrace();}
         mc.stop();

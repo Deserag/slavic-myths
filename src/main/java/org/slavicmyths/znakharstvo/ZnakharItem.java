@@ -33,7 +33,7 @@ public final class ZnakharItem extends Item {
                     if (existing != null && existing.getAmplifier() > power - 1) return InteractionResultHolder.fail(stack);
                     if (existing != null && existing.getAmplifier() == power - 1 && existing.getDuration() >= VITAL_SECONDS[duration-1]*20)
                         return InteractionResultHolder.fail(stack);
-                    player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, VITAL_SECONDS[duration-1]*20, power-1));
+                    if(!player.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, VITAL_SECONDS[duration-1]*20, power-1)))return InteractionResultHolder.fail(stack);
                 }
                 case HEAL -> {
                     if(player.getHealth()>=player.getMaxHealth())return InteractionResultHolder.fail(stack);
@@ -53,13 +53,23 @@ public final class ZnakharItem extends Item {
                     removed|=player.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
                     if(!removed)return InteractionResultHolder.fail(stack);
                 }
-                case GUARD -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, bottle?2400:400, 0));
-                case SWIFT -> {
-                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, bottle?2400:400, 0));
-                    player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, bottle?2400:400, 0));
+                case GUARD -> {
+                    if(!buff(player,MobEffects.DAMAGE_RESISTANCE,bottle?2400:400))return InteractionResultHolder.fail(stack);
                 }
-                case WARM -> { player.setTicksFrozen(0); player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 400, 0)); }
-                case STRENGTH -> player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2400, 0));
+                case SWIFT -> {
+                    boolean changed=buff(player,MobEffects.MOVEMENT_SPEED,bottle?2400:400);
+                    changed|=buff(player,MobEffects.DIG_SPEED,bottle?2400:400);
+                    if(!changed)return InteractionResultHolder.fail(stack);
+                }
+                case WARM -> {
+                    boolean changed=player.getTicksFrozen()>0;
+                    if(changed)player.setTicksFrozen(0);
+                    changed|=buff(player,MobEffects.FIRE_RESISTANCE,400);
+                    if(!changed)return InteractionResultHolder.fail(stack);
+                }
+                case STRENGTH -> {
+                    if(!buff(player,MobEffects.DAMAGE_BOOST,2400))return InteractionResultHolder.fail(stack);
+                }
             }
             ZnakharFeedback.burst(player,switch(effect){
                 case HEAL -> ZnakharFeedback.Tone.HEAL;
@@ -75,6 +85,12 @@ public final class ZnakharItem extends Item {
             }
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+    // Do not queue a weaker hidden effect or consume medicine for a non-improving buff.
+    private static boolean buff(Player p,net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> type,int ticks){
+        var old=p.getEffect(type);
+        if(old!=null&&(old.getAmplifier()>0||old.getDuration()<0||old.getDuration()>=ticks))return false;
+        return p.addEffect(new MobEffectInstance(type,ticks,0));
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         if (effect == ZnakharContent.Effect.VITAL) {

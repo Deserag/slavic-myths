@@ -33,7 +33,7 @@ jobs:
           mkdir -p qa/output/civil-systems
           chmod +x gradlew
           ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/02-items/civil-systems/native.gradle runCivilQa --console=plain 2>&1 | tee qa/output/civil-systems/native.log
-          grep -E 'All 10 required tests passed' qa/output/civil-systems/native.log
+          grep -E 'All 14 required tests passed' qa/output/civil-systems/native.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
