@@ -72,6 +72,9 @@ DIMENSION_CASES = [
 
 WITNESS_CASES = [("broken_nether_bridge", "the_nether"), ("nether_watchpost", "the_nether"), ("nether_posad", "the_nether"), ("zharenitsa_arena", "the_nether"), ("great_lighthouse", "the_end"), ("star_observatory", "the_end"), ("sirin_palace", "the_end"), ("dragon_mother_island", "the_end")]
 
+WITNESS_RETRIES = [("nether_watchpost", "the_nether", 5821555), ("sirin_palace", "the_end", 5821555), ("dragon_mother_island", "the_end", 20261205), ("star_observatory", "the_end", 30001)]
+SOAK_CASES = [("smoke-4",4,600),("hour-4",4,72000),("hour-16",16,72000),("two-hour-8",8,144000)]
+
 def catalog(run):
     result = {
         "inventory-tools": script("tools/audit/repository_tool_inventory.py"),
@@ -140,12 +143,23 @@ def catalog(run):
         profiles.append(("perf-witness-" + structure.replace("_","-"), "performanceWitness", [
             "-PperfQaDimension=minecraft:" + dimension, "-PperfQaWitness=" + structure,
             "-PperfQaSeed=30001"], "witness"))
+    for structure, dimension, seed in WITNESS_RETRIES:
+        profiles.append(("perf-retry-" + structure.replace("_","-"), "performanceWitness", [
+            "-PperfQaDimension=minecraft:" + dimension, "-PperfQaWitness=" + structure,
+            "-PperfQaSeed=" + str(seed), "-PperfQaWitnessBudget=128", "-PperfQaWitnessRing=16",
+            "-PperfQaWitnessPlan=true"], "witness"))
+    for name, x, z, side in (("perf-end-sign-crash-chunk",-214,-97,1),("perf-end-sign-crash-neighbors",-218,-101,8)):
+        profiles.append((name,"performanceRegion",["-PperfQaDimension=minecraft:the_end","-PperfQaSeed=30001",
+            "-PperfQaX="+str(x),"-PperfQaZ="+str(z),"-PperfQaSide="+str(side)],"region"))
+    for label, players, ticks in SOAK_CASES:
+        profiles.append(("perf-soak-"+label,"performanceSoak",["-PperfQaPlayers="+str(players),"-PperfQaTicks="+str(ticks)],"soak"))
     for name, profile, extra, kind in profiles:
         directory = str((run / ("world-" + name)).relative_to(ROOT))
         result[name] = (gradle("-I", "tools/performance-qa.gradle",
                                "-PperfQaDirectory=" + directory, "-PperfQaRun=" + profile,
                                *extra, "--max-workers=1", "-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2",
-                               "run" + profile[0].upper() + profile[1:]), kind, directory, 3600)
+                               "run" + profile[0].upper() + profile[1:]), kind, directory,
+                        (12000 if kind=="soak" else 3600))
     directory = run / "world-perf-journey"
     result["perf-journey"] = (py("temporary-testing/journey_driver.py", str(directory.relative_to(ROOT))), "journey", str(directory), 4500)
     return result
@@ -161,6 +175,8 @@ GROUPS["performance-large"] = ["perf-large-region-%d-%d" % (x,z) for x,z in ((0,
 GROUPS["performance-scale"] = ["perf-scale-%d-%d" % (x,z) for z in range(0,64,16) for x in range(0,64,16)]
 GROUPS["performance-dimensions"] = ["perf-dimension-" + c[0] for c in DIMENSION_CASES]
 GROUPS["performance-witnesses"] = ["perf-witness-" + c[0].replace("_","-") for c in WITNESS_CASES]
+GROUPS["performance-retries"] = ["perf-retry-" + c[0].replace("_","-") for c in WITNESS_RETRIES]+["perf-end-sign-crash-chunk","perf-end-sign-crash-neighbors"]
+GROUPS["performance-soak"] = ["perf-soak-"+c[0] for c in SOAK_CASES]
 GROUPS["journey"] = ["perf-journey"]
 GROUPS["all"] = GROUPS["quick"] + GROUPS["equipment"] + GROUPS["server"]
 DEPS = {"resources": ["build"], "weapon-assets": ["build", "weapon-catalog"], "armor": ["armor-fixture"], "artifacts": ["artifacts-fixture"]}
@@ -240,6 +256,9 @@ def classify(kind, code, log):
             return "ERROR", metrics, "Incomplete or inconsistent icon audit"
         metrics.update(checked=checked, total=total, defects=defects, suspicious=suspicious)
         return ("FAIL" if defects else "PASS"), metrics, "GUI audit: %d definite defects, %d visual candidates" % (defects, suspicious)
+    if kind == "soak":
+        if len(re.findall(r"QA_SOAK_COMPLETE players=\d+ ticks=\d+", log)) != 1:
+            return "ERROR", metrics, "Missing complete dedicated server soak receipt"
     if kind == "witness":
         if len(re.findall(r"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:[a-z_]+ footprint=\d+", log)) != 1:
             return "ERROR", metrics, "Missing native structure witness completion"
@@ -278,7 +297,7 @@ def execute(name, spec, run):
             while p.poll() is None:
                 elapsed = time.monotonic() - start
                 percent, available = memory_state()
-                if kind in ("region", "journey", "witness"):
+                if kind in ("region", "journey", "witness", "soak"):
                     # Never suspend a JVM mid-tick. Tell the region scheduler not
                     # to issue another ticket, let the current chunk finish/release.
                     flag = ROOT / game_dir / "diagnostics/pressure.flag"
@@ -339,9 +358,9 @@ def execute(name, spec, run):
             src = source / rel
             if src.is_file() and src.stat().st_mtime >= epoch - 1:
                 shutil.copy2(src, folder / src.name)
-        if kind in ("region", "profile-native", "witness"):
+        if kind in ("region", "profile-native", "witness", "soak"):
             diagnostic = source / "diagnostics"
-            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json", "native-witness.json"):
+            for filename in ("ticks.jsonl", "tick-summary.json", "profile.jfr", "region.json", "accessory-load.json", "native-witness.json", "soak.json"):
                 src = diagnostic / filename
                 if src.is_file():
                     shutil.copy2(src, folder / filename)
@@ -351,6 +370,19 @@ def execute(name, spec, run):
                     if data["ticks"] <= 0 or not (folder / "profile.jfr").is_file() or not (folder / "profile.jfr").stat().st_size:
                         raise ValueError("Missing complete tick/JFR profile")
                     metrics["tick_summary"] = data
+                    if kind == "soak":
+                        soak = json.loads((folder/"soak.json").read_text(encoding="utf-8"))
+                        params = dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
+                        target,players=int(params["perfQaTicks"]),int(params["perfQaPlayers"])
+                        windows=soak["windows"]
+                        if (not soak["complete"] or soak.get("error") or soak["players"]!=players
+                                or soak["target_ticks"]!=target or soak["sampled_ticks"]!=target
+                                or sum(w["ticks"] for w in windows)!=target or not windows
+                                or any(w["min_player_tick_delta"]<w["ticks"]-1 for w in windows)
+                                or soak["elapsed_seconds"]<target*.04 or soak["remaining_fixtures"]!=0
+                                or soak["recovery_ticks"]!=200):
+                            raise ValueError("Incomplete real-time dedicated server soak")
+                        metrics["soak"]=soak
                     if kind == "witness":
                         witness = json.loads((folder / "native-witness.json").read_text(encoding="utf-8"))
                         params = dict(arg[2:].split("=",1) for arg in cmd if arg.startswith("-P") and "=" in arg)
@@ -478,6 +510,9 @@ def self_test():
     assert len(expand(["performance-scale"],catalog(OUT/"dummy")))==16
     assert len(expand(["performance-dimensions"],catalog(OUT/"dummy")))==10
     assert len(expand(["performance-witnesses"],catalog(OUT/"dummy")))==8
+    assert len(expand(["performance-retries","performance-soak"],catalog(OUT/"dummy")))==10
+    assert classify("soak",0,"QA_SOAK_COMPLETE players=4 ticks=600")[0]=="PASS"
+    assert classify("soak",0,"")[0]=="ERROR"
     assert classify("witness",0,"QA_NATIVE_WITNESS_COMPLETE structure=slavicmyths:great_lighthouse footprint=32")[0]=="PASS"
     assert classify("witness",0,"")[0]=="ERROR"
     assert len({tuple(c[1:]) for c in DIMENSION_CASES})==10

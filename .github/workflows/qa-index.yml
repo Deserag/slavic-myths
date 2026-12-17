@@ -19,6 +19,7 @@ on:
       - QA cross-dimension census
       - QA recover historical census
       - QA native structure witnesses
+      - QA release stability
     types: [completed]
     branches: [main]
 permissions:

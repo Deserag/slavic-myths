@@ -15,11 +15,13 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Bounded native witness. No Structure.generate, locate or create commands. */
+/** Bounded native witness. Optional planning preflight is diagnostic; PASS still requires real FULL chunks. */
 @EventBusSubscriber(modid="slavicmyths")
 public final class NativeStructureWitness {
     private static final TicketType<Long> TICKET=TicketType.create("qa_native_witness",Long::compare);
-    private static final int MAX_CANDIDATES=32,MAX_FOOTPRINT=384;
+    private static final int MAX_CANDIDATES=Math.clamp(Integer.getInteger("slavicmyths.perfqa.witnessBudget",32),1,128),MAX_FOOTPRINT=384;
+    private static final int MAX_RING=Math.clamp(Integer.getInteger("slavicmyths.perfqa.witnessRing",10),1,16);
+    private static final boolean PREFLIGHT=Boolean.getBoolean("slavicmyths.perfqa.witnessPlan");
     private static Session active;
     @SubscribeEvent public static void start(ServerStartedEvent e)throws Exception{
         String name=System.getProperty("slavicmyths.perfqa.witness");
@@ -42,6 +44,7 @@ public final class NativeStructureWitness {
         ChunkPos pending,owner;StructureStart found;BoundingBox box;
         int cursor,index,cooldown,refCount,scanned;long requested,pressure;
         boolean done;
+        int planRejected,planAccepted;final List<Map<String,Object>> plans=new ArrayList<>();
         Session(ServerLevel w,String name)throws Exception{
             this.w=w;output=Path.of(System.getProperty("slavicmyths.perfqa.output"));Files.createDirectories(output);
             id=ResourceLocation.fromNamespaceAndPath("slavicmyths",name);
@@ -50,7 +53,7 @@ public final class NativeStructureWitness {
             if(structure==null||set==null||!(set.placement() instanceof RandomSpreadStructurePlacement placement)||set.structures().stream().noneMatch(s->s.structure().value()==structure))throw new IllegalStateException("Missing native set "+id);
             var cache=w.getChunkSource();var state=cache.getGeneratorState();var source=cache.getGenerator().getBiomeSource();var climate=cache.randomState().sampler();
             var unique=new HashSet<ChunkPos>();
-            for(int ring=0;ring<=10&&candidates.size()<MAX_CANDIDATES;ring++)for(int x=-ring;x<=ring&&candidates.size()<MAX_CANDIDATES;x++)for(int z=-ring;z<=ring&&candidates.size()<MAX_CANDIDATES;z++){
+            for(int ring=0;ring<=MAX_RING&&candidates.size()<MAX_CANDIDATES;ring++)for(int x=-ring;x<=ring&&candidates.size()<MAX_CANDIDATES;x++)for(int z=-ring;z<=ring&&candidates.size()<MAX_CANDIDATES;z++){
                 if(Math.max(Math.abs(x),Math.abs(z))!=ring)continue;
                 var c=placement.getPotentialStructureChunk(w.getSeed(),x*placement.spacing(),z*placement.spacing());scanned++;
                 if(!unique.add(c)||!placement.isStructureChunk(state,c.x,c.z))continue;
@@ -97,13 +100,20 @@ public final class NativeStructureWitness {
             if(Files.exists(output.resolve("pressure.flag"))||java.lang.management.ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed()>Runtime.getRuntime().maxMemory()*.90){pressure++;return;}
             if(cooldown>0){cooldown--;return;}
             if(found==null&&cursor>=candidates.size()){finish("NO_VALID_NATIVE_START within "+candidates.size()+" bounded candidates");return;}
+            if(found==null&&PREFLIGHT){
+                var c=candidates.get(cursor);var cache=w.getChunkSource();var generator=cache.getGenerator();long begin=System.nanoTime();
+                var plan=structure.generate(w.registryAccess(),generator,generator.getBiomeSource(),cache.randomState(),w.getStructureManager(),w.getSeed(),c,0,w,structure.biomes()::contains);
+                boolean valid=plan.isValid();plans.add(Map.of("x",c.x,"z",c.z,"valid_plan",valid,"plan_ms",(System.nanoTime()-begin)/1e6));
+                if(!valid){planRejected++;cursor++;if(cursor%8==0)write(false,null);return;}
+                planAccepted++;
+            }
             pending=found==null?candidates.get(cursor):footprint.get(index);
             requested=System.nanoTime();w.getChunkSource().addRegionTicket(TICKET,pending,0,1L);
         }
         void write(boolean complete,String error)throws Exception{
-            var d=new LinkedHashMap<String,Object>();d.put("complete",complete);d.put("error",error);d.put("structure",id.toString());d.put("dimension",w.dimension().location().toString());d.put("seed",w.getSeed());d.put("placement_cells_scanned",scanned);d.put("candidates",candidates.size());d.put("attempts",attempts);
+            var d=new LinkedHashMap<String,Object>();d.put("complete",complete);d.put("error",error);d.put("structure",id.toString());d.put("dimension",w.dimension().location().toString());d.put("seed",w.getSeed());d.put("placement_cells_scanned",scanned);d.put("candidates",candidates.size());d.put("attempts",attempts);d.put("preflight",PREFLIGHT);d.put("plan_rejected",planRejected);d.put("plan_accepted",planAccepted);d.put("plans",plans);
             d.put("owner",owner==null?null:List.of(owner.x,owner.z));d.put("bounds",box==null?null:List.of(box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()));d.put("pieces",found==null?0:found.getPieces().size());d.put("footprint",checked);d.put("referencing_chunks",refCount);d.put("containers_unopened",containers);d.put("pressure_wait_ticks",pressure);
-            d.put("scope","Selection-biased native generation, one FULL target ticket; actual native start and complete bounding-box footprint generated, unopened containers observed; not encounter frequency, walkthrough or boss spawn proof. Bounded no-start is inconclusive.");
+            d.put("scope","Selection-biased native generation, one FULL target ticket; actual native start and complete bounding-box footprint generated, unopened containers observed; not encounter frequency, walkthrough or boss spawn proof. Optional planning filter is not a native witness; bounded no-start is inconclusive.");
             Path tmp=output.resolve("native-witness.json.tmp");Files.writeString(tmp,new GsonBuilder().setPrettyPrinting().create().toJson(d));Files.move(tmp,output.resolve("native-witness.json"),StandardCopyOption.REPLACE_EXISTING);
         }
         void finish(String error)throws Exception{

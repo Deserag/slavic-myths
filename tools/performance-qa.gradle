@@ -37,7 +37,19 @@ allprojects { p -> afterEvaluate {
                 type = 'server'
                 programArgument '--nogui'
                 systemProperty 'slavicmyths.perfqa.witness', p.property('perfQaWitness').toString()
+                systemProperty 'slavicmyths.perfqa.witnessBudget', (p.findProperty('perfQaWitnessBudget') ?: '32').toString()
+                systemProperty 'slavicmyths.perfqa.witnessRing', (p.findProperty('perfQaWitnessRing') ?: '10').toString()
+                systemProperty 'slavicmyths.perfqa.witnessPlan', (p.findProperty('perfQaWitnessPlan') ?: 'false').toString()
                 systemProperty 'slavicmyths.perfqa.dimension', p.property('perfQaDimension').toString()
+            }
+        }
+    } else if (selected == 'performanceSoak') {
+        p.neoForge.runs {
+            performanceSoak {
+                type = 'server'
+                programArgument '--nogui'
+                systemProperty 'slavicmyths.perfqa.soakPlayers', p.property('perfQaPlayers').toString()
+                systemProperty 'slavicmyths.perfqa.soakTicks', p.property('perfQaTicks').toString()
             }
         }
     } else if (selected == 'performanceAccessoryLoad') {
@@ -72,9 +84,9 @@ allprojects { p -> afterEvaluate {
                 throw new GradleException('Use a new isolated performance QA directory; refusing reuse')
             output.mkdirs()
             new File(directory,'eula.txt').text = 'eula=true\n'
-            if (selected in ['performanceRegion','performanceWitness']) {
+            if (selected in ['performanceRegion','performanceWitness','performanceSoak']) {
                 long seed = Long.parseLong((p.findProperty('perfQaSeed') ?: '30001').toString())
-                new File(directory,'server.properties').text = "level-seed=${seed}\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port=0\nview-distance=2\nsimulation-distance=2\nmax-tick-time=60000\n"
+                new File(directory,'server.properties').text = "level-seed=${seed}\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port=0\nview-distance=2\nsimulation-distance=2\nmax-tick-time=60000\n"+(selected=='performanceSoak'?"level-type=minecraft:flat\ngenerate-structures=false\nspawn-monsters=false\ndifficulty=peaceful\n":"")
             }
         }
     }
