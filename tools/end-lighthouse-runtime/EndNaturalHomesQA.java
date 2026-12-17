@@ -111,7 +111,22 @@ public final class EndNaturalHomesQA {
         }
         boolean marker=chunk.getBlockState(site.marker(cx,cz)).is(Blocks.STRUCTURE_VOID);
         System.out.println("END_HOMES_PHYSICAL seed="+world.getSeed()+" kind="+site.kind()+" origin="+origin+" chunk="+cx+","+cz+" planned="+planned+" matched="+matched+" marker="+marker);
-        if(planned==0||matched!=planned||!marker)failures.add("chunk="+cx+","+cz+" matched="+matched+"/"+planned+" marker="+marker);
+        if(campus==null){
+            int full=0,correct=0;var examples=new ArrayList<String>();
+            for(int x=cx*16;x<cx*16+16;x++)for(int z=cz*16;z<cz*16+16;z++){
+                int lx=x-origin.getX(),lz=z-origin.getZ();var column=KoscheiCastlePlan.column(lx,lz);
+                for(int y=origin.getY();y<=site.bounds().maxY();y++){
+                    var material=KoscheiCastlePlan.material(column,y-origin.getY());
+                    if(material==null)continue;var expected=KoscheiCastlePalette.state(material);if(expected.isAir())continue;
+                    var pos=new BlockPos(x,y,z);var actual=chunk.getBlockState(pos);full++;
+                    if(actual.is(expected.getBlock()))correct++;
+                    else if(examples.size()<8)examples.add(pos.toShortString()+":"+expected+" -> "+actual);
+                }
+            }
+            System.out.println("END_HOMES_CASTLE_FULL chunk="+cx+","+cz+" matched="+correct+"/"+full+" markerState="+chunk.getBlockState(site.marker(cx,cz))+" mismatches="+examples);
+            if(full==0||correct!=full)failures.add("full castle chunk="+cx+","+cz+" matched="+correct+"/"+full+" examples="+examples);
+        }
+        if(planned==0||matched!=planned||!marker)failures.add("chunk="+cx+","+cz+" matched="+matched+"/"+planned+" marker="+marker+" markerState="+chunk.getBlockState(site.marker(cx,cz)));
     }
     @GameTest(template="empty",timeoutTicks=2400)
     public static void naturalAcademySample(GameTestHelper t){

@@ -60,14 +60,20 @@ public final class EndNaturalHomesFeature extends Feature<NoneFeatureConfigurati
                         if(!previous.equals(state)&&!(campus==null&&dy<0&&previous.is(Blocks.END_STONE)))obstructed=true;
                         continue;
                     }
-                    if(!put(world,pos,state))continue;
+                    if(!put(world,pos,state)){obstructed=true;continue;}
                     placed=true;
                     if(campus!=null&&state.getBlock() instanceof net.minecraft.world.level.block.WallSignBlock)AcademyGenerationJobs.writePlannedSign(world,pos,campus,dx,dy,dz);
                     if(material!=null)KoscheiCastleLoot.initialize(world,pos,material);
                     if(!state.getFluidState().isEmpty())world.getChunk(pos).markPosForPostprocessing(pos.immutable());
                 }
             }
-        if(placed&&!obstructed)put(world,site.marker(x0>>4,z0>>4),Blocks.STRUCTURE_VOID.defaultBlockState());
+        if(placed&&!obstructed){
+            var marker=site.marker(x0>>4,z0>>4);
+            var prior=world.getBlockState(marker);
+            // The marker is below the planned footprint; native End stone may occupy that position.
+            if(world.ensureCanWrite(marker)&&(prior.isAir()||prior.is(Blocks.END_STONE)))
+                world.setBlock(marker,Blocks.STRUCTURE_VOID.defaultBlockState(),Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+        }
         return placed;
     }
 

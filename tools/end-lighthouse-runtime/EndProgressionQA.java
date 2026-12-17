@@ -26,8 +26,8 @@ public final class EndProgressionQA {
     private static void bind(LivingEntity boss,UUID site,BlockPos arena){
         var data=new CompoundTag();boss.addAdditionalSaveData(data);data.putUUID("AcademySite",site);data.putLong("Arena",arena.asLong());boss.readAdditionalSaveData(data);
     }
-    private static SavedData magisterLedger(ServerLevel w){
-        try{var method=MagisterEncounter.class.getDeclaredMethod("ledger",ServerLevel.class);method.setAccessible(true);return (SavedData)method.invoke(null,w);}
+    private static SavedData encounterLedger(Class<?> encounter,ServerLevel w){
+        try{var method=encounter.getDeclaredMethod("ledger",ServerLevel.class);method.setAccessible(true);return (SavedData)method.invoke(null,w);}
         catch(ReflectiveOperationException e){throw new AssertionError(e);}
     }
     private static CompoundTag ledgerTag(SavedData ledger,String name){
@@ -64,7 +64,7 @@ public final class EndProgressionQA {
         var arrival=arena.offset(0,-50,39);
         var records=ManualStructureRecords.get(w);
         records.add(site,"site/academy",0,arrival,new BoundingBox(arena.getX()-1,arena.getY()-1,arena.getZ()-1,arena.getX()+1,arena.getY()+1,arena.getZ()+1));
-        var ledger=magisterLedger(w);var spawned=ledgerTag(ledger,"spawned");var residents=ledgerTag(ledger,"residents");
+        var ledger=encounterLedger(MagisterEncounter.class,w);var spawned=ledgerTag(ledger,"spawned");var residents=ledgerTag(ledger,"residents");
         var resident=MagisterContent.TYPE.get().create(w);
         var impostor=MagisterContent.TYPE.get().create(w);
         t.assertTrue(resident!=null&&impostor!=null,"magister registration");
@@ -116,5 +116,41 @@ public final class EndProgressionQA {
         System.out.println("END_PROGRESSION_FRAGMENT_RECOVERY secondGrant="+second+" count="+count+" priorKoscheiVictory=false");
         t.assertTrue(second&&count==1,"lost fragment cannot be reacquired before Koschei victory");
         player.getInventory().clearContent();t.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void destroyedResidentsReleaseOnlyUnfinishedSites(GameTestHelper t){
+        var w=t.getLevel();var arena=t.absolutePos(new BlockPos(1,2,1));
+        var types=java.util.List.of(MagisterContent.TYPE.get(),MentorContent.TYPE.get(),BookwormContent.TYPE.get(),DreamEaterContent.TYPE.get(),ArchalchemistContent.TYPE.get(),VoidArchitectContent.TYPE.get(),PrimordialMorContent.TYPE.get());
+        var handlers=java.util.List.of(MagisterEncounter.class,MentorEncounter.class,BookwormEncounter.class,DreamEaterEncounter.class,ArchalchemistEncounter.class,VoidArchitectEncounter.class,PrimordialMorEncounter.class);
+        var seals=AcademyProgress.Seal.values();
+        for(int i=0;i<types.size();i++){
+            var ledger=encounterLedger(handlers.get(i),w);var residents=ledgerTag(ledger,"residents");
+            var spawned=i<6?ledgerTag(ledger,"spawned"):null;
+            var defeated=i==6?ledgerTag(ledger,"defeated"):null;
+            for(int mode=0;mode<4;mode++){
+                var site=UUID.randomUUID();String key=site.toString();
+                var boss=(LivingEntity)types.get(i).create(w);
+                t.assertTrue(boss!=null,"missing resident "+i);
+                bind(boss,site,arena);boss.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
+                UUID resident=mode==2?UUID.randomUUID():boss.getUUID();
+                residents.putUUID(key,resident);if(spawned!=null)spawned.putBoolean(key,true);
+                if(mode==3){if(defeated!=null)defeated.putBoolean(key,true);else AcademyProgress.get(w).record(site,seals[i]);}
+                try{
+                    var reason=mode==1?net.minecraft.world.entity.Entity.RemovalReason.UNLOADED_TO_CHUNK:net.minecraft.world.entity.Entity.RemovalReason.DISCARDED;
+                    boss.remove(reason);
+                    // Explicit event fixture: no chunk-ticket timing assumptions.
+                    handlers.get(i).getMethod("removed",net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent.class)
+                        .invoke(null,new net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent(boss,w));
+                    t.assertTrue(residents.hasUUID(key)==(mode!=0),"resident release mismatch boss="+i+" mode="+mode);
+                    if(spawned!=null)t.assertTrue(spawned.getBoolean(key)==(mode!=0),"spawn flag mismatch boss="+i+" mode="+mode);
+                    if(mode!=0)t.assertTrue(residents.getUUID(key).equals(resident),"wrong resident overwritten");
+                    if(mode==3)t.assertTrue(defeated!=null?defeated.getBoolean(key):AcademyProgress.get(w).has(site,seals[i]),"victory lost");
+                }catch(ReflectiveOperationException e){throw new AssertionError(e);}
+                finally{residents.remove(key);if(spawned!=null)spawned.remove(key);if(defeated!=null)defeated.remove(key);ledger.setDirty();}
+            }
+        }
+        System.out.println("END_PROGRESSION_RESIDENT_RECOVERY_PASS seven bosses, 28 cases: destruction, unload, foreign UUID, completed site");
+        t.succeed();
     }
 }

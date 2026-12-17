@@ -52,6 +52,13 @@ public final class ArchalchemistEncounter {
         if(!(e.getEntity() instanceof net.minecraft.world.entity.monster.Endermite m)||!(m.level() instanceof ServerLevel w)||!m.getTags().contains("slavicmyths_archalchemist_experiment"))return;
         var data=m.getPersistentData();if(!data.hasUUID("ArchalchemistOwner")||w.getGameTime()>=data.getLong("ArchalchemistExpiry")||!(w.getEntity(data.getUUID("ArchalchemistOwner")) instanceof Archalchemist owner)||!owner.isAlive()||!owner.active()||owner.phase()==3)m.discard();
     }
+    @SubscribeEvent public static void removed(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e){
+        if(!(e.getLevel() instanceof ServerLevel w)||!(e.getEntity() instanceof Archalchemist b)||b.siteId()==null)return;
+        var reason=b.getRemovalReason();if(reason==null||!reason.shouldDestroy())return;
+        var l=ledger(w);String key=b.siteId().toString();
+        if(!l.residents.hasUUID(key)||!l.residents.getUUID(key).equals(b.getUUID())||AcademyProgress.get(w).has(b.siteId(),AcademyProgress.Seal.ALCHEMIST))return;
+        l.residents.remove(key);l.spawned.remove(key);l.setDirty();
+    }
     static final class Ledger extends SavedData{
         final CompoundTag spawned=new CompoundTag(),residents=new CompoundTag();static Ledger load(CompoundTag t){var l=new Ledger();l.spawned.merge(t.getCompound("Spawned"));l.residents.merge(t.getCompound("Residents"));return l;}
         @Override public CompoundTag save(CompoundTag t,HolderLookup.Provider p){t.put("Spawned",spawned.copy());t.put("Residents",residents.copy());return t;}

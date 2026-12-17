@@ -22,5 +22,12 @@ public final class PrimordialMorEncounter {
             var b=PrimordialMorContent.TYPE.get().create(w);if(b==null)continue;b.moveTo(v.x,v.y,v.z,0,0);if(!w.getBlockState(at.below()).isFaceSturdy(w,at.below(),Direction.UP)||!w.noCollision(b,b.getBoundingBox()))continue;b.bindSite(site.id(),at);if(w.addFreshEntity(b)){l.residents.putUUID(key,b.getUUID());l.setDirty();}
         }}
     @SubscribeEvent(priority=net.neoforged.bus.api.EventPriority.LOWEST) public static void death(LivingDeathEvent e){if(e.isCanceled()||!(e.getEntity() instanceof PrimordialMor b)||!(b.level() instanceof ServerLevel w)||b.siteId()==null)return;var l=ledger(w);String key=b.siteId().toString();if(!l.residents.hasUUID(key)||!l.residents.getUUID(key).equals(b.getUUID()))return;l.residents.remove(key);if(AcademyProgress.get(w).complete(b.siteId())&&e.getSource().getEntity() instanceof ServerPlayer p&&b.eligible(p)){l.defeated.putBoolean(key,true);for(var q:w.players())if(b.eligible(q))q.displayClientMessage(Component.translatable("slavicmyths.academy.primordial_mor.victory"),false);}l.setDirty();}
+    @SubscribeEvent public static void removed(net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent e){
+        if(!(e.getLevel() instanceof ServerLevel w)||!(e.getEntity() instanceof PrimordialMor b)||b.siteId()==null)return;
+        var reason=b.getRemovalReason();if(reason==null||!reason.shouldDestroy())return;
+        var l=ledger(w);String key=b.siteId().toString();
+        if(!l.residents.hasUUID(key)||!l.residents.getUUID(key).equals(b.getUUID())||l.defeated.getBoolean(key))return;
+        l.residents.remove(key);l.setDirty();
+    }
     static final class Ledger extends SavedData {final CompoundTag residents=new CompoundTag(),defeated=new CompoundTag();static Ledger load(CompoundTag t){var l=new Ledger();l.residents.merge(t.getCompound("Residents"));l.defeated.merge(t.getCompound("Defeated"));return l;}@Override public CompoundTag save(CompoundTag t,HolderLookup.Provider p){t.put("Residents",residents.copy());t.put("Defeated",defeated.copy());return t;}}
 }
