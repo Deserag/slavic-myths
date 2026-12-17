@@ -1,0 +1,45 @@
+name: QA maritime dedicated restart
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-maritime-dedicated.yml'
+      - 'qa/09-multiplayer/maritime/dedicated/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marine-restart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Dependencies
+        run: |
+          python -m pip install -r qa/requirements.txt
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+      - name: Export three JVM launches
+        run: ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/09-multiplayer/maritime/dedicated/network.init.gradle -PexportSeaQa runQaMpServer runQaMpA runQaMpB --console=plain
+      - name: Real TCP ship crew and cargo restart
+        run: xvfb-run -a -s '-screen 0 1280x720x24' env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null LP_NUM_THREADS=2 python qa/09-multiplayer/maritime/dedicated/driver.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maritime-dedicated-receipts
+          path: |
+            qa/output/maritime-dedicated/*.log
+            qa/output/maritime-dedicated/*.txt
+            qa/output/maritime-dedicated/result.json
+            qa/output/maritime-dedicated/*/logs/latest.log
+            qa/output/maritime-dedicated/*/crash-reports/
+          if-no-files-found: warn

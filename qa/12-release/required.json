@@ -22,11 +22,12 @@
     "qa-maritime-multiplayer.yml",
     "qa-multiplayer-lifecycle.yml",
     "qa-compatibility.yml",
-    "qa-journey.yml"
+    "qa-journey.yml",
+    "qa-maritime-dedicated.yml"
   ],
   "unclosed_coverage": [
     "Real historical world fixture: old version and source SHA required",
-    "Full marine dedicated-server crew/cargo restart",
+    "Dedicated marine crew/cargo restart written; await verified result and broader vessel variants",
     "Full natural Academy/Koschei traversal and balance",
     "Logout during live boss fight and cleanup",
     "Actual portal use and normal-drop death",
