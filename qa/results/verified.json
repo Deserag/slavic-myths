@@ -462,6 +462,13 @@
       "commit": "ba1ff53be1bc381df4e7e920b3132328df6dde54",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972651",
       "scope": "Visual job succeeded; WEAPON_REGRESSION_CAPTURE_COMPLETE checked=6 art_review=required. Not artistic acceptance."
+    },
+    {
+      "name": "Decorative furniture and functional blocks",
+      "status": "PASS",
+      "commit": "8c0a49a23b25909333d83de1c9a76d36ddd6c604",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50037942536",
+      "scope": "8/8 native GameTests; 117 noncombat furniture registrations, 468 rotations, 45 carving inputs/720 outputs, seats, shelves, wardrobes, table food and crate inventory."
     }
   ]
 }
