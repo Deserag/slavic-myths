@@ -15,7 +15,7 @@ def main():
     (p/"options.txt").write_text("onboardAccessibility:false\nrenderDistance:2\nsimulationDistance:5\nmaxFps:20\npauseOnLostFocus:false\n")
     s=d.start_server("compat");a=d.client("A","compat-client")
     result=root/"result.txt"
-    d.wait("compat client result",result.is_file,[s],seconds=600)
+    d.wait("compat client result",result.is_file,[s,a],seconds=600)
     if a.wait(timeout=120)!=0:raise RuntimeError("client exit failed")
     s.stdin.write(b"stop\n");s.stdin.flush()
     if s.wait(timeout=120)!=0:raise RuntimeError("server exit failed")
@@ -24,6 +24,9 @@ def main():
 
 if __name__=="__main__":
     try:main()
+    except BaseException:
+        d.diagnostics()
+        raise
     finally:
         for label,p in reversed(d.children):
             if p.poll() is None:
