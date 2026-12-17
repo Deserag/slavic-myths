@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-resource-gameplay.yml'
       - 'qa/02-items/resource-gameplay/**'
+      - 'src/main/resources/data/slavicmyths/loot_table/blocks/**'
   workflow_dispatch:
 permissions:
   contents: read
