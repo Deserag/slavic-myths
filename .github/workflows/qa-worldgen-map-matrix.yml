@@ -1,0 +1,58 @@
+name: QA worldgen map matrix
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-worldgen-map-matrix.yml'
+      - 'qa/05-worldgen/server/NativeMapSurvey.java'
+      - 'qa/05-worldgen/validate_map_survey.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  map:
+    name: map-${{ matrix.dimension }}-${{ matrix.seed }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        dimension: [overworld, the_nether, the_end]
+        seed: ['30001', '5821555', '20261205', '-5821555', '0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate receipt checker
+        run: python qa/05-worldgen/validate_map_survey.py --self-test
+      - name: Native map survey
+        run: |
+          mkdir -p qa/output/map-matrix
+          set -o pipefail
+          ./gradlew --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2' \
+            -I qa/08-performance/performance-qa.gradle \
+            -PperfQaDirectory=qa/output/map-matrix \
+            -PperfQaRun=performanceMapSurvey \
+            -PperfQaDimension=minecraft:${{ matrix.dimension }} \
+            -PperfQaSeed=${{ matrix.seed }} runPerformanceMapSurvey 2>&1 | tee qa/output/map-matrix/console.log
+      - name: Validate native receipt
+        run: |
+          python qa/05-worldgen/validate_map_survey.py \
+            --input qa/output/map-matrix/diagnostics/native-map-survey.json \
+            --dimension ${{ matrix.dimension }} --seed=${{ matrix.seed }} \
+            --output qa/output/map-matrix/diagnostics/map-summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: map-${{ matrix.dimension }}-${{ matrix.seed }}
+          path: |
+            qa/output/map-matrix/console.log
+            qa/output/map-matrix/diagnostics/
+          if-no-files-found: warn
+          retention-days: 30
