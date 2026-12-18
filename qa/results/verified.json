@@ -616,6 +616,13 @@
       "commit": "7766b183aabcabdbaaeb35caa659f20c7c62aad2",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50052749051",
       "scope": "javac cannot find ServerboundMovePlayerPacket.hasRot(), seven jobs across six workflows blocked before runtime. Candidate replaces with PosRot subtype in d220d6f6e13625779703d4ed332bc8374c581aa2; current runtime unverified."
+    },
+    {
+      "name": "Production clean build after moving deck packet API correction",
+      "status": "PASS",
+      "commit": "d220d6f6e13625779703d4ed332bc8374c581aa2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230075223",
+      "scope": "Clean Java 21 build and actual production JAR uploaded. 19,565 source resources; 19,488 unified class checks across 93 classes and 372 skills; 199 weapons, 298 models, 308 HUD icons, zero weapon presentation issues. Dedicated/visual runtime and compatibility remain separate."
     }
   ]
 }
