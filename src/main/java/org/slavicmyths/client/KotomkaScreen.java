@@ -17,8 +17,8 @@ public final class KotomkaScreen extends AbstractContainerScreen<KotomkaMenu> {
     public KotomkaScreen(KotomkaMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 176;
-        imageHeight = 166;
-        inventoryLabelY = 72;
+        imageHeight = 168;
+        inventoryLabelY = 74;
     }
 
     public static void colors(RegisterColorHandlersEvent.Item event) {

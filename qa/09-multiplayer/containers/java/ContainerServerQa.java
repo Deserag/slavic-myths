@@ -17,6 +17,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slavicmyths.hunt.PouchMenu;
 import org.slavicmyths.item.ItemState;
 import org.slavicmyths.registry.ModItems;
+import org.slavicmyths.travel.KotomkaItem;
+import org.slavicmyths.travel.KotomkaMenu;
 
 @EventBusSubscriber(modid="slavicmyths")
 public final class ContainerServerQa {
@@ -51,6 +53,22 @@ public final class ContainerServerQa {
         if(ackedAt==0){ackedAt=ticks;return false;}return ticks-ackedAt>=30;
     }
     private static void open(ServerPlayer p){require(p.containerMenu==p.inventoryMenu,"unexpected open menu");PouchMenu.open(p,InteractionHand.MAIN_HAND);}
+    private static ItemStack bag(ServerPlayer p){return p.getInventory().getItem(0);}
+    private static int bagCount(ServerPlayer p,Item item){
+        var items=net.minecraft.core.NonNullList.withSize(27,ItemStack.EMPTY);
+        bag(p).getOrDefault(ItemState.KOTOMKA_CONTENTS.get(),net.minecraft.world.item.component.ItemContainerContents.EMPTY).copyInto(items);
+        return items.stream().filter(s->s.is(item)).mapToInt(ItemStack::getCount).sum();
+    }
+    private static boolean bagTotals(ServerPlayer a,ServerPlayer b){
+        return bagCount(a,Items.STONE)+inv(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)+inv(b,Items.OAK_PLANKS)==19
+                &&bagCount(a,Items.OAK_PLANKS)==0&&bagCount(b,Items.STONE)==0;
+    }
+    private static void openBag(ServerPlayer p){
+        require(p.containerMenu==p.inventoryMenu,"unexpected open menu");
+        // Exercise the real use method; the client then operates the actual synchronized screen.
+        bag(p).getItem().use(p.level(),p,InteractionHand.MAIN_HAND);
+        require(p.containerMenu instanceof KotomkaMenu&&p.containerMenu.slots.size()==63,"27+36 slot menu required");
+    }
     @SubscribeEvent public static void tick(ServerTickEvent.Post e){
         String root=System.getProperty("slavicmyths.mpcontainers");if(root==null||done)return;
         ticks++;var server=e.getServer();var dir=Path.of(root);
@@ -59,7 +77,8 @@ public final class ContainerServerQa {
             var a=server.getPlayerList().getPlayerByName(A);var b=server.getPlayerList().getPlayerByName(B);
             if(a==null||b==null){
                 if(initialized&&stage==8&&a==null&&b!=null){check("MP-C08",b.containerMenu instanceof PouchMenu&&inside(b,trophyB)==19,"B menu and content survive A disconnect");write(dir.resolve("reconnect-ready"),"ready");stage=9;return;}
-                require(!initialized||stage==9&&b!=null,"unexpected disconnect stage "+stage);return;
+                if(initialized&&stage==22&&a==null&&b!=null){check("MP-K09",b.containerMenu instanceof KotomkaMenu&&bagCount(b,Items.OAK_PLANKS)==19,"B kotomka survives A disconnect");write(dir.resolve("kotomka-reconnect-ready"),"ready");stage=23;return;}
+                require(!initialized||(stage==9||stage==23)&&b!=null,"unexpected disconnect stage "+stage);return;
             }
             var w=server.overworld();
             if(!initialized){
@@ -125,6 +144,59 @@ public final class ContainerServerQa {
             }
             if(stage==13&&ack(dir,a,b,"both","close",0)){
                 check("MP-C13",a.containerMenu==a.inventoryMenu&&b.containerMenu==b.inventoryMenu&&inv(a,Items.DIAMOND)+inv(b,Items.DIAMOND)==32&&totals(a,b),"final closed menu conservation");
+                check("MP-K01",KotomkaRecipeQa.craftAndDye(w),"normal recipe, all sixteen colors, 27 occupied slots, custom name, serialization and invalid inputs");
+                for(var p:List.of(a,b)){
+                    p.getInventory().clearContent();p.getInventory().selected=0;
+                    p.getInventory().setItem(0,new ItemStack(ModItems.KOTOMKA.get()));
+                    p.getInventory().setItem(9,new ItemStack(p==a?Items.STONE:Items.OAK_PLANKS,p==a?12:19));
+                    p.getInventory().setItem(10,new ItemStack(ModItems.KOTOMKA.get()));
+                    p.getInventory().setItem(11,new ItemStack(Items.SHULKER_BOX));
+                }
+                openBag(a);openBag(b);ask(dir,14,"both","kotomka","quick",27,a,b);return;
+            }
+            if(stage==14&&ack(dir,a,b,"both","quick",27)){
+                check("MP-K02",bagTotals(a,b)&&bagCount(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)==19,"real deposits into isolated kotomkas");
+                ask(dir,15,"both","kotomka","quick",28,a,b);return;
+            }
+            if(stage==15&&ack(dir,a,b,"both","quick",28)){
+                check("MP-K03",inv(a,ModItems.KOTOMKA.get())==2&&inv(b,ModItems.KOTOMKA.get())==2&&bagTotals(a,b),"nested kotomka rejected");
+                ask(dir,16,"both","kotomka","quick",29,a,b);return;
+            }
+            if(stage==16&&ack(dir,a,b,"both","quick",29)){
+                check("MP-K04",inv(a,Items.SHULKER_BOX)==1&&inv(b,Items.SHULKER_BOX)==1&&bagTotals(a,b),"shulker rejected");
+                ask(dir,17,"both","kotomka","swap",0,a,b);return;
+            }
+            if(stage==17&&ack(dir,a,b,"both","swap",0)){
+                check("MP-K05",bag(a).is(ModItems.KOTOMKA.get())&&bag(b).is(ModItems.KOTOMKA.get())&&bagCount(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)==19,"held item cannot swap into storage");
+                ask(dir,18,"both","kotomka","swap_offhand",0,a,b);return;
+            }
+            if(stage==18&&ack(dir,a,b,"both","swap_offhand",0)){
+                check("MP-K06",a.getOffhandItem().isEmpty()&&b.getOffhandItem().isEmpty()&&bagCount(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)==19,"offhand swap cannot remove storage contents");
+                ask(dir,19,"both","kotomka","quick",54,a,b);return;
+            }
+            if(stage==19&&ack(dir,a,b,"both","quick",54)){
+                check("MP-K07",bag(a).is(ModItems.KOTOMKA.get())&&bag(b).is(ModItems.KOTOMKA.get())&&bagTotals(a,b),"held slot locked against shift click");
+                ask(dir,20,A,"kotomka","close",0,a,b);return;
+            }
+            if(stage==20&&ack(dir,a,b,A,"close",0)){
+                check("MP-K08",a.containerMenu==a.inventoryMenu&&b.containerMenu instanceof KotomkaMenu&&bagCount(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)==19,"close saves independently");
+                openBag(a);ask(dir,21,A,"kotomka","observe",0,a,b);return;
+            }
+            if(stage==21&&ack(dir,a,b,A,"observe",0)){
+                write(dir.resolve("disconnect-a"),"disconnect");stage=22;return;
+            }
+            if(stage==22)return;
+            if(stage==23){
+                require(a.getUUID().equals(uuidA)&&b.getUUID().equals(uuidB),"changed identity after kotomka reconnect");
+                check("MP-K10",bagTotals(a,b)&&bagCount(a,Items.STONE)==12&&bagCount(b,Items.OAK_PLANKS)==19,"kotomka contents survive actual reconnect");
+                openBag(a);ask(dir,24,"both","kotomka","quick",0,a,b);return;
+            }
+            if(stage==24&&ack(dir,a,b,"both","quick",0)){
+                check("MP-K11",bagCount(a,Items.STONE)==0&&bagCount(b,Items.OAK_PLANKS)==0&&inv(a,Items.STONE)==12&&inv(b,Items.OAK_PLANKS)==19&&bagTotals(a,b),"withdraw preserves original counts");
+                ask(dir,25,"both","kotomka","close",0,a,b);return;
+            }
+            if(stage==25&&ack(dir,a,b,"both","close",0)){
+                check("MP-K12",a.containerMenu==a.inventoryMenu&&b.containerMenu==b.inventoryMenu&&bagTotals(a,b),"final closed kotomka conservation");
                 done=true;write(dir.resolve("containers-result.txt"),String.join("\n",rows)+"\nMP_CONTAINERS_COMPLETE passed="+passed+" failed="+failed+"\n");server.halt(false);
             }
         }catch(Throwable failure){failure.printStackTrace();done=true;try{write(dir.resolve("failure.txt"),"stage="+stage+" "+failure);}catch(Exception ignored){}server.halt(false);}

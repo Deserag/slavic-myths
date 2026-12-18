@@ -20,17 +20,21 @@ def main():
     if a.returncode!=0:raise RuntimeError("Client A did not exit cleanly")
     (root/"disconnect-a").unlink()
     a=d.client("A","containers-reconnect-a")
+    d.wait("A disconnected with kotomka",lambda:d.exited(a) and (root/"kotomka-reconnect-ready").exists(),[s,b],seconds=900)
+    if a.returncode!=0:raise RuntimeError("Client A did not exit cleanly with kotomka")
+    (root/"disconnect-a").unlink()
+    a=d.client("A","containers-kotomka-reconnect-a")
     result=root/"containers-result.txt"
     d.wait("container suite receipt",result.is_file,[s,a,b],seconds=900)
     for p in (s,a,b):
         if p.wait(timeout=120)!=0:raise RuntimeError("Nonzero game exit")
     lines=result.read_text().splitlines()
     rows=[line for line in lines if line.startswith(("PASS ","FAIL "))]
-    expected={f"MP-C{i:02}" for i in range(1,14)}
-    if len(rows)!=13 or {line.split()[1] for line in rows}!=expected:raise RuntimeError("Incomplete case coverage")
-    expected_acks={f"ack-{i}-QaPlayer{role}" for i,roles in [(1,"AB"),(2,"AB"),(3,"AB"),(4,"AB"),(5,"AB"),(6,"A"),(7,"A"),(10,"AB"),(11,"AB"),(12,"AB"),(13,"AB")] for role in roles}
+    expected={f"MP-C{i:02}" for i in range(1,14)}|{f"MP-K{i:02}" for i in range(1,13)}
+    if len(rows)!=25 or {line.split()[1] for line in rows}!=expected:raise RuntimeError("Incomplete case coverage")
+    expected_acks={f"ack-{i}-QaPlayer{role}" for i,roles in [(1,"AB"),(2,"AB"),(3,"AB"),(4,"AB"),(5,"AB"),(6,"A"),(7,"A"),(10,"AB"),(11,"AB"),(12,"AB"),(13,"AB"),(14,"AB"),(15,"AB"),(16,"AB"),(17,"AB"),(18,"AB"),(19,"AB"),(20,"A"),(21,"A"),(24,"AB"),(25,"AB")] for role in roles}
     if {p.stem for p in root.glob("ack-*.txt")}!=expected_acks:raise RuntimeError("Incomplete client click receipts")
-    report={"checks":rows,"passed":sum(x.startswith("PASS ") for x in rows),"failed":sum(x.startswith("FAIL ") for x in rows),"scope":"Real TCP container clicks, trophy pouches and shared vanilla chest, actual reconnect, no full server restart or other mod containers."}
+    report={"checks":rows,"passed":sum(x.startswith("PASS ") for x in rows),"failed":sum(x.startswith("FAIL ") for x in rows),"scope":"Real TCP container clicks, trophy pouches, kotomkas and shared vanilla chest, actual reconnect for each pouch; no full server restart or other mod containers."}
     (root/"result.json").write_text(json.dumps(report,indent=2)+"\n")
     print("MP_CONTAINERS_RECEIPT",json.dumps(report),flush=True)
     if report["failed"]:raise SystemExit(1)
