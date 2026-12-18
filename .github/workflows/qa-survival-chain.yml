@@ -32,7 +32,7 @@ jobs:
           mkdir -p qa/output/survival-chain
           chmod +x gradlew
           ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/06-progression/survival-chain/native.gradle runSurvivalChainQa --console=plain 2>&1 | tee qa/output/survival-chain/native.log
-          grep -E 'All 4 required tests passed' qa/output/survival-chain/native.log
+          grep -E 'All 5 required tests passed' qa/output/survival-chain/native.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

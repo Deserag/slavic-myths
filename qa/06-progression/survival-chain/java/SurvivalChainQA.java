@@ -95,6 +95,60 @@ public final class SurvivalChainQA {
     private static long xp(ServerPlayer p){
         var d=ClassState.data(p);long total=d.getLong("Xp");for(int l=1;l<d.getInt("Level");l++)total+=ClassDefinitions.xpForLevel(l);return total;
     }
+    private static void inventoryCraft(GameTestHelper t,ServerPlayer p,Item output,int amount,Item... cells){
+        t.assertTrue(cells.length==4,"Invalid 2x2 input");
+        var menu=p.inventoryMenu;int old=count(p,output);
+        for(int i=0;i<4;i++)if(cells[i]!=null)menu.getSlot(i+1).set(take(t,p,cells[i],1));
+        t.assertTrue(menu.getSlot(0).getItem().is(output)&&menu.getSlot(0).getItem().getCount()==amount,"Native 2x2 result missing "+output);
+        menu.clicked(0,0,ClickType.PICKUP,p);
+        var made=menu.getCarried();t.assertTrue(made.is(output)&&made.getCount()==amount,"Native 2x2 pickup failed "+output);
+        for(int i=1;i<=4;i++)t.assertTrue(menu.getSlot(i).getItem().isEmpty(),"2x2 did not consume input");
+        menu.setCarried(ItemStack.EMPTY);give(t,p,made);
+        t.assertTrue(count(p,output)==old+amount,"2x2 inventory conservation "+output);
+    }
+    private static void harvestNative(GameTestHelper t,ServerPlayer p,BlockPos block,Block expected,Item drop){
+        var level=t.getLevel();p.setPos(Vec3.atCenterOf(block.above()));
+        t.assertTrue(level.getBlockState(block).is(expected),"Raw terrain fixture missing "+expected);
+        int before=count(p,drop);
+        t.assertTrue(p.gameMode.destroyBlock(block)&&level.getBlockState(block).isAir(),"Native survival break failed "+expected);
+        for(var e:level.getEntitiesOfClass(ItemEntity.class,new AABB(block).inflate(1.7),v->v.getItem().is(drop))){
+            e.setNoPickUpDelay();e.playerTouch(p);
+        }
+        t.assertTrue(count(p,drop)==before+1,"Native loot/pickup mismatch "+drop+" delta="+(count(p,drop)-before));
+    }
+    @GameTest(template="empty",batch="survival_zero_inventory",timeoutTicks=400)
+    public static void emptyInventoryToToolsAndBirchBark(GameTestHelper t){
+        var w=t.getLevel();var p=player(t);var o=pos(t);var raw=o.north(3);var bench=o.east(3);
+        p.getInventory().clearContent();
+        t.assertTrue(p.getInventory().isEmpty()&&!p.isCreative(),"Start with empty survival inventory");
+        // Raw terrain blocks only; no injected items, tools, crafting table or furnace.
+        for(int i=0;i<6;i++){place(t,raw,Blocks.BIRCH_LOG);harvestNative(t,p,raw,Blocks.BIRCH_LOG,Items.BIRCH_LOG);}
+        inventoryCraft(t,p,Items.BIRCH_PLANKS,4,Items.BIRCH_LOG,null,null,null);
+        inventoryCraft(t,p,Items.CRAFTING_TABLE,1,Items.BIRCH_PLANKS,Items.BIRCH_PLANKS,Items.BIRCH_PLANKS,Items.BIRCH_PLANKS);
+        hand(t,p,Items.CRAFTING_TABLE,1);place(t,bench.below(),Blocks.STONE);place(t,bench,Blocks.AIR);
+        p.setPos(Vec3.atCenterOf(bench.west(2)));
+        p.getMainHandItem().useOn(new UseOnContext(p,InteractionHand.MAIN_HAND,hit(bench.below())));
+        t.assertTrue(w.getBlockState(bench).is(Blocks.CRAFTING_TABLE)&&count(p,Items.CRAFTING_TABLE)==0,"Earned crafting table placement failed");
+        for(int i=0;i<2;i++)inventoryCraft(t,p,Items.BIRCH_PLANKS,4,Items.BIRCH_LOG,null,null,null);
+        inventoryCraft(t,p,Items.STICK,4,Items.BIRCH_PLANKS,null,Items.BIRCH_PLANKS,null);
+        craft(t,p,bench,Items.WOODEN_PICKAXE,1,Items.BIRCH_PLANKS,Items.BIRCH_PLANKS,Items.BIRCH_PLANKS,
+                null,Items.STICK,null,null,Items.STICK,null);
+        hand(t,p,Items.WOODEN_PICKAXE,1);
+        for(int i=0;i<11;i++){place(t,raw,Blocks.STONE);harvestNative(t,p,raw,Blocks.STONE,Items.COBBLESTONE);}
+        t.assertTrue(p.getMainHandItem().is(Items.WOODEN_PICKAXE)&&p.getMainHandItem().getDamageValue()==11,"Wooden pickaxe wear from actual mining");
+        emptyHand(t,p);
+        // The wooden pickaxe returns to inventory, not duplicated.
+        craft(t,p,bench,Items.STONE_PICKAXE,1,Items.COBBLESTONE,Items.COBBLESTONE,Items.COBBLESTONE,
+                null,Items.STICK,null,null,Items.STICK,null);
+        craft(t,p,bench,Items.FURNACE,1,Items.COBBLESTONE,Items.COBBLESTONE,Items.COBBLESTONE,
+                Items.COBBLESTONE,null,Items.COBBLESTONE,Items.COBBLESTONE,Items.COBBLESTONE,Items.COBBLESTONE);
+        craft(t,p,bench,mod("birch_bark"),8,Items.BIRCH_LOG,Items.BIRCH_LOG,null,null,null,null,null,null,null);
+        t.assertTrue(count(p,Items.BIRCH_LOG)==1&&count(p,Items.COBBLESTONE)==0&&count(p,Items.WOODEN_PICKAXE)==1
+                &&count(p,Items.STONE_PICKAXE)==1&&count(p,Items.FURNACE)==1&&count(p,mod("birch_bark"))==8,"Final earned item conservation");
+        System.out.println("SURVIVAL_ZERO_INVENTORY PASS logs=6 mined_stone=11 tools=2 furnace=1 birch_bark=8 no_supplied_items=true");
+        place(t,bench,Blocks.AIR);t.succeed();
+    }
+
     @GameTest(template="empty",batch="survival_food",timeoutTicks=300)
     public static void tradeSeedsFarmFlourAndBake(GameTestHelper t){
         var w=t.getLevel();var p=player(t);var origin=pos(t);var bench=origin.east(3);var kitchen=origin.west(3);
