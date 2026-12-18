@@ -374,11 +374,12 @@
       "area": "01-build",
       "classification": "product",
       "severity": "blocker",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Moving deck packet candidate used nonexistent ServerboundMovePlayerPacket.hasRot() in 1.21.1; seven jobs blocked before runtime",
       "commit": "7766b183aabcabdbaaeb35caa659f20c7c62aad2",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50052749051/job/154303120082",
-      "next": "d220d6f6e13625779703d4ed332bc8374c581aa2 detects PosRot subtype for position-bearing packets; verify production https://github.com/Deserag/slavic-myths/actions/runs/50230075223 and maritime https://github.com/Deserag/slavic-myths/actions/runs/50230075214."
+      "next": "Production clean build PASS on d220d6f6e13625779703d4ed332bc8374c581aa2; isolated client job also passed build phase. Actual movement and dedicated restart separately tracked QA-D009; archive and migration still running.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50230075223"
     },
     {
       "id": "QA-D021",
