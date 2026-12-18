@@ -3,9 +3,9 @@ on:
   push:
     branches: [feature/traveler-bag, main]
     paths:
-      - 'src/main/java/org/slavicmyths/systems/storage/traveler/**'
-      - 'src/main/java/org/slavicmyths/client/TravelerBagClient.java'
-      - 'src/main/resources/**/traveler_bag*'
+      - 'src/main/java/org/slavicmyths/travel/**'
+      - 'src/main/java/org/slavicmyths/client/Kotomka*.java'
+      - 'src/main/resources/**/kotomka*'
       - 'qa/02-gameplay/traveler-bag/**'
       - '.github/workflows/qa-traveler-bag.yml'
   workflow_dispatch:

@@ -221,6 +221,7 @@ public final class ModItems {
     public static final DeferredHolder<Item, Item> RITUAL_KNIFE = ITEMS.register("ritual_knife", () -> new SwordItem(ModGear.SILVER, properties().attributes(SwordItem.createAttributes(ModGear.SILVER, 1, -1.7F))));
     public static final DeferredHolder<Item, Item> LINEN_CLOTH = ITEMS.register("linen_cloth", () -> new Item(properties()));
     public static final DeferredHolder<Item, Item> HERB_POUCH = ITEMS.register("herb_pouch", () -> new Item(properties()));
+    public static final DeferredHolder<Item, Item> KOTOMKA = ITEMS.register("kotomka", org.slavicmyths.travel.KotomkaItem::new);
     public static final DeferredHolder<Item, Item> ST_JOHNS_WORT = ITEMS.register("st_johns_wort", () -> new BlockItem(ModBlocks.ST_JOHNS_WORT.get(), properties()));
     public static final DeferredHolder<Item, Item> NETTLE = ITEMS.register("nettle", () -> new BlockItem(ModBlocks.NETTLE.get(), properties()));
     public static final DeferredHolder<Item, Item> FIREWEED = ITEMS.register("fireweed", () -> new BlockItem(ModBlocks.FIREWEED.get(), properties()));

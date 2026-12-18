@@ -1,52 +1,26 @@
 package org.slavicmyths.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.model.*;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.*;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.*;
-import org.slavicmyths.systems.storage.traveler.*;
+import org.slavicmyths.registry.ModItems;
+import org.slavicmyths.travel.KotomkaItem;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.*;
 
-public final class TravelerBagClient {
-    public static void screens(RegisterMenuScreensEvent event) { event.register(TravelerBagMenu.TYPE.get(), BagScreen::new); }
-    public static void colors(RegisterColorHandlersEvent.Item event) {
-        event.register((stack, index) -> index == 0 ? TravelerBag.color(stack) : -1, TravelerBag.ITEM.get());
-    }
+public final class KotomkaRenderer implements ICurioRenderer {
     public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> CuriosRendererRegistry.register(TravelerBag.ITEM.get(), BagRenderer::new));
+        event.enqueueWork(() -> CuriosRendererRegistry.register(ModItems.KOTOMKA.get(), KotomkaRenderer::new));
     }
-
-    public static final class BagScreen extends AbstractContainerScreen<TravelerBagMenu> {
-        private static final ResourceLocation CHEST = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png");
-        public BagScreen(TravelerBagMenu menu, Inventory inv, Component title) {
-            super(menu, inv, title);
-            imageHeight = 166; inventoryLabelY = 72;
-        }
-        @Override protected void renderBg(GuiGraphics graphics, float partial, int x, int y) {
-            graphics.blit(CHEST, leftPos, topPos, 0, 0, imageWidth, 71);
-            graphics.blit(CHEST, leftPos, topPos + 71, 0, 125, imageWidth, 95);
-        }
-        @Override public void render(GuiGraphics graphics, int x, int y, float partial) {
-            super.render(graphics, x, y, partial);
-            renderTooltip(graphics, x, y);
-        }
-    }
-
-    public static final class BagRenderer implements ICurioRenderer {
-        private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("slavicmyths", "textures/models/traveler_bag.png");
+        private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("slavicmyths", "textures/models/kotomka.png");
         private final HumanoidModel<LivingEntity> model = create();
         private static void piece(PartDefinition body, String name, int u, int v, float x, float y, float z, float w, float h, float depth) {
             body.addOrReplaceChild(name, CubeListBuilder.create().texOffs(u, v).addBox(x,y,z,w,h,depth), PartPose.ZERO);
@@ -77,11 +51,9 @@ public final class TravelerBagClient {
             AccessoryBodyFit.apply(pose, AccessoryBodyFit.armored(context.entity()));
             var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEX));
             for (String part : new String[]{"cloth","gathered","mouth"})
-                model.body.getChild(part).render(pose, consumer, light, OverlayTexture.NO_OVERLAY, TravelerBag.color(stack));
+                model.body.getChild(part).render(pose, consumer, light, OverlayTexture.NO_OVERLAY, 0xff000000 | KotomkaItem.color(stack));
             for (String part : new String[]{"cord","knot","seam","shoulder-1","shoulder1","strap-1","strap1","backstrap-1","backstrap1"})
                 model.body.getChild(part).render(pose, consumer, light, OverlayTexture.NO_OVERLAY);
             pose.popPose();
         }
-    }
-    private TravelerBagClient() {}
 }

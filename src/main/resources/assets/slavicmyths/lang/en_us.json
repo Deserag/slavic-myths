@@ -1,4 +1,6 @@
 {
+  "item.slavicmyths.kotomka": "Travelling Satchel",
+  "container.slavicmyths.kotomka": "Travelling Satchel",
   "subtitles.slavicmyths.great_sky_whale.ambient": "Great whale sings",
   "subtitles.slavicmyths.great_sky_whale.warning": "Whale draws breath",
   "subtitles.slavicmyths.great_sky_whale.song": "Whale sonic pulse",
@@ -10170,15 +10172,11 @@
   "tales.entry.mor_guardian_fragments.verified": "After purifying the Flame Guardian and the Spring Keeper, their two matching fragments can be obtained. Craft the Mor Ward from the Flame Fragment, Water Fragment and Eye of Mor at a crafting table. The recipe exists; crafting is subject to personal knowledge and Likho story requirements.",
   "tales.entry.serpent_hill.discovered": "Serpent Hill is a fortress with a lower hillside entrance and upper gates. In its corrupted depths, carry the Mor Ward or its active protection. Zmey Gorynych is encountered in the hill. The fight need not end in a kill: at the health threshold, purify the three heads with their respective materials. See the Gorynych entry.",
   "tales.entry.serpent_hill.verified": "Serpent Hill is a fortress with a lower hillside entrance and upper gates. In its corrupted depths, carry the Mor Ward or its active protection. Zmey Gorynych is encountered in the hill. The fight need not end in a kill: at the health threshold, purify the three heads with their respective materials. See the Gorynych entry.",
-  "item.slavicmyths.traveler_bag": "Traveler's Bag",
-  "item.slavicmyths.traveler_bag.info": "27 slots. Right-click while held; use the bag key when worn.",
-  "container.slavicmyths.traveler_bag": "Traveler's Bag",
-  "key.slavicmyths.traveler_bag": "Open Traveler's Bag",
+  "item.slavicmyths.kotomka.info": "27 slots. Right-click while held; cargo/bag key while worn.",
   "curios.identifier.back": "Back",
-  "tales.entry.traveler_bag.title": "Traveler's Bag",
-  "tales.entry.traveler_bag.text": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
-  "tales.entry.traveler_bag.rumor": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
-  "tales.entry.traveler_bag.discovered": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
-  "tales.entry.traveler_bag.studied": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
-  "tales.entry.traveler_bag.verified": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents."
+  "tales.entry.kotomka.title": "Traveler's Bag",
+  "tales.entry.kotomka.rumor": "A traveler’s bag holds 27 stacks. Hold and right-click to open it. Wear it on your back and press the cargo/bag key (B by default). Recolor with a single dye without losing its contents.",
+  "tales.entry.kotomka.discovered": "A traveler’s bag holds 27 stacks. Hold and right-click to open it. Wear it on your back and press the cargo/bag key (B by default). Recolor with a single dye without losing its contents.",
+  "tales.entry.kotomka.studied": "A traveler’s bag holds 27 stacks. Hold and right-click to open it. Wear it on your back and press the cargo/bag key (B by default). Recolor with a single dye without losing its contents.",
+  "tales.entry.kotomka.verified": "A traveler’s bag holds 27 stacks. Hold and right-click to open it. Wear it on your back and press the cargo/bag key (B by default). Recolor with a single dye without losing its contents."
 }

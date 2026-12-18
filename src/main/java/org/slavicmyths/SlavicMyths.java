@@ -36,7 +36,6 @@ public final class SlavicMyths {
         org.slavicmyths.kitchen.KitchenII.init(bus);
         org.slavicmyths.storage.Household.init();
         org.slavicmyths.systems.storage.ImprovedStorage.init(bus);
-        org.slavicmyths.systems.storage.traveler.TravelerBag.init(bus);
         org.slavicmyths.brewing.Brewing.init(bus);
         org.slavicmyths.znakharstvo.ZnakharContent.init();
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,org.slavicmyths.znakharstvo.ZnakharDolls.CONFIG,"slavicmyths-znakharstvo.toml");
@@ -316,6 +315,9 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.content.runes.RareRuneNetwork::register);
         bus.addListener(org.slavicmyths.content.armor.unique.ClearSightNetwork::register);
         org.slavicmyths.hunt.PouchMenu.register();
+        org.slavicmyths.travel.KotomkaMenu.register();
+        bus.addListener(org.slavicmyths.travel.KotomkaNetwork::register);
+        org.slavicmyths.travel.KotomkaDyeRecipe.SERIALIZERS.register(bus);
         org.slavicmyths.flight.CargoMenu.register();
         bus.addListener(org.slavicmyths.flight.FlightNetwork::register);
         org.slavicmyths.kitchen.KitchenMenu.register();
