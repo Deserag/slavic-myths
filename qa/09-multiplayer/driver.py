@@ -18,7 +18,16 @@ def launch(name,label):
     env.update(spec["environment"])
     log=RUN/(label+".log")
     stream=log.open("wb");streams.append(stream)
-    proc=subprocess.Popen(spec["command"],cwd=cwd,env=env,stdin=subprocess.PIPE,stdout=stream,stderr=subprocess.STDOUT)
+    command=list(spec["command"])
+    if name in ("QaMpA","QaMpB"):
+        # Concurrent clients must never extract LWJGL natives into the same directory.
+        options={"-Dorg.lwjgl.system.SharedLibraryExtractPath=":cwd/"natives",
+                 "-Djava.io.tmpdir=":cwd/"tmp"}
+        for prefix,directory in options.items():
+            directory.mkdir(exist_ok=True)
+            if not any(arg.startswith(prefix) for arg in command[1:]):
+                command.insert(1,prefix+str(directory))
+    proc=subprocess.Popen(command,cwd=cwd,env=env,stdin=subprocess.PIPE,stdout=stream,stderr=subprocess.STDOUT)
     children.append((label,proc))
     print("MP_START",label,proc.pid,flush=True)
     return proc,log
