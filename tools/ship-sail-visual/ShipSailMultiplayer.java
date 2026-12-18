@@ -32,7 +32,7 @@ public final class ShipSailMultiplayer {
             "build/ship-sail-visual/frames")).getParent().resolve("multiplayer");
     private static final int PORT = 25772;
     private static boolean opened, done, started, chestClicked, doorClicked;
-    private static int ticks, guestTicks, walkTicks;
+    private static int ticks, guestTicks, walkTicks, chestAttempts, lastChestAttempt = -100, positionedTicks;
     private static long startedAt;
     private static FirstShipEntity ship;
     private static BlockPos door;
@@ -140,6 +140,7 @@ public final class ShipSailMultiplayer {
         if (!marker("guest-positioned.txt")) {
             server.execute(() -> {
                 try {
+                    if (marker("guest-positioned.txt")) return;
                     ServerPlayer guest = server.getPlayerList().getPlayers().stream()
                             .filter(p -> p.getGameProfile().getName().equals("ShipQASecond"))
                             .findFirst().orElseThrow();
@@ -155,6 +156,7 @@ public final class ShipSailMultiplayer {
         if (marker("chest-client-opened.txt") && !marker("door-ready.txt")) {
             server.execute(() -> {
                 try {
+                    if (marker("door-ready.txt")) return;
                     ServerPlayer guest = server.getPlayerList().getPlayers().stream()
                             .filter(p -> p.getGameProfile().getName().equals("ShipQASecond"))
                             .findFirst().orElseThrow();
@@ -230,28 +232,57 @@ public final class ShipSailMultiplayer {
         if (!mc.player.getGameProfile().getName().equals("ShipQASecond"))
             throw new AssertionError("Guest has wrong profile");
         FirstShipEntity visible = clientShip(mc);
-        if (visible == null || !visible.isMoving() || !marker("guest-positioned.txt"))
-            return;
-        if (!chestClicked && guestTicks > 25) {
-            aim(mc, visible, new BlockPos(2, 7, 0));
-            if (guestTicks > 40) {
-                chestClicked = true;
-                net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey());
-            }
+        if (visible == null || !visible.isMoving() || !marker("guest-positioned.txt")) {
+            if (guestTicks % 100 == 0)
+                System.out.println("SHIP_MP_GUEST_WAIT tick=" + guestTicks
+                        + " positioned=" + marker("guest-positioned.txt")
+                        + " player=" + mc.player.position() + " ship=" + visible);
             return;
         }
-        if (chestClicked && !marker("chest-client-opened.txt")) {
+        positionedTicks++;
+        if (!marker("chest-client-opened.txt")) {
             if (mc.player.containerMenu instanceof ChestMenu) {
+                if (!chestClicked) throw new AssertionError("Unexpected chest GUI before client input");
                 guestChest = true;
                 mark("chest-client-opened.txt");
+                return;
             }
+            BlockPos chest = new BlockPos(2, 7, 0);
+            aim(mc, visible, chest);
+            var hit = ShipSailCapture.multiplayerHit(mc, visible);
+            if (positionedTicks % 40 == 0) {
+                System.out.println("SHIP_MP_GUEST_CHEST tick=" + positionedTicks
+                        + " hit=" + hit + " screen=" + mc.screen
+                        + " player=" + mc.player.position() + " ship=" + visible.position()
+                        + " cargo=" + visible.movingCargoView() + " attempts=" + chestAttempts);
+            }
+            // Wait for the synchronized vessel and a real reach ray, not a fixed
+            // login-relative tick. Repeat input only while no container opened.
+            if (positionedTicks > 25 && mc.screen == null && hit != null
+                    && hit.cell().equals(chest) && guestTicks - lastChestAttempt >= 20
+                    && chestAttempts < 5) {
+                chestClicked = true;
+                chestAttempts++;
+                lastChestAttempt = guestTicks;
+                System.out.println("SHIP_MP_GUEST_CHEST_CLICK " + chestAttempts + " " + hit);
+                net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey());
+            }
+            if (positionedTicks > 360)
+                throw new AssertionError("Chest did not open during movement: attempts="
+                        + chestAttempts + " hit=" + hit + " player=" + mc.player.position()
+                        + " ship=" + visible.position() + " screen=" + mc.screen);
             return;
         }
         if (marker("door-ready.txt") && !doorClicked) {
             aim(mc, visible, BlockPos.of(JsonParser.parseString(Files.readString(
                     OUT.getParent().resolve("frames/checkpoint.json")))
                     .getAsJsonObject().get("door").getAsLong()));
-            if (guestTicks > 75 && mc.screen == null) {
+            var hit = ShipSailCapture.multiplayerHit(mc, visible);
+            BlockPos expected = BlockPos.of(JsonParser.parseString(Files.readString(
+                    OUT.getParent().resolve("frames/checkpoint.json")))
+                    .getAsJsonObject().get("door").getAsLong());
+            if (guestTicks > 75 && mc.screen == null && hit != null
+                    && hit.cell().equals(expected)) {
                 doorClicked = true;
                 net.minecraft.client.KeyMapping.click(mc.options.keyUse.getKey());
                 mark("door-client-clicked.txt");

@@ -487,6 +487,15 @@ public final class ShipSailCapture {
                 standing.z(), yaw, pitch);
     }
 
+    static org.slavicmyths.ships.ShipMovingCargoTarget.Hit multiplayerHit(
+            Minecraft mc, FirstShipEntity visible) {
+        Vec3 eye = mc.player.getEyePosition();
+        return org.slavicmyths.ships.ShipMovingCargoTarget.hit(visible, eye,
+                eye.add(mc.player.getLookAngle().scale(5D)),
+                ShipModularBlockHull.localVisualPalette(blueprint(new Case(4, 3)),
+                        ShipModularBlockHull.decodeVisibleCargo(visible.movingCargoView())));
+    }
+
     private static void aimClientAt(Minecraft mc, BlockPos local) {
         FirstShipEntity visible = mc.level.getEntity(expectedShipId)
                 instanceof FirstShipEntity ship ? ship : null;
