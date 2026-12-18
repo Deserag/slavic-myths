@@ -40,7 +40,8 @@
       "status": "PARTIALLY_VERIFIED",
       "summary": "Coplanar weapon model surfaces; three targeted audits passed, full current SHA and art review pending",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630",
-      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50004653577"
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154362357051",
+      "next": "151/151 scoped automated visual captures on 96879f593ea9b72cc469743173ce3341a8946fe7; owner art review and unresolved renderer exclusions remain."
     },
     {
       "id": "QA-D005",
@@ -63,7 +64,7 @@
       "summary": "Boss matrix stage 1: no client receipt after requesting first Magister attack; later cases blocked",
       "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
-      "next": "Both clients StartTracking, but native resident was DISCARDED at full 2400 HP immediately after Peaceful transition. Candidate test retains Normal and protects survival fixture players only, fails immediately on disappearance: https://github.com/Deserag/slavic-myths/actions/runs/50052268460. Product vs test cause still unverified."
+      "next": "Both clients StartTracking, but native resident was DISCARDED at full 2400 HP immediately after Peaceful transition. Candidate test retains Normal and protects survival fixture players only, fails immediately on disappearance: https://github.com/Deserag/slavic-myths/actions/runs/50052268460. Product vs test cause still unverified. Repeat was blocked at client bootstrap (liblwjgl_stb.so), not a new boss verdict. Shared launcher isolation retest https://github.com/Deserag/slavic-myths/actions/runs/50230282847."
     },
     {
       "id": "QA-D007",
@@ -98,18 +99,19 @@
       "summary": "Dedicated maritime suite unexpected client disconnect at stage 3; restart not reached",
       "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
-      "next": "Actual server crew drift from local Z -7 to -15.69598, then floating kick; physical support probe passed. Candidate client relative movement payload, server validation and vanilla movement handling, reset native movement baseline after hull transport; protocol 2.6.7. Retest https://github.com/Deserag/slavic-myths/actions/runs/50052749051. No claim of fix until real TCP passes."
+      "next": "Actual server crew drift from local Z -7 to -15.69598, then floating kick; physical support probe passed. Candidate client relative movement payload, server validation and vanilla movement handling, reset native movement baseline after hull transport; protocol 2.6.7. Retest https://github.com/Deserag/slavic-myths/actions/runs/50052749051. No claim of fix until real TCP passes. Old repeat blocked by javac hasRot(); new real TCP run https://github.com/Deserag/slavic-myths/actions/runs/50230287615."
     },
     {
       "id": "QA-D010",
       "area": "07-visual",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Historical full weapon capture part-06 incomplete batch; no current full SHA confirmation",
       "commit": "086f2f7f3465b267f21c7ea7b9430bd25c2ce873",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50001953630/job/154130752876",
-      "next": "Inspect partial capture artifacts and rerun full visual audit on final candidate; preserve historical failures."
+      "next": "151/151 scoped visual variants receipted on 96879f593ea9b72cc469743173ce3341a8946fe7; manual artistic acceptance separate.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154362357051"
     },
     {
       "id": "QA-WEAPON-TROPHY-001",
@@ -208,33 +210,36 @@
       "area": "03-equipment",
       "classification": "test_contract",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "EQ-W21 uses max HP 1000, ClassControl.resistant returns true at >=100, thus first mark cannot be applied; EQ-W25 shares same fixture mistake.",
       "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
-      "next": "Corrected control fixtures to 80 HP and refill between isolated native hits in e7143ef9208b8d81c0704a0a546e8851da39febc; await rerun."
+      "next": "189/189 accessory native tests; EQ-W21 and EQ-W25 mapped to native GameTests in exact-SHA preflight.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606330"
     },
     {
       "id": "QA-WEAPON-RIFT-001",
       "area": "03-equipment",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "EQ-W23 delayed rift target damage 0 vs 29.4.",
       "commit": "5f31271a64b349617b09e334a60c206a8b0c6470",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50037401065/job/154250474153",
-      "next": "e7143ef9208b8d81c0704a0a546e8851da39febc: persistent loaded targets, verify actual pending target/due/damage and pre/post tick diagnostics; preserve 29.4 expectation. Determine product vs synthetic owner/tick fixture."
+      "next": "WC-01..04 actual TCP delayed damage 38.22/29.4 HP, no early hit, radius and allies respected; 189/189 native also passed.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606052"
     },
     {
       "id": "QA-WEAPON-CONSTELLATIONS-001",
       "area": "03-equipment",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "EQ-W28 successful three casts, first delayed star rain 0 HP instead of 12 HP; same synthetic-player delayed effect limitation as EQ-W23 is possible, not confirmed.",
       "commit": "c18ff9cb43c22bf2488100c5ee02b30ec0113709",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50038435753/job/154254019946",
-      "next": "Compare latest native diagnostics and reproduce on actual connected player with natural ticks; preserve 12 HP expectation."
+      "next": "WC-05/06 real TCP natural three-star damage exactly 36 HP; native also passed.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606052"
     },
     {
       "id": "QA-D014",
@@ -277,55 +282,60 @@
       "area": "03-equipment",
       "classification": "product",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "EQ-W33: End resonator ignores spellcaster headband reduction, actual 160 vs 120 ticks. EndWeaponSkills.cast bypasses shared ExchangeAccessoryEffects.skillCooldown.",
       "commit": "b8168939237be3adf91d4ec65f77f5c9246535cb",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50039464669/job/154257549311",
-      "next": "8fb99983bc52b7bd3f3bf30ae8eb0af94119acdc routes End weapon cast through shared cooldown helper then existing armor modifier; confirm EQ-W33 160/144/120/108 and TCP WC-08. Other weapon families not modified. Original patch blocked javac on helper visibility; now routed via public facade. Runtime verdict still pending."
+      "next": "WC-08 independent cooldown 120/160; EQ-W33 native matrix passed in 189/189.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606052"
     },
     {
       "id": "QA-WEAPON-FORM-COMPILE-001",
       "area": "03-equipment",
       "classification": "test_contract",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "New form fixture compilation error Tag cannot be converted to CompoundTag; prevents runtime tests.",
       "commit": "4941ab3715acb0360eb74fd7724e3a3c43171dc1",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50040220225/job/154260155749",
-      "next": "30e1d097910cd7ed9b2481ff100d1a8947a4f259 uses explicit CompoundTag cast as existing lifecycle fixture. Await compile and actual runtime."
+      "next": "Native 189/189 including mapped form fixtures; no compilation failure on 96879f593ea9b72cc469743173ce3341a8946fe7.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606330"
     },
     {
       "id": "QA-WEAPON-TCP-NATIVES-001",
       "area": "03-equipment",
       "classification": "infrastructure",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "One of two simultaneously launched clients failed at early LWJGL native liblwjgl_stb.so extraction/load, then lifecycle driver timed out.",
       "commit": "6ab34d11461d86a1f80427a52282718fd835a297",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50042289709/job/154267306360",
-      "next": "Isolate each weapon TCP client's LWJGL extraction path and JVM temporary directory; fail promptly on abnormal A exit. Shared extraction race is a hypothesis, not a proven root cause. Rerun."
+      "next": "10/10 weapon lifecycle with two clients, isolated extraction. Separate boss launcher issue tracked independently.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606080"
     },
     {
       "id": "QA-WEAPON-VISUAL-CAPTURE-001",
       "area": "03-equipment",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Visual smoke stopped at first incomplete capture batch, actual cause unavailable in console summary.",
       "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275158623",
-      "next": "Print per-batch console tails on failure, preserve complete artifacts and exact frame criteria; diagnose before changing models."
+      "next": "13 visual shards and aggregate 151/151 scoped captures. No manual art acceptance.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154362357051"
     },
     {
       "id": "QA-WEAPON-END-COOLDOWN-COMPILE-001",
       "area": "03-equipment",
       "classification": "product",
       "severity": "critical",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "EndWeaponSkills cooldown patch calls package-private ExchangeAccessoryEffects from another package; production compilation blocked.",
       "commit": "30e1d097910cd7ed9b2481ff100d1a8947a4f259",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044573801/job/154275159131",
-      "next": "Use public ExchangeAccessories.skillCooldown(p,held,key,magic,ticks) existing facade. Formula unchanged; require javac and EQ-W33 rerun."
+      "next": "Public facade compile and native regression PASS on 96879f593ea9b72cc469743173ce3341a8946fe7.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606330"
     },
     {
       "id": "QA-D017",
@@ -333,9 +343,10 @@
       "area": "12-release",
       "classification": "test_contract",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044251742",
-      "next": "Parse URL query, verify exact page and preserve failure-on-page-two assertion: https://github.com/Deserag/slavic-myths/actions/runs/50052260005"
+      "next": "13/13 gate unit tests; not an actual release candidate PASS.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50052260005"
     },
     {
       "id": "QA-D018",
@@ -345,7 +356,7 @@
       "severity": "major",
       "status": "OPEN",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50042803801/job/154269064798",
-      "next": "Atomic server-thread tick and speed sample; same <=0.01 speed threshold, bounded 120-tick coast including input expiry, diagnostics; https://github.com/Deserag/slavic-myths/actions/runs/50052902817"
+      "next": "Atomic server-thread tick and speed sample; same <=0.01 speed threshold, bounded 120-tick coast including input expiry, diagnostics; https://github.com/Deserag/slavic-myths/actions/runs/50052902817 Old repeat blocked by javac; new client capture https://github.com/Deserag/slavic-myths/actions/runs/50230075214."
     },
     {
       "id": "QA-D019",
@@ -353,9 +364,41 @@
       "area": "12-release",
       "classification": "product",
       "severity": "blocker",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50044079831",
-      "next": "Parallel weapon owner already routed via public ExchangeAccessories facade 96879f593ea9b72cc469743173ce3341a8946fe7. Verify https://github.com/Deserag/slavic-myths/actions/runs/50051368817 and archive https://github.com/Deserag/slavic-myths/actions/runs/50053345195, upgrade https://github.com/Deserag/slavic-myths/actions/runs/50053356561. Historical SHA fails; current compile not yet confirmed."
+      "next": "Old package-private helper blocker fixed and verified on 96879f593ea9b72cc469743173ce3341a8946fe7; later unrelated moving-deck compiler issue tracked separately.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154362357051"
+    },
+    {
+      "id": "QA-D020",
+      "area": "01-build",
+      "classification": "product",
+      "severity": "blocker",
+      "status": "OPEN",
+      "summary": "Moving deck packet candidate used nonexistent ServerboundMovePlayerPacket.hasRot() in 1.21.1; seven jobs blocked before runtime",
+      "commit": "7766b183aabcabdbaaeb35caa659f20c7c62aad2",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50052749051/job/154303120082",
+      "next": "d220d6f6e13625779703d4ed332bc8374c581aa2 detects PosRot subtype for position-bearing packets; verify production https://github.com/Deserag/slavic-myths/actions/runs/50230075223 and maritime https://github.com/Deserag/slavic-myths/actions/runs/50230075214."
+    },
+    {
+      "id": "QA-D021",
+      "area": "09-multiplayer",
+      "classification": "test_infrastructure",
+      "severity": "blocker",
+      "status": "OPEN",
+      "summary": "Boss TCP retry client failed before connecting with missing liblwjgl_stb.so",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50052268460/job/154301455277",
+      "next": "Isolated LWJGL extraction and tmpdir per client in shared launcher (7e2317470b2e0753a9837d00110a6b505be750bd); race suspected, not proven. Retest https://github.com/Deserag/slavic-myths/actions/runs/50230282847."
+    },
+    {
+      "id": "QA-D022",
+      "area": "12-release",
+      "classification": "test_infrastructure",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Central QA index rejected explicit NOT_TESTED planned inventory entries",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50066360961/job/154350018955",
+      "next": "a83318d47b193c1d00e26c5be0df0164226d45d0 allows PLANNED and NOT_TESTED only; neither implies PASS. Verify new index self-test and evidence refresh."
     }
   ]
 }
