@@ -43,6 +43,7 @@ jobs:
           ./gradlew --no-daemon --max-workers=1 -I tools/end-lighthouse-qa.gradle runLighthouseQa -PendNaturalRoutesQaOnly -PlighthouseQaDir=qa/output/end-routes/world-${QA_SEED} -PlighthouseQaSeed=${QA_SEED} --console=plain 2>&1 | tee qa/output/end-routes/console.log
           grep -F "END_ACADEMY_ROUTES_PASS seed=${QA_SEED} routes=4" qa/output/end-routes/console.log
           grep -F "END_KOSCHEI_ROUTES_PASS seed=${QA_SEED} routes=10" qa/output/end-routes/console.log
+          grep -F "END_HOME_SPACING_PASS seed=${QA_SEED} cells=289" qa/output/end-routes/console.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

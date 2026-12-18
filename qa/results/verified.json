@@ -700,6 +700,27 @@
       "commit": "551d9c9fe4c8884df31c3fc93a5f58de2d12e618",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922504336",
       "scope": "57/57 required GameTests; steppe pair damage and cooldown extension added later, not included."
+    },
+    {
+      "name": "Survival chain from empty inventory",
+      "status": "PASS",
+      "commit": "bc0a8d4e77046d26f187cfa285e37233dca10f7c",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50232306943/job/154924997761",
+      "scope": "5/5 native cases, SURVIVAL_ZERO_INVENTORY PASS: 6 logs, 11 stone, 2 earned tools, 1 furnace, 8 birch bark, no provided items. Blocks and other case inputs prepared; not a natural world survival campaign."
+    },
+    {
+      "name": "Weapon loadout targeted visuals",
+      "status": "PASS",
+      "commit": "551d9c9fe4c8884df31c3fc93a5f58de2d12e618",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922504394",
+      "scope": "Six IDs real client capture, geometry strict validation, art_review=required. All three loadout workflow jobs passed."
+    },
+    {
+      "name": "Independent random-spread survey Nether seed 30001",
+      "status": "PASS",
+      "commit": "75f2ec92c4751f047119625d0486cd986b3e5843",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50231671763/job/154922923940",
+      "scope": "One of six matrix jobs passed bounded native survey and independent source-configured random_spread validation; rare absent types remain INCONCLUSIVE. No global rarity or full matrix claim."
     }
   ]
 }

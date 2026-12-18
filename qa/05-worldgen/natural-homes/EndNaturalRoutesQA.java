@@ -12,9 +12,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.slavicmyths.world.dimensions.end.EndNaturalHomesLayout;
+import org.slavicmyths.world.dimensions.end.EndRegionLayout;
 import org.slavicmyths.world.dimensions.end.EndNaturalHomesLayout.Kind;
 import org.slavicmyths.world.dimensions.end.EndNaturalHomesLayout.Site;
 import org.slavicmyths.world.dimensions.end.academy.AcademyCampusPlan;
@@ -44,8 +46,13 @@ public final class EndNaturalRoutesQA {
     }
     private static double radial(BlockPos p){return Math.hypot(p.getX(),p.getZ());}
     private interface Floor {BlockState at(BlockPos local);}
+    // Standing survival player (0.6 x 1.8 blocks), excluding dynamic mobs.
+    private static boolean clearBody(ServerLevel w,double x,double feetY,double z){
+        var body=new AABB(x-.3,feetY+.0001,z-.3,x+.3,feetY+1.8,z+.3);
+        return !w.getBlockCollisions(null,body).iterator().hasNext();
+    }
     private static void route(ServerLevel w,Site site,String id,int first,int last,IntFunction<BlockPos> point,Floor expected,List<String> failures){
-        int tested=0,bad=0;var chunks=new HashSet<Long>();var examples=new ArrayList<String>();BlockPos previous=null;
+        int tested=0,bad=0,bodySamples=0;var chunks=new HashSet<Long>();var examples=new ArrayList<String>();BlockPos previous=null;
         for(int q=first;q<=last;q++){
             var local=point.apply(q);var pos=site.origin().offset(local);
             int cx=pos.getX()>>4,cz=pos.getZ()>>4;long key=((long)cx<<32)|(cz&0xffffffffL);
@@ -61,11 +68,74 @@ public final class EndNaturalRoutesQA {
             for(int y=1;y<=2;y++)if(!chunk.getBlockState(pos.above(y)).isAir()){
                 ok=false;if(examples.size()<8)examples.add("blocked headroom "+pos.above(y).toShortString()+" "+chunk.getBlockState(pos.above(y)));
             }
-            if(previous!=null&&Math.abs(local.getY()-previous.getY())>1){ok=false;if(examples.size()<8)examples.add("step too high at "+pos.toShortString());}
+            bodySamples++;
+            if(!clearBody(w,pos.getX()+.5,pos.getY()+1D,pos.getZ()+.5)){
+                ok=false;if(examples.size()<8)examples.add("standing body collision "+pos.toShortString());
+            }
+            if(previous!=null){
+                int dx=local.getX()-previous.getX(),dz=local.getZ()-previous.getZ();
+                if(Math.abs(dx)+Math.abs(dz)!=1||Math.abs(local.getY()-previous.getY())>1){
+                    ok=false;if(examples.size()<8)examples.add("non-walkable step "+previous+" -> "+local);
+                }
+                // Independent collision shape sweep at quarter-block intervals.
+                // At a one-block change, use the upper standing height to test
+                // the horizontal part of a step/jump; not a claim of input physics.
+                var from=site.origin().offset(previous);
+                double feet=Math.max(from.getY(),pos.getY())+1D;
+                for(int sample=1;sample<4;sample++){
+                    double progress=sample/4D;
+                    bodySamples++;
+                    if(!clearBody(w,from.getX()+.5+dx*progress,feet,from.getZ()+.5+dz*progress)){
+                        ok=false;if(examples.size()<8)examples.add("swept body collision "+from+" -> "+pos+" @ "+progress);
+                    }
+                }
+            }
             previous=local;tested++;if(!ok)bad++;
         }
-        System.out.println("END_ROUTE_RESULT seed="+w.getSeed()+" kind="+site.kind()+" id="+id+" checked="+tested+" chunks="+chunks.size()+" failures="+bad+" origin="+site.origin()+" examples="+examples);
+        System.out.println("END_ROUTE_RESULT seed="+w.getSeed()+" kind="+site.kind()+" id="+id+" checked="+tested+" chunks="+chunks.size()+" body_samples="+bodySamples+" failures="+bad+" origin="+site.origin()+" examples="+examples);
         if(bad>0||tested==0||chunks.isEmpty())failures.add(id+" "+bad+"/"+tested+" "+examples);
+    }
+    @GameTest(template="empty",timeoutTicks=300)
+    public static void naturalHomeGridSpacing(GameTestHelper t){
+        var w=end(t); long seed=w.getSeed();
+        // Documented layout contract: 3 x 3 regions of 1024 blocks per grid,
+        // centers at +512; exclude the inner 2550 radius and reserved biomes.
+        var sites=new ArrayList<Site>();int empty=0,academy=0,koschei=0;
+        for(int gz=-8;gz<=8;gz++)for(int gx=-8;gx<=8;gx++){
+            int x=gx*3072,z=gz*3072;
+            var site=EndNaturalHomesLayout.at(seed,x,z);
+            for(int dx:new int[]{0,1536,3071})for(int dz:new int[]{0,1536,3071})
+                t.assertTrue(site.equals(EndNaturalHomesLayout.at(seed,x+dx,z+dz)),
+                        "inconsistent site within grid "+gx+","+gz);
+            if(site.isEmpty()){empty++;continue;}
+            var v=site.get();var p=v.origin();var bounds=v.bounds();
+            t.assertTrue(Math.floorDiv(p.getX(),3072)==gx&&Math.floorDiv(p.getZ(),3072)==gz,
+                    "site outside owning cell "+v);
+            t.assertTrue(Math.floorMod(p.getX(),1024)==512&&Math.floorMod(p.getZ(),1024)==512,
+                    "site not at region center "+v);
+            t.assertTrue(radial(p)>=2550,"site inside excluded central radius "+v);
+            t.assertTrue(EndRegionLayout.reservedKind(seed,Math.floorDiv(p.getX(),1024),
+                    Math.floorDiv(p.getZ(),1024))==EndRegionLayout.Kind.VANILLA,
+                    "natural site overlaps reserved custom biome "+v);
+            t.assertTrue(bounds.minY()>=0&&bounds.maxY()<256,"site outside End build height "+v);
+            t.assertTrue(EndNaturalHomesLayout.overlaps(seed,bounds),"site not recognized by overlap guard "+v);
+            if(v.kind()==Kind.ACADEMY)academy++;else koschei++;
+            sites.add(v);
+        }
+        double nearest=Double.POSITIVE_INFINITY,cross=Double.POSITIVE_INFINITY;
+        for(int i=0;i<sites.size();i++)for(int j=i+1;j<sites.size();j++){
+            var a=sites.get(i);var b=sites.get(j);
+            double separation=Math.hypot((double)a.origin().getX()-b.origin().getX(),
+                    (double)a.origin().getZ()-b.origin().getZ());
+            t.assertTrue(separation>=1024&&!a.bounds().intersects(b.bounds()),
+                    "natural home spacing/overlap violation "+a+" vs "+b);
+            nearest=Math.min(nearest,separation);
+            if(a.kind()!=b.kind())cross=Math.min(cross,separation);
+        }
+        t.assertTrue(academy>0&&koschei>0,"bounded seed missed one home kind");
+        System.out.println("END_HOME_SPACING_PASS seed="+seed+" cells=289 academy="+academy
+                +" koschei="+koschei+" empty="+empty+" nearest="+nearest+" cross_kind_nearest="+cross);
+        t.succeed();
     }
     @GameTest(template="empty",timeoutTicks=2400)
     public static void naturalAcademyConnectors(GameTestHelper t){
