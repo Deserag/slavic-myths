@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/qa-maritime-dedicated.yml'
       - 'qa/09-multiplayer/maritime/dedicated/**'
+      - 'qa/09-multiplayer/driver.py'
       - 'src/main/java/org/slavicmyths/ships/**'
       - 'src/main/resources/slavicmyths.ships.mixins.json'
   workflow_dispatch:
