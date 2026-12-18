@@ -60,11 +60,12 @@
       "area": "09-multiplayer",
       "classification": "unverified_product_or_fixture",
       "severity": "blocker",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Boss matrix stage 1: no client receipt after requesting first Magister attack; later cases blocked",
       "commit": "f1e8b2077cb357257feb72c0926e0efbf390dd6e",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50010498703/job/154158668182",
-      "next": "Both clients StartTracking, but native resident was DISCARDED at full 2400 HP immediately after Peaceful transition. Candidate test retains Normal and protects survival fixture players only, fails immediately on disappearance: https://github.com/Deserag/slavic-myths/actions/runs/50052268460. Product vs test cause still unverified. Repeat was blocked at client bootstrap (liblwjgl_stb.so), not a new boss verdict. Shared launcher isolation retest https://github.com/Deserag/slavic-myths/actions/runs/50230282847."
+      "next": "Two-client 17/17 staged native boss regression on 3338ee1115cbda9b3a709e7124b0c65729f0549f. Full natural Academy/Koschei traversal remains open.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50230282847/job/154918426061"
     },
     {
       "id": "QA-D007",
@@ -95,11 +96,12 @@
       "area": "09-multiplayer",
       "classification": "product",
       "severity": "blocker",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Dedicated maritime suite unexpected client disconnect at stage 3; restart not reached",
       "commit": "7a3bfdb167eca60bdb6adc2579df10210f983532",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50020102486/job/154191086712",
-      "next": "Actual server crew drift from local Z -7 to -15.69598, then floating kick; physical support probe passed. Candidate client relative movement payload, server validation and vanilla movement handling, reset native movement baseline after hull transport; protocol 2.6.7. Retest https://github.com/Deserag/slavic-myths/actions/runs/50052749051. No claim of fix until real TCP passes. Old repeat blocked by javac hasRot(); new real TCP run https://github.com/Deserag/slavic-myths/actions/runs/50230287615."
+      "next": "Dedicated 9/9 actual TCP scoped ship and new-process crew/cargo restart passed. Integrated-world moving cargo interaction is separate QA-D024.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50230287615/job/154918438720"
     },
     {
       "id": "QA-D010",
@@ -130,11 +132,12 @@
       "area": "03-equipment",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Existing commander summon health check reports 20 instead of 26 HP on accessory job with new loadout tests; cause unknown; previous run passed. Separate RPG class owner should reproduce in isolation.",
       "commit": "4aa4c96226d773728da953c62143eb72a691e758",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50027768322/job/154217332306",
-      "next": "Reproduced also at 2c851fa4: https://github.com/Deserag/slavic-myths/actions/runs/50028108210/job/154218501707. Separate class owner; inspect actual summon ownership/attribute refresh and fixture isolation. Reproduced on ba1ff53be1bc381df4e7e920b3132328df6dde54 in https://github.com/Deserag/slavic-myths/actions/runs/50034933768/job/154241972993 (only failure of 163). Class progression owner; not modified by weapon QA."
+      "next": "190/190 native; two owners, four refresh checkpoints, actual creature health/damage, belt transfer and removal. No real TCP combat claim.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922503894"
     },
     {
       "id": "QA-WEAPON-FROST-001",
@@ -191,7 +194,7 @@
       "summary": "Native inventory: 40/189 weapon-role IDs have no category, no sockets, no admitted runes; two End support relics are documented exceptions, 38 need individual contract review.",
       "commit": "8ac6a1f123f8afe70807b362c44a0f679444e709",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50030490534/job/154226676830",
-      "next": "See qa/03-equipment/WEAPON_RUNE_ADMISSION_AUDIT_20261217.md; verify family design before changing rune balance."
+      "next": "Added independent historical 38-ID admission transaction check; native suite PASS https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922503894. Current transaction behavior validated, 38 family design decisions remain open; no new rune category or slots granted."
     },
     {
       "id": "QA-D013",
@@ -354,9 +357,10 @@
       "area": "09-multiplayer",
       "classification": "unverified_product_or_fixture",
       "severity": "major",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50042803801/job/154269064798",
-      "next": "Atomic server-thread tick and speed sample; same <=0.01 speed threshold, bounded 120-tick coast including input expiry, diagnostics; https://github.com/Deserag/slavic-myths/actions/runs/50052902817 Old repeat blocked by javac; new client capture https://github.com/Deserag/slavic-myths/actions/runs/50230075214."
+      "next": "Isolated singleplayer receipt demonstrates actual idle server and client speed = 0.0 with no residual blocks, then actual restart. Overall job FAIL on independent two-client chest stage QA-D024; no manual visual acceptance.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50230075214/job/154917769969"
     },
     {
       "id": "QA-D019",
@@ -386,10 +390,11 @@
       "area": "09-multiplayer",
       "classification": "test_infrastructure",
       "severity": "blocker",
-      "status": "OPEN",
+      "status": "FIXED_VERIFIED",
       "summary": "Boss TCP retry client failed before connecting with missing liblwjgl_stb.so",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50052268460/job/154301455277",
-      "next": "Isolated LWJGL extraction and tmpdir per client in shared launcher (7e2317470b2e0753a9837d00110a6b505be750bd); race suspected, not proven. Retest https://github.com/Deserag/slavic-myths/actions/runs/50230282847."
+      "next": "Actual two clients completed 17/17 with isolated launcher; historical extraction-race cause not proven.",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50230282847/job/154918426061"
     },
     {
       "id": "QA-D022",
@@ -400,6 +405,27 @@
       "summary": "Central QA index rejected explicit NOT_TESTED planned inventory entries",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50066360961/job/154350018955",
       "next": "a83318d47b193c1d00e26c5be0df0164226d45d0 allows PLANNED and NOT_TESTED only; neither implies PASS. Verify new index self-test and evidence refresh."
+    },
+    {
+      "id": "QA-D023",
+      "area": "10-persistence",
+      "classification": "test_contract",
+      "severity": "major",
+      "status": "FIXED_VERIFIED",
+      "summary": "Initial disk recovery checked old removal flags before asynchronous removal completed",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50230298202",
+      "verification": "https://github.com/Deserag/slavic-myths/actions/runs/50232077859/job/154924233932",
+      "next": "Same 1800-tick deadline, wait for all four required conditions; 8/8 PASS. No weakened checks."
+    },
+    {
+      "id": "QA-D024",
+      "area": "09-multiplayer",
+      "classification": "unverified_product_or_fixture",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Integrated world two-client moving cargo test timed out after guest position; chest GUI and later door/walk/jump not verified",
+      "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50230075214/job/154917769969",
+      "next": "Candidate 1ed61f8f21af455045f7cc2f3842eec3a016fe5a waits for exact detached-palette reach hit, permits bounded actual use-key retries and logs guest state; duplicate server positioning tasks guarded. No direct server GUI fallback. Retest https://github.com/Deserag/slavic-myths/actions/runs/50232806783."
     }
   ]
 }

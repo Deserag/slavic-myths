@@ -623,6 +623,83 @@
       "commit": "d220d6f6e13625779703d4ed332bc8374c581aa2",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230075223",
       "scope": "Clean Java 21 build and actual production JAR uploaded. 19,565 source resources; 19,488 unified class checks across 93 classes and 372 skills; 199 weapons, 298 models, 308 HUD icons, zero weapon presentation issues. Dedicated/visual runtime and compatibility remain separate."
+    },
+    {
+      "name": "Dedicated real TCP boss matrix",
+      "status": "PASS",
+      "commit": "3338ee1115cbda9b3a709e7124b0c65729f0549f",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230282847/job/154918426061",
+      "scope": "17/17: two actual TCP clients; all Magister phases, global room completion, all Koschei phases, ordinary blade refused final defeat, consumed one real needle, both contributors receive victory. Staged HP and retaliation suppression; not a natural complete battle."
+    },
+    {
+      "name": "Dedicated maritime crew and restart",
+      "status": "PASS",
+      "commit": "aa8d3c2f108abac4bc4df90a1a28b31e496591d8",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230287615/job/154918438720",
+      "scope": "9/9; actual TCP captain and guest, unauthorized helm refusal, supported moving deck, preserved ship/chest UUID and crew after real second JVM, guest local Z -7.086 underway and -7.885 restored. Scoped vessel."
+    },
+    {
+      "name": "Native ocean regression",
+      "status": "PASS",
+      "commit": "d220d6f6e13625779703d4ed332bc8374c581aa2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230075214/job/154917769460",
+      "scope": "34/34 required GameTests, native scope only."
+    },
+    {
+      "name": "Isolated visual ship interactions and TCP attempt",
+      "status": "FAIL",
+      "commit": "d220d6f6e13625779703d4ed332bc8374c581aa2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230075214/job/154917769969",
+      "scope": "Singleplayer 72 frames, motion turn/idle/restart, server and client idle speed 0.0, chest/door/block/placement and fresh world relog passed. Two-client TCP logs show guest login and positioned markers but no chest GUI marker; host timeout. Do not equate dedicated sailing PASS with integrated-world interactions."
+    },
+    {
+      "name": "Clean production JAR runtime",
+      "status": "PASS",
+      "commit": "8009f6e8b72ada7333b02c148dc3bb9a01e4993f",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230292048/job/154918453191",
+      "scope": "14 checks, fresh install actual audited JAR with NeoForge and Curios only; Overworld and Nether; same save reopened in fresh process."
+    },
+    {
+      "name": "Earlier Minecraft 1.21.1 build world upgrade",
+      "status": "PASS",
+      "commit": "c7363435e64acd4ffc7a6e800e6dc5db2cb8f464",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230294507/job/154918461610",
+      "scope": "4/4 ITEM_A ITEM_B BLOCK ENTITY checks in genuine previous JAR world copied and reopened under current production JAR; baseline ce58b6766fde3d793febbcf31299008af97706de. Not a pre-port or player's historical world."
+    },
+    {
+      "name": "Real TCP foundation restart",
+      "status": "PASS",
+      "commit": "7e2317470b2e0753a9837d00110a6b505be750bd",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230194698/job/154918143799",
+      "scope": "Two real TCP clients, reconnect, same UUIDs, equipment and marker survive new process. No combat or ship claim."
+    },
+    {
+      "name": "Actual disk recovery initial unload attempt",
+      "status": "FAIL",
+      "commit": "bc6c591d0438f2fff472c6a2369ea632ab8b94c0",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50230298202",
+      "scope": "REC-01 succeeded; REC-02 stopped before new JVM. Lookup absent but old object removal flags had not both been observed."
+    },
+    {
+      "name": "Actual disk recovery after asynchronous unload observation",
+      "status": "PASS",
+      "commit": "f0c2f88e240a84c7048b24567769167b988ba3c0",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50232077859/job/154924233932",
+      "scope": "8/8; actual unloaded chunk and resident, old instances removed, new instances preserve state, explicit flush then SIGKILL (-9), second JVM recovers items/identity and SavedData, paid processing and ritual complete exactly once. No preservation claim for unflushed data."
+    },
+    {
+      "name": "Native two-owner commander and regional rune transactions",
+      "status": "PASS",
+      "commit": "551d9c9fe4c8884df31c3fc93a5f58de2d12e618",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922503894",
+      "scope": "190/190 required GameTests. COMMANDER_PROBE confirms 2 owners and 4 native refresh checkpoints, transfer from 20/26 HP, damage/health cleanup. Regional admission transaction test is included: verifies current contracts incl. refusing unauthorized socket/forge without state loss. Design of 38 unresolved IDs is not approved by this PASS."
+    },
+    {
+      "name": "Native weapons regression",
+      "status": "PASS",
+      "commit": "551d9c9fe4c8884df31c3fc93a5f58de2d12e618",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50231543937/job/154922504336",
+      "scope": "57/57 required GameTests; steppe pair damage and cooldown extension added later, not included."
     }
   ]
 }
