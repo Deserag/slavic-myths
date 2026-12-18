@@ -39,6 +39,9 @@ on:
       - QA End progression authority
       - QA End natural homes census
       - QA targeted weapon geometry fixes
+      - QA weapon final acceptance
+      - QA actual disk recovery and chunk unload
+      - QA release archive and clean install
     types: [completed]
     branches: [main]
 permissions:
