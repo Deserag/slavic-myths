@@ -131,9 +131,14 @@ public final class DiskRecovery {
                 w.getServer().saveEverything(true,true,true);w.setChunkForced(CX,CZ,false);next(2);return;
             }
             if(stage==2){
-                require(ticks<1800,"Remote chunk or entity never unloaded");
-                if(loaded()||w.getEntity(RESIDENT)!=null)return;
-                check("REC-02",oldKitchen.isRemoved()&&oldResident.isRemoved(),"actual chunk and entity unloaded from server");
+                // ChunkMap drops the accessible holder before asynchronous save/unload callbacks
+                // mark live block-entity and entity objects removed. Never reload early.
+                boolean chunkPresent=loaded(),entityPresent=w.getEntity(RESIDENT)!=null;
+                boolean blockRemoved=oldKitchen.isRemoved(),entityRemoved=oldResident.isRemoved();
+                if(ticks%100==0)System.out.println("DISK_QA_UNLOAD_WAIT tick="+ticks+" chunk="+chunkPresent+" entity="+entityPresent+" blockRemoved="+blockRemoved+" entityRemoved="+entityRemoved);
+                require(ticks<1800,"Remote chunk or entity never fully unloaded: chunk="+chunkPresent+" entity="+entityPresent+" blockRemoved="+blockRemoved+" entityRemoved="+entityRemoved);
+                if(chunkPresent||entityPresent||!blockRemoved||!entityRemoved)return;
+                check("REC-02",true,"actual chunk absent, resident absent and both old instances removed");
                 w.setChunkForced(CX,CZ,true);w.getChunk(CX,CZ);next(3);return;
             }
             if(stage==3){
