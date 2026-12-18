@@ -41,7 +41,7 @@ vs={}
 for fill in range(6):
  # Bulging cloth body with tapered shoulders, gathered neck and rope knot.
  h=5+fill*2;width=7+fill;lo=(16-width)/2
- els=[cube([lo+1,0,lo+1],[15-lo,1,15-lo],'cloth'),cube([lo,.7,lo],[16-lo,h-3,16-lo],'cloth'),cube([lo+.6,h-3,lo+.6],[15.4-lo,h-2,15.4-lo],'cloth'),cube([lo+1.3,h-2,lo+1.3],[14.7-lo,h-1,14.7-lo],'cloth'),cube([6,h-1,6],[10,h,10],'cloth'),cube([5.8,h-1.1,5.8],[10.2,h-.55,10.2],'weave'),cube([10,h-1.4,6.5],[11,h-.1,7.5],'weave')]
+ els=[cube([lo+1,0,lo+1],[15-lo,1,15-lo],'cloth'),cube([lo,.7,lo],[16-lo,h-3,16-lo],'cloth'),cube([lo+.6,h-3,lo+.6],[15.4-lo,h-2,15.4-lo],'cloth'),cube([lo+1.3,h-2,lo+1.3],[14.7-lo,h-1,14.7-lo],'cloth'),cube([6,h-1,6],[10,h,10],'cloth'),cube([5.675 if fill==0 else 5.8,h-1.1,5.675 if fill==0 else 5.8],[10.325 if fill==0 else 10.2,h-.55,10.325 if fill==0 else 10.2],'weave'),cube([10,h-1.4,6.5],[11,h-.1,7.5],'weave')]
  model('storage_sack_'+str(fill),els,{'particle':tex['cloth']});vs.update(facingVariants('storage_sack_'+str(fill),'fill='+str(fill)))
 states('storage_sack',vs)
 for name,height in [('basket',7),('large_basket',11),('produce_crate',11)]:
@@ -61,12 +61,12 @@ for opened in [False,True]:
  if opened:lid['rotation']={'origin':[8,9,15],'axis':'x','angle':45,'rescale':False}
  els.append(lid)
  for x in [3,11]:
-  els.append(cube([x,0,.8],[x+1.2,9,1.2],'metal'));strap=cube([x,9,.8],[x+1.2,11.1,15],'metal');
+  els.append(cube([x,0,.8],[x+1.2,9,1.2],'metal'));strap=cube([x,8.875,.8],[x+1.2,11.1,15.125],'metal');
   if opened:strap['rotation']=lid['rotation'].copy()
   els.append(strap)
  els.append(cube([7,6,.5],[9,9,1.3],'metal'));m='household_chest_'+str(opened).lower();model(m,els);vs.update(facingVariants(m,'open='+str(opened).lower()))
 states('household_chest',vs)
-static('wooden_barrel',[cube([2,0,2],[14,3,14],'wood'),cube([1,3,1],[15,13,15],'wood'),cube([2,13,2],[14,16,14],'wood')]+[cube([.8,y,.8],[15.2,y+1.2,15.2],'metal') for y in [2,8,13]])
+static('wooden_barrel',[cube([2,0,2],[14,3,14],'wood'),cube([1,3,1],[15,13,15],'wood'),cube([2,13.125,2],[14,16,14],'wood')]+[cube([.8,y,.8],[15.2,y+1.2,15.2],'metal') for y in [2,8,13]])
 static('wall_shelf',[cube([0,7,10],[16,9,16],'wood'),cube([2,2,13],[4,7,16],'wood'),cube([12,2,13],[14,7,16],'wood')])
 vs={}
 for half in ['lower','upper']:

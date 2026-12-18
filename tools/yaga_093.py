@@ -57,9 +57,9 @@ for id,c in colors.items():
 def cub(a,b,t):return {'from':a,'to':b,'faces':{face:{'uv':[0,0,16,16],'texture':'#'+t} for face in ['north','south','east','west','up','down']}}
 caul=[cub([2,3,2],[14,5,14],'iron'),cub([2,5,2],[14,13,4],'iron'),cub([2,5,12],[14,13,14],'iron'),cub([2,5,4],[4,13,12],'iron'),cub([12,5,4],[14,13,12],'iron'),cub([4,5,4],[12,7,12],'liquid')]
 for x in [2,11]:
- for z in [2,11]:caul.append(cub([x,0,z],[x+3,4,z+3],'iron'))
+ for z in [2,11]:caul.append(cub([x,0,z],[x+3,3,z+3],'iron'))
 for x in [0,14]:caul.append(cub([x,9,6],[x+2,12,10],'iron'))
-for z in [1,14]:caul.append(cub([6,7,z],[10,9,z+1],'binding'));caul.append(cub([7,5,z],[9,11,z+1],'bone'))
+for z in [1,14]:caul.append(cub([6,7,z],[10,9,z+1],'binding'));caul.append(cub([7,5,z-.125 if z==1 else z+.125],[9,11,z+1.125 if z==14 else z+.875],'bone'))
 herbs=[cub([6,12,6],[10,16,10],'binding')]
 for i in range(5):herbs.append(cub([3+i*2,2+(i%2),6+(i%2)*2],[5+i*2,13,8+(i%2)*2],'herbs'))
 bones=[cub([7,7,7],[9,16,9],'binding'),cub([4,3,7],[12,5,9],'bone'),cub([4,5,7],[6,6,9],'bone'),cub([10,5,7],[12,6,9],'bone'),cub([7,1,7],[9,8,9],'bone')]

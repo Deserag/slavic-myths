@@ -57,10 +57,11 @@ def generate():
             target = ASSETS / f'textures/block/{name}_{suffix}.png'
             target.parent.mkdir(parents=True, exist_ok=True)
             image.save(target)
-        elements = [cuboid([1, 1, 1], [15, 11, 15], 'wood'), cuboid([1, 11, 1], [15, 14, 15], 'wood')]
+        # Give wood, bands and rim independent depths; coplanar faces flicker during lid rotation.
+        elements = [cuboid([1, 1.125, 1], [15, 10.875, 15], 'wood'), cuboid([1, 11.125, 1], [15, 14, 15], 'wood')]
         for x in (2, 12):
-            elements.extend([cuboid([x, 0, 0.75], [x + 2, 11, 15.25], 'metal'),
-                             cuboid([x, 11, 0.5], [x + 2, 14.5, 15.5], 'metal')])
+            elements.extend([cuboid([x, 0, 0.75], [x + 2, 10.9375, 15.25], 'metal'),
+                             cuboid([x, 11.0625, 0.5], [x + 2, 14.5, 15.5], 'metal')])
         elements.extend([cuboid([0.75, 1, 0.5], [15.25, 2, 15.5], 'metal'),
                          cuboid([0.75, 10, 0.5], [15.25, 11, 15.5], 'metal'),
                          cuboid([6, 8, 0], [10, 12, 1], 'metal'),
