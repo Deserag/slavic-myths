@@ -62,6 +62,7 @@ public final class GluheyaGameTests {
         t.getLevel().addFreshEntity(boss);
         t.getLevel().addFreshEntity(wolf);
         wolf.setTarget(boss);
+        t.assertTrue(boss.canPursue(wolf),"An attacking wolf must be a legal retaliation target");
         t.assertTrue(boss.hurt(boss.damageSources().mobAttack(wolf),10F),"Wolf damage blocked");
         t.assertTrue(org.slavicmyths.entity.boss.targeting.BossThreat.recordedAttacker(boss,wolf),"Wolf was not recorded as actual attacker");
         t.assertTrue(boss.getTarget()==wolf,"Boss did not retaliate against wolf");
