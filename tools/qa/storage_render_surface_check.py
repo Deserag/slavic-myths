@@ -5,7 +5,7 @@ contact on a line or an opposite-facing joint is legal. This is a geometry gate,
 a GPU screenshot or a general test of arbitrary independently rotated meshes.
 """
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import itertools
 import json
 from pathlib import Path
@@ -20,19 +20,56 @@ EPS = 1e-6
 
 
 def pairs(elements):
-    for (i, a), (j, b) in itertools.combinations(enumerate(elements), 2):
-        # A shared pivot/rotation preserves coplanarity in world space.
-        if a.get('rotation') != b.get('rotation'):
-            continue
+    groups = defaultdict(list)
+    for index, element in enumerate(elements):
+        rotation = json.dumps(element.get('rotation'), sort_keys=True)
         for axis, directions in enumerate(FACES):
             for bound, face in zip(('from', 'to'), directions):
-                if face not in a.get('faces', {}) or face not in b.get('faces', {}):
+                if face in element.get('faces', {}):
+                    groups[rotation, axis, face, round(element[bound][axis], 6)].append((index, element))
+    for (_, axis, face, _), group in groups.items():
+        for (i, a), (j, b) in itertools.combinations(group, 2):
+            if all(min(a['to'][k], b['to'][k]) - max(a['from'][k], b['from'][k]) > EPS
+                   for k in range(3) if k != axis):
+                yield i, j, face
+
+
+def full_audit(models):
+    manifest = json.loads(Path(__file__).with_name('model_surface_overlap_baseline.json').read_text(encoding='utf-8'))
+    repaired = set(manifest['repaired_models'])
+    known = manifest['known_unverified_equipment_or_vehicle_models']
+    overlays = manifest['intentional_overlays']
+    seen, errors = set(), []
+    count = existing_count = 0
+    for folder in ('block', 'item'):
+        for path in sorted((models / folder).rglob('*.json')):
+            name = path.relative_to(models).as_posix()
+            seen.add(name)
+            count += 1
+            if name in overlays:
+                continue
+            data = json.loads(path.read_text(encoding='utf-8'))
+            elements = data.get('elements', [])
+            conflicts = list(pairs(elements))
+            if name in repaired:
+                errors.extend(f'{name}: regression {i}:{j}:{face}' for i, j, face in conflicts)
+            for i, j, face in conflicts:
+                a, b = elements[i], elements[j]
+                if a['faces'][face] == b['faces'][face] and a.get('shade', True) == b.get('shade', True):
                     continue
-                if abs(a[bound][axis] - b[bound][axis]) > EPS:
-                    continue
-                if all(min(a['to'][k], b['to'][k]) - max(a['from'][k], b['from'][k]) > EPS
-                       for k in range(3) if k != axis):
-                    yield i, j, face
+                key = f'{i}:{j}:{face}'
+                if key not in known.get(name, []):
+                    errors.append(f'{name}: new contrasting overlap {key}')
+                else:
+                    existing_count += 1
+    assert repaired <= seen, 'Missing repaired models: ' + str(repaired - seen)
+    assert count >= 6500, 'Incomplete model inventory'
+    if errors:
+        raise SystemExit('Model overlap regressions:\n' + '\n'.join(errors))
+    print(f'PASS: {count} JSON block/item models scanned, {len(repaired)} additional repaired models guarded.')
+    print(f'OPEN VISUAL QA: {existing_count} pre-existing contrasting face pairs in protected equipment/vehicle assets; not declared fixed.')
+    for name in sorted(known):
+        print('  REVIEW', name)
 
 
 def load(directory, name):
@@ -82,6 +119,8 @@ def main():
     if errors:
         raise SystemExit('Overlapping rendered surfaces:\n' + '\n'.join(errors))
     print(f'PASS: {len(files)} storage/furniture/interactive block models; five chest tiers share materials and have no coincident faces.')
+    if (args.models.parent / 'item').is_dir():
+        full_audit(args.models.parent)
 
 
 if __name__ == '__main__':
