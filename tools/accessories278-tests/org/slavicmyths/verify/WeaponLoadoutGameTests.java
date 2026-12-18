@@ -604,6 +604,70 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+    // Independent historical review list (38). This tests transaction integrity,
+    // not whether the design should grant sockets to each weapon.
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void regionalWeaponRuneAdmissionTransactions(GameTestHelper t) {
+        var ids = List.of(
+                "badlands_aspid_furnace","badlands_axe","badlands_berdysh","badlands_clay_heart","badlands_copper_crown","badlands_gold_tongs",
+                "badlands_mace","badlands_malachite_gauntlets","badlands_scythe","badlands_spear","badlands_sword","badlands_wind_horn",
+                "buried_hammer","colony_scepter","desert_glass_blade","dune_mace","four_winds_fists","hala_solar_staff","lamya_weapon",
+                "quicksand_whip","sand_sling","scorpion_double_sting","stinger_dagger",
+                "div_claws","div_staff","hyena_knuckles","jackal_daggers","polkan_axe","polkan_spear","skarapeya_blade","skarapeya_gusli","skarapeya_needle","skarapeya_whip",
+                "northern_beast_claws","silence_blades","fire_healing_staff","ice_healing_staff","seven_seas_staff");
+        t.assertTrue(ids.size()==38 && new java.util.HashSet<>(ids).size()==38,"Regional review list incomplete");
+        var p=Accessories278GameTests.player(t);
+        var gson=new com.google.gson.Gson();
+        int excluded=0,forgeable=0,installed=0;
+        for(String id:ids){
+            p.giveExperienceLevels(100);
+            var stack=runeContractStack(t,id,1);var original=stack.copy();
+            int capacity=Runes.capacity(stack);int slots=Runes.slots(stack);
+            t.assertTrue(capacity>=0&&slots==0&&Runes.list(stack).isEmpty(),"Unexpected fresh weapon state "+id);
+            var inv=new net.minecraft.world.SimpleContainer(2);
+            inv.setItem(0,stack);inv.setItem(1,new ItemStack(net.minecraft.world.item.Items.IRON_INGOT,3));
+            var compatible=new java.util.ArrayList<String>();
+            for(String rune:Runes.IDS)if(Runes.compatible(stack,rune))compatible.add(rune);
+            if(capacity==0){
+                excluded++;
+                t.assertTrue(compatible.isEmpty(),id+" zero capacity admits a rune");
+                int xp=p.experienceLevel;
+                t.assertTrue(Runes.blocker(p,inv,0)!=null&&Runes.preview(inv,0).isEmpty(),id+" zero capacity allows forging");
+                Runes.operation(p,inv,0);
+                t.assertTrue(inv.getItem(1).getCount()==3&&p.experienceLevel==xp&&ItemStack.isSameItemSameComponents(stack,original),id+" refused forge mutated resources");
+                for(String runeId:List.of("rune_of_waning","frost_rune","rune_rift_v")){
+                    inv.setItem(1,runeContractStack(t,runeId,2));
+                    t.assertTrue(Runes.blocker(p,inv,1)!=null&&Runes.preview(inv,1).isEmpty(),id+" allows "+runeId);
+                    Runes.operation(p,inv,1);
+                    t.assertTrue(inv.getItem(1).getCount()==2&&p.experienceLevel==xp&&ItemStack.isSameItemSameComponents(stack,original),id+" refused installation mutated resources");
+                }
+            }else{
+                forgeable++;
+                t.assertTrue(Runes.blocker(p,inv,0)==null&&Runes.slots(Runes.preview(inv,0))==1&&ItemStack.isSameItemSameComponents(stack,original),id+" valid first socket preview inconsistent");
+                Runes.operation(p,inv,0);
+                t.assertTrue(Runes.slots(stack)==1&&inv.getItem(1).isEmpty(),id+" actual first socket not created or wrong cost");
+                // Pick a real registered admitted rune; do not invent a family-specific design.
+                for(String rune:compatible){
+                    var key=ResourceLocation.fromNamespaceAndPath("slavicmyths",Runes.itemId(rune));
+                    if(!BuiltInRegistries.ITEM.containsKey(key))continue;
+                    var material=new ItemStack(BuiltInRegistries.ITEM.get(key),2);
+                    inv.setItem(1,material);
+                    if(Runes.blocker(p,inv,1)!=null)continue;
+                    t.assertTrue(Runes.list(Runes.preview(inv,1)).equals(List.of(rune))&&Runes.list(stack).isEmpty(),id+" installation preview mutated source");
+                    Runes.operation(p,inv,1);
+                    t.assertTrue(Runes.list(stack).equals(List.of(rune))&&inv.getItem(1).getCount()==1,id+" actual rune installation mismatch");
+                    installed++;break;
+                }
+            }
+            System.out.println("REGIONAL_RUNE_REVIEW "+gson.toJson(java.util.Map.of(
+                    "id",id,"category",Runes.category(stack),"capacity",capacity,"compatible",compatible,
+                    "no_reforging",Runes.tagged(stack,"no_reforging"),"design","REVIEW_REQUIRED")));
+        }
+        t.assertTrue(excluded+forgeable==38,"Regional admission coverage incomplete");
+        System.out.println("REGIONAL_RUNE_REVIEW_COMPLETE ids=38 zero="+excluded+" positive="+forgeable+" installations="+installed);
+        t.succeed();
+    }
+
     // EQ-W15: fixed inventory from the approved End/Academy four-socket contract,
     // not from the production classification used by capacity().
     @GameTest(template = "empty", timeoutTicks = 200)
