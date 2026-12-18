@@ -1,0 +1,17 @@
+{
+  "part": "quests",
+  "chapter": "home",
+  "section": "catalogue",
+  "title": "tales.entry.manual_story_rewards.title",
+  "icon": "slavicmyths:gift_ilya_shield",
+  "initial": 1,
+  "subjects": [],
+  "advancements": [],
+  "links": [
+    "slavicmyths:ilya_introduction",
+    "slavicmyths:dobrynya_nikitich_introduction",
+    "slavicmyths:alyosha_popovich_introduction",
+    "slavicmyths:finist_introduction",
+    "slavicmyths:book"
+  ]
+}

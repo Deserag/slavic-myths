@@ -9,5 +9,7 @@
     "recipe/slavicmyths:alyosha_call_whistle"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:manual_story_rewards"
+  ]
 }

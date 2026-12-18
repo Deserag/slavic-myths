@@ -1,0 +1,14 @@
+{
+  "part": "equipment",
+  "chapter": "catalog_weapons",
+  "section": "reference",
+  "title": "tales.entry.manual_sea_relic_rewards.title",
+  "icon": "slavicmyths:captain_sabre",
+  "initial": 1,
+  "subjects": [],
+  "advancements": [],
+  "links": [
+    "slavicmyths:cursed_captain",
+    "slavicmyths:mor_abyss_lord"
+  ]
+}
