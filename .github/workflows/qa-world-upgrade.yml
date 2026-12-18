@@ -8,6 +8,7 @@ on:
       - 'qa/11-compatibility/export-runtime.gradle'
       - 'gradle.properties'
       - 'src/main/resources/META-INF/neoforge.mods.toml'
+      - 'src/main/java/org/slavicmyths/ships/FirstShipNetwork.java'
   workflow_dispatch:
 permissions:
   contents: read
