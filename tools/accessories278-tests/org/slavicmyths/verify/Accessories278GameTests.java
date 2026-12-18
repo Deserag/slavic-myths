@@ -829,20 +829,57 @@ public final class Accessories278GameTests {
         attacker.setHealth(full);attacker.invulnerableTime=0;attacker.hurt(p.damageSources().playerAttack(p),2);near(t,full-attacker.getHealth(),2,"counter consumed once");
         before=p.position();p.getRandom().setSeed(seed);p.invulnerableTime=0;p.hurt(p.damageSources().mobAttack(attacker),2);near(t,p.position().distanceToSqr(before),0,"blink cooldown prevents repeat teleport");t.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=100) public static void commanderActualSummonHealthAndDamage(GameTestHelper t)throws Exception{
-        var p=player(t);equip(p,"belt",0,new ItemStack(item("commander_belt")));
+    @GameTest(template="empty",timeoutTicks=160) public static void commanderActualSummonHealthAndDamage(GameTestHelper t)throws Exception{
+        var p=player(t);var other=player(t);
+        equip(p,"belt",0,new ItemStack(item("commander_belt")));
         var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
-        @SuppressWarnings("unchecked") var players=(java.util.Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());players.put(p.getUUID(),p);
-        var ally=EntityType.ZOMBIE.create(t.getLevel());ally.setNoAi(true);ally.moveTo(p.position().add(2,0,0));ally.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.IRON_HELMET));ally.setHealth(10);ally.getPersistentData().putUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER,p.getUUID());ally.getPersistentData().putLong("MilitiaAccessoryUntil",t.getLevel().getGameTime()+5000);t.getLevel().addFreshEntity(ally);
-        var enemy=EntityType.ZOMBIE.create(t.getLevel());enemy.setNoAi(true);enemy.moveTo(p.position().add(4,0,0));enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);t.getLevel().addFreshEntity(enemy);
-        t.runAfterDelay(22,()->{
-            near(t,ally.getMaxHealth(),26,"commander increases actual owned summon maximum health");near(t,ally.getHealth(),13,"summon keeps health fraction instead of receiving free full heal");
-            enemy.setHealth(enemy.getMaxHealth());enemy.invulnerableTime=0;float hp=enemy.getHealth();enemy.hurt(enemy.damageSources().mobAttack(ally),2);near(t,hp-enemy.getHealth(),2.5,"commander actual summon damage");
-            equip(p,"belt",0,ItemStack.EMPTY);
+        @SuppressWarnings("unchecked") var players=(java.util.Map<UUID,ServerPlayer>)field.get(p.getServer().getPlayerList());
+        players.put(p.getUUID(),p);players.put(other.getUUID(),other);
+        var ally=EntityType.HUSK.create(t.getLevel());var peer=EntityType.HUSK.create(t.getLevel());
+        var enemy=EntityType.PILLAGER.create(t.getLevel());
+        Runnable cleanup=()->{players.remove(p.getUUID());players.remove(other.getUUID());ally.discard();peer.discard();enemy.discard();};
+        try{
+            int i=0;
+            for(var mob:List.of(ally,peer)){
+                var owner=i==0?p:other;
+                mob.setNoAi(true);mob.setNoGravity(true);mob.setPersistenceRequired();mob.moveTo(p.position().add(2,0,i*3));
+                mob.setHealth(10);mob.getPersistentData().putUUID(org.slavicmyths.content.accessories.MilitiaAccessories.OWNER,owner.getUUID());mob.getPersistentData().putLong("MilitiaAccessoryUntil",t.getLevel().getGameTime()+5000);
+                t.getLevel().getChunk(mob.blockPosition());t.assertTrue(t.getLevel().addFreshEntity(mob),"Commander ally spawn rejected");i++;
+            }
+            enemy.setNoAi(true);enemy.setNoGravity(true);enemy.setPersistenceRequired();enemy.moveTo(p.position().add(4,0,0));enemy.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR).setBaseValue(0);
+            t.getLevel().getChunk(enemy.blockPosition());t.assertTrue(t.getLevel().addFreshEntity(enemy),"Commander damage target spawn rejected");
+        }catch(RuntimeException|AssertionError failure){cleanup.run();throw failure;}
+        t.runAfterDelay(35,()->{
+            try{
+                System.out.println("COMMANDER_PROBE applied ages="+ally.tickCount+"/"+peer.tickCount+" alive="+ally.isAlive()+"/"+peer.isAlive()+" hp="+ally.getMaxHealth()+"/"+peer.getMaxHealth());
+                t.assertTrue(ally.isAlive()&&peer.isAlive()&&ally.tickCount>=20&&peer.tickCount>=20,"Commander fixture did not receive twenty native entity ticks");
+                near(t,ally.getMaxHealth(),26,"commander increases owned summon maximum health");near(t,ally.getHealth(),13,"summon health fraction preserved");
+                near(t,peer.getMaxHealth(),20,"unequipped other owner unaffected");near(t,peer.getHealth(),10,"unequipped other owner health");
+                for(var attacker:List.of(ally,peer)){
+                    enemy.setHealth(enemy.getMaxHealth());enemy.invulnerableTime=0;float hp=enemy.getHealth();
+                    t.assertTrue(enemy.hurt(enemy.damageSources().mobAttack(attacker),2),"Commander damage probe rejected");
+                    near(t,hp-enemy.getHealth(),attacker==ally?2.5:2,"commander damage owner isolation");
+                }
+            }catch(RuntimeException|AssertionError failure){cleanup.run();throw failure;}
         });
-        t.runAfterDelay(43,()->{
-            try{near(t,ally.getMaxHealth(),20,"commander removed from summon maximum health");near(t,ally.getHealth(),10,"summon health fraction preserved on removal");t.succeed();}
-            finally{players.remove(p.getUUID());ally.discard();enemy.discard();}
+        t.runAfterDelay(65,()->{
+            try{
+                near(t,ally.getMaxHealth(),26,"repeated native refresh must not stack");near(t,ally.getHealth(),13,"repeated native refresh must not heal");
+                equip(p,"belt",0,ItemStack.EMPTY);equip(other,"belt",0,new ItemStack(item("commander_belt")));
+            }catch(RuntimeException|AssertionError failure){cleanup.run();throw failure;}
+        });
+        t.runAfterDelay(100,()->{
+            try{
+                System.out.println("COMMANDER_PROBE transferred ages="+ally.tickCount+"/"+peer.tickCount+" hp="+ally.getMaxHealth()+"/"+peer.getMaxHealth());
+                t.assertTrue(ally.isAlive()&&peer.isAlive()&&ally.tickCount>=80&&peer.tickCount>=80,"Commander fixture stopped ticking");
+                near(t,ally.getMaxHealth(),20,"commander removed from first summon");near(t,ally.getHealth(),10,"first summon health fraction on removal");
+                near(t,peer.getMaxHealth(),26,"second owner now gains commander bonus");near(t,peer.getHealth(),13,"second summon health fraction on apply");
+                equip(other,"belt",0,ItemStack.EMPTY);
+            }catch(RuntimeException|AssertionError failure){cleanup.run();throw failure;}
+        });
+        t.runAfterDelay(135,()->{
+            try{near(t,peer.getMaxHealth(),20,"second owner cleanup");near(t,peer.getHealth(),10,"second owner fraction on cleanup");near(t,ally.getMaxHealth(),20,"first owner remains clean");System.out.println("COMMANDER_PROBE PASS two owners, four native refresh checkpoints");t.succeed();}
+            finally{cleanup.run();}
         });
     }
     @GameTest(template="empty") public static void suppressionActualSummonKillAndFollowup(GameTestHelper t){
