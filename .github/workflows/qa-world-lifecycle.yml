@@ -1,0 +1,81 @@
+name: QA natural world sustained load and close
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-world-lifecycle.yml'
+      - 'qa/08-performance/world-lifecycle/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lifecycle:
+    name: ${{ matrix.profile }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - profile: natural-smoke
+            groups: 1
+            ticks: 1200
+            seed: 30001
+          - profile: natural-10min
+            groups: 2
+            ticks: 12000
+            seed: 5821555
+          - profile: natural-30min
+            groups: 3
+            ticks: 36000
+            seed: -5821555
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Validate receipt contract
+        run: |
+          python -m pip install -r qa/requirements.txt
+          python qa/08-performance/world-lifecycle/driver.py --self-test
+      - name: Export isolated native dedicated server
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --max-workers=1 -PwithoutJei -I qa/08-performance/world-lifecycle/network.init.gradle -PexportWorldLifecycleQa runWorldLifecycleQa --console=plain
+      - name: Natural-world load, ordinary shutdown and reload
+        run: python qa/08-performance/world-lifecycle/driver.py --groups=${{ matrix.groups }} --ticks=${{ matrix.ticks }} --seed=${{ matrix.seed }}
+      - name: Show summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('qa/output/world-lifecycle/result.json')
+          if p.exists():
+              d=json.loads(p.read_text())
+              print('FUNCTIONAL',d['status'],'PERFORMANCE',d['performance_budget'])
+              print('CLOSE',d['first_process'],'REOPEN+CLOSE',d['second_process'])
+              print('BUDGET WARNING WINDOWS',d['budget_exceeded_window_end_ticks'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.profile }}-evidence
+          path: |
+            qa/output/world-lifecycle/initial.json
+            qa/output/world-lifecycle/restart.json
+            qa/output/world-lifecycle/result.json
+            qa/output/world-lifecycle/progress.json
+            qa/output/world-lifecycle/*.log
+            qa/output/world-lifecycle/*.jfr
+            qa/output/world-lifecycle/failure.txt
+            qa/output/world-lifecycle/server/logs/
+            qa/output/world-lifecycle/server/crash-reports/
+          if-no-files-found: warn
+          retention-days: 30
