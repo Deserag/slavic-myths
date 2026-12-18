@@ -10,6 +10,8 @@ on:
       - 'build.gradle'
       - 'src/main/resources/META-INF/neoforge.mods.toml'
       - 'src/main/resources/slavicmyths.ships.mixins.json'
+      - 'src/main/java/org/slavicmyths/ships/FirstShipMovingDeckEvents.java'
+      - 'src/main/java/org/slavicmyths/ships/FirstShipNetwork.java'
   workflow_dispatch:
 permissions:
   contents: read
