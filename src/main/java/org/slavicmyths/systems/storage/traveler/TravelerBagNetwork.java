@@ -14,7 +14,7 @@ public record TravelerBagNetwork() implements CustomPacketPayload {
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(TYPE, CODEC, (payload, context) -> context.enqueueWork(() -> {
             if (context.player() instanceof ServerPlayer player && player.containerMenu == player.inventoryMenu
-                    && player.getVehicle() == null) TravelerBagMenu.open(player, TravelerBagMenu.EQUIPPED);
+                    && !(player.getVehicle() instanceof org.slavicmyths.flight.FlyingVessel)) TravelerBagMenu.open(player, TravelerBagMenu.EQUIPPED);
         }));
     }
 }

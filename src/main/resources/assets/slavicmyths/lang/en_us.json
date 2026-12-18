@@ -635,7 +635,7 @@
   "flight.slavicmyths.need_pestle": "Hold a pestle to steer the mortar.",
   "key.slavicmyths.flight_down": "Descend on Mortar/Broom",
   "key.slavicmyths.flight_brake": "Flight brake",
-  "key.slavicmyths.flight_cargo": "Open mortar cargo",
+  "key.slavicmyths.flight_cargo": "Cargo / traveler’s bag",
   "advancements.slavicmyths.berry_garden.title": "Berry patch",
   "advancements.slavicmyths.berry_garden.description": "Plant a berry bush.",
   "advancements.slavicmyths.kitchen_meal.title": "At the village table",
@@ -10176,5 +10176,9 @@
   "key.slavicmyths.traveler_bag": "Open Traveler's Bag",
   "curios.identifier.back": "Back",
   "tales.entry.traveler_bag.title": "Traveler's Bag",
-  "tales.entry.traveler_bag.text": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents."
+  "tales.entry.traveler_bag.text": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
+  "tales.entry.traveler_bag.rumor": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
+  "tales.entry.traveler_bag.discovered": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
+  "tales.entry.traveler_bag.studied": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents.",
+  "tales.entry.traveler_bag.verified": "A traveler’s bag holds 27 stacks. Hold it and right-click to open. Recolor the cloth with a single dye without losing its contents."
 }

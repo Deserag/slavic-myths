@@ -6,7 +6,8 @@
   "icon": "slavicmyths:traveler_bag",
   "initial": 1,
   "subjects": [
-    "item/slavicmyths:traveler_bag"
+    "item/slavicmyths:traveler_bag",
+    "recipe/slavicmyths:traveler_bag"
   ],
   "advancements": [],
   "links": []

@@ -83,6 +83,7 @@ public final class TravelerBagMenu extends AbstractContainerMenu {
 
     @Override public void clicked(int slot, int button, ClickType type, Player player) {
         if (!stillValid(player) || locked(slot)) return;
+        if (type == ClickType.CLONE && !player.isCreative()) return;
         if (type == ClickType.SWAP && (source >= 0 && button == source || source == OFFHAND && button == 40)) return;
         super.clicked(slot, button, type, player);
         save(player);

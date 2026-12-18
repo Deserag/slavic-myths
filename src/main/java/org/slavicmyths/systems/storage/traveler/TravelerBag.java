@@ -61,7 +61,8 @@ public final class TravelerBag extends Item implements ICurioItem {
         if (!stack.getItem().canFitInsideContainerItems()) return false;
         if (stack.getItem() instanceof BundleItem) return false;
         if (stack.has(DataComponents.CONTAINER) || stack.has(DataComponents.BUNDLE_CONTENTS)
-                || stack.has(ItemState.TROPHIES.get()) || stack.has(ItemState.FLIGHT_CARGO.get())) return false;
+                || stack.has(ItemState.TROPHIES.get()) || stack.has(ItemState.FLIGHT_CARGO.get())
+                || stack.has(ItemState.FINIST_QUIVER.get())) return false;
         return !stack.is(ModItems.MESHOCHEK_TROFEEV.get());
     }
 
@@ -77,6 +78,8 @@ public final class TravelerBag extends Item implements ICurioItem {
         return BACK.equals(context.identifier()) && !context.cosmetic()
                 && CuriosApi.getCuriosInventory(context.entity()).map(inv -> inv.findCurios(TravelerBag::isBag).isEmpty()).orElse(false);
     }
+
+    public static boolean hasEquipped(Player player) { return isBag(equipped(player)); }
 
     static ItemStack equipped(Player player) {
         return CuriosApi.getCuriosInventory(player).map(inv -> inv.findCurios(TravelerBag::isBag).stream()

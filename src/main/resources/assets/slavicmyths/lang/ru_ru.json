@@ -629,7 +629,7 @@
   "flight.slavicmyths.need_pestle": "Для управления Ступой возьмите Пест в руку.",
   "key.slavicmyths.flight_down": "Снижение на ступе/метле",
   "key.slavicmyths.flight_brake": "Тормоз транспорта",
-  "key.slavicmyths.flight_cargo": "Груз Ступы",
+  "key.slavicmyths.flight_cargo": "Грузовой отсек / котомка",
   "advancements.slavicmyths.berry_garden.title": "Ягодная делянка",
   "advancements.slavicmyths.berry_garden.description": "Посадите ягодный куст.",
   "advancements.slavicmyths.kitchen_meal.title": "У деревенского стола",
@@ -10192,5 +10192,9 @@
   "key.slavicmyths.traveler_bag": "Открыть котомку",
   "curios.identifier.back": "Спина",
   "tales.entry.traveler_bag.title": "Котомка",
-  "tales.entry.traveler_bag.text": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого."
+  "tales.entry.traveler_bag.text": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого.",
+  "tales.entry.traveler_bag.rumor": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого.",
+  "tales.entry.traveler_bag.discovered": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого.",
+  "tales.entry.traveler_bag.studied": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого.",
+  "tales.entry.traveler_bag.verified": "Дорожная котомка вмещает 27 стопок предметов. Возьми её в руку и нажми ПКМ. Ткань можно перекрасить одним красителем, не теряя содержимого."
 }

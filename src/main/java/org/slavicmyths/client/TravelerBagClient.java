@@ -1,8 +1,6 @@
 package org.slavicmyths.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.model.*;
@@ -16,31 +14,19 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.slavicmyths.systems.storage.traveler.*;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.client.*;
 
-@EventBusSubscriber(modid="slavicmyths", value=Dist.CLIENT)
 public final class TravelerBagClient {
-    private static final KeyMapping OPEN = new KeyMapping("key.slavicmyths.traveler_bag", 66, "key.categories.slavicmyths");
-    public static void keys(RegisterKeyMappingsEvent event) { event.register(OPEN); }
     public static void screens(RegisterMenuScreensEvent event) { event.register(TravelerBagMenu.TYPE.get(), BagScreen::new); }
     public static void colors(RegisterColorHandlersEvent.Item event) {
         event.register((stack, index) -> index == 0 ? TravelerBag.color(stack) : -1, TravelerBag.ITEM.get());
     }
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> CuriosRendererRegistry.register(TravelerBag.ITEM.get(), BagRenderer::new));
-    }
-    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        Minecraft mc = Minecraft.getInstance();
-        while (OPEN.consumeClick()) if (mc.player != null && mc.screen == null && mc.player.getVehicle() == null)
-            PacketDistributor.sendToServer(new TravelerBagNetwork());
     }
 
     public static final class BagScreen extends AbstractContainerScreen<TravelerBagMenu> {
@@ -88,6 +74,7 @@ public final class TravelerBagClient {
             ICurioRenderer.followBodyRotations(context.entity(), model);
             pose.pushPose();
             model.body.translateAndRotate(pose);
+            AccessoryBodyFit.apply(pose, AccessoryBodyFit.armored(context.entity()));
             var consumer = buffer.getBuffer(RenderType.entityCutoutNoCull(TEX));
             for (String part : new String[]{"cloth","gathered","mouth"})
                 model.body.getChild(part).render(pose, consumer, light, OverlayTexture.NO_OVERLAY, TravelerBag.color(stack));
