@@ -25,7 +25,32 @@ def main():
     entries = {p.relative_to(DATA).as_posix()[:-5]: load(p)
                for p in sorted(DATA.rglob("*.json"))}
     print(f"Authored entries: {len(entries)}")
-    failed = False
+    # Curated production pages use authored recipe files, not generated IDs.
+    # Scope is explicit: legacy pages may refer to loader-generated recipes.
+    production = (
+        "industry", "manual_textile_chain", "manual_kitchen_chain",
+        "manual_farm_tools", "manual_craft_stations", "manual_brewing_chain",
+    )
+    recipe_count, broken = 0, []
+    for name in production:
+        if name not in entries:
+            broken.append(f"missing production article {name}")
+            continue
+        entry = entries[name]
+        for subject in entry.get("subjects", []):
+            if subject.startswith("recipe/slavicmyths:"):
+                recipe_count += 1
+                recipe_id = subject.removeprefix("recipe/slavicmyths:")
+                path = DATA.parent / "recipe" / f"{recipe_id}.json"
+                if not path.is_file():
+                    broken.append(f"{name}: missing recipe {recipe_id}")
+        for link in entry.get("links", []):
+            if link.startswith("slavicmyths:") and link.removeprefix("slavicmyths:") not in entries:
+                broken.append(f"{name}: missing authored article {link}")
+    print(f"Production recipe subjects: {recipe_count}; broken recipe/article links: {len(broken)}")
+    for problem in broken:
+        print(f"  {problem}")
+    failed = bool(broken)
     for locale in ("ru_ru", "en_us"):
         values, owners, conflicts = {}, {}, []
         files = sorted(ASSETS.glob(f"*/lang/{locale}.json"))

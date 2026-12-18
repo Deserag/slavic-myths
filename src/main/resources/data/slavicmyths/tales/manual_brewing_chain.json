@@ -1,0 +1,19 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.manual_brewing_chain.title",
+  "icon": "slavicmyths:fermentation_vat",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:fruit_press",
+    "recipe/slavicmyths:fermentation_vat",
+    "recipe/slavicmyths:small_keg"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:manual_kitchen_chain",
+    "slavicmyths:manual_craft_stations",
+    "slavicmyths:manual_znakharstvo"
+  ]
+}

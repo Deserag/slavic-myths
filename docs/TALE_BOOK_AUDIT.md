@@ -54,3 +54,5 @@ python tools/audit_tale_localization.py --strict
 ## Содержательный проход: производственные цепочки
 
 На 05309e8e6f0ac0275434f6237da21adba98826ed добавлены manual_textile_chain, manual_kitchen_chain, manual_farm_tools, manual_craft_stations (20 ключей на язык, 40 RU/EN). Связаны с industry и рецептами станций и продуктов. [Практическое руководство](player/PRODUCTION_CHAINS.md) сверено с MachineTile, TextileStation, KitchenTile, KitchenRecipe, ArmorerRecipe, WoodcarvingMenu, полевыми инструментами, YardStorage и StorageUpgradeItem. Ожидается 393 авторских статей. Различие flour/wheat_flour и потеря pending/servings при разрушении кухни зафиксированы; изменение механики не выполнялось. Полный каталог напитков, все рецепты и runtime-приёмка остаются открытыми.
+
+Дополнение: manual_brewing_chain (5 ключей на язык), отжим плодов и экстрактов, стадии брожения, совместимая тара, бочонок и потеря незавершённого результата. Ожидается 394 авторских статьи. Проверка ссылок на рецепты новых производственных статей включена в strict-аудит; прочие исторические recipe subjects пока не охвачены.
