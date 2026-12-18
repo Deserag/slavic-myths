@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/qa-disk-recovery.yml'
       - 'qa/10-persistence/disk-recovery/**'
+      - 'build.gradle'
+      - 'gradle.properties'
       - 'src/main/java/org/slavicmyths/storage/StorageTile.java'
       - 'src/main/java/org/slavicmyths/kitchen/KitchenTile.java'
       - 'src/main/java/org/slavicmyths/textile/TextileStation.java'
