@@ -25,37 +25,39 @@
 - Академия: шесть основных встреч и финальная, печати принадлежат конкретному экземпляру Академии. Совместное прохождение места не означает одинаковое личное право на каждую награду.
 
 ## Награды Края и Академии
-Связи из [TaleRewardSources.java](../../src/main/java/org/slavicmyths/tales/TaleRewardSources.java) сверены с [EndWeaponLoot](../../src/main/java/org/slavicmyths/content/weapons/end/EndWeaponLoot.java) и [AcademyRewardLoot](../../src/main/java/org/slavicmyths/content/weapons/academy/AcademyRewardLoot.java) на `5ca2064d`. Все 17 фиксированных процентов соответствуют обработчикам; два морских предмета относятся к отдельному пулу, описанному ниже. Требуются допустимый живой игрок (не Creative, spectator или FakePlayer), то же измерение и doMobLoot. Выпадение не является персональной копией каждому участнику. Мать драконов выдаёт обычную награду при сдаче, а сюжетный фрагмент обрабатывается отдельно. Шесть печатей Академии хранятся по ID места, не в сумке; финальный босс отмечается побеждённым для этого места. Все четыре части финальной брони выпадают одним комплектом.
+Связи из [TaleRewardSources.java](../../src/main/java/org/slavicmyths/tales/TaleRewardSources.java) сверены с [EndWeaponLoot](../../src/main/java/org/slavicmyths/content/weapons/end/EndWeaponLoot.java) и [AcademyRewardLoot](../../src/main/java/org/slavicmyths/content/weapons/academy/AcademyRewardLoot.java) на `5ca2064d`. С 18.12.2026 первое допустимое выпадение уникального оружия Края гарантировано засчитанному игроку, повторные проценты сохранены; два морских предмета относятся к отдельному пулу, описанному ниже. Требуются допустимый живой игрок (не Creative, spectator или FakePlayer), то же измерение и doMobLoot. Выпадение не является персональной копией каждому участнику. Мать драконов выдаёт обычную награду при сдаче, а сюжетный фрагмент обрабатывается отдельно. Шесть печатей Академии хранятся по ID места, не в сумке; финальный босс отмечается побеждённым для этого места. Все четыре части финальной брони выпадают одним комплектом.
 
-| ID награды | Источник в справочнике | Шанс при допустимой победе |
+| ID награды | Источник в справочнике | Первая / повторная допустимая победа |
 |---|---|---:|
-| `end_kladenets` | `slavicmyths:koschei` | 100% |
-| `end_watcher_lantern` | `slavicmyths:lighthouse_guardian` | 35% |
-| `end_dream_grimoire` | `slavicmyths:sirin` | 35% |
-| `end_primordial_bone` | `slavicmyths:mother_of_dragons` | 40% |
-| `end_whale_resonator` | `slavicmyths:great_sky_whale` | 30% |
-| `end_world_eye` | `slavicmyths:stargazer` | 35% |
-| `end_oblivion_chain` | `slavicmyths:chernorizets` | 30% |
-| `academy_dream_grimoire` | `slavicmyths:academy_dream_eater` | 100% |
-| `academy_reality_tome` | `slavicmyths:academy_magister` | 100% |
-| `academy_mentor_bracers` | `slavicmyths:academy_mentor` | 100% |
-| `academy_archive_quill` | `slavicmyths:academy_bookworm` | 100% |
-| `academy_alchemist_gauntlet` | `slavicmyths:academy_archalchemist` | 100% |
-| `academy_arsenal_ring` | `slavicmyths:academy_void_architect` | 100% |
-| `academy_primordial_helmet` | `slavicmyths:academy_primordial_mor` | 100% |
-| `academy_primordial_chestplate` | `slavicmyths:academy_primordial_mor` | 100% |
-| `academy_primordial_leggings` | `slavicmyths:academy_primordial_mor` | 100% |
-| `academy_primordial_boots` | `slavicmyths:academy_primordial_mor` | 100% |
+| `end_kladenets` | `slavicmyths:koschei` | 100% / 100% |
+| `end_watcher_lantern` | `slavicmyths:lighthouse_guardian` | 100% / 35% |
+| `end_dream_grimoire` | `slavicmyths:sirin` | 100% / 35% |
+| `end_primordial_bone` | `slavicmyths:mother_of_dragons` | 100% / 40% |
+| `end_whale_resonator` | `slavicmyths:great_sky_whale` | 100% / 30% |
+| `end_world_eye` | `slavicmyths:stargazer` | 100% / 35% |
+| `end_oblivion_chain` | `slavicmyths:chernorizets` | 100% / 30% |
+| `academy_dream_grimoire` | `slavicmyths:academy_dream_eater` | 100% / 100% |
+| `academy_reality_tome` | `slavicmyths:academy_magister` | 100% / 100% |
+| `academy_mentor_bracers` | `slavicmyths:academy_mentor` | 100% / 100% |
+| `academy_archive_quill` | `slavicmyths:academy_bookworm` | 100% / 100% |
+| `academy_alchemist_gauntlet` | `slavicmyths:academy_archalchemist` | 100% / 100% |
+| `academy_arsenal_ring` | `slavicmyths:academy_void_architect` | 100% / 100% |
+| `academy_primordial_helmet` | `slavicmyths:academy_primordial_mor` | 100% / 100% |
+| `academy_primordial_chestplate` | `slavicmyths:academy_primordial_mor` | 100% / 100% |
+| `academy_primordial_leggings` | `slavicmyths:academy_primordial_mor` | 100% / 100% |
+| `academy_primordial_boots` | `slavicmyths:academy_primordial_mor` | 100% / 100% |
 | `mor_abyss_hand` | `slavicmyths:mor_abyss_lord` | пул, без фиксированного % |
 | `sunken_scepter` | `slavicmyths:mor_abyss_lord` | пул, без фиксированного % |
 
 Отдельно проверять фактические победы, выпадение, получение при полном инвентаре, повторную встречу, двух игроков и сохранение. [Боевые тесты](../../qa/04-combat/README.md).
 
+Для старых сохранений гарантия Края начинает учитываться с первой допустимой выдачи после обновления. Старые предметы и достижения не удаляются. Это гарантия выпуска добычи, не автоматической передачи каждому участнику.
+
 ## Морские реликвии
 
-[SeaRelicWeaponLoot](../../src/main/java/org/slavicmyths/content/weapons/marine/SeaRelicWeaponLoot.java) — три отдельных пула с первой гарантией на засчитанного игрока; затем 30% на одно оружие. Материалы выдаются независимо от броска оружия. Не путать веса выбора с общим шансом.
+[SeaRelicWeaponLoot](../../src/main/java/org/slavicmyths/content/weapons/marine/SeaRelicWeaponLoot.java) — три отдельных пула с первой гарантией на засчитанного игрока; затем 30% на одно оружие. Материалы выдаются независимо от броска оружия. Пока из пула выдан только один предмет, следующие успешные 30% дают второй без дубля. Затем восстанавливаются прежние веса. Старые отметки первой победы сохраняются; маска конкретных предметов начинается с новых выпадений. Передача или потеря предмета её не сбрасывает. Не путать веса выбора с общим шансом.
 
-| Пул | Предметы | При первом выпадении | При повторной победе |
+| Пул | Предметы | При первом выпадении | После получения обоих предметов (повторная победа) |
 |---|---|---|---|
 | Капитан | captain_sabre / dead_crew_hook | 60% / 40% | 18% / 12% |
 | Кормчая | lost_soul_harpoon / lost_soul_lantern | 55% / 45% | 16,5% / 13,5% |

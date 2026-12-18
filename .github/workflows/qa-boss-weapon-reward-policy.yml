@@ -1,0 +1,26 @@
+name: QA boss weapon reward policy
+on:
+  push:
+    branches: [main, release]
+    paths:
+      - 'src/main/java/org/slavicmyths/rewards/BossWeaponRewardRules.java'
+      - 'src/main/java/org/slavicmyths/content/weapons/end/EndWeaponLoot.java'
+      - 'src/main/java/org/slavicmyths/content/weapons/marine/SeaRelicWeaponLoot.java'
+      - 'tools/boss-reward-policy/**'
+      - '.github/workflows/qa-boss-weapon-reward-policy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: |
+          mkdir -p build/reward-policy
+          javac -d build/reward-policy src/main/java/org/slavicmyths/rewards/BossWeaponRewardRules.java tools/boss-reward-policy/BossWeaponRewardRulesTest.java
+          java -cp build/reward-policy BossWeaponRewardRulesTest

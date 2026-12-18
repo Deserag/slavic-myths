@@ -5,7 +5,10 @@ import java.util.Map;
 
 /** Authored links to explicitly implemented native boss reward paths. Percentages are the current code audit, not a generic loot guarantee. */
 public final class TaleRewardSources {
-    public record Source(String boss,int chance){}
+    /** chance is the repeat chance; -1 denotes a conditional pool. */
+    public record Source(String boss,int chance){
+        public int firstChance(){return chance<0?-1:100;}
+    }
     private static final Map<String,Source> SOURCES=Map.ofEntries(
         Map.entry("end_kladenets",new Source("slavicmyths:koschei",100)),
         Map.entry("end_watcher_lantern",new Source("slavicmyths:lighthouse_guardian",35)),
