@@ -1,0 +1,20 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.manual_farm_tools.title",
+  "icon": "slavicmyths:watering_can",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:field_hoe",
+    "recipe/slavicmyths:watering_can",
+    "recipe/slavicmyths:organic_fertilizer",
+    "recipe/slavicmyths:sickle",
+    "recipe/slavicmyths:feeder",
+    "recipe/slavicmyths:straw_nest"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:industry"
+  ]
+}

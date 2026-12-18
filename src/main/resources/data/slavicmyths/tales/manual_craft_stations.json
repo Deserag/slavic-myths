@@ -1,0 +1,21 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.manual_craft_stations.title",
+  "icon": "slavicmyths:woodcarving_bench",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:woodcarving_bench",
+    "recipe/slavicmyths:armorer_table",
+    "recipe/slavicmyths:chud_bloomery",
+    "recipe/slavicmyths:refining_hearth",
+    "recipe/slavicmyths:bog_iron_bloomery",
+    "recipe/slavicmyths:purify_iron",
+    "recipe/slavicmyths:purify_copper"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:industry"
+  ]
+}

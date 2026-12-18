@@ -15,8 +15,16 @@
     "item/slavicmyths:purification_flux",
     "item/slavicmyths:refining_hearth",
     "recipe/slavicmyths:chud_bloomery",
-    "recipe/slavicmyths:refining_hearth"
+    "recipe/slavicmyths:refining_hearth",
+    "recipe/slavicmyths:bog_iron_bloomery",
+    "recipe/slavicmyths:purify_iron",
+    "recipe/slavicmyths:purify_copper"
   ],
   "advancements": [],
-  "links": []
+  "links": [
+    "slavicmyths:manual_textile_chain",
+    "slavicmyths:manual_kitchen_chain",
+    "slavicmyths:manual_farm_tools",
+    "slavicmyths:manual_craft_stations"
+  ]
 }

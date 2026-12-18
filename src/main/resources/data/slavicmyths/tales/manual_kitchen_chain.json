@@ -1,0 +1,22 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.manual_kitchen_chain.title",
+  "icon": "slavicmyths:kitchen_table",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:kitchen_table",
+    "recipe/slavicmyths:rolling_pin",
+    "recipe/slavicmyths:metal_pot",
+    "recipe/slavicmyths:wheat_flour",
+    "recipe/slavicmyths:flour",
+    "recipe/slavicmyths:kitchen/dough",
+    "recipe/slavicmyths:kitchen/apple_pie",
+    "recipe/slavicmyths:kitchen/ukha"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:industry"
+  ]
+}

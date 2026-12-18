@@ -1,0 +1,17 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.manual_textile_chain.title",
+  "icon": "slavicmyths:flax_breaker",
+  "initial": 1,
+  "subjects": [
+    "recipe/slavicmyths:flax_breaker",
+    "recipe/slavicmyths:spinning_wheel",
+    "recipe/slavicmyths:loom_table"
+  ],
+  "advancements": [],
+  "links": [
+    "slavicmyths:industry"
+  ]
+}
