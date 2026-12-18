@@ -1,0 +1,14 @@
+{
+  "part": "equipment",
+  "chapter": "catalog_accessories",
+  "section": "reference",
+  "title": "tales.entry.manual_accessory_slots.title",
+  "icon": "slavicmyths:perun_ring",
+  "initial": 1,
+  "subjects": [],
+  "advancements": [],
+  "links": [
+    "slavicmyths:manual_story_rewards",
+    "slavicmyths:runes"
+  ]
+}
