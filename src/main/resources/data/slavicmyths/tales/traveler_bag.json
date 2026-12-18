@@ -1,0 +1,13 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.traveler_bag.title",
+  "icon": "slavicmyths:traveler_bag",
+  "initial": 1,
+  "subjects": [
+    "item/slavicmyths:traveler_bag"
+  ],
+  "advancements": [],
+  "links": []
+}

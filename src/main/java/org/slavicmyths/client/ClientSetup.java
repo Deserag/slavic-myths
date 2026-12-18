@@ -149,6 +149,10 @@ public final class ClientSetup {
         bus.addListener(IndustryClient::screens);
 
         bus.addListener(CuriosAccessories::setup);
+        bus.addListener(TravelerBagClient::setup);
+        bus.addListener(TravelerBagClient::keys);
+        bus.addListener(TravelerBagClient::screens);
+        bus.addListener(TravelerBagClient::colors);
 
         bus.addListener(MiningGogglesRenderer::setup);
 
