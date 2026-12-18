@@ -191,7 +191,7 @@ public final class FirstShipMovingDeckEvents {
             double height = packet.getY(player.getY()) - y;
             if (!continuing && !nearDeck(ship,point,height)) continue;
             return new FirstShipNetwork.CrewMove(ship.getId(),point.x(),height,point.z(),
-                    packet.hasRot(),packet.getYRot(player.getYRot()),packet.getXRot(player.getXRot()),packet.isOnGround());
+                    packet instanceof net.minecraft.network.protocol.game.ServerboundMovePlayerPacket.PosRot,packet.getYRot(player.getYRot()),packet.getXRot(player.getXRot()),packet.isOnGround());
         }
         return null;
     }
