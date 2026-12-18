@@ -668,6 +668,56 @@ public final class WeaponLoadoutGameTests {
         t.succeed();
     }
 
+    // Independent values from docs/balance/weapon-audit-20261204/README.md.
+    // Native server actions with fixed aimed target, not visual/catalog discovery.
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void steppePairedDashDamageAndCooldown(GameTestHelper t) {
+        var right=org.slavicmyths.combat.WeaponInputHandler.Action.RIGHT_CLICK;
+        String[] ids={"jackal_daggers","hyena_knuckles","hyena_knuckles","div_claws"};
+        double[] hp={1000,1000,400,1000},damage={18,18,24,28};
+        for(int i=0;i<ids.length;i++){
+            var p=Accessories278GameTests.player(t);
+            p.moveTo(p.getX(),240,p.getZ());p.setYRot(0);p.setXRot(0);p.setNoGravity(true);
+            var held=weapon(t,p,runeContractStack(t,ids[i],1).getItem(),null);
+            // 1.75 blocks is inside aim range; the short movement branch avoids a fake teleport.
+            var target=endCombatTarget(t,p,0,1.75);
+            try{
+                target.setHealth((float)hp[i]);int wear=held.getDamageValue();
+                var key="SteppeCD_"+ids[i]+"_"+right.id();
+                long now=p.serverLevel().getGameTime();
+                endSkillCast(t,p,held,right);
+                near(t,hp[i]-target.getHealth(),damage[i],ids[i]+" direct ПКМ damage at "+hp[i]);
+                near(t,held.getDamageValue()-wear,1,ids[i]+" direct cast wear");
+                near(t,p.getPersistentData().getLong(key)-now,100,ids[i]+" direct cast cooldown");
+                target.invulnerableTime=0;
+                endSkillCast(t,p,held,right);
+                near(t,hp[i]-target.getHealth(),damage[i],ids[i]+" refused cooldown did not damage");
+                near(t,held.getDamageValue()-wear,1,ids[i]+" refused cooldown did not consume wear");
+                System.out.println("STEPPE_ACTION_RECEIPT "+ids[i]+" right hp="+hp[i]+" damage="+damage[i]+" wear=1 cooldown=100");
+            }finally{target.discard();}
+        }
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void hyenaNativeWoundedThreshold(GameTestHelper t) {
+        var p=Accessories278GameTests.player(t);
+        p.moveTo(p.getX(),240,p.getZ());p.setNoGravity(true);
+        var held=weapon(t,p,runeContractStack(t,"hyena_knuckles",1).getItem(),null);
+        var target=endCombatTarget(t,p,0,1.5);
+        try{
+            target.setHealth(800);double control=endNativeAttack(t,p,target);
+            near(t,control,12,"Hyena base melee damage");
+            target.setHealth(500);near(t,endNativeAttack(t,p,target),control,"Exactly half health is not wounded");
+            target.setHealth(499);near(t,endNativeAttack(t,p,target),control*1.2,"Below half health gains twenty percent");
+            weapon(t,p,net.minecraft.world.item.Items.IRON_SWORD,null);
+            target.setHealth(800);double sword=endNativeAttack(t,p,target);
+            target.setHealth(400);near(t,endNativeAttack(t,p,target),sword,"Wounded effect does not leak to iron sword");
+            System.out.println("STEPPE_ACTION_RECEIPT hyena_knuckles native threshold 800/500/499 and iron sword control");
+        }finally{target.discard();}
+        t.succeed();
+    }
+
     // EQ-W15: fixed inventory from the approved End/Academy four-socket contract,
     // not from the production classification used by capacity().
     @GameTest(template = "empty", timeoutTicks = 200)
