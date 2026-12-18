@@ -20,6 +20,7 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
     private final ModelPart leftArm=geo.part(512,512),rightArm=geo.part(512,512);
     private final ModelPart leftForearm=geo.part(512,512),rightForearm=geo.part(512,512);
     private final ModelPart leftKnife=geo.part(512,512),rightKnife=geo.part(512,512);
+    private final ModelPart[] orbit=new ModelPart[7];
     private final ModelPart bell=geo.part(512,512),longSword=geo.part(512,512);
 
     private void b(ModelPart part,int mat,float x,float y,float z,float w,float h,float d){
@@ -87,7 +88,7 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
 
         // Short STRAIGHT phase-2 daggers, about 10 model voxels with small hilts.
         for(ModelPart knife:new ModelPart[]{leftKnife,rightKnife}){
-            knife.setPos(0,11.0F,-2.1F);
+            knife.setPos(0,9.4F,-.3F);
             b(knife,15,-.55F,-2.0F,-.4F,1.1F,3.0F,.8F);
             b(knife,9,-2.0F,-3.0F,-.6F,4.0F,.8F,1.2F);
             b(knife,8,-.75F,-9.6F,-.65F,1.5F,6.5F,1.3F);
@@ -96,7 +97,7 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
         geo.attach(leftForearm,leftKnife);
         geo.attach(rightForearm,rightKnife);
 
-        bell.setPos(0,11.5F,-2.0F);
+        bell.setPos(0,9.4F,-.3F);
         for(int i=0;i<5;i++)b(bell,9,-.6F,-4.2F-i*1.4F,-.6F,1.2F,1.3F,1.2F);
         for(int i=0;i<5;i++){
             float w=3.0F+i*.7F;
@@ -106,12 +107,20 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
         geo.attach(rightForearm,bell);
 
         // The large execution sword materializes only during the pull finisher.
-        longSword.setPos(0,11,-2.0F);
+        longSword.setPos(0,9.4F,-.3F);
         b(longSword,15,-.7F,-3.0F,-.7F,1.4F,4.0F,1.4F);
         b(longSword,9,-4.0F,-4.5F,-1.0F,8.0F,1.5F,2.0F);
         b(longSword,8,-1.4F,-24,-.7F,2.8F,19.5F,1.4F);
         b(longSword,14,-.65F,-26,-.65F,1.3F,2.0F,1.3F);
         geo.attach(rightForearm,longSword);
+        for(int i=0;i<orbit.length;i++){
+            ModelPart blade=geo.part(512,512);orbit[i]=blade;
+            b(blade,15,-.55F,-2,-.4F,1.1F,3,.8F);
+            b(blade,9,-2,-3,-.6F,4,.8F,1.2F);
+            b(blade,8,-.75F,-9.6F,-.65F,1.5F,6.5F,1.3F);
+            b(blade,14,-.4F,-10.6F,-.35F,.8F,1,.7F);
+            geo.attach(root,blade);
+        }
 
         // The head is fixed at the NECK, not floating on a long hinge.
         head.setPos(0,-45,0);
@@ -172,6 +181,12 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
         rightKnife.visible=phase2;
         longSword.visible=phase2&&boss.action()==GluheyaBoss.PULL&&boss.actionFrame()>=24;
         if(longSword.visible)rightKnife.visible=false;
+        for(int i=0;i<orbit.length;i++){
+            var blade=orbit[i];blade.visible=phase2&&boss.action()==GluheyaBoss.HUNT&&i<boss.orbitBlades();
+            float angle=age*.08F+i*(float)(2*Math.PI/orbit.length);
+            blade.setPos(Mth.cos(angle)*18,-32+Mth.sin(angle*2)*4,Mth.sin(angle)*18);
+            blade.yRot=angle;blade.zRot=.3F;
+        }
         float gait=Mth.clamp(stride,0,1);
         float phase=walk*.67F;
         float swing=Mth.sin(phase)*gait;
@@ -217,7 +232,7 @@ public final class GluheyaModel extends EntityModel<GluheyaBoss> {
             case GluheyaBoss.PULL->{
                 rightArm.xRot=-1.7F*attack;
                 rightForearm.xRot=-.85F*attack;
-                longSword.zRot=-.85F*Mth.clamp((f-27)/11F,0,1);
+                rightForearm.zRot=-.85F*Mth.clamp((f-27)/11F,0,1);
             }
             case GluheyaBoss.SHIFT->{
                 root.yRot=.12F*Mth.sin(f*.2F);

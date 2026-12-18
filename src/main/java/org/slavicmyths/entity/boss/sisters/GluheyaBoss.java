@@ -55,7 +55,7 @@ import org.slavicmyths.combat.CreatureHealthBalance;
  * Bell control (phase 1) -> short daggers and inescapable four-blade pull (phase 2).
  * Not registered for natural spawn or world generation; test spawn egg only.
  */
-public final class GluheyaBoss extends Monster {
+public final class GluheyaBoss extends Monster implements org.slavicmyths.entity.boss.targeting.LivingThreatBoss {
     public static final int IDLE=0, FAST_WAVE=1, LONG_BELL=2, SILENCE_RING=3, SILENCE_FIELD=4,
         BELL_STORM=5, SHIFT=6, COMBO=7, DAGGER_THROW=8, BACKSTAB=9, HUNT=10, PULL=11;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(GluheyaBoss.class,EntityDataSerializers.INT);
@@ -104,10 +104,15 @@ public final class GluheyaBoss extends Monster {
         targetSelector.addGoal(1,new HurtByTargetGoal(this));
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,Player.class,true));
     }
-    private boolean valid(LivingEntity p){
-        return p!=null&&p.isAlive()&&org.slavicmyths.combat.CombatTargeting.canAttack(
-            this,p,org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE);
+    @Override public boolean canPursue(LivingEntity p){
+        if(p==null||!p.isAlive()||p.level()!=level()||distanceToSqr(p)>48*48)return false;
+        var context=p instanceof Player?org.slavicmyths.combat.CombatTargeting.Context.ACQUIRE:org.slavicmyths.combat.CombatTargeting.Context.RETALIATION;
+        return org.slavicmyths.combat.CombatTargeting.canAttack(this,p,context);
     }
+    @Override public boolean validThreatTarget(LivingEntity p){return canPursue(p);}
+    @Override public boolean acceptThreatTarget(LivingEntity p){if(!canPursue(p))return false;setTarget(p);return getTarget()==p;}
+    @Override public boolean threatAttackLocked(){return action()!=IDLE;}
+    private boolean valid(LivingEntity p){return canPursue(p);}
     private boolean damage(LivingEntity p,float amount){
         return valid(p)&&p.hurt(damageSources().mobAttack(this),amount);
     }
@@ -155,6 +160,7 @@ public final class GluheyaBoss extends Monster {
             case SILENCE_FIELD->{if(f==24){silenceField.begin(position());}}
             case BELL_STORM->{storm(world,f);if(f==1){setInvisible(true);}if(f==210)setInvisible(false);}
             case SHIFT->{if(f==1){entityData.set(SECOND,true);var a=getAttribute(Attributes.ARMOR);
+                huntCooldown=0;
                 if(a!=null)a.setBaseValue(10);var speed=getAttribute(Attributes.MOVEMENT_SPEED);
                 if(speed!=null)speed.setBaseValue(.37);}
                 if(f==30)playSound(SoundEvents.WITHER_SPAWN,1.4F,1.2F);}
@@ -172,13 +178,20 @@ public final class GluheyaBoss extends Monster {
                     var victim=world.getEntity(pulledPlayer);
                     if(victim instanceof LivingEntity v&&valid(v)){
                         // Once four blades lodge, there is no interruptible escape step.
-                        Vec3 dest=position().add(getLookAngle().multiply(2.4,0,2.4));
-                        if(world.hasChunkAt(BlockPos.containing(dest)))v.teleportTo(dest.x,v.getY(),dest.z);
+                        Vec3 forward=getLookAngle().multiply(1,0,1).normalize();
+                        Vec3 dest=position().add(forward.scale(2.4));
+                        // Pull to the boss's ground level, including flying attackers; never teleport into a solid block.
+                        for(int dy:new int[]{0,1,2,-1}){
+                            Vec3 at=dest.add(0,dy,0);BlockPos feet=BlockPos.containing(at);
+                            if(world.hasChunkAt(feet)&&world.getWorldBorder().isWithinBounds(feet)&&world.noCollision(v,v.getBoundingBox().move(at.subtract(v.position())))){
+                                v.teleportTo(at.x,at.y,at.z);v.setDeltaMovement(Vec3.ZERO);break;
+                            }
+                        }
                     }}
                 if(f==36&&pulledPlayer!=null){
                     var victim=world.getEntity(pulledPlayer);
                     if(victim instanceof LivingEntity v&&valid(v)&&distanceToSqr(v)<36){
-                        damage(v,18);
+                        damage(v,32);
                         bladeHunt.forget(v.getUUID());
                         world.sendParticles(ParticleTypes.SONIC_BOOM,v.getX(),v.getY()+1,v.getZ(),1,0,0,0,0);
                     }}}
@@ -190,7 +203,6 @@ public final class GluheyaBoss extends Monster {
     @Override public boolean hurt(DamageSource source,float amount){
         boolean hit=super.hurt(source,amount);
         if(hit&&source.getEntity() instanceof LivingEntity attacker&&valid(attacker)&&!secondPhase()){
-            setTarget(attacker);
             if(distanceToSqr(attacker)>100&&teleportCooldown>60)teleportCooldown=60;
         }
         return hit;
@@ -200,6 +212,7 @@ public final class GluheyaBoss extends Monster {
         if(!(level() instanceof ServerLevel world)||!isAlive())return;
         bar.setProgress(Math.clamp(getHealth()/Math.max(1F,getMaxHealth()),0F,1F));
         updateShots(world);field(world);
+        org.slavicmyths.entity.boss.targeting.BossThreat.selectLivingBoss(this);
         if(teleportCooldown>0)teleportCooldown--;
         if(huntCooldown>0)huntCooldown--;
         if(fieldCooldown>0)fieldCooldown--;
@@ -207,6 +220,7 @@ public final class GluheyaBoss extends Monster {
         if(!secondPhase()&&getHealth()<=getMaxHealth()*.5F&&action()!=SHIFT){
             setInvisible(false);start(SHIFT,p);return;
         }
+        if(action()==PULL&&pulledPlayer!=null&&world.getEntity(pulledPlayer) instanceof LivingEntity pulled&&valid(pulled))p=pulled;
         if(action()!=IDLE){
             if(p!=null){
                 boolean fixed=action()==FAST_WAVE||action()==LONG_BELL||action()==BELL_STORM;

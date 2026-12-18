@@ -13,7 +13,7 @@ import org.slavicmyths.navigation.*;
 
 @EventBusSubscriber(modid="slavicmyths",value=Dist.CLIENT)
 public final class NavigationClient {
-    private static final KeyMapping KEY=new KeyMapping("key.slavicmyths.navigation",-1,"key.categories.slavicmyths");
+    private static final KeyMapping KEY=new KeyMapping("key.slavicmyths.navigation",org.lwjgl.glfw.GLFW.GLFW_KEY_N,"key.categories.slavicmyths");
     public static NavigationState state=new NavigationState();
     private static MapIntegrationBridge bridge=MapIntegrationBridge.NONE;
     private static boolean initialized,mapGuidance;
@@ -50,7 +50,7 @@ public final class NavigationClient {
         var marker=state.markers.get(state.tracked);if(marker==null||!state.visible(marker))return;
         boolean same=NavigationMath.sameDimension(marker,p.level().dimension().location().toString());
         boolean inside=same&&marker.area()!=null&&marker.area().contains(p.getX(),p.getZ());
-        if(mapGuidance&&same&&!inside)return;
+        // Keep a compass even while the optional minimap displays a waypoint.
         Component line;
         if(!same)line=Component.translatable("navigation.slavicmyths.other_dimension",marker.dimension().toString());
         else if(inside)line=Component.translatable("navigation.slavicmyths.inside");

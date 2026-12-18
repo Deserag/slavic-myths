@@ -23,7 +23,7 @@ public final class Quest185Sessions {
  public static void close(ServerPlayer p){var old=SESSIONS.remove(p.getUUID());if(old==null)return;if(old!=null&&old.kind.equals("intro"))Quest185Story.data(p).putInt("IntroPage",old.page);var n=new CompoundTag();n.putString("Kind","closed");Quest185Network.send(p,n);}
  public static void action(ServerPlayer p,Quest185Network.Action a){long now=Quest185Story.now(p);if(a.action()==0){if(now<p.getPersistentData().getLong("Quest185OpenAt"))return;p.getPersistentData().putLong("Quest185OpenAt",now+10);journal(p);return;}var s=SESSIONS.get(p.getUUID());if(s==null||!Quest185State.admits(s.token,a.token(),s.sequence,a.sequence(),now,s.expires)||!p.isAlive()||p.isSpectator())return;s.sequence++;s.expires=now+1200;
   if(a.action()==9){close(p);return;}
-  if(a.action()==2){Quest185Story.data(p).putString("TeleportChoice","walk");journal(p);return;}
+  if(a.action()==2){Quest185Story.data(p).putString("TeleportChoice","walk");var at=door(p);if(at!=null)org.slavicmyths.navigation.NavigationManager.reveal(p,"yaga_hut:world",org.slavicmyths.navigation.MarkerCategory.YAGA,org.slavicmyths.navigation.SlavicMarker.Kind.PERMANENT_DISCOVERY,"navigation.slavicmyths.yaga_hut",net.minecraft.world.level.Level.OVERWORLD.location(),at,false,true);journal(p);return;}
   if(a.action()==1){if(Quest185Story.data(p).getBoolean("Invitation"))teleport(p,s);return;}
   if(a.action()==3){if(s.kind.equals("arrival")&&nearYaga(p)){open(p,true);}return;}
   if(a.action()==4){open(p,!Quest185Story.data(p).getBoolean("IntroDone"));return;}

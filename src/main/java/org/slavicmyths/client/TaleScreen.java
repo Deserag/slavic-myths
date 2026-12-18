@@ -54,7 +54,7 @@ public final class TaleScreen extends Screen {
     private EditBox search;private String query="";private boolean map,drag;private double dragX,dragY;
     private net.minecraft.world.entity.LivingEntity illustration;private String illustrated="";private int recipeIndex=-1,linkIndex=0;
     private Map<String,int[]> positionCache;private String positionKey="";
-    @Override public void renderBackground(GuiGraphics g,int x,int y,float delta){g.fill(0,0,width,height,0x88100D0B);}
+    @Override public void renderBackground(GuiGraphics g,int x,int y,float delta){}
     @Override protected void renderBlurredBackground(float delta){}
     public TaleScreen(){super(Component.translatable("tales.title"));load(true,true);if(lastLocation!=null){part=lastLocation.part;chapter=lastLocation.chapter;section=lastLocation.section;selected=lastLocation.entry;page=lastLocation.page;}map=snapshot.getCompound("Hints").contains(selected);query=lastQuery;selectedDeed=lastDeed;deedGroup=lastGroup;navOffset=lastNavOffset;textOffset=map?0:lastTextOffset;}
     public static TaleScreen cleansing(){var screen=new TaleScreen();screen.part="crafts";screen.chapter="mor";screen.section="cleansing";screen.selected="slavicmyths:cleansing_knowledge";return screen;}
@@ -108,9 +108,10 @@ public final class TaleScreen extends Screen {
         button(left+w-70,top+4,20,18,Component.literal("☰"),true,()->{sidebar=!sidebar;init();});
         button(left+w-47,top+4,20,18,Component.literal("↔"),true,()->{fullscreen=!fullscreen;fitTree=true;init();});
         button(left+w-24,top+4,20,18,Component.literal("×"),true,this::onClose);
-        search=new EditBox(font,left+12,top+29,Math.max(40,w-112),17,Component.translatable("tales.search"));search.setMaxLength(64);search.setHint(Component.translatable("tales.search"));search.setValue(query);search.setResponder(v->{query=v;navOffset=0;positionCache=null;fitTree=true;rebuildNavigation();});addRenderableWidget(search);if(searchFocused)setFocused(search);
-        button(left+w-96,top+28,22,19,Component.literal("×"),true,()->{search.setValue("");search.setFocused(true);});
+        search=new EditBox(font,left+12,top+29,Math.max(40,w-158),17,Component.translatable("tales.search"));search.setMaxLength(64);search.setHint(Component.translatable("tales.search"));search.setValue(query);search.setResponder(v->{query=v;navOffset=0;positionCache=null;fitTree=true;rebuildNavigation();});addRenderableWidget(search);if(searchFocused)setFocused(search);
+        button(left+w-142,top+28,22,19,Component.literal("×"),true,()->{search.setValue("");search.setFocused(true);});
         button(left+w-71,top+28,58,19,Component.translatable("tales.tab.quests"),true,Quest185Screen::request);
+        button(left+w-117,top+28,43,19,Component.translatable("item.minecraft.filled_map"),true,()->org.slavicmyths.navigation.NavigationNetwork.request(org.slavicmyths.navigation.NavigationNetwork.Action.OPEN,null,0,true));
         rebuildNavigation();
         int rx=contentX(),rw=contentWidth();
         if(snapshot.getInt("Rewards176")>0)button(left+w-94,top+4,20,18,Component.literal("!"),true,()->PacketDistributor.sendToServer(new TaleNetwork.Read("__rewards176")));

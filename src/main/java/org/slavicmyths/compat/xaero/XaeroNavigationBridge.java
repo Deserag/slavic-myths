@@ -17,7 +17,8 @@ public final class XaeroNavigationBridge implements MapIntegrationBridge {
     private static final String GROUP="Slavic Myths";
     private XaeroMinimapSession session;
     private WaypointWorld world;
-    private WaypointSet set;
+    private WaypointSet set,trackedSet,publishedSelection;
+    private Waypoint trackedCopy;
     private NavigationState publishedState;
     private final Map<UUID,Waypoint> owned=new HashMap<>();
     @Override public boolean publish(NavigationState state,ResourceLocation dimension){
@@ -32,7 +33,7 @@ public final class XaeroNavigationBridge implements MapIntegrationBridge {
         if(next==null||next.getDimId()==null||!next.getDimId().location().equals(dimension)){clear();return false;}
         if(session!=current||world!=next){clear();session=current;world=next;}
         if(!state.preferences.contains(NavigationState.Preference.XAERO)){clear();return false;}
-        if(publishedState==state&&set!=null)return state.tracked!=null&&owned.containsKey(state.tracked)&&world.getCurrentSet()==set;
+        if(publishedState==state&&set!=null&&world.getCurrentSet()==publishedSelection)return state.tracked!=null&&owned.containsKey(state.tracked)&&(world.getCurrentSet()==set||trackedCopy!=null);
         if(!world.getSets().containsKey(GROUP))world.addSet(GROUP);
         set=world.getSets().get(GROUP);if(set==null){clear();return false;}Set<UUID> wanted=new HashSet<>();
         for(var marker:state.markers.values()){
@@ -50,21 +51,35 @@ public final class XaeroNavigationBridge implements MapIntegrationBridge {
             point.setYIncluded(marker.area()==null);point.setVisibility(WaypointVisibilityType.GLOBAL);
         }
         for(UUID id:List.copyOf(owned.keySet()))if(!wanted.contains(id)){set.remove(owned.remove(id));}
+        if(trackedCopy!=null&&trackedSet!=null)trackedSet.remove(trackedCopy);
+        trackedCopy=null;trackedSet=null;
+        var active=world.getCurrentSet();
+        var tracked=state.markers.get(state.tracked);
+        if(active!=null&&active!=set&&tracked!=null&&wanted.contains(tracked.id())){
+            String label=Component.translatable(tracked.name()).getString();
+            if(tracked.area()!=null)label=Component.translatable("navigation.slavicmyths.area_name",label,tracked.area().radius()).getString();
+            trackedCopy=new Waypoint(tracked.x(),tracked.y(),tracked.z(),"▶ "+label,tracked.category().symbol,color(tracked.category()));
+            trackedCopy.setTemporary(true);
+            trackedCopy.setThirdPartyOrigin(ResourceLocation.fromNamespaceAndPath("slavicmyths","navigation/active/"+tracked.id()));
+            trackedCopy.setYIncluded(tracked.area()==null);trackedCopy.setVisibility(WaypointVisibilityType.GLOBAL);
+            trackedSet=active;trackedSet.add(trackedCopy);
+        }
         manager.updateWaypoints();
-        publishedState=state;
+        publishedState=state;publishedSelection=active;
         // Never switch the user's selected set or claim equivalence while our set is hidden.
-        return state.tracked!=null&&owned.containsKey(state.tracked)&&world.getCurrentSet()==set;
+        return state.tracked!=null&&owned.containsKey(state.tracked)&&(world.getCurrentSet()==set||trackedCopy!=null);
     }
     private static WaypointColor color(MarkerCategory category){return switch(category){
         case GREY_WOLF->WaypointColor.GRAY;case YAGA->WaypointColor.DARK_PURPLE;case WAYSTONE->WaypointColor.AQUA;case KURGAN->WaypointColor.GRAY;
         case BANDIT->WaypointColor.DARK_RED;case BOSS->WaypointColor.RED;case QUEST->WaypointColor.GOLD;
         case SPECIAL_LOCATION->WaypointColor.GREEN;case EVENT->WaypointColor.YELLOW;};}
     @Override public void clear(){
-        var previousSession=session;var previousSet=set;var points=List.copyOf(owned.values());
+        var previousSession=session;var previousSet=set;var points=List.copyOf(owned.values());var previousTrackSet=trackedSet;var previousTrack=trackedCopy;
         // Reset our state before touching optional integration during session teardown.
-        owned.clear();set=null;world=null;session=null;publishedState=null;
+        owned.clear();set=null;trackedSet=null;trackedCopy=null;world=null;session=null;publishedState=null;publishedSelection=null;
         try {
             if(previousSet!=null)for(var point:points)previousSet.remove(point);
+            if(previousTrackSet!=null&&previousTrack!=null)previousTrackSet.remove(previousTrack);
             if(previousSession!=null&&XaeroMinimapSession.getCurrentSession()==previousSession){
                 var manager=previousSession.getWaypointsManager();
                 if(manager!=null)manager.updateWaypoints();

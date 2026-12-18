@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.*;
 import org.slavicmyths.entity.boss.sisters.GluheyaBoss;
 import org.slavicmyths.entity.boss.sisters.effect.GluheyaBladeHunt;
@@ -53,7 +52,7 @@ public final class GluheyaBellCombat {
             world.sendParticles(ParticleTypes.SONIC_BOOM,center.x+radius*Math.cos(angle),
                 center.y+1,center.z+radius*Math.sin(angle),1,0,0,0,0);
         }
-        for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(radius+2,4,radius+2))){
+        for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(radius+2,4,radius+2))){
             if(!valid.test(p)||p.position().distanceToSqr(center)>radius*radius)continue;
             if(damage.apply(p,amount)){debuff(p,100,true);p.push(p.getX()-center.x,.3,p.getZ()-center.z);}
         }
@@ -75,7 +74,7 @@ public final class GluheyaBellCombat {
             }
             if(frame%15!=0)continue;
             world.sendParticles(ParticleTypes.SONIC_BOOM,center.x,center.y+1.5,center.z,1,0,0,0,0);
-            for(Player p:world.getEntitiesOfClass(Player.class,new AABB(center,center).inflate(3,3,3))){
+            for(LivingEntity p:world.getEntitiesOfClass(LivingEntity.class,new AABB(center,center).inflate(3,3,3))){
                 if(!valid.test(p)||p.position().distanceToSqr(center)>9)continue;
                 if(damage.apply(p,6)){p.addEffect(new MobEffectInstance(MobEffects.DARKNESS,100,0));nausea(p);}
             }

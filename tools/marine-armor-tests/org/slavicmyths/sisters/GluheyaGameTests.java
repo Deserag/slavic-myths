@@ -50,4 +50,21 @@ public final class GluheyaGameTests {
         t.assertTrue(GluheyaAttackRules.phaseOneAttack(3,121D)==GluheyaBoss.BELL_STORM,"Bell storm selection changed");
         t.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=80)
+    public static void retaliatesAgainstWolf(GameTestHelper t){
+        for(int x=1;x<=5;x++)for(int z=1;z<=5;z++)
+            t.setBlock(new BlockPos(x,1,z),Blocks.STONE);
+        var boss=SistersContent.GLUHEYA.get().create(t.getLevel());
+        var wolf=net.minecraft.world.entity.EntityType.WOLF.create(t.getLevel());
+        t.assertTrue(boss!=null&&wolf!=null,"Missing test entities");
+        boss.moveTo(t.absoluteVec(new Vec3(3,2,3)));
+        wolf.moveTo(t.absoluteVec(new Vec3(4,2,3)));
+        t.getLevel().addFreshEntity(boss);
+        t.getLevel().addFreshEntity(wolf);
+        wolf.setTarget(boss);
+        t.assertTrue(boss.hurt(boss.damageSources().mobAttack(wolf),10F),"Wolf damage blocked");
+        t.assertTrue(org.slavicmyths.entity.boss.targeting.BossThreat.recordedAttacker(boss,wolf),"Wolf was not recorded as actual attacker");
+        t.assertTrue(boss.getTarget()==wolf,"Boss did not retaliate against wolf");
+        wolf.discard();boss.discard();t.succeed();
+    }
 }

@@ -27,7 +27,8 @@
     "PlayerWeaponPoseMixin",
     "ClearSightMixin",
     "Quest185ColorMixin",
-    "WornWeaponItemLayerMixin"
+    "WornWeaponItemLayerMixin",
+    "ModScreenBackgroundMixin"
   ],
   "injectors": {
     "defaultRequire": 1

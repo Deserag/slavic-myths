@@ -23,7 +23,7 @@ public final class NavigationManager {
         NavigationRecords data=NavigationRecords.get(p.serverLevel());NavigationState state=data.player(p.getUUID());
         if(automatic&&!state.preferences.contains(NavigationState.Preference.AUTO_DISCOVERY))return false;
         UUID id=SlavicMarker.identity(source);SlavicMarker previous=state.markers.get(id);
-        var marker=new SlavicMarker(id,source,category,kind,SlavicMarker.Lifetime.PERMANENT,name,dimension,
+        var marker=new SlavicMarker(id,source,category,kind,kind==SlavicMarker.Kind.TEMPORARY_QUEST?SlavicMarker.Lifetime.UNTIL_QUEST_END:SlavicMarker.Lifetime.PERMANENT,name,dimension,
             pos.getX(),pos.getY(),pos.getZ(),previous==null?p.serverLevel().getGameTime():previous.createdAt(),previous==null?0:previous.revision(),null);
         boolean update=state.upsert(marker);if(track)update|=state.track(id);if(update)changed(p);return update;
     }

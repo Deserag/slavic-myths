@@ -34,7 +34,7 @@ public final class GreyWolfStory {
   if(i==3&&(action==4||action==2)){var record=org.slavicmyths.volkolak.VolkolakStory.record(p);if(record==null||!record.wolf.equals(wolf.home()))return false;}
   if(action==4)return i==3&&state==Stage.ACTIVE&&org.slavicmyths.volkolak.VolkolakStory.handOver(p);
   if(action==1){if(state==Stage.LOCKED)return false;q.putBoolean("Discovered",true);return true;}
-  if(action==0){if(state!=Stage.OFFERED)return false;q.putBoolean("Accepted",true);q.putInt("Progress",0);q.putLong("AcceptedAt",now(p));data(p).putLong("WolfHome",wolf.home().asLong());refreshTarget(p);cue(p,"quest_accept");return true;}
+  if(action==0){if(state!=Stage.OFFERED)return false;q.putBoolean("Accepted",true);q.putInt("Progress",0);q.putLong("AcceptedAt",now(p));data(p).putLong("WolfHome",wolf.home().asLong());q.putBoolean("Tracked",true);refreshTarget(p);refreshMarker(p,i);cue(p,"quest_accept");return true;}
   if(action==3){if(state!=Stage.ACTIVE&&state!=Stage.REWARD_READY)return false;refreshTarget(p);track(p,i);return true;}
   if(action!=2||state!=Stage.REWARD_READY)return false;
   var rewards=rewards(p,i,true);if(rewards.isEmpty())return false;
@@ -56,20 +56,33 @@ public final class GreyWolfStory {
   WolfStoryNetwork.changed(p);
  }
  public static boolean mainBoss(KurganInstance i,KurganCreature k){if(i.plan.tier==2&&k.kind==KurganFighter.Kind.PRINCE||i.plan.tier==1&&k.kind==KurganFighter.Kind.VOEVODA)return i.encounters.values().stream().flatMap(s->s.slots.stream()).anyMatch(s->k.getUUID().equals(s.uuid)&&s.kind==k.kind);return false;}
- public static void ready(ServerPlayer p,int i){var q=quest(p,i);if(q.getBoolean("Ready"))return;q.putBoolean("Ready",true);q.putInt("Progress",i==0?15:1);if(i==1)rewards(p,i,true);cue(p,"quest_complete");}
+ public static void ready(ServerPlayer p,int i){var q=quest(p,i);if(q.getBoolean("Ready"))return;q.putBoolean("Ready",true);q.putInt("Progress",i==0?15:1);if(i==1)rewards(p,i,true);refreshMarker(p,i);cue(p,"quest_complete");}
  public static void refreshTarget(ServerPlayer p){
   if(p.level().dimension()!=Level.OVERWORLD)return;var w=p.serverLevel();var home=BlockPos.of(data(p).getLong("WolfHome"));
-  if(stage(p,1)==Stage.ACTIVE){var q=quest(p,1);var records=BurialRecords.get(w);var old=q.hasUUID("Site")?records.instances.get(q.getUUID("Site")):null;if(old!=null&&old.bossDefeated&&old.bossContributors.contains(p.getUUID())){ready(p,1);return;}if(old!=null&&!old.bossDefeated)return;
+  if(stage(p,1)==Stage.ACTIVE){var q=quest(p,1);var records=BurialRecords.get(w);var old=q.hasUUID("Site")?records.instances.get(q.getUUID("Site")):null;if(old!=null&&old.bossDefeated&&old.bossContributors.contains(p.getUUID())){ready(p,1);return;}if(old!=null&&!old.bossDefeated){if(!q.contains("Clue"))q.putLong("Clue",old.origin.asLong());refreshMarker(p,1);return;}
    // Index-only bounded read. Tier III first, then II, no chunk requests or structures created.
    var options=records.instances.values().stream().limit(4096).filter(i->i.plan.tier>=1).toList();var proof=options.stream().filter(i->i.bossDefeated&&i.bossContributors.contains(p.getUUID())).findFirst().orElse(null);var site=proof!=null?proof:options.stream().filter(i->!i.bossDefeated&&i.origin.distSqr(home)<=8192.0*8192).min(Comparator.<KurganInstance>comparingInt(i->-i.plan.tier).thenComparingDouble(i->i.origin.distSqr(home))).orElse(null);
-   q.remove("Site");if(site!=null){q.putUUID("Site",site.id);q.putInt("Tier",site.plan.tier+1);q.putLong("Clue",site.origin.asLong());if(q.getBoolean("Tracked"))track(p,1);if(proof!=null)ready(p,1);}
+   q.remove("Site");q.remove("Clue");if(site!=null){q.putUUID("Site",site.id);q.putInt("Tier",site.plan.tier+1);q.putLong("Clue",site.origin.asLong());if(q.getBoolean("Tracked"))refreshMarker(p,1);if(proof!=null)ready(p,1);}
   }
   if(stage(p,2)==Stage.ACTIVE)StoryLikho.ensure(p,home);
   if(stage(p,3)==Stage.ACTIVE)org.slavicmyths.volkolak.VolkolakStory.ensure(p,home);
+  for(int i=0;i<4;i++)if(stage(p,i)==Stage.ACTIVE||stage(p,i)==Stage.REWARD_READY)refreshMarker(p,i);
  }
  public static CompoundTag snapshot(ServerPlayer p,GreyWolf wolf){var out=new CompoundTag();out.putUUID("Wolf",wolf.getUUID());out.putInt("Entity",wolf.getId());var list=new ListTag();for(int i=0;i<4;i++){var q=quest(p,i);var v=new CompoundTag();v.putInt("Index",i);v.putString("State",stage(p,i).name());v.putInt("Progress",Math.clamp(q.getInt("Progress"),0,i==0?15:1));v.putBoolean("Known",known(p,i));v.putInt("Tier",q.getInt("Tier"));if(i==3){v.putString("Phase",org.slavicmyths.volkolak.VolkolakStory.phase(p));var origin=BlockPos.of(data(p).getLong("WolfHome"));var clue=BlockPos.of(q.getLong("Hint"));double angle=Math.atan2(clue.getX()-origin.getX(),origin.getZ()-clue.getZ());String[] directions={"n","ne","e","se","s","sw","w","nw"};v.putString("Direction",directions[Math.floorMod((int)Math.round(angle/(Math.PI/4)),8)]);}v.putBoolean("HasTarget",i==1?q.hasUUID("Site"):i==3?q.hasUUID("Encounter"):!q.getString("BossKey").isEmpty());if(i==1&&q.contains("Clue")||i>=2&&q.contains("Hint"))v.putLong("Clue",q.getLong(i==1?"Clue":"Hint"));if(known(p,i)){var rewards=new ListTag();for(var item:rewards(p,i,i==1&&q.getBoolean("Claimed")))rewards.add(item.save(p.registryAccess()));v.put("Rewards",rewards);}list.add(v);}out.put("Quests",list);return out;}
- public static void track(ServerPlayer p,int i){var q=quest(p,i);String key=i==1?"Clue":"Hint";if(i==0||!q.contains(key))return;q.putBoolean("Tracked",true);NavigationManager.reveal(p,"wolf_story:"+IDS[i],MarkerCategory.QUEST,SlavicMarker.Kind.TEMPORARY_QUEST,"wolfstory.slavicmyths.title."+i,Level.OVERWORLD.location(),BlockPos.of(q.getLong(key)),true,false);}
- public static void untrack(ServerPlayer p,int i){var state=NavigationRecords.get(p.serverLevel()).player(p.getUUID());state.markers.remove(SlavicMarker.identity("wolf_story:"+IDS[i]));NavigationManager.changed(p);}
+ public static void track(ServerPlayer p,int i){quest(p,i).putBoolean("Tracked",true);publishMarker(p,i,true);}
+ public static void refreshMarker(ServerPlayer p,int i){publishMarker(p,i,false);}
+ private static void publishMarker(ServerPlayer p,int i,boolean explicit){
+  var q=quest(p,i);var status=stage(p,i);if(status!=Stage.ACTIVE&&status!=Stage.REWARD_READY)return;
+  var state=NavigationRecords.get(p.serverLevel()).player(p.getUUID());String source="wolf_story:"+IDS[i];var id=SlavicMarker.identity(source);
+  String key=i==1?"Clue":"Hint";BlockPos pos=null;
+  if((status==Stage.REWARD_READY||i==3&&q.getString("Phase").equals("RETURN"))&&data(p).contains("WolfHome"))pos=BlockPos.of(data(p).getLong("WolfHome"));
+  else if(i!=0&&q.contains(key))pos=BlockPos.of(q.getLong(key));
+  else if(i==0){var nearest=state.markers.values().stream().filter(m->m.category()==MarkerCategory.BANDIT&&m.dimension().equals(Level.OVERWORLD.location())).min(java.util.Comparator.comparingDouble(m->p.blockPosition().distSqr(new BlockPos(m.x(),m.y(),m.z())))).orElse(null);if(nearest!=null)pos=new BlockPos(nearest.x(),nearest.y(),nearest.z());}
+  if(pos==null){if(state.remove(id))NavigationManager.changed(p);if(explicit)p.displayClientMessage(Component.translatable("navigation.slavicmyths.no_known_encounter"),false);return;}
+  boolean auto=state.preferences.contains(NavigationState.Preference.AUTO_QUEST)&&state.tracked==null&&!state.markers.containsKey(id);
+  NavigationManager.reveal(p,source,MarkerCategory.QUEST,SlavicMarker.Kind.TEMPORARY_QUEST,"wolfstory.slavicmyths.title."+i,Level.OVERWORLD.location(),pos,false,explicit||auto);
+ }
+ public static void untrack(ServerPlayer p,int i){var state=NavigationRecords.get(p.serverLevel()).player(p.getUUID());state.end(SlavicMarker.identity("wolf_story:"+IDS[i]),stage(p,i)==Stage.COMPLETED);NavigationManager.changed(p);}
  public static void cue(ServerPlayer p,String cue){p.playNotifySound(org.slavicmyths.finist.FinistSounds.get(cue),net.minecraft.sounds.SoundSource.PLAYERS,.5F,1);}
  private GreyWolfStory(){}
 }
