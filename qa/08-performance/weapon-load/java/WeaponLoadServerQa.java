@@ -36,7 +36,7 @@ public final class WeaponLoadServerQa {
     static final List<Phase> PHASES=List.of(new Phase("baseline",600,SWORD,SWORD),
         new Phase("complex_idle",600,ORGAN,CHAIN),new Phase("combat",12000,ORGAN,CHAIN),
         new Phase("projectiles",1200,ORGAN,KNIFE),new Phase("drain",200,ORGAN,KNIFE),
-        new Phase("recovery",600,SWORD,SWORD));
+        new Phase("recovery",600,SWORD,SWORD),new Phase("recovery_long",3600,SWORD,SWORD));
     static final BlockPos PA=new BlockPos(0,100,0), PB=new BlockPos(24,100,0);
     static final AABB ARENA=new AABB(-12,96,-12,37,110,15);
     static final Gson JSON=new Gson();
@@ -113,6 +113,11 @@ public final class WeaponLoadServerQa {
         index++;age=0;sampled=0;stage=0;
         var p=PHASES.get(index);
         if(p.name.equals("recovery")){var ds=drops(a.serverLevel());removedDrops=ds.size();ds.forEach(Entity::discard);}
+        if(p.name.equals("recovery_long")){
+            require(projectiles(a.serverLevel())==0&&drops(a.serverLevel()).isEmpty(),"Long recovery must start after drain and expected loot cleanup");
+            // No re-equipping, respawn, teleport, relog or forced GC: same actual clients.
+            write(dir.resolve("request.txt"),p.name+"|"+p.a+"|"+p.b);write(dir.resolve("measure.txt"),"idle");return;
+        }
         equip(a,p.a,p.a.equals(ORGAN)?"sky_resonance_v":null);
         equip(b,p.b,p.b.equals(CHAIN)?"rift_v":null);
         boolean boosted=p.name.equals("complex_idle")||p.name.equals("combat")||p.name.equals("projectiles")||p.name.equals("drain");

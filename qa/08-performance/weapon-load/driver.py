@@ -4,7 +4,7 @@ import json, math, pathlib, sys, subprocess
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[2]/"09-multiplayer"))
 import driver as d
 d.RUN=d.ROOT/"qa/output/weapon-load"
-PHASES={"baseline":600,"complex_idle":600,"combat":12000,"projectiles":1200,"drain":200,"recovery":600}
+PHASES={"baseline":600,"complex_idle":600,"combat":12000,"projectiles":1200,"drain":200,"recovery":600,"recovery_long":3600}
 def main():
     root=d.RUN
     if (root/"server/world").exists() or (root/"server-result.json").exists():raise RuntimeError("Refusing reused world")
@@ -60,11 +60,12 @@ def main():
         f=root/(name+"-profile.jfr")
         check(f.is_file() and f.stat().st_size>0,"Missing JFR "+name)
     baseline=next(r for r in rows if r["phase"]=="baseline")
+    recovery={role:{"early_ratio":c["relative_fps"]["recovery"],"late_ratio":c["relative_fps"]["recovery_long"],"late_vs_early":round(c["phases"]["recovery_long"]["fps"]/c["phases"]["recovery"]["fps"],4),"late_heap_delta_bytes":c["phases"]["recovery_long"]["heap_end_bytes"]-c["phases"]["recovery_long"]["heap_start_bytes"]} for role,c in clients.items()}
     summary={"status":"FAIL" if errors else "PASS","errors":errors,"server":data,"clients":clients,
-      "baseline_mean_mspt":baseline["mean_mspt"],"worst_combat_p95_mspt":max(r["p95_mspt"] for r in rows if r["phase"]=="combat"),
-      "scope":"Two actual TCP clients on shared software rendering CI runner, 12000 measured combat ticks; staged native casts (not mouse), projectile fixture supply, natural drain, 600-tick recovery. FPS/heap/GC are comparative/observational; no hardware-independent FPS or leak-free claim."}
+      "baseline_mean_mspt":baseline["mean_mspt"],"recovery_diagnostic":recovery,"worst_combat_p95_mspt":max(r["p95_mspt"] for r in rows if r["phase"]=="combat"),
+      "scope":"Two actual TCP clients on shared software rendering CI runner, 12000 measured combat ticks; staged native casts (not mouse), projectile fixture supply, natural drain, 600-tick recovery followed by 3600-tick unchanged-client recovery; no forced GC. FPS/heap/GC are comparative/observational; no hardware-independent FPS or leak-free claim."}
     (root/"result.json").write_text(json.dumps(summary,indent=2)+"\n")
-    print("WEAPON_LOAD_VERDICT",json.dumps({"status":summary["status"],"errors":errors,"casts": [data["casts_a"],data["casts_b"]],"throws":data["throws_b"],"worst_combat_p95_mspt":summary["worst_combat_p95_mspt"],"relative_fps":{k:v["relative_fps"] for k,v in clients.items()}}),flush=True)
+    print("WEAPON_LOAD_VERDICT",json.dumps({"status":summary["status"],"errors":errors,"casts": [data["casts_a"],data["casts_b"]],"throws":data["throws_b"],"worst_combat_p95_mspt":summary["worst_combat_p95_mspt"],"relative_fps":{k:v["relative_fps"] for k,v in clients.items()},"recovery_diagnostic":recovery}),flush=True)
     if errors:raise SystemExit(1)
 if __name__=="__main__":
     try:main()
