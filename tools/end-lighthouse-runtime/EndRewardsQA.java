@@ -90,10 +90,14 @@ public final class EndRewardsQA {
                 var e=event(b,p);EndWeaponLoot.drop(e);
                 t.assertTrue(count(e,EndWeapons.material(materials.get(i)))==2,"guaranteed material missing from distinct boss "+i+"/"+n);
                 int a=count(e,EndWeapons.item(weapons.get(i))),r=count(e,EndRunes.item(runes.get(i)));
-                t.assertTrue(a<=1&&r<=1,"multiple rare rewards in one event");weapon+=a;rune+=r;
+                t.assertTrue(a<=1&&r<=1,"multiple rare rewards in one event");
+                if(n==0)t.assertTrue(a==1,"first eligible weapon was not guaranteed "+i);
+                weapon+=a;rune+=r;
                 b.discard();
             }
             t.assertTrue(weapon>0&&weapon<64&&rune>0&&rune<64,"rare reward never drops or always drops "+i);
+            var independent=player(t);var firstBoss=boss(t,types.get(i));
+            try{var firstEvent=event(firstBoss,independent);EndWeaponLoot.drop(firstEvent);t.assertTrue(count(firstEvent,EndWeapons.item(weapons.get(i)))==1,"second player did not get independent first guarantee "+i);}finally{firstBoss.discard();}
             System.out.println("END_REWARDS_REPEAT boss="+types.get(i)+" kills=64 materials=128 weapons="+weapon+" runes="+rune);
         }
         t.succeed();
