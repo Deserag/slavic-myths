@@ -63,6 +63,15 @@ public final class ItemState {
             contents.getSlots() <= 9 ? DataResult.success(contents) : DataResult.error(() -> "Inventory exceeds nine slots"));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> TROPHIES = inventory("hunt_trophies");
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> FLIGHT_CARGO = inventory("flight_cargo");
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> KOTOMKA_CONTENTS =
+            COMPONENTS.register("kotomka_contents", () -> DataComponentType.<ItemContainerContents>builder()
+                    .persistent(ItemContainerContents.CODEC.validate(contents -> contents.getSlots() <= 27
+                            ? DataResult.success(contents) : DataResult.error(() -> "Kotomka exceeds 27 slots")))
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC.map(ItemState::kotomkaSlots, ItemState::kotomkaSlots)).build());
+    private static ItemContainerContents kotomkaSlots(ItemContainerContents contents) {
+        if (contents.getSlots() > 27) throw new IllegalArgumentException("Kotomka exceeds 27 slots");
+        return contents;
+    }
     private static <T> DeferredHolder<DataComponentType<?>, DataComponentType<T>> component(String id, Codec<T> codec) {
         return COMPONENTS.register(id, () -> DataComponentType.<T>builder().persistent(codec)
                 .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(codec)).build());

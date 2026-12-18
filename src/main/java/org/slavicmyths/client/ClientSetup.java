@@ -26,6 +26,7 @@ public final class ClientSetup {
 
     public static void registerModListeners(net.neoforged.bus.api.IEventBus bus) {
         bus.addListener(org.slavicmyths.client.screens.storage.ImprovedStorageRenderer::registerModels);
+        bus.addListener(KotomkaScreen::colors);
 
         bus.addListener(org.slavicmyths.ships.client.RaftClient::renderers);
         bus.addListener(org.slavicmyths.badlands.kingdom.MalachiteGuardClient::renderers);
@@ -432,6 +433,7 @@ public final class ClientSetup {
             event.register(org.slavicmyths.content.accessories.ExchangeAccessoryMenu.TYPE.get(),ExchangeAccessoryScreen::new);
 
             event.register(org.slavicmyths.hunt.PouchMenu.TYPE.get(),PouchScreen::new);
+            event.register(org.slavicmyths.travel.KotomkaMenu.TYPE.get(),KotomkaScreen::new);
 
             event.register(org.slavicmyths.kurgan.BurialCoffinMenu.TYPE.get(),BurialCoffinScreen::new);
 

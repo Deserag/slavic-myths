@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "slavicmyths:item/kotomka",
+    "layer1": "slavicmyths:item/kotomka_ties"
+  }
+}

@@ -315,6 +315,8 @@ public final class SlavicMyths {
         bus.addListener(org.slavicmyths.content.runes.RareRuneNetwork::register);
         bus.addListener(org.slavicmyths.content.armor.unique.ClearSightNetwork::register);
         org.slavicmyths.hunt.PouchMenu.register();
+        org.slavicmyths.travel.KotomkaMenu.register();
+        org.slavicmyths.travel.KotomkaDyeRecipe.SERIALIZERS.register(bus);
         org.slavicmyths.flight.CargoMenu.register();
         bus.addListener(org.slavicmyths.flight.FlightNetwork::register);
         org.slavicmyths.kitchen.KitchenMenu.register();
