@@ -553,6 +553,69 @@
       "commit": "f4c17713b8941fdeb9cc5b927611a8dcbf89c223",
       "url": "https://github.com/Deserag/slavic-myths/actions/runs/50042178629",
       "scope": "3/3 profiles; 49,200 measured ticks, up to 64 entities and 48 production stations. PERF-03 p95 4.17213 ms, p99 6.952715 ms, max 17.832823 ms. JFR and exact production conservation; no leak-free or TCP client claim."
+    },
+    {
+      "name": "Final weapon acceptance (automated scope)",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154362357051",
+      "scope": "All 22 workflow jobs passed; 151/151 planned visual receipts, 57/57 weapon GameTests, 189/189 accessory GameTests, WL 10/10, WC 11/11, client skill capture and load passed on same SHA. Full per-weapon actual effect matrix EQ-W03, 38 unresolved admission contracts and manual art review remain outside this PASS."
+    },
+    {
+      "name": "Weapon lifecycle real TCP regression",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606080",
+      "scope": "10/10 checks; keepInventory and normal death, pickup, disconnect/reconnect, actual two-process disk restart, independent cooldown and component preservation."
+    },
+    {
+      "name": "Weapon real TCP cooperation regression",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606052",
+      "scope": "11/11; natural rift damage 38.22/29.4 HP, three star hits 36 HP, independent cooldowns 120/160, disconnected owner pending cleared. Native fixture and real production skill packets."
+    },
+    {
+      "name": "Weapon clients under load",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368782/job/154308606131",
+      "scope": "490/155 casts, 30 throws, worst combat p95 9.600057 ms; client combat relative FPS 0.9239/0.9434, projectile 0.4952/0.4835, recovery 0.5363/0.519. Performance budget passes; client recovery FPS remains below baseline; no universal FPS or leak-free claim."
+    },
+    {
+      "name": "Academy asset and reward metadata regression",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368830",
+      "scope": "16 item models, 2 armor rigs, 4 textures, 53 exact icons, 2 locales; 6 weapons, 13 modes, 46 skills, 52 action slots, 30 ring transitions; build passed."
+    },
+    {
+      "name": "End rewards regression",
+      "status": "PASS",
+      "commit": "96879f593ea9b72cc469743173ce3341a8946fe7",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50051368903",
+      "scope": "8/8 required GameTests."
+    },
+    {
+      "name": "Release gate pagination fixture regression",
+      "status": "PASS",
+      "commit": "f734943d179fd559c327155d15646ae2194e4b2c",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50052260005",
+      "scope": "13/13 unit tests, including failure in page 2; gate mechanism only, no release candidate approval."
+    },
+    {
+      "name": "Dedicated boss TCP regression blocked by client bootstrap",
+      "status": "ERROR",
+      "commit": "8db219eab82adecc6b5ca6df3b4210ce65946c3c",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50052268460",
+      "scope": "Build succeeded; client LWJGL missing liblwjgl_stb.so before actual encounters; no boss runtime verdict."
+    },
+    {
+      "name": "Moving deck compile regression",
+      "status": "ERROR",
+      "commit": "7766b183aabcabdbaaeb35caa659f20c7c62aad2",
+      "url": "https://github.com/Deserag/slavic-myths/actions/runs/50052749051",
+      "scope": "javac cannot find ServerboundMovePlayerPacket.hasRot(), seven jobs across six workflows blocked before runtime. Candidate replaces with PosRot subtype in d220d6f6e13625779703d4ed332bc8374c581aa2; current runtime unverified."
     }
   ]
 }
