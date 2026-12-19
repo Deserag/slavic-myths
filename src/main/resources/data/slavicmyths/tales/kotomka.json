@@ -1,0 +1,14 @@
+{
+  "part": "crafts",
+  "chapter": "materials",
+  "section": "catalogue",
+  "title": "tales.entry.kotomka.title",
+  "icon": "slavicmyths:kotomka",
+  "initial": 1,
+  "subjects": [
+    "item/slavicmyths:kotomka",
+    "recipe/slavicmyths:kotomka"
+  ],
+  "advancements": [],
+  "links": []
+}

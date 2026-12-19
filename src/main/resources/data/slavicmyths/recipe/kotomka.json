@@ -11,7 +11,7 @@
       "item": "minecraft:string"
     },
     "W": {
-      "tag": "minecraft:wool"
+      "item": "minecraft:white_wool"
     },
     "L": {
       "item": "minecraft:leather"
