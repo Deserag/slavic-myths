@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    },
+    {
+      "item": "slavicmyths:ancient_coin"
+    }
+  ],
+  "result": {
+    "id": "minecraft:compass",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "SlavicChudCompass": true
+      },
+      "minecraft:custom_name": "{\"translate\":\"item.slavicmyths.chud_compass\",\"italic\":false}",
+      "minecraft:lodestone_tracker": {
+        "tracked": false
+      },
+      "minecraft:lore": [
+        "{\"translate\":\"item.slavicmyths.chud_compass.hint\",\"italic\":false,\"color\":\"gray\"}"
+      ]
+    }
+  }
+}

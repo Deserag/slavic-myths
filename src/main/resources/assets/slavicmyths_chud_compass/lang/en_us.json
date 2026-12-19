@@ -1,0 +1,7 @@
+{
+  "item.slavicmyths.chud_compass": "Chud Compass",
+  "item.slavicmyths.chud_compass.hint": "Hold in hand: searches for the nearest known entrance every 30 seconds.",
+  "navigation.slavicmyths.chud_entrance": "Chud City Entrance",
+  "navigation.slavicmyths.chud_not_found": "Chud Compass: no entrance found yet.",
+  "navigation.slavicmyths.chud_found": "Chud Compass: horizontal distance to entrance %s blocks."
+}

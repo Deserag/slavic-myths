@@ -1,0 +1,7 @@
+{
+  "item.slavicmyths.chud_compass": "Компас Чуди",
+  "item.slavicmyths.chud_compass.hint": "Держите в руке: ищет ближайший известный вход каждые 30 секунд.",
+  "navigation.slavicmyths.chud_entrance": "Вход в город Чуди",
+  "navigation.slavicmyths.chud_not_found": "Компас Чуди: вход пока не найден.",
+  "navigation.slavicmyths.chud_found": "Компас Чуди: до входа по горизонтали %s бл."
+}

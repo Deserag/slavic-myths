@@ -157,7 +157,7 @@ public final class NavigationEvents {
         for(var entry:candidates.entrySet())for(var start:entry.getValue().values()){
                 if(!start.isValid()||!seen.add(start))continue;
                 ResourceLocation id=registry.getKey(entry.getKey());if(id==null||!id.getNamespace().equals("slavicmyths"))continue;
-                String path=id.getPath();boolean major=path.equals("kurgan_great")||path.equals("bandit_camp_large")||path.equals("flooded_shrine")||path.equals("abandoned_settlement");
+                String path=id.getPath();if(path.equals("chud_city")){saved|=org.slavicmyths.chud.ChudCompass.discover(p,start,explicit);continue;}boolean major=path.equals("kurgan_great")||path.equals("bandit_camp_large")||path.equals("flooded_shrine")||path.equals("abandoned_settlement");
                 if(!major&&!explicit)continue;var box=start.getBoundingBox();double x=Math.max(box.minX(),Math.min(p.getX(),box.maxX())),z=Math.max(box.minZ(),Math.min(p.getZ(),box.maxZ()));
                 double y=Math.max(box.minY(),Math.min(p.getY(),box.maxY()));int radius=major?96:path.contains("medium")||path.contains("warrior")?64:48;
                 if(Math.pow(p.getX()-x,2)+Math.pow(p.getY()-y,2)+Math.pow(p.getZ()-z,2)>radius*radius)continue;
