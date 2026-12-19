@@ -27,7 +27,6 @@ public final class ProgressionMaterialTooltips {
         Map.entry("winter_armor_ingot",""),
         Map.entry("sosud_ognennogo_dyhaniya",""),
         Map.entry("sosud_podveya",""),
-        Map.entry("ancient_coin",""),
         Map.entry("winter_steel_ingot","")
     );
     @SubscribeEvent public static void tooltip(ItemTooltipEvent event){

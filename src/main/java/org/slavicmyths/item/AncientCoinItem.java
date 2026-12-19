@@ -10,6 +10,6 @@ import net.minecraft.world.level.Level;
 public final class AncientCoinItem extends Item {
     public AncientCoinItem(Properties properties) { super(properties); }
     @Override public void appendHoverText(ItemStack stack, Item.TooltipContext world, List<Component> text, TooltipFlag flag) {
-        text.add(Component.translatable("tooltip.slavicmyths.ancient_coin"));
+        text.add(Component.translatable("progression.slavicmyths.use.ancient_coin"));
     }
 }
