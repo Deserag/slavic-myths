@@ -4,7 +4,12 @@ on:
     branches: [main]
     paths:
       - 'src/main/java/org/slavicmyths/content/armor/hunt/**'
-      - 'src/main/resources/**'
+      - 'src/main/resources/assets/slavicmyths_hunt_armor/**'
+      - 'src/main/resources/data/slavicmyths/recipe/north_hunter_*.json'
+      - 'src/main/resources/data/slavicmyths/recipe/volkolak_*.json'
+      - 'src/main/resources/data/slavicmyths/recipe/fire_serpent_*.json'
+      - 'src/main/resources/data/slavicmyths/recipe/hearth_guardian_*.json'
+      - 'src/main/resources/data/slavicmyths/recipe/podvey_*.json'
       - 'docs/design/intermediate-armor/**'
       - 'tools/intermediate-armor/**'
       - '.github/workflows/intermediate-armor.yml'
