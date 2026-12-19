@@ -1,0 +1,19 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_chestplate"
+    },
+    {
+      "item": "slavicmyths:uzel_podveya"
+    },
+    {
+      "item": "slavicmyths:vihrevaya_nit"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:podvey_chestplate",
+    "count": 1
+  }
+}

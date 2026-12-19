@@ -1,0 +1,22 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_chestplate"
+    },
+    {
+      "item": "slavicmyths:pylayuschaya_cheshuya"
+    },
+    {
+      "item": "slavicmyths:pylayuschaya_cheshuya"
+    },
+    {
+      "item": "slavicmyths:ognennoe_pero"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:fire_serpent_chestplate",
+    "count": 1
+  }
+}

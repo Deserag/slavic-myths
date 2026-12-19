@@ -1,0 +1,19 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_boots"
+    },
+    {
+      "item": "slavicmyths:ovinnaya_zola"
+    },
+    {
+      "item": "slavicmyths:ovinnaya_zola"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:hearth_guardian_boots",
+    "count": 1
+  }
+}
