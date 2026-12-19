@@ -1,0 +1,19 @@
+{
+  "progression.slavicmyths.source": "Источник: %s",
+  "progression.slavicmyths.use.ovinnaya_zola": "Поручения и обмены Яги; настой стойкости. Скупает городской знахарь.",
+  "progression.slavicmyths.use.iskra_ovinnika": "Трофей; можно обменять на древние монеты у городского знахаря.",
+  "progression.slavicmyths.use.klyk_volkolaka": "Первое поручение Яги и заготовка льна у неё; городской знахарь покупает клыки.",
+  "progression.slavicmyths.use.nochnoy_kogot": "Трофей; городской знахарь покупает за древние монеты.",
+  "progression.slavicmyths.use.pylayuschaya_cheshuya": "Сосуд огненного дыхания (2 чешуи); поручения Яги. Скупает городской знахарь.",
+  "progression.slavicmyths.use.ognennoe_pero": "Сосуд огненного дыхания; скупает городской знахарь.",
+  "progression.slavicmyths.use.uzel_podveya": "Сосуд подвея, летучая мазь и поручения Яги; городской знахарь покупает.",
+  "progression.slavicmyths.use.vihrevaya_nit": "Сосуд подвея (2 нити), контракт Яги; городской знахарь покупает.",
+  "progression.slavicmyths.use.gluheya_frost_shard": "Слиток зимней брони — требуется по одному трофею Глухеи, Росомахи и Ауки.",
+  "progression.slavicmyths.use.wolverine_frost_fang": "Слиток зимней брони — требуется по одному трофею Глухеи, Росомахи и Ауки.",
+  "progression.slavicmyths.use.auka_frost_core": "Слиток зимней брони — требуется по одному трофею Глухеи, Росомахи и Ауки.",
+  "progression.slavicmyths.use.winter_armor_ingot": "Улучшает незеритовые части до снежной брони на кузнечном столе; нужен шаблон незерита.",
+  "progression.slavicmyths.use.sosud_ognennogo_dyhaniya": "Поручение Яги «Жар и ветер» вместе с сосудом подвея: путеводный клубок.",
+  "progression.slavicmyths.use.sosud_podveya": "Поручение Яги «Жар и ветер» вместе с сосудом огненного дыхания: путеводный клубок.",
+  "progression.slavicmyths.use.ancient_coin": "Торговля в городищах и на Буяне; рецепт компаса Чуди.",
+  "progression.slavicmyths.use.winter_steel_ingot": "Материал зимнего оружия и слитка зимней брони; продают кузнецы холодных городов."
+}

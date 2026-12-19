@@ -37,6 +37,7 @@ public final class CityBuildingPiece extends TemplateStructurePiece {
   if(e==null)throw new IllegalStateException("NPC_SPAWN_FAILED "+role);e.setUUID(id);e.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,placeSettings.getRotation().rotate(Direction.NORTH).toYRot(),0);
   if(e instanceof Mob mob){mob.finalizeSpawn(world,world.getCurrentDifficultyAt(pos),MobSpawnType.STRUCTURE,null);mob.setPersistenceRequired();}
   if(e instanceof Villager v&&!role.equals("resident")){var key=ResourceLocation.parse(role.contains(":")?role:"minecraft:"+role);if(!net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.containsKey(key))throw new IllegalStateException("WORKSTATION_ROLE_MISSING "+key);v.setVillagerData(v.getVillagerData().setProfession(net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION.get(key)));v.setVillagerXp(1);v.refreshBrain(world.getLevel());}
+  if(e instanceof Villager v) v.getPersistentData().putBoolean(CityTrades.CITY_RESIDENT,true);
   if(world.addFreshEntity(e)){processed|=1L<<slot;if(e instanceof Villager v){spawnedVillagers++;if(org.slavicmyths.military.Military.guard(v))spawnedGuards++;}}
  }
 }
