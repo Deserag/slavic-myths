@@ -1,0 +1,9 @@
+{
+  "slavicmyths.city_elder.name": "Settlement Elder",
+  "slavicmyths.city_elder.supplies": "Supplies for the settlement. Bring: %1$s. Reward: %2$s.",
+  "slavicmyths.city_elder.hunters": "Hunters' request. Bring: %1$s. Reward: %2$s.",
+  "slavicmyths.city_elder.bosses": "Tugarin and Likho trophies. Bring: %1$s. Reward: %2$s.",
+  "slavicmyths.city_elder.hint": "Sneak and right-click the elder to hand in the request.",
+  "slavicmyths.city_elder.completed": "You have completed all settlement requests. Thank you!",
+  "slavicmyths.city_elder.rewarded": "Request complete. Talk to the elder to see what comes next."
+}

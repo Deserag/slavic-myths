@@ -22,6 +22,10 @@ public final class CityBuildingPiece extends TemplateStructurePiece {
  public void deferResidents(boolean value){defer=value;}
  public java.util.Optional<BlockPos> gateApproach(){if(!templateName.contains("gate_main_"))return java.util.Optional.empty();var front=StructureTemplate.transform(new BlockPos(7,1,0),Mirror.NONE,placeSettings.getRotation(),BlockPos.ZERO).offset(templatePosition);return java.util.Optional.of(front.relative(placeSettings.getRotation().rotate(Direction.NORTH),10));}
  public Direction facing(){return placeSettings.getRotation().rotate(Direction.NORTH);}
+ public Optional<BlockPos> elderPosition(){
+  if(!templateName.endsWith("/princely/terem_01"))return Optional.empty();
+  return Optional.of(StructureTemplate.transform(new BlockPos(17,4,20),Mirror.NONE,placeSettings.getRotation(),BlockPos.ZERO).offset(templatePosition));
+ }
  public int spawnResidents(ServerLevelAccessor world,BoundingBox clip,RandomSource random){int before=spawnedVillagers;for(var info:template.filterBlocks(templatePosition,placeSettings.copy().setBoundingBox(clip),Blocks.STRUCTURE_BLOCK))if(info.nbt()!=null)handleDataMarker(info.nbt().getString("metadata"),info.pos(),world,random,clip);return spawnedVillagers-before;}
 
  public CityBuildingPiece(StructureTemplateManager manager,CityPlan.Placement p,long seed){super(GorodishcheStructures.BUILDING.get(),0,manager,p.building().id(),p.building().id().toString(),settings(p.rotation()),p.origin());this.seed=seed;boundingBox=p.box();}

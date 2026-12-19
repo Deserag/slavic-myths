@@ -1,0 +1,9 @@
+{
+  "slavicmyths.city_elder.name": "Староста городища",
+  "slavicmyths.city_elder.supplies": "Припасы для городища. Принеси: %1$s. Награда: %2$s.",
+  "slavicmyths.city_elder.hunters": "Поручение охотников. Принеси: %1$s. Награда: %2$s.",
+  "slavicmyths.city_elder.bosses": "Трофеи Тугарина и Лиха. Принеси: %1$s. Награда: %2$s.",
+  "slavicmyths.city_elder.hint": "Чтобы сдать поручение, присядь и нажми по старосте правой кнопкой.",
+  "slavicmyths.city_elder.completed": "Все поручения городищ выполнены. Спасибо за помощь!",
+  "slavicmyths.city_elder.rewarded": "Поручение выполнено. Поговори со старостой, чтобы узнать следующее."
+}
