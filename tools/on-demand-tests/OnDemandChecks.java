@@ -5,7 +5,7 @@ public final class OnDemandChecks {
   var random=net.minecraft.util.RandomSource.create(42);
   for(int i=0;i<100;i++){long next=org.slavicmyths.firebird.FirebirdRules.nextNight(10,random);if(next<12||next>14)throw new AssertionError("firebird interval");}
   if(!org.slavicmyths.firebird.FirebirdRules.window(22000)||org.slavicmyths.firebird.FirebirdRules.window(12000))throw new AssertionError("firebird night window");
-  if(!org.slavicmyths.mor.MorRules.natural(true,48000,30000,true,11)||org.slavicmyths.mor.MorRules.natural(true,47999,30000,true,0)||org.slavicmyths.mor.MorRules.natural(true,48000,30000,true,12))throw new AssertionError("mor encounter boundary");
+  if(!org.slavicmyths.mor.MorRules.natural(true,48000,30000,true,23)||org.slavicmyths.mor.MorRules.natural(true,47999,30000,true,0)||org.slavicmyths.mor.MorRules.natural(true,48000,30000,true,24))throw new AssertionError("mor encounter boundary");
   net.minecraft.SharedConstants.tryDetectVersion();net.minecraft.server.Bootstrap.bootStrap();
   // Isolated vanilla registry fixture with the six actual hut block implementations.
   var registry=(net.minecraft.core.MappedRegistry<net.minecraft.world.level.block.Block>)net.minecraft.core.registries.BuiltInRegistries.BLOCK;registry.unfreeze();

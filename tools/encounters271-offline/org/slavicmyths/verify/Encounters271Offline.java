@@ -87,8 +87,8 @@ public final class Encounters271Offline {
         var d=new FirebirdEncounter();d.event=UUID.randomUUID();d.bird=UUID.randomUUID();d.planned=3;d.issued=5;d.remaining=100;d.eligible=9;d.processed=7;d.observed=7;d.outcomes=new int[]{0,2,1};
         var c=FirebirdEncounter.load(d.save(new CompoundTag(),null),null);
         require(c.event.equals(d.event)&&c.bird.equals(d.bird)&&c.issued==5&&c.remaining==100&&c.processed==7&&c.eligible==9&&Arrays.equals(c.outcomes,d.outcomes),"bird quota RNG outcomes UUID dates unchanged");
-        require(MorRules.natural(true,48000,161*161,true,0)&&MorRules.natural(true,48000,161*161,true,11),"natural Mor before any Yaga knowledge");
-        require(!MorRules.natural(true,47999,161*161,true,0)&&!MorRules.natural(true,48000,160*160,true,0)&&!MorRules.natural(true,48000,161*161,true,12)&&!MorRules.natural(false,48000,161*161,true,0),"Mor boundaries preserved");
+        require(MorRules.natural(true,48000,161*161,true,0)&&MorRules.natural(true,48000,161*161,true,23),"natural Mor before any Yaga knowledge");
+        require(!MorRules.natural(true,47999,161*161,true,0)&&!MorRules.natural(true,48000,160*160,true,0)&&!MorRules.natural(true,48000,161*161,true,24)&&!MorRules.natural(false,48000,161*161,true,0),"Mor boundaries preserved");
         require(!MorRules.canApply(1,0,true,true),"protected named/story NPC denied");
     }
     public static void main(String[] args){geometry();retry();progression();existing();System.out.println("PASS "+checks+" native offline checks + 2M first-opportunity histories. No game bootstrap/world/server; GAMEPLAY_NOT_RUN.");}

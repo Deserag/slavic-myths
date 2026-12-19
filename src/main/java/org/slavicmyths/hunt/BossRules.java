@@ -9,7 +9,11 @@ public final class BossRules {
  public static int phase(BossKind k,float fraction){return k==BossKind.TUGARIN?(fraction<=.5F?2:1):fraction<=.30F?3:fraction<=.65F?2:1;}
  public static int cooldown(BossKind k,Move m,int phase){if(m==Move.SPIN&&phase==3)return 150;double factor=k==BossKind.LIKHO&&phase==3?.85:k==BossKind.TUGARIN&&phase>=2?.9:1;return (int)Math.ceil(m.cooldown*factor);}
  public static long seed(long world,int rx,int rz,BossKind kind){return world^rx*341873128712L^rz*132897987541L^(kind==BossKind.LIKHO?0x71C9A32BL:0x7A6A912DL);}
- public static boolean eligibleRegion(long world,int rx,int rz,BossKind kind){return new Random(seed(world,rx,rz,kind)).nextDouble()<(kind==BossKind.TUGARIN?.25:.35);}
+ public static boolean eligibleRegion(long world,int rx,int rz,BossKind kind){return new Random(seed(world,rx,rz,kind)).nextDouble()<(kind==BossKind.TUGARIN?.60:.35);}
+ public static double likhoForestChance(String biome){return switch(biome){case "minecraft:dark_forest"->.85;case "minecraft:forest"->.40;case "minecraft:birch_forest"->.30;default->0;};}
+ public static String frequencyRevisionKey(String region){return "frequency2:"+region;}
+ public static boolean prepareRegion(java.util.Set<String> regions,String key,boolean existing){if(existing||!regions.add(frequencyRevisionKey(key)))return false;regions.add(key);return true;}
+ public static int activationRadius(BossKind kind){return kind==BossKind.LIKHO?112:128;}
  public static int[] candidate(long seed,int rx,int rz,int index){Random r=new Random(seed);int shift=r.nextInt(64),odd=2*r.nextInt(32)+1,cell=(index*odd+shift)&63;return new int[]{rx*512+(cell%8)*64+16+r.nextInt(32),rz*512+(cell/8)*64+16+r.nextInt(32)};}
  private BossRules(){}
 }

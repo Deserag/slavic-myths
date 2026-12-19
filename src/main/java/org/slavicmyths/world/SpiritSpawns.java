@@ -23,7 +23,7 @@ public final class SpiritSpawns {
                         && world.getLevel().isVillage(pos),net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ModEntities.LESHY.get(), net.minecraft.world.entity.SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, world, reason, pos, random) ->
-                        random.nextInt(8) == 0 && world.canSeeSky(pos)
+                        random.nextInt(4) == 0 && world.canSeeSky(pos)
                         && world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                         && Monster.isDarkEnoughToSpawn(world, pos, random)
                         && Mob.checkMobSpawnRules(type, world, reason, pos, random),net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent.Operation.REPLACE);

@@ -80,7 +80,7 @@ public final class Likho193Offline {
   for(long seed:seeds)for(int x=-48;x<48;x++)for(int z=-32;z<32;z++){
    long regionSeed=BossRules.seed(seed,x,z,BossKind.LIKHO);
    double roll=new Random(regionSeed^0x4C494B484F313933L).nextDouble();
-   double[] chances={.60,.15,.10};
+   double[] chances={BossRules.likhoForestChance("minecraft:dark_forest"),BossRules.likhoForestChance("minecraft:forest"),BossRules.likhoForestChance("minecraft:birch_forest")};
    for(int i=0;i<3;i++)if(roll<chances[i])counts[i]++;
    if(BossRules.eligibleRegion(seed,x,z,BossKind.TUGARIN))tugarin++;
    int[] a=BossRules.candidate(regionSeed,x,z,0);
@@ -89,8 +89,8 @@ public final class Likho193Offline {
    ok(a[0]>=x*512&&a[0]<x*512+512&&a[1]>=z*512&&a[1]<z*512+512,"candidate inside region");
    regions++;
   }
-  for(int i=0;i<3;i++)close((double)counts[i]/regions,new double[]{.60,.15,.10}[i],.008,"forest odds "+i);
-  close((double)tugarin/regions,.25,.008,"Tugarin odds regression");
+  for(int i=0;i<3;i++)close((double)counts[i]/regions,new double[]{.85,.40,.30}[i],.008,"forest odds "+i);
+  close((double)tugarin/regions,.60,.008,"Tugarin odds regression");
   System.out.println("PASS checks="+checks+" regions="+regions+" dark="+counts[0]+" forest="+counts[1]+" birch="+counts[2]+" Tugarin="+tugarin);
  }
  private Likho193Offline(){}
