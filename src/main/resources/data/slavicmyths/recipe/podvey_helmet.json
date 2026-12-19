@@ -1,0 +1,16 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_helmet"
+    },
+    {
+      "item": "slavicmyths:uzel_podveya"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:podvey_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_helmet"
+    },
+    {
+      "item": "slavicmyths:klyk_volkolaka"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:volkolak_helmet",
+    "count": 1
+  }
+}

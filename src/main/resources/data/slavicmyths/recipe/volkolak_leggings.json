@@ -1,0 +1,22 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_leggings"
+    },
+    {
+      "item": "slavicmyths:klyk_volkolaka"
+    },
+    {
+      "item": "slavicmyths:klyk_volkolaka"
+    },
+    {
+      "item": "slavicmyths:nochnoy_kogot"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:volkolak_leggings",
+    "count": 1
+  }
+}

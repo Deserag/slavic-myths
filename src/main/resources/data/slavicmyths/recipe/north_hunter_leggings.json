@@ -1,0 +1,22 @@
+{
+  "type": "slavicmyths:armorer_shapeless",
+  "copy_components": true,
+  "ingredients": [
+    {
+      "item": "minecraft:iron_leggings"
+    },
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:winter_steel_ingot"
+    },
+    {
+      "item": "slavicmyths:auka_frost_core"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:north_hunter_leggings",
+    "count": 1
+  }
+}

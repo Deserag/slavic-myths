@@ -66,6 +66,7 @@ public final class SlavicMyths {
         org.slavicmyths.nethersmithing.NetherSmithing.init();
         org.slavicmyths.content.armor.nethersmithing.NetherArmor.init();
         org.slavicmyths.content.armor.winter.SnowArmor.init();
+        org.slavicmyths.content.armor.hunt.HuntArmor.init();
         org.slavicmyths.content.armor.savanna.SteppeArmor.init();
         org.slavicmyths.content.armor.regional.RegionalArmor.init();
         org.slavicmyths.content.weapons.steppe.SteppeWeapons.init();
