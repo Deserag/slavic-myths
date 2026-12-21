@@ -311,5 +311,9 @@
   "classskill.slavicmyths.druzhinnik_predvestnik_pogibeli_q.description": "Extends and strengthens debuffs.",
   "classes.slavicmyths.warrior_stats": "HP +%s, damage +%s, armor +%s, toughness +%s, attack speed %s%%, movement %s%%, knockback resistance %s%%",
   "classes.slavicmyths.dodge_success": "Dodged!",
-  "entity.slavicmyths.class_double": "Spirit of %s"
+  "entity.slavicmyths.class_double": "Spirit of %s",
+  "classes.slavicmyths.skills_level_short": "Lv %s",
+  "classes.slavicmyths.cast_empty": "Slot %s: no learned skill equipped.",
+  "classes.slavicmyths.cast_cooldown": "%s: cooldown %s s.",
+  "classes.slavicmyths.cast_conditions": "%s: casting conditions not met. Check the target, weapon and skill description."
 }

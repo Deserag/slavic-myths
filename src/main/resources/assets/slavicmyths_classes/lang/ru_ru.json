@@ -311,5 +311,9 @@
   "classskill.slavicmyths.druzhinnik_predvestnik_pogibeli_q.description": "Продление и усиление ослаблений.",
   "classes.slavicmyths.warrior_stats": "HP +%s, урон +%s, броня +%s, стойкость брони +%s, скорость атаки %s%%, передвижение %s%%, сопротивление отбрасыванию %s%%",
   "classes.slavicmyths.dodge_success": "Уклонение!",
-  "entity.slavicmyths.class_double": "Дух %s"
+  "entity.slavicmyths.class_double": "Дух %s",
+  "classes.slavicmyths.skills_level_short": "Ур. %s",
+  "classes.slavicmyths.cast_empty": "Слот %s: нет изученного навыка.",
+  "classes.slavicmyths.cast_cooldown": "%s: перезарядка %s с.",
+  "classes.slavicmyths.cast_conditions": "%s: условия применения не выполнены. Проверь цель, оружие и описание навыка."
 }

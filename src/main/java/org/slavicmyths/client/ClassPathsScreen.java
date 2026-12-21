@@ -119,7 +119,7 @@ public final class ClassPathsScreen extends Screen {
         renderBackground(g,mx,my,delta);
         if(expandedDetail){if(page==0)renderClass(g);else renderSkill(g);for(var b:renderables)b.render(g,mx,my,delta);return;}
         var d=data();var n=ClassCatalog.current(d);String current=d.getString("Base");
-        g.drawString(font,UiText.fit(font,(n==null?tr("choose_path"):name(n.id())).getString()+" · "+tr("progress_compact",d.getInt("Level"),d.getLong("Xp"),ClassDefinitions.xpForLevel(Math.max(1,d.getInt("Level"))),d.getInt("Points")).getString(),width-34),8,5,GOLD);
+        g.drawString(font,UiText.fit(font,tr("progress_compact",Math.max(1,d.getInt("Level")),d.getLong("Xp"),ClassDefinitions.xpForLevel(Math.max(1,d.getInt("Level"))),d.getInt("Points")).getString()+" · "+(n==null?tr("choose_path"):name(n.id())).getString(),width-34),8,5,GOLD);
         Component status=tr("skills_browsing",current.isEmpty()?tr("empty"):name(current),name(viewed)).copy().append(own()?"":" · ").append(own()?Component.empty():tr("skills_view_only"));
         g.drawCenteredString(font,UiText.fit(font,status.getString(),width-16),width/2,layout.statusY(),MUTED);
         if(page==0){renderTree(g,mx,my);renderClass(g);}else if(page==1){renderSkills(g,mx,my);renderSkill(g);renderSlots(g,mx,my);}else renderKeys(g);
@@ -130,7 +130,7 @@ public final class ClassPathsScreen extends Screen {
     private void renderTree(GuiGraphics g,int mx,int my){
         ClassTheme.panel(g,list.x(),list.y(),list.width(),list.height());var a=camera.area();g.fill(a.x(),a.y(),a.right(),a.bottom(),0xFF192126);g.enableScissor(a.x(),a.y(),a.right(),a.bottom());
         for(var node:tree.nodes()){var p=treeIndex.get(node.parent());if(p==null)continue;var from=camera.node(p);var to=camera.node(node);int ax=from.x()+from.width()/2,bx=to.x()+to.width()/2,ay=from.bottom(),by=to.y(),mid=(ay+by)/2,col=own()&&ClassCatalog.onPath(data(),node.id())?GREEN:0xFF826746;g.fill(ax,ay,ax+1,mid+1,col);g.fill(Math.min(ax,bx),mid,Math.max(ax,bx)+1,mid+1,col);g.fill(bx,mid,bx+1,by,col);}
-        for(var node:tree.nodes()){var r=camera.node(node);if(!a.overlaps(r))continue;boolean on=own()&&ClassCatalog.onPath(data(),node.id()),available=own()&&ClassCatalog.canAdvance(data(),node.id(),creative());ClassTheme.image(g,"ui/node_"+(on?"learned":available?"available":"locked"),r.x(),r.y(),r.width(),r.height(),44,44);ClassTheme.icon(g,node.id(),r.x()+1,r.y()+1,Math.max(1,r.width()-2));if(node.id().equals(selectedClass)||on)g.renderOutline(r.x(),r.y(),r.width(),r.height(),on?GREEN:GOLD);}
+        for(var node:tree.nodes()){var r=camera.node(node);if(!a.overlaps(r))continue;boolean on=own()&&ClassCatalog.onPath(data(),node.id()),available=own()&&ClassCatalog.canAdvance(data(),node.id(),creative());ClassTheme.image(g,"ui/node_"+(on?"learned":available?"available":"locked"),r.x(),r.y(),r.width(),r.height(),44,44);ClassTheme.icon(g,node.id(),r.x()+1,r.y()+1,Math.max(1,r.width()-2));if(node.id().equals(selectedClass)||on)g.renderOutline(r.x(),r.y(),r.width(),r.height(),on?GREEN:GOLD);var cn=ClassCatalog.node(preview(),node.id());if(cn!=null&&r.width()>=18&&r.height()>=18){String level=Integer.toString(cn.level());g.fill(r.x()+1,r.bottom()-10,r.right()-1,r.bottom()-1,0xDD100D0B);g.drawCenteredString(font,level,r.x()+r.width()/2,r.bottom()-9,on?GREEN:TEXT);}}
         g.disableScissor();
     }
     private void panel(GuiGraphics g,ClassTreeViewport.Rect r){ClassTheme.panel(g,r.x(),r.y(),r.width(),r.height());}
@@ -141,8 +141,8 @@ public final class ClassPathsScreen extends Screen {
     }
     private void renderClass(GuiGraphics g){
         var n=ClassCatalog.node(preview(),selectedClass);if(n==null){panel(g,details);return;}
-        var lines=new ArrayList<Component>();lines.add(tr("mage_stage",n.stage(),n.hp()));lines.add(tr("class_combat_stats",n.damage(),n.armor(),n.toughness()));lines.add(tr("class_speed_stats",n.attackSpeed(),n.movement()));if(n.extra()!=0)lines.add(tr(viewed.equals("okhotnik")?"class_jump_stat":"class_knockback_stat",n.extra()));if(!n.properties().isBlank())lines.add(Component.literal(n.properties()));
-        if(!n.parent().isEmpty())lines.add(tr("skills_required_class",name(n.parent())));lines.add(tr("skills_required_level",n.level()));details(g,n.id(),lines);
+        var lines=new ArrayList<Component>();lines.add(own()?tr("branch_level_short",n.level(),Math.max(1,data().getInt("Level"))):tr("skills_required_level",n.level()));lines.add(tr("mage_stage",n.stage(),n.hp()));lines.add(tr("class_combat_stats",n.damage(),n.armor(),n.toughness()));lines.add(tr("class_speed_stats",n.attackSpeed(),n.movement()));if(n.extra()!=0)lines.add(tr(viewed.equals("okhotnik")?"class_jump_stat":"class_knockback_stat",n.extra()));if(!n.properties().isBlank())lines.add(Component.literal(n.properties()));
+        if(!n.parent().isEmpty())lines.add(tr("skills_required_class",name(n.parent())));details(g,n.id(),lines);
     }
     private void renderSkills(GuiGraphics g,int mx,int my){
         panel(g,list);skillHits.clear();var rows=rows();int c=cell(),start=layout.iconStart(),top=layout.rowTop();
@@ -152,7 +152,7 @@ public final class ClassPathsScreen extends Screen {
         for(int i=0;i<visibleRows()&&offset+i<rows.size();i++){var n=rows.get(offset+i);int y=top+i*layout.rowHeight();boolean reached=own()&&ClassCatalog.onPath(data(),n.id());
             g.fill(list.x()+3,y,list.right()-3,y+layout.rowHeight()-2,reached?0xFF343326:0xFF22272A);
             g.drawString(font,UiText.fit(font,Component.literal(n.stage()+" · ").append(name(n.id())).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+4,reached?GOLD:TEXT);
-            g.drawString(font,UiText.fit(font,tr("skills_required_level",n.level()).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+Math.min(16,layout.rowHeight()-10),MUTED);
+            g.drawString(font,UiText.fit(font,tr("skills_level_short",n.level()).getString(),Math.max(12,start-list.x()-9)),list.x()+6,y+Math.min(16,layout.rowHeight()-10),MUTED);
             for(int j=0;j<4;j++){String id=n.skills().get(j);var s=ClassDefinitions.SKILLS.get(id);var r=layout.icon(i,j);int x=r.x(),ry=r.y();ClassTheme.plate(g,x,ry,c,c,"normal");ClassTheme.icon(g,id,x+2,ry+2,c-4);g.renderOutline(x,ry,c,c,selectedSkill.equals(id)?GOLD:color(s));
                 boolean learned=own()&&data().getCompound("Ranks").getInt(id)>0,assigned=Arrays.stream(SLOTS).anyMatch(k->slotId(k).equals(id));
                 if(learned)g.drawString(font,Component.literal("✓"),x+1,ry,GREEN);if(assigned)g.renderOutline(x+1,ry+1,c-2,c-2,GOLD);
@@ -164,11 +164,11 @@ public final class ClassPathsScreen extends Screen {
     }
     private void renderSkill(GuiGraphics g){
         var s=ClassDefinitions.SKILLS.get(selectedSkill);if(s==null||!s.base().equals(viewed)){panel(g,details);g.drawWordWrap(font,tr("skills_pick_hint"),details.x()+5,details.y()+8,details.width()-10,MUTED);return;}
-        var lines=new ArrayList<Component>();lines.add(tr(active(s)?"kind_active":"kind_passive"));lines.add(Component.translatable(s.key()+".description"));
+        var lines=new ArrayList<Component>();lines.add(own()?tr("branch_level_short",s.level(),Math.max(1,data().getInt("Level"))):tr("skills_required_level",s.level()));lines.add(tr(active(s)?"kind_active":"kind_passive"));lines.add(Component.translatable(s.key()+".description"));
         if(s.cooldown(1)>0)lines.add(tr("value_cooldown",String.format(Locale.ROOT,"%.1f",(own()?ClassBalance.cooldown(data(),s.id(),1):s.cooldown(1))/20.0)));
         if(s.duration(1)>0)lines.add(tr("value_duration",String.format(Locale.ROOT,"%.1f",s.duration(1)/20.0)));
         if(s.range(1)>0)lines.add(tr("value_range",String.format(Locale.ROOT,"%.1f",s.range(1))));
-        lines.add(tr("skills_required_class",name(s.branch())));lines.add(tr("skills_required_level",s.level()));
+        lines.add(tr("skills_required_class",name(s.branch())));
         if(!own())lines.add(tr("skills_view_only"));else if(!canEquip(s)){String reason=ClassState.blocker(data(),s.id(),creative());if(!reason.isEmpty())lines.add(tr(reason));else lines.add(tr(creative()?"creative_free":"skills_cost"));}
         else lines.add(tr("skills_learned"));
         details(g,s.id(),lines);
