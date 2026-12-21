@@ -17,6 +17,7 @@ public final class BiomeTagCatalog {
     public static final TagKey<Biome> CORE_PLAINS = key("worldgen/core_plains");
     public static final TagKey<Biome> CORE_TAIGA = key("worldgen/core_taiga");
     public static final TagKey<Biome> CORE_SAVANNA = key("worldgen/core_savanna");
+    public static final TagKey<Biome> DESERT_ENCOUNTERS = key("worldgen/desert_encounters");
     public static final TagKey<Biome> CORE_SWAMP = key("worldgen/core_swamp");
     public static final TagKey<Biome> CORE_RIVER = key("worldgen/core_river");
     // Preserve the existing navigation policy: rivers are not included here.

@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "insignia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "slavicmyths:voevoda_insignia"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "slavicmyths:warehouse_chest"
+    ]
+  }
+}

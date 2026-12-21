@@ -1,0 +1,14 @@
+{
+  "storage.slavicmyths.routing.on": "Routing on · %s b",
+  "storage.slavicmyths.routing.off": "Routing off · %s b",
+  "block.slavicmyths.warehouse_chest": "Warehouse Chest",
+  "storage.slavicmyths.warehouse.overview": "Network",
+  "storage.slavicmyths.warehouse.input": "Input",
+  "storage.slavicmyths.warehouse.refresh": "Refresh",
+  "storage.slavicmyths.warehouse.count": "In network: %s",
+  "storage.slavicmyths.warehouse.search": "Search by name",
+  "storage.slavicmyths.warehouse.amount": "Amount",
+  "storage.slavicmyths.warehouse.take": "Click an item",
+  "storage.slavicmyths.warehouse.withdraw_failed": "Not enough items in storage or space in your inventory.",
+  "storage.slavicmyths.warehouse.controls": "Left: stack · Right: half"
+}

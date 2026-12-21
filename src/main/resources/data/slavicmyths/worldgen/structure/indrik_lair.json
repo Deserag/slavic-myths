@@ -1,6 +1,6 @@
 {
   "type": "slavicmyths:indrik_lair",
-  "biomes": "minecraft:desert",
+  "biomes": "#slavicmyths:worldgen/desert_encounters",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none"

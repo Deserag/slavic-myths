@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.biome.Biomes;
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -30,9 +30,9 @@ public final class FourWindsStructure extends Structure {
             int entrance=z+FourWindsPlan.ENTRANCE_Z;
             int ground=StructureTerrain.cachedHeight(c,x,entrance,Heightmap.Types.OCEAN_FLOOR_WG);
             if(StructureTerrain.cachedHeight(c,x,entrance,Heightmap.Types.WORLD_SURFACE_WG)>ground)return Optional.empty();
-            if(!c.biomeSource().getNoiseBiome(x>>2,ground>>2,entrance>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
+            if(!c.biomeSource().getNoiseBiome(x>>2,ground>>2,entrance>>2,c.randomState().sampler()).is(BiomeTagCatalog.DESERT_ENCOUNTERS))return Optional.empty();
             int center=StructureTerrain.cachedHeight(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
-            if(!c.biomeSource().getNoiseBiome(x>>2,center>>2,z>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
+            if(!c.biomeSource().getNoiseBiome(x>>2,center>>2,z>>2,c.randomState().sampler()).is(BiomeTagCatalog.DESERT_ENCOUNTERS))return Optional.empty();
             var y=FourWindsBuild.anchor((wx,wz)->StructureTerrain.cachedHeight(c,wx,wz,Heightmap.Types.WORLD_SURFACE_WG),
                 x,z,c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
             if(y.isEmpty())return Optional.empty();

@@ -7,7 +7,7 @@ import org.slavicmyths.world.structures.StructureRegistry;
 import java.util.*;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.biome.Biomes;
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -26,7 +26,7 @@ public final class LostOasisStructure extends Structure {
         int min=c.heightAccessor().getMinBuildHeight(),max=c.heightAccessor().getMaxBuildHeight();
         if(max-min<LostOasisPlan.H+5)return Optional.empty();
         int surface=StructureTerrain.rawHeight(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
-        if(!c.biomeSource().getNoiseBiome(x>>2,surface>>2,z>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
+        if(!c.biomeSource().getNoiseBiome(x>>2,surface>>2,z>>2,c.randomState().sampler()).is(BiomeTagCatalog.DESERT_ENCOUNTERS))return Optional.empty();
         // No slope rejection: use the median terrain elevation and level the footprint.
         int median=StructureTerrain.rawFloorMedian5x5(c,x,z,24,26);
         BlockPos origin=new BlockPos(x-LostOasisPlan.CX,LostOasisBuild.anchor(median,min,max),z-LostOasisPlan.CZ);

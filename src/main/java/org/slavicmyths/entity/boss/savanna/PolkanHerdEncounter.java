@@ -43,6 +43,6 @@ final class PolkanHerdEncounter {
             a.polkanOwner=owner.getUUID();a.polkanSlot=i;a.setHealth(50);guards.add(a);
         }
         List<SavannaAnimal> added=new ArrayList<>();for(SavannaAnimal a:guards){if(!w.addFreshEntity(a)){added.forEach(Entity::discard);return false;}added.add(a);}
-        PolkanHerd.get(w).register(owner.getUUID(),guards);created.run();owner.setHealth(dungeon?owner.getMaxHealth():MAX_HP);return true;
+        PolkanHerd.get(w).register(owner.getUUID(),guards);created.run();return true;
     }
 }

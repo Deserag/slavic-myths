@@ -21,6 +21,32 @@ import org.slavicmyths.registry.ModItems;
 
 @GameTestHolder("slavicmyths_bayun") @PrefixGameTestTemplate(false)
 public final class BayunGameTests {
+    @GameTest(template="empty",timeoutTicks=30)
+    public static void careDeadlinesSurviveDialogueCodec(GameTestHelper test){
+        var cat=cat(test);
+        var player=player(test,"CareDeadline");
+        long start=test.getLevel().getGameTime();
+        test.assertTrue(cat.nextGiftAt(player)==0&&cat.nextPetAt(player)==0,"New visitor has a cooldown");
+        player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Items.COD));
+        cat.interact(player,InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(true);
+        cat.interact(player,InteractionHand.MAIN_HAND);
+        var packet=new BayunNetwork.Dialogue(cat.getId(),UUID.randomUUID(),cat.trust(player),
+                cat.nextGiftAt(player),cat.nextPetAt(player),"bayun.dialogue.greeting",true);
+        var buffer=new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(),player.registryAccess());
+        try {
+            BayunNetwork.Dialogue.CODEC.encode(buffer,packet);
+            var decoded=BayunNetwork.Dialogue.CODEC.decode(buffer);
+            test.assertTrue(decoded.equals(packet)&&decoded.trust()==27
+                    &&decoded.nextGiftAt()==start+24000&&decoded.nextPetAt()==start+48000,
+                    "Dialogue did not carry the personal feeding and petting cooldowns");
+        } finally {
+            buffer.release();
+        }
+        cleanup(player);
+        cat.discard();
+        test.succeed();
+    }
     private static final class Connection extends net.minecraft.network.Connection {
         private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();
         Connection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}

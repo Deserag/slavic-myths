@@ -27,13 +27,41 @@ public final class VolkolakStory {
  public static void ensure(ServerPlayer p,BlockPos wolf){if(p.level().dimension()!=Level.OVERWORLD||GreyWolfStory.stage(p,3)!=GreyWolfStory.Stage.ACTIVE)return;var w=p.serverLevel();var data=VolkolakRecords.get(w);var q=GreyWolfStory.quest(p,3);var e=record(p);
   if(e==null){UUID id=UUID.nameUUIDFromBytes((w.getSeed()+":"+wolf.asLong()).getBytes(StandardCharsets.UTF_8));e=data.encounters.get(id);if(e==null){if(data.encounters.size()>=4096)return;var r=new Random(w.getSeed()^wolf.asLong()^0x143L);for(int n=0;n<128;n++){double a=r.nextDouble()*Math.PI*2,d=720+r.nextDouble()*760;BlockPos candidate=wolf.offset((int)(Math.cos(a)*d),0,(int)(Math.sin(a)*d));if(!forest(w,candidate)||!w.getWorldBorder().isWithinBounds(candidate))continue;e=new VolkolakRecords.Encounter();e.id=id;e.wolf=wolf;e.anchor=new BlockPos(candidate.getX(),0,candidate.getZ());data.encounters.put(id,e);data.setDirty();break;}}if(e==null)return;q.putUUID("Encounter",e.id);q.putLong("Hint",hint(e.anchor,e.id.getLeastSignificantBits()^p.getUUID().getLeastSignificantBits(),130,230).asLong());q.putString("Phase",e.stage.equals("ESCAPED")||e.stage.equals("RESOLVED")?"FIND_CURSE":"TRACK");}
   if(e.stage.equals("ESCAPED")&&!e.cinematicDone&&w.getGameTime()>=e.escapedAt+150){e.cinematicDone=true;data.setDirty();}
-  if(e.stage.equals("ESCAPED")||e.stage.equals("RESOLVED")){if(e.cinematicDone&&(phase(p).equals("FIGHT")||phase(p).equals("TRACK")))q.putString("Phase","FIND_CURSE");if(e.grave!=null){if(!phase(p).equals("RETURN"))q.putLong("Hint",hint(e.grave,e.id.getMostSignificantBits()^p.getUUID().getLeastSignificantBits(),65,105).asLong());placeGrave(w,e);if(q.getBoolean("Tracked")&&q.getLong("TrackedHint")!=q.getLong("Hint")){GreyWolfStory.refreshMarker(p,3);q.putLong("TrackedHint",q.getLong("Hint"));}if(phase(p).equals("RETURN")&&!e.issues.containsKey(p.getUUID())){q.putString("Phase","EXCAVATE");q.putLong("Hint",hint(e.grave,e.id.getMostSignificantBits()^p.getUUID().getLeastSignificantBits(),65,105).asLong());}if(e.placed&&p.distanceToSqr(e.grave.getX()+.5,e.grave.getY(),e.grave.getZ()+.5)<=36&&w.hasChunkAt(e.grave)&&phase(p).equals("FIND_CURSE")){q.putString("Phase","EXCAVATE");GreyWolfStory.cue(p,"quest_progress");}if(e.placed&&p.distanceToSqr(e.grave.getX()+.5,e.grave.getY(),e.grave.getZ()+.5)<=49&&w.getGameTime()>=q.getLong("RustleAt")){q.putLong("RustleAt",w.getGameTime()+240+p.getRandom().nextInt(261));w.playSound(null,e.grave,VolkolakSounds.get("grave_rustle"),net.minecraft.sounds.SoundSource.BLOCKS,.25F,1);}}return;}
+  if(e.stage.equals("ESCAPED")||e.stage.equals("RESOLVED")){if(e.cinematicDone&&(phase(p).equals("FIGHT")||phase(p).equals("TRACK")))q.putString("Phase","FIND_CURSE");if(e.grave!=null){if(!phase(p).equals("RETURN"))q.putLong("Hint",e.grave.asLong());placeGrave(w,e);if(q.getBoolean("Tracked")&&q.getLong("TrackedHint")!=q.getLong("Hint")){GreyWolfStory.refreshMarker(p,3);q.putLong("TrackedHint",q.getLong("Hint"));}if(phase(p).equals("RETURN")&&!e.issues.containsKey(p.getUUID())){q.putString("Phase","EXCAVATE");q.putLong("Hint",e.grave.asLong());}if(e.placed&&p.distanceToSqr(e.grave.getX()+.5,e.grave.getY(),e.grave.getZ()+.5)<=36&&w.hasChunkAt(e.grave)&&phase(p).equals("FIND_CURSE")){q.putString("Phase","EXCAVATE");GreyWolfStory.cue(p,"quest_progress");}if(e.placed&&p.distanceToSqr(e.grave.getX()+.5,e.grave.getY(),e.grave.getZ()+.5)<=49&&w.getGameTime()>=q.getLong("RustleAt")){q.putLong("RustleAt",w.getGameTime()+240+p.getRandom().nextInt(261));w.playSound(null,e.grave,VolkolakSounds.get("grave_rustle"),net.minecraft.sounds.SoundSource.BLOCKS,.25F,1);}}return;}
+  updateEncounterMarker(p,q,e);
   if(e.boss!=null){if(w.getEntity(e.boss) instanceof CursedVolkolak boss&&p.distanceToSqr(boss)<=48*48&&boss.getTarget()==p){e.participants.put(p.getUUID(),w.getGameTime());data.setDirty();}if(e.stage.equals("FIGHT")&&w.getEntity(e.boss) instanceof CursedVolkolak boss&&p.distanceToSqr(boss)<=48*48)q.putString("Phase","FIGHT");return;}
   if(Math.hypot(p.getX()-e.anchor.getX(),p.getZ()-e.anchor.getZ())>160||!w.hasChunkAt(e.anchor))return;
-  BlockPos spot=findArena(w,e);if(spot==null)return;e.anchor=spot;if(e.grave==null&&!reserveGrave(w,e)){data.setDirty();return;}
-  var boss=ModEntities.CURSED_VOLKOLAK.get().create(w);if(boss==null)return;boss.encounter=e.id;boss.home=spot;boss.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,0,0);if(!w.addFreshEntity(boss))return;e.anchor=spot;e.boss=boss.getUUID();e.stage="FIGHT";data.setDirty();
+  BlockPos spot=findArena(w,e);
+  if(spot==null)return;
+  if(e.grave==null&&!reserveGrave(w,e,spot))return;
+  var boss=ModEntities.CURSED_VOLKOLAK.get().create(w);if(boss==null)return;boss.encounter=e.id;boss.home=spot;boss.moveTo(spot.getX()+.5,spot.getY(),spot.getZ()+.5,0,0);if(!w.addFreshEntity(boss))return;e.anchor=spot;e.boss=boss.getUUID();e.stage="FIGHT";data.setDirty();updateEncounterMarker(p,q,e);
  }
- private static BlockPos findArena(ServerLevel w,VolkolakRecords.Encounter e){var rng=new Random(e.id.getLeastSignificantBits());for(int n=0;n<32;n++){BlockPos candidate=n==0?e.anchor:e.anchor.offset(rng.nextInt(49)-24,0,rng.nextInt(49)-24);double distance=Math.hypot(candidate.getX()-e.wolf.getX(),candidate.getZ()-e.wolf.getZ());if(distance<700||distance>1500)continue;var spot=surface(w,candidate);if(spot!=null&&safe(w,spot,4,3))return spot;}return null;}
+ private static void updateEncounterMarker(ServerPlayer player,CompoundTag quest,VolkolakRecords.Encounter encounter){
+  var level=player.serverLevel();
+  BlockPos marker=encounter.boss!=null?encounter.anchor:surface(level,encounter.anchor);
+  if(marker==null)marker=encounter.anchor.atY(level.getSeaLevel()+1);
+  if(quest.contains("Hint")&&quest.getLong("Hint")==marker.asLong())return;
+  quest.putLong("Hint",marker.asLong());
+  if(quest.getBoolean("Tracked"))GreyWolfStory.refreshMarker(player,3);
+ }
+ static BlockPos findArena(ServerLevel world,VolkolakRecords.Encounter encounter){
+  var random=new Random(encounter.id.getLeastSignificantBits());
+  var type=ModEntities.CURSED_VOLKOLAK.get();
+  for(int n=0;n<160;n++){
+   int range=n<32?24:96;
+   BlockPos candidate=n==0?encounter.anchor:encounter.anchor.offset(
+           random.nextInt(2*range+1)-range,0,random.nextInt(2*range+1)-range);
+   double distance=Math.hypot(candidate.getX()-encounter.wolf.getX(),candidate.getZ()-encounter.wolf.getZ());
+   if(distance<700||distance>1500)continue;
+   BlockPos spot=surface(world,candidate);
+   if(spot==null||!safe(world,spot,0,3))continue;
+   double radius=type.getWidth()/2.0;
+   var space=new net.minecraft.world.phys.AABB(spot.getX()+.5-radius,spot.getY(),spot.getZ()+.5-radius,
+           spot.getX()+.5+radius,spot.getY()+type.getHeight(),spot.getZ()+.5+radius);
+   if(world.noCollision(space))return spot;
+  }
+  return null;
+ }
  private static BlockPos surface(ServerLevel w,BlockPos pos){if(!w.hasChunkAt(pos))return null;return new BlockPos(pos.getX(),w.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,pos.getX(),pos.getZ()),pos.getZ());}
  private static boolean earth(net.minecraft.world.level.block.state.BlockState s){return s.is(Blocks.DIRT)||s.is(Blocks.GRASS_BLOCK)||s.is(Blocks.PODZOL)||s.is(Blocks.COARSE_DIRT);}
  private static boolean safe(ServerLevel w,BlockPos air,int radius,int height){if(!w.getWorldBorder().isWithinBounds(air)||air.distSqr(w.getSharedSpawnPos())<128*128)return false;for(int x=-radius;x<=radius;x++)for(int z=-radius;z<=radius;z++){BlockPos b=air.offset(x,-1,z);if(!w.hasChunkAt(b)||!earth(w.getBlockState(b))||w.getBlockEntity(b)!=null)return false;for(int y=0;y<height;y++){BlockPos v=air.offset(x,y,z);if(!w.hasChunkAt(v)||!w.getBlockState(v).canBeReplaced()||!w.getFluidState(v).isEmpty()||w.getBlockEntity(v)!=null)return false;}}
@@ -42,12 +70,42 @@ public final class VolkolakStory {
   return w.getPoiManager().getInRange(h->h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME),air,128,net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY).findAny().isEmpty();
  }
  /** Loaded natural soil, no recorded construction. Stable block states are checked again before adding vegetation. */
- private static boolean reserveGrave(ServerLevel w,VolkolakRecords.Encounter e){var r=new Random(e.id.getMostSignificantBits());for(int n=0;n<64;n++){double a=r.nextDouble()*Math.PI*2,d=90+r.nextDouble()*80;BlockPos xz=e.anchor.offset((int)(Math.cos(a)*d),0,(int)(Math.sin(a)*d));if(!w.hasChunkAt(xz)||!forest(w,xz)||VolkolakRecords.get(w).editedChunks.contains(ChunkPos.asLong(xz.getX()>>4,xz.getZ()>>4)))continue;var pos=surface(w,xz);if(pos==null||!safe(w,pos,2,2))continue;boolean ok=true;var terrain=new CompoundTag();for(int x=-2;x<=2;x++)for(int z=-2;z<=2;z++)for(int y=-4;y<=0;y++){var b=pos.offset(x,y,z);if(w.getBlockEntity(b)!=null||(y==-1||x==0&&z==0&&y>=-3&&y<0)&&!earth(w.getBlockState(b))){ok=false;break;}terrain.put(x+":"+y+":"+z,NbtUtils.writeBlockState(w.getBlockState(b)));}if(!ok)continue;e.grave=pos;e.terrain=terrain;VolkolakRecords.get(w).setDirty();return true;}return false;}
+ private static boolean graveGround(net.minecraft.world.level.block.state.BlockState state){
+  return earth(state)||state.is(Blocks.STONE)||state.is(Blocks.DEEPSLATE)||state.is(Blocks.GRANITE)
+          ||state.is(Blocks.DIORITE)||state.is(Blocks.ANDESITE)||state.is(Blocks.GRAVEL);
+ }
+
+ private static boolean reserveGrave(ServerLevel world,VolkolakRecords.Encounter encounter,BlockPos arena){
+  var records=VolkolakRecords.get(world);
+  var random=new Random(encounter.id.getMostSignificantBits());
+  for(int n=0;n<128;n++){
+   double angle=random.nextDouble()*Math.PI*2;
+   double distance=n<64?90+random.nextDouble()*80:56+random.nextDouble()*80;
+   BlockPos column=arena.offset((int)(Math.cos(angle)*distance),0,(int)(Math.sin(angle)*distance));
+   if(!world.hasChunkAt(column)||!forest(world,column)
+           ||records.editedChunks.contains(ChunkPos.asLong(column.getX()>>4,column.getZ()>>4)))continue;
+   BlockPos pos=surface(world,column);
+   if(pos==null||!safe(world,pos,0,2))continue;
+   var terrain=new CompoundTag();
+   for(int y=-3;y<=0;y++){
+    BlockPos block=pos.above(y);
+    var state=world.getBlockState(block);
+    if(world.getBlockEntity(block)!=null||y<0&&!graveGround(state)||!world.getFluidState(block).isEmpty())break;
+    terrain.put("0:"+y+":0",NbtUtils.writeBlockState(state));
+   }
+   if(terrain.size()!=4)continue;
+   encounter.grave=pos;
+   encounter.terrain=terrain;
+   records.setDirty();
+   return true;
+  }
+  return false;
+ }
  /** Never replaces any terrain block: the saved cache materialises only in the air excavated by players. */
  public static boolean placeGrave(ServerLevel w,VolkolakRecords.Encounter e){
   if(e.grave==null||!w.hasChunkAt(e.grave)||!e.stage.equals("ESCAPED")&&!e.stage.equals("RESOLVED"))return false;
   if(!e.placed){
-   for(String key:e.terrain.getAllKeys()){String[] v=key.split(":");BlockPos b=e.grave.offset(Integer.parseInt(v[0]),Integer.parseInt(v[1]),Integer.parseInt(v[2]));if(!w.hasChunkAt(b)||w.getBlockEntity(b)!=null)return false;var original=NbtUtils.readBlockState(w.holderLookup(net.minecraft.core.registries.Registries.BLOCK),e.terrain.getCompound(key));var current=w.getBlockState(b);if(!current.equals(original)&&!(current.isAir()&&(earth(original)||original.canBeReplaced())))return false;}
+   for(String key:e.terrain.getAllKeys()){String[] v=key.split(":");BlockPos b=e.grave.offset(Integer.parseInt(v[0]),Integer.parseInt(v[1]),Integer.parseInt(v[2]));if(!w.hasChunkAt(b)||w.getBlockEntity(b)!=null)return false;var original=NbtUtils.readBlockState(w.holderLookup(net.minecraft.core.registries.Registries.BLOCK),e.terrain.getCompound(key));var current=w.getBlockState(b);if(!current.equals(original)&&!(current.isAir()&&(graveGround(original)||original.canBeReplaced())))return false;}
    // Earlier excavation is legitimate. Never restore removed soil or replace a new construction.
    if(w.getBlockState(e.grave).isAir()&&earth(w.getBlockState(e.grave.below())))w.setBlock(e.grave,ModBlocks.PLACH_TRAVA.get().defaultBlockState(),3);
    e.placed=true;VolkolakRecords.get(w).setDirty();

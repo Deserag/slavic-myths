@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "#slavicmyths:worldgen/core_plains",
-    "minecraft:birch_forest"
+    "minecraft:birch_forest",
+    "minecraft:forest",
+    "minecraft:meadow",
+    "minecraft:taiga",
+    "minecraft:savanna_plateau"
   ]
 }

@@ -119,12 +119,32 @@ public final class StorageOperationsOffline {
         need(small.getItem(0).getCount() == 16 && small.getItem(1).getCount() == 6,
                 "container limits preserved during compaction");
     }
+    private static void routing() {
+        SimpleContainer empty = new SimpleContainer(1);
+        SimpleContainer home = new SimpleContainer(1);
+        home.setItem(0, new ItemStack(Items.APPLE, 60));
+        ItemStack input = new ItemStack(Items.APPLE, 8);
+        StorageRouting.routeStack(List.of(empty, home), input);
+        need(home.getItem(0).getCount() == 64 && empty.getItem(0).getCount() == 4 && input.isEmpty(),
+                "existing stacks precede nearer empty chests");
+        ItemStack eggs = new ItemStack(Items.EGG, 10);
+        StorageRouting.routeStack(List.of(empty, home), eggs);
+        need(eggs.getCount() == 10, "no capacity leaves the input intact");
+        SimpleContainer mixed = new SimpleContainer(2);
+        mixed.setItem(0, new ItemStack(Items.APPLE));
+        SimpleContainer spare = new SimpleContainer(1);
+        StorageRouting.routeStack(List.of(mixed, spare), eggs);
+        need(mixed.getItem(1).isEmpty() && spare.getItem(0).getCount() == 10 && eggs.isEmpty(),
+                "new item gets an empty chest before mixing");
+    }
+
     public static void main(String[] args) {
         LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
         sorting();
         transfers();
+        routing();
         System.out.println("Storage operations PASS: " + checks + " assertions; worlds launched: 0");
     }
 }

@@ -17,9 +17,13 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slavicmyths.tales.*;
 
 public final class BayunNetwork {
-    public record Dialogue(int entity,UUID token,int trust,String answer,boolean open) implements CustomPacketPayload {
+    public record Dialogue(int entity,UUID token,int trust,long nextGiftAt,long nextPetAt,String answer,boolean open) implements CustomPacketPayload {
         public static final Type<Dialogue> TYPE=new Type<>(BayunContent.id("bayun_dialogue"));
-        public static final StreamCodec<RegistryFriendlyByteBuf,Dialogue> CODEC=StreamCodec.of((b,p)->{b.writeVarInt(p.entity);b.writeUUID(p.token);b.writeVarInt(p.trust);b.writeUtf(p.answer,128);b.writeBoolean(p.open);},b->new Dialogue(b.readVarInt(),b.readUUID(),b.readVarInt(),b.readUtf(128),b.readBoolean()));
+        public static final StreamCodec<RegistryFriendlyByteBuf,Dialogue> CODEC=StreamCodec.of((b,p)->{
+            b.writeVarInt(p.entity);b.writeUUID(p.token);b.writeVarInt(p.trust);
+            b.writeVarLong(p.nextGiftAt);b.writeVarLong(p.nextPetAt);
+            b.writeUtf(p.answer,128);b.writeBoolean(p.open);
+        },b->new Dialogue(b.readVarInt(),b.readUUID(),b.readVarInt(),b.readVarLong(),b.readVarLong(),b.readUtf(128),b.readBoolean()));
         @Override public Type<Dialogue> type(){return TYPE;}
     }
     public record Choice(int entity,UUID token,int sequence,int option) implements CustomPacketPayload {
@@ -34,9 +38,14 @@ public final class BayunNetwork {
     }
     public static final class DialogReceived extends Event {public final Dialogue value;public DialogReceived(Dialogue p){value=p;}}
     public static final class CharmReceived extends Event {public final Charm value;public CharmReceived(Charm p){value=p;}}
-    public static void register(RegisterPayloadHandlersEvent e){var r=e.registrar("1.6.9");r.playToClient(Dialogue.TYPE,Dialogue.CODEC,(p,c)->NeoForge.EVENT_BUS.post(new DialogReceived(p)));r.playToClient(Charm.TYPE,Charm.CODEC,(p,c)->NeoForge.EVENT_BUS.post(new CharmReceived(p)));r.playToServer(Choice.TYPE,Choice.CODEC,(p,c)->{if(c.player() instanceof ServerPlayer player)choose(player,p);});}
+    public static void register(RegisterPayloadHandlersEvent e){var r=e.registrar("1.7.0");r.playToClient(Dialogue.TYPE,Dialogue.CODEC,(p,c)->NeoForge.EVENT_BUS.post(new DialogReceived(p)));r.playToClient(Charm.TYPE,Charm.CODEC,(p,c)->NeoForge.EVENT_BUS.post(new CharmReceived(p)));r.playToServer(Choice.TYPE,Choice.CODEC,(p,c)->{if(c.player() instanceof ServerPlayer player)choose(player,p);});}
     public static void charm(ServerPlayer p,int entity,boolean active){PacketDistributor.sendToPlayer(p,new Charm(entity,active));}
-    public static void open(ServerPlayer p,BayunEntity cat){if(!cat.canTalk(p))return;org.slavicmyths.progression.AdvancementJourney.award(p,"talk_to_bayun");org.slavicmyths.progression.AdvancementJourney.conversation(p);var n=p.getPersistentData();UUID token=BayunDialogueSession.open(n,cat::getId,()->p.level().getGameTime());PacketDistributor.sendToPlayer(p,new Dialogue(cat.getId(),token,cat.trust(p),"bayun.dialogue.greeting",true));}
+    public static void open(ServerPlayer p,BayunEntity cat){if(!cat.canTalk(p))return;org.slavicmyths.progression.AdvancementJourney.award(p,"talk_to_bayun");org.slavicmyths.progression.AdvancementJourney.conversation(p);var n=p.getPersistentData();UUID token=BayunDialogueSession.open(n,cat::getId,()->p.level().getGameTime());dialogue(p,cat,token,"bayun.dialogue.greeting",true);}
+
+    private static void dialogue(ServerPlayer player,BayunEntity cat,UUID token,String answer,boolean open){
+        PacketDistributor.sendToPlayer(player,new Dialogue(cat.getId(),token,cat.trust(player),
+                cat.nextGiftAt(player),cat.nextPetAt(player),answer,open));
+    }
     public static void choose(ServerPlayer p,Choice request){var n=p.getPersistentData();long now=p.level().getGameTime();if(!BayunDialogueSession.accepts(n,request,now))return;
         if(!(p.serverLevel().getEntity(request.entity) instanceof BayunEntity cat)||!cat.canTalk(p))return;org.slavicmyths.quest185.Quest185Story.talk(p,cat);BayunDialogueSession.advance(n,request,now);String answer="bayun.dialogue.identity";
         if(request.option==14){if(cat.trust(p)>=60){BayunDialogueSession.close(n);org.slavicmyths.content.accessories.ExchangeAccessoryMenu.open(p,cat,1);}else p.displayClientMessage(Component.translatable("guides.trust",60),false);return;}
@@ -48,7 +57,7 @@ public final class BayunNetwork {
         else if(request.option==5){org.slavicmyths.karachun.NightCombat.unlock(p,cat);answer="night192.npc_offer";}
         else if(request.option==4){org.slavicmyths.morozko.FrostSkills.unlock(p,cat);answer="frost191.npc_offer";}
         else if(request.option==3)BayunDialogueSession.close(n);
-        PacketDistributor.sendToPlayer(p,new Dialogue(cat.getId(),request.token,cat.trust(p),answer,false));if(request.option!=3)p.displayClientMessage(Component.translatable(answer,p.getName()),false);
+        dialogue(p,cat,request.token,answer,false);if(request.option!=3)p.displayClientMessage(Component.translatable(answer,p.getName()),false);
     }
     private BayunNetwork(){}
 }

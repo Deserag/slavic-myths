@@ -8,17 +8,32 @@ import net.minecraft.world.level.saveddata.SavedData;
 public final class YagaData extends SavedData {
  public enum Favor{STRANGER,GUEST,TRUSTED}
  public static final class Progress{
-  public int intro,stage;public String active="";public long blockedUntil,contractReady,warningUntil;public int contract;
-  public boolean recognizeVictory(boolean victory){if(!victory||stage!=0)return false;stage=1;if(active.equals("main:0"))active="";return true;}
+  public int intro,stage;public String active="";private boolean mainAccepted;public long blockedUntil,contractReady,warningUntil;public int contract;
+  public boolean recognizeVictory(boolean victory){if(!victory||stage!=0)return false;mainAccepted=false;stage=1;if(active.equals("main:0"))active="";return true;}
   public Favor favor(){return stage>=3?Favor.TRUSTED:stage>=1?Favor.GUEST:Favor.STRANGER;}
   public boolean rewardsVisible(){return favor()!=Favor.STRANGER;}
   public boolean blocked(long now){return now<blockedUntil;}
-  public boolean accept(String quest,long now){if(blocked(now)||!active.isEmpty())return false;if(quest.equals("main:"+stage)&&stage<3||quest.equals("contract:"+contract)&&stage>=1&&now>=contractReady){active=quest;return true;}return false;}
-  public boolean completeMain(int expected){if(expected<0||expected>=3||stage!=expected||!active.equals("main:"+expected))return false;stage++;active="";return true;}
-  public boolean completeContract(int expected,long now){if(stage<1||expected!=contract||!active.equals("contract:"+expected)||now<contractReady||blocked(now))return false;active="";contractReady=now+24000;contract=YagaServices.nextContract(stage,contract);return true;}
+  public boolean mainActive(){return stage<3&&(mainAccepted||active.equals("main:"+stage));}
+  public boolean contractActive(){return active.equals("contract:"+contract);}
+  public boolean accept(String quest,long now){
+   if(blocked(now))return false;
+   if(quest.equals("main:"+stage)&&stage<3&&!mainActive()){mainAccepted=true;return true;}
+   if(quest.equals("contract:"+contract)&&stage>=1&&now>=contractReady&&!contractActive()){
+    mainAccepted=mainActive();active=quest;return true;
+   }
+   return false;
+  }
+  public boolean completeMain(int expected){
+   if(expected<0||expected>=3||stage!=expected||!mainActive())return false;
+   mainAccepted=false;if(active.startsWith("main:"))active="";stage++;return true;
+  }
+  public boolean completeContract(int expected,long now){
+   if(stage<1||expected!=contract||!contractActive()||now<contractReady||blocked(now))return false;
+   active="";contractReady=now+24000;contract=YagaServices.nextContract(stage,contract);return true;
+  }
   public boolean attack(long now,boolean serious){if(serious||now<warningUntil){blockedUntil=Math.max(blockedUntil,now+24000);warningUntil=0;return true;}warningUntil=now+1200;return false;}
-  private CompoundTag save(){CompoundTag n=new CompoundTag();n.putInt("Intro",intro);n.putInt("Stage",stage);n.putString("Active",active);n.putLong("BlockedUntil",blockedUntil);n.putLong("ContractReady",contractReady);n.putLong("WarningUntil",warningUntil);n.putInt("Contract",contract);return n;}
-  private static Progress read(CompoundTag n){Progress p=new Progress();p.intro=Math.max(0,Math.min(2,n.getInt("Intro")));p.stage=Math.max(0,Math.min(3,n.getInt("Stage")));p.contract=Math.floorMod(n.getInt("Contract"),YagaServices.POOL.length);if(p.stage<3&&YagaServices.POOL[p.contract]>=4)p.contract=YagaServices.nextContract(p.stage,p.contract);p.blockedUntil=Math.max(0,n.getLong("BlockedUntil"));p.contractReady=Math.max(0,n.getLong("ContractReady"));p.warningUntil=Math.max(0,n.getLong("WarningUntil"));String active=n.getString("Active");if(active.equals("main:"+p.stage)&&p.stage<3||active.equals("contract:"+p.contract)&&p.stage>=1)p.active=active;return p;}
+  private CompoundTag save(){CompoundTag n=new CompoundTag();n.putInt("Intro",intro);n.putInt("Stage",stage);n.putString("Active",active);n.putBoolean("MainAccepted",mainActive());n.putLong("BlockedUntil",blockedUntil);n.putLong("ContractReady",contractReady);n.putLong("WarningUntil",warningUntil);n.putInt("Contract",contract);return n;}
+  private static Progress read(CompoundTag n){Progress p=new Progress();p.intro=Math.max(0,Math.min(2,n.getInt("Intro")));p.stage=Math.max(0,Math.min(3,n.getInt("Stage")));p.contract=Math.floorMod(n.getInt("Contract"),YagaServices.POOL.length);if(p.stage<3&&YagaServices.POOL[p.contract]>=4)p.contract=YagaServices.nextContract(p.stage,p.contract);p.blockedUntil=Math.max(0,n.getLong("BlockedUntil"));p.contractReady=Math.max(0,n.getLong("ContractReady"));p.warningUntil=Math.max(0,n.getLong("WarningUntil"));String active=n.getString("Active");p.mainAccepted=p.stage<3&&(n.getBoolean("MainAccepted")||active.equals("main:"+p.stage));if(active.equals("contract:"+p.contract)&&p.stage>=1)p.active=active;return p;}
  }
  public BlockPos anchor;public UUID npc;public UUID kuzya,hutId;public int interiorRevision;public boolean placed;public final Set<Long> examined=new HashSet<>();public final Map<UUID,Progress> players=new HashMap<>();
  public YagaData(){super();}

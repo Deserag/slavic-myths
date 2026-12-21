@@ -7,10 +7,13 @@
   ],
   "placement": {
     "type": "minecraft:random_spread",
-    "spacing": 160,
-    "separation": 110,
+    "spacing": 40,
+    "separation": 25,
     "salt": 841974,
     "spread_type": "linear",
-    "frequency": 0.0
+    "exclusion_zone": {
+      "other_set": "slavicmyths:kurgan_great",
+      "chunk_count": 8
+    }
   }
 }

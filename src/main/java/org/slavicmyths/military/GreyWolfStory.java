@@ -52,7 +52,7 @@ public final class GreyWolfStory {
   String rune=exact?q.getString("Rune"):"";ItemStack icon=rune.isEmpty()?RuneFoundation.blank(2,"diamond"):new ItemStack(BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","rune_"+rune)));return List.of(new ItemStack(RuneFoundation.item("empowered_soul")),icon);
  }
  public static void killed(ServerPlayer p,LivingEntity victim){if(stage(p,0)==Stage.ACTIVE&&victim.getType().is(Military.BANDITS)&&!victim.getPersistentData().getBoolean("RuneSummoned")){var q=quest(p,0);int n=Math.min(15,q.getInt("Progress")+1);q.putInt("Progress",n);if(n==15)ready(p,0);else if(n==5||n==10)cue(p,"quest_progress");}
-  if(victim instanceof KurganCreature k&&k.kurgan!=null){var w=p.serverLevel();var record=BurialRecords.get(w).instances.get(k.kurgan);if(record!=null&&mainBoss(record,k)){if(!record.bossDefeated)KurganCurse.sourceDefeated(w,record.id);record.bossDefeated=true;record.bossContributors.add(p.getUUID());BurialRecords.get(w).setDirty();if(stage(p,1)==Stage.ACTIVE){var q=quest(p,1);if(!q.hasUUID("Site")||q.getUUID("Site").equals(record.id)){q.putUUID("Site",record.id);q.putInt("Tier",record.plan.tier+1);ready(p,1);}}}}
+  if(victim instanceof KurganCreature k&&k.kurgan!=null){var w=p.serverLevel();var record=BurialRecords.get(w).instances.get(k.kurgan);if(record!=null&&mainBoss(record,k)){if(!record.bossDefeated)KurganCurse.sourceDefeated(w,record.id);record.bossDefeated=true;record.bossContributors.add(p.getUUID());BurialRecords.get(w).setDirty();if(stage(p,1)==Stage.ACTIVE){var q=quest(p,1);q.putUUID("Site",record.id);q.putInt("Tier",record.plan.tier+1);q.putLong("Clue",record.origin.asLong());ready(p,1);}}}
   if(stage(p,2)==Stage.ACTIVE&&victim instanceof WorldBoss boss&&boss.kind()==BossKind.LIKHO){var q=quest(p,2);if(q.getString("BossKey").equals(boss.encounter)&&q.hasUUID("Target")&&q.getUUID("Target").equals(boss.getUUID())){q.putUUID("Target",boss.getUUID());ready(p,2);}}
   WolfStoryNetwork.changed(p);
  }
@@ -61,8 +61,8 @@ public final class GreyWolfStory {
  public static void refreshTarget(ServerPlayer p){
   if(p.level().dimension()!=Level.OVERWORLD)return;var w=p.serverLevel();var home=BlockPos.of(data(p).getLong("WolfHome"));
   if(stage(p,1)==Stage.ACTIVE){var q=quest(p,1);var records=BurialRecords.get(w);var old=q.hasUUID("Site")?records.instances.get(q.getUUID("Site")):null;if(old!=null&&old.bossDefeated&&old.bossContributors.contains(p.getUUID())){ready(p,1);return;}if(old!=null&&!old.bossDefeated){if(!q.contains("Clue"))q.putLong("Clue",old.origin.asLong());refreshMarker(p,1);return;}
-   // Index-only bounded read. Tier III first, then II, no chunk requests or structures created.
-   var options=records.instances.values().stream().limit(4096).filter(i->i.plan.tier>=1).toList();var proof=options.stream().filter(i->i.bossDefeated&&i.bossContributors.contains(p.getUUID())).findFirst().orElse(null);var site=proof!=null?proof:options.stream().filter(i->!i.bossDefeated&&i.origin.distSqr(home)<=8192.0*8192).min(Comparator.<KurganInstance>comparingInt(i->-i.plan.tier).thenComparingDouble(i->i.origin.distSqr(home))).orElse(null);
+   // Index-only bounded read: nearest unfinished tier II or III to the player.
+   var options=records.instances.values().stream().limit(4096).filter(i->i.plan.tier>=1).toList();var proof=options.stream().filter(i->i.bossDefeated&&i.bossContributors.contains(p.getUUID())).findFirst().orElse(null);var site=proof!=null?proof:options.stream().filter(i->!i.bossDefeated&&i.origin.distSqr(p.blockPosition())<=8192.0*8192).min(Comparator.comparingDouble(i->i.origin.distSqr(p.blockPosition()))).orElse(null);
    q.remove("Site");q.remove("Clue");if(site!=null){q.putUUID("Site",site.id);q.putInt("Tier",site.plan.tier+1);q.putLong("Clue",site.origin.asLong());if(q.getBoolean("Tracked"))refreshMarker(p,1);if(proof!=null)ready(p,1);}
   }
   if(stage(p,2)==Stage.ACTIVE)StoryLikho.ensure(p,home);

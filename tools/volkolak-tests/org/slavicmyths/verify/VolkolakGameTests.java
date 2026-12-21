@@ -27,6 +27,87 @@ import org.slavicmyths.wolf.*;
 
 @GameTestHolder("slavicmyths_volkolak") @PrefixGameTestTemplate(false)
 public final class VolkolakGameTests {
+ @GameTest(template="empty",timeoutTicks=100)
+ public static void installedWarehouseRoutesAndShowsStock(GameTestHelper test){
+  var level=test.getLevel();
+  var player=actor(test);
+  var origin=player.blockPosition().east();
+  var near=origin.east();
+  var matching=origin.west(2);
+  var far=origin.above(49);
+  var tier=org.slavicmyths.systems.storage.StorageTier.WAREHOUSE;
+  var warehouse=org.slavicmyths.systems.storage.ImprovedStorage.BLOCKS.get(tier).get();
+  var chest=net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState();
+  level.setBlockAndUpdate(origin,warehouse.defaultBlockState());
+  for(var pos:List.of(near,matching,far))level.setBlockAndUpdate(pos,chest);
+  var source=(org.slavicmyths.systems.storage.ImprovedStorageTile)level.getBlockEntity(origin);
+  var empty=(net.minecraft.world.Container)level.getBlockEntity(near);
+  var existing=(net.minecraft.world.Container)level.getBlockEntity(matching);
+  var outside=(net.minecraft.world.Container)level.getBlockEntity(far);
+  existing.setItem(0,new ItemStack(Items.DIAMOND,5));
+  outside.setItem(0,new ItemStack(Items.DIAMOND,31));
+  source.setItem(0,new ItemStack(Items.DIAMOND,3));
+  source.setItem(1,new ItemStack(Items.COAL,2));
+
+  test.succeedWhen(()->{
+   test.assertTrue(source.isEmpty(),"Warehouse has not routed the input");
+   test.assertTrue(existing.getItem(0).getCount()==8&&empty.getItem(0).is(Items.COAL)
+       &&empty.getItem(0).getCount()==2&&outside.getItem(0).getCount()==31,"Unexpected routing destination");
+   var menu=new org.slavicmyths.systems.storage.StorageMenu(1,player.getInventory(),source);
+   test.assertTrue(menu.clickMenuButton(player,12)&&menu.overview,"Cannot open warehouse stock");
+   var icon=menu.slots.stream().filter(slot->slot.isActive()&&slot.getItem().is(Items.DIAMOND)).findFirst().orElseThrow();
+   var lines=icon.getItem().get(DataComponents.LORE).lines();
+   var total=(net.minecraft.network.chat.contents.TranslatableContents)lines.getLast().getContents();
+   test.assertTrue(total.getArgs()[0].equals(8L)&&!icon.mayPickup(player),"Stock total or read-only behavior is wrong");
+   empty.setItem(1,new ItemStack(Items.DIAMOND,4));
+   menu.clickMenuButton(player,12);
+   var filtered=new org.slavicmyths.systems.storage.StorageMenu(2,player.getInventory(),source);
+   test.assertTrue(filtered.clickMenuButton(player,12),"Cannot open updated stock");
+   filtered.search("diamond");
+   var result=filtered.slots.get(tier.slots+36);
+   test.assertTrue(result.getItem().is(Items.DIAMOND)&&filtered.slots.get(tier.slots+37).getItem().isEmpty(),
+       "Search did not filter the network items");
+   try {
+    var args=new Class<?>[]{Player.class,int.class,int.class,int.class};
+    var revision=filtered.stockRevision();
+    invoke(filtered,"withdraw",args,player,0,1,revision-1);
+    invoke(filtered,"withdraw",args,player,0,13,revision);
+    test.assertTrue(existing.getItem(0).getCount()==8&&empty.getItem(1).getCount()==4,
+        "Insufficient request changed the source chests");
+    invoke(filtered,"withdraw",args,player,0,10,filtered.stockRevision());
+   } catch (Exception failure) {
+    throw new IllegalStateException(failure);
+   }
+   int carried=player.getInventory().items.stream().filter(stack->stack.is(Items.DIAMOND)).mapToInt(ItemStack::getCount).sum();
+   test.assertTrue(carried==10&&existing.getItem(0).getCount()+empty.getItem(1).getCount()==2
+       &&outside.getItem(0).getCount()==31,"Exact withdrawal did not conserve items");
+   filtered.removed(player);
+   menu.removed(player);
+  });
+ }
+ @GameTest(template="empty")
+ public static void pendingEncounterRepairsOldMarker(GameTestHelper test){
+  var player=actor(test);
+  active(player);
+  var quest=GreyWolfStory.quest(player,3);
+  var encounter=new VolkolakRecords.Encounter();
+  encounter.id=UUID.randomUUID();
+  encounter.wolf=player.blockPosition();
+  encounter.anchor=encounter.wolf.east(202).atY(0);
+  VolkolakRecords.get(test.getLevel()).encounters.put(encounter.id,encounter);
+  quest.putUUID("Encounter",encounter.id);
+  quest.putLong("Hint",player.blockPosition().asLong());
+  quest.putString("Phase","TRACK");
+
+  VolkolakStory.ensure(player,encounter.wolf);
+
+  BlockPos marker=BlockPos.of(quest.getLong("Hint"));
+  test.assertTrue(marker.getX()==encounter.anchor.getX()&&marker.getZ()==encounter.anchor.getZ(),
+      "Legacy marker still points outside the encounter radius");
+  test.assertTrue(quest.getUUID("Encounter").equals(encounter.id)&&encounter.boss==null,
+      "Updating the marker must preserve the encounter and must not spawn remotely");
+  test.succeed();
+ }
  @GameTest(template="empty")public static void nativeTravelFasterThanGreyWolf(GameTestHelper t){var p=actor(t);var b=boss(t,p);var old=ModEntities.GREY_WOLF.get().create(t.getLevel());old.setNoAi(true);old.setNoGravity(true);old.moveTo(p.position().add(10,0,0));t.getLevel().addFreshEntity(old);b.setSpeed((float)b.getAttributeValue(Attributes.MOVEMENT_SPEED));old.setSpeed((float)old.getAttributeValue(Attributes.MOVEMENT_SPEED));b.setNoAi(false);old.setNoAi(false);var from=b.position();var before=old.position();for(int n=0;n<10;n++){b.setOnGround(true);old.setOnGround(true);b.travel(new Vec3(0,0,1));old.travel(new Vec3(0,0,1));}double distance=b.position().distanceTo(from),wolf=old.position().distanceTo(before);t.assertTrue(distance>wolf*1.2&&distance>0,"native travel speed new="+distance+" wolf="+wolf);System.out.println("VOLKOLAK_NATIVE_TRAVEL_10_STEPS="+distance+" GREY_WOLF="+wolf+"; controller-free native travel fixture");t.succeed();}
  @GameTest(template="empty")public static void earlierExcavationAndConstructionRecovery(GameTestHelper t){var p=actor(t);active(p);var b=boss(t,p);var e=record(p,b);e.stage="ESCAPED";e.cinematicDone=true;e.grave=p.blockPosition().offset(2,0,0);var cache=e.grave.below(3);for(int y=-3;y<=0;y++){var pos=e.grave.above(y);e.terrain.put("0:"+y+":0",NbtUtils.writeBlockState(y==0?net.minecraft.world.level.block.Blocks.AIR.defaultBlockState():net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState()));p.serverLevel().setBlockAndUpdate(pos,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());}p.serverLevel().setBlockAndUpdate(cache,net.minecraft.world.level.block.Blocks.CHEST.defaultBlockState());t.assertTrue(!VolkolakStory.placeGrave(p.serverLevel(),e)&&!e.placed&&p.level().getBlockState(cache).is(net.minecraft.world.level.block.Blocks.CHEST),"new construction overwritten");p.serverLevel().setBlockAndUpdate(cache,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());t.assertTrue(VolkolakStory.placeGrave(p.serverLevel(),e)&&e.placed&&p.level().getBlockState(cache).is(ModBlocks.CURSED_SKULL_CACHE.get()),"earlier excavation softlock");t.succeed();}
  private static final class Connection extends net.minecraft.network.Connection {private final io.netty.channel.embedded.EmbeddedChannel channel=new io.netty.channel.embedded.EmbeddedChannel();Connection(){super(net.minecraft.network.protocol.PacketFlow.SERVERBOUND);}public io.netty.channel.Channel channel(){return channel;}}

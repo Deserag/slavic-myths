@@ -1,6 +1,6 @@
 {
   "type": "slavicmyths:desert_trial_dungeon",
-  "biomes": "minecraft:desert",
+  "biomes": "#slavicmyths:has_structure/desert_trial_dungeon",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none"

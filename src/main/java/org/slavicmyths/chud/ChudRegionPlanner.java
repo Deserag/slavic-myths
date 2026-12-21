@@ -113,6 +113,6 @@ public final class ChudRegionPlanner {
         synchronized(CACHE){if(epoch==currentEpoch){CACHE.put(key,result);while(CACHE.size()>128)CACHE.remove(CACHE.keySet().iterator().next());}}
         return result;
     }
-    public static boolean cityFirst(long seed,int regionX,int regionZ){return new Random(seed^((long)regionX*341873128712L)^((long)regionZ*132897987541L)^0x43485544524f4f54L).nextBoolean();}
+    public static boolean cityFirst(long seed,int regionX,int regionZ){return new Random(seed^((long)regionX*341873128712L)^((long)regionZ*132897987541L)^0x43485544524f4f54L).nextInt(3)==0;}
     private ChudRegionPlanner() {}
 }

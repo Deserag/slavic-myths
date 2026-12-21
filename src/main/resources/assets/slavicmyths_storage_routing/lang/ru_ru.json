@@ -1,0 +1,14 @@
+{
+  "storage.slavicmyths.routing.on": "Сеть вкл. · %s б.",
+  "storage.slavicmyths.routing.off": "Сеть выкл. · %s б.",
+  "block.slavicmyths.warehouse_chest": "Сундук-распорядитель",
+  "storage.slavicmyths.warehouse.overview": "Склад",
+  "storage.slavicmyths.warehouse.input": "Вход",
+  "storage.slavicmyths.warehouse.refresh": "Обновить",
+  "storage.slavicmyths.warehouse.count": "Всего в сети: %s",
+  "storage.slavicmyths.warehouse.search": "Поиск по названию",
+  "storage.slavicmyths.warehouse.amount": "Кол-во",
+  "storage.slavicmyths.warehouse.take": "Нажми на предмет",
+  "storage.slavicmyths.warehouse.withdraw_failed": "На складе мало предметов или в инвентаре нет места.",
+  "storage.slavicmyths.warehouse.controls": "ЛКМ: стопка · ПКМ: полстопки"
+}

@@ -30,7 +30,11 @@ public final class RuneRework {
     static {for(String id:org.slavicmyths.content.runes.tools.ToolRuneRules.IDS)NEW_ITEMS.put(id,ModItems.ITEMS.register("rune_"+id,()->new Item(new Item.Properties().rarity(id.endsWith("_iv")?Rarity.EPIC:Rarity.RARE))));}
     public static void init(){}
     public static boolean boots(ItemStack s){return s.getItem() instanceof ArmorItem a&&a.getType()==ArmorItem.Type.BOOTS;}
-    public static boolean melee(ItemStack s){return s.is(MELEE)&&!(s.getItem() instanceof BowItem||s.getItem() instanceof CrossbowItem||s.getItem() instanceof ShieldItem||s.getItem() instanceof ArmorItem);}
+    public static boolean melee(ItemStack s){
+        if(s.isEmpty()||s.getItem() instanceof BowItem||s.getItem() instanceof CrossbowItem
+                ||s.getItem() instanceof ShieldItem||s.getItem() instanceof ArmorItem)return false;
+        return s.is(MELEE)||RuneFamilyDefinitions.RITUALRUNES_MELEE.contains(Runes.category(s));
+    }
     public static boolean ranged(ItemStack s){return s.getItem() instanceof BowItem||s.getItem() instanceof CrossbowItem;}
     public static boolean supports(ItemStack s,String id){return switch(id){
         case "strength","crushing","blood"->melee(s);

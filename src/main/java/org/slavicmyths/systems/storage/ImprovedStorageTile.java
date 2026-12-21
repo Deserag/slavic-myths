@@ -22,6 +22,8 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
     private final BitSet pinned = new BitSet();
     private boolean sorting;
     public boolean autoSort;
+    public boolean routing;
+    private int routingCursor;
     public boolean includeHotbar;
     public StorageOperations.Sort sort = StorageOperations.Sort.NAME;
     private int viewers;
@@ -34,6 +36,7 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
     public ImprovedStorageTile(BlockPos pos, BlockState state) {
         super(ImprovedStorage.TILE.get(), pos, state);
         tier = ((ImprovedStorageBlock) state.getBlock()).tier;
+        routing = tier == StorageTier.WAREHOUSE;
         items = NonNullList.withSize(tier.slots, ItemStack.EMPTY);
     }
 
@@ -42,7 +45,10 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
     @Override protected void setItems(NonNullList<ItemStack> contents) { items = contents; }
     @Override protected Component getDefaultName() { return Component.translatable("block.slavicmyths." + tier.id); }
     @Override protected AbstractContainerMenu createMenu(int id, Inventory inventory) {
-        return new StorageMenu(id, inventory, this);
+        var menu = new StorageMenu(id, inventory, this);
+        if (tier == StorageTier.WAREHOUSE && level instanceof net.minecraft.server.level.ServerLevel server)
+            menu.openWarehouse(server, this);
+        return menu;
     }
     public boolean pinned(int slot) { return pinned.get(slot); }
     public boolean hasViewers() { return viewers > 0; }
@@ -82,6 +88,11 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
         if (autoSort && sortPending && viewers == 0 && level.getGameTime() % 10 == 0) {
             sortContents();
             sortPending = false;
+        }
+        if (routing && tier.routingRadius() > 0 && level instanceof net.minecraft.server.level.ServerLevel server
+                && viewers == 0 && Math.floorMod(level.getGameTime() + worldPosition.asLong(), 60) == 0
+                && !isEmpty() && StorageRouting.unlocked(this)) {
+            routingCursor = StorageRouting.tick(server, this, routingCursor);
         }
     }
     public void togglePin(int slot) {
@@ -141,6 +152,7 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
         ContainerHelper.saveAllItems(tag, items, provider);
         tag.putLongArray("PinnedSlots", pinned.toLongArray());
         tag.putBoolean("AutoSort", autoSort);
+        tag.putBoolean("NetworkRouting", routing);
         tag.putBoolean("IncludeHotbar", includeHotbar);
         tag.putString("Sort", sort.name());
         CompoundTag filterTag = new CompoundTag();
@@ -156,6 +168,9 @@ public final class ImprovedStorageTile extends BaseContainerBlockEntity {
         pinned.or(BitSet.valueOf(tag.getLongArray("PinnedSlots")));
         pinned.clear(tier.slots, Math.max(tier.slots, pinned.length()));
         autoSort = tag.getBoolean("AutoSort");
+        routing = tier.routingRadius() > 0 && (tag.contains("NetworkRouting")
+                ? tag.getBoolean("NetworkRouting") : tier == StorageTier.WAREHOUSE);
+        routingCursor = 0;
         includeHotbar = tag.getBoolean("IncludeHotbar");
         try { sort = StorageOperations.Sort.valueOf(tag.getString("Sort")); }
         catch (IllegalArgumentException ignored) { sort = StorageOperations.Sort.NAME; }

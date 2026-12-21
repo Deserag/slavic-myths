@@ -77,7 +77,7 @@ public final class SivkaEntity extends PathfinderMob {
     private void drive(){
         boolean mounted=isVehicle();if(!mounted||level().getGameTime()-inputTime>10){forward=strafe=0;sprint=jump=down=false;}
         boolean edge=jump&&!priorJump;priorJump=jump;double actual=actualSpeed();
-        if(onGround()&&sprint&&forward>.5&&actual>=9){if(readyTicks++==0)cue("gallop_burst",.4F);}else if(!flying())readyTicks=0;
+        if(onGround()&&sprint&&forward>.5&&actual>=9){readyTicks++;}else if(!flying())readyTicks=0;
         if(!flying()&&edge&&onGround()){
             if(forward>.5&&SivkaRules.ready(actual,readyTicks,true,sprint)&&!isInWater()&&headClear(1.8)){setMode(1);vertical=.24;}
             else {setDeltaMovement(getDeltaMovement().x,SivkaRules.GROUND_JUMP,getDeltaMovement().z);}
@@ -121,14 +121,20 @@ public final class SivkaEntity extends PathfinderMob {
         if(!isVehicle()&&!flying()&&tickCount%20==0){var p=level().getNearestPlayer(this,16);if(p!=null){var b=owner==null?null:SivkaBonds.get((ServerLevel)level()).bonds.get(owner);int stage=b==null?0:b.stage;var food=net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(SivkaRules.FOODS[Math.min(stage,6)]));if((p.getMainHandItem().is(food)||p.getOffhandItem().is(food))&&scared==0)navigation.moveTo(p,.8);else if(owner==null&&distanceToSqr(p)<9&&random.nextInt(3)==0){var away=net.minecraft.world.entity.ai.util.DefaultRandomPos.getPosAway(this,5,2,p.position());if(away!=null)navigation.moveTo(away.x,away.y,away.z,.8);}}}
         double actual=Math.sqrt((getX()-xo)*(getX()-xo)+(getZ()-zo)*(getZ()-zo))*20;entityData.set(SPEED,(float)actual);
         double old=phase,cycle=flying()?14.4:actual>6.5?12.6:actual>3.2?15.5:23;phase=(phase+(flying()?1:Math.min(1,actual/3))/cycle)%1;entityData.set(PHASE,(float)phase);
-        if(flying()){for(double mark:new double[]{.12,.70})if(crossed(old,phase,mark)){cue("air_stride",.36F);spark(2);}}
+        if(flying()){if(crossed(old,phase,.12))playSound(net.minecraft.sounds.SoundEvents.HORSE_STEP,.13F,1.15F);if(crossed(old,phase,.12)||crossed(old,phase,.70))spark(2);}
         else if(actual>.3&&onGround()){double[] marks=actual>6.5?new double[]{0,.13,.47,.65}:actual>3.2?new double[]{0,.5}:new double[]{0,.25,.5,.75};for(double m:marks)if(crossed(old,phase,m))hoof();}
         if(mode()==1&&modeTicks==3)hoof();if(mode()==1&&modeTicks==5){cue("magic_takeoff",.65F);spark(16);}if(mode()==3&&modeTicks==3)hoof();
-        if(tickCount>=nextAmbient){nextAmbient=tickCount+300+random.nextInt(401);cue(random.nextInt(4)==0?"whinny_soft":"breath",.4F);}
+        if(tickCount>=nextAmbient){nextAmbient=tickCount+300+random.nextInt(401);if(!flying()&&actual<.3)cue(random.nextInt(4)==0?"whinny_soft":"breath",.4F);}
         if(owner==null&&actual<.1&&tickCount%180==0)react(7,45);
     }
     public static boolean crossed(double old,double next,double marker){return next>=old?marker>old&&marker<=next:marker>old||marker<=next;}
-    private void hoof(){var s=level().getBlockState(blockPosition().below());String cue=s.is(net.minecraft.tags.BlockTags.PLANKS)||s.is(net.minecraft.tags.BlockTags.LOGS)?"hoof_wood":s.is(net.minecraft.tags.BlockTags.SNOW)?"hoof_snow":s.is(net.minecraft.tags.BlockTags.DIRT)||s.is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK)?"hoof_grass":"hoof_stone";cue(cue,.35F);}
+    private void hoof(){
+        var surface=level().getBlockState(blockPosition().below());
+        var sound=surface.is(net.minecraft.tags.BlockTags.PLANKS)||surface.is(net.minecraft.tags.BlockTags.LOGS)
+                ?net.minecraft.sounds.SoundEvents.HORSE_STEP_WOOD:net.minecraft.sounds.SoundEvents.HORSE_STEP;
+        float volume=surface.is(net.minecraft.tags.BlockTags.SNOW)||surface.is(net.minecraft.tags.BlockTags.SAND)?.16F:.25F;
+        playSound(sound,volume,.94F+random.nextFloat()*.12F);
+    }
     @Override protected void playStepSound(BlockPos p,net.minecraft.world.level.block.state.BlockState s){}
     @Override public boolean hurt(DamageSource source,float amount){if(!level().isClientSide){scared=400;react(8,10);cue("whinny_alarm",.8F);
         if(owner!=null&&amount>=getHealth()&&!source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)&&level() instanceof ServerLevel w){var d=SivkaBonds.get(w);var b=d.bonds.get(owner);if(b!=null){b.recovery=b.play+6000;b.health=80;b.entity=null;b.generation++;d.setDirty();ejectPassengers();spark(8);cue("depart",.5F);discard();return true;}}

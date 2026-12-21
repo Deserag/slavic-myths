@@ -2,14 +2,6 @@
   "structures": [
     {
       "structure": "slavicmyths:kurgan_small",
-      "weight": 41
-    },
-    {
-      "structure": "slavicmyths:kurgan_warrior",
-      "weight": 4
-    },
-    {
-      "structure": "slavicmyths:kurgan_great",
       "weight": 1
     }
   ],
@@ -18,6 +10,10 @@
     "spacing": 44,
     "separation": 27,
     "salt": 841973,
-    "spread_type": "linear"
+    "spread_type": "linear",
+    "exclusion_zone": {
+      "other_set": "slavicmyths:kurgan_warrior",
+      "chunk_count": 6
+    }
   }
 }

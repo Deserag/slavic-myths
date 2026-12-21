@@ -88,6 +88,17 @@ public final class Yaga272Offline {
   check(!YagaServices.recognizeVictory(stranger,player,key->completed(empty,key),()->{throw new AssertionError("unearned reward");},key->{throw new AssertionError("unearned quest end");}),"Nightingale opens access but keeps original trust rule");
   check(stranger.progress(player).stage==0&&stranger.progress(player).accept("main:0",0),"stranger retains implemented initial quest");
   var data=new CompoundTag();BossVictoryCredit.remember(data,player,100);check(player.equals(BossVictoryCredit.recent(data.copy(),100)),"causal owner NBT");check(player.equals(BossVictoryCredit.recent(data,300)),"200tick boundary");check(BossVictoryCredit.recent(data,301)==null&&BossVictoryCredit.recent(data,99)==null,"expired/future owner denied");
+  var concurrent = new YagaData();
+  var both = concurrent.progress(player);
+  both.stage = 1;
+  check(both.accept("contract:0",0) && both.accept("main:1",0),"contract blocks story");
+  var reloaded = new YagaData();
+  reloaded.load(concurrent.save(new CompoundTag(),net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
+          net.minecraft.core.registries.BuiltInRegistries.REGISTRY)));
+  both = reloaded.progress(player);
+  check(both.mainActive() && both.contractActive(),"two accepted quests lost on reload");
+  check(both.completeMain(1) && both.contractActive() && both.completeContract(0,0),
+          "finishing one quest cancelled the other");
   var records=new HuntRecords();var boss=new HuntRecords.Boss("test",BossKind.LIKHO,BlockPos.ZERO,true);boss.target=UUID.randomUUID();boss.active=true;records.bosses.put(boss.key,boss);
   check(!records.finishBoss("test",UUID.randomUUID(),0),"wrong entity cannot finish encounter");check(records.finishBoss("test",boss.target,0),"real encounter commit");check(!records.finishBoss("test",boss.target,1),"no double encounter commit");
   var saved=records.save(new CompoundTag());var loaded=new HuntRecords();loaded.load(saved);check(!loaded.finishBoss("test",boss.target,2),"completed ledger survives reload");

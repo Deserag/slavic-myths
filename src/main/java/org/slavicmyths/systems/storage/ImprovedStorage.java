@@ -32,7 +32,8 @@ public final class ImprovedStorage {
             var block = ModBlocks.BLOCKS.register(tier.id, () -> new ImprovedStorageBlock(tier));
             BLOCKS.put(tier, block);
             ModItems.ITEMS.register(tier.id, () -> new BlockItem(block.get(), new Item.Properties()));
-            ModItems.ITEMS.register(tier.id + "_upgrade", () -> new StorageUpgradeItem(tier, new Item.Properties()));
+            if (tier != StorageTier.WAREHOUSE)
+                ModItems.ITEMS.register(tier.id + "_upgrade", () -> new StorageUpgradeItem(tier, new Item.Properties()));
         }
         bus.addListener(ImprovedStorage::capabilities);
         bus.addListener(StorageNetwork::register);

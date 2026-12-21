@@ -3071,6 +3071,7 @@ end_rift_rings	weapons	legendary_end
 end_void_gauntlet	weapons	legendary_end
 end_heaven_wing	weapons	legendary_end
 iron_bound_chest	furniture	three_worlds_storage
+warehouse_chest	furniture	three_worlds_storage
 iron_bound_chest_upgrade	furniture	three_worlds_storage
 perunite_chest	furniture	three_worlds_storage
 perunite_chest_upgrade	furniture	three_worlds_storage

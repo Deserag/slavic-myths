@@ -80,6 +80,9 @@ public final class GriffonBoss extends PathfinderMob {
     @Override public boolean isPushable(){return false;}
     public static void placements(RegisterSpawnPlacementsEvent e){e.register(ModEntities.GREAT_GRIFFON_VULTURE.get(),SpawnPlacementTypes.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,GriffonBoss::canSpawn,RegisterSpawnPlacementsEvent.Operation.REPLACE);}
     private static boolean canSpawn(EntityType<GriffonBoss> type,ServerLevelAccessor w,MobSpawnType reason,BlockPos p,RandomSource random){
+        // Live-world collision and entity queries cannot run during asynchronous chunk generation.
+        if(reason==MobSpawnType.CHUNK_GENERATION||!(w instanceof net.minecraft.server.level.ServerLevel level))return false;
+        if(!level.hasChunksAt(p.offset(-3,0,-3),p.offset(3,0,3)))return false;
         var b=w.getBiome(p);
         return w.getLevel().dimension()==Level.OVERWORLD&&w.getLevel().getDifficulty()!=Difficulty.PEACEFUL&&BiomePolicies.isVanillaBadlands(b)
             &&w.canSeeSky(p)&&w.getFluidState(p).isEmpty()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)

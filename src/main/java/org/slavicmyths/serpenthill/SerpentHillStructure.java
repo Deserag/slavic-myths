@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.structure.*;
 import org.slavicmyths.worldgen.*;
 public final class SerpentHillStructure extends Structure {
  public static final MapCodec<SerpentHillStructure> CODEC=simpleCodec(SerpentHillStructure::new);
- private static final long MIN_ORIGIN_DISTANCE_SQUARED=2500L*2500L;
+ private static final long MIN_ORIGIN_DISTANCE_SQUARED=4000L*4000L;
  public SerpentHillStructure(StructureSettings s){super(s);}
  @Override public StructureType<?> type(){return HillContent.STRUCTURE.get();}
  @Override public Optional<GenerationStub> findGenerationPoint(GenerationContext c){

@@ -1,6 +1,6 @@
 {
   "type": "slavicmyths:four_winds_palace",
-  "biomes": "minecraft:desert",
+  "biomes": "#slavicmyths:worldgen/desert_encounters",
   "step": "surface_structures",
   "spawn_overrides": {},
   "terrain_adaptation": "none"

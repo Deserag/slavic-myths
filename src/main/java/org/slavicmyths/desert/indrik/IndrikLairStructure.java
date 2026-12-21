@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.level.biome.Biomes;
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
@@ -32,7 +32,7 @@ public final class IndrikLairStructure extends Structure {
                 c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getMaxBuildHeight());
             if(y.isEmpty())return Optional.empty();
             for(int dx=-12;dx<=12;dx+=12)for(int dz=-12;dz<=12;dz+=12)
-                if(!c.biomeSource().getNoiseBiome((x+dx)>>2,y.getAsInt()>>2,(z+dz)>>2,c.randomState().sampler()).is(Biomes.DESERT))return Optional.empty();
+                if(!c.biomeSource().getNoiseBiome((x+dx)>>2,y.getAsInt()>>2,(z+dz)>>2,c.randomState().sampler()).is(BiomeTagCatalog.DESERT_ENCOUNTERS))return Optional.empty();
             BlockPos origin=new BlockPos(x,y.getAsInt(),z);
             var piece=new IndrikLairPiece(origin);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();

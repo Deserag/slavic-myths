@@ -49,9 +49,9 @@ public final class YagaServices {
  public static void consume(Container inv,Need[] needs){if(!has(inv,needs))throw new IllegalStateException("Unvalidated Yaga transaction");for(Need n:needs){int remaining=n.count;for(int i=0;i<inv.getContainerSize()&&remaining>0;i++){ItemStack s=inv.getItem(i);if(s.getItem()!=n.item())continue;int take=Math.min(remaining,s.getCount());s.shrink(take);remaining-=take;}}inv.setChanged();}
  /** The same transaction is used by the server conversation and native offline fixture. */
  public static boolean recognizeVictory(YagaData data,UUID player,java.util.function.Predicate<String> completed,Runnable reward,java.util.function.Consumer<String> endQuest){
-  var progress=data.progress(player);String old=progress.active;
+  var progress=data.progress(player);boolean accepted=progress.mainActive();
   if(!progress.recognizeVictory(completed.test("steppe_champion")||completed.test("name_your_misfortune")))return false;
-  data.setDirty();reward.run();if(!old.isEmpty())endQuest.accept(old);return true;
+  data.setDirty();reward.run();if(accepted)endQuest.accept("main:0");return true;
  }
  public static void recognizeVictory(ServerPlayer p){
   if(recognizeVictory(YagaData.get(p.serverLevel()),p.getUUID(),id->killed(p,id),()->{give(p,MAIN[0].output());award(p,"guest_of_yaga");},id->org.slavicmyths.navigation.NavigationManager.endQuest(p,id,true)))p.displayClientMessage(Component.translatable("yaga.victory_recognized"),false);
