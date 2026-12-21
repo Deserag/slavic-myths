@@ -5,6 +5,7 @@ import javax.imageio.ImageIO;
 import com.google.gson.JsonParser;
 import net.minecraft.nbt.CompoundTag;
 import org.slavicmyths.client.ClassTreeLayout;
+import org.slavicmyths.client.ClassInputRules;
 import org.slavicmyths.client.ClassPathsLayout;
 import org.slavicmyths.client.ClassTreeViewport;
 import org.slavicmyths.rpg.classes.*;
@@ -36,8 +37,20 @@ public final class UnifiedClassChecks {
         }return m;
     }
     public static void main(String[] args)throws Exception{
+        check(ClassInputRules.activeSlot(true,0,0)==-1,"No matching binding");
+        check(ClassInputRules.activeSlot(true,1,1)==0,"First chord dispatch");
+        check(ClassInputRules.activeSlot(true,2,2)==1,"Second chord dispatch");
+        check(ClassInputRules.activeSlot(true,3,2)==1,"Modified key takes precedence");
+        check(ClassInputRules.activeSlot(true,3,3)==0,"Duplicate bindings dispatch at most one");
+        check(ClassInputRules.activeSlot(true,4,4)==-1,"Disabled third slot");
+        check(ClassInputRules.activeSlot(false,4,4)==2,"Legacy third slot");
+        check(!ClassInputRules.conflict(true,false,false,false),"Plain hotbar and modified key coexist");
+        check(!ClassInputRules.conflict(false,false,true,true),"Vanilla sprint/sneak modifier is not a conflict");
+        check(ClassInputRules.conflict(true,true,false,false),"Identical binding is a conflict");
+        check(ClassInputRules.conflict(false,false,true,false),"Other modifier-only action remains a conflict");
         check(ClassDefinitions.SELECTABLE_BASES.equals(List.of("druzhinnik","mage","okhotnik")),"Exactly three selectable paths");
         var ru=locale("ru_ru");var en=locale("en_us");
+        for(var lang:List.of(ru,en))for(String key:List.of("skills_level_short","cast_empty","cast_cooldown","cast_conditions"))check(lang.containsKey("classes.slavicmyths."+key),"Class feedback localization: "+key);
         var ids=new HashSet<String>();var skillIds=new HashSet<String>();
         var artSignatures=new HashSet<Integer>();
         for(String base:ClassDefinitions.SELECTABLE_BASES){

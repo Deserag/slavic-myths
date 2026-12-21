@@ -197,6 +197,33 @@ public final class UnifiedClassGameTests {
         System.out.println("CRAFT_CLASS_ADVANCEMENT_PASS");
         h.succeed();
     }
+    @GameTest(template="empty",timeoutTicks=200) public static void firstSlotIntent(GameTestHelper h){
+        for(String base:ClassDefinitions.SELECTABLE_BASES){
+            var p=player(h,base);
+            String skill=ClassCatalog.current(ClassState.data(p)).skills().getFirst();
+            h.assertTrue(ClassState.learn(p,skill)&&ClassState.equip(p,skill,0),"Learn and equip first active: "+base);
+            h.assertTrue(ClassState.data(p).getString("Active0").equals(skill),"First slot persistence: "+base);
+            net.minecraft.world.entity.monster.Zombie target=null;
+            if(base.equals("druzhinnik")){
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND,new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_SWORD));
+                p.setYRot(0);p.setXRot(0);
+                target=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
+                h.assertTrue(target!=null,"Missing melee test target");
+                target.setNoAi(true);target.setNoGravity(true);
+                target.moveTo(p.getX(),p.getY(),p.getZ()+2,0,0);
+                target.setTarget(p);
+                h.getLevel().addFreshEntity(target);
+            }
+            var intent=new ClassNetwork.Intent(ClassNetwork.ACTIVATE,"",0);
+            h.assertTrue(ClassNetwork.handle(p,intent),"First slot server intent rejected: "+base);
+            long cooldown=ClassState.remaining(p,skill);
+            h.assertTrue(cooldown>0,"First slot did not start cooldown: "+base);
+            p.getPersistentData().remove("ClassSkillRequest0Until");
+            h.assertTrue(!ClassNetwork.handle(p,intent)&&ClassState.remaining(p,skill)==cooldown,"Cooldown rejection changed state: "+base);
+            if(target!=null)target.discard();
+        }
+        h.succeed();
+    }
     @GameTest(template="empty") public static void allClassPaths(GameTestHelper h){
         for(String base:ClassDefinitions.SELECTABLE_BASES){
             var p=player(h,base);var d=ClassState.data(p);var root=ClassCatalog.current(d);var next=ClassCatalog.next(d).getFirst();

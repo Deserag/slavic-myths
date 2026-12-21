@@ -36,12 +36,26 @@ public final class ClassNetwork {
             case LEARN -> ClassState.learn(p,i.id());
             case EQUIP -> ClassState.equip(p,i.id(),i.slot());
             case ADVANCE -> ClassState.advance(p,i.id());
-            case ACTIVATE -> ClassRuntime.activate(p,i.slot());
+            case ACTIVATE -> {boolean success=ClassRuntime.activate(p,i.slot());if(!success)castFailure(p,i.slot());yield success;}
             case HUD -> {ClassState.data(p).putBoolean("Hud",i.slot()!=0);ClassState.sync(p);yield true;}
             case OPEN_SCREEN -> {open(p);yield true;}
             case ULTIMATE -> ClassUltimateRuntime.activate(p);
             default -> false;
         };
+    }
+    private static void castFailure(ServerPlayer p,int slot){
+        var d=ClassState.data(p);
+        String id=d.getString("Active"+slot);
+        var skill=ClassDefinitions.SKILLS.get(id);
+        if(skill==null||ClassState.rank(p,id)==0||ClassState.fixedSlots(d)&&slot>1){
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("classes.slavicmyths.cast_empty",slot+1),true);
+            return;
+        }
+        var name=net.minecraft.network.chat.Component.translatable(skill.key());
+        long left=ClassState.remaining(p,id);
+        p.displayClientMessage(left>0
+                ?net.minecraft.network.chat.Component.translatable("classes.slavicmyths.cast_cooldown",name,(left+19)/20)
+                :net.minecraft.network.chat.Component.translatable("classes.slavicmyths.cast_conditions",name),true);
     }
     public static void open(ServerPlayer p){ClassState.sync(p);PacketDistributor.sendToPlayer(p,new Open());}
     public static void send(int action,String id,int slot){PacketDistributor.sendToServer(new Intent(action,id,slot));}

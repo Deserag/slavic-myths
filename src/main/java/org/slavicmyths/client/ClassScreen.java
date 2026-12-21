@@ -135,7 +135,7 @@ public final class ClassScreen extends Screen {
  @Override public void render(GuiGraphics g,int mx,int my,float delta){
   renderBackground(g,mx,my,delta);var d=ClassClient.data();String base=d.getString("Base");
   if(base.isEmpty()||choosingBase)renderChoice(g);else if(compactInspector()&&confirmation.isEmpty()&&slot<0&&keyOnly<0){renderCard(g,d);}else{
-   g.drawString(font,UiText.fit(font,Component.translatable("class.slavicmyths."+(ClassCatalog.current(d)!=null?ClassCatalog.current(d).id():base)).getString()+" · "+tr("progress_compact",d.getInt("Level"),d.getLong("Xp"),ClassDefinitions.xpForLevel(d.getInt("Level")),d.getInt("Points")).getString(),width-42),8,5,ClassTheme.GOLD);
+   g.drawString(font,UiText.fit(font,tr("progress_compact",Math.max(1,d.getInt("Level")),d.getLong("Xp"),ClassDefinitions.xpForLevel(Math.max(1,d.getInt("Level"))),d.getInt("Points")).getString()+" · "+Component.translatable("class.slavicmyths."+(ClassCatalog.current(d)!=null?ClassCatalog.current(d).id():base)).getString(),width-42),8,5,ClassTheme.GOLD);
    if(page==0){renderTree(g,d,mx,my);renderQuickbar(g,d,mx,my);if(!selected.isEmpty()&&slot<0&&keyOnly<0&&confirmation.isEmpty())renderCard(g,d);}else if(page==1)renderBranches(g,d);else renderBindings(g,d);
   }
   if(!confirmation.isEmpty())renderConfirmation(g);else if(keyOnly>=0)renderKeyOnly(g);else if(slot>=0)renderSlot(g,d);
