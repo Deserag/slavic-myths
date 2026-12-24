@@ -1,0 +1,14 @@
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+    p.sourceSets { travelerBagQa { java.srcDir 'qa/02-gameplay/traveler-bag/java'; resources.srcDir 'tools/accessories278-test-resources' } }
+    p.sourceSets.travelerBagQa.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.travelerBagQa.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    p.tasks.named('compileTravelerBagQaJava') { dependsOn p.tasks.named('classes') }
+    p.neoForge.mods.slavicmyths.sourceSet(p.sourceSets.travelerBagQa)
+    p.neoForge.runs {
+        travelerBagQa {
+            type = 'gameTestServer'
+            gameDirectory = p.file('qa/output/traveler-bag')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+        }
+    }
+} }

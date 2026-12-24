@@ -1,132 +1,124 @@
 package org.slavicmyths.travel;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.BundleItem;
+import org.slavicmyths.item.ItemState;
+import org.slavicmyths.registry.ModItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
-import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.slavicmyths.item.ItemState;
 import org.slavicmyths.rpg.RpgMenu;
 
-/** The held stack is the sole persistent owner. Never restore a detached snapshot on close. */
+/** One menu owns one exact stack reference. Never save a detached stack or trust a client item. */
 public final class KotomkaMenu extends AbstractContainerMenu {
-    public static final DeferredHolder<MenuType<?>, MenuType<KotomkaMenu>> TYPE =
-            RpgMenu.MENUS.register("kotomka", () -> IMenuTypeExtension.create(
-                    (id, inventory, buffer) -> new KotomkaMenu(id, inventory,
-                            buffer.readBoolean() ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND)));
-    private static final int CAPACITY = KotomkaItem.CAPACITY;
-    private static final int HOTBAR_START = CAPACITY + 27;
+    public static final int OFFHAND = -1, EQUIPPED = -2;
+    private static final int SIZE = KotomkaItem.CAPACITY;
+    public static final DeferredHolder<MenuType<?>, MenuType<KotomkaMenu>> TYPE = RpgMenu.MENUS.register(
+            "kotomka", () -> IMenuTypeExtension.create((id, inv, buffer) -> new KotomkaMenu(id, inv, buffer.readVarInt())));
+    public static void register() {}
 
     private final Inventory inventory;
-    private final InteractionHand hand;
-    private final int selected;
-    private final ItemStack ownerStack;
-    private final SimpleContainer storage;
-    private boolean loading = true;
+    private final int source;
+    private final ItemStack bag;
+    private final SimpleContainer storage = new SimpleContainer(SIZE);
 
-    public static void register() { }
-
-    public static void open(ServerPlayer player, InteractionHand hand) {
-        player.openMenu(new SimpleMenuProvider((id, inventory, ignored) -> new KotomkaMenu(id, inventory, hand),
-                Component.translatable("container.slavicmyths.kotomka")),
-                buffer -> buffer.writeBoolean(hand == InteractionHand.OFF_HAND));
+    private static ItemStack source(Inventory inv, int index) {
+        if (index == EQUIPPED) return KotomkaItem.equipped(inv.player);
+        if (index == OFFHAND) return inv.player.getOffhandItem();
+        return index >= 0 && index < 9 ? inv.getItem(index) : ItemStack.EMPTY;
     }
 
-    public KotomkaMenu(int id, Inventory inventory, InteractionHand hand) {
+    public static void open(ServerPlayer player, InteractionHand hand) {
+        open(player, hand == InteractionHand.MAIN_HAND ? player.getInventory().selected : OFFHAND);
+    }
+
+    public static boolean allowed(ItemStack stack) {
+        return !stack.isEmpty() && !(stack.getItem() instanceof KotomkaItem)
+                && !(stack.getItem() instanceof BundleItem) && stack.getItem().canFitInsideContainerItems()
+                && !stack.has(DataComponents.CONTAINER) && !stack.has(DataComponents.BUNDLE_CONTENTS)
+                && !stack.has(ItemState.KOTOMKA_CONTENTS.get()) && !stack.has(ItemState.TROPHIES.get())
+                && !stack.has(ItemState.FLIGHT_CARGO.get()) && !stack.has(ItemState.FINIST_QUIVER.get())
+                && !stack.is(ModItems.MESHOCHEK_TROFEEV.get());
+    }
+
+    public static void open(ServerPlayer player, int source) {
+        if (!player.isAlive() || player.isSpectator() || player.containerMenu != player.inventoryMenu || !KotomkaItem.isBag(source(player.getInventory(), source))) return;
+        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new KotomkaMenu(id, inv, source),
+                Component.translatable("container.slavicmyths.kotomka")), buffer -> buffer.writeVarInt(source));
+    }
+
+    public KotomkaMenu(int id, Inventory inv, int source) {
         super(TYPE.get(), id);
-        this.inventory = inventory;
-        this.hand = hand;
-        this.selected = inventory.selected;
-        this.ownerStack = inventory.player.getItemInHand(hand);
-        this.storage = new SimpleContainer(CAPACITY) {
-            @Override public void setChanged() {
-                super.setChanged();
-                if (!loading) persist();
-            }
-        };
-        // The client receives the slots from the server. It never writes to the item.
-        if (!inventory.player.level().isClientSide) {
-            var items = NonNullList.withSize(CAPACITY, ItemStack.EMPTY);
-            ownerStack.getOrDefault(ItemState.KOTOMKA_CONTENTS.get(), ItemContainerContents.EMPTY).copyInto(items);
-            for (int i = 0; i < CAPACITY; i++) storage.setItem(i, items.get(i));
+        this.inventory = inv;
+        this.source = source;
+        this.bag = inv.player.level().isClientSide ? ItemStack.EMPTY : source(inv, source);
+        if (KotomkaItem.isBag(bag)) {
+            var contents = KotomkaItem.contents(bag);
+            for (int i = 0; i < SIZE; i++) storage.setItem(i, contents.get(i));
         }
-        loading = false;
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++)
             addSlot(new Slot(storage, row * 9 + col, 8 + col * 18, 18 + row * 18) {
                 @Override public boolean mayPlace(ItemStack stack) { return allowed(stack); }
             });
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++)
-            addSlot(new Slot(inventory, 9 + row * 9 + col, 8 + col * 18, 85 + row * 18));
+            addSlot(new Slot(inv, 9 + row * 9 + col, 8 + col * 18, 85 + row * 18));
         for (int col = 0; col < 9; col++) {
-            boolean locked = hand == InteractionHand.MAIN_HAND && col == selected;
-            addSlot(new Slot(inventory, col, 8 + col * 18, 143) {
+            final boolean locked = source == col;
+            addSlot(new Slot(inv, col, 8 + col * 18, 143) {
                 @Override public boolean mayPickup(Player player) { return !locked; }
                 @Override public boolean mayPlace(ItemStack stack) { return !locked; }
             });
         }
     }
 
-    public static boolean allowed(ItemStack stack) {
-        return !stack.isEmpty() && stack.getItem().canFitInsideContainerItems()
-                && !(stack.getItem() instanceof KotomkaItem);
-    }
-
-    private boolean ownsStack(Player player) {
-        return player == inventory.player && player.isAlive()
-                && player.getItemInHand(hand) == ownerStack
-                && ownerStack.getItem() instanceof KotomkaItem && ownerStack.getCount() == 1
-                && (hand == InteractionHand.OFF_HAND || inventory.selected == selected);
-    }
-
     @Override public boolean stillValid(Player player) {
-        return player.level().isClientSide || ownsStack(player);
+        if (player.level().isClientSide) return true;
+        return player == inventory.player && player.isAlive() && !player.isSpectator()
+                && KotomkaItem.isBag(bag) && source(inventory, source) == bag
+                && (source < 0 || inventory.selected == source);
     }
 
-    private void persist() {
-        if (loading || inventory.player.level().isClientSide || !ownsStack(inventory.player)) return;
-        var items = NonNullList.withSize(CAPACITY, ItemStack.EMPTY);
-        for (int i = 0; i < CAPACITY; i++) items.set(i, storage.getItem(i).copy());
-        ownerStack.set(ItemState.KOTOMKA_CONTENTS.get(), ItemContainerContents.fromItems(items));
+    private boolean locked(int slot) { return source >= 0 && slot == SIZE + 27 + source; }
+
+    private void save(Player player) {
+        if (player.level().isClientSide || !stillValid(player)) return;
+        NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+        for (int i = 0; i < SIZE; i++) items.set(i, storage.getItem(i).copy());
+        bag.set(ItemState.KOTOMKA_CONTENTS.get(), ItemContainerContents.fromItems(items));
         inventory.setChanged();
     }
 
     @Override public void clicked(int slot, int button, ClickType type, Player player) {
-        if (!stillValid(player)) return;
-        if (hand == InteractionHand.MAIN_HAND && slot == HOTBAR_START + selected) return;
-        if (type == ClickType.SWAP && (button == 40 ||
-                (hand == InteractionHand.MAIN_HAND && button == selected))) return;
+        if (!stillValid(player) || locked(slot)) return;
+        if (type == ClickType.CLONE && !player.isCreative()) return;
+        if (type == ClickType.SWAP && (source >= 0 && button == source || source == OFFHAND && button == 40)) return;
         super.clicked(slot, button, type, player);
-        persist();
+        save(player);
     }
 
     @Override public ItemStack quickMoveStack(Player player, int index) {
-        if (!stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        if (!stillValid(player) || index < 0 || index >= slots.size() || locked(index)) return ItemStack.EMPTY;
         Slot slot = slots.get(index);
         if (!slot.hasItem() || !slot.mayPickup(player)) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem(), original = stack.copy();
-        if (index < CAPACITY) {
-            if (!moveItemStackTo(stack, CAPACITY, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (!allowed(stack) || !moveItemStackTo(stack, 0, CAPACITY, false)) return ItemStack.EMPTY;
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
-        else slot.setChanged();
+        if (index < SIZE) {
+            if (!moveItemStackTo(stack, SIZE, slots.size(), true)) return ItemStack.EMPTY;
+        } else if (!allowed(stack) || !moveItemStackTo(stack, 0, SIZE, false)) return ItemStack.EMPTY;
+        if (stack.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
         slot.onTake(player, stack);
-        persist();
+        save(player);
         return original;
     }
 
-    // AbstractContainerMenu returns any carried stack on close. Contents were persisted on mutation.
-    @Override public void removed(Player player) {
-        super.removed(player);
-    }
+    // Every successful transaction is persisted immediately; never flush an old snapshot on close.
 }

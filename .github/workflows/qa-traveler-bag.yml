@@ -1,0 +1,39 @@
+name: QA traveler bag
+on:
+  push:
+    branches: [feature/traveler-bag, main]
+    paths:
+      - 'src/main/java/org/slavicmyths/travel/**'
+      - 'src/main/java/org/slavicmyths/client/Kotomka*.java'
+      - 'src/main/resources/**/kotomka*'
+      - 'qa/02-gameplay/traveler-bag/**'
+      - '.github/workflows/qa-traveler-bag.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  traveler-bag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy matplotlib scipy soundfile
+      - run: python qa/02-gameplay/traveler-bag/check_resources.py
+      - run: chmod +x gradlew
+      - name: Native GameTests
+        run: ./gradlew --no-daemon --max-workers=2 -PwithoutJei -I qa/02-gameplay/traveler-bag/traveler.init.gradle runTravelerBagQa --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: traveler-bag-qa
+          path: |
+            qa/output/traveler-bag/logs/
+            qa/output/traveler-bag/crash-reports/
+          if-no-files-found: warn
