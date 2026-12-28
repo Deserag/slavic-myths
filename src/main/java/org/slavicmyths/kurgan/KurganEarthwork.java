@@ -70,7 +70,7 @@ public final class KurganEarthwork {
                 int upper=adaptive?Math.max(tops[index]+4,world.getHeight(world instanceof net.minecraft.server.level.ServerLevel?Heightmap.Types.WORLD_SURFACE:Heightmap.Types.WORLD_SURFACE_WG,origin.getX()+x0+x,origin.getZ()+z0+z)-1):tops[index];
                 for(int y=Math.min(actualFloor,tops[index]);y<=upper;y++){
                     pos.set(origin.getX()+x0+x,y,origin.getZ()+z0+z);
-                    if(clip.isInside(pos)&&!world.getBlockState(pos).is(Blocks.BEDROCK)&&!world.getBlockState(pos).hasBlockEntity())world.setBlock(pos,(y>tops[index]?Blocks.AIR:plan!=null&&y>=skin&&!(Math.abs(x0+x)<=1&&z0+z>=plan.radius+1)?KurganSurface.block(world,origin,pos,plan.seed,plan.radius,plan.tier,tops[index]-skin,y==tops[index]):KurganSurface.arid(world,pos)?KurganSurface.foundation(world,pos,y==tops[index]):y==tops[index]?Blocks.GRASS_BLOCK:y<tops[index]-4?Blocks.STONE:Blocks.DIRT).defaultBlockState(),2);
+                    if(clip.isInside(pos)&&!world.getBlockState(pos).is(Blocks.BEDROCK)&&!world.getBlockState(pos).hasBlockEntity())world.setBlock(pos,(y>tops[index]?Blocks.AIR:plan!=null&&y>=skin&&!(Math.abs(x0+x)<=1&&z0+z>=plan.radius+1)?KurganSurface.block(world,origin,pos,plan.seed,plan.radius,plan.tier,tops[index]-skin,y==tops[index]):KurganSurface.arid(world,pos.atY(tops[index]))?KurganSurface.foundation(world,pos.atY(tops[index]),y==tops[index]):y==tops[index]?Blocks.GRASS_BLOCK:y<tops[index]-4?Blocks.STONE:Blocks.DIRT).defaultBlockState(),2);
                 }
                 if(plan!=null)KurganSurface.decorate(world,origin,new BlockPos(origin.getX()+x0+x,tops[index],origin.getZ()+z0+z),plan.seed,plan.radius,clip);
             }
