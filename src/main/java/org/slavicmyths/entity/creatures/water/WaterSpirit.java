@@ -9,6 +9,14 @@ import net.minecraft.world.level.Level;
 import org.slavicmyths.entity.creatures.spirits.LandSpiritEntity;
 public abstract class WaterSpirit extends LandSpiritEntity {
  protected WaterSpirit(EntityType<? extends WaterSpirit> t,Level w){super(t,w);setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER,0);moveControl=new WaterSpiritMoveControl(this);}
+ // Native Mob obstruction rejects liquid; aquatic placement intentionally requires it.
+ // Keep the dry-land rule for amphibious spirits and keep collision checks in water.
+ @Override public boolean checkSpawnObstruction(net.minecraft.world.level.LevelReader world){
+  if(world.getFluidState(blockPosition()).is(net.minecraft.tags.FluidTags.WATER))
+   return world.isUnobstructed(this)&&world.noCollision(this);
+  return super.checkSpawnObstruction(world);
+ }
+ @Override public boolean canBreatheUnderwater(){return true;}
  protected PathNavigation createNavigation(Level w){GroundPathNavigation n=new GroundPathNavigation(this,w);n.setCanFloat(true);return n;}
  @Override public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor world,net.minecraft.world.DifficultyInstance difficulty,net.minecraft.world.entity.MobSpawnType reason,net.minecraft.world.entity.SpawnGroupData data){
   var result=super.finalizeSpawn(world,difficulty,reason,data);
