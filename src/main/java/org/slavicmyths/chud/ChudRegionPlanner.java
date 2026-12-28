@@ -37,7 +37,7 @@ public final class ChudRegionPlanner {
         if(columns!=null&&columns.size()<8192)columns.put(key,result);
         return result;
     }
-    private record Key(Object generator,Object random,Object registries,Object templates,long seed,int x,int z,int min,int height,double attached) {}
+    private record Key(Object generator,Object random,Object registries,Object templates,long seed,int x,int z,int slot,int min,int height,double attached) {}
     public record Selected(ChunkPos owner,BlockPos surface,ChudPlan city,AbandonedPlan abandoned,ChudSurfaceAccess access,int roofShell,boolean persisted) {
         Optional<Structure.GenerationStub> stub(ChunkPos requested,boolean wantCity) {
             if(persisted||!owner.equals(requested)||(city!=null)!=wantCity)return Optional.empty();
@@ -65,13 +65,14 @@ public final class ChudRegionPlanner {
         var existing=ChudRegionArchive.existing(c,placement);if(existing.blocked())return Optional.empty();if(existing.selected()!=null)return Optional.of(existing.selected());
         var key=new Key(c.chunkGenerator(),c.randomState(),c.registryAccess(),c.structureTemplateManager(),c.seed(),
             Math.floorDiv(c.chunkPos().x,placement.spacing()),Math.floorDiv(c.chunkPos().z,placement.spacing()),
-            c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getHeight(),AbandonedConfig.ATTACHED_CHANCE.get());
+            ChudSitePolicy.slot(c.chunkPos().x,c.chunkPos().z),c.heightAccessor().getMinBuildHeight(),c.heightAccessor().getHeight(),AbandonedConfig.ATTACHED_CHANCE.get());
         long currentEpoch;
         synchronized(CACHE){var saved=CACHE.get(key);if(saved!=null)return saved;currentEpoch=epoch;}
         var structures=NativeStructureCatalog.structures(c.registryAccess());
         var city=structures.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_city"));
         var abandoned=structures.get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_abandoned"));
         var candidates=new ArrayList<>(placement.candidates(c.seed(),c.chunkPos().x,c.chunkPos().z));
+        if(candidates.isEmpty())return Optional.empty();
         var terrain=new ChudStructure.Terrain(c);
         var heights=new HashMap<ChunkPos,Integer>();
         for(var p:candidates){ChudSearchBudget.check();heights.put(p,terrain.surface(p.getMiddleBlockX(),p.getMiddleBlockZ()));}
@@ -93,9 +94,9 @@ public final class ChudRegionPlanner {
                 if(saved!=null){if(saved.isPresent()){result=saved;break;}continue;}
                 var local=new Structure.GenerationContext(c.registryAccess(),c.chunkGenerator(),c.biomeSource(),c.randomState(),
                     c.structureTemplateManager(),c.seed(),owner,c.heightAccessor(),c.validBiome());
-                // One seed-derived right of first choice for the whole region. No parity veto,
+                // One seed-derived right of first choice for this independent slot. No parity veto,
                 // no recursive city-first check in abandoned: either type may safely fall back.
-                boolean cityFirst=cityFirst(c.seed(),key.x(),key.z());
+                boolean cityFirst=key.slot()==ChudSitePolicy.SECONDARY?ChudSitePolicy.secondaryCityFirst(c.seed(),key.x(),key.z()):cityFirst(c.seed(),key.x(),key.z());
                 for(var type:cityFirst?Arrays.asList(city,abandoned):Arrays.asList(abandoned,city)) {
                     if(type==null)continue;
                     var start=StructureCoverageService.neighborPlan(local,type,owner);

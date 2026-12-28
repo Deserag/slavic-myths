@@ -12,12 +12,12 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.levelgen.structure.*;
 import org.slavicmyths.worldgen.ManualStructureRecords;
 
-/** Bounded per-region saved-start reads, never Minecraft chunk requests or retrogen.
+/** Bounded per-slot saved-start reads, never Minecraft chunk requests or retrogen.
  * Existing native roots win over a later generator policy. Live manual reservations are protected too. */
 @net.neoforged.fml.common.EventBusSubscriber(modid="slavicmyths")
 public final class ChudRegionArchive {
     private record WorldKey(Object generator,Object random,long seed){}
-    private record Region(int x,int z){}
+    private record Region(int x,int z,int slot){}
     public record Existing(boolean blocked,ChudRegionPlanner.Selected selected){}
     private static final Map<WorldKey,Binding> WORLDS=new ConcurrentHashMap<>();
     private static final class Binding {
@@ -32,7 +32,7 @@ public final class ChudRegionArchive {
     @net.neoforged.bus.api.SubscribeEvent public static void stop(net.neoforged.neoforge.event.server.ServerStoppingEvent e){WORLDS.entrySet().removeIf(v->{if(v.getValue().world.getServer()!=e.getServer())return false;v.getValue().active=false;return true;});}
     public static Existing existing(Structure.GenerationContext c,org.slavicmyths.worldgen.ChudRegionPlacement placement){
         var binding=binding(c);if(binding==null)return new Existing(false,null);if(!binding.active)return new Existing(true,null);
-        var region=new Region(Math.floorDiv(c.chunkPos().x,placement.spacing()),Math.floorDiv(c.chunkPos().z,placement.spacing()));
+        var region=new Region(Math.floorDiv(c.chunkPos().x,placement.spacing()),Math.floorDiv(c.chunkPos().z,placement.spacing()),ChudSitePolicy.slot(c.chunkPos().x,c.chunkPos().z));
         CompletableFuture<Existing> future;
         synchronized(binding.regions){future=binding.regions.get(region);if(future==null){
             var candidates=placement.candidates(c.seed(),c.chunkPos().x,c.chunkPos().z);
@@ -66,7 +66,7 @@ public final class ChudRegionArchive {
             for(var piece:start.getPieces())if(piece instanceof ChudPiece p)selected=new ChudRegionPlanner.Selected(start.getChunkPos(),p.access==null?p.plan.world(p.plan.points.get(ChudPlan.Role.ENTRANCE)):p.access.mouth,p.plan,p.abandoned,p.access,p.roofShell,true);else if(piece instanceof AbandonedPiece p)selected=new ChudRegionPlanner.Selected(start.getChunkPos(),p.access==null?p.plan.world(p.plan.targets.get("entrance")):p.access.mouth,null,p.plan,p.access,14,true);
             if(selected==null)continue;
             var placement=NativeStructureCatalog.set(world.registryAccess(),"chud_city");if(placement==null||!(placement.placement() instanceof org.slavicmyths.worldgen.ChudRegionPlacement p)||!p.candidates(world.getSeed(),start.getChunkPos().x,start.getChunkPos().z).contains(start.getChunkPos()))continue;
-            var region=new Region(Math.floorDiv(start.getChunkPos().x,p.spacing()),Math.floorDiv(start.getChunkPos().z,p.spacing()));
+            var region=new Region(Math.floorDiv(start.getChunkPos().x,p.spacing()),Math.floorDiv(start.getChunkPos().z,p.spacing()),ChudSitePolicy.slot(start.getChunkPos().x,start.getChunkPos().z));
             synchronized(binding.regions){var existing=binding.regions.get(region);var old=existing==null||!existing.isDone()?null:existing.getNow(null);if(old!=null&&old.selected()!=null&&!old.selected().owner().equals(selected.owner()))binding.regions.put(region,CompletableFuture.completedFuture(new Existing(true,null)));else binding.regions.put(region,CompletableFuture.completedFuture(new Existing(false,selected)));while(binding.regions.size()>512)binding.regions.remove(binding.regions.keySet().iterator().next());}
         }
     }

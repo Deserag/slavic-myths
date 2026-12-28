@@ -9,7 +9,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.*;
 
-/** Several possible owning chunks, one seed-planned root per cell. Original slot stays first. */
+/** Several possible owning chunks, one root per primary or eligible secondary slot. Legacy slot stays unchanged. */
 public final class ChudRegionPlacement extends RandomSpreadStructurePlacement {
     public static final MapCodec<ChudRegionPlacement> CODEC=RecordCodecBuilder.mapCodec(i->placementCodec(i)
         .and(i.group(Codec.intRange(256,256).fieldOf("spacing").forGetter(ChudRegionPlacement::spacing),
@@ -22,7 +22,7 @@ public final class ChudRegionPlacement extends RandomSpreadStructurePlacement {
     }
     public List<ChunkPos> candidates(long seed,int chunkX,int chunkZ) {
         var original=super.getPotentialStructureChunk(seed,chunkX,chunkZ);
-        return org.slavicmyths.chud.ChudSitePolicy.candidates(chunkX,chunkZ,original.x,original.z).stream()
+        return org.slavicmyths.chud.ChudSitePolicy.slotCandidates(seed,chunkX,chunkZ,original.x,original.z).stream()
             .map(p->new ChunkPos(p.x(),p.z())).toList();
     }
     @Override protected boolean isPlacementChunk(ChunkGeneratorStructureState state,int x,int z) {

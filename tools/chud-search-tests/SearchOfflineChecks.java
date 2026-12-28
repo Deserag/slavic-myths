@@ -89,6 +89,7 @@ public class SearchOfflineChecks {
                 }
             }
         }
+        checks+=ChudDensityOfflineChecks.run();
         checks+=TerrainPlanOfflineChecks.run();
         System.out.println("OFFLINE SEARCH CHECKS PASS: "+checks+"; Minecraft launches=0");
     }

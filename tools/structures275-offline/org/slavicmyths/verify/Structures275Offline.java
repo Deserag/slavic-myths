@@ -101,7 +101,7 @@ public final class Structures275Offline {
       var at=p.getPotentialStructureChunk(seed,x*spacing,z*spacing);check(Math.floorDiv(at.x,spacing)==x&&Math.floorDiv(at.z,spacing)==z,"negative candidate cell");
       if(at.x< -512||at.x>511||at.z< -512||at.z>511||!p.applyAdditionalChunkRestrictions(at.x,at.z,seed))continue;
       if(data.get("type").getAsString().equals("slavicmyths:chud_region")){
-       for(var q:org.slavicmyths.chud.ChudSitePolicy.candidates(at.x,at.z,at.x,at.z))if(q.x()>=-512&&q.x()<=511&&q.z()>=-512&&q.z()<=511)positions.add(net.minecraft.world.level.ChunkPos.asLong(q.x(),q.z()));
+       for(var q:org.slavicmyths.chud.ChudSitePolicy.regionCandidates(seed,at.x,at.z,at.x,at.z))if(q.x()>=-512&&q.x()<=511&&q.z()>=-512&&q.z()<=511)positions.add(net.minecraft.world.level.ChunkPos.asLong(q.x(),q.z()));
       }else positions.add(at.toLong());
      }
      if(frequency==0)check(positions.isEmpty(),"disabled standalone placement became active");
