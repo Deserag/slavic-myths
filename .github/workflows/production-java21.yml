@@ -63,6 +63,11 @@ jobs:
         run: python tools/qa/storage_render_surface_check.py
       - name: Natural generation registry and datapack integrity (offline)
         run: python tools/qa/natural_generation_audit.py
+      - name: Dead Bog spawn footprint policy (offline)
+        run: |
+          mkdir -p build/deadbog-spawn-check
+          javac -d build/deadbog-spawn-check src/main/java/org/slavicmyths/entity/boss/deadbog/DeadBogSpawnPolicy.java tools/deadbog-tests/DeadBogSpawnPolicyCheck.java
+          java -cp build/deadbog-spawn-check DeadBogSpawnPolicyCheck
       - name: Clean production build
         run: chmod +x gradlew && ./gradlew --no-daemon clean build --console=plain
       - name: Resource and production JAR integrity

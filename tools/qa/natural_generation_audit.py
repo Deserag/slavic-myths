@@ -150,9 +150,45 @@ def audit():
         ("feature/ritual", "depth/PoolStoneTile.java", ["elder_vodyanoy"]),
         ("event", "netherboss/NetherEncounterSpawns.java",
          ["gneteya", "tryaseya", "agneya", "ledeya", "viy", "neveya", "lomeya", "bauk", "cursed_mytar"]),
+        # Pass 2: explicit creation paths for regional trials and site population.
+        ("trial dungeon", "dungeon/DungeonRegion.java", ["ant_queen", "sand_king", "gold_lizard", "clay_ivanushka"]),
+        ("structure/site", "desert/winds/FourWindsRecords.java", ["storm_idol"]),
+        ("structure/site", "desert/oasis/LostOasisRecords.java", ["lamya"]),
+        ("structure/site", "desert/indrik/IndrikLairRecords.java", ["indrik_zmey"]),
+        ("structure/site", "desert/temple/SunTempleRecords.java", ["hala"]),
+        ("structure/site", "badlands/mine/AspidLairRecords.java", ["aspid"]),
+        ("structure/site", "badlands/temple/BasiliskTempleRecords.java", ["basilisk"]),
+        ("structure/site", "badlands/kingdom/MalachitePopulation.java", ["copper_mistress"]),
+        ("structure/site", "kurgan/KurganEncounters.java",
+         ["upyr", "nav", "kurgan_druzhinnik", "kurgan_voevoda", "buried_volkhv", "unresting_prince"]),
+        ("structure/site", "bandit/CampPiece.java",
+         ["ataman", "bandit_archer", "bandit_fighter", "bandit_heavy", "bandit_senior"]),
+        ("structure/site", "bandit/LargeCampPiece.java", ["nightingale"]),
+        ("structure/site", "industry/ChudContents.java", ["chud_resident", "chud_artisan", "chud_guard"]),
+        ("structure/site", "posad/PosadResidentSpawner.java", ["posad_resident"]),
+        ("feature", "world/HomesteadFeature.java", ["bannik"]),
+        ("underground site", "underground/EncounterPopulation.java", ["podzemnik", "large_podzemnik", "kladovik"]),
+        ("structure/site", "navya/NavyaHeartPiece.java", ["grove_guardian"]),
+        ("terrain site", "burningislands/IslandsWorldgen.java", ["magma_lord"]),
+        ("terrain site", "losthalls/HallsWorldgen.java", ["posten"]),
+        ("structure/site", "blackcinder/CinderArenaPiece.java", ["zharenitsa"]),
+        ("structure/site", "morovoy/MorovoyArenaPiece.java", ["morovoy_fire_zmey", "morovoy_raven"]),
+        ("structure/site", "marine/forbiddencity/MorCityGuards.java",
+         ["mor_abyss_lord", "mor_drowned", "mor_drowned_skeleton"]),
+        ("structure/site", "entity/creatures/end/sirin/SirinGuardPopulation.java", ["sirin"]),
+        ("structure/site", "world/dimensions/end/EndNaturalHomesPopulation.java", ["koschei"]),
+        ("structure activation", "entity/boss/end/stargazer/StarEncounter.java", ["stargazer"]),
+        ("structure activation", "world/dimensions/end/LighthouseCoreBlock.java", ["lighthouse_guardian"]),
+        ("structure activation", "guardians/GuardianWorld.java", ["defiled_spring_keeper", "extinguished_flame_guardian"]),
+        ("story", "yaga/YagaHut.java", ["baba_yaga"]),
+        ("structure/site", "entity/boss/end/academy/MorStudentPopulation.java",
+         ["academy_mor_student_spirit", "academy_mor_student_zombie"]),
         ("event", "entity/creatures/end/EndFaunaSpawner.java",
          re.findall(r'\b[A-Z_]+\("([a-z0-9_]+)"', sources["entity/creatures/end/EndFaunaSpecies.java"])),
     ]
+    for name in ("Archalchemist", "Bookworm", "DreamEater", "Magister", "Mentor", "PrimordialMor", "VoidArchitect"):
+        ident = "academy_" + re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
+        groups.append(("structure activation", "entity/boss/end/academy/"+name+"Encounter.java", [ident]))
     for mode, source, ids in groups:
         if source not in sources:
             errors.append(f"missing reviewed alternate route: {source}")
@@ -180,7 +216,7 @@ def audit():
     water = sources["entity/creatures/water/WaterSpirit.java"]
     if not all(token in water for token in ("boolean checkSpawnObstruction(", "FluidTags.WATER",
             "world.isUnobstructed(this)&&world.noCollision(this)", "super.checkSpawnObstruction(world)",
-            "boolean canBreatheUnderwater(){return true;}")):
+            "int decreaseAirSupply(int air){return getMaxAirSupply();}")):
         errors.append("water spirit regression: wet placement, collision, dry fallback or breathing missing")
     return {"registry_ids": sorted(registered), "biome_spawn_routes": dict(sorted(routes.items())),
             "native_structures": structure_rows, "reviewed_alternate_routes": dict(sorted(alternate.items())),

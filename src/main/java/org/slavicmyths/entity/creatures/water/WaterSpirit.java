@@ -16,7 +16,7 @@ public abstract class WaterSpirit extends LandSpiritEntity {
    return world.isUnobstructed(this)&&world.noCollision(this);
   return super.checkSpawnObstruction(world);
  }
- @Override public boolean canBreatheUnderwater(){return true;}
+ @Override protected int decreaseAirSupply(int air){return getMaxAirSupply();}
  protected PathNavigation createNavigation(Level w){GroundPathNavigation n=new GroundPathNavigation(this,w);n.setCanFloat(true);return n;}
  @Override public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor world,net.minecraft.world.DifficultyInstance difficulty,net.minecraft.world.entity.MobSpawnType reason,net.minecraft.world.entity.SpawnGroupData data){
   var result=super.finalizeSpawn(world,difficulty,reason,data);

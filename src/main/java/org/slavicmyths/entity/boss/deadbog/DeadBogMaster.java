@@ -262,17 +262,33 @@ public final class DeadBogMaster extends Monster {
     public static boolean canSpawn(EntityType<DeadBogMaster> type,ServerLevelAccessor world,MobSpawnType reason,BlockPos pos,RandomSource random){
         if(!world.getLevel().dimension().equals(Level.OVERWORLD)||world.getDifficulty()==Difficulty.PEACEFUL
             ||!world.getBiome(pos).is(OverworldBiomeCatalog.DEAD_BOG)||!world.canSeeSky(pos)
-            ||pos.getY()<54||pos.getY()>76||random.nextInt(18)!=0)return false;
+            ||!DeadBogSpawnPolicy.validHeight(pos.getY(),world.getMaxBuildHeight())||random.nextInt(18)!=0)return false;
         if(!(world instanceof ServerLevel server))return false;
         if(!server.getEntitiesOfClass(DeadBogMaster.class,new net.minecraft.world.phys.AABB(pos).inflate(128),DeadBogMaster::isAlive).isEmpty())return false;
-        // No world edits: only open, supported locations. Reject unloaded edge columns.
-        for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++){
-            BlockPos p=pos.offset(x,0,z);
-            if(!world.hasChunkAt(p)||!world.getBiome(p).is(OverworldBiomeCatalog.DEAD_BOG))return false;
-            var ground=world.getBlockState(p.below());
-            if(!ground.isFaceSturdy(world,p.below(),Direction.UP)||!ground.getFluidState().isEmpty())return false;
-            for(int y=0;y<21;y++)if(!world.getBlockState(p.above(y)).isAir())return false;
-        }
-        return true;
+        // Exact body footprint: flat dry central footing, one-block dry depressions
+        // permitted at the perimeter. Non-colliding vegetation is not a wall.
+        return DeadBogSpawnPolicy.validFootprint(new DeadBogSpawnPolicy.Columns(){
+            public boolean eligible(int dx,int dz){
+                BlockPos p=pos.offset(dx,0,dz);
+                return world.hasChunkAt(p)&&server.getWorldBorder().isWithinBounds(p)
+                    &&world.getBiome(p).is(OverworldBiomeCatalog.DEAD_BOG);
+            }
+            public int supportDepth(int dx,int dz){
+                BlockPos p=pos.offset(dx,-1,dz);
+                var state=world.getBlockState(p);
+                if(!state.getFluidState().isEmpty())return 0;
+                if(state.isFaceSturdy(world,p,Direction.UP))return 1;
+                // Do not mistake fences, slabs, liquid or other obstructions for a safe hollow.
+                if(!state.getCollisionShape(world,p).isEmpty())return 0;
+                BlockPos below=p.below();
+                var lower=world.getBlockState(below);
+                return lower.getFluidState().isEmpty()&&lower.isFaceSturdy(world,below,Direction.UP)?2:0;
+            }
+            public boolean clear(int dx,int dz,int dy){
+                BlockPos p=pos.offset(dx,dy,dz);
+                var state=world.getBlockState(p);
+                return state.isAir()||state.getFluidState().isEmpty()&&state.getCollisionShape(world,p).isEmpty();
+            }
+        });
     }
 }
