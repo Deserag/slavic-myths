@@ -1,6 +1,8 @@
 package org.slavicmyths.mor;
 
-import org.slavicmyths.entity.boss.mor.higher.HigherMor;
+import org.slavicmyths.combat.CombatTargeting;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.animal.IronGolem;
 
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.*;
@@ -17,8 +19,15 @@ public final class MorRejection {
  private static final java.util.Set<PathfinderMob> installed=java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
  @SubscribeEvent public static void join(EntityJoinLevelEvent e){if(e.getLevel().isClientSide||!(e.getEntity() instanceof PathfinderMob mob)||mob instanceof LandSpiritEntity s&&s.morState()!=0||mob instanceof net.minecraft.world.entity.TamableAnimal t&&t.isTame())return;
   if(!installed.add(mob))return;
-  if(mob instanceof Enemy)mob.targetSelector.addGoal(3,new NearestAttackableTargetGoal<LandSpiritEntity>(mob,LandSpiritEntity.class,20,true,false,HigherMor::higher));
-  else if(mob instanceof Animal||mob instanceof Villager||mob instanceof NeutralMob||mob instanceof org.slavicmyths.entity.creatures.spirits.LeshyEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.KikimoraEntity)mob.goalSelector.addGoal(1,new AvoidEntityGoal<LandSpiritEntity>(mob,LandSpiritEntity.class,HigherMor::higher,12,1.1,1.35,e2->true){@Override public boolean canUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canUse();}@Override public boolean canContinueToUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canContinueToUse();}});
+  // Combat-capable creatures reject every active Mor form, not just higher Likho/Ovinnik.
+  if(mob instanceof Enemy||mob instanceof IronGolem||mob instanceof NeutralMob&&mob.getAttribute(Attributes.ATTACK_DAMAGE)!=null)mob.targetSelector.addGoal(2,new NearestAttackableTargetGoal<LandSpiritEntity>(mob,LandSpiritEntity.class,20,true,false,target->rejects(mob,target)){
+   @Override public boolean canUse(){return ordinary(mob)&&super.canUse();}
+   @Override public boolean canContinueToUse(){return ordinary(mob)&&mob.getTarget() instanceof LandSpiritEntity target&&rejects(mob,target)&&super.canContinueToUse();}
+  });
+  else if(mob instanceof Animal||mob instanceof Villager||mob instanceof NeutralMob||mob instanceof org.slavicmyths.entity.creatures.spirits.LeshyEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.KikimoraEntity)mob.goalSelector.addGoal(1,new AvoidEntityGoal<LandSpiritEntity>(mob,LandSpiritEntity.class,MorRejection::visibleMor,12,1.1,1.35,e2->true){@Override public boolean canUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canUse();}@Override public boolean canContinueToUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canContinueToUse();}});
  }
+ private static boolean visibleMor(LivingEntity target){return target instanceof LandSpiritEntity spirit&&spirit.morState()==2&&!spirit.morConcealed();}
+ private static boolean ordinary(PathfinderMob mob){return !(mob instanceof LandSpiritEntity spirit)||spirit.morState()==0;}
+ private static boolean rejects(PathfinderMob mob,LivingEntity target){return ordinary(mob)&&target instanceof LandSpiritEntity spirit&&spirit.morState()==2&&CombatTargeting.isEnemy(mob,spirit,CombatTargeting.Context.ACQUIRE);}
  private MorRejection(){}
 }
