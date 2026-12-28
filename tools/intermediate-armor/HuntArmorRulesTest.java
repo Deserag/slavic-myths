@@ -13,10 +13,10 @@ class HuntArmorRulesTest {
             equal(set.health.stream().mapToInt(Integer::intValue).sum(),health[i++]);
             for(int slot=0;slot<4;slot++) if(set.durability(slot)<=15*new int[]{11,16,15,13}[slot])
                 throw new AssertionError("Durability must exceed iron: "+set);
-            equal(speed(set,false),set==PODVEY?.10:0);
+            equal(speed(set,false),set==PODVEY||set==VOLKOLAK?.10:0);
             equal(speed(set,true),set==PODVEY||set==VOLKOLAK?.10:0);
-            equal(damageMultiplier(set,true,false,false),set==FIRE_SERPENT?.75:1);
-            equal(damageMultiplier(set,false,true,false),set==PODVEY?.75:1);
+            equal(damageMultiplier(set,true,false,false),set==FIRE_SERPENT?0:set==HEARTH_GUARDIAN?.5:1);
+            equal(damageMultiplier(set,false,true,false),set==PODVEY?.5:1);
             equal(damageMultiplier(set,false,false,true),set==NORTH_HUNTER?.5:1);
             equal(damageMultiplier(set,false,false,false),1);
         }

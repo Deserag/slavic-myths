@@ -32,6 +32,7 @@ public final class HuntArmorEffects {
                 speed.addTransientModifier(new AttributeModifier(SPEED, amount, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
             else if (amount == 0 && speed.getModifier(SPEED) != null) speed.removeModifier(SPEED);
         }
+        if (full == HuntArmorRules.FIRE_SERPENT) wearer.setRemainingFireTicks(0);
         if (full == HuntArmorRules.NORTH_HUNTER) wearer.setTicksFrozen(0);
         if (full == HuntArmorRules.HEARTH_GUARDIAN) {
             int remaining = wearer.getRemainingFireTicks();
@@ -56,7 +57,8 @@ public final class HuntArmorEffects {
         var source = event.getSource();
         float multiplier = HuntArmorRules.damageMultiplier(full, source.is(DamageTypeTags.IS_FIRE),
                 source.is(DamageTypeTags.IS_FALL), source.is(DamageTypeTags.IS_FREEZING) || source.is(FROST));
-        if (multiplier != 1F) event.setAmount(event.getAmount()*multiplier);
+        if (multiplier == 0F) event.setCanceled(true);
+        else if (multiplier != 1F) event.setAmount(event.getAmount()*multiplier);
     }
     private HuntArmorEffects() {}
 }

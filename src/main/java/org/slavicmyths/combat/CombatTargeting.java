@@ -26,6 +26,7 @@ public final class CombatTargeting {
     public static boolean bossMode(LivingEntity e){return EntityEncounterPolicy.bossMode(e);}
     public static Intent intent(LivingEntity e){
         if(e.getPersistentData().hasUUID("AcademyRewardOwner")||e.getPersistentData().hasUUID("SeaRelicSummonOwner")||e.getPersistentData().hasUUID("MageSummonOwner")||e.getPersistentData().hasUUID("BadlandsPlayerOwner"))return Intent.DEFENDER;
+        if(e instanceof NativeSpiritCombatState s&&s.morState()!=0)return s.morState()==2?Intent.HOSTILE:Intent.NEUTRAL;
         if(e instanceof NativeEncounterCombatIntent encounter)return encounter.encounterCombatIntent();
         if(e.getType().is(PROXY))return Intent.NEUTRAL;
         // Explicit biome roles precede Enemy/tag fallbacks. Traits must not provoke neutrals.
@@ -35,7 +36,6 @@ public final class CombatTargeting {
         if(e instanceof NativeIdleNeutralIntent m&&m.hasIdleNeutralIntent())return Intent.NEUTRAL;
         if(e instanceof net.minecraft.world.entity.animal.IronGolem)return Intent.DEFENDER;
         if(e instanceof NeutralMob n)return n.getRemainingPersistentAngerTime()>0?Intent.HOSTILE:Intent.NEUTRAL;
-        if(e instanceof NativeSpiritCombatState s){if(s.morState()==1)return Intent.NEUTRAL;if(s.morState()==2)return Intent.HOSTILE;}
         if(bossMode(e)&&e.getType().is(BOSS))return Intent.HOSTILE;
         if(sceneProtected(e))return Intent.NEUTRAL;
         if(org.slavicmyths.kalin.KalinParty.owner(e)!=null)return Intent.DEFENDER;
@@ -63,7 +63,8 @@ public final class CombatTargeting {
         if(context!=Context.NATIVE_DAMAGE&&!(actor instanceof Player)&&sceneProtected(target))return Relation.FORBIDDEN;
         var targetIntent=intent(target);
         // An angry neutral spirit is not a settlement-wide enemy merely for fighting somebody else.
-        if((context==Context.SETTLEMENT||context==Context.ACQUIRE)&&target instanceof NeutralMob)targetIntent=Intent.NEUTRAL;
+        if((context==Context.SETTLEMENT||context==Context.ACQUIRE)&&target instanceof NeutralMob&&!(target instanceof NativeSpiritCombatState s&&s.morState()==2))targetIntent=Intent.NEUTRAL;
+        if((context==Context.ACQUIRE||context==Context.SETTLEMENT)&&target instanceof NativeSpiritCombatState s&&s.morState()==2)return Relation.ENEMY;
         if(context==Context.SETTLEMENT&&target instanceof NativeSpiritCombatState s&&s.morState()==0&&CreatureProperties.nature(target)==CreatureProperties.Nature.SPIRIT)targetIntent=Intent.NEUTRAL;
         return decide(context,intent(actor),targetIntent,actor instanceof Player,target instanceof Player,threatening(actor,target));
     }

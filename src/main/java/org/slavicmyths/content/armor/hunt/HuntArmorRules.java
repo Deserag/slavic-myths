@@ -29,11 +29,12 @@ public enum HuntArmorRules {
     private static final List<Integer> BASE_DURABILITY = List.of(11,16,15,13);
     public int durability(int slot) { return BASE_DURABILITY.get(slot) * durabilityMultiplier; }
     public static double speed(HuntArmorRules fullSet, boolean night) {
-        return fullSet == PODVEY || (fullSet == VOLKOLAK && night) ? .10 : 0;
+        return fullSet == PODVEY || fullSet == VOLKOLAK ? .10 : 0;
     }
     public static float damageMultiplier(HuntArmorRules fullSet, boolean fire, boolean fall, boolean frost) {
-        if (fullSet == FIRE_SERPENT && fire) return .75F;
-        if (fullSet == PODVEY && fall) return .75F;
+        if (fullSet == FIRE_SERPENT && fire) return 0F;
+        if (fullSet == HEARTH_GUARDIAN && fire) return .5F;
+        if (fullSet == PODVEY && fall) return .5F;
         if (fullSet == NORTH_HUNTER && frost) return .5F;
         return 1F;
     }

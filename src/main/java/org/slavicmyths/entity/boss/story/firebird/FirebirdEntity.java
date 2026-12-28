@@ -78,6 +78,7 @@ public final class FirebirdEntity extends PathfinderMob {
             var n=i.getPersistentData();return n.hasUUID("FirebirdVisit")&&n.getUUID("FirebirdVisit").equals(visit)&&n.getBoolean("ZnakharVisitRelic");
         });
         if(!existing.isEmpty()){d.znakharRelicIssued=true;d.setDirty();return;}
+        if(!FirebirdRules.rebirthRelic(Math.floorMod(visit.hashCode(),100)))return;
         var stack=new ItemStack(org.slavicmyths.znakharstvo.ZnakharContent.item("relic_rebirth"));
         var drop=new ItemEntity(w,getX(),getY()+1.3,getZ(),stack);
         drop.setDefaultPickUpDelay();drop.getPersistentData().putUUID("FirebirdVisit",visit);
