@@ -68,6 +68,11 @@ jobs:
           mkdir -p build/regional-check
           javac -d build/regional-check src/main/java/org/slavicmyths/dungeon/{DungeonPlan,DungeonRegion}.java tools/qa/RegionalDungeonRosterCheck.java
           java -cp build/regional-check RegionalDungeonRosterCheck
+      - name: Natural encounter boundaries (offline)
+        run: |
+          mkdir -p build/encounter-check
+          javac -d build/encounter-check src/main/java/org/slavicmyths/{pesigolovtsy/DogheadRules,mor/MorRules}.java tools/qa/NaturalEncounterCheck.java
+          java -ea -cp build/encounter-check NaturalEncounterCheck
       - name: Dead Bog spawn footprint policy (offline)
         run: |
           mkdir -p build/deadbog-spawn-check

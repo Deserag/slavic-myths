@@ -11,5 +11,10 @@ public final class MorRetaliation {
    &&!(target instanceof LandSpiritEntity spirit&&spirit.morState()!=0)
    &&CombatTargeting.canAttack(self,target,CombatTargeting.Context.AREA);
  }
+ public static boolean recentGolem(LivingEntity boss,LivingEntity target){
+  return target!=null&&target.getType()==net.minecraft.world.entity.EntityType.IRON_GOLEM
+      &&target==boss.getLastHurtByMob()&&boss.tickCount-boss.getLastHurtByMobTimestamp()<=200
+      &&boss.distanceToSqr(target)<=32*32&&CombatTargeting.canAttack(boss,target,CombatTargeting.Context.ACQUIRE);
+ }
  private MorRetaliation(){}
 }

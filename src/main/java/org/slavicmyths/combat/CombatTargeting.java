@@ -61,6 +61,9 @@ public final class CombatTargeting {
         if(context==Context.NATIVE_DAMAGE&&(org.slavicmyths.kalin.KalinParty.recovering(target)||target.getPersistentData().getBoolean("HeroSpent")||target.getPersistentData().getBoolean("HeroRecalling")))return Relation.FORBIDDEN;
         // STORY_PROTECTED controls acquisition/intervention. Player damage retains the entity's own hurt contract.
         if(context!=Context.NATIVE_DAMAGE&&!(actor instanceof Player)&&sceneProtected(target))return Relation.FORBIDDEN;
+        if((context==Context.ACQUIRE||context==Context.SETTLEMENT)
+                &&actor.getType()==net.minecraft.world.entity.EntityType.IRON_GOLEM
+                &&org.slavicmyths.mor.MorRejection.arenaThreat(target))return Relation.ENEMY;
         var targetIntent=intent(target);
         // An angry neutral spirit is not a settlement-wide enemy merely for fighting somebody else.
         if((context==Context.SETTLEMENT||context==Context.ACQUIRE)&&target instanceof NeutralMob&&!(target instanceof NativeSpiritCombatState s&&s.morState()==2))targetIntent=Intent.NEUTRAL;

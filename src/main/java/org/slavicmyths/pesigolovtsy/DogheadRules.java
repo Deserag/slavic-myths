@@ -2,6 +2,10 @@ package org.slavicmyths.pesigolovtsy;
 import java.util.Locale;
 /** Shared authoritative clip timings and starter balance, not a claim of gameplay acceptance. */
 public final class DogheadRules {
+ public static final int APPROACH_TICKS=1200;
+ public static boolean approachProtected(long now,long until,double distanceSquared){
+  return now<until&&distanceSquared<=128*128;
+ }
  public enum Role {
   HUNTER(40,.26F,.82F,2.1F,20,6),SCOUT(28,.31F,.70F,1.9F,28,5),LEADER(50,.22F,.95F,2.3F,24,12);
   public final int hp,sight,xp;public final float speed,width,height;
