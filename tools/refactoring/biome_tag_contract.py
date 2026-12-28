@@ -12,6 +12,8 @@ expected = {
     "CORE_PLAINS": "worldgen/core_plains",
     "CORE_TAIGA": "worldgen/core_taiga",
     "CORE_SAVANNA": "worldgen/core_savanna",
+    "CORE_BADLANDS": "worldgen/core_badlands",
+    "DESERT_ENCOUNTERS": "worldgen/desert_encounters",
     "CORE_SWAMP": "worldgen/core_swamp",
     "CORE_RIVER": "worldgen/core_river",
     "WINTER_FOREST": "winter_forest",
@@ -62,4 +64,4 @@ assert "org.slavicmyths.navya" not in nether
 assert "NetherPresetAccess" in nether
 assert "extends org.slavicmyths.world.biomes.NetherPresetAccess" in (
     JAVA / "navya/NavyaPresetAccess.java").read_text(encoding="utf-8")
-print("PASS: 17 native tag IDs, 5 marine tag paths, 13 Java consumer adapters, navigation order and independent preset bridge")
+print("PASS: 19 native tag IDs, 5 marine tag paths, 13 Java consumer adapters, navigation order and independent preset bridge")

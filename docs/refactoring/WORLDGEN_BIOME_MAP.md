@@ -21,9 +21,9 @@
 | Леса, равнины, тайга | woodland_*, worldgen/core_*, feature_*; BiomeTagCatalog; BiomePolicies | woodland_forest и core_forest различаются; NeoForge forest/taiga не равны vanilla |
 | Болота, реки | woodland_swamp/river, core_swamp/river, feature_water, has_bog_iron | SwampNatureFeature, WaterSpawns, WaterSpirit используют точный SWAMP, SwampCommands — NeoForge IS_SWAMP; frozen_river только в соответствующих тегах |
 | Зима | winter_forest/land/ocean/regions; winter_trial_dungeon; winter_geology; slavic_winter preset | Encounter priority OCEAN → FOREST → LAND; FrozenShip exact FROZEN_OCEAN / DEEP_FROZEN_OCEAN, не расширяемый тег; отдельный opt-in тестовый preset |
-| Пустыня | date_palm/tamarisk, replace_desert_wells, desert structures; vanilla Biomes.DESERT | Точный vanilla key уже канонический, не расширять до новых сухих биомов |
+| Пустыня | `worldgen/desert_encounters`, date_palm/tamarisk, replace_desert_wells | `minecraft:desert`; пустынные боссы не занимают badlands |
 | Саванна | core_savanna, savanna_trial_dungeon, savanna_* rare/secondary, vegetation/ores modifiers | Специфичные habitat lists, weights и placement checks; совпавшие теги независимы |
-| Каменистые пустоши | has_structure/badlands_*, malachite_kingdom, basilisk_temple; BiomePolicies | Три exact vanilla IDs в четырёх consumers, не расширять до NeoForge tag |
+| Каменистые пустоши | `worldgen/core_badlands`, has_structure/badlands_*, malachite_kingdom, basilisk_temple; BiomePolicies | `badlands`, `wooded_badlands`, `eroded_badlands`; отдельный регион |
 | Морские биомы | spawn_* five boss tags, vanilla ocean/river/deep ocean; BiomeTagCatalog | Dynamic tag convention сохранён; океан, глубокий океан, река — разные политики |
 | Нижний мир | 4 custom biome JSON, nether_mineral_biomes, nether_structure_biomes, nether_posad_biomes, ancestor_shrine_biomes; NetherBiomeCatalog | Exact wilderness/posad sets, path-only ore comparison, climate masks and lifecycle без изменения |
 | Поселения | SettlementClimate | cold при <0.25, warm при >1, иначе temperate; те же имена palette |

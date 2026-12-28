@@ -34,14 +34,23 @@ public final class KurganSurface {
         if(!top&&block==Blocks.GRASS_BLOCK)block=Blocks.ROOTED_DIRT;
         return block;
     }
+    public static Block foundation(WorldGenLevel world,BlockPos pos,boolean top){
+        var biome=world.getBiome(pos);
+        if(BiomePolicies.isVanillaBadlands(biome))return top?Blocks.RED_SAND:Blocks.TERRACOTTA;
+        if(biome.is(net.minecraft.world.level.biome.Biomes.DESERT))return top?Blocks.SAND:Blocks.SANDSTONE;
+        return top?Blocks.GRASS_BLOCK:Blocks.DIRT;
+    }
+    public static boolean arid(WorldGenLevel world,BlockPos pos){
+        var biome=world.getBiome(pos);return BiomePolicies.isVanillaBadlands(biome)||biome.is(net.minecraft.world.level.biome.Biomes.DESERT);
+    }
     public static Block block(WorldGenLevel world,BlockPos origin,BlockPos pos,long seed,int radius,int tier,int slope,boolean top){
-        var biome=world.getBiome(pos);return material(seed^origin.asLong(),pos.getX()-origin.getX(),pos.getZ()-origin.getZ(),radius,tier,slope,top,BiomePolicies.isVanillaForestOrTaiga(biome),!biome.value().hasPrecipitation());
+        if(arid(world,pos))return foundation(world,pos,top);var biome=world.getBiome(pos);return material(seed^origin.asLong(),pos.getX()-origin.getX(),pos.getZ()-origin.getZ(),radius,tier,slope,top,BiomePolicies.isVanillaForestOrTaiga(biome),!biome.value().hasPrecipitation());
     }
     public static void decorate(WorldGenLevel world,BlockPos origin,BlockPos surface,long seed,int radius,net.minecraft.world.level.levelgen.structure.BoundingBox clip){
         int dx=surface.getX()-origin.getX(),dz=surface.getZ()-origin.getZ();
         if(Math.abs(dx)<=3&&dz>=radius-10)return;
         BlockPos above=surface.above();if(!clip.isInside(above)||!world.getBlockState(above).isAir())return;
-        var biome=world.getBiome(above);var soil=world.getBlockState(surface);
+        if(arid(world,surface))return;var biome=world.getBiome(above);var soil=world.getBlockState(surface);
         if(biome.value().coldEnoughToSnow(above)&&Math.floorMod(hash(seed^surface.asLong()),100)>=12&&Blocks.SNOW.defaultBlockState().canSurvive(world,above))world.setBlock(above,Blocks.SNOW.defaultBlockState(),2);
         else if((soil.is(Blocks.GRASS_BLOCK)||soil.is(Blocks.PODZOL))&&Math.floorMod(hash(seed^surface.asLong()),100)<11){
             var plant=(BiomePolicies.isVanillaForestOrTaiga(biome)?Blocks.FERN:Blocks.SHORT_GRASS).defaultBlockState();

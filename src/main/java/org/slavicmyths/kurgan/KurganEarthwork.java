@@ -70,7 +70,7 @@ public final class KurganEarthwork {
                 int upper=adaptive?Math.max(tops[index]+4,world.getHeight(world instanceof net.minecraft.server.level.ServerLevel?Heightmap.Types.WORLD_SURFACE:Heightmap.Types.WORLD_SURFACE_WG,origin.getX()+x0+x,origin.getZ()+z0+z)-1):tops[index];
                 for(int y=Math.min(actualFloor,tops[index]);y<=upper;y++){
                     pos.set(origin.getX()+x0+x,y,origin.getZ()+z0+z);
-                    if(clip.isInside(pos)&&!world.getBlockState(pos).is(Blocks.BEDROCK)&&!world.getBlockState(pos).hasBlockEntity())world.setBlock(pos,(y>tops[index]?Blocks.AIR:plan!=null&&y>=skin&&!(Math.abs(x0+x)<=1&&z0+z>=plan.radius+1)?KurganSurface.block(world,origin,pos,plan.seed,plan.radius,plan.tier,tops[index]-skin,y==tops[index]):y==tops[index]?Blocks.GRASS_BLOCK:y<tops[index]-4?Blocks.STONE:Blocks.DIRT).defaultBlockState(),2);
+                    if(clip.isInside(pos)&&!world.getBlockState(pos).is(Blocks.BEDROCK)&&!world.getBlockState(pos).hasBlockEntity())world.setBlock(pos,(y>tops[index]?Blocks.AIR:plan!=null&&y>=skin&&!(Math.abs(x0+x)<=1&&z0+z>=plan.radius+1)?KurganSurface.block(world,origin,pos,plan.seed,plan.radius,plan.tier,tops[index]-skin,y==tops[index]):KurganSurface.arid(world,pos)?KurganSurface.foundation(world,pos,y==tops[index]):y==tops[index]?Blocks.GRASS_BLOCK:y<tops[index]-4?Blocks.STONE:Blocks.DIRT).defaultBlockState(),2);
                 }
                 if(plan!=null)KurganSurface.decorate(world,origin,new BlockPos(origin.getX()+x0+x,tops[index],origin.getZ()+z0+z),plan.seed,plan.radius,clip);
             }
@@ -90,14 +90,14 @@ public final class KurganEarthwork {
             int index=x*depth+z;
             int floor=entranceSurface(origin,dx,dz,radius);
             pos.set(origin.getX()+dx,floor,origin.getZ()+dz);
-            if(clip.isInside(pos)&&!world.getBlockState(pos).hasBlockEntity()&&approachSoil(world.getBlockState(pos)))world.setBlock(pos,Blocks.DIRT_PATH.defaultBlockState(),2);
+            if(clip.isInside(pos)&&!world.getBlockState(pos).hasBlockEntity()&&approachSoil(world.getBlockState(pos)))world.setBlock(pos,(KurganSurface.arid(world,pos)?KurganSurface.foundation(world,pos,true):Blocks.DIRT_PATH).defaultBlockState(),2);
             for(int y=floor+1;y<=Math.max(floors[index]+4,Math.max(tops[index],floor+4));y++){
                 pos.set(origin.getX()+dx,y,origin.getZ()+dz);
                 if(clip.isInside(pos)&&!world.getBlockState(pos).hasBlockEntity()&&approachSoil(world.getBlockState(pos)))world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
             }
         }
     }
-    private static boolean approachSoil(net.minecraft.world.level.block.state.BlockState state){return state.isAir()||state.is(Blocks.DIRT)||state.is(Blocks.GRASS_BLOCK)||state.is(Blocks.DIRT_PATH)||state.is(Blocks.COARSE_DIRT)||state.is(Blocks.ROOTED_DIRT)||state.is(Blocks.PODZOL)||state.is(Blocks.MOSS_BLOCK)||state.is(Blocks.GRAVEL)||state.is(Blocks.SNOW)||state.canBeReplaced();}
+    private static boolean approachSoil(net.minecraft.world.level.block.state.BlockState state){return state.isAir()||state.is(Blocks.DIRT)||state.is(Blocks.GRASS_BLOCK)||state.is(Blocks.DIRT_PATH)||state.is(Blocks.COARSE_DIRT)||state.is(Blocks.ROOTED_DIRT)||state.is(Blocks.PODZOL)||state.is(Blocks.MOSS_BLOCK)||state.is(Blocks.GRAVEL)||state.is(Blocks.SAND)||state.is(Blocks.RED_SAND)||state.is(Blocks.TERRACOTTA)||state.is(Blocks.SANDSTONE)||state.is(Blocks.SNOW)||state.canBeReplaced();}
     public CompoundTag save(){CompoundTag n=new CompoundTag();n.putBoolean("Adaptive",adaptive);n.putInt("X",x0);n.putInt("Z",z0);n.putInt("Width",width);n.putInt("Depth",depth);n.putIntArray("Floors",floors);n.putIntArray("Tops",tops);n.putLong("Volume",volume);return n;}
     public static KurganEarthwork load(CompoundTag n){
         int width=n.getInt("Width"),depth=n.getInt("Depth");int[] floors=n.getIntArray("Floors"),tops=n.getIntArray("Tops");

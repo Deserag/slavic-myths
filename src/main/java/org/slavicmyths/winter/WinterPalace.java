@@ -47,7 +47,7 @@ public final class WinterPalace {
     private static final Map<ServerLevel,Job> JOBS=new IdentityHashMap<>();
     private static final Map<ServerLevel,Set<Long>> REJECTED=new WeakHashMap<>();
     private static final Map<ServerLevel,Integer> LOOKAHEAD=new WeakHashMap<>();
-    private static final int AHEAD_DISTANCE=2048, MIN_APPROACH=320, AHEAD_CELLS=9, AHEAD_SAMPLES=81;
+    private static final int AHEAD_DISTANCE=2048, MIN_APPROACH=64, AHEAD_CELLS=9, AHEAD_SAMPLES=81;
     private static final Set<ServerLevel> FAILED_PENDING=Collections.newSetFromMap(new WeakHashMap<>());
     private record Loot(BlockPos pos,String kind){}
     private record Stand(BlockPos pos,float yaw){}
@@ -187,6 +187,7 @@ public final class WinterPalace {
         if(active(w)||FrozenShip.active(w)||sites.pendingShip!=null||sites.pendingPalace!=null||sites.occupied.contains(siteKey(p))
             ||rejected(w,p)
             ||!border(w,p)||!FrozenShip.clearOfShips(sites,center)||playerInside(w,p))return false;
+        if(!WinterWorld.isTest(w)&&!WinterSiteVisibility.ready(w,p,X0,X1,Z0,Z1))return false;
         JOBS.put(w,new Job(w,p,true,false,null,true));return true;
     }
     private static boolean manorBorder(ServerLevel w,BlockPos p){
@@ -199,6 +200,7 @@ public final class WinterPalace {
         if(autoY)p=p.atY(Math.clamp(p.getY(),w.getMinBuildHeight()+2,w.getMaxBuildHeight()-GluheyaManorPlan.H));
         if(active(w)||FrozenShip.active(w)||sites.pendingShip!=null||sites.pendingPalace!=null||!manorBorder(w,p))return false;
         if(natural&&(sites.occupied.contains(manorKey(p))||rejected(w,p)||w.players().stream().anyMatch(player->!player.isSpectator()&&Math.abs(player.getX()-center.getX())<24&&Math.abs(player.getZ()-center.getZ())<24)||!FrozenShip.clearOfShips(sites,center)))return false;
+        if(natural&&source==null&&!WinterWorld.isTest(w)&&!WinterSiteVisibility.ready(w,p,GluheyaManorPlan.X0,GluheyaManorPlan.X1,GluheyaManorPlan.Z0,GluheyaManorPlan.Z1))return false;
         JOBS.put(w,new Job(w,p,natural,false,source,autoY,true));return true;
     }
     private static long manorKey(BlockPos p){return key(cell(p.getX()),cell(p.getZ()+13));}

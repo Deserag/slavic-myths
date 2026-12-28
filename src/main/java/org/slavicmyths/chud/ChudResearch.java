@@ -19,6 +19,21 @@ public final class ChudResearch {
     private static final Set<UUID> PENDING=ConcurrentHashMap.newKeySet();
     @net.neoforged.bus.api.SubscribeEvent public static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e){PENDING.clear();}
     private static CompoundTag state(ServerPlayer p){return TaleData.compound(TaleData.get(p.serverLevel()).player(p.getUUID()),"ChudResearch");}
+    static boolean compassVisited(ServerPlayer p,String source){
+        var root=state(p);
+        if(root.getCompound("CompassVisited").getBoolean(source))return true;
+        String prefix="structure:"+Level.OVERWORLD.location()+":slavicmyths:chud_city:";
+        if(source.startsWith(prefix))try{
+            long owner=Long.parseLong(source.substring(prefix.length()));
+            for(long visited:root.getLongArray("VisitedStarts"))if(visited==owner)return true;
+        }catch(NumberFormatException ignored){}
+        return false;
+    }
+    static void markCompassVisited(ServerPlayer p,String source){
+        if(compassVisited(p,source))return;
+        TaleData.compound(state(p),"CompassVisited").putBoolean(source,true);
+        TaleData.get(p.serverLevel()).setDirty();
+    }
     public static boolean offer(ServerPlayer p,String giver){
         if(p.level().dimension()!=Level.OVERWORLD||!TaleData.get(p.serverLevel()).compatible())return false;
         var root=state(p);var q=root.getCompound(giver);
@@ -28,16 +43,16 @@ public final class ChudResearch {
             if(ChudResearchProgress.claim(q)){TaleData.get(p.serverLevel()).setDirty();org.slavicmyths.yaga.YagaServices.give(p,new net.minecraft.world.item.ItemStack(org.slavicmyths.registry.ModItems.ANCIENT_SIGN.get()));p.displayClientMessage(Component.translatable("research.chud.reward"),false);sync(p);return true;}
         }
         if(!PENDING.add(p.getUUID()))return false;
-        var world=p.serverLevel();UUID player=p.getUUID();var excluded=new HashSet<Long>();for(String key:root.getAllKeys()){var old=root.getCompound(key);if(old.contains("Target"))excluded.add(old.getLong("Target"));}for(long visited:root.getLongArray("Visited"))excluded.add(visited);
+        var world=p.serverLevel();UUID player=p.getUUID();var excluded=new HashSet<Long>();for(String key:List.of("yaga","bayun")){var old=root.getCompound(key);if(old.contains("Target"))excluded.add(old.getLong("Target"));}for(long visited:root.getLongArray("Visited"))excluded.add(visited);
         var known=org.slavicmyths.worldgen.ManualStructureRecords.get(world).entries().stream().filter(e->e.family().equals("chud_city")&&!excluded.contains(e.arrival().asLong())&&xzDistanceSquared(e.arrival(),p.blockPosition())<=3000.*3000).min(Comparator.comparingDouble(e->xzDistanceSquared(e.arrival(),p.blockPosition())));
-        var visitedOwners=new HashSet<Long>();for(long owner:root.getLongArray("VisitedStarts"))visitedOwners.add(owner);
+        var visitedOwners=new HashSet<Long>();for(long owner:root.getLongArray("VisitedStarts"))visitedOwners.add(owner);for(String key:List.of("yaga","bayun")){var old=root.getCompound(key);if(old.contains("Owner"))visitedOwners.add(old.getLong("Owner"));}
         var natural=ChudKnownSites.nearest(world,p.blockPosition(),excluded,visitedOwners);
         if(natural.isPresent()&&(known.isEmpty()||natural.get().entrance().distSqr(p.blockPosition())<known.get().arrival().distSqr(p.blockPosition()))){assign(p,giver,natural.get());PENDING.remove(player);return true;}
         if(known.isPresent()){var e=known.get();assign(p,giver,new ChudCreationJobs.Result(e.arrival(),new ChunkPos(e.bounds().getCenter()),e.bounds(),1));PENDING.remove(player);return true;}
         // Repeatable research may use other existing sites, but must not mint a new city/reward source every time.
-        if(q.getBoolean("Claimed")){PENDING.remove(player);p.displayClientMessage(Component.translatable("research.chud.completed"),false);sync(p);return true;}
+        if(q.getBoolean("Claimed")){PENDING.remove(player);p.displayClientMessage(Component.translatable("research.chud.unavailable"),false);sync(p);return true;}
         int accepted=ChudCreationJobs.createStory(p.createCommandSourceStack(),result->{try{var online=world.getServer().getPlayerList().getPlayer(player);if(online==null||online.serverLevel()!=world)return;if(result==null){online.displayClientMessage(Component.translatable("research.chud.unavailable"),false);return;}assign(online,giver,result);}finally{PENDING.remove(player);}});
-        if(accepted==0)PENDING.remove(player);return accepted!=0;
+        if(accepted==0){PENDING.remove(player);p.displayClientMessage(Component.translatable("research.chud.unavailable"),false);}return true;
     }
     static double xzDistanceSquared(BlockPos a,BlockPos b){double x=(double)a.getX()-b.getX(),z=(double)a.getZ()-b.getZ();return x*x+z*z;}
     private static void assign(ServerPlayer p,String giver,ChudCreationJobs.Result result){

@@ -36,7 +36,7 @@ public final class IndrikLairStructure extends Structure {
             BlockPos origin=new BlockPos(x,y.getAsInt(),z);
             var piece=new IndrikLairPiece(origin);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->{
+            if(!StructureCandidates.clearRegional(c,"indrik_lair",id->{
                 if(id==null||id.toString().equals("slavicmyths:indrik_lair"))return 0;
                 if(id.getNamespace().equals("slavicmyths"))return switch(id.getPath()){
                     case "four_winds_palace","lost_oasis","sun_temple","desert_trial_dungeon"->10;default->6;};

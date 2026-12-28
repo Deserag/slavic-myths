@@ -72,7 +72,7 @@ public final class KurganDungeonPiece extends StructurePiece {
             for(int[] offset:new int[][]{{-1,0},{1,0},{0,-1},{0,1}})slope=Math.max(slope,Math.abs(top-moundHeight(x+offset[0],z+offset[1],ground,h,r)));
             Block surface=KurganSurface.block(w,origin,origin.offset(x,top,z),plan.seed,r,plan.tier,slope,true);
             Block side=KurganSurface.block(w,origin,origin.offset(x,top,z),plan.seed,r,plan.tier,slope,false);
-            for(int y=ground;y<=top;y++)put(w,clip,x,y,z,(y==top?surface:y>=top-2?side:Blocks.DIRT).defaultBlockState());
+            for(int y=ground;y<=top;y++)put(w,clip,x,y,z,(y==top?surface:y>=top-2?side:KurganSurface.foundation(w,origin.offset(x,y,z),false)).defaultBlockState());
             KurganSurface.decorate(w,origin,origin.offset(x,top,z),plan.seed,r,clip);
         }
         // An exposed timber-and-stone mouth, no custom exterior terrain or trees.

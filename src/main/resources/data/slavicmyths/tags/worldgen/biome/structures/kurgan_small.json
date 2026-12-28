@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "#slavicmyths:worldgen/core_plains",
-    "minecraft:birch_forest"
+    "minecraft:birch_forest",
+    "#slavicmyths:worldgen/core_savanna",
+    "#slavicmyths:worldgen/desert_encounters",
+    "#slavicmyths:worldgen/core_badlands",
+    "#slavicmyths:winter_land"
   ]
 }

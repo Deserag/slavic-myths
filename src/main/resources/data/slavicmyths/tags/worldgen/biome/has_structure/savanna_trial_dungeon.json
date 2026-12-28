@@ -1,8 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:savanna",
-    "minecraft:savanna_plateau",
-    "minecraft:windswept_savanna"
+    "#slavicmyths:worldgen/core_savanna"
   ]
 }

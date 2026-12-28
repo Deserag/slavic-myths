@@ -6,6 +6,10 @@
     "minecraft:forest",
     "minecraft:meadow",
     "minecraft:snowy_taiga",
-    "minecraft:savanna_plateau"
+    "minecraft:savanna_plateau",
+    "#slavicmyths:worldgen/core_savanna",
+    "#slavicmyths:worldgen/desert_encounters",
+    "#slavicmyths:worldgen/core_badlands",
+    "#slavicmyths:winter_land"
   ]
 }

@@ -25,6 +25,7 @@ import org.slavicmyths.navigation.*;
 public final class ChudCompass {
     private static final String FLAG="SlavicChudCompass";
     private static final String ENTRANCE="navigation.slavicmyths.chud_entrance";
+    private static final String ABANDONED="structure.slavicmyths.chud_abandoned";
     private static final int SCAN_INTERVAL=600;
     private static boolean compass(ItemStack stack){
         return stack.is(Items.COMPASS)&&stack.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag().getBoolean(FLAG);
@@ -34,52 +35,79 @@ public final class ChudCompass {
     }
     public static boolean discover(ServerPlayer player,StructureStart start,boolean explicit){
         if(!start.isValid()||player.level().dimension()!=Level.OVERWORLD)return false;
-        for(var piece:start.getPieces())if(piece instanceof ChudPiece city){
-            BlockPos entrance=city.access==null?city.plan.world(city.plan.points.get(ChudPlan.Role.ENTRANCE)):city.access.mouth;
-            if(!player.serverLevel().getWorldBorder().isWithinBounds(entrance))return false;
-            var bounds=start.getBoundingBox();
+        boolean changed=false;
+        for(var piece:start.getPieces()){
+            BlockPos entrance;String type,label;
+            if(piece instanceof ChudPiece city){
+                entrance=city.access==null?city.plan.world(city.plan.points.get(ChudPlan.Role.ENTRANCE)):city.access.mouth;
+                type="chud_city";label=ENTRANCE;
+                if(city.abandoned!=null){
+                    var attached=city.abandoned.world(city.abandoned.targets.get("entrance"));
+                    if(player.blockPosition().distSqr(attached)<=192*192)
+                        changed|=NavigationManager.reveal(player,source("chud_abandoned",start.getChunkPos().toLong()),
+                            MarkerCategory.SPECIAL_LOCATION,SlavicMarker.Kind.PERMANENT_DISCOVERY,ABANDONED,Level.OVERWORLD.location(),attached,!explicit,false);
+                }
+            }else if(piece instanceof AbandonedPiece abandoned){
+                entrance=abandoned.access==null?abandoned.plan.world(abandoned.plan.targets.get("entrance")):abandoned.access.mouth;
+                type="chud_abandoned";label=ABANDONED;
+            }else continue;
+            if(!player.serverLevel().getWorldBorder().isWithinBounds(entrance))continue;
+            var bounds=piece.getBoundingBox();
             double x=Math.max(bounds.minX(),Math.min(player.getX(),bounds.maxX()));
             double z=Math.max(bounds.minZ(),Math.min(player.getZ(),bounds.maxZ()));
-            // Detect a nearby city footprint even when its entrance is well below the surface.
-            if(Math.pow(player.getX()-x,2)+Math.pow(player.getZ()-z,2)>(explicit?192*192:96*96))return false;
-            return NavigationManager.reveal(player,"structure:"+Level.OVERWORLD.location()+":slavicmyths:chud_city:"+start.getChunkPos().toLong(),
-                MarkerCategory.SPECIAL_LOCATION,SlavicMarker.Kind.PERMANENT_DISCOVERY,ENTRANCE,Level.OVERWORLD.location(),entrance,!explicit,false);
+            if(Math.pow(player.getX()-x,2)+Math.pow(player.getZ()-z,2)>(explicit?192*192:96*96))continue;
+            changed|=NavigationManager.reveal(player,source(type,start.getChunkPos().toLong()),
+                MarkerCategory.SPECIAL_LOCATION,SlavicMarker.Kind.PERMANENT_DISCOVERY,label,Level.OVERWORLD.location(),entrance,!explicit,false);
         }
-        return false;
+        return changed;
     }
+    private static String source(String type,long owner){return "structure:"+Level.OVERWORLD.location()+":slavicmyths:"+type+":"+owner;}
+    private static boolean site(SlavicMarker m){return (m.name().equals(ENTRANCE)||m.name().equals(ABANDONED))&&m.dimension().equals(Level.OVERWORLD.location());}
     private static void scan(ServerPlayer player){
-        var level=player.serverLevel();
-        var type=level.registryAccess().registryOrThrow(Registries.STRUCTURE).get(ResourceLocation.fromNamespaceAndPath("slavicmyths","chud_city"));
-        if(type==null)return;
-        var center=player.chunkPosition();Set<Long> owners=new HashSet<>();
-        for(int dx=-8;dx<=8;dx++)for(int dz=-8;dz<=8;dz++){
-            var chunk=level.getChunkSource().getChunkNow(center.x+dx,center.z+dz);
-            if(chunk==null)continue;
-            var start=chunk.getStartForStructure(type);
-            if(start!=null&&owners.add(start.getChunkPos().toLong()))discover(player,start,true);
-            var refs=chunk.getAllReferences().get(type);
-            if(refs==null)continue;
-            for(long ref:refs){
-                if(owners.size()>=256||!owners.add(ref))continue;
-                var pos=new ChunkPos(ref);var owner=level.getChunkSource().getChunkNow(pos.x,pos.z);
-                if(owner!=null){var known=owner.getStartForStructure(type);if(known!=null)discover(player,known,true);}
+        var level=player.serverLevel();var registry=level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+        var center=player.chunkPosition();
+        for(String name:List.of("chud_city","chud_abandoned")){
+            var type=registry.get(ResourceLocation.fromNamespaceAndPath("slavicmyths",name));
+            if(type==null)continue;Set<Long> owners=new HashSet<>();
+            for(int dx=-8;dx<=8;dx++)for(int dz=-8;dz<=8;dz++){
+                var chunk=level.getChunkSource().getChunkNow(center.x+dx,center.z+dz);
+                if(chunk==null)continue;
+                var start=chunk.getStartForStructure(type);
+                if(start!=null&&owners.add(start.getChunkPos().toLong()))discover(player,start,true);
+                var refs=chunk.getAllReferences().get(type);
+                if(refs==null)continue;
+                for(long ref:refs){
+                    if(owners.size()>=256||!owners.add(ref))continue;
+                    var pos=new ChunkPos(ref);var owner=level.getChunkSource().getChunkNow(pos.x,pos.z);
+                    if(owner!=null){var known=owner.getStartForStructure(type);if(known!=null)discover(player,known,true);}
+                }
             }
         }
     }
     @SubscribeEvent public static void tick(PlayerTickEvent.Post event){
-        if(!(event.getEntity() instanceof ServerPlayer player)||!player.isAlive()||player.isSpectator()||player.tickCount%SCAN_INTERVAL!=0||player.level().dimension()!=Level.OVERWORLD)return;
+        if(!(event.getEntity() instanceof ServerPlayer player)||!player.isAlive()||player.isSpectator()||player.tickCount%20!=0||player.level().dimension()!=Level.OVERWORLD)return;
         ItemStack main=player.getMainHandItem(),off=player.getOffhandItem();
-        if(!compass(main)&&!compass(off))return;
-        scan(player);
+
         var state=NavigationRecords.get(player.serverLevel()).player(player.getUUID());
-        var nearest=state.markers.values().stream().filter(m->m.name().equals(ENTRANCE)&&m.dimension().equals(Level.OVERWORLD.location())&&player.serverLevel().getWorldBorder().isWithinBounds(new BlockPos(m.x(),m.y(),m.z())))
+        boolean arrived=false;
+        for(var m:state.markers.values())if(site(m)&&!ChudResearch.compassVisited(player,m.source())&&player.blockPosition().distSqr(new BlockPos(m.x(),m.y(),m.z()))<=8*8){ChudResearch.markCompassVisited(player,m.source());arrived=true;}
+        if(!compass(main)&&!compass(off))return;
+        boolean periodic=player.tickCount%SCAN_INTERVAL==0;
+        boolean refresh=periodic||arrived||compass(main)&&main.get(DataComponents.LODESTONE_TRACKER)==null||compass(off)&&off.get(DataComponents.LODESTONE_TRACKER)==null;
+        if(refresh){
+            scan(player);
+            ChudKnownSites.nearestCompass(player.serverLevel(),player.blockPosition(),site->!ChudResearch.compassVisited(player,source(site.type(),site.owner())))
+                .ifPresent(site->NavigationManager.reveal(player,source(site.type(),site.owner()),MarkerCategory.SPECIAL_LOCATION,
+                    SlavicMarker.Kind.PERMANENT_DISCOVERY,site.type().equals("chud_city")?ENTRANCE:ABANDONED,Level.OVERWORLD.location(),site.entrance(),false,false));
+        }
+        var nearest=state.markers.values().stream().filter(m->site(m)&&!ChudResearch.compassVisited(player,m.source())&&player.serverLevel().getWorldBorder().isWithinBounds(new BlockPos(m.x(),m.y(),m.z())))
             .min(Comparator.comparingDouble(m->distance(player,m.x(),m.z()))).orElse(null);
         var target=nearest==null?Optional.<GlobalPos>empty():Optional.of(GlobalPos.of(Level.OVERWORLD,new BlockPos(nearest.x(),nearest.y(),nearest.z())));
         var tracker=new LodestoneTracker(target,false);
         boolean changed=false;
         for(ItemStack stack:List.of(main,off))if(compass(stack)&&!tracker.equals(stack.get(DataComponents.LODESTONE_TRACKER))){stack.set(DataComponents.LODESTONE_TRACKER,tracker);changed=true;}
-        if(changed){
-            player.getInventory().setChanged();
+        if(changed)player.getInventory().setChanged();
+        if(changed||periodic&&nearest==null){
             player.displayClientMessage(nearest==null?Component.translatable("navigation.slavicmyths.chud_not_found"):Component.translatable("navigation.slavicmyths.chud_found",Math.round(Math.sqrt(distance(player,nearest.x(),nearest.z())))),true);
         }
     }

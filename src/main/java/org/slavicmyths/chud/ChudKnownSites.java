@@ -18,20 +18,27 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 @EventBusSubscriber(modid="slavicmyths")
 public final class ChudKnownSites {
     private static final int LIMIT=1024;
+    record CompassSite(String type,long owner,BlockPos entrance){}
+    private static String key(CompassSite site){return site.type()+":"+site.owner();}
     private static final Map<ServerLevel,LinkedHashMap<Long,ChudCreationJobs.Result>> KNOWN=new WeakHashMap<>();
     /** Persist the coordinates of physically loaded native starts. Never treat a seed forecast as a discovery. */
     private static final class Discoveries extends SavedData {
         final LinkedHashMap<Long,ChudCreationJobs.Result> sites=new LinkedHashMap<>();
+        final LinkedHashMap<String,CompassSite> compass=new LinkedHashMap<>();
         static Discoveries get(ServerLevel world){return world.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Discoveries::new,(tag,registries)->load(tag)),"slavicmyths_chud_discovered");}
         static Discoveries load(CompoundTag tag){var d=new Discoveries();for(Tag value:tag.getList("Cities",Tag.TAG_COMPOUND)){
             var n=(CompoundTag)value;int[] b=n.getIntArray("Bounds");if(b.length!=6)continue;
             long owner=n.getLong("Owner");var box=new BoundingBox(b[0],b[1],b[2],b[3],b[4],b[5]);
             d.sites.put(owner,new ChudCreationJobs.Result(BlockPos.of(n.getLong("Entrance")),new net.minecraft.world.level.ChunkPos(owner),box,n.getInt("Pieces")));
-        }return d;}
+        }for(Tag value:tag.getList("CompassSites",Tag.TAG_COMPOUND)){var n=(CompoundTag)value;var site=new CompassSite(n.getString("Type"),n.getLong("Owner"),BlockPos.of(n.getLong("Entrance")));d.compass.put(key(site),site);}return d;}
         void remember(ChudCreationJobs.Result site){long key=site.owner().toLong();var old=sites.put(key,site);if(old==null||!old.equals(site))setDirty();while(sites.size()>1024){sites.remove(sites.keySet().iterator().next());setDirty();}}
+        void rememberCompass(CompassSite site){
+            var old=compass.put(key(site),site);if(!site.equals(old))setDirty();
+            while(compass.size()>LIMIT){compass.remove(compass.keySet().iterator().next());setDirty();}
+        }
         @Override public CompoundTag save(CompoundTag tag,HolderLookup.Provider registries){var cities=new ListTag();for(var site:sites.values()){
             var n=new CompoundTag();n.putLong("Owner",site.owner().toLong());n.putLong("Entrance",site.entrance().asLong());n.putInt("Pieces",site.pieces());var b=site.bounds();n.putIntArray("Bounds",new int[]{b.minX(),b.minY(),b.minZ(),b.maxX(),b.maxY(),b.maxZ()});cities.add(n);
-        }tag.put("Cities",cities);return tag;}
+        }tag.put("Cities",cities);var points=new ListTag();for(var site:compass.values()){var n=new CompoundTag();n.putString("Type",site.type());n.putLong("Owner",site.owner());n.putLong("Entrance",site.entrance().asLong());points.add(n);}tag.put("CompassSites",points);return tag;}
     }
 
     @SubscribeEvent public static void loaded(ChunkEvent.Load event){
@@ -40,7 +47,14 @@ public final class ChudKnownSites {
         var starts=List.copyOf(event.getChunk().getAllStarts().values());
         world.getServer().execute(()->{
             if(world.getServer().isStopped())return;
-            for(var start:starts)if(start.isValid())for(var piece:start.getPieces())if(piece instanceof ChudPiece city){
+            for(var start:starts)if(start.isValid())for(var piece:start.getPieces()){
+                long owner=start.getChunkPos().toLong();
+                if(piece instanceof AbandonedPiece abandoned){
+                    var entrance=abandoned.access==null?abandoned.plan.world(abandoned.plan.targets.get("entrance")):abandoned.access.mouth;
+                    Discoveries.get(world).rememberCompass(new CompassSite("chud_abandoned",owner,entrance));continue;
+                }
+                if(!(piece instanceof ChudPiece city))continue;
+                if(city.abandoned!=null)Discoveries.get(world).rememberCompass(new CompassSite("chud_abandoned",owner,city.abandoned.world(city.abandoned.targets.get("entrance"))));
                 var entrance=city.access==null?city.plan.world(city.plan.points.get(ChudPlan.Role.ENTRANCE)):city.access.mouth;
                 // An underground-only native start is legitimate: the book gives its X/Z
                 // exploration area and the player may excavate to the existing entrance.
@@ -56,6 +70,22 @@ public final class ChudKnownSites {
                 }
             }
         });
+    }
+
+    static void rememberManual(ServerLevel world,String type,long owner,BlockPos entrance){
+        Discoveries.get(world).rememberCompass(new CompassSite(type,owner,entrance));
+    }
+
+    /** Existing loaded/previously loaded sites only. No seed forecast or chunk generation. */
+    static Optional<CompassSite> nearestCompass(ServerLevel world,BlockPos origin,java.util.function.Predicate<CompassSite> allowed){
+        var discoveries=Discoveries.get(world);
+        var candidates=new LinkedHashMap<>(discoveries.compass);
+        for(var city:discoveries.sites.values()){
+            var site=new CompassSite("chud_city",city.owner().toLong(),city.entrance());candidates.put(key(site),site);
+        }
+        return candidates.values().stream().filter(allowed)
+            .filter(site->world.getWorldBorder().isWithinBounds(site.entrance())&&ChudResearch.xzDistanceSquared(site.entrance(),origin)<=3000.*3000)
+            .min(Comparator.comparingDouble(site->ChudResearch.xzDistanceSquared(site.entrance(),origin)));
     }
 
     /** Unloaded starts remain known until world unload; durable selected quests remain in TaleData. */

@@ -45,8 +45,9 @@ public final class KurganPiece extends StructurePiece {
   for(int dx=Math.max(-r,clip.minX()-x);dx<=Math.min(r,clip.maxX()-x);dx++)for(int dz=Math.max(-r,clip.minZ()-z);dz<=Math.min(r,clip.maxZ()-z);dz++){
    double q=(dx*dx+dz*dz)/(double)(r*r);if(q>1)continue;int ground=g.getBaseHeight(x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG,w,w.getLevel().getChunkSource().randomState())-1;
    int top=y+KurganShape.height(kind,dx,dz)+(int)Math.round((ground-y)*q*q);int noise=Math.floorMod(dx*73+dz*131+(int)id.getLeastSignificantBits(),37);
-   for(int yy=ground;yy<=top;yy++)put(w,clip,dx,yy,dz,(yy==top?Blocks.GRASS_BLOCK:yy<top-3?Blocks.DIRT:Blocks.DIRT).defaultBlockState());
+   for(int yy=ground;yy<=top;yy++)put(w,clip,dx,yy,dz,KurganSurface.foundation(w,new BlockPos(x+dx,yy,z+dz),yy==top).defaultBlockState());
    // Broken winding approach and an incomplete contour path on the great mound.
+   if(KurganSurface.arid(w,new BlockPos(x+dx,top,z+dz)))continue;
    boolean path=dz>0&&Math.abs(dx-Math.round(1.8*Math.sin(dz*.3)))<1+(noise%2);
    if(kind==2&&q>.22&&q<.27&&dx> -r/2)path=true;
    if(path&&noise%5!=0)put(w,clip,dx,top,dz,new Block[]{Blocks.COBBLESTONE,Blocks.MOSSY_COBBLESTONE,Blocks.GRAVEL,Blocks.STONE,Blocks.COARSE_DIRT}[noise%5].defaultBlockState());

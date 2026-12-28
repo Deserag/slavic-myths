@@ -63,7 +63,7 @@ public final class MalachiteStructure extends Structure {
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
             // Previously accepted structures keep priority. Explicit candidate separation for the
             // existing dungeons/temple whose planners are intentionally outside clearAccepted's DAG.
-            if(!StructureCandidates.clear(c,id->id!=null&&id.getNamespace().equals("slavicmyths")&&Set.of("badlands_trial_dungeon","desert_trial_dungeon","badlands_mountain_mine","basilisk_temple","chud_city","chud_abandoned","serpent_hill").contains(id.getPath())?14:0))return Optional.empty();
+            if(!StructureCandidates.clearRegional(c,"malachite_kingdom",id->id!=null&&id.getNamespace().equals("slavicmyths")&&Set.of("badlands_trial_dungeon","desert_trial_dungeon","badlands_mountain_mine","basilisk_temple","chud_city","chud_abandoned","serpent_hill").contains(id.getPath())?14:0))return Optional.empty();
             if(!StructureCandidates.clearAccepted(c,c.chunkPos(),id->id!=null&&(id.getNamespace().equals("slavicmyths")||StructureCandidates.vanilla(id,"village","mineshaft","desert_pyramid","pillager_outpost","stronghold","trial_chambers"))?1:0,List.of(piece)))return Optional.empty();
             return Optional.of(new GenerationStub(origin.offset(96,53,126),b->b.addPiece(piece)));
         }

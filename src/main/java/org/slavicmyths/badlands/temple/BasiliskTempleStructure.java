@@ -43,7 +43,7 @@ public final class BasiliskTempleStructure extends Structure {
             var origin=new BlockPos(x,y,z);
             var piece=new BasiliskTemplePiece(origin,c.random().nextLong());
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->id==null?0:id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("basilisk_temple")?
+            if(!StructureCandidates.clearRegional(c,"basilisk_temple",id->id==null?0:id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("basilisk_temple")?
                 (id.getPath().contains("trial_dungeon")||id.getPath().equals("badlands_mountain_mine")?14:7):
                 StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")?6:0))return Optional.empty();
             return Optional.of(new GenerationStub(origin,b->b.addPiece(piece)));

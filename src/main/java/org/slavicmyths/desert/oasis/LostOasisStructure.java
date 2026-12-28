@@ -32,7 +32,7 @@ public final class LostOasisStructure extends Structure {
         BlockPos origin=new BlockPos(x-LostOasisPlan.CX,LostOasisBuild.anchor(median,min,max),z-LostOasisPlan.CZ);
         LostOasisPiece piece=new LostOasisPiece(origin,min+1,max-1);
         if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
-        if(!StructureCandidates.clear(c,c.chunkPos(),id->id==null?0:id.toString().equals("slavicmyths:desert_trial_dungeon")||id.toString().equals("slavicmyths:sun_temple")?10:(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("lost_oasis"))?8:0))return Optional.empty();
+        if(!StructureCandidates.clearRegional(c,"lost_oasis",id->id==null?0:id.toString().equals("slavicmyths:desert_trial_dungeon")||id.toString().equals("slavicmyths:sun_temple")?10:(StructureCandidates.vanilla(id,"village","desert_pyramid","pillager_outpost")||id.getNamespace().equals("slavicmyths")&&!id.getPath().equals("lost_oasis"))?8:0))return Optional.empty();
         return Optional.of(new GenerationStub(new BlockPos(x,origin.getY(),z),b->b.addPiece(piece)));
     }
 }

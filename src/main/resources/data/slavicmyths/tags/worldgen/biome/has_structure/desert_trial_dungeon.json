@@ -1,7 +1,6 @@
 {
   "replace": false,
   "values": [
-    "#slavicmyths:worldgen/desert_encounters",
-    "minecraft:eroded_badlands"
+    "#slavicmyths:worldgen/desert_encounters"
   ]
 }

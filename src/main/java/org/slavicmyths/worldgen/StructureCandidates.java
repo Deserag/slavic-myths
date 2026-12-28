@@ -13,6 +13,38 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 
 /** Bounded candidate checks using registry placements and biome noise only; never loads chunks. */
 public final class StructureCandidates {
+    private static final java.util.List<String> DESERT_ORDER=java.util.List.of("four_winds_palace","sun_temple","lost_oasis","indrik_lair","desert_trial_dungeon");
+    private static final java.util.List<String> BADLANDS_ORDER=java.util.List.of("malachite_kingdom","badlands_mountain_mine","basilisk_temple","badlands_trial_dungeon");
+    /** Only the lower-priority regional candidate yields. Reciprocal avoidance wastes both cells.
+     * Reserve a minimum distance in owning chunks, independently of other general structures. */
+    public static boolean clearRegional(Structure.GenerationContext c,String current,ToIntFunction<ResourceLocation> otherMargin){
+        var order=DESERT_ORDER.contains(current)?DESERT_ORDER:BADLANDS_ORDER.contains(current)?BADLANDS_ORDER:java.util.List.<String>of();
+        int priority=order.indexOf(current),radius=order==BADLANDS_ORDER?14:10;
+        if(priority>=0){
+            var structures=NativeStructureCatalog.structures(c.registryAccess());
+            var at=c.chunkPos();
+            for(var set:NativeStructureCatalog.sets(c.registryAccess())){
+                if(!(set.placement() instanceof RandomSpreadStructurePlacement placement))continue;
+                int spacing=placement.spacing();
+                for(var entry:set.structures()){
+                    var other=entry.structure().value();var id=structures.getKey(other);
+                    if(id==null||!id.getNamespace().equals("slavicmyths"))continue;
+                    int rank=order.indexOf(id.getPath());if(rank<0||rank>=priority)continue;
+                    for(int gx=Math.floorDiv(at.x-radius,spacing);gx<=Math.floorDiv(at.x+radius,spacing);gx++)
+                    for(int gz=Math.floorDiv(at.z-radius,spacing);gz<=Math.floorDiv(at.z+radius,spacing);gz++){
+                        var q=placement.getPotentialStructureChunk(c.seed(),gx*spacing,gz*spacing);
+                        if(Math.abs(q.x-at.x)>radius||Math.abs(q.z-at.z)>radius||
+                            !placement.applyAdditionalChunkRestrictions(q.x,q.z,c.seed()))continue;
+                        // Reserve the cell even when its center biome differs: some planners
+                        // may choose an entrance or anchor in a nearby matching biome.
+                        return false;
+                    }
+                }
+            }
+        }
+        // General structures can share a region, but their existing collision buffer remains.
+        return clear(c,c.chunkPos(),id->id!=null&&id.getNamespace().equals("slavicmyths")&&order.contains(id.getPath())?0:otherMargin.applyAsInt(id));
+    }
     public static boolean clear(Structure.GenerationContext c, ToIntFunction<ResourceLocation> margin) {
         return clear(c,c.chunkPos(),margin);
     }

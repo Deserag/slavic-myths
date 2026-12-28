@@ -37,7 +37,7 @@ public final class FrozenShip {
     private static final Map<ServerLevel,Set<Long>> REJECTED=new WeakHashMap<>();
     private static final Set<ServerLevel> FAILED_PENDING=Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<ServerLevel,Integer> LOOKAHEAD=new WeakHashMap<>();
-    static final int LOOKAHEAD_DISTANCE=1024, MIN_APPROACH_DISTANCE=256;
+    static final int LOOKAHEAD_DISTANCE=1024, MIN_APPROACH_DISTANCE=64;
     private static final class Plan {
         static final byte[] DATA=load();
         static final Set<BlockPos> REMOVED=Set.of(
@@ -132,6 +132,7 @@ public final class FrozenShip {
             !border(world,origin)||!clearOfShips(sites,origin)||!clearOfOccupiedCells(sites,origin)||!noiseOcean(world,origin))return false;
         for(var player:world.players())if(!player.isSpectator()&&
             Math.max(Math.abs(player.getX()-origin.getX()),Math.abs(player.getZ()-origin.getZ()))<MIN_APPROACH_DISTANCE)return false;
+        if(!WinterWorld.isTest(world)&&!org.slavicmyths.winter.WinterSiteVisibility.ready(world,origin,X0,X1,Z0,Z1))return false;
         JOBS.put(world,new Job(world,origin,true,null,false,false));return true;
     }
     public static void register(CommandTree tree){
@@ -242,6 +243,7 @@ public final class FrozenShip {
             if(WinterWorld.isTest(world)&&(queueNatural(world,new BlockPos(768,world.getSeaLevel(),256))
                 ||queueNatural(world,new BlockPos(256,world.getSeaLevel(),768))))continue;
             if(world.getGameTime()%20==0&&queueAhead(world))continue;
+            if(!WinterWorld.isTest(world))continue; // no remote first ship on unexplored map tiles
             var search=SEARCHES.computeIfAbsent(world,Search::new);
             // Finite vanilla world bounds; no unbounded work in any individual tick.
             long searchDeadline=System.nanoTime()+2_000_000L;

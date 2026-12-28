@@ -3,6 +3,10 @@
   "values": [
     "#slavicmyths:worldgen/core_plains",
     "#slavicmyths:worldgen/core_forest",
-    "#slavicmyths:worldgen/core_taiga"
+    "#slavicmyths:worldgen/core_taiga",
+    "#slavicmyths:worldgen/core_savanna",
+    "#slavicmyths:worldgen/desert_encounters",
+    "#slavicmyths:worldgen/core_badlands",
+    "#slavicmyths:winter_land"
   ]
 }

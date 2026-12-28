@@ -39,7 +39,7 @@ public final class FourWindsStructure extends Structure {
             var origin=new BlockPos(x,y.getAsInt(),z);
             var piece=new FourWindsPiece(origin);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece)))return Optional.empty();
-            if(!StructureCandidates.clear(c,c.chunkPos(),id->{
+            if(!StructureCandidates.clearRegional(c,"four_winds_palace",id->{
                 if(id==null||id.toString().equals("slavicmyths:four_winds_palace"))return 0;
                 if(id.getNamespace().equals("slavicmyths"))
                     return switch(id.getPath()){case "lost_oasis","sun_temple","desert_trial_dungeon"->10;default->6;};

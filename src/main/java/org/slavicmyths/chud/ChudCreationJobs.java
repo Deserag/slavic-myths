@@ -91,7 +91,10 @@ public final class ChudCreationJobs {
     for(var pos:footprint){var c=world.getChunkSource().getChunkNow(pos.x,pos.z);c.addReferenceForStructure(structure,owner.toLong());c.setUnsaved(true);}
     if(piece instanceof AbandonedPiece p)org.slavicmyths.underground.EncounterPopulation.data(world).plan(world,p.plan);
     else if(((ChudPiece)piece).abandoned!=null)org.slavicmyths.underground.EncounterPopulation.data(world).plan(world,((ChudPiece)piece).abandoned);
-    ManualStructureRecords.get(world).replace(id,kind.equals("city")||kind.equals("attached")?"chud_city":"chud_abandoned",kind.equals("great")?2:0,entrance,box);finish(new Result(entrance,owner,box,pieces.size()),"Подземное место Чуди создано. Ориентир на поверхности X/Z: "+entrance.getX()+" / "+entrance.getZ()+"; найдите вход раскопкой.");
+    String family=kind.equals("city")||kind.equals("attached")?"chud_city":"chud_abandoned";
+    ManualStructureRecords.get(world).replace(id,family,kind.equals("great")?2:0,entrance,box);
+    ChudKnownSites.rememberManual(world,family,owner.toLong(),entrance);
+    finish(new Result(entrance,owner,box,pieces.size()),"Подземное место Чуди создано. Ориентир на поверхности X/Z: "+entrance.getX()+" / "+entrance.getZ()+"; найдите вход раскопкой.");
    }
   }catch(RuntimeException e){
    com.mojang.logging.LogUtils.getLogger().warn("Chud preflight phase {} at {}: {}",phase,owner,e.toString());
