@@ -1,6 +1,9 @@
 package org.slavicmyths.worldgen;
 
 import org.slavicmyths.world.structures.NativeStructureCatalog;
+import org.slavicmyths.world.structures.StructureTerrain;
+import org.slavicmyths.world.biomes.BiomeTagCatalog;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -15,6 +18,15 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 public final class StructureCandidates {
     private static final java.util.List<String> DESERT_ORDER=java.util.List.of("four_winds_palace","sun_temple","lost_oasis","indrik_lair","desert_trial_dungeon");
     private static final java.util.List<String> BADLANDS_ORDER=java.util.List.of("malachite_kingdom","badlands_mountain_mine","basilisk_temple","badlands_trial_dungeon");
+    // These planners always require desert at the owning chunk center. Other planners
+    // can shift their entrance, so a failed center sample cannot rule them out.
+    private static boolean possibleCenter(Structure.GenerationContext c,String id,ChunkPos q){
+        if(!id.equals("four_winds_palace")&&!id.equals("sun_temple")&&!id.equals("lost_oasis"))return true;
+        int x=q.getMiddleBlockX(),z=q.getMiddleBlockZ();
+        int y=StructureTerrain.cachedHeight(c,x,z,Heightmap.Types.OCEAN_FLOOR_WG);
+        return c.biomeSource().getNoiseBiome(x>>2,y>>2,z>>2,c.randomState().sampler()).is(BiomeTagCatalog.DESERT_ENCOUNTERS);
+    }
+
     /** Only the lower-priority regional candidate yields. Reciprocal avoidance wastes both cells.
      * Reserve a minimum distance in owning chunks, independently of other general structures. */
     public static boolean clearRegional(Structure.GenerationContext c,String current,ToIntFunction<ResourceLocation> otherMargin){
@@ -35,9 +47,7 @@ public final class StructureCandidates {
                         var q=placement.getPotentialStructureChunk(c.seed(),gx*spacing,gz*spacing);
                         if(Math.abs(q.x-at.x)>radius||Math.abs(q.z-at.z)>radius||
                             !placement.applyAdditionalChunkRestrictions(q.x,q.z,c.seed()))continue;
-                        // Reserve the cell even when its center biome differs: some planners
-                        // may choose an entrance or anchor in a nearby matching biome.
-                        return false;
+                        if(possibleCenter(c,id.getPath(),q))return false;
                     }
                 }
             }
@@ -62,6 +72,7 @@ public final class StructureCandidates {
                 for(int dx=-radius;dx<=radius;dx+=radius)for(int dz=-radius;dz<=radius;dz+=radius) {
                     ChunkPos q=placement.getPotentialStructureChunk(c.seed(),candidate.x+dx,candidate.z+dz);
                     if(!seen.add(q.toLong())||Math.abs(q.x-candidate.x)>radius||Math.abs(q.z-candidate.z)>radius)continue;
+                    if(!placement.applyAdditionalChunkRestrictions(q.x,q.z,c.seed()))continue;
                     var biome=c.biomeSource().getNoiseBiome((q.x<<2)+2,16,(q.z<<2)+2,c.randomState().sampler());
                     if(other.biomes().contains(biome))return false;
                 }

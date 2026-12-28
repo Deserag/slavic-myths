@@ -9,13 +9,16 @@ final class WinterSiteVisibility {
     static boolean ready(ServerLevel world,BlockPos origin,int x0,int x1,int z0,int z1){
         int minX=(origin.getX()+x0)>>4,maxX=(origin.getX()+x1)>>4;
         int minZ=(origin.getZ()+z0)>>4,maxZ=(origin.getZ()+z1)>>4;
-        int radius=Math.max(2,world.getServer().getPlayerList().getViewDistance()-1);
         boolean near=false;
-        for(var player:world.players()){
+        players: for(var player:world.players()){
             if(player.isSpectator())continue;
-            var at=player.chunkPosition();
-            if(Math.max(Math.abs(at.x-minX),Math.abs(at.x-maxX))<=radius&&
-               Math.max(Math.abs(at.z-minZ),Math.abs(at.z-maxZ))<=radius){near=true;break;}
+            // A server-wide square includes corners and chunks outside a client's view.
+            // One player must track the entire site, even when several players are nearby.
+            var view=player.getChunkTrackingView();
+            for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)
+                if(!view.contains(x,z))continue players;
+            near=true;
+            break;
         }
         if(!near)return false;
         for(int x=minX;x<=maxX;x++)for(int z=minZ;z<=maxZ;z++)

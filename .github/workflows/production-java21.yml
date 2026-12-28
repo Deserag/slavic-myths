@@ -62,7 +62,12 @@ jobs:
       - name: Reject overlapping storage and furniture model faces
         run: python tools/qa/storage_render_surface_check.py
       - name: Natural generation registry and datapack integrity (offline)
-        run: python tools/qa/natural_generation_audit.py
+        run: python tools/qa/natural_generation_audit.py --survey
+      - name: Regional dungeon boss rosters (offline)
+        run: |
+          mkdir -p build/regional-check
+          javac -d build/regional-check src/main/java/org/slavicmyths/dungeon/{DungeonPlan,DungeonRegion}.java tools/qa/RegionalDungeonRosterCheck.java
+          java -cp build/regional-check RegionalDungeonRosterCheck
       - name: Dead Bog spawn footprint policy (offline)
         run: |
           mkdir -p build/deadbog-spawn-check
