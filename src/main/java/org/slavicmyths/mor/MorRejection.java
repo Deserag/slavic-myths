@@ -27,7 +27,7 @@ public final class MorRejection {
   else if(mob instanceof Animal||mob instanceof Villager||mob instanceof NeutralMob||mob instanceof org.slavicmyths.entity.creatures.spirits.LeshyEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.PoludnitsaEntity||mob instanceof org.slavicmyths.entity.creatures.spirits.KikimoraEntity)mob.goalSelector.addGoal(1,new AvoidEntityGoal<LandSpiritEntity>(mob,LandSpiritEntity.class,MorRejection::visibleMor,12,1.1,1.35,e2->true){@Override public boolean canUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canUse();}@Override public boolean canContinueToUse(){return (!(mob instanceof LandSpiritEntity s)||s.morState()==0)&&super.canContinueToUse();}});
  }
  private static boolean visibleMor(LivingEntity target){return target instanceof LandSpiritEntity spirit&&spirit.morState()==2&&!spirit.morConcealed();}
- private static boolean ordinary(PathfinderMob mob){return !(mob instanceof LandSpiritEntity spirit)||spirit.morState()==0;}
- private static boolean rejects(PathfinderMob mob,LivingEntity target){return ordinary(mob)&&target instanceof LandSpiritEntity spirit&&spirit.morState()==2&&CombatTargeting.isEnemy(mob,spirit,CombatTargeting.Context.ACQUIRE);}
+ private static boolean ordinary(Mob mob){return !(mob instanceof LandSpiritEntity spirit)||spirit.morState()==0;}
+ private static boolean rejects(Mob mob,LivingEntity target){return ordinary(mob)&&target instanceof LandSpiritEntity spirit&&spirit.morState()==2&&CombatTargeting.isEnemy(mob,spirit,CombatTargeting.Context.ACQUIRE);}
  private MorRejection(){}
 }
