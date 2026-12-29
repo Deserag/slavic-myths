@@ -4,6 +4,7 @@ package org.slavicmyths.dungeon;
 public final class DungeonPlanSmoke {
     public static void main(String[] args){
         int doubleCount=0;
+        var seen=new java.util.HashSet<String>();
         for(int floors=3;floors<=5;floors++)for(long seed=0;seed<1000;seed++){
             DungeonPlan p=DungeonPlan.create(seed,floors);p.validate();
             DungeonPlan q=DungeonPlan.create(seed,floors);
@@ -22,7 +23,8 @@ public final class DungeonPlanSmoke {
                 var keys=new java.util.HashSet<Integer>();
                 for(var e:encounters){
                     if(e.key()<100||!keys.add(e.key())||e.room()==f.boss()||e.room()==f.trial()||e.room()==f.entry())throw new AssertionError("Optional room");
-                    for(String id:e.bosses())if(!java.util.Set.of("podzemnik","large_podzemnik","kladovik","ovinnik","fire_serpent").contains(id))throw new AssertionError("Optional roster");
+                    seen.addAll(e.bosses());
+                    for(String id:e.bosses())if(!java.util.Set.of("podzemnik","large_podzemnik","kladovik","ovinnik","fire_serpent","upyr","nav","kurgan_druzhinnik").contains(id))throw new AssertionError("Optional roster");
                     expected+=e.bosses().size();
                 }
                 expected+=f.bosses().size();
@@ -57,6 +59,7 @@ public final class DungeonPlanSmoke {
             int deep=p.anchorY(110,-64,320);
             if(deep+p.top()>=110)throw new AssertionError("Underground placement");
         }
+        if(!seen.containsAll(java.util.Set.of("upyr","nav","kurgan_druzhinnik")))throw new AssertionError("Missing new enemies: "+seen);
         if(doubleCount==0)throw new AssertionError("No combined arena");
         System.out.println("3000 layouts checked; combined arenas: "+doubleCount);
     }

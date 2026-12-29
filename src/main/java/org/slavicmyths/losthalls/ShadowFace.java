@@ -30,6 +30,7 @@ public final class ShadowFace {
  public static void activate(ServerPlayer p){org.slavicmyths.content.runes.losthalls.ShadowFaceEffects.activate(p);}
 
 
+ @SubscribeEvent public static void hit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e){org.slavicmyths.content.runes.losthalls.ShadowFaceEffects.hit(e);}
  @SubscribeEvent public static void tick(PlayerTickEvent.Post e){org.slavicmyths.content.runes.losthalls.ShadowFaceEffects.tick(e);}
  @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){org.slavicmyths.content.runes.losthalls.ShadowFaceEffects.logout(e);}
  @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){org.slavicmyths.content.runes.losthalls.ShadowFaceEffects.login(e);}

@@ -14,6 +14,44 @@ import org.slavicmyths.combat.WeaponProjectile;
 @PrefixGameTestTemplate(false)
 public final class WinterMirrorGameTests {
     @GameTest(template="empty",timeoutTicks=200)
+    public static void shadowCopiesFollowOwnerHits(GameTestHelper h){
+        var w=h.getLevel();
+        var p=Accessories278GameTests.player(h);
+        var shadow=org.slavicmyths.entity.boss.nether.halls.ShadowDecoy.TYPE.get().create(w);
+        var a=EntityType.PILLAGER.create(w);
+        var b=EntityType.PILLAGER.create(w);
+        p.moveTo(p.getX(),215,p.getZ());
+        w.addNewPlayer(p);
+        try {
+            shadow.owner(p.getUUID());shadow.moveTo(p.position());shadow.setNoGravity(true);
+            a.moveTo(p.position().add(1,0,0));b.moveTo(p.position().add(0,0,2));
+            a.setNoAi(true);b.setNoAi(true);a.setNoGravity(true);b.setNoGravity(true);
+            h.assertTrue(w.addFreshEntity(a)&&w.addFreshEntity(b)&&w.addFreshEntity(shadow),"shadow fixture");
+            var ids=new net.minecraft.nbt.ListTag();
+            ids.add(net.minecraft.nbt.NbtUtils.createUUID(shadow.getUUID()));
+            var data=new net.minecraft.nbt.CompoundTag();data.put("Copies",ids);
+            org.slavicmyths.rpg.PathData.data(p).put("ShadowFace",data);
+            var arrow=new net.minecraft.world.entity.projectile.Arrow(EntityType.ARROW,w);
+            arrow.setOwner(p);
+            h.assertTrue(a.hurt(p.damageSources().playerAttack(p),2)&&b.hurt(p.damageSources().arrow(arrow,p),2),"owner hits");
+            float first=a.getHealth(),last=b.getHealth();
+            shadow.tick();
+            h.assertTrue(b.getHealth()==last,"respect immunity");
+            a.invulnerableTime=b.invulnerableTime=0;
+            shadow.tick();
+            h.assertTrue(a.getHealth()==first&&b.getHealth()<last,"shadow follows last arrow");
+            last=b.getHealth();
+            b.invulnerableTime=0;
+            for(int i=0;i<25;i++)shadow.tick();
+            h.assertTrue(b.getHealth()==last,"one response per hit");
+        } finally {
+            shadow.discard();a.discard();b.discard();
+            w.removePlayerImmediately(p,Entity.RemovalReason.DISCARDED);
+        }
+        h.succeed();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
     public static void mirrorFollowsLastAttackAndRespectsImmunity(GameTestHelper h){
         var w=h.getLevel();
         var p=Accessories278GameTests.player(h);

@@ -45,6 +45,16 @@ private static void exit(ServerPlayer p,boolean spawn){var d=data(p);if(!d.getBo
   }d.put("Copies",ids);if(made<3)p.displayClientMessage(net.minecraft.network.chat.Component.translatable("halls.shadow.partial",made),true);
  }
 private static void clearCopies(ServerPlayer p){var d=data(p);for(Tag raw:d.getList("Copies",11)){UUID id=NbtUtils.loadUUID(raw);var e=p.serverLevel().getEntity(id);if(e instanceof ShadowDecoy c&&p.getUUID().equals(c.owner()))e.discard();}d.remove("Copies");}
+public static void hit(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e){
+ if(e.getNewDamage()<=0||!(e.getSource().getEntity() instanceof ServerPlayer p))return;
+ var direct=e.getSource().getDirectEntity();
+ if(direct!=p&&!(direct instanceof net.minecraft.world.entity.projectile.Projectile shot&&shot.getOwner()==p))return;
+ var paths=PathData.data(p);
+ if(!paths.contains("ShadowFace",10))return;
+ for(Tag raw:data(p).getList("Copies",11)){
+  if(p.serverLevel().getEntity(NbtUtils.loadUUID(raw)) instanceof ShadowDecoy copy)copy.orderHit(p,e.getEntity());
+ }
+}
 public static void tick(PlayerTickEvent.Post e){if(!(e.getEntity() instanceof ServerPlayer p))return;var paths=PathData.data(p);if(!paths.contains("ShadowFace",10))return;var d=data(p);if(!d.getBoolean("Hidden"))return;if(!p.isAlive()||!equipped(p)){exit(p,false);clearCopies(p);}else if(d.getLong("Until")<=RareRuneRuntime.now(p))exit(p,true);else p.setInvisible(true);}
 public static void logout(PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p){exit(p,false);clearCopies(p);}}
 public static void login(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p){exit(p,false);clearCopies(p);}}

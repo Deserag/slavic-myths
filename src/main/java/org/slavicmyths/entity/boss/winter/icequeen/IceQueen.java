@@ -41,6 +41,10 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster i
  private static final EntityDataAccessor<Boolean> ACTIVE=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.BOOLEAN);
  private static final EntityDataAccessor<Float> IMPACT_YAW=SynchedEntityData.defineId(IceQueen.class,EntityDataSerializers.FLOAT);
  private final ServerBossEvent bar=new CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.ice_queen","Ледяная королева"),BossEvent.BossBarColor.PURPLE,BossEvent.BossBarOverlay.NOTCHED_20);
+ @Override public void remove(RemovalReason reason){
+  if(level() instanceof net.minecraft.server.level.ServerLevel w)encounter.removed(w);
+  super.remove(reason);
+ }
  private final QueenEncounter encounter=new QueenEncounter(this);
  public IceQueen(EntityType<? extends IceQueen> type,Level level){super(type,level);setPersistenceRequired();setHealth(getMaxHealth());bar.setColor(BossEvent.BossBarColor.WHITE);xpReward=0;}
  public static AttributeSupplier.Builder attributes() { return org.slavicmyths.entity.boss.winter.rules.WinterBossAttributes.queen(); }
