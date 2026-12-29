@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "slavicmyths:serpent_projection",
-    "slavicmyths:ship_captain"
+    "slavicmyths:ship_captain",
+    "slavicmyths:shubin",
+    "slavicmyths:zlyden",
+    "slavicmyths:skarbnik"
   ]
 }

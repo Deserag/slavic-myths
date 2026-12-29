@@ -17,6 +17,64 @@ tasks.register('verifyDungeonPlan', JavaExec) {
 }
 tasks.named('check') { dependsOn 'verifyDungeonPlan' }
 
+sourceSets { caveEncounterCheck { java.srcDir 'tools/cave-encounter-checks' } }
+sourceSets.caveEncounterCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+sourceSets.caveEncounterCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+tasks.register('verifyCaveEncounters', JavaExec) {
+    dependsOn 'caveEncounterCheckClasses'
+    classpath = sourceSets.caveEncounterCheck.runtimeClasspath
+    mainClass = 'org.slavicmyths.underground.CaveEncounterChecks'
+}
+tasks.named('check') { dependsOn 'verifyCaveEncounters' }
+tasks.register('verifyCaveFolkloreAssets', Exec) { commandLine 'python', 'tools/cave_folklore_assets.py' }
+tasks.named('check') { dependsOn 'verifyCaveFolkloreAssets' }
+if(project.hasProperty('caveFolkloreModelCheck')){
+    sourceSets { caveFolkloreModelCheck { java.srcDir 'tools/cave-folklore-model-checks' } }
+    sourceSets.caveFolkloreModelCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.caveFolkloreModelCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.register('verifyCaveFolkloreModels',JavaExec){
+        dependsOn 'caveFolkloreModelCheckClasses'
+        classpath=sourceSets.caveFolkloreModelCheck.runtimeClasspath
+        mainClass='org.slavicmyths.client.CaveFolkloreModelChecks'
+    }
+}
+if (project.hasProperty('caveEncounterGameCheck')) {
+    sourceSets { caveEncounterGameCheck { java.srcDir 'tools/cave-encounter-game-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.caveEncounterGameCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.caveEncounterGameCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileCaveEncounterGameCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.caveEncounterGameCheck)
+    neoForge.runs { caveEncounterTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-cave-encounter-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+
+// Small, deterministic death-budget regression; no Minecraft process is launched.
+sourceSets { bossAttemptCheck { java.srcDir 'tools/boss-attempt-check' } }
+sourceSets.bossAttemptCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+sourceSets.bossAttemptCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+tasks.register('verifyBossAttempts', JavaExec) {
+    dependsOn 'bossAttemptCheckClasses'
+    classpath = sourceSets.bossAttemptCheck.runtimeClasspath
+    mainClass = 'org.slavicmyths.entity.boss.shared.BossAttemptCheck'
+}
+tasks.named('check') { dependsOn 'verifyBossAttempts' }
+
+if (project.hasProperty('bossRecoveryCheck')) {
+    sourceSets { bossRecoveryCheck { java.srcDir 'tools/boss-recovery-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.bossRecoveryCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.bossRecoveryCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileBossRecoveryCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.bossRecoveryCheck)
+    neoForge.runs { bossRecoveryTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-boss-recovery-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+
 
 // Isolated Polkan encounter GameTests, excluded from the production JAR.
 if (project.hasProperty('polkanCheck')) {
@@ -52,3 +110,16 @@ if (project.hasProperty('badlandsCheck')) {
     } }
 }
 
+// Current startup, localisation and hero progression regressions; never packaged.
+if (project.hasProperty('startupHeroCheck')) {
+    sourceSets { startupHeroCheck { java.srcDir 'tools/startup-hero-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.startupHeroCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.startupHeroCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileStartupHeroCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.startupHeroCheck)
+    neoForge.runs { startupHeroTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-startup-hero-checks/run-' + System.currentTimeMillis())
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}

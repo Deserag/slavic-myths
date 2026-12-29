@@ -34,6 +34,7 @@ public class Morozko extends PathfinderMob implements Enemy {
  public int phase(){return entityData.get(PHASE);}public int action(){return entityData.get(ACTION);}public int age(){return entityData.get(AGE);}
  protected void action(int a){entityData.set(ACTION,a);entityData.set(AGE,0);getNavigation().stop();if(a>0){String cue=switch(a){case 1,2->null;case 3->"blizzard_start";case 4->"spike_telegraph";case 5->"breath";case 6->"wave";case 7->"clone_spawn";case 8->"blizzard_start";default->"yield";};if(cue!=null)FrostContent.sound(this,cue);}}
  public boolean fighting(){return phase()>=1&&phase()<=3&&session!=null;}
+ public void recoverAfterPartyDefeat(){encounter.recover();}
  public boolean candidate(LivingEntity e){return encounter.candidate(e);}
  public void credit(UUID id,float damage){encounter.credit(id,damage);}
  public void attacked(LivingEntity e){encounter.attacked(e);}

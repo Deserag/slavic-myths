@@ -33,6 +33,7 @@ public final class Karachun extends PathfinderMob implements Enemy {
  public void configureHealth(float health){entityData.set(MAX,health);setHealth(health);}
  public int phase(){return entityData.get(PHASE);}public int action(){return entityData.get(ACTION);}public int age(){return entityData.get(AGE);}public boolean fighting(){return session!=null&&phase()>=1&&phase()<=3;}
  public boolean candidate(LivingEntity e){return encounter.candidate(e);}
+ public void recoverAfterPartyDefeat(){encounter.recover();}
  public void credit(UUID uuid,float damage,boolean attacked){encounter.credit(uuid,damage,attacked);}
  void setAge(int value){entityData.set(AGE,value);}
  void setPhase(int value){entityData.set(PHASE,value);}

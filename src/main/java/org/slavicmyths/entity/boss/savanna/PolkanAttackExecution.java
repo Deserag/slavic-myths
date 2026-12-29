@@ -24,6 +24,7 @@ final class PolkanAttackExecution {
     private Vec3 chargeDirection=Vec3.ZERO;
     PolkanAttackExecution(Polkan owner){this.owner=owner;}
     void reset(){chargeHits.clear();throwsDone=0;spearWait=0;}
+    void clearAttempt(){reset();spearId=null;commandUntil=0;chargeDirection=Vec3.ZERO;}
     void aimCharge(LivingEntity target){chargeDirection=flat(target.position().subtract(owner.position()));}
     long commandDeadline(){return commandUntil;}
     boolean ownsSpear(UUID id){return id.equals(spearId)&&owner.action()==THROW;}

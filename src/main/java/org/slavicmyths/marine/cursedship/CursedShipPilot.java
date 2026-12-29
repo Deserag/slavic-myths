@@ -17,6 +17,8 @@ import org.slavicmyths.ships.*;
 public final class CursedShipPilot {
     public static final int ACTIVE_RADIUS = 128;
     private static final int GRACE_TICKS = 100;
+    private static final int APPROACH_TICKS = 2400;
+    private boolean approached;
     private boolean stopped;
     private int farTicks, blockedTicks;
     private double desiredYaw = Double.NaN;
@@ -37,8 +39,11 @@ public final class CursedShipPilot {
     public boolean keepAlive(ServerLevel world, FirstShipEntity ship) {
         if(ship.tickCount%20==0) {
             if(nearest(world,ship,ACTIVE_RADIUS)==null) farTicks+=20;
-            else farTicks=0;
+            else {farTicks=0;approached=true;}
         }
+        // A newly prepared encounter may wait outside render distance for two minutes.
+        // Once approached, the original short departure grace applies unchanged.
+        if(!approached&&ship.tickCount<APPROACH_TICKS)return true;
         if(farTicks>=GRACE_TICKS && !org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.protectFromVanish(ship))return false;
         org.slavicmyths.marine.cursedship.boss.HelmsmenEncounter.tick(world,ship);
         if(farTicks==0 && ship.tickCount%10==0) {

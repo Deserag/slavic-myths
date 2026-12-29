@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "depths",
+  "section": "inhabitants",
+  "title": "tales.entry.zlyden.title",
+  "icon": "slavicmyths:zlyden_spawn_egg",
+  "initial": 0,
+  "subjects": [
+    "entity/slavicmyths:zlyden"
+  ],
+  "advancements": [],
+  "links": []
+}

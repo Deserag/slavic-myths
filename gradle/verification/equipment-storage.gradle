@@ -101,3 +101,19 @@ if (project.hasProperty('barrelOfflineCheck')) {
     }
 }
 
+// Harvest regression harness stays outside the production JAR.
+if (project.hasProperty('harvestCheck')) {
+    sourceSets { harvestCheck { java.srcDir 'tools/harvest-tests'; resources.srcDir 'tools/accessories278-test-resources' } }
+    sourceSets.harvestCheck.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+    sourceSets.harvestCheck.runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    tasks.named('compileHarvestCheckJava') { dependsOn 'classes' }
+    neoForge.mods.slavicmyths.sourceSet(sourceSets.harvestCheck)
+    neoForge.runs { harvestTests {
+        type = 'gameTestServer'
+        gameDirectory = file('run-harvest-checks')
+        systemProperty 'neoforge.enabledGameTestNamespaces', 'slavicmyths_accessories278'
+    } }
+}
+tasks.register('verifyTugarinStraightBlades', Exec) { commandLine 'python', 'tools/tugarin_straight_blades.py' }
+tasks.named('check') { dependsOn 'verifyTugarinStraightBlades' }
+

@@ -28,6 +28,7 @@ final class PolkanThreat {
     private final Map<UUID,Long> threats=new HashMap<>();
     private final Map<UUID,Long> playerThreats=new HashMap<>();
     PolkanThreat(Polkan owner,Predicate<LivingEntity> valid){this.owner=owner;this.valid=valid;}
+    void clear(){threats.clear();playerThreats.clear();}
     void provoke(LivingEntity x){
         if(!valid.test(x))return;
         long deadline=owner.level().getGameTime()+(x instanceof Player?6000:600);

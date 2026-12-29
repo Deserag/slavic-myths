@@ -426,6 +426,48 @@
       "summary": "Integrated world two-client moving cargo test timed out after guest position; chest GUI and later door/walk/jump not verified",
       "evidence": "https://github.com/Deserag/slavic-myths/actions/runs/50230075214/job/154917769969",
       "next": "Candidate 1ed61f8f21af455045f7cc2f3842eec3a016fe5a waits for exact detached-palette reach hit, permits bounded actual use-key retries and logs guest state; duplicate server positioning tasks guarded. No direct server GUI fallback. Retest https://github.com/Deserag/slavic-myths/actions/runs/50232806783."
+    },
+    {
+      "id": "QA-HARVEST-ACCESS-001",
+      "area": "03-equipment",
+      "classification": "product",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Harvest bundle required a knife; newly added fauna were absent from the seven-species switch",
+      "implementation": "Carcass opens with any hand/tool; knife in either hand grants +50% common drops. Shared CarcassAnimals admission added.",
+      "verification_status": "NOT_TESTED",
+      "verification": "tools/harvest-tests/org/slavicmyths/textile/CarcassGameTests.java; source compiled separately; runtime requires CI",
+      "source_state": "main based on c2971d088, uncommitted working tree",
+      "artifact_sha256": "ce3ff286d2cb9604387e26384e84340c54a0c94f4d177ee520d783fd7a14c850",
+      "local_checks": "build PASS; seven harvest GameTests compiled; 10688 native model/UV checks PASS; straight blade/source sync PASS; JAR and installation hashes PASS"
+    },
+    {
+      "id": "QA-HARVEST-LOOT-001",
+      "area": "03-equipment",
+      "classification": "product",
+      "severity": "major",
+      "status": "OPEN",
+      "summary": "Wool and rare rabbit foot were removed from drops and not restored by carcass processing",
+      "implementation": "Native ItemStack contents are copied into HarvestLoot, persisted and returned with components; only common resources receive knife bonus.",
+      "verification_status": "NOT_TESTED",
+      "verification": "Native sheep/sheared sheep and saved-loot GameTests added; not a runtime PASS",
+      "source_state": "main based on c2971d088, uncommitted working tree",
+      "artifact_sha256": "ce3ff286d2cb9604387e26384e84340c54a0c94f4d177ee520d783fd7a14c850",
+      "local_checks": "build PASS; seven harvest GameTests compiled; 10688 native model/UV checks PASS; straight blade/source sync PASS; JAR and installation hashes PASS"
+    },
+    {
+      "id": "QA-TUGARIN-STRAIGHT-001",
+      "area": "07-visual",
+      "classification": "product",
+      "severity": "normal",
+      "status": "OPEN",
+      "summary": "Tugarin held blades and boss blades use bent crescent/offset segments instead of straight blades requested by owner",
+      "implementation": "Straight centerlines in item model and native boss geometry; grip, guards, icon, transforms and gameplay retained.",
+      "verification_status": "INCONCLUSIVE",
+      "verification": "Native ModelPart/UV and source checks PASS; runtime screenshots and owner visual acceptance pending",
+      "source_state": "main based on c2971d088, uncommitted working tree",
+      "artifact_sha256": "ce3ff286d2cb9604387e26384e84340c54a0c94f4d177ee520d783fd7a14c850",
+      "local_checks": "build PASS; seven harvest GameTests compiled; 10688 native model/UV checks PASS; straight blade/source sync PASS; JAR and installation hashes PASS"
     }
   ]
 }

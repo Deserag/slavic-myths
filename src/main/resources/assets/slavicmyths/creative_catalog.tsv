@@ -3296,3 +3296,6 @@ indrik_zmey_head	heads	boss_trophy
 basilisk_head	heads	boss_trophy
 aspid_head	heads	boss_trophy
 great_sky_whale_head	heads	boss_trophy
+shubin_spawn_egg	mobs	hostile
+zlyden_spawn_egg	mobs	hostile
+skarbnik_spawn_egg	mobs	elite

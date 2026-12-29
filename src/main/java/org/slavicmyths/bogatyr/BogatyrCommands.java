@@ -12,6 +12,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import org.slavicmyths.bogatyr.BogatyrRules.State;
 public final class BogatyrCommands {
     public static void register(org.slavicmyths.commands.CommandTree tree){
+        HeroBattleRoutes.commands(tree);
         var debug=Commands.literal("debug_171").requires(s->s.hasPermission(2)&&BogatyrConfig.DEBUG.get())
             .then(Commands.literal("courtyard").executes(c->BogatyrArena.create(c.getSource().getPlayerOrException())?1:0))
             .then(Commands.literal("spawn_ilya").executes(c->BogatyrLedger.call(c.getSource().getPlayerOrException())?1:0))

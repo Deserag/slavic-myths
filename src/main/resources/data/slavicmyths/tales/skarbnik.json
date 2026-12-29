@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "depths",
+  "section": "inhabitants",
+  "title": "tales.entry.skarbnik.title",
+  "icon": "slavicmyths:skarbnik_spawn_egg",
+  "initial": 0,
+  "subjects": [
+    "entity/slavicmyths:skarbnik"
+  ],
+  "advancements": [],
+  "links": []
+}

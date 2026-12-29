@@ -1,0 +1,13 @@
+// Disposable normal-world startup audit; no production test hooks.
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+    p.sourceSets { startupClient { java.srcDir 'tools/startup-client' } }
+    p.sourceSets.startupClient.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.startupClient.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    p.tasks.named('compileStartupClientJava') { dependsOn p.tasks.named('classes') }
+    p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.startupClient)
+} }
+gradle.projectsEvaluated {
+    def p=gradle.rootProject
+    p.neoForge.runs.client.gameDirectory=p.file('run-startup-client')
+    p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720')
+}

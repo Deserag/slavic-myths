@@ -29,6 +29,15 @@ public final class CursedShipHull {
     private static final BlockState CHAIN=Blocks.CHAIN.defaultBlockState();
     private static final BlockState HANGING=SOUL.setValue(LanternBlock.HANGING,true);
     public static ShipBuildConfiguration configuration(){return CONFIG;}
+    private static volatile Map<BlockPos,BlockState> prepared;
+    /** Immutable encounter blueprint; each moving vessel still receives its own mutable copy. */
+    public static Map<BlockPos,BlockState> preparedPalette(){
+        var result=prepared;if(result!=null)return result;
+        synchronized(CursedShipHull.class){
+            if(prepared==null)prepared=java.util.Collections.unmodifiableMap(decorate(CONFIG,ShipModularBlockHull.localMotionPalette(CONFIG,new net.minecraft.nbt.ListTag())));
+            return prepared;
+        }
+    }
 
     public static Map<BlockPos,BlockState> decorate(ShipBuildConfiguration config,Map<BlockPos,BlockState> source){
         var out=new LinkedHashMap<>(source);

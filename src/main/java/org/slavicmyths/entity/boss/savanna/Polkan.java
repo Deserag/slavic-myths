@@ -44,7 +44,22 @@ public final class Polkan extends PathfinderMob {
     @Override public Component getName(){return hasCustomName()?super.getName():Component.translatableWithFallback(getType().getDescriptionId(),"Полкан");}
     public boolean spawnHerd(ServerLevel w,ServerPlayer summoner){return PolkanHerdEncounter.spawn(this,w,summoner,herdCreated,()->herdCreated=true);}
     private boolean valid(LivingEntity x){return org.slavicmyths.entity.boss.savanna.ai.SavannaTargeting.ordinary(this,x,v->!(v instanceof Polkan)&&!(v instanceof SavannaAnimal a&&a.polkanGuard()));}
-    public void provoke(LivingEntity x){threat.provoke(x);}
+    public void provoke(LivingEntity x){threat.provoke(x);if(valid(x))org.slavicmyths.entity.boss.shared.RegionalBossRecovery.join(this,x);}
+    public static LivingEntity encounterLeader(LivingEntity entity){
+        if(entity instanceof SavannaAnimal guard&&guard.polkanGuard()&&guard.polkanOwner!=null&&entity.level() instanceof ServerLevel w&&w.getEntity(guard.polkanOwner) instanceof Polkan leader)return leader;
+        return entity;
+    }
+    /** Reset this leader in place; keep the herd UUID and never call spawnHerd here. */
+    public void recoverAfterPartyDefeat(){
+        threat.clear();end();combat.clearAttempt();Arrays.fill(ready,0);globalDelay=20;
+        entityData.set(SPEAR_OUT,false);setDeltaMovement(Vec3.ZERO);
+        if(level() instanceof ServerLevel w){
+            for(var missile:w.getEntitiesOfClass(PolkanMissile.class,getBoundingBox().inflate(128),m->m.getOwner()==this))missile.discard();
+            for(var guard:guards(w)){guard.setTarget(null);guard.setLastHurtByMob(null);guard.getNavigation().stop();guard.polkanStrike(0,false);guard.setHealth(guard.getMaxHealth());}
+            entityData.set(PHASE,org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.polkanPhase(this::getHealth,this::getMaxHealth,()->PolkanHerd.get(w).losses(getUUID())));
+        }
+        bar.setProgress(getHealth()/getMaxHealth());
+    }
     public boolean hostileTo(LivingEntity x){return threat.hostileTo(x);}
     @Override public boolean hurt(DamageSource s,float amount){
         if(s.getDirectEntity() instanceof PolkanMissile m&&m.getOwner()==this)return false;
@@ -55,6 +70,7 @@ public final class Polkan extends PathfinderMob {
     @Override public void tick(){
         super.tick();if(!(level() instanceof ServerLevel w)||!isAlive())return;
         if(!herdCreated){if(PolkanHerd.get(w).exists(getUUID()))herdCreated=true;else if(!spawnHerd(w,null)){discard();return;}}
+        if(tickCount==1||tickCount%20==0)PolkanHerd.get(w).track(this);
         bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
         if(tickCount%20==0){Set<ServerPlayer> viewers=new HashSet<>();for(ServerPlayer p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=48*48)viewers.add(p);for(ServerPlayer p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(ServerPlayer p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);}
         int phase=org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.polkanPhase(this::getHealth,this::getMaxHealth,()->PolkanHerd.get(w).losses(getUUID()));entityData.set(PHASE,phase);

@@ -80,6 +80,11 @@ public final class CopperMistress extends Monster implements NativeEncounterComb
     public int hammerStart(int i){return entityData.get(i==0?HAMMER_A_T:HAMMER_B_T);}
     public int phase(){return entityData.get(PHASE);}
     public boolean fighting(){return entityData.get(ACTIVE)&&!passed();}
+    public void recoverAfterPartyDefeat(){
+        if(level() instanceof ServerLevel w)cleanup(w);
+        participants.clear();Arrays.fill(ready,0);waveHits.clear();idleTicks=0;rest=30;
+        entityData.set(ACTIVE,false);entityData.set(PHASE,1);entityData.set(ACTION,0);entityData.set(AGE,0);
+    }
     public boolean passed(){return skill()==Skill.YIELD;}
     @Override public boolean removeWhenFarAway(double d){return false;}
     @Override public boolean isPushable(){return false;}
@@ -222,7 +227,7 @@ public final class CopperMistress extends Monster implements NativeEncounterComb
         var ps=targets(w);
         if(ps.isEmpty()){
             cleanup(w);entityData.set(ACTION,0);entityData.set(AGE,0);
-            if(++idleTicks>=200){setHealth(HP);participants.clear();entityData.set(ACTIVE,false);Arrays.fill(ready,0);idleTicks=0;}
+            if(++idleTicks>=200&&!org.slavicmyths.entity.boss.shared.RegionalBossRecovery.hasAttempt(this)){setHealth(HP);participants.clear();entityData.set(ACTIVE,false);Arrays.fill(ready,0);idleTicks=0;}
             return;
         }
         idleTicks=0;bar.setProgress(getHealth()/getMaxHealth());

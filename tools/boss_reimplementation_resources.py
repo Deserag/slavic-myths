@@ -1,6 +1,6 @@
 """Four original cuboid silhouettes; generated Java and atlases share one manifest.
 
-Weapons: Tugarin uses two 24-unit crescent cleavers, 8-unit wide steel blades,
+Weapons: Tugarin uses two straight 24-unit steel blades,
 bronze crossguards and dark wood grips. Nightingale uses two 11-unit hooked
 steel knives, 3-unit blades, leather grips. They have distinct proportions.
 """
@@ -290,6 +290,16 @@ def model(name):
             w=[13,10,7,4][i];by['tailScale'+str(i)]['box']=[-w/2,-w/2,0,w,w,19]
             by['tailSpine'+str(i)]['box']=[-1,-w/2-3,5,2,5,4]
         for i in range(5):box('backSpine'+str(i),'body',-1.5,-19,-16+i*7,3,7,5,6,rot=(.25,0,0))
+    if fat:
+        # Owner correction: a straight centerline, continuous shaft and a centered point.
+        by={p['name']:p for p in parts}
+        for side,sign in [('L',1),('R',-1)]:
+            for i,width in enumerate([6.4,6.4,6.4,4.8,2.4]):
+                height=4.8 if i<4 else 3.2
+                left=-width/2;y=4.8+i*4.8
+                by['bladeCurve'+side+str(i)]['box']=[left,y,-.78,width,height,1.56]
+                by['bladeEdge'+side+str(i)]['box']=[left if sign<0 else width/2-.64,y,-.975,.64,height,1.95]
+            box('bladePoint'+side,'blade'+side,-.4,27.2,-.55,.8,1.92,1.1,5)
     ordered=[];pending=list(parts);known=set()
     while pending:
         ready=[p for p in pending if not p['parent'] or p['parent'] in known]

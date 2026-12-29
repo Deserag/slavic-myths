@@ -174,6 +174,16 @@ public final class BuyanCityPlan {
         return Record.get(world).built.containsKey(key(site));
     }
 
+    /** Exact read footprint of the unchanged preflight; planning never loads chunks. */
+    static java.util.List<ChunkPos> preflightChunks(ServerLevel world, BuyanState.Site site) {
+        Plan plan=new Plan(world,site,calculate(world,site));plan.build();
+        if(!plan.geometryCheck())return java.util.List.of();
+        var chunks=new java.util.LinkedHashSet<ChunkPos>();
+        chunks.add(new ChunkPos(site.x()>>4,site.z()>>4));
+        for(var block:plan.blocks.keySet())chunks.add(new ChunkPos(block));
+        return java.util.List.copyOf(chunks);
+    }
+
     public static Layout savedLayout(ServerLevel world, BuyanState.Site site) {
         return Record.get(world).built.get(key(site));
     }

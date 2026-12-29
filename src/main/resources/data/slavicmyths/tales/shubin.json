@@ -1,0 +1,13 @@
+{
+  "part": "creatures",
+  "chapter": "depths",
+  "section": "inhabitants",
+  "title": "tales.entry.shubin.title",
+  "icon": "slavicmyths:shubin_spawn_egg",
+  "initial": 0,
+  "subjects": [
+    "entity/slavicmyths:shubin"
+  ],
+  "advancements": [],
+  "links": []
+}

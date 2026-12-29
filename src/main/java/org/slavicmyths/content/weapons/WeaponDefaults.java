@@ -19,6 +19,7 @@ public final class WeaponDefaults {
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND);
     }
     public static final Map<String,Integer> DURABILITY = Map.of(
+        NativeWeaponSpec.TUGARIN_SWORD.id(),2500,
         NativeWeaponSpec.NIGHTINGALE_DAGGER.id(),700,
         NativeWeaponSpec.ANCIENT_CAROLINGIAN_SWORD.id(),90,
         NativeWeaponSpec.RESTORED_CAROLINGIAN_SWORD.id(),450,

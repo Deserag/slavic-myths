@@ -1,0 +1,16 @@
+// Explicit opt-in runtime audit. Its world, options, frames and test classes are isolated.
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+    p.sourceSets { caveFolkloreClient { java.srcDir 'tools/cave-folklore-client' } }
+    p.sourceSets.caveFolkloreClient.compileClasspath += p.sourceSets.main.output + p.sourceSets.main.compileClasspath
+    p.sourceSets.caveFolkloreClient.runtimeClasspath += p.sourceSets.main.output + p.sourceSets.main.runtimeClasspath
+    p.tasks.named('compileCaveFolkloreClientJava') { dependsOn p.tasks.named('classes') }
+    p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.caveFolkloreClient)
+} }
+gradle.projectsEvaluated {
+    def p=gradle.rootProject
+    p.neoForge.runs.client.gameDirectory=p.file('run-cave-folklore-client')
+    p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720')
+    def visualOnly=p.hasProperty('caveAuditVisualOnly')
+    p.neoForge.runs.client.systemProperty 'slavicmyths.caveAudit.visualOnly',visualOnly.toString()
+    p.neoForge.runs.client.systemProperty 'slavicmyths.caveAudit.output',p.file(visualOnly?'qa/output/cave-folklore/visual':'qa/output/cave-folklore/client').absolutePath
+}

@@ -13,6 +13,7 @@ import net.neoforged.neoforge.event.entity.living.*;
 @EventBusSubscriber(modid="slavicmyths")
 public final class BossThreat {
  private static final BossThreatLedger<Mob> ENCOUNTERS=new BossThreatLedger<>();
+ public static void clear(Mob boss){ENCOUNTERS.remove(boss);}
  public static boolean attacking(Mob b){
   return org.slavicmyths.entity.boss.BossAttackState.attacking(b);
  }

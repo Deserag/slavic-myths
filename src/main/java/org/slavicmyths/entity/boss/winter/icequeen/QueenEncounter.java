@@ -98,7 +98,7 @@ final class QueenEncounter {
   for(UUID id:stormViewers)if(!present.contains(id)){var p=w.getServer().getPlayerList().getPlayer(id);if(p!=null)restoreTime(p);}stormViewers.clear();stormViewers.addAll(present);
   if(queen.tickCount%80==0)QueenSounds.play(queen,Cue.STORM_LOOP);
  }
- private void abort(ServerLevel w){cleanup(w);inTrial=false;queen.setActive(false);queen.phase(1);queen.setHealth(queen.getMaxHealth());queen.setTarget(null);begin(IDLE);participants.clear();}
+ void abort(ServerLevel w){cleanup(w);inTrial=false;queen.setActive(false);queen.phase(1);queen.setHealth(queen.getMaxHealth());queen.setTarget(null);begin(IDLE);participants.clear();}
  private List<ServerPlayer> players(ServerLevel w){return w.getPlayers(this::participant);}
  private void face(Player p){queen.getLookControl().setLookAt(p,45,45);Vec3 d=p.position().subtract(queen.position());float yaw=(float)Math.toDegrees(Math.atan2(-d.x,d.z));queen.setYRot(yaw);queen.setYBodyRot(yaw);queen.setYHeadRot(yaw);}
  private void launch(Player p,int count){Vec3 aim=p.getEyePosition();Vec3 side=p.position().subtract(queen.position()).multiply(1,0,1).normalize().yRot((float)Math.PI/2);
@@ -124,7 +124,7 @@ final class QueenEncounter {
   if(!queen.active()){queen.getNavigation().stop();if(queen.action()==YIELD){queen.setFrame(queen.frame()+1);if(queen.frame()>=50){queen.phase(1);begin(IDLE);}}return;}
   if(anchor==null||queen.position().distanceToSqr(anchor)>QueenRules.ARENA_RADIUS*QueenRules.ARENA_RADIUS){abort(w);return;}
   Player p=victim();if(p==null){p=players(w).stream().min(Comparator.comparingDouble(queen::distanceToSqr)).orElse(null);queen.setTarget(p);}
-  if(p==null){updateStorm(w,now);if(++absent>=200)abort(w);return;}absent=0;face(p);
+  if(p==null){updateStorm(w,now);if(++absent>=200&&!org.slavicmyths.entity.boss.shared.RegionalBossRecovery.hasAttempt(queen))abort(w);return;}absent=0;face(p);
   updateStorm(w,now);
   if(queen.action()!=IDLE){
    int f=queen.frame()+1;queen.setFrame(f);int a=queen.action();

@@ -122,6 +122,10 @@ public final class ShipMovingContraption {
 
     private ShipMovingContraption(ShipBuildConfiguration modular, ListTag cargo,
             int turns, int surfaceY, ShipRigidMotion motion, boolean detached) {
+        this(modular,cargo,turns,surfaceY,motion,detached,null);
+    }
+    private ShipMovingContraption(ShipBuildConfiguration modular, ListTag cargo,
+            int turns, int surfaceY, ShipRigidMotion motion, boolean detached,Map<BlockPos,BlockState> prepared) {
         this.snapshot = null;
         this.modular = modular;
         this.firstTurn = Math.floorMod(turns, 4);
@@ -130,7 +134,7 @@ public final class ShipMovingContraption {
         this.mode = TravelMode.WATER;
         this.motion = motion;
         this.palette = new LinkedHashMap<>(
-                ShipModularBlockHull.localMotionPalette(modular, cargo));
+                prepared==null?ShipModularBlockHull.localMotionPalette(modular, cargo):prepared);
         updateDamageState();
         this.extraMass = calculateExtraMass(modular, cargo, palette);
         configureFlight();
@@ -179,11 +183,9 @@ public final class ShipMovingContraption {
             int turns, ShipBuildConfiguration configuration) {
         var pose = new ShipRigidMotion.Pose(anchor.getX() + .5D, anchor.getZ() + .5D, turns * 90D);
         var body = new ShipMovingContraption(configuration, new ListTag(), turns, anchor.getY(),
-                new ShipRigidMotion(pose, collisionRadius(configuration)+4D), true);
+                new ShipRigidMotion(pose, collisionRadius(configuration)+4D), true,
+                org.slavicmyths.marine.cursedship.CursedShipHull.preparedPalette());
         body.cursed = true;
-        var decorated = org.slavicmyths.marine.cursedship.CursedShipHull.decorate(configuration, body.palette);
-        body.palette.clear();
-        body.palette.putAll(decorated);
         return ShipMovingClearance.clearPose(level, pose, anchor.getY(), body.palette) ? body : null;
     }
 

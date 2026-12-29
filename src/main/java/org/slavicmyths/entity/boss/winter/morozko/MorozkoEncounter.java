@@ -29,6 +29,7 @@ final class MorozkoEncounter {
  private int stormTicks,enhancedTicks;
  private Vec3 stormCenter;
  private final Set<UUID> children=new HashSet<>();
+ void recover(){cleanup();stageAge=stormTicks=enhancedTicks=0;finalStorm=false;stormCenter=null;boss.battleTicks=boss.absent=0;Arrays.fill(boss.ready,0);boss.action(0);boss.setPhase(0);boss.trialBar().setProgress(1);}
  void tick(ServerLevel w){
  if(boss.tickCount%12==0&&boss.getDeltaMovement().horizontalDistanceSqr()>.0005&&boss.onGround())FrostContent.sound(boss,"step");
  boss.setAge(boss.age()+1);stageAge++;
@@ -38,7 +39,7 @@ final class MorozkoEncounter {
  boss.battleTicks++;int next=FrostRules.phase(boss.getHealth(),boss.getMaxHealth());boss.setPhase(next);boss.trialBar().setProgress(boss.getHealth()/boss.getMaxHealth());
  if(boss.tickCount%20==0)FrostVisuals.ring(w,boss.position(),8,.08,16);
  if(boss.tickCount%4==0){var targets=boss.targets();var d=FrostLedger.get(w);var parts=d.session(boss.session).getCompound("Participants");boolean present=false;for(var e:targets){if(e instanceof ServerPlayer p){present=true;boss.trialBar().addPlayer(p);var row=parts.getCompound(p.getUUID().toString());row.putInt("Active",row.getInt("Active")+4);parts.put(p.getUUID().toString(),row);}double distance=Math.sqrt(FrostWorld.bboxDistance(boss.position().add(0,1,0),e.getBoundingBox()));double rate=FrostRules.rate(distance)*(enhancedTicks>0?1.5:1)*(e instanceof ServerPlayer?1:.5);if(rate>0)FrostCold.aura(e,rate*(boss.hasLineOfSight(e)?1:.5)/5,boss);if(stormTicks>0&&e.position().distanceToSqr(stormCenter)<=144&&boss.hasLineOfSight(e))FrostCold.aura(e,(e instanceof ServerPlayer?.4:.2),boss);}
- d.session(boss.session).put("Participants",parts);d.setDirty();for(var p:new ArrayList<>(boss.trialBar().getPlayers()))if(!boss.candidate(p))boss.trialBar().removePlayer(p);if(present)boss.absent=0;else boss.absent+=4;if(boss.absent>600){for(var p:boss.trialBar().getPlayers())p.sendSystemMessage(FrostContent.text("cancel"));FrostLedger.get(w).session(boss.session).putBoolean("Cancelled",true);boss.cleanup();boss.discard();return;}
+ d.session(boss.session).put("Participants",parts);d.setDirty();for(var p:new ArrayList<>(boss.trialBar().getPlayers()))if(!boss.candidate(p))boss.trialBar().removePlayer(p);if(present)boss.absent=0;else boss.absent+=4;if(boss.absent>600&&!org.slavicmyths.entity.boss.shared.RegionalBossRecovery.hasAttempt(boss)){for(var p:boss.trialBar().getPlayers())p.sendSystemMessage(FrostContent.text("cancel"));FrostLedger.get(w).session(boss.session).putBoolean("Cancelled",true);boss.cleanup();boss.discard();return;}
  var t=targets.stream().filter(boss::hasLineOfSight).min(Comparator.comparingDouble(boss::distanceToSqr)).orElse(null);boss.setTarget(t);}
  if(enhancedTicks>0)enhancedTicks--;
  if(stormTicks>0){stormTicks--;if(boss.tickCount%4==0)FrostVisuals.storm(w,stormCenter,12);if(stormTicks%80==0)FrostContent.sound(boss,"blizzard_loop");}

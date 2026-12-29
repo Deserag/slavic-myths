@@ -20,7 +20,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import org.slavicmyths.underground.*;
 public final class UndergroundClient {
- @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(UndergroundMobs.PODZEMNIK.get(),c->new Renderer<>(c,0));e.registerEntityRenderer(UndergroundMobs.KLADOVIK.get(),c->new Renderer<>(c,2));e.registerEntityRenderer(UndergroundMobs.LARGE.get(),c->new Renderer<>(c,3));e.registerEntityRenderer(UndergroundMobs.STONE.get(),c->new ThrownItemRenderer<>(c,1.2F,false));e.registerEntityRenderer(UndergroundMobs.SPIKE.get(),SpikeRenderer::new);}
+ @SubscribeEvent public static void renderers(EntityRenderersEvent.RegisterRenderers e){e.registerEntityRenderer(UndergroundMobs.PODZEMNIK.get(),c->new Renderer<>(c,0));e.registerEntityRenderer(UndergroundMobs.KLADOVIK.get(),c->new Renderer<>(c,2));e.registerEntityRenderer(UndergroundMobs.LARGE.get(),c->new Renderer<>(c,3));e.registerEntityRenderer(UndergroundMobs.STONE.get(),c->new ThrownItemRenderer<>(c,1.2F,false));e.registerEntityRenderer(UndergroundMobs.SPIKE.get(),SpikeRenderer::new);CaveFolkloreClient.register(e);}
  public static final class Model<T extends EncounterMob> extends EntityModel<T> implements ArmedModel {
   final ModelPart root,body,head,right,left,rf,lf,legR,legL,jaw,held;final int kind;
   Model(int kind){this.kind=kind;root=mesh(kind);body=root.getChild("body");head=body.getChild("head");right=body.getChild("right_arm");left=body.getChild("left_arm");rf=right.getChild("forearm");lf=left.getChild("forearm");legR=root.getChild("right_leg");legL=root.getChild("left_leg");jaw=head.getChild("jaw");held=rf.getChild("held_stone");}

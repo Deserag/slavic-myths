@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:leather",
+    "minecraft:rabbit_hide",
+    "minecraft:feather",
+    "minecraft:bone",
+    "minecraft:ink_sac",
+    "minecraft:glow_ink_sac",
+    "slavicmyths:large_animal_bone",
+    "slavicmyths:goat_hide",
+    "slavicmyths:jackal_hide",
+    "slavicmyths:jackal_fang",
+    "slavicmyths:salamander_hide",
+    "slavicmyths:crab_claw"
+  ]
+}

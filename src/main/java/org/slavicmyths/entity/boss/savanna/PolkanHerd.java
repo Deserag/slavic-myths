@@ -11,6 +11,15 @@ final class PolkanHerd extends SavedData {
     @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider lookup){CompoundTag r=new CompoundTag();records.forEach((id,row)->r.put(id.toString(),row.copy()));n.put("Herds",r);return n;}
     void register(UUID leader,List<SavannaAnimal> guards){CompoundTag row=new CompoundTag();for(int i=0;i<guards.size();i++)row.putUUID("Guard"+i,guards.get(i).getUUID());records.put(leader,row);setDirty();}
     boolean exists(UUID leader){return records.containsKey(leader);}
+    /** Saved positions also reserve encounters in chunks that are currently unloaded. */
+    boolean occupied(UUID except,net.minecraft.core.BlockPos position){
+        return records.entrySet().stream().anyMatch(e->!e.getKey().equals(except)&&!e.getValue().getBoolean("Ended")&&!e.getValue().getBoolean("Dungeon")&&e.getValue().contains("Position")&&net.minecraft.core.BlockPos.of(e.getValue().getLong("Position")).distSqr(position)<=128*128);
+    }
+    void track(Polkan leader){
+        var row=records.get(leader.getUUID());if(row==null||row.getBoolean("Ended"))return;
+        long position=leader.blockPosition().asLong();boolean dungeon=org.slavicmyths.dungeon.DungeonGuardians.guardian(leader);
+        if(!row.contains("Position")||row.getLong("Position")!=position||row.getBoolean("Dungeon")!=dungeon){row.putLong("Position",position);row.putBoolean("Dungeon",dungeon);setDirty();}
+    }
     boolean ended(UUID leader){return records.containsKey(leader)&&records.get(leader).getBoolean("Ended");}
     boolean member(UUID leader,UUID guard,int slot){CompoundTag row=records.get(leader);return row!=null&&slot>=0&&slot<Polkan.HERD_SIZE&&row.hasUUID("Guard"+slot)&&row.getUUID("Guard"+slot).equals(guard);}
     void finish(UUID leader){CompoundTag row=records.get(leader);if(row!=null){row.putBoolean("Ended",true);setDirty();}}

@@ -1,0 +1,12 @@
+{
+  "basis": "Owner request: straight held Tugarin blades; keep existing grip, guard, materials, icon and hand transforms",
+  "grip_sha256": "a79e0a346e4f6025430e7d44859180e206e113312ef64b1879bbb0eac4a10701",
+  "display_sha256": "5705ff929b466ab3e08691230cda915edf5e81438cb4040202e20376a7eaecfe",
+  "textures_sha256": "cbbf91bc29fc18b269cfb85f293421555793fb96717c3c5846774a48cd396a41",
+  "png_sha256": {
+    "src/main/resources/assets/slavicmyths/textures/item/myth_redesign/tugarin_sword.png": "cd5fb6404c98c8fa2a6b1e182e63a37c831a58bdc0473eb6f4879158a8a7c47e",
+    "src/main/resources/assets/slavicmyths/textures/item/myth_redesign/held_palette.png": "14d3f4d192e3ba53d0febdff716793de7a5e14900878aecbf539d1fca02e2a9d",
+    "src/main/resources/assets/slavicmyths/textures/entity/tugarin_phase1.png": "e7d2c7f6a7e7d5b54da40d5670ebff89f210abfe03141883f3453535acbded74"
+  },
+  "boss_parts_sha256": "465d9b1c6083b31534b23fccbf3326c24d1927fe3f96b35bf6686312fa5ef55e"
+}

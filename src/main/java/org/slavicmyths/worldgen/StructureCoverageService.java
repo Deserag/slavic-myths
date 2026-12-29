@@ -50,7 +50,7 @@ public final class StructureCoverageService {
  private static int footprintBoxes;private static long footprintHits,footprintMisses;
  public record FootprintStats(int plans,int boxes,long hits,long misses){}
  public static FootprintStats footprintStats(){synchronized(FOOTPRINTS){return new FootprintStats(FOOTPRINTS.size(),footprintBoxes,footprintHits,footprintMisses);}}
- public static void clearFootprints(){synchronized(FOOTPRINTS){FOOTPRINTS.clear();footprintBoxes=0;footprintHits=0;footprintMisses=0;}}
+ public static void clearFootprints(){synchronized(FOOTPRINTS){FOOTPRINTS.clear();footprintBoxes=0;footprintHits=0;footprintMisses=0;}synchronized(RAW_HEIGHTS){RAW_HEIGHTS.clear();rawHeightHits=0;rawHeightMisses=0;}}
  /** Only immutable-by-convention collision boxes are retained, never mutable placed pieces or world data.
   * Same input gives the same accepted plan; cache bounds are 2048 plans / 100000 boxes across all workers.
   * Generation happens outside the lock, so native worldgen workers never wait for one large plan.
@@ -64,6 +64,17 @@ public final class StructureCoverageService {
  }
 
  private record Column(int x,int z,net.minecraft.world.level.levelgen.Heightmap.Types type){}
+ private record RawHeight(Object generator,Object random,int minY,int maxY,int x,int z,net.minecraft.world.level.levelgen.Heightmap.Types type){}
+ // Raw vanilla noise is immutable for these inputs. Adjacent structure plans and
+ // workers often repeat the same columns after their invocation-local cache ends.
+ // Retain numbers only, with bounded memory and the existing unload/reload cleanup.
+ private static final Map<RawHeight,Integer> RAW_HEIGHTS=new LinkedHashMap<>(4096,.75f,true);
+ private static long rawHeightHits,rawHeightMisses;
+ public record RawHeightStats(int columns,long hits,long misses){}
+ public static RawHeightStats rawHeightStats(){synchronized(RAW_HEIGHTS){return new RawHeightStats(RAW_HEIGHTS.size(),rawHeightHits,rawHeightMisses);}}
+ private static RawHeight rawKey(Object generator,Object random,net.minecraft.world.level.LevelHeightAccessor height,int x,int z,net.minecraft.world.level.levelgen.Heightmap.Types type){return new RawHeight(generator,random,height.getMinBuildHeight(),height.getMaxBuildHeight(),x,z,type);}
+ private static Integer rawHeight(RawHeight key){synchronized(RAW_HEIGHTS){var value=RAW_HEIGHTS.get(key);if(value==null)rawHeightMisses++;else rawHeightHits++;return value;}}
+ private static void rememberHeight(RawHeight key,int value){synchronized(RAW_HEIGHTS){RAW_HEIGHTS.put(key,value);while(RAW_HEIGHTS.size()>32768)RAW_HEIGHTS.remove(RAW_HEIGHTS.keySet().iterator().next());}}
  /** Cache belongs to one generation invocation, never a world or a global tick loop. */
  public static final class TerrainSamples implements AutoCloseable{
   private final net.minecraft.world.level.levelgen.structure.Structure.GenerationContext context;
@@ -80,13 +91,14 @@ public final class StructureCoverageService {
   var active=ACTIVE_SAMPLES.get();
   if(active==null||active.context.chunkGenerator()!=generator||active.context.randomState()!=random||active.context.heightAccessor().getMinBuildHeight()!=height.getMinBuildHeight()||active.context.heightAccessor().getMaxBuildHeight()!=height.getMaxBuildHeight())return generator.getBaseHeight(x,z,type,height,random);
   var key=new Column(x,z,type);var saved=active.columns.get(key);if(saved!=null)return saved;
+  if(generator instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator){var shared=rawHeight(rawKey(generator,random,height,x,z,type));if(shared!=null){if(active.columns.size()<8192)active.columns.put(key,shared);return shared;}}
   // Both raw heightmaps come from the same vanilla noise column. Reuse that column
   // instead of rebuilding NoiseChunk twice; never substitute approximate climate heights.
   if(generator instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator&&(type==net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG||type==net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG)){
    var column=generator.getBaseColumn(x,z,height,random);if(column==null)return generator.getBaseHeight(x,z,type,height,random);int requested=height.getMinBuildHeight();
    for(var map:List.of(net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG)){
     int result=height.getMinBuildHeight();for(int y=height.getMaxBuildHeight()-1;y>=height.getMinBuildHeight();y--)if(map.isOpaque().test(column.getBlock(y))){result=y+1;break;}
-    if(active.columns.size()<8192)active.columns.put(new Column(x,z,map),result);if(map==type)requested=result;
+    if(active.columns.size()<8192)active.columns.put(new Column(x,z,map),result);rememberHeight(rawKey(generator,random,height,x,z,map),result);if(map==type)requested=result;
    }
    return requested;
   }
@@ -101,7 +113,11 @@ public final class StructureCoverageService {
   var active=ACTIVE_SAMPLES.get();
   if(active==null||active.context.chunkGenerator()!=generator||active.context.randomState()!=random||active.context.heightAccessor().getMinBuildHeight()!=height.getMinBuildHeight()||active.context.heightAccessor().getMaxBuildHeight()!=height.getMaxBuildHeight())return generator.getBaseHeight(x,z,type,height,random);
   var key=new Column(x,z,type);var saved=active.columns.get(key);if(saved!=null)return saved;
+  boolean raw=generator instanceof net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+  var global=raw?rawKey(generator,random,height,x,z,type):null;
+  if(raw){var shared=rawHeight(global);if(shared!=null){if(active.columns.size()<8192)active.columns.put(key,shared);return shared;}}
   int result=generator.getBaseHeight(x,z,type,height,random);
+  if(raw)rememberHeight(global,result);
   if(active.columns.size()<8192)active.columns.put(key,result);
   return result;
  }
@@ -130,7 +146,7 @@ public final class StructureCoverageService {
      int radius=rings[ring];if(radius>maxRadius)continue;int[] direction=directions[(rotation+n)%8];
      int step=direction[0]!=0&&direction[1]!=0?(int)Math.floor(radius/Math.sqrt(2)):radius;
      int x=(context.chunkPos().x<<4)+step*direction[0],z=(context.chunkPos().z<<4)+step*direction[1];
-     int y=baseHeight(context.chunkGenerator(),x,z,net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState());
+     int y=singleBaseHeight(context.chunkGenerator(),x,z,net.minecraft.world.level.levelgen.Heightmap.Types.OCEAN_FLOOR_WG,context.heightAccessor(),context.randomState());
      var biome=context.biomeSource().getNoiseBiome(x>>2,y>>2,z>>2,context.randomState().sampler());
      if(!structure.biomes().contains(biome)){note(Rejection.INVALID_BIOME,"sampleY",y);continue;}
      if(structure.biomes().contains(biome)){next=new net.minecraft.core.BlockPos(x,y,z);return true;}

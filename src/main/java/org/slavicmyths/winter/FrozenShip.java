@@ -37,7 +37,7 @@ public final class FrozenShip {
     private static final Map<ServerLevel,Set<Long>> REJECTED=new WeakHashMap<>();
     private static final Set<ServerLevel> FAILED_PENDING=Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<ServerLevel,Integer> LOOKAHEAD=new WeakHashMap<>();
-    static final int LOOKAHEAD_DISTANCE=1024, MIN_APPROACH_DISTANCE=64;
+    static final int LOOKAHEAD_DISTANCE=1536, MIN_APPROACH_DISTANCE=512;
     private static final class Plan {
         static final byte[] DATA=load();
         static final Set<BlockPos> REMOVED=Set.of(
@@ -174,13 +174,13 @@ public final class FrozenShip {
     /** Look for prospective captain cells before their chunks enter the player's view distance.
      * Noise sampling is independent of loaded chunks; SiteChunks performs bounded pre-generation. */
     private static boolean queueAhead(ServerLevel world){
-        int start=LOOKAHEAD.getOrDefault(world,0),total=25*81;
+        int start=LOOKAHEAD.getOrDefault(world,0),total=49*81;
         int cursor=start;
         long deadline=System.nanoTime()+2_000_000L;
         for(int attempt=0;attempt<96&&System.nanoTime()<deadline;attempt++){
             int index=cursor;cursor=(cursor+1)%total;
-            int cellIndex=index%25,sample=index/25;
-            int dx=cellIndex%5-2,dz=cellIndex/5-2;
+            int cellIndex=index%49,sample=index/49;
+            int dx=cellIndex%7-3,dz=cellIndex/7-3;
             int ox=sample==0?0:((sample-1)%9-4)*16;
             int oz=sample==0?0:((sample-1)/9-4)*16;
             // The last duplicate center sample is harmless; the scan repeats across ticks.

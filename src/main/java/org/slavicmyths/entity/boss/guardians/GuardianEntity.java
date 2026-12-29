@@ -54,6 +54,13 @@ public abstract class GuardianEntity extends PathfinderMob implements Enemy {
  @Override public void tick(){super.tick();GuardianEncounter.tick(this);}
  void incrementEncounterAge(){entityData.set(AGE,age()+1);}
  void restoreEncounterHealth(){super.setHealth(getMaxHealth());}
+    public void recoverAfterPartyDefeat(){
+        clearHazards();setTarget(null);bar.removeAllPlayers();bar.setProgress(1);absent=0;
+        if(instance!=null&&level() instanceof ServerLevel w){
+            state(GuardianCombatRules.IDLE);
+            var ledger=GuardianLedger.get(w);ledger.stage(instance,"READY");ledger.row(instance).putFloat("Health",getHealth());ledger.setDirty();
+        }
+    }
  void advancePurificationScene(){if(scene){sceneAge++;entityData.set(SCENE_AGE,sceneAge);entityData.set(SCENE,true);if(tickCount%4==0)particle(water?net.minecraft.core.particles.ParticleTypes.GLOW:net.minecraft.core.particles.ParticleTypes.FLAME,position().add(0,1.8,0),4);if(sceneAge>=GuardianCombatRules.PURIFY_SCENE)complete();}}
  /** Spawn eggs and /summon get a real local encounter rather than disappearing. */
  void standalone(ServerLevel w){configure(getUUID(),GuardianLedger.get(w).standalone(getUUID(),blockPosition(),water));}

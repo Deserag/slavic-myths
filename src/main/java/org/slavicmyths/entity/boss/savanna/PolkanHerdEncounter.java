@@ -27,7 +27,8 @@ final class PolkanHerdEncounter {
     static boolean spawn(Polkan owner,ServerLevel w,ServerPlayer summoner,boolean herdCreated,Runnable created){
         boolean dungeon=org.slavicmyths.dungeon.DungeonGuardians.guardian(owner);
         if(herdCreated||PolkanHerd.get(w).exists(owner.getUUID())||!dungeon&&!w.canSeeSky(owner.blockPosition())||!w.noCollision(owner))return false;
-        if(summoner==null&&!dungeon&&!w.getEntitiesOfClass(Polkan.class,owner.getBoundingBox().inflate(128),p->p!=owner&&p.isAlive()).isEmpty())return false;
+        if(!dungeon&&PolkanHerd.get(w).occupied(owner.getUUID(),owner.blockPosition()))return false;
+        if(!dungeon&&!w.getEntitiesOfClass(Polkan.class,owner.getBoundingBox().inflate(128),p->p!=owner&&p.isAlive()).isEmpty())return false;
         List<SavannaAnimal> guards=new ArrayList<>();
         for(int i=0;i<HERD_SIZE;i++){
             SavannaAnimal a=ModEntities.POLKAN_TARPAN.get().create(w);if(a==null)return false;boolean found=false;
@@ -43,6 +44,6 @@ final class PolkanHerdEncounter {
             a.polkanOwner=owner.getUUID();a.polkanSlot=i;a.setHealth(50);guards.add(a);
         }
         List<SavannaAnimal> added=new ArrayList<>();for(SavannaAnimal a:guards){if(!w.addFreshEntity(a)){added.forEach(Entity::discard);return false;}added.add(a);}
-        PolkanHerd.get(w).register(owner.getUUID(),guards);created.run();return true;
+        PolkanHerd.get(w).register(owner.getUUID(),guards);PolkanHerd.get(w).track(owner);created.run();return true;
     }
 }

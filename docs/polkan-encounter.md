@@ -1,5 +1,7 @@
 # Polkan — savanna tier 7
 
+- Death budgets and in-place recovery (owner update): [regional boss attempts](regional-boss-attempts.md). Solo: four deaths; party: six pooled deaths. Recovery never creates another Polkan.
+
 - 1400 HP, 18 armor, 6 toughness, 90% knockback resistance. Leader-only bossbar.
 - Neutral roaming encounter: 8 persistent guards (50 HP each); no attack on mere approach. Retaliation against actual aggressors only.
 - Phases: >70%, 35–70%, <=35% or six guard losses. Last phase +20% damage, +15% navigation speed and 25% shorter ordinary cooldowns.

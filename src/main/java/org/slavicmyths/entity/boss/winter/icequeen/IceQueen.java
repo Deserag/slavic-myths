@@ -63,6 +63,7 @@ public final class IceQueen extends net.minecraft.world.entity.monster.Monster i
  @Override public boolean isAlliedTo(Entity e){return e instanceof QueenMinion m&&m.ownedBy(this)||super.isAlliedTo(e);}
  public boolean valid(Player p){return encounter.valid(p);}
  public boolean participant(Player p){return encounter.participant(p);}
+ public void recoverAfterPartyDefeat(){if(level() instanceof ServerLevel w)encounter.abort(w);}
  public Player victim(){return encounter.victim();}
  @Override protected InteractionResult mobInteract(Player p,InteractionHand h){return encounter.interact(p,h);}
  void startTrial(Player p){encounter.startTrial(p);}

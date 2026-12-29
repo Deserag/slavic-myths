@@ -14,7 +14,11 @@ public final class BuyanOceanSite {
    if(!world.getWorldBorder().isWithinBounds(new BlockPos(px,sea,pz)))return false;
    var biome=generator.getBiomeSource().getNoiseBiome(px>>2,sea>>2,pz>>2,random.sampler());
    if(!biome.is(BiomeTags.IS_OCEAN))return false;
-   if(generator.getBaseHeight(px,pz,Heightmap.Types.OCEAN_FLOOR_WG,world,random)>=sea-2)return false;
+  }
+  // Reject land/coast candidates before evaluating expensive noise-height columns.
+  for(int x=-extent;x<=extent;x+=64)for(int z=-extent;z<=extent;z+=64){
+   if((long)x*x+(long)z*z>(long)extent*extent)continue;
+   if(generator.getBaseHeight(cx+x,cz+z,Heightmap.Types.OCEAN_FLOOR_WG,world,random)>=sea-2)return false;
   }
   return true;
  }
