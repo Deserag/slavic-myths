@@ -37,7 +37,7 @@ public final class TrialGearLoot {
     private static final List<Entry> SAVANNA_ARMOR=List.of(ordinary("steppe_helmet"),ordinary("steppe_chestplate"),ordinary("steppe_leggings"),ordinary("steppe_boots"));
     // Snow armor belongs to the protected queen progression, so the winter armor pool stays empty.
     // The basilisk helmet, Hala/Indrik weapons and Hala-dependent desert helmet are deliberately absent.
-    private static final int[] GEAR_CHANCE={5,15,30}, BOSS_SHARE={0,10,20};
+    private static final int[] GEAR_CHANCE={2,6,16}, BOSS_SHARE={0,10,20};
     private static final int[] ENCHANT_CHANCE={20,45,80}, SOCKET_ONE={10,35,70},
         SOCKET_TWO={0,10,35}, SOCKET_THREE={0,0,10}, INSTALLED={10,30,50};
     public static boolean allowedBoss(String id){

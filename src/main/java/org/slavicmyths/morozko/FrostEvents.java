@@ -17,7 +17,12 @@ public final class FrostEvents {
  // Aiming the staff at an entity uses the weapon instead of trading/inspecting it.
  @SubscribeEvent(priority=EventPriority.HIGHEST) public static void staffInteract(PlayerInteractEvent.EntityInteract e){if(e.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&e.getItemStack().is(FrostContent.STAFF.get())){e.setCanceled(true);e.setCancellationResult(FrostContent.STAFF.get().use(e.getLevel(),e.getEntity(),e.getHand()).getResult());}}
  @SubscribeEvent(priority=EventPriority.HIGHEST) public static void staffInteractAt(PlayerInteractEvent.EntityInteractSpecific e){if(e.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND&&e.getItemStack().is(FrostContent.STAFF.get())){e.setCanceled(true);e.setCancellationResult(FrostContent.STAFF.get().use(e.getLevel(),e.getEntity(),e.getHand()).getResult());}}
- @SubscribeEvent public static void mirrorFriendly(LivingIncomingDamageEvent e){if(e.getSource().getEntity() instanceof PlayerDouble c&&!c.allowedTarget(e.getEntity()))e.setCanceled(true);}
+ @SubscribeEvent public static void mirrorFriendly(LivingIncomingDamageEvent e){if(!(e.getSource().getEntity() instanceof PlayerDouble c))return;
+  if(!c.allowedTarget(e.getEntity())){e.setCanceled(true);return;}
+  if(e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow){
+   var data=arrow.getPersistentData();
+   if(data.hasUUID("FrostMirrorTarget")&&!e.getEntity().getUUID().equals(data.getUUID("FrostMirrorTarget")))e.setCanceled(true);
+  }}
  @SubscribeEvent(priority=EventPriority.LOWEST) public static void clamp(LivingDamageEvent.Pre e){if(e.getEntity() instanceof Morozko b&&!(b instanceof IceDouble)&&b.fighting())e.setNewDamage(FrostRules.clampedDamage(b.getHealth(),b.getMaxHealth(),e.getNewDamage()));}
  @SubscribeEvent public static void damage(LivingDamageEvent.Post e){
   if(e.getNewDamage()<=0||e.getEntity().level().isClientSide)return;
@@ -54,7 +59,10 @@ public final class FrostEvents {
  @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p){p.getPersistentData().remove(FrostCold.KEY);FrostLedger.get(p.serverLevel()).collect(p);FrostLedger.get(p.serverLevel()).progress(p);FrostNetwork.send(p);}}
  private static void leave(ServerPlayer p){FrostCold.stop(p);p.getPersistentData().remove(FrostCold.KEY);FrostSkills.stopStream(p);for(var c:FrostSkills.copies(p))c.discard();}
  @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
- @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
- @SubscribeEvent public static void death(LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
+ @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){
+  if(e.getEntity() instanceof ServerPlayer p){leave(p);FrostNetwork.send(p);}
+ }
+ @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p){leave(p);FrostNetwork.send(p);}}
+ @SubscribeEvent public static void death(LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p){leave(p);FrostNetwork.send(p);}}
  private FrostEvents(){}
 }

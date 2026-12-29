@@ -205,27 +205,35 @@ public final class DungeonRecords extends SavedData {
             List<DungeonPlan.Box> rooms=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.SECRET||b.kind()==DungeonPlan.Kind.SHRINE||b.kind()==DungeonPlan.Kind.HALL).toList());
             Collections.shuffle(rooms,rng);int target=2+rng.nextInt(2);
             if(rooms.size()<target){List<DungeonPlan.Box> backup=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.PILLARS).toList());Collections.shuffle(backup,rng);rooms.addAll(backup);}
-            for(int i=0;i<Math.min(rooms.size(),target);i++){int tier=i==0&&f.index()==plan.floors.size()-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;result.add(new CasketRoom(rooms.get(i),tier));}
+            // Preserve the original room order and tier rolls for existing worlds.
+            int original=Math.min(rooms.size(),target);
+            for(int i=0;i<original;i++){int tier=i==0&&f.index()==plan.floors.size()-1?2:rng.nextInt(100)<(f.index()==0?80:50)?0:1;result.add(new CasketRoom(rooms.get(i),tier));}
+            var extra=new ArrayList<>(f.rooms().stream().filter(b->b.kind()==DungeonPlan.Kind.SECRET
+                ||b.kind()==DungeonPlan.Kind.SHRINE||b.kind()==DungeonPlan.Kind.HALL||b.kind()==DungeonPlan.Kind.PILLARS).toList());
+            extra.removeAll(rooms.subList(0,original));
+            Collections.shuffle(extra,rng);
+            for(int i=0;i<Math.min(extra.size(),5-original);i++)
+                result.add(new CasketRoom(extra.get(i),i==1?1:0));
         }return List.copyOf(result);
     }
     private void placeCaskets(ServerLevel w,Site s){
         if(!TrialRegionalLoot.ready(s.plan.region))return;
         for(var room:plannedCaskets(s.plan))placeRoomCasket(w,s,room.room(),room.tier());
     }
-    /** Keep the agreed random rolls, limit the carry-over to one spare per type, and top up deficits once on gate completion. */
+    /** Keep the agreed random rolls, cap drops at the planned number per type, and top up deficits once on gate completion. */
     public List<TrialRewardRules.Key> keyRewards(net.minecraft.world.entity.LivingEntity mob,List<TrialRewardRules.Key> rolled){
         for(Site site:sites){
             boolean guardian=DungeonGuardians.guardian(mob);
             if(guardian?!site.origin.equals(BlockPos.of(mob.getPersistentData().getLong(DungeonGuardians.ORIGIN))):!site.plan.boxes.stream().anyMatch(b->b.contains(mob.blockPosition().getX()-site.origin.getX(),mob.blockPosition().getY()-site.origin.getY(),mob.blockPosition().getZ()-site.origin.getZ())))continue;
             if(!site.complete||!TrialRegionalLoot.ready(site.plan.region))continue;
             int[] need=new int[3];for(var room:plannedCaskets(site.plan))need[room.tier()]++;
-            int[] paid=awardedKeys.computeIfAbsent(site.origin.asLong(),key->new int[3]);var result=new ArrayList<TrialRewardRules.Key>();for(var key:rolled)if(paid[key.ordinal()]<need[key.ordinal()]+1){result.add(key);paid[key.ordinal()]++;}
+            int[] paid=awardedKeys.computeIfAbsent(site.origin.asLong(),key->new int[3]);var result=new ArrayList<TrialRewardRules.Key>();for(var key:rolled)if(paid[key.ordinal()]<need[key.ordinal()]){result.add(key);paid[key.ordinal()]++;}
             boolean complete=guardian&&site.plan.floors.stream().allMatch(f->{var fight=site.fights.get(f.index());return fight!=null&&fight.cleared();});
             if(complete&&settledKeyBudgets.add(site.origin.asLong())){
                 for(var key:TrialRewardRules.Key.values())while(paid[key.ordinal()]<need[key.ordinal()]){result.add(key);paid[key.ordinal()]++;}
             }
             setDirty();return List.copyOf(result);
-        }return rolled;
+        }return List.of();
     }
     // Keep the legacy first anchor. Alternatives are fixed, not a new random roll.
     // Scan persisted positions before testing loaded blocks so a claimed fallback cannot respawn.

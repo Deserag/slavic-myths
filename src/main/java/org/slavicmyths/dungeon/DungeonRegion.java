@@ -18,7 +18,6 @@ public enum DungeonRegion {
     static final List<String> DESERT_REGIONAL_V3 = List.of("hala", "indrik_zmey", "storm_idol");
     private static final List<String> SECRET = List.of("kladovik");
     private static final List<String> OPTIONAL = List.of("large_podzemnik", "kladovik", "fire_serpent");
-    private static final List<String> ROAMING = List.of("podzemnik", "large_podzemnik", "ovinnik", "fire_serpent");
 
     private final String id;
     private final List<String> gateRoster;
@@ -53,7 +52,12 @@ public enum DungeonRegion {
     }
 
     public List<String> roamingRoster() {
-        return regionalOptional.isEmpty() ? ROAMING : regionalOptional;
+        // Only wandering encounters change. Keep the same number of rooms and gate bosses.
+        return switch (this) {
+            case DESERT, BADLANDS -> List.of("podzemnik","large_podzemnik","ovinnik","fire_serpent","upyr","nav","kurgan_druzhinnik");
+            case WINTER -> List.of("northern_wolverine","upyr","nav","kurgan_druzhinnik");
+            case SAVANNA -> List.of("persian_leopard","upyr","nav","kurgan_druzhinnik");
+        };
     }
 
     /** Substitute gate bosses only after the common graph is generated. */

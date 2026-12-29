@@ -26,7 +26,10 @@ public final class NightEvents {
  @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e){if(e.getEntity() instanceof ServerPlayer p){leave(p);var d=NightLedger.get(p.serverLevel());d.collect(p);d.progress(p);NightNetwork.send(p);}}
  public static void leave(ServerPlayer p){for(String key:new ArrayList<>(p.getPersistentData().getCompound("Night192Effects").getAllKeys()))try{NightEffects.clear(p,UUID.fromString(key));}catch(IllegalArgumentException ignored){}NightStatus.clearAll(p);NightCombat.cancel(p);p.getPersistentData().remove("Night192Casts");for(var r:p.serverLevel().getEntitiesOfClass(NightRaven.class,p.getBoundingBox().inflate(64),r->p.getUUID().equals(r.owner)))r.discard();}
  @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
- @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
- @SubscribeEvent public static void death(LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p)leave(p);}
+ @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){
+  if(e.getEntity() instanceof ServerPlayer p){leave(p);NightNetwork.send(p);}
+ }
+ @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent e){if(e.getEntity() instanceof ServerPlayer p){leave(p);NightNetwork.send(p);}}
+ @SubscribeEvent public static void death(LivingDeathEvent e){if(e.getEntity() instanceof ServerPlayer p){leave(p);NightNetwork.send(p);}}
  private NightEvents(){}
 }

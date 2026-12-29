@@ -70,9 +70,9 @@ public final class MageSummons {
         LivingEntity t=MageCombat.focused(p);
         if(t!=null&&!MageCombat.targetLegal(p,t))t=null;
         if(t!=null&&t.distanceToSqr(p)>48*48)t=null;
+        if(mob.distanceToSqr(p)>24*24&&mob.tickCount%20==0){Vec3 safe=FrostWorld.safe(level,p.position().add(2,0,2),mob.getBbWidth(),mob.getBbHeight(),4);if(safe!=null)mob.setPos(safe);}
         Vec3 dest=t==null?p.position():t.position();
         double distance=mob.position().distanceTo(dest);
-        if(mob.distanceToSqr(p)>24*24&&mob.tickCount%20==0){Vec3 safe=FrostWorld.safe(level,p.position().add(2,0,2),mob.getBbWidth(),mob.getBbHeight(),4);if(safe!=null)mob.setPos(safe);}
         if(distance>(t==null?3:2)){
             Vec3 delta=dest.subtract(mob.position());Vec3 step=new Vec3(delta.x,0,delta.z).normalize().scale(.24);
             mob.move(MoverType.SELF,step);

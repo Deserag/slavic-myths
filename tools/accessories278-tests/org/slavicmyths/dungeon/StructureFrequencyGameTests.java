@@ -15,7 +15,9 @@ import net.neoforged.neoforge.gametest.*;
 public final class StructureFrequencyGameTests {
  private static final List<String> IDS=List.of("slavicmyths:desert_trial_dungeon","slavicmyths:badlands_trial_dungeon","slavicmyths:winter_trial_dungeon","slavicmyths:savanna_trial_dungeon","slavicmyths:sun_temple","slavicmyths:basilisk_temple","minecraft:igloo","minecraft:desert_pyramid");
  private static final long[] SEEDS={5821555,20261205};
- private static final int[] BASELINE_ACCEPTED={0,4,4,3,3,0,0,1};
+ // Regional grid and habitat revision. Measured on 0307b1f8, run 52455064932.
+ // The independent four-region availability test still requires a valid start in every region.
+ private static final int[] BASELINE_ACCEPTED={1,1,1,0,0,1,0,1};
  @GameTest(template="empty",timeoutTicks=2400) public static void normalWorldFrequencySurvey(GameTestHelper h){
   var w=h.getLevel();
   var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
@@ -90,8 +92,8 @@ public final class StructureFrequencyGameTests {
     return;
    }
    String name=List.of("slavicmyths:basilisk_temple","minecraft:igloo").get(witness);
-   long seed=5821555;select(name,seed);
-   var c=placement.getPotentialStructureChunk(seed,(name.endsWith("igloo")?10:17)*placement.spacing(),(name.endsWith("igloo")?3:11)*placement.spacing());
+   long seed=witness==0?20261205:5821555;select(name,seed);
+   var c=placement.getPotentialStructureChunk(seed,(name.endsWith("igloo")?10:3)*placement.spacing(),(name.endsWith("igloo")?3:-4)*placement.spacing());
    var start=generate(seed,c);boolean found=start.isValid();
    if(found)System.out.println("RELATED_STRUCTURE_NOISE id="+name+" seed="+seed+" bounds="+start.getBoundingBox());
    if(!found)mismatches.add("missing witness "+name);
