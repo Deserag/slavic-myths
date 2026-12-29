@@ -1,0 +1,11 @@
+gradle.beforeProject { p -> p.plugins.withId('net.neoforged.moddev') {
+ p.sourceSets { winterHud { java.srcDir 'tools/winter-hud' } }
+ p.sourceSets.winterHud.compileClasspath += p.sourceSets.main.output+p.sourceSets.main.compileClasspath
+ p.sourceSets.winterHud.runtimeClasspath += p.sourceSets.main.runtimeClasspath
+ p.tasks.named('compileWinterHudJava'){dependsOn p.tasks.named('classes')}
+ p.neoForge.mods.maybeCreate('slavicmyths').sourceSet(p.sourceSets.winterHud)
+} }
+gradle.projectsEvaluated { def p=gradle.rootProject
+ p.neoForge.runs.client.gameDirectory=p.file('work/winter-hud')
+ p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720')
+}

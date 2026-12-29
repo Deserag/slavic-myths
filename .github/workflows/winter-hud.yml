@@ -1,0 +1,47 @@
+name: Winter HUD respawn
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/winter-hud.yml'
+      - 'tools/winter-hud/**'
+      - 'tools/winter-hud.gradle'
+      - 'src/main/java/org/slavicmyths/client/FrostClient.java'
+      - 'src/main/java/org/slavicmyths/client/NightClient.java'
+      - 'src/main/java/org/slavicmyths/morozko/FrostEvents.java'
+      - 'src/main/java/org/slavicmyths/karachun/NightEvents.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  winter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libopenal1 libflite1
+          chmod +x gradlew
+          mkdir -p work/winter-hud
+          printf 'onboardAccessibility:false\nsoundCategory_master:0.1\n' > work/winter-hud/options.txt
+      - name: Check three HUD bars through death and respawn
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ALSOFT_DRIVERS: 'null'
+          LP_NUM_THREADS: '2'
+        run: |
+          xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew --no-daemon -I tools/winter-hud.gradle runClient
+          test -s work/winter-hud/frames/passed.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: winter-hud
+          path: |
+            work/winter-hud/frames
+            work/winter-hud/logs/latest.log
