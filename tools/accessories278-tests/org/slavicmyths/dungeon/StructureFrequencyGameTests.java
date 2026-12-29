@@ -123,10 +123,10 @@ public final class StructureFrequencyGameTests {
        if(diag!=null)for(String stage:diag.lastMeasurements().keySet())rejected.merge(stage,1,Integer::sum);
       }
      }
-     if(++cell==(type<2?8192:2048)){
+     if(++cell==(type==0?16384:type==1?8192:2048)){
       System.out.println("BOSS_SURVEY "+id+" centerMatches="+eligible+" starts="+valid+" lastAttempt="+rejected);
       rejected.clear();
-      h.assertTrue(eligible>0,"missing suitable biomes "+id);
+      h.assertTrue(eligible>0&&valid>0,"no natural placement for "+id+" in "+eligible+" eligible centers");
       cell=eligible=valid=0;
       if(++type==ids.size())h.succeed();
       return;

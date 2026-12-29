@@ -39,6 +39,15 @@ public final class MalachiteStructure extends Structure {
                 var site=candidate(c,ox+dx,oz+dz);
                 if(site.isPresent())return site;
             }
+            // Refine only in a compatible massif. The first nine anchors keep their order.
+            int cx=ox+W/2,cz=oz+D/2;
+            if(dryBadlands(c,cx,cz,StructureTerrain.cachedHeight(c,cx,cz,Heightmap.Types.OCEAN_FLOOR_WG))){
+                for(int dz:new int[]{-20,20,0,-40,40})for(int dx:new int[]{-14,14,0,-28,28}){
+                    if(Math.abs(dz)!=20&&Math.abs(dx)!=14)continue;
+                    var site=candidate(c,ox+dx,oz+dz);
+                    if(site.isPresent())return site;
+                }
+            }
             return Optional.empty();
         }
     }
@@ -50,24 +59,48 @@ public final class MalachiteStructure extends Structure {
                 summit[i++]=y;
             }
             Arrays.sort(summit);
-            int base=summit[4]-53;
-            if(base<c.heightAccessor().getMinBuildHeight()+5||base+H>=c.heightAccessor().getMaxBuildHeight()||summit[8]<95){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_height",1);return Optional.empty();}
+            int preferred=summit[4]-53;
+            if(summit[8]<95){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_height",1);return Optional.empty();}
             int foot=StructureTerrain.cachedHeight(c,ox+94,oz+12,Heightmap.Types.OCEAN_FLOOR_WG);
-            if(!dryBadlands(c,ox+94,oz+12,foot)||summit[4]-foot<23||Math.abs(foot-(base+9))>27){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_foot",1);return Optional.empty();}
+            if(!dryBadlands(c,ox+94,oz+12,foot)||summit[4]-foot<23){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_foot",1);return Optional.empty();}
             // The chosen summit must be part of a vanilla massif, not a narrow pillar over a valley.
-            if(summit[0]<base+27||summit[8]-summit[0]>35){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_relief",1);return Optional.empty();}
+            if(summit[0]<preferred+27||summit[8]-summit[0]>35){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_relief",1);return Optional.empty();}
             var plan=MalachitePlan.get();
-            int checked=0,large=0,lowest=Integer.MAX_VALUE,highest=Integer.MIN_VALUE;
+            int[] bases=new int[((W+19)/20)*((D+19)/20)];
+            int checked=0,lowest=Integer.MAX_VALUE,highest=Integer.MIN_VALUE;
             for(int x=12;x<W;x+=20)for(int z=10;z<D;z+=20){
                 int top=plan.top(x,z);if(top<0)continue;
                 int y=StructureTerrain.cachedHeight(c,ox+x,oz+z,Heightmap.Types.OCEAN_FLOOR_WG);
                 if(!dryBadlands(c,ox+x,oz+z,y)){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_slope_biome_or_water",1);return Optional.empty();}
                 lowest=Math.min(lowest,y);highest=Math.max(highest,y);checked++;
-                int delta=Math.abs(y-(base+Math.min(top,52)+1));
-                if(delta>42){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_height_delta",1);return Optional.empty();}
-                if(delta>27)large++;
+                bases[checked-1]=y-Math.min(top,52)-1;
             }
-            if(checked<20||large*3>checked||highest-lowest<24){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_profile",1);return Optional.empty();}
+            if(checked<20||highest-lowest<24){
+                StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_profile",1);
+                return Optional.empty();
+            }
+            // Retain the original datum whenever valid. Fit the rigid model as one
+            // unit; never alter its columns, foundation, or the 27/42-block budgets.
+            int base=Integer.MIN_VALUE;
+            for(int step=0;step<=28;step++){
+                int y=preferred+(step%2==0?-step/2:(step+1)/2);
+                if(y<c.heightAccessor().getMinBuildHeight()+5||y+H>=c.heightAccessor().getMaxBuildHeight()
+                        ||summit[0]<y+27||Math.abs(foot-(y+9))>27)continue;
+                int large=0;
+                for(int j=0;j<checked;j++){
+                    int delta=Math.abs(bases[j]-y);
+                    if(delta>42){large=checked;break;}
+                    if(delta>27)large++;
+                }
+                if(large*3>checked)continue;
+                if(!biomes().contains(c.biomeSource().getNoiseBiome((ox+96)>>2,(y+53)>>2,(oz+126)>>2,c.randomState().sampler())))continue;
+                base=y;
+                break;
+            }
+            if(base==Integer.MIN_VALUE){
+                StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_height_fit",1);
+                return Optional.empty();
+            }
             BlockPos origin=new BlockPos(ox,base,oz);
             var piece=new MalachitePiece(origin,c.heightAccessor().getMinBuildHeight()+1,c.heightAccessor().getMaxBuildHeight()-1);
             if(!StructureCoverageService.referencesFit(c.chunkPos(),List.of(piece))){StructureCoverageService.note(StructureCoverageService.Rejection.WORLD_BOUNDS,"last_reference",1);return Optional.empty();}
