@@ -26,7 +26,7 @@ public final class YagaScreen extends AbstractContainerScreen<YagaMenu>{
    button(12,107,84,"talk.bye",()->send(13));}
 
   if(tab==1){button(12,64,84,"guides",()->{guides=!guides;last=-1;});
-   if(guides){for(int i=0;i<7;i++){final int target=i;String id=i<3?org.slavicmyths.guides.GuideQuests.TARGETS[i]:org.slavicmyths.bogatyr.HeroIntroductions.IDS.get(i-3);var b=addRenderableWidget(Button.builder(Component.translatable("entity.slavicmyths."+id),v->send(704+target)).bounds(leftPos+112,topPos+33+i*13,198,12).build());b.active=menu.stage()>=1;b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("hero_intro.direction")));controls.add(b);}}
+   if(guides){for(int i=0;i<7;i++){final int target=i;String id=i<3?org.slavicmyths.guides.GuideQuests.TARGETS[i]:org.slavicmyths.bogatyr.HeroIntroductions.IDS.get(i-3);var b=addRenderableWidget(Button.builder(Component.translatable("entity.slavicmyths."+id),v->send(704+target)).bounds(leftPos+112,topPos+33+i*13,198,12).build());b.active=menu.stage()>=1;b.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable(i<3?"hero_intro.direction":"hero_route.dialogue")));controls.add(b);}}
    else{
     button(12,85,84,"research",()->send(703));
     button(112,25,95,"ui.story",()->{page=0;last=-1;}).active=menu.stage()<3&&page!=0;

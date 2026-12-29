@@ -1,0 +1,17 @@
+{
+  "hero_route.blessing": "You have the hero's blessing. Choose this hero again with Yaga or Bayun to find their enemy.",
+  "hero_route.dialogue": "Meet and help the hero. After earning their blessing, choose them again to locate their foe.",
+  "hero_route.kalin": "Two blessings unlock Kalin's seal. Sneak and use the seal to locate a battlefield.",
+  "hero_route.honey": "Bring a honey bottle for a new search after victory. Rechecking a paid marker is free.",
+  "hero_route.busy": "Finish the current battle first.",
+  "hero_route.search": "Looking for an available encounter. Stay nearby.",
+  "hero_route.space": "No safe site. Move to open plains and sneak-use the hero's call item or Kalin's seal.",
+  "hero_route.building": "%s — preparing the site at X %s, Y %s, Z %s. Wait outside the site.",
+  "hero_route.found": "%s — encounter at X %s, Y %s, Z %s.",
+  "hero_route.start0": "Call Ilya before entering the courtyard. Approach the Idol to start.",
+  "hero_route.start1": "Bring Dobrynya to the courtyard center and use the witch seal with an empty hand.",
+  "hero_route.start2": "Call Alyosha and blow the challenge horn on the chiseled bricks at the entrance.",
+  "hero_route.start3": "Call only Finist. Stand on the marker, face south and use the Black Banner seal.",
+  "hero_route.start4": "Call exactly two heroes. Stand on the marker and use Kalin's seal without sneaking.",
+  "hero_route.retry": "Sneak-use after a request to Yaga or Bayun to locate the encounter."
+}
