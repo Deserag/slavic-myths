@@ -57,7 +57,8 @@ final class HeroTerrain {
         }
         var c=new BlockPos(at.getX(),high,at.getZ());
         if(!w.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-            new AABB(c.offset(-r,-8,-north),c.offset(r+1,17,r+1)),
+            new AABB(net.minecraft.world.phys.Vec3.atLowerCornerOf(c.offset(-r,-8,-north)),
+                net.minecraft.world.phys.Vec3.atLowerCornerOf(c.offset(r+1,17,r+1))),
             e->e instanceof net.minecraft.world.entity.player.Player||e.hasCustomName()
                 ||e instanceof net.minecraft.world.entity.TamableAnimal a&&a.isTame()).isEmpty())return null;
         var site=new HeroSites.Site(kind,c,p.getUUID());

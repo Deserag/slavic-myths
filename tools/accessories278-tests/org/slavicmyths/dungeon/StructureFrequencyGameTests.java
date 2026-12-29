@@ -119,7 +119,7 @@ public final class StructureFrequencyGameTests {
       if(generated.isValid()){
        h.assertTrue(org.slavicmyths.worldgen.StructureCoverageService.referencesFit(c,generated.getPieces()),"native reference range "+id+" "+c);
        if(type==0)System.out.println("KINGDOM_SITE seed="+seed+" owner="+c+" bounds="+generated.getBoundingBox());
-       if(valid++==0)System.out.println("BOSS_WITNESS "+id+" seed="+seed+" chunk="+c);
+       if(valid++==0)System.out.println("BOSS_WITNESS "+id+" seed="+seed+" chunk="+c+" block="+c.getMiddleBlockX()+","+c.getMiddleBlockZ());
        verifyNeighbors(probe,seed,c,id);
       }else if(type<2){
        var diag=org.slavicmyths.worldgen.StructureCoverageService.lastPlacement();
