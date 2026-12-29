@@ -10,4 +10,5 @@ gradle.projectsEvaluated {
     def p=gradle.rootProject
     p.neoForge.runs.client.gameDirectory=p.file('run-startup-client')
     p.neoForge.runs.client.programArguments.addAll('--width','1280','--height','720')
+    p.neoForge.runs.client.systemProperty 'slavicmyths.auditSeed', p.findProperty('auditSeed') ?: '20261227'
 }

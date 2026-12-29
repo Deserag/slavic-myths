@@ -24,7 +24,7 @@ public final class Polkan extends PathfinderMob {
     public static final int IDLE=0,THRUST=1,SWEEP=2,CHARGE=3,BOW=4,VOLLEY=5,RUNE_BOW=6,THROW=7,STOMP=8,KICK=9,COMMAND=10,GUARD=11;
     private static final EntityDataAccessor<Integer> ACTION=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),AGE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT),PHASE=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RUN=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN),SPEAR_OUT=SynchedEntityData.defineId(Polkan.class,EntityDataSerializers.BOOLEAN);
-    private final ServerBossEvent bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.polkan","Полкан"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
+    private final org.slavicmyths.entity.boss.shared.CreatureBossBar bar=new org.slavicmyths.entity.boss.shared.CreatureBossBar(this,Component.translatableWithFallback("entity.slavicmyths.polkan","Полкан"),BossEvent.BossBarColor.RED,BossEvent.BossBarOverlay.PROGRESS);
     private final PolkanThreat threat=new PolkanThreat(this,this::valid);
     private final long[] ready=new long[12];
     private final PolkanAttackExecution combat=new PolkanAttackExecution(this);
@@ -72,7 +72,11 @@ public final class Polkan extends PathfinderMob {
         if(!herdCreated){if(PolkanHerd.get(w).exists(getUUID()))herdCreated=true;else if(!spawnHerd(w,null)){discard();return;}}
         if(tickCount==1||tickCount%20==0)PolkanHerd.get(w).track(this);
         bar.setProgress(Math.clamp(getHealth()/getMaxHealth(),0,1));
-        if(tickCount%20==0){Set<ServerPlayer> viewers=new HashSet<>();for(ServerPlayer p:w.players())if(!p.isSpectator()&&distanceToSqr(p)<=48*48)viewers.add(p);for(ServerPlayer p:List.copyOf(bar.getPlayers()))if(!viewers.contains(p))bar.removePlayer(p);for(ServerPlayer p:viewers)if(!bar.getPlayers().contains(p))bar.addPlayer(p);}
+        if(tickCount%20==0){
+            Set<ServerPlayer> viewers=new HashSet<>();
+            for(ServerPlayer p:w.players())if(p.isAlive()&&!p.isSpectator()&&distanceToSqr(p)<=48*48)viewers.add(p);
+            bar.replaceViewers(viewers);
+        }
         int phase=org.slavicmyths.entity.boss.savanna.rules.SavannaBossRules.polkanPhase(this::getHealth,this::getMaxHealth,()->PolkanHerd.get(w).losses(getUUID()));entityData.set(PHASE,phase);
         if(globalDelay>0)globalDelay--;
         List<LivingEntity> xs=candidates(w);LivingEntity target=getTarget();if(!xs.contains(target)){target=xs.isEmpty()?null:xs.get(0);setTarget(target);}

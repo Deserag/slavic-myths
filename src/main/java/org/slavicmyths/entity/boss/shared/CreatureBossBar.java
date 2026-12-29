@@ -21,6 +21,11 @@ public final class CreatureBossBar extends ServerBossEvent {
   tracking.add(player);
   if(visibleTo(player))super.addPlayer(player);
  }
+ /** Replace an encounter's proximity viewers, including entries temporarily hidden by visibility rules. */
+ public void replaceViewers(Set<ServerPlayer> viewers){
+  for(var old:Set.copyOf(tracking))if(!viewers.contains(old))removePlayer(old);
+  for(var player:viewers)addPlayer(player);
+ }
  @Override public void removePlayer(ServerPlayer player){tracking.remove(player);super.removePlayer(player);}
  @Override public void removeAllPlayers(){tracking.clear();super.removeAllPlayers();}
  @Override public void setVisible(boolean visible){

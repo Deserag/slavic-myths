@@ -61,6 +61,32 @@ public final class BossRecoveryGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void captainBarShowsHealthAfterReturningToTracking(GameTestHelper helper) throws ReflectiveOperationException {
+        var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths", "ship_captain"));
+        var captain = (org.slavicmyths.entity.boss.winter.captain.ShipCaptain) type.create(helper.getLevel());
+        captain.moveTo(helper.absoluteVec(new Vec3(4, 3, 8)));
+        captain.setNoAi(true);
+        captain.setHealth(captain.getMaxHealth() / 2);
+        var field = captain.getClass().getDeclaredField("bar");field.setAccessible(true);
+        var bar = (net.minecraft.server.level.ServerBossEvent) field.get(captain);
+        var first = player(helper, UUID.randomUUID());
+        captain.startSeenByPlayer(first);
+        captain.tick();
+        helper.assertTrue(bar.getPlayers().contains(first) && bar.getProgress() == .5F && bar.getName().getString().endsWith(" HP"), "Captain bar missing name or health");
+        death(first);
+        captain.tick();
+        helper.assertTrue(bar.getPlayers().isEmpty(), "Dead player still sees the bar");
+        captain.stopSeenByPlayer(first);
+        var returned = player(helper, first.getUUID());
+        captain.startSeenByPlayer(returned);
+        helper.assertTrue(bar.getPlayers().equals(java.util.Set.of(returned)) && bar.getProgress() == .5F, "Returning player did not regain the current bar");
+        captain.stopSeenByPlayer(returned);
+        captain.discard();
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void fourthSoloDeathHealsSamePolkan(GameTestHelper helper) {
         var boss = boss(helper);
         UUID playerId = UUID.randomUUID(), bossId = boss.getUUID();

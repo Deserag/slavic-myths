@@ -24,6 +24,73 @@ import org.slavicmyths.worldgen.StructureCoverageService;
 
 @GameTestHolder("slavicmyths_accessories278") @PrefixGameTestTemplate(false)
 public final class StartupHeroGameTests {
+    @GameTest(batch="winter-ship", template="empty", timeoutTicks=300)
+    public static void frozenShipFitsNormalTrackingDistance(GameTestHelper h) throws ReflectiveOperationException {
+        var w=h.getLevel();var at=new BlockPos(32000,62,32000);
+        for(int x=(at.getX()-44)>>4;x<=(at.getX()+38)>>4;x++)for(int z=(at.getZ()-23)>>4;z<=(at.getZ()+22)>>4;z++)w.getChunk(x,z);
+        var p=new ServerPlayer(w.getServer(),w,new GameProfile(UUID.randomUUID(),"FrozenShipView"),ClientInformation.createDefault());
+        p.connection=new ProbeListener(p);p.setGameMode(GameType.SURVIVAL);w.addNewPlayer(p);
+        var gate=org.slavicmyths.winter.FrozenShip.class.getDeclaredMethod("insidePreparationWindow",ServerLevel.class,BlockPos.class);gate.setAccessible(true);
+        try{
+            for(int distance:new int[]{32,96,512}){
+                var viewer=at.east(distance);p.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(viewer));
+                p.setChunkTrackingView(net.minecraft.server.level.ChunkTrackingView.of(new ChunkPos(viewer),10));
+                h.assertTrue((boolean)gate.invoke(null,w,at)==(distance==96),"Wrong frozen ship activation at distance "+distance+" and view distance 10");
+            }
+        }finally{p.discard();}
+        System.out.println("FROZEN_SHIP_VIEW_PASS view=10 tooClose=32 preparesAt=96 tooFar=512");h.succeed();
+    }
+    @GameTest(batch="hero", template="empty", timeoutTicks=5000)
+    public static void finistGuideLeadsToNativeBossWithoutOperator(GameTestHelper h) throws ReflectiveOperationException {
+        var w=h.getLevel();var origin=new BlockPos(31000,24,31000);
+        var chunks=new ArrayList<ChunkPos>();
+        for(int x=(origin.getX()-8)>>4;x<=(origin.getX()+88)>>4;x++)for(int z=(origin.getZ()-26)>>4;z<=(origin.getZ()+26)>>4;z++){
+            w.setChunkForced(x,z,true);w.getChunk(x,z);chunks.add(new ChunkPos(x,z));
+        }
+        for(int x=-5;x<=86;x++)for(int z=-23;z<=23;z++){
+            w.setBlock(origin.offset(x,-1,z),Blocks.GRASS_BLOCK.defaultBlockState(),2);
+        }
+        var p=new ServerPlayer(w.getServer(),w,new GameProfile(UUID.randomUUID(),"FinistRouteProbe"),ClientInformation.createDefault());
+        p.connection=new ProbeListener(p);p.setGameMode(GameType.SURVIVAL);p.setNoGravity(true);p.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(origin));
+        var playerList=w.getServer().getPlayerList();
+        var field=net.minecraft.server.players.PlayerList.class.getDeclaredField("playersByUUID");field.setAccessible(true);
+        @SuppressWarnings("unchecked") var index=(Map<UUID,ServerPlayer>)field.get(playerList);
+        index.put(p.getUUID(),p);w.addNewPlayer(p);
+        String hero="finist",entry=HeroIntroductions.entry(hero);
+        var at=new BlockPos[1];
+        h.startSequence().thenWaitUntil(()->{
+            h.assertTrue(w.areEntitiesLoaded(new ChunkPos(origin.east(24)).toLong())&&w.areEntitiesLoaded(new ChunkPos(origin.east(64)).toLong()),"Actor chunks still loading");
+        }).thenExecute(()->{
+            h.assertTrue(!p.hasPermissions(2)&&HeroIntroductions.offer(p,"bayun",hero),"Could not offer Finist without OP");
+            var state=HeroIntroductions.state(p,hero);var npc=(Mob)w.getEntity(state.getUUID("Npc"));
+            h.assertTrue(npc!=null,"Finist meeting NPC missing");p.moveTo(npc.position());HeroIntroductions.interact(npc,p,InteractionHand.MAIN_HAND);
+            p.getInventory().selected=8;
+            p.getInventory().setItem(0,new ItemStack(Items.BREAD,6));p.getInventory().setItem(1,new ItemStack(Items.HONEY_BOTTLE));p.getInventory().setItem(2,new ItemStack(Items.IRON_INGOT,4));
+            HeroIntroductions.interact(npc,p,InteractionHand.MAIN_HAND);
+            h.assertTrue(HeroIntroductions.unlocked(p,hero),"Supplies did not grant blessing");
+            p.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(origin));
+            h.assertTrue(HeroIntroductions.offer(p,"bayun",hero),"Guide rejected a previously completed blessing");
+        }).thenWaitUntil(()->{
+            var route=HeroGuides.snapshot(p).getCompound(entry);
+            h.assertTrue(route.getBoolean("Ready"),"Ready Finist site missing from the Book of Tales");
+            at[0]=new BlockPos(route.getInt("X"),route.getInt("Y"),route.getInt("Z"));
+        }).thenExecute(()->{
+            var seal=BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","kartaus_black_seal"));
+            h.assertTrue(org.slavicmyths.content.runes.Runes.inventoryCount(p,seal)==1,"Guide did not issue exactly one seal");
+            p.moveTo(at[0].getX()+.5,at[0].getY(),at[0].getZ()+.5,0,0);
+            h.assertTrue(org.slavicmyths.skim.HeroCalls.toggle(p,hero),"Blessed Finist could not be summoned");
+            h.assertTrue(org.slavicmyths.finist.KartausEncounter.start(p),"The marked site does not support a normal battle");
+            h.assertTrue(!org.slavicmyths.finist.KartausEncounter.start(p),"Duplicate battle started");
+        }).thenWaitUntil(()->{
+            var encounter=org.slavicmyths.finist.KartausEncounter.get(w).owner(p.getUUID());
+            h.assertTrue(encounter!=null&&encounter.boss!=null&&w.getEntity(encounter.boss) instanceof org.slavicmyths.entity.boss.bogatyr.finist.KartausEntity,"Native Kartaus not present");
+        }).thenExecute(()->{
+            var encounters=org.slavicmyths.finist.KartausEncounter.get(w);encounters.finish(w,encounters.owner(p.getUUID()),false);
+            var finist=org.slavicmyths.skim.HeroCalls.loaded(p,hero);if(finist instanceof LivingEntity living){org.slavicmyths.skim.HeroCalls.defeated(living);living.discard();}
+            index.remove(p.getUUID());p.discard();for(var c:chunks)w.setChunkForced(c.x,c.z,false);
+            System.out.println("FINIST_NATIVE_ROUTE_PASS supplies, saved blessing, guide marker, seal and Kartaus");
+        }).thenSucceed();
+    }
     @GameTest(batch="startup01",template="empty",timeoutTicks=1200)
     public static void rawHeightSingleScanMatchesVanilla(GameTestHelper h){
         var w=h.getLevel();var noise=w.registryAccess().registryOrThrow(Registries.NOISE_SETTINGS).getHolderOrThrow(NoiseGeneratorSettings.OVERWORLD);

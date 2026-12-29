@@ -37,7 +37,8 @@ public final class FrozenShip {
     private static final Map<ServerLevel,Set<Long>> REJECTED=new WeakHashMap<>();
     private static final Set<ServerLevel> FAILED_PENDING=Collections.newSetFromMap(new WeakHashMap<>());
     private static final Map<ServerLevel,Integer> LOOKAHEAD=new WeakHashMap<>();
-    static final int LOOKAHEAD_DISTANCE=1536, MIN_APPROACH_DISTANCE=512;
+    // The full footprint must also fit inside a player's chunk tracking view.
+    static final int LOOKAHEAD_DISTANCE=1536, MIN_APPROACH_DISTANCE=64;
     private static final class Plan {
         static final byte[] DATA=load();
         static final Set<BlockPos> REMOVED=Set.of(
@@ -130,10 +131,13 @@ public final class FrozenShip {
         if(active(world)||sites.pendingShip!=null||sites.occupied.contains(cellKey(origin))||
             REJECTED.computeIfAbsent(world,k->new HashSet<>()).contains(origin.asLong())||
             !border(world,origin)||!clearOfShips(sites,origin)||!clearOfOccupiedCells(sites,origin)||!noiseOcean(world,origin))return false;
+        if(!insidePreparationWindow(world,origin))return false;
+        JOBS.put(world,new Job(world,origin,true,null,false,false));return true;
+    }
+    static boolean insidePreparationWindow(ServerLevel world,BlockPos origin){
         for(var player:world.players())if(!player.isSpectator()&&
             Math.max(Math.abs(player.getX()-origin.getX()),Math.abs(player.getZ()-origin.getZ()))<MIN_APPROACH_DISTANCE)return false;
-        if(!WinterWorld.isTest(world)&&!org.slavicmyths.winter.WinterSiteVisibility.ready(world,origin,X0,X1,Z0,Z1))return false;
-        JOBS.put(world,new Job(world,origin,true,null,false,false));return true;
+        return WinterWorld.isTest(world)||WinterSiteVisibility.ready(world,origin,X0,X1,Z0,Z1);
     }
     public static void register(CommandTree tree){
         tree.add(Commands.literal("slavicmyths").then(Commands.literal("dev")

@@ -68,11 +68,14 @@ public final class ShipCaptain extends Monster {
     @Override protected SoundEvent getHurtSound(DamageSource source){return ModSounds.boss("ship_captain.hurt");}
     @Override protected SoundEvent getDeathSound(){return ModSounds.boss("ship_captain.death");}
     @Override public boolean canFreeze(){return false;}
+    @Override public void tick(){
+        super.tick();
+        if(!level().isClientSide&&isAlive())bar.setProgress(getHealth()/getMaxHealth());
+    }
     @Override protected void playStepSound(BlockPos pos,net.minecraft.world.level.block.state.BlockState state){playSound(ModSounds.boss("ship_captain.step"),.65F,.9F);}
     @Override protected void customServerAiStep(){
         super.customServerAiStep();
         if(!(level() instanceof ServerLevel world)||!isAlive())return;
-        bar.setProgress(getHealth()/getMaxHealth());
         execution.tickAxes();
         var target=getTarget();boolean valid=target!=null&&eligible(target)&&distanceToSqr(target)<=32*32;
         if(valid&&!hadTarget)cue("aggro");hadTarget=valid;
