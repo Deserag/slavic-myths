@@ -74,7 +74,7 @@ public final class WitchYard extends SavedData {
 
  public static DobrynyaEntity hero(ServerPlayer p){var id=get(p.serverLevel().getServer().overworld()).heroes.get(p.getUUID());return id!=null&&p.serverLevel().getEntity(id) instanceof DobrynyaEntity h?h:null;}
 
- public static boolean call(ServerPlayer p){if(!p.isAlive()||p.isSpectator()||!StoryPolicy.canSummon(p,"dobrynya_nikitich"))return false;var w=p.serverLevel();var d=get(w.getServer().overworld());if(d.heroes.containsKey(p.getUUID())){p.sendSystemMessage(Component.translatable("msg.slavicmyths.dobrynya_duplicate"));return false;}if(!org.slavicmyths.skim.HeroCalls.available(p,"dobrynya_nikitich"))return false;boolean poloz=org.slavicmyths.poloz.PolozEvent.active(w);if(org.slavicmyths.skim.HeroCalls.count(p)>=(poloz?3:2))return false;
+ public static boolean call(ServerPlayer p){if(!p.isAlive()||p.isSpectator()||!StoryPolicy.canSummon(p,"dobrynya_nikitich"))return false;var w=p.serverLevel();var d=get(w.getServer().overworld());if(d.heroes.containsKey(p.getUUID())){p.sendSystemMessage(Component.translatable("msg.slavicmyths.dobrynya_duplicate"));return false;}if(!org.slavicmyths.skim.HeroCalls.available(p,"dobrynya_nikitich"))return false;
 
   // Personal help is checked centrally by StoryPolicy for every call route.
 

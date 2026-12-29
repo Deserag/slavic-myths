@@ -73,7 +73,7 @@ public final class HeroCalls extends SavedData {
    }
   }
   if(now%20==0){var owners=new HashSet<UUID>();for(var n:lifecycles.values())if(n.hasUUID("Owner"))owners.add(n.getUUID("Owner"));
-   for(var owner:owners){var p=server.getPlayerList().getPlayer(owner);if(p!=null)HeroLifecycleNetwork.send(p,ownerView(owner,now));}
+   for(var owner:owners){var p=server.getPlayerList().getPlayer(owner);if(p!=null){retireExtra(p);HeroLifecycleNetwork.send(p,ownerView(owner,now));}}
   }
  }
  private static boolean mandatory(ServerLevel w,UUID owner,String id,UUID entity){
@@ -94,7 +94,25 @@ public final class HeroCalls extends SavedData {
  public static Map<UUID,UUID> map(ServerLevel w,String id){return switch(id){case "ilya_muromets"->BogatyrLedger.get(w).heroes;case "dobrynya_nikitich"->WitchYard.get(w.getServer().overworld()).heroes;case "finist"->get(w).finist;default->get(w).alyosha;};}
  public static boolean battleLocked(ServerPlayer p){var v=SkimValley.get(p.serverLevel());var near=v.near(p.position());var y=WitchYard.get(p.serverLevel().getServer().overworld());var yard=y.near(p.position());return org.slavicmyths.kalin.KalinEncounter.get(p.serverLevel()).owner(p.getUUID())!=null||org.slavicmyths.kalin.KalinEncounter.get(p.serverLevel()).nearBattle(p.serverLevel(),p.position())||KartausEncounter.get(p.serverLevel()).owner(p.getUUID())!=null||KartausEncounter.get(p.serverLevel()).near(p.serverLevel(),p.position())||v.lock(p.getUUID())!=null||(near!=null&&(near.status==SkimValley.Status.STARTING||near.status==SkimValley.Status.ACTIVE))||y.lock(p.getUUID())!=null||(yard!=null&&yard.status==WitchYard.Status.COMBAT)||BogatyrLedger.active(p);}
  public static int serverCount(ServerLevel w){int n=0;for(String id:org.slavicmyths.bogatyr.HeroIntroductions.IDS)n+=map(w,id).size();return n;}
- public static int count(ServerPlayer p){int n=0;for(var id:List.of("ilya_muromets","dobrynya_nikitich","alyosha_popovich","finist"))if(map(p.serverLevel(),id).containsKey(p.getUUID()))n++;return n;}
+ public static List<String> party(ServerPlayer p){
+  return HeroIntroductions.IDS.stream().filter(id->map(p.serverLevel(),id).containsKey(p.getUUID())).toList();
+ }
+ public static int count(ServerPlayer p){return party(p).size();}
+ private void retireExtra(ServerPlayer p){
+  var ids=party(p);
+  if(ids.size()<=2||org.slavicmyths.poloz.PolozEvent.get(p.serverLevel()).running())return;
+  String extra=null;
+  long newest=Long.MIN_VALUE;
+  for(String id:ids){
+   var uuid=map(p.serverLevel(),id).get(p.getUUID());
+   if(departures.containsKey(uuid))return;
+   var n=lifecycles.get(key(p.getUUID(),id));
+   if(n==null||!n.getBoolean("Active"))return;
+   long time=n.getLong("SummonedAt");
+   if(time>=newest){extra=id;newest=time;}
+  }
+  if(extra!=null&&!battleLocked(p)&&loaded(p,extra) instanceof LivingEntity entity&&entity.level()==p.level())toggle(p,extra);
+ }
  public static Entity loaded(ServerPlayer p,String id){var uuid=map(p.serverLevel(),id).get(p.getUUID());if(uuid==null)return null;for(var w:p.serverLevel().getServer().getAllLevels()){var e=w.getEntity(uuid);if(e!=null)return e;}return null;}
  public static void dirty(ServerLevel w){get(w).setDirty();BogatyrLedger.get(w).setDirty();WitchYard.get(w.getServer().overworld()).setDirty();}
  public static void message(ServerPlayer p,String k){long now=p.level().getGameTime();var n=p.getPersistentData();if(now<n.getLong("HeroCallMessageUntil"))return;n.putLong("HeroCallMessageUntil",now+60);p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("message.slavicmyths."+k));}
@@ -113,8 +131,6 @@ public final class HeroCalls extends SavedData {
    var n=new CompoundTag();h.saveWithoutId(n);d.resting.put(key,n);recalled(h);d.departures.put(e.getUUID(),w.getGameTime()+18);h.getPersistentData().putBoolean("HeroRecalling",true);if(h instanceof Mob m){m.getNavigation().stop();m.setTarget(null);}if(h instanceof AlyoshaEntity a)a.begin(SkimAction.RECALL);if(h instanceof FinistEntity a)a.begin(FalconAction.RECALL);d.setDirty();return true;
   }
   if(!StoryPolicy.canSummon(p,id)||!available(p,id))return false;
-  boolean polozParty=org.slavicmyths.poloz.PolozEvent.active(w)&&!id.equals("finist");
-  if(count(p)>=(polozParty?3:2)){message(p,"summon.party_full");return false;}
   float width=id.equals("finist")?.76F:id.equals("ilya_muromets")?.93F:id.equals("dobrynya_nikitich")?.8F:.72F;float height=id.equals("finist")?2.2F:id.equals("ilya_muromets")?2.45F:id.equals("dobrynya_nikitich")?2.2F:2.15F;
   var at=BogatyrLedger.safe(w,p.position(),width,height,3);if(!safeSpot(w,at,width,height)){message(p,"summon.unsafe");return false;}
   LivingEntity h=switch(id){case "ilya_muromets"->BogatyrContent.ILYA.get().create(w);case "dobrynya_nikitich"->MarinkaContent.DOBRYNYA.get().create(w);case "finist"->FinistContent.FINIST.get().create(w);default->SkimContent.ALYOSHA.get().create(w);};if(h==null)return false;

@@ -89,7 +89,9 @@ public final class TaleScreen extends Screen {
         countLabel=Component.translatable("tales.count_short",unlocked,total);
     }
     private Entry current(){return entriesById.get(selected);}
-    private int stage(Entry e){return Math.max(e.initial,Math.clamp(snapshot.getCompound("Entries").getCompound(e.id).getInt("Stage"),0,4));}
+    private int stage(Entry e){
+        if(e.reference&&(e.id.equals("slavicmyths:manual_hero_routes")||e.id.equals("slavicmyths:manual_story_rewards")))return 4;
+        return Math.max(e.initial,Math.clamp(snapshot.getCompound("Entries").getCompound(e.id).getInt("Stage"),0,4));}
     private Location location(){return new Location(part,chapter,section,selected,page);}
     private void restore(Location l){releaseIllustration();part=l.part;chapter=l.chapter;section=l.section;selected=l.entry;page=l.page;textOffset=navOffset=0;map=snapshot.getCompound("Hints").contains(selected);recipeIndex=-1;linkIndex=0;init();}
     private void remember(){forward.clear();history.push(location());if(history.size()>64)history.removeLast();}
@@ -213,6 +215,18 @@ public final class TaleScreen extends Screen {
         if(!e.items.isEmpty()){var out=Component.translatable("tales.catalog.items");for(String item:e.items)out.append("\n\n• ").append(icon(item).getHoverName());return out;}
         String suffix=switch(page){case 2->"discovered";case 3->"studied";case 4->"verified";default->"rumor";};
         String contentKey="tales.entry."+e.id.split(":",2)[1]+"."+suffix;Component content=net.minecraft.locale.Language.getInstance().has(contentKey)?Component.translatable(contentKey):!e.entity.isEmpty()?Component.translatable("tales.catalog.entity",entryLabel(e)):Component.translatable("tales.locked");
+        var routes=snapshot.getCompound("HeroRoutes");
+        if(e.id.equals("slavicmyths:manual_hero_routes")){
+            var body=content.copy();
+            for(String key:new TreeSet<>(routes.getAllKeys())){
+                var route=routes.getCompound(key);
+                if(!key.equals(route.getString("Boss")))continue;
+                body.append("\n\n").append(routeText(route));
+            }
+            return body;
+        }
+        if(routes.contains(e.id))return routeText(routes.getCompound(e.id)).append("\n\n").append(content);
+        if(e.reference||e.id.endsWith("_introduction"))return content;
         if(e.id.equals("slavicmyths:yaga_search")){
             var search=snapshot.getCompound("YagaSearch");String status=search.getString("Status");
             var text=Component.translatable("yaga.search.status."+(status.isEmpty()?"AVAILABLE":status));
@@ -231,6 +245,11 @@ public final class TaleScreen extends Screen {
             content=Component.translatable(q.getString("YagaActive").isEmpty()?"tales.quest.none":q.getString("YagaActive")).append("\n\n").append(Component.translatable("tales.quest.progress",q.getInt("YagaStage"))).append("\n\n").append(content);
         }
         return content;
+    }
+    private net.minecraft.network.chat.MutableComponent routeText(CompoundTag route){
+        return Component.translatable(route.getBoolean("Ready")?"hero_route.found":"hero_route.building",
+            Component.translatable("entity.slavicmyths."+route.getString("Boss").substring("slavicmyths:".length())),
+            route.getInt("X"),route.getInt("Y"),route.getInt("Z"));
     }
     private ItemStack icon(String id){
         return icons.computeIfAbsent(id,key->{var location=ResourceLocation.tryParse(key);return location==null?ItemStack.EMPTY:new ItemStack(BuiltInRegistries.ITEM.get(location));});

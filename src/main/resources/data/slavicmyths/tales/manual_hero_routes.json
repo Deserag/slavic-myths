@@ -1,0 +1,22 @@
+{
+  "part": "quests",
+  "chapter": "home",
+  "section": "catalogue",
+  "title": "tales.entry.manual_hero_routes.title",
+  "icon": "slavicmyths:kalin_battle_seal",
+  "initial": 1,
+  "subjects": [],
+  "advancements": [],
+  "links": [
+    "slavicmyths:manual_story_rewards",
+    "slavicmyths:idolishche_poganoe",
+    "slavicmyths:marinka",
+    "slavicmyths:skim_beast",
+    "slavicmyths:kartaus",
+    "slavicmyths:kalin_tsar",
+    "slavicmyths:ilya_introduction",
+    "slavicmyths:dobrynya_nikitich_introduction",
+    "slavicmyths:alyosha_popovich_introduction",
+    "slavicmyths:finist_introduction"
+  ]
+}

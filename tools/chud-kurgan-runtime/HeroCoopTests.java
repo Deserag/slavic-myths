@@ -34,10 +34,18 @@ public final class HeroCoopTests {
    ChudKurganTests.check(t,HeroIntroductions.unlocked(a,hero)&&HeroIntroductions.unlocked(b,hero)&&!HeroIntroductions.unlocked(spectator,hero)&&!HeroIntroductions.state(spectator,hero).hasUUID("Npc"),hero+" qualifying contributors unlock; 1/11 receives no unlock and can request a new meeting");
    HeroIntroductions.offer(b,"yaga",hero);a.getInventory().clearContent();b.getInventory().clearContent();spectator.getInventory().clearContent();
   }
-  // Canonical global reservations cover other owners and all four hero types.
-  var ids=new ArrayList<UUID>();try{int before=HeroCalls.serverCount(w);while(HeroCalls.serverCount(w)<2){var owner=UUID.randomUUID();ids.add(owner);HeroCalls.map(w,"finist").put(owner,UUID.randomUUID());}
-   ChudKurganTests.check(t,!HeroCalls.toggle(a,"finist")&&!BogatyrLedger.call(b),"global cap blocks a third hero across different players and direct call route");
-  }finally{for(var id:ids)HeroCalls.map(w,"finist").remove(id);}
+  var first=HeroCalls.map(w,"ilya_muromets");
+  var second=HeroCalls.map(w,"dobrynya_nikitich");
+  var side=HeroCalls.map(w,"finist");
+  try{
+   first.put(a.getUUID(),UUID.randomUUID());second.put(a.getUUID(),UUID.randomUUID());
+   side.put(b.getUUID(),UUID.randomUUID());
+   ChudKurganTests.check(t,HeroCalls.count(a)==2&&HeroCalls.count(b)==1,"personal reservations are independent");
+   ChudKurganTests.check(t,!HeroCalls.toggle(a,"finist"),"third personal summon denied");
+   ChudKurganTests.check(t,org.slavicmyths.marinka.StoryPolicy.canSummon(b,"ilya_muromets"),"another player still has a free slot");
+   first.put(b.getUUID(),UUID.randomUUID());
+   ChudKurganTests.check(t,!org.slavicmyths.marinka.WitchYard.call(b),"direct Dobrynya call respects personal limit");
+  }finally{first.remove(a.getUUID());first.remove(b.getUUID());second.remove(a.getUUID());side.remove(b.getUUID());}
   t.succeed();
  }
 }

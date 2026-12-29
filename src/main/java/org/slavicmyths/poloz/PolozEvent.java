@@ -47,7 +47,10 @@ public final class PolozEvent extends SavedData {
  private void fail(ServerLevel w){state=State.FAILED;refundPending=true;if(token!=null)hornRefunds.put(token,previousHorn);setDirty();release(w);refund(w);}
  private void refund(ServerLevel w){if(!refundPending||owner==null)return;var p=w.getServer().getPlayerList().getPlayer(owner);if(p==null)return;var n=p.getPersistentData();if(!n.hasUUID("PolozLastRefund")||!token.equals(n.getUUID("PolozLastRefund"))){var dust=new net.minecraft.world.item.ItemStack(PolozContent.DUST.get(),cost);if(cost>0&&!p.getInventory().add(dust))p.drop(dust,false);n.putUUID("PolozLastRefund",token);}refundPending=false;setDirty();p.displayClientMessage(Component.translatable("poloz.failed"),false);}
  public void direction(ServerPlayer p){var entity=loaded(p.serverLevel());Vec3 at=entity==null?Vec3.atCenterOf(spawn):entity.position();if(!running()){p.displayClientMessage(Component.translatable("poloz.call_ready"),true);return;}double dx=at.x-p.getX(),dz=at.z-p.getZ();int direction=Math.floorMod((int)Math.round(Math.atan2(dx,-dz)/(Math.PI/4)),8);p.displayClientMessage(Component.translatable("poloz.direction",Component.translatable("poloz.compass."+direction),(int)Math.hypot(dx,dz)),true);}
- public void finish(ServerLevel w,boolean defeated){state=defeated?State.DEFEATED:State.FAILED;cooldownUntil=w.getGameTime()+24000;setDirty();release(w);for(var p:w.players())if(org.slavicmyths.skim.HeroCalls.count(p)>2)for(var id:List.of("alyosha_popovich","dobrynya_nikitich","ilya_muromets"))if(org.slavicmyths.skim.HeroCalls.count(p)>2&&org.slavicmyths.skim.HeroCalls.loaded(p,id)!=null)org.slavicmyths.skim.HeroCalls.toggle(p,id);}
+ public void finish(ServerLevel w,boolean defeated){
+  state=defeated?State.DEFEATED:State.FAILED;cooldownUntil=w.getGameTime()+24000;setDirty();release(w);
+  // HeroCalls retires the newest companion once. Recall reservations stay live for 18 ticks.
+ }
  @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider lookup){return PolozEventPersistence.write(n,this,()->yaw);}
  public static PolozEvent load(CompoundTag n,HolderLookup.Provider lookup){var d=new PolozEvent();PolozEventPersistence.read(n,d,value->d.yaw=value);return d;}
 }

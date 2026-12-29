@@ -103,7 +103,26 @@ public final class HeroSites extends SavedData {
         n.put("Waiting",pending);return n;
     }
     private record Target(BlockPos at,boolean ready){}
-    private Target nearest(ServerLevel w,BlockPos pos,int i){
+    private boolean usable(ServerPlayer p,Site s){
+        var w=p.serverLevel();
+        if(!s.ready||s.kind<3)return true;
+        int r=HeroTerrain.radius(s.kind);
+        for(int x=-r;x<=r;x+=16)for(int z=-r;z<=r;z+=16)
+            if(!w.hasChunkAt(s.center.offset(x,0,z)))return true;
+        if(s.kind==4){
+            var center=s.center.above();
+            return !KalinEncounter.get(w).nearBattle(w,center.getCenter())
+                &&KalinEncounter.suitable(p,center,org.slavicmyths.kalin.KalinCamp.blueprint(center));
+        }
+        for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++){
+            var q=s.center.offset(x,0,z);
+            if(!org.slavicmyths.sivka.SivkaWhistle.safeFloor(w,q)||!w.mayInteract(p,q))return false;
+            for(int y=1;y<=5;y++)if(!HeroTerrain.clear(w,q.above(y)))return false;
+        }
+        return true;
+    }
+    private Target nearest(ServerPlayer p,BlockPos pos,int i){
+        var w=p.serverLevel();
         var candidates=new ArrayList<Target>();
         if(i==1)for(var e:WitchYard.get(w).yards.values()){
             if(e.status==WitchYard.Status.READY&&w.hasChunkAt(e.center)
@@ -119,7 +138,7 @@ public final class HeroSites extends SavedData {
         }
         if(i==0)for(var b:w.getEntitiesOfClass(IdolishcheEntity.class,new AABB(pos).inflate(192),
                 b->b.isAlive()&&!b.debug&&!b.active))candidates.add(new Target(b.blockPosition(),true));
-        for(var s:sites)if(s.kind==i){
+        for(var s:sites)if(s.kind==i&&s.mark().distSqr(pos)<=RANGE*RANGE&&usable(p,s)){
             if(i==0&&s.ready&&w.getChunkSource().getChunkNow(s.center.getX()>>4,s.center.getZ()>>4)!=null){
                 if(!(w.getEntity(s.idol) instanceof IdolishcheEntity b)||!b.isAlive()||b.active)continue;
             }
@@ -140,7 +159,7 @@ public final class HeroSites extends SavedData {
     void request(ServerPlayer p,int i){
         var w=p.serverLevel();
         if(org.slavicmyths.skim.HeroCalls.battleLocked(p)){HeroGuides.message(p,"busy");return;}
-        var current=nearest(w,p.blockPosition(),i);
+        var current=nearest(p,p.blockPosition(),i);
         if(current!=null){
             for(var site:sites)if(!site.ready&&site.kind==i&&site.mark().equals(current.at)
                 &&w.getServer().getPlayerList().getPlayer(site.builder)==null){
@@ -151,6 +170,7 @@ public final class HeroSites extends SavedData {
             setDirty();
             return;
         }
+        HeroGuides.clear(p,i,false);
         if(searches.containsKey(p.getUUID())){HeroGuides.message(p,"search");return;}
         searches.put(p.getUUID(),new Search(p,i));
         HeroGuides.message(p,"search");
@@ -160,8 +180,9 @@ public final class HeroSites extends SavedData {
         var it=searches.entrySet().iterator();
         var entry=it.next();var job=entry.getValue();var id=entry.getKey();it.remove();
         var p=w.getServer().getPlayerList().getPlayer(id);
-        if(p==null||p.level()!=w||!p.isAlive()||p.isSpectator()||p.blockPosition().distSqr(job.origin)>64*64)return;
-        var other=nearest(w,job.origin,job.kind);
+        if(p==null||p.level()!=w||!p.isAlive()||p.isSpectator())return;
+        if(p.blockPosition().distSqr(job.origin)>64*64){HeroGuides.message(p,"space");return;}
+        var other=nearest(p,job.origin,job.kind);
         if(other!=null){
             HeroGuides.point(p,job.kind,other.at,other.ready);
             if(!other.ready){waiting.add(new Wait(id,job.kind));setDirty();}
@@ -241,8 +262,8 @@ public final class HeroSites extends SavedData {
             var p=w.getServer().getPlayerList().getPlayer(entry.player);
             if(p==null||p.level()!=w||!p.isAlive()||p.isSpectator())return false;
             int i=entry.kind;
-            var t=nearest(w,p.blockPosition(),i);
-            if(t==null){HeroGuides.complete(p,i);HeroGuides.message(p,"space");return true;}
+            var t=nearest(p,p.blockPosition(),i);
+            if(t==null){HeroGuides.clear(p,i,false);HeroGuides.message(p,"space");return true;}
             if(t.ready)HeroGuides.point(p,i,t.at,true);
             return t.ready;
         }))setDirty();
