@@ -275,6 +275,17 @@ public final class WeaponLoadoutGameTests {
                     arrow.tick();
                 double damage = 1000 - target.getHealth();
                 t.assertTrue(damage > 0, "Released arrow did not hit native target");
+                // Both cooldowns start before the random effect roll. Check eligibility deterministically.
+                if ("frost".equals(launchRune) || "frost".equals(impactRune)
+                        || "waning".equals(launchRune) || "waning".equals(impactRune)) {
+                    long now = world.getGameTime();
+                    long frost = p.getPersistentData().getLong("FrostRuneReady");
+                    long waning = target.getPersistentData().getLong("Night192RuneReady");
+                    System.out.println("WINTER_RUNE_HIT launch=" + launchRune + " impact=" + impactRune
+                            + " frost=" + frost + " waning=" + waning + " now=" + now);
+                    t.assertTrue(frost == ("frost".equals(launchRune) ? now + 12 : 0), "Wrong frost weapon snapshot");
+                    t.assertTrue(waning == ("waning".equals(launchRune) ? now + 20 : 0), "Wrong waning weapon snapshot");
+                }
                 System.out.println("WEAPON_LOADOUT_FINIST launch=" + launchRune + " impact=" + impactRune
                         + " archerRing=" + ring + " actualHP=" + damage);
                 return damage;
@@ -299,6 +310,22 @@ public final class WeaponLoadoutGameTests {
                 "Runed arrow keeps launch rune after switching to plain bow");
         near(t, finistShot(t, null, "trial_might", true), plain,
                 "Plain arrow must not borrow a later equipped rune");
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void frostArrowUsesLaunchWeapon(GameTestHelper t) {
+        finistShot(t, "frost", null, false);
+        finistShot(t, null, "frost", false);
+        finistShot(t, "frost", "waning", true);
+        t.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void waningArrowUsesLaunchWeapon(GameTestHelper t) {
+        finistShot(t, "waning", null, false);
+        finistShot(t, null, "waning", false);
+        finistShot(t, "waning", "frost", true);
         t.succeed();
     }
 

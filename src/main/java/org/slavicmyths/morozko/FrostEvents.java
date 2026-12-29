@@ -23,12 +23,15 @@ public final class FrostEvents {
   if(e.getNewDamage()<=0||e.getEntity().level().isClientSide)return;
   var from=e.getSource().getEntity();var target=e.getEntity();
   if(target instanceof Morozko boss&&boss.fighting()&&from!=null&&FrostWorld.owner(from)!=null&&from.position().distanceToSqr(boss.anchor)<=1600)boss.credit(FrostWorld.owner(from),e.getNewDamage());
-  if(from instanceof PlayerDouble c&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow)proc(c,target);
+  if(from instanceof PlayerDouble c&&e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow)org.slavicmyths.content.runes.winter.FrostRuneEffects.proc(c,target,arrow);
   if(!(from instanceof ServerPlayer p))return;
   if(e.getSource().getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow){
    if(!org.slavicmyths.combat.CombatTargeting.canAttack(p,target,org.slavicmyths.combat.CombatTargeting.Context.PROJECTILE))return;
    FrostSkills.crown(p);
+   org.slavicmyths.content.runes.winter.FrostRuneEffects.proc(p,target,arrow);
    dispatch(p,target,arrow);
+  }else if(e.getSource().getDirectEntity() instanceof org.slavicmyths.entity.boss.winter.morozko.FrostShard shard){
+   org.slavicmyths.content.runes.winter.FrostRuneEffects.proc(p,target,shard);
   }else if(e.getSource().getDirectEntity()==p&&!e.getSource().getMsgId().equals("morozko_stream")){
    proc(p,target);
    if(!org.slavicmyths.combat.CombatTargeting.canAttack(p,target,org.slavicmyths.combat.CombatTargeting.Context.DIRECT))return;
