@@ -28,17 +28,18 @@ public final class MountainMineStructure extends Structure {
         int x=c.chunkPos().getMiddleBlockX(),z=c.chunkPos().getMiddleBlockZ();
         var plan=new MountainMinePlan(c.random().nextLong());
         try(var samples=StructureCoverageService.sampleTerrain(c)){
+            int ex=x+plan.entry.x(),ez=z+plan.entry.z();
+            int surface=StructureTerrain.cachedHeight(c,ex,ez,Heightmap.Types.OCEAN_FLOOR_WG);
+            var biome=c.biomeSource().getNoiseBiome(ex>>2,surface>>2,ez>>2,c.randomState().sampler());
+            if(!BiomePolicies.isVanillaBadlands(biome))return Optional.empty();
+            if(surface!=StructureTerrain.cachedHeight(c,ex,ez,Heightmap.Types.WORLD_SURFACE_WG))return Optional.empty();
             int low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
             for(int dx=-80;dx<=80;dx+=20)for(int dz=-80;dz<=80;dz+=20){
                 if(plan.column(dx,dz,2)==null)continue;
                 int h=StructureTerrain.cachedHeight(c,x+dx,z+dz,Heightmap.Types.OCEAN_FLOOR_WG);
                 low=Math.min(low,h);high=Math.max(high,h);
             }
-            int ex=x+plan.entry.x(),ez=z+plan.entry.z();
-            int surface=StructureTerrain.cachedHeight(c,ex,ez,Heightmap.Types.OCEAN_FLOOR_WG);
-            var biome=c.biomeSource().getNoiseBiome(ex>>2,surface>>2,ez>>2,c.randomState().sampler());
-            if(!BiomePolicies.isVanillaBadlands(biome))return Optional.empty();
-            if(surface!=StructureTerrain.cachedHeight(c,ex,ez,Heightmap.Types.WORLD_SURFACE_WG)||high-low<12||high<90)return Optional.empty();
+            if(high-low<12||high<90)return Optional.empty();
             int y=low-MountainMinePlan.TOP-5;
             if(y+MountainMinePlan.BOTTOM<c.heightAccessor().getMinBuildHeight()+5||surface+2>=c.heightAccessor().getMaxBuildHeight())return Optional.empty();
             var origin=new BlockPos(x,y,z);

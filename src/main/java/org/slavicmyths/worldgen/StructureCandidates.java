@@ -47,7 +47,14 @@ public final class StructureCandidates {
                         var q=placement.getPotentialStructureChunk(c.seed(),gx*spacing,gz*spacing);
                         if(Math.abs(q.x-at.x)>radius||Math.abs(q.z-at.z)>radius||
                             !placement.applyAdditionalChunkRestrictions(q.x,q.z,c.seed()))continue;
-                        if(possibleCenter(c,id.getPath(),q))return false;
+                        // Only descend to strictly higher priority in this region. A grid point
+                        // rejected by biome, terrain or a higher-ranked start reserves no space.
+                        if(possibleCenter(c,id.getPath(),q)
+                                &&StructureCoverageService.neighborPlan(c,other,q).isValid()){
+                            StructureCoverageService.note(StructureCoverageService.Rejection.SPACING_CONFLICT,
+                                    "regional_neighbor_rank",rank);
+                            return false;
+                        }
                     }
                 }
             }

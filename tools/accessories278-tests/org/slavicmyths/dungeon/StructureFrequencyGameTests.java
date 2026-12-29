@@ -35,7 +35,7 @@ public final class StructureFrequencyGameTests {
   var probe=new Survey(h,w,generator);
   h.onEachTick(new Runnable(){
    final long[] seeds={5821555L,20261205L,73419037L,-3891245L};
-   int type,world,cell,biomes,valid,total;
+   int type,world,cell,biomes,valid,total,nearRejected;
    final java.util.List<String> missing=new java.util.ArrayList<>();
    public void run(){
     if(type>=6)return;
@@ -48,14 +48,14 @@ public final class StructureFrequencyGameTests {
      var c=probe.placement.getPotentialStructureChunk(seed,(cell/16-8)*spacing,(cell%16-8)*spacing);
      var center=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,probe.state.sampler());
      if(probe.structure.biomes().contains(center))biomes++;
-     if(probe.generate(seed,c).isValid())valid++;
+     if(probe.generate(seed,c).isValid()){valid++;if(verifyNeighbors(probe,seed,c,name))nearRejected++;}
      total++;
      if(++cell==256){
       cell=0;
       if(++world==seeds.length){
-       System.out.println("WIDE_SURVEY "+name+" candidates=1024 biome="+biomes+" starts="+valid+" spacing="+spacing+" areaKm2="+(1024*Math.pow(16*spacing/1000.0,2)));
+       System.out.println("WIDE_SURVEY "+name+" candidates=1024 biome="+biomes+" starts="+valid+" nearRejected="+nearRejected+" spacing="+spacing+" areaKm2="+(1024*Math.pow(16*spacing/1000.0,2)));
        if(type<4&&valid==0)missing.add(name);
-       world=0;biomes=0;valid=0;
+       world=0;biomes=0;valid=0;nearRejected=0;
        if(++type==6){
         h.assertTrue(total==6144&&missing.isEmpty(),"survey candidates="+total+" missing trial regions="+missing);
         h.succeed();
@@ -64,6 +64,69 @@ public final class StructureFrequencyGameTests {
       return;
      }
      if(System.nanoTime()-begin>25_000_000L)return;
+    }
+   }
+  });
+ }
+ private static final List<String> MESA=List.of("malachite_kingdom","badlands_mountain_mine","basilisk_temple","badlands_trial_dungeon");
+ private static final List<String> SAND=List.of("four_winds_palace","sun_temple","lost_oasis","indrik_lair","desert_trial_dungeon");
+
+ // Independently enumerate higher-priority starts around each accepted origin. No
+ // production candidate filter: a skipped real neighbor must fail this test.
+ private static boolean verifyNeighbors(Survey probe,long seed,ChunkPos at,String name){
+  String key=ResourceLocation.parse(name).getPath();
+  var order=MESA.contains(key)?MESA:SAND;
+  int radius=order==MESA?14:10;
+  boolean rejected=false;
+  for(int rank=0;rank<order.indexOf(key);rank++){
+   var other=new Survey(probe.h,probe.w,probe.generator);
+   other.select("slavicmyths:"+order.get(rank),seed);
+   int step=other.placement.spacing();
+   int x=Math.floorDiv(at.x,step),z=Math.floorDiv(at.z,step);
+   for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+    var pos=other.placement.getPotentialStructureChunk(seed,(x+dx)*step,(z+dz)*step);
+    if(Math.max(Math.abs(at.x-pos.x),Math.abs(at.z-pos.z))>radius||!other.placement.applyAdditionalChunkRestrictions(pos.x,pos.z,seed))continue;
+    probe.h.assertTrue(!other.generate(seed,pos).isValid(),"regional overlap "+seed+" "+name+" "+at+" "+order.get(rank)+" "+pos);
+    rejected=true;
+   }
+  }
+  return rejected;
+ }
+
+ @GameTest(template="empty",timeoutTicks=3000)
+ public static void regionalBossTerrainSurvey(GameTestHelper h){
+  var w=h.getLevel();
+  var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+  var probe=new Survey(h,w,generator);
+  var ids=List.of("malachite_kingdom","badlands_mountain_mine","four_winds_palace","lost_oasis","indrik_lair");
+  h.onEachTick(new Runnable(){
+   int type,cell,eligible,valid;
+   public void run(){
+    if(type==ids.size())return;
+    long seed=SEEDS[cell/1024];
+    String id="slavicmyths:"+ids.get(type);
+    if(cell%1024==0)probe.select(id,seed);
+    int spacing=probe.placement.spacing();
+    // Targeted habitat checks, not a population density estimate.
+    for(int i=0;i<32;i++){
+     var c=probe.placement.getPotentialStructureChunk(seed,(cell%1024/32-16)*spacing,(cell%32-16)*spacing);
+     var b=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,probe.state.sampler());
+     boolean match=probe.structure.biomes().contains(b);
+     if(match){
+      eligible++;
+      if(probe.generate(seed,c).isValid()){
+       if(valid++==0)System.out.println("BOSS_WITNESS "+id+" seed="+seed+" chunk="+c);
+       verifyNeighbors(probe,seed,c,id);
+      }
+     }
+     if(++cell==2048){
+      System.out.println("BOSS_SURVEY "+id+" centerMatches="+eligible+" starts="+valid);
+      h.assertTrue(eligible>0,"missing suitable biomes "+id);
+      cell=eligible=valid=0;
+      if(++type==ids.size())h.succeed();
+      return;
+     }
+     if(match||cell%1024==0)return;
     }
    }
   });
