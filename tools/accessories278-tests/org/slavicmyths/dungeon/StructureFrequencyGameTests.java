@@ -26,6 +26,48 @@ public final class StructureFrequencyGameTests {
   var survey=new Survey(h,w,generator);
   h.onEachTick(survey::step);
  }
+ // Independent of the exact 8x8 snapshot. This estimates valid starts among placement
+ // candidates, not final generated chunks or encounters per hour of travel.
+ @GameTest(template="empty",timeoutTicks=3000)
+ public static void regionalPlacementSurvey(GameTestHelper h){
+  var w=h.getLevel();
+  var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
+  var probe=new Survey(h,w,generator);
+  h.onEachTick(new Runnable(){
+   final long[] seeds={5821555L,20261205L,73419037L,-3891245L};
+   int type,world,cell,biomes,valid,total;
+   final java.util.List<String> missing=new java.util.ArrayList<>();
+   public void run(){
+    if(type>=6)return;
+    long begin=System.nanoTime();
+    for(int i=0;i<6;i++){
+     String name=IDS.get(type);
+     long seed=seeds[world];
+     if(cell==0)probe.select(name,seed);
+     int spacing=probe.placement.spacing();
+     var c=probe.placement.getPotentialStructureChunk(seed,(cell/16-8)*spacing,(cell%16-8)*spacing);
+     var center=generator.getBiomeSource().getNoiseBiome((c.x<<2)+2,16,(c.z<<2)+2,probe.state.sampler());
+     if(probe.structure.biomes().contains(center))biomes++;
+     if(probe.generate(seed,c).isValid())valid++;
+     total++;
+     if(++cell==256){
+      cell=0;
+      if(++world==seeds.length){
+       System.out.println("WIDE_SURVEY "+name+" candidates=1024 biome="+biomes+" starts="+valid+" spacing="+spacing+" areaKm2="+(1024*Math.pow(16*spacing/1000.0,2)));
+       if(type<4&&valid==0)missing.add(name);
+       world=0;biomes=0;valid=0;
+       if(++type==6){
+        h.assertTrue(total==6144&&missing.isEmpty(),"survey candidates="+total+" missing trial regions="+missing);
+        h.succeed();
+       }
+      }
+      return;
+     }
+     if(System.nanoTime()-begin>25_000_000L)return;
+    }
+   }
+  });
+ }
  private static final class Survey{
   final GameTestHelper h;
   final net.minecraft.server.level.ServerLevel w;
