@@ -15,9 +15,9 @@ import net.neoforged.neoforge.gametest.*;
 public final class StructureFrequencyGameTests {
  private static final List<String> IDS=List.of("slavicmyths:desert_trial_dungeon","slavicmyths:badlands_trial_dungeon","slavicmyths:winter_trial_dungeon","slavicmyths:savanna_trial_dungeon","slavicmyths:sun_temple","slavicmyths:basilisk_temple","minecraft:igloo","minecraft:desert_pyramid");
  private static final long[] SEEDS={5821555,20261205};
- // Regional grid and habitat revision. Measured on 0307b1f8, run 52455064932.
+ // Valid higher-priority neighbors only. Desert 1 -> 4 on 8138d116, run 52497743683.
  // The independent four-region availability test still requires a valid start in every region.
- private static final int[] BASELINE_ACCEPTED={1,1,1,0,0,1,0,1};
+ private static final int[] BASELINE_ACCEPTED={4,1,1,0,0,1,0,1};
  @GameTest(template="empty",timeoutTicks=2400) public static void normalWorldFrequencySurvey(GameTestHelper h){
   var w=h.getLevel();
   var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
@@ -93,7 +93,7 @@ public final class StructureFrequencyGameTests {
   return rejected;
  }
 
- @GameTest(template="empty",timeoutTicks=3000)
+ @GameTest(template="empty",timeoutTicks=5000)
  public static void regionalBossTerrainSurvey(GameTestHelper h){
   var w=h.getLevel();
   var generator=w.registryAccess().registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(net.minecraft.world.level.levelgen.presets.WorldPresets.NORMAL).value().createWorldDimensions().overworld();
@@ -101,9 +101,10 @@ public final class StructureFrequencyGameTests {
   var ids=List.of("malachite_kingdom","badlands_mountain_mine","four_winds_palace","lost_oasis","indrik_lair");
   h.onEachTick(new Runnable(){
    int type,cell,eligible,valid;
+   final java.util.Map<String,Integer> rejected=new java.util.TreeMap<>();
    public void run(){
     if(type==ids.size())return;
-    long seed=SEEDS[cell/1024];
+    long seed=SEEDS[(cell/1024)%SEEDS.length]+(cell/2048)*73419037L;
     String id="slavicmyths:"+ids.get(type);
     if(cell%1024==0)probe.select(id,seed);
     int spacing=probe.placement.spacing();
@@ -117,10 +118,14 @@ public final class StructureFrequencyGameTests {
       if(probe.generate(seed,c).isValid()){
        if(valid++==0)System.out.println("BOSS_WITNESS "+id+" seed="+seed+" chunk="+c);
        verifyNeighbors(probe,seed,c,id);
+      }else if(type<2){
+       var diag=org.slavicmyths.worldgen.StructureCoverageService.lastPlacement();
+       if(diag!=null)for(String stage:diag.lastMeasurements().keySet())rejected.merge(stage,1,Integer::sum);
       }
      }
-     if(++cell==2048){
-      System.out.println("BOSS_SURVEY "+id+" centerMatches="+eligible+" starts="+valid);
+     if(++cell==(type<2?8192:2048)){
+      System.out.println("BOSS_SURVEY "+id+" centerMatches="+eligible+" starts="+valid+" lastAttempt="+rejected);
+      rejected.clear();
       h.assertTrue(eligible>0,"missing suitable biomes "+id);
       cell=eligible=valid=0;
       if(++type==ids.size())h.succeed();
