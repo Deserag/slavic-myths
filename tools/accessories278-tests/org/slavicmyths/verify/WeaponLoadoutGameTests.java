@@ -1838,4 +1838,37 @@ public final class WeaponLoadoutGameTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void pursuitRequiresThreeHitsWithinFourSeconds(GameTestHelper t) {
+        var p = Accessories278GameTests.player(t);
+        var target = rangedTarget(t, p);
+        try {
+            weapon(t, p, ModItems.NIGHTINGALE_DAGGER.get(), "pursuit");
+            var state = new net.minecraft.nbt.CompoundTag();
+            long now = org.slavicmyths.rewards.RewardEvents.now(p);
+            // Simulate real elapsed time without waiting or touching the world clock.
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1, "First hit");
+            state.putLong("PursuitAt", now - 60);
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1, "Second hit");
+            state.putLong("PursuitFirst", now - 81);
+            state.putLong("PursuitAt", now - 21);
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1, "Three hits spanning 81 ticks must not trigger");
+            t.assertTrue(state.getLong("PursuitFirst") == now - 21, "Keep only the recent pair");
+            state.putLong("PursuitFirst", now - 80);
+            state.putLong("PursuitAt", now - 59);
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1.15, "Inclusive 80 tick boundary");
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1, "No bonus on fourth hit");
+            weapon(t, p, ModItems.NIGHTINGALE_DAGGER.get(), null);
+            near(t, org.slavicmyths.content.runes.rewards.RewardRuneEffects.pursuit(p,target,state,1F),
+                    1, "Plain dagger must clear series");
+            t.assertTrue(!state.contains("PursuitTarget") && !state.contains("PursuitFirst")
+                    && !state.contains("PursuitAt") && !state.contains("PursuitCount"), "Residual pursuit state");
+        } finally { target.discard(); }
+        t.succeed();
+    }
 }

@@ -36,7 +36,31 @@ public static float battleLineEstimate(ServerPlayer p,float amount){if(RewardRun
 
 public static void suppressedDamage(LivingDamageEvent.Pre e,DamageSource source,LivingEntity target){if(source.getEntity() instanceof LivingEntity from&&from.getPersistentData().contains("RewardSuppressed")){var n=from.getPersistentData();long clock=((ServerLevel)target.level()).getServer().overworld().getGameTime();if(clock>=n.getLong("RewardSuppressed"))n.remove("RewardSuppressed");else if(AdvancedDirect(source,from)){e.setNewDamage(e.getNewDamage()*.85F);}}}
 
-public static float pursuit(ServerPlayer p,LivingEntity target,CompoundTag n,float multiplier){if(!RewardRunes.active(p,"pursuit")){n.remove("PursuitTarget");n.remove("PursuitCount");}if(RewardRunes.active(p,"pursuit")){boolean same=n.hasUUID("PursuitTarget")&&n.getUUID("PursuitTarget").equals(target.getUUID())&&now(p)-n.getLong("PursuitAt")<=80;int hits=same?n.getInt("PursuitCount")+1:1;n.putUUID("PursuitTarget",target.getUUID());n.putLong("PursuitAt",now(p));if(hits==3){multiplier*=1.15F;hits=0;fx(p,"rune_pursuit_proc");}n.putInt("PursuitCount",hits);} return multiplier;}
+public static float pursuit(ServerPlayer p,LivingEntity target,CompoundTag n,float multiplier){
+    if(!RewardRunes.active(p,"pursuit")){
+        n.remove("PursuitTarget");
+        n.remove("PursuitCount");
+        n.remove("PursuitAt");
+        n.remove("PursuitFirst");
+        return multiplier;
+    }
+    long time=now(p),last=n.getLong("PursuitAt");
+    boolean same=n.hasUUID("PursuitTarget")&&n.getUUID("PursuitTarget").equals(target.getUUID())
+            &&time>=last&&time-last<=80;
+    int hits=same?n.getInt("PursuitCount"):0;
+    n.putUUID("PursuitTarget",target.getUUID());
+    n.putLong("PursuitAt",time);
+    // All three hits must fit in four seconds. Keep the last pair if only the oldest expired.
+    if(hits==2&&n.contains("PursuitFirst")&&time-n.getLong("PursuitFirst")<=80){
+        n.putInt("PursuitCount",0);
+        n.remove("PursuitFirst");
+        fx(p,"rune_pursuit_proc");
+        return multiplier*1.15F;
+    }
+    n.putLong("PursuitFirst",hits>0?last:time);
+    n.putInt("PursuitCount",hits>0?2:1);
+    return multiplier;
+}
 
 public static void battleLineDamage(ServerPlayer p,LivingDamageEvent.Pre e){if(RewardRunes.active(p,"battle_line")&&ready(p,"LineReady")&&allies(p)>=2){e.setNewDamage(e.getNewDamage()*.85F);cooldown(p,"LineReady",600);fx(p,"rune_battle_line_proc");}}
 
