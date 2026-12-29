@@ -51,31 +51,46 @@ public final class MalachiteStructure extends Structure {
             return Optional.empty();
         }
     }
+    private static Optional<GenerationStub> reject(String stage){
+        var reason=stage.endsWith("water")?StructureCoverageService.Rejection.DEEP_WATER:
+            stage.contains("biome")||stage.endsWith("center")?StructureCoverageService.Rejection.INVALID_BIOME:
+            StructureCoverageService.Rejection.EXTREME_TERRAIN;
+        StructureCoverageService.note(reason,"last_"+stage,1);
+        return Optional.empty();
+    }
     private Optional<GenerationStub> candidate(GenerationContext c,int ox,int oz){
-            int[] summit=new int[9];int i=0;
+            int cx=ox+W/2,cz=oz+D/2;
+            if(!dryBadlands(c,cx,cz,StructureTerrain.cachedHeight(c,cx,cz,Heightmap.Types.OCEAN_FLOOR_WG)))return reject("massif_center");
+            int[] summit=new int[9];int i=0,summitBadlands=0;
             for(int x:new int[]{68,96,124})for(int z:new int[]{108,126,144}){
                 int y=StructureTerrain.cachedHeight(c,ox+x,oz+z,Heightmap.Types.OCEAN_FLOOR_WG);
-                if(!dryBadlands(c,ox+x,oz+z,y)){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_biome_or_water",1);return Optional.empty();}
+                if(y!=StructureTerrain.cachedHeight(c,ox+x,oz+z,Heightmap.Types.WORLD_SURFACE_WG))
+                    return reject("summit_water");
+                if(BiomePolicies.isVanillaBadlands(c.biomeSource().getNoiseBiome((ox+x)>>2,y>>2,(oz+z)>>2,c.randomState().sampler())))summitBadlands++;
+                else if(x==96&&z==126)return reject("summit_center");
                 summit[i++]=y;
             }
+            if(summitBadlands<7)return reject("summit_biome");
             Arrays.sort(summit);
             int preferred=summit[4]-53;
             if(summit[8]<95){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_height",1);return Optional.empty();}
             int foot=StructureTerrain.cachedHeight(c,ox+94,oz+12,Heightmap.Types.OCEAN_FLOOR_WG);
-            if(!dryBadlands(c,ox+94,oz+12,foot)||summit[4]-foot<23){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_foot",1);return Optional.empty();}
+            if(!dryBadlands(c,ox+94,oz+12,foot)||summit[4]-foot<18){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_foot",1);return Optional.empty();}
             // The chosen summit must be part of a vanilla massif, not a narrow pillar over a valley.
             if(summit[0]<preferred+27||summit[8]-summit[0]>35){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_summit_relief",1);return Optional.empty();}
             var plan=MalachitePlan.get();
             int[] bases=new int[((W+19)/20)*((D+19)/20)];
-            int checked=0,lowest=Integer.MAX_VALUE,highest=Integer.MIN_VALUE;
+            int checked=0,badlands=0,lowest=Integer.MAX_VALUE,highest=Integer.MIN_VALUE;
             for(int x=12;x<W;x+=20)for(int z=10;z<D;z+=20){
                 int top=plan.top(x,z);if(top<0)continue;
                 int y=StructureTerrain.cachedHeight(c,ox+x,oz+z,Heightmap.Types.OCEAN_FLOOR_WG);
-                if(!dryBadlands(c,ox+x,oz+z,y)){StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_slope_biome_or_water",1);return Optional.empty();}
+                if(y!=StructureTerrain.cachedHeight(c,ox+x,oz+z,Heightmap.Types.WORLD_SURFACE_WG))
+                    return reject("slope_water");
+                if(BiomePolicies.isVanillaBadlands(c.biomeSource().getNoiseBiome((ox+x)>>2,y>>2,(oz+z)>>2,c.randomState().sampler())))badlands++;
                 lowest=Math.min(lowest,y);highest=Math.max(highest,y);checked++;
                 bases[checked-1]=y-Math.min(top,52)-1;
             }
-            if(checked<20||highest-lowest<24){
+            if(checked<20||badlands*5<checked*4||highest-lowest<20){
                 StructureCoverageService.note(StructureCoverageService.Rejection.EXTREME_TERRAIN,"last_profile",1);
                 return Optional.empty();
             }

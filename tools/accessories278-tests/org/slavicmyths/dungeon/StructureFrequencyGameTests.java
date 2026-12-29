@@ -115,7 +115,10 @@ public final class StructureFrequencyGameTests {
      boolean match=probe.structure.biomes().contains(b);
      if(match){
       eligible++;
-      if(probe.generate(seed,c).isValid()){
+      var generated=probe.generate(seed,c);
+      if(generated.isValid()){
+       h.assertTrue(org.slavicmyths.worldgen.StructureCoverageService.referencesFit(c,generated.getPieces()),"native reference range "+id+" "+c);
+       if(type==0)System.out.println("KINGDOM_SITE seed="+seed+" owner="+c+" bounds="+generated.getBoundingBox());
        if(valid++==0)System.out.println("BOSS_WITNESS "+id+" seed="+seed+" chunk="+c);
        verifyNeighbors(probe,seed,c,id);
       }else if(type<2){
