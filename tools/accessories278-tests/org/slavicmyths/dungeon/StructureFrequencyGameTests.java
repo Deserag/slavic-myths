@@ -29,6 +29,7 @@ public final class StructureFrequencyGameTests {
   final net.minecraft.server.level.ServerLevel w;
   final ChunkGenerator generator;
   int typeIndex,seedIndex,cell,biomes,accepted,witness,examined;
+  final java.util.List<String> mismatches=new java.util.ArrayList<>();
   boolean done;
   long totalNanos,maxNanos;
   int slowSamples;
@@ -74,7 +75,7 @@ public final class StructureFrequencyGameTests {
     var start=generate(seed,c);long duration=System.nanoTime()-before;
     totalNanos+=duration;maxNanos=Math.max(maxNanos,duration);
     if(duration>50_000_000L)slowSamples++;
-    if(start.isValid())accepted++;
+    if(start.isValid()){accepted++;if(name.endsWith("basilisk_temple"))System.out.println("BASILISK_WITNESS seed="+seed+" cell="+x+","+z);}
     if(duration>500_000_000L)System.out.println("STRUCTURE_FREQUENCY_SLOW id="+name+" seed="+seed+" chunk="+c+" ms="+duration/1e6);
     examined++;
     if(++cell==64){
@@ -82,7 +83,7 @@ public final class StructureFrequencyGameTests {
      if(++seedIndex==SEEDS.length){
       System.out.println("STRUCTURE_FREQUENCY id="+name+" cells="+(64*SEEDS.length)+" centerBiomeSamples="+biomes+" accepted="+accepted+" spacingChunks="+placement.spacing()+" sampledKm2="+(2*Math.pow(8*16*placement.spacing()/1000.0,2)));
       System.out.println("STRUCTURE_FREQUENCY_TIMING id="+name+" mean_ms="+totalNanos/1e6/(64*SEEDS.length)+" max_ms="+maxNanos/1e6+" over50="+slowSamples);
-      h.assertTrue(accepted==BASELINE_ACCEPTED[typeIndex],"fixed-seed placement regression "+name+" expected="+BASELINE_ACCEPTED[typeIndex]+" actual="+accepted);
+      if(accepted!=BASELINE_ACCEPTED[typeIndex])mismatches.add(name+" expected="+BASELINE_ACCEPTED[typeIndex]+" actual="+accepted);
       seedIndex=0;biomes=0;accepted=0;totalNanos=0;maxNanos=0;slowSamples=0;typeIndex++;
      }
     }
@@ -93,11 +94,12 @@ public final class StructureFrequencyGameTests {
    var c=placement.getPotentialStructureChunk(seed,(name.endsWith("igloo")?10:17)*placement.spacing(),(name.endsWith("igloo")?3:11)*placement.spacing());
    var start=generate(seed,c);boolean found=start.isValid();
    if(found)System.out.println("RELATED_STRUCTURE_NOISE id="+name+" seed="+seed+" bounds="+start.getBoundingBox());
-   h.assertTrue(found,"related/vanilla natural structure remains available in matching normal-world biome "+name);
+   if(!found)mismatches.add("missing witness "+name);
    if(++witness==2){
     h.assertTrue(examined==IDS.size()*SEEDS.length*64,"complete frequency survey");
     h.assertTrue(heightChecks==64,"complete exact height checks");
     done=true;System.out.println("STRUCTURE_FREQUENCY_COMPLETE cells="+examined+" witnesses="+witness+" height_checks="+heightChecks);
+    h.assertTrue(mismatches.isEmpty(),"fixed-seed placement regressions "+mismatches);
     h.succeed();
    }
   }
