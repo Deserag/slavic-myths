@@ -27,10 +27,11 @@ public final class MagisterEncounter {
             // Legacy residents had only the old Spawned flag; never credit unbound command/egg bosses on a new site.
             if(b.siteId()!=null?!site.id().equals(b.siteId())||!ledger.residents.hasUUID(key)||!ledger.residents.getUUID(key).equals(b.getUUID()):!ledger.spawned.getBoolean(key)||ledger.residents.hasUUID(key))continue;
             var progress=AcademyProgress.get(w);
-            if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!b.eligible(player)){
+            if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!AcademyVictory.participant(player,b)||!b.eligible(player)){
                 if(!progress.has(site.id(),AcademyProgress.Seal.MAGISTER)){ledger.spawned.remove(key);ledger.residents.remove(key);ledger.setDirty();}return;
             }
             if(progress.record(site.id(),AcademyProgress.Seal.MAGISTER)){
+                AcademyVictory.confirm(b,player);
                 ledger.residents.putUUID(key,b.getUUID());ledger.setDirty();
                 for(var p:w.players())if(b.eligible(p))p.displayClientMessage(Component.translatable("slavicmyths.academy.seal.magister",progress.count(site.id())),false);
             }return;

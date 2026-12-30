@@ -57,6 +57,64 @@ public final class EndProgressionQA {
         t.succeed();
     }
 
+    private static int drops(LivingEntity boss,net.minecraft.server.level.ServerPlayer player){
+        boss.setHealth(0);
+        var event=new net.neoforged.neoforge.event.entity.living.LivingDropsEvent(boss,
+                player.serverLevel().damageSources().playerAttack(player),new java.util.ArrayList<>(),true);
+        org.slavicmyths.content.weapons.academy.AcademyRewardLoot.drop(event);
+        return event.getDrops().size();
+    }
+
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void academyResidentRewards(GameTestHelper t){
+        var w=t.getLevel();var arrival=t.absolutePos(new BlockPos(1,2,1));
+        var records=ManualStructureRecords.get(w);var site=UUID.randomUUID();String key=site.toString();
+        records.add(site,"site/academy",0,arrival,new BoundingBox(arrival.getX(),arrival.getY(),arrival.getZ(),arrival.getX(),arrival.getY(),arrival.getZ()));
+        var entry=records.entries().stream().filter(x->x.id().equals(site)).findFirst().orElseThrow();
+        var player=progressionPlayer(w,"AcademyWinner");
+        var other=progressionPlayer(w,"AcademyOther");
+        var fake=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"AcademyFake"));
+        var types=java.util.List.of(MagisterContent.TYPE.get(),MentorContent.TYPE.get(),BookwormContent.TYPE.get(),
+                DreamEaterContent.TYPE.get(),ArchalchemistContent.TYPE.get(),VoidArchitectContent.TYPE.get(),PrimordialMorContent.TYPE.get());
+        var handlers=java.util.List.of(MagisterEncounter.class,MentorEncounter.class,BookwormEncounter.class,
+                DreamEaterEncounter.class,ArchalchemistEncounter.class,VoidArchitectEncounter.class,PrimordialMorEncounter.class);
+        try{
+            for(int i=0;i<types.size();i++){
+                var handler=handlers.get(i);var ledger=encounterLedger(handler,w);
+                var residents=ledgerTag(ledger,"residents");
+                var flags=ledgerTag(ledger,i==6?"defeated":"spawned");
+                boolean worldArg=i!=0&&i!=6;
+                var center=worldArg?handler.getDeclaredMethod("center",ServerLevel.class,ManualStructureRecords.Entry.class)
+                                   :handler.getDeclaredMethod("center",ManualStructureRecords.Entry.class);
+                center.setAccessible(true);
+                var arena=(BlockPos)(worldArg?center.invoke(null,w,entry):center.invoke(null,entry));
+                var death=handler.getMethod("death",LivingDeathEvent.class);
+                for(int mode=0;mode<3;mode++){
+                    var b=(LivingEntity)types.get(i).create(w);
+                    bind(b,site,arena);b.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
+                    for(var actor:java.util.List.of(player,fake,other))actor.moveTo(b.getX(),b.getY(),b.getZ(),0,0);
+                    residents.putUUID(key,b.getUUID());if(i<6)flags.putBoolean(key,true);
+                    try{
+                        var source=mode==0?w.damageSources().generic():w.damageSources().playerAttack(mode==1?fake:player);
+                        death.invoke(null,new LivingDeathEvent(b,source));
+                        if(mode<2){
+                            t.assertTrue(!residents.hasUUID(key)&&!flags.getBoolean(key),"retry blocked "+i);
+                            t.assertTrue(drops(b,player)==0,"unearned resident reward "+i);
+                        }else{
+                            t.assertTrue(drops(b,other)==0,"wrong recipient "+i);
+                            t.assertTrue(drops(b,player)>0,"missing reward "+i);
+                            t.assertTrue(drops(b,player)==0,"duplicate reward "+i);
+                            t.assertTrue(i==6?flags.getBoolean(key):AcademyProgress.get(w).count(site)==i+1,"missing progress "+i);
+                        }
+                    }finally{b.discard();residents.remove(key);flags.remove(key);ledger.setDirty();}
+                }
+            }
+        }catch(ReflectiveOperationException error){throw new AssertionError(error);}
+        finally{records.remove(site);}
+        System.out.println("ACADEMY_RESIDENT_REWARDS_PASS seven encounters, environmental, fake, winner, replay");
+        t.succeed();
+    }
+
     @GameTest(template="empty")
     public static void magisterVictoryAuthority(GameTestHelper t){
         var w=t.getLevel();var site=UUID.randomUUID();var foreign=UUID.randomUUID();
@@ -68,7 +126,7 @@ public final class EndProgressionQA {
         var resident=MagisterContent.TYPE.get().create(w);
         var impostor=MagisterContent.TYPE.get().create(w);
         t.assertTrue(resident!=null&&impostor!=null,"magister registration");
-        var player=FakePlayerFactory.get(w,new GameProfile(UUID.randomUUID(),"EndProgressionQA"));
+        var player=progressionPlayer(w,"EndProgressionQA");
         player.moveTo(arena.getX()+.5,arena.getY(),arena.getZ()+.5,0,0);
         bind(resident,site,arena);bind(impostor,foreign,arena);
         String key=site.toString();

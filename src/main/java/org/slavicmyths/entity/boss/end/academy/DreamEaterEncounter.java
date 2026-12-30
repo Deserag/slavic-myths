@@ -26,10 +26,11 @@ public final class DreamEaterEncounter {
             if(!academy(site)||!center(w,site).equals(b.arena()))continue;String key=site.id().toString();
             if(b.siteId()==null||!site.id().equals(b.siteId())||!ledger.residents.hasUUID(key)||!ledger.residents.getUUID(key).equals(b.getUUID()))continue;
             var progress=AcademyProgress.get(w);
-            if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!b.eligible(player)){
+            if(!(e.getSource().getEntity() instanceof ServerPlayer player)||!AcademyVictory.participant(player,b)||!b.eligible(player)){
                 if(!progress.has(site.id(),AcademyProgress.Seal.DREAM_EATER)){ledger.spawned.remove(key);ledger.residents.remove(key);ledger.setDirty();}return;
             }
             if(progress.record(site.id(),AcademyProgress.Seal.DREAM_EATER)){
+                AcademyVictory.confirm(b,player);
                 ledger.residents.putUUID(key,b.getUUID());ledger.setDirty();
                 for(var p:w.players())if(b.eligible(p))p.displayClientMessage(Component.translatable("slavicmyths.academy.seal.dream_eater",progress.count(site.id())),false);
             }return;
