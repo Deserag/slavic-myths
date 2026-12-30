@@ -64,6 +64,14 @@ def files():
     return result
 
 
+def atlas_pixels(data):
+    # PNG encoders can produce different compressed streams for the same atlas.
+    with Image.open(io.BytesIO(data), formats=["PNG"]) as image:
+        if image.mode != "RGBA" or image.size != (256, 256) or image.n_frames != 1:
+            raise ValueError("Expected a single 256x256 RGBA cave atlas")
+        return image.tobytes()
+
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--write',action='store_true');args=parser.parse_args()
     for relative,data in files().items():
@@ -72,7 +80,10 @@ def main():
         else:
             actual=path.read_bytes()
             if path.suffix=='.json':actual=actual.replace(b'\r\n',b'\n')
-            assert actual==data,'Asset differs from authoring source: '+relative
+            if path.suffix=='.png':
+                actual,data=atlas_pixels(actual),atlas_pixels(data)
+            if actual!=data:
+                raise AssertionError('Asset differs from authoring source: '+relative)
     for locale in ('ru_ru','en_us'):
         lang=json.loads((RES/f'assets/slavicmyths/lang/{locale}.json').read_text(encoding='utf-8'))
         for kind in PALETTES:
