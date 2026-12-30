@@ -1,0 +1,96 @@
+package org.slavicmyths.perfqa;
+
+import com.google.gson.GsonBuilder;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.core.registries.*;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+/** Native structure starts only. A start is not proof of a walkable arena or a live mob. */
+@EventBusSubscriber(modid="slavicmyths")
+public final class EncounterCensus {
+    private static final int LIMIT = 10000;
+    private static final Queue<Probe> work = new ArrayDeque<>();
+    private static final List<Row> rows = new ArrayList<>();
+    private static boolean running;
+    private record Probe(ServerLevel level, ChunkPos pos, Row row) {}
+    private record Site(int x, int z) {}
+    private record Row(String dimension, String set, int spacing, boolean bounded,
+                       Map<String,List<Site>> starts, List<Site> candidates) {}
+
+    @SubscribeEvent public static void start(ServerStartedEvent event) {
+        if (!Boolean.getBoolean("slavicmyths.perfqa.encounters")) return;
+        if (!event.getServer().getWorldData().worldGenOptions().generateStructures())
+            throw new IllegalStateException("Structures disabled");
+        for (var level : event.getServer().getAllLevels()) {
+            var biomes = level.getChunkSource().getGenerator().getBiomeSource().possibleBiomes();
+            var sets = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET);
+            var structures = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+            for (var entry : sets.entrySet()) {
+                var key = entry.getKey().location();
+                if (!key.getNamespace().equals("slavicmyths")) continue;
+                var members = new TreeMap<String,List<Site>>();
+                for (var choice : entry.getValue().structures()) {
+                    Structure structure = choice.structure().value();
+                    if (biomes.stream().anyMatch(structure.biomes()::contains))
+                        members.put(Objects.requireNonNull(structures.getKey(structure)).toString(), new ArrayList<>());
+                }
+                if (members.isEmpty()) continue;
+                var placement = (RandomSpreadStructurePlacement) entry.getValue().placement();
+                int step = placement.spacing();
+                boolean bounded = Set.of("serpent_hill","two_sanctuaries").contains(key.getPath());
+                Row row = new Row(level.dimension().location().toString(), key.getPath(), step,
+                                  bounded, members, new ArrayList<>());
+                rows.add(row);
+                int low = bounded ? Math.floorDiv(-LIMIT, step * 16) : -2;
+                int high = bounded ? Math.floorDiv(LIMIT-1, step * 16) : 2;
+                for (int i=low; i<=high; i++) for (int j=low; j<=high; j++) {
+                    var pos = placement.getPotentialStructureChunk(level.getSeed(), i*step, j*step);
+                    int x = pos.getMiddleBlockX(), z = pos.getMiddleBlockZ();
+                    if (bounded && (x < -LIMIT || x >= LIMIT || z < -LIMIT || z >= LIMIT)) continue;
+                    row.candidates.add(new Site(x,z));
+                    work.add(new Probe(level,pos,row));
+                }
+            }
+        }
+        running = true;
+    }
+
+    @SubscribeEvent public static void tick(ServerTickEvent.Post event) throws Exception {
+        if (!running) return;
+        Probe probe = work.poll();
+        if (probe != null) {
+            var pos = probe.pos;
+            var registry = probe.level.registryAccess().registryOrThrow(Registries.STRUCTURE);
+            var chunk = probe.level.getChunkSource().getChunk(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true);
+            if (chunk == null) throw new IllegalStateException("Missing chunk "+pos);
+            for (var entry : chunk.getAllStarts().entrySet()) {
+                var id = Objects.requireNonNull(registry.getKey(entry.getKey())).toString();
+                var sites = probe.row.starts.get(id);
+                if (sites != null && entry.getValue().isValid())
+                    sites.add(new Site(pos.getMiddleBlockX(),pos.getMiddleBlockZ()));
+            }
+            return;
+        }
+        running = false;
+        var entities = new TreeMap<String,String>();
+        for (var id : BuiltInRegistries.ENTITY_TYPE.keySet())
+            if (id.getNamespace().equals("slavicmyths"))
+                entities.put(id.getPath(),BuiltInRegistries.ENTITY_TYPE.get(id).getCategory().getName());
+        var output = Path.of(System.getProperty("slavicmyths.perfqa.output"), "encounters.json");
+        var result = Map.of("seed",event.getServer().overworld().getSeed(),"limit",LIMIT,
+                            "rows",rows,"entities",entities);
+        Files.writeString(output,new GsonBuilder().setPrettyPrinting().create().toJson(result));
+        for (var row : rows) row.starts.forEach((id,sites) ->
+            System.out.println("CENSUS "+row.dimension+" "+id+" "+sites.size()+"/"+row.candidates.size()));
+        event.getServer().halt(false);
+    }
+}

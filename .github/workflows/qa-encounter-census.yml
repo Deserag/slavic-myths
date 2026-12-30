@@ -1,0 +1,32 @@
+name: Native encounter census
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/qa-encounter-census.yml'
+      - 'qa/05-worldgen/server/EncounterCensus.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Survey structure starts
+        run: |
+          ./gradlew --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2' \
+            -I qa/08-performance/performance-qa.gradle \
+            -PperfQaDirectory=qa/output/encounters -PperfQaSeed=30001 \
+            -PperfQaRun=performanceEncounters runPerformanceEncounters
+          test -s qa/output/encounters/diagnostics/encounters.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encounter-census
+          path: qa/output/encounters/diagnostics/encounters.json
+          if-no-files-found: error
