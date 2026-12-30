@@ -67,18 +67,41 @@ def survey():
     for path in (DATA / "worldgen/configured_feature").rglob("*.json"):
         for key in re.findall(r'"Name": "(slavicmyths:[^"]+)"', json.dumps(read(path))):
             add(key, "feature", path.stem)
+    rune_keys = {k.removeprefix("rune_") for k in catalog if k.startswith("rune_")}
+    src_tokens = defaultdict(set)
     for path in JAVA.rglob("*.java"):
         if {"client", "registry", "compat", "tales"} & set(path.relative_to(JAVA).parts):
             continue
         words = set(re.findall(r"\b[a-z_0-9]+\b", path.read_text(encoding="utf-8").lower()))
+        for token in words & rune_keys:
+            src_tokens[token].add(path.relative_to(JAVA).as_posix())
         for key in words & catalog_keys:
             evidence[key]["java_hint"].add(path.relative_to(JAVA).as_posix())
+    # The bench builds IDs from material and pattern. Preserve the required input:
+    # recognizing a bench output does not imply the player can find the wood.
+    carving = (JAVA / "woodcarving/Woodcarving.java").read_text(encoding="utf-8")
+    patterns = re.search(r"PATTERNS\s*=\s*List\.of\(([^)]*)\)", carving)
+    woods = re.findall(r'\{\s*"([a-z_]+)",\s*"([^"]*)",\s*"([^"]*)"\s*\}', carving)
+    if not patterns or not woods:
+        raise ValueError("Check Woodcarving.java material and pattern declarations")
+    for wood, log, planks in woods:
+        for kind, source in [("log", log), ("planks", planks)]:
+            if source:
+                for pattern in re.findall(r'"([a-z_]+)"', patterns[1]):
+                    add(NS + f"carved_{wood}_{kind}_{pattern}", "carving_input", source)
+    for key in catalog:
+        if key.startswith("rune_"):
+            rune = key.removeprefix("rune_")
+            if rune in src_tokens:
+                evidence[key]["java_hint"].update(src_tokens[rune])
     return catalog, evidence
 
 
 def category(tab, flags):
     if tab in {"hidden", "mobs"}:
         return "separate_review"
+    if "carving_input" in flags:
+        return "check_carving_input"
     if {"recipe", "trade", "loot"} & flags.keys():
         return "declared_output"
     if {"harvest", "feature", "conditional_trade"} & flags.keys():
@@ -93,7 +116,7 @@ def main():
     output = ROOT / "build/reports/survival-sources.tsv"
     output.parent.mkdir(parents=True, exist_ok=True)
     fields = ("recipe", "trade", "conditional_trade", "loot", "harvest", "self_drop",
-              "feature", "java_hint", "ingredient")
+              "feature", "java_hint", "ingredient", "carving_input")
     counts = Counter()
     with output.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
