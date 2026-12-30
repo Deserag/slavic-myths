@@ -3,6 +3,8 @@ package org.slavicmyths.perfqa;
 import com.google.gson.GsonBuilder;
 import java.nio.file.*;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.core.registries.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.ChunkPos;
@@ -21,6 +23,7 @@ public final class EncounterCensus {
     private static final Queue<Probe> work = new ArrayDeque<>();
     private static final List<Row> rows = new ArrayList<>();
     private static boolean running;
+    private static CompletableFuture<ChunkAccess> pending;
     private record Probe(ServerLevel level, ChunkPos pos, Row row) {}
     private record Site(int x, int z) {}
     private record Row(String dimension, String set, int spacing, boolean bounded,
@@ -37,6 +40,8 @@ public final class EncounterCensus {
             for (var entry : sets.entrySet()) {
                 var key = entry.getKey().location();
                 if (!key.getNamespace().equals("slavicmyths")) continue;
+                // Chud uses a multi-anchor regional planner, not a single random-spread draw.
+                if (key.getPath().equals("chud_city") || key.getPath().equals("chud_abandoned")) continue;
                 var members = new TreeMap<String,List<Site>>();
                 for (var choice : entry.getValue().structures()) {
                     Structure structure = choice.structure().value();
@@ -61,16 +66,32 @@ public final class EncounterCensus {
                 }
             }
         }
+        var sorted = new ArrayList<>(work);
+        sorted.sort(Comparator.comparing(p -> !p.row.bounded));
+        work.clear();
+        work.addAll(sorted);
         running = true;
     }
 
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) throws Exception {
         if (!running) return;
-        Probe probe = work.poll();
+        Probe probe = work.peek();
         if (probe != null) {
             var pos = probe.pos;
             var registry = probe.level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-            var chunk = probe.level.getChunkSource().getChunk(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true);
+            if (pending == null) {
+                if (work.size() % 50 == 0) System.out.println("CENSUS remaining " + work.size() + " " + probe.row.set);
+                // The off-thread request schedules generation on the server executor without
+                // blocking the current tick. Read the resulting chunk on the server only.
+                pending = CompletableFuture.supplyAsync(() -> probe.level.getChunkSource()
+                        .getChunkFuture(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true))
+                        .thenCompose(future -> future).thenApply(result -> result.orElse(null));
+                return;
+            }
+            if (!pending.isDone()) return;
+            var chunk = pending.join();
+            pending = null;
+            work.remove();
             if (chunk == null) throw new IllegalStateException("Missing chunk "+pos);
             for (var entry : chunk.getAllStarts().entrySet()) {
                 var id = Objects.requireNonNull(registry.getKey(entry.getKey())).toString();
