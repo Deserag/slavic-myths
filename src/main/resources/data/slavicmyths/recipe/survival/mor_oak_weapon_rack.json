@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:pine_weapon_rack"
+    },
+    {
+      "item": "slavicmyths:mor_dust"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:mor_oak_weapon_rack",
+    "count": 1
+  }
+}

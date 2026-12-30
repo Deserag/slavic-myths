@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:pine_chair"
+    },
+    {
+      "item": "slavicmyths:mor_dust"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:mor_oak_chair",
+    "count": 1
+  }
+}

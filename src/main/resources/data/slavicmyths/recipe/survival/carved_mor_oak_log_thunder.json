@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:carved_oak_log_thunder"
+    },
+    {
+      "item": "slavicmyths:mor_dust"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:carved_mor_oak_log_thunder",
+    "count": 1
+  }
+}

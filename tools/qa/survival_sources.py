@@ -100,10 +100,10 @@ def survey():
 def category(tab, flags):
     if tab in {"hidden", "mobs"}:
         return "separate_review"
-    if "carving_input" in flags:
-        return "check_carving_input"
     if {"recipe", "trade", "loot"} & flags.keys():
         return "declared_output"
+    if "carving_input" in flags:
+        return "check_carving_input"
     if {"harvest", "feature", "conditional_trade"} & flags.keys():
         return "check_starting_source"
     if "java_hint" in flags:

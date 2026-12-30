@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "slavicmyths:pine_wardrobe"
+    },
+    {
+      "item": "slavicmyths:mor_dust"
+    }
+  ],
+  "result": {
+    "id": "slavicmyths:mor_oak_wardrobe",
+    "count": 1
+  }
+}
