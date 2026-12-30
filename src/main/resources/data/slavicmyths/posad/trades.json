@@ -2187,6 +2187,20 @@
         "id": "slavicmyths:crimson_pepper",
         "count": 4
       }
+    },
+    {
+      "id": "cook_black_pepper",
+      "role": "COOK",
+      "tier": 1,
+      "type": "sale",
+      "a": {
+        "id": "slavicmyths:ancient_coin",
+        "count": 12
+      },
+      "out": {
+        "id": "slavicmyths:black_pepper",
+        "count": 2
+      }
     }
   ]
 }
