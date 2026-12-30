@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
 import net.minecraft.resources.ResourceLocation;
 import org.slavicmyths.brewing.*;
+import org.slavicmyths.registry.ModItems;
 
 /** Uses loaded vat recipes and the production beverage/quality functions. Client-only JEI entry. */
 @JeiPlugin public final class JeiBrewing implements IModPlugin {
@@ -91,7 +92,18 @@ import org.slavicmyths.brewing.*;
         }
         var steps=new ArrayList<Process>();
         steps.add(new Process(List.of(new ItemStack(Items.APPLE,4),new ItemStack(Brewing.item("acacia_mug"))),List.of(new ItemStack(Brewing.item("apple_juice_bottle")),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
-        for(ItemStack berry:net.minecraft.world.item.crafting.Ingredient.of(org.slavicmyths.kitchen.KitchenII.tag("berries")).getItems())steps.add(new Process(List.of(berry.copyWithCount(4)),List.of(new ItemStack(Brewing.item("berry_mash"),2),new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
+        var fruits=new LinkedHashSet<Item>();
+        for(ItemStack berry:net.minecraft.world.item.crafting.Ingredient.of(org.slavicmyths.kitchen.KitchenII.tag("berries")).getItems())
+            fruits.add(berry.getItem());
+        fruits.add(ModItems.HEAT_BERRIES.get());
+        fruits.add(ModItems.COAL_PLUM.get());
+        fruits.remove(Items.APPLE);
+        for(Item fruit:fruits){
+            var input=new ItemStack(fruit,4);
+            var product=Brewing.pressProduct(input);
+            if(product!=Items.AIR)steps.add(new Process(List.of(input),List.of(new ItemStack(product,2),
+                new ItemStack(Brewing.item("fruit_pomace"))),"fruit_press","guide.brewing.press"));
+        }
         Brewing.BATCHES.forEach((batch,beverage)->{
             String vessel=BeverageItem.vessel(beverage);
             for(String quality:List.of("young","ready","aged")){

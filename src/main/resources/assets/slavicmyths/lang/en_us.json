@@ -5929,7 +5929,7 @@
   "guide.brewing.title": "Brewing: the full process",
   "guide.brewing.time": "Processing: %s s (20 ticks/s)",
   "guide.brewing.vat": "Vat: use the four input slots and catalyst slot. Keep output and container return slots free. Processing requires a loaded chunk.",
-  "guide.brewing.press": "Insert 4 apples and an acacia mug or 4 berries into the press. Use an empty hand three times; then collect juice/mash and pomace with an empty hand.",
+  "guide.brewing.press": "Load 4 of the same fruit. Add an acacia mug for apples. Use an empty hand three times, then collect both outputs.",
   "guide.brewing.young": "1 batch + empty vessels → 8 servings. Empty the vat/barrel, then use wort or must. Before 120 s: young. Use an empty mug of the required wood to pour.",
   "guide.brewing.ready": "Ferment for 120–419 s in a loaded chunk. Each batch gives 8 servings. Pour with empty mugs of the required wood. A pitcher holds up to 4 servings of kvass, mead or cider.",
   "guide.brewing.aged": "Age for 420–599 s. At 600 s the brew spoils! Pour in time. A small keg stores up to 8 matching servings; different drinks and qualities cannot be mixed.",

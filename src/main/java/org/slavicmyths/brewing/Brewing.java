@@ -33,6 +33,13 @@ public final class Brewing {
  public static final DeferredHolder<AttachmentType<?>,AttachmentType<CompoundTag>> LOAD=ATTACHMENTS.register("drink_overload",()->AttachmentType.builder(()->new CompoundTag()).serialize(CompoundTag.CODEC).build());
  public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<BrewTile>> TYPE=ModTiles.TILES.register("brewing_equipment",()->BlockEntityType.Builder.of(BrewTile::new,BLOCKS.get("fruit_press").get(),BLOCKS.get("fermentation_vat").get(),BLOCKS.get("small_keg").get()).build(null));
  public static ResourceLocation id(String s){return ResourceLocation.fromNamespaceAndPath("slavicmyths",s);}
+ /** Specific fruits take precedence over datapack additions to the generic berry tag. */
+ public static Item pressProduct(ItemStack input) {
+  if(input.is(Items.APPLE)) return item("apple_juice_bottle");
+  if(input.is(ModItems.HEAT_BERRIES.get())) return ModItems.HEAT_BERRY_MASH.get();
+  if(input.is(ModItems.COAL_PLUM.get())) return ModItems.COAL_PLUM_MASH.get();
+  return input.is(org.slavicmyths.kitchen.KitchenII.tag("berries")) ? item("berry_mash") : Items.AIR;
+ }
  public static Item item(String id){return ITEMS.get(id).get();}
  public static String key(ItemStack s){return BuiltInRegistries.ITEM.getKey(s.getItem()).getPath();}
  public static void init(net.neoforged.bus.api.IEventBus bus){

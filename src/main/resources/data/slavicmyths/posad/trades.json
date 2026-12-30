@@ -2201,6 +2201,34 @@
         "id": "slavicmyths:black_pepper",
         "count": 2
       }
+    },
+    {
+      "id": "farmer_seed_coal_plum_sapling",
+      "role": "FARMER",
+      "tier": 5,
+      "type": "sale",
+      "a": {
+        "id": "slavicmyths:ancient_coin",
+        "count": 56
+      },
+      "out": {
+        "id": "slavicmyths:coal_plum_sapling",
+        "count": 2
+      }
+    },
+    {
+      "id": "farmer_seed_sernica_seeds",
+      "role": "FARMER",
+      "tier": 5,
+      "type": "sale",
+      "a": {
+        "id": "slavicmyths:ancient_coin",
+        "count": 48
+      },
+      "out": {
+        "id": "slavicmyths:sernica_seeds",
+        "count": 4
+      }
     }
   ]
 }
