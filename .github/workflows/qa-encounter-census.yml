@@ -18,6 +18,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r qa/requirements.txt
       - name: Survey structure starts
         run: |
           ./gradlew --no-daemon --max-workers=1 '-Dorg.gradle.jvmargs=-Xmx1536M -XX:ActiveProcessorCount=2' \
