@@ -7,6 +7,8 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.core.registries.*;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -23,7 +25,11 @@ public final class EncounterCensus {
     private static final Queue<Probe> work = new ArrayDeque<>();
     private static final List<Row> rows = new ArrayList<>();
     private static boolean running;
-    private static CompletableFuture<ChunkAccess> pending;
+    private static final TicketType<Long> TICKET=TicketType.create("qa_encounter_start", Long::compare);
+    // Region distance zero means FULL. Retain just the structure-start level until inspected.
+    private static final int RANGE=ChunkLevel.FULL_CHUNK_LEVEL-ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS);
+    private static final Queue<CompletableFuture<ChunkAccess>> pending = new ArrayDeque<>();
+    private static final Queue<Probe> requested = new ArrayDeque<>();
     private record Probe(ServerLevel level, ChunkPos pos, Row row) {}
     private record Site(int x, int z) {}
     private record Row(String dimension, String set, int spacing, boolean bounded,
@@ -75,23 +81,24 @@ public final class EncounterCensus {
 
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) throws Exception {
         if (!running) return;
-        Probe probe = work.peek();
-        if (probe != null) {
+        while (requested.size() < 4 && !work.isEmpty()) {
+            var next = work.remove();
+            var pos = next.pos;
+            var cache = next.level.getChunkSource();
+            cache.addRegionTicket(TICKET,pos,RANGE,pos.toLong());
+            requested.add(next);
+            pending.add(CompletableFuture.supplyAsync(() ->
+                    cache.getChunkFuture(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true))
+                    .thenCompose(future -> future).thenApply(result -> result.orElse(null)));
+        }
+        while (!requested.isEmpty()) {
+            if (!pending.element().isDone()) return;
+            var probe = requested.remove();
             var pos = probe.pos;
             var registry = probe.level.registryAccess().registryOrThrow(Registries.STRUCTURE);
-            if (pending == null) {
-                if (work.size() % 50 == 0) System.out.println("CENSUS remaining " + work.size() + " " + probe.row.set);
-                // The off-thread request schedules generation on the server executor without
-                // blocking the current tick. Read the resulting chunk on the server only.
-                pending = CompletableFuture.supplyAsync(() -> probe.level.getChunkSource()
-                        .getChunkFuture(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true))
-                        .thenCompose(future -> future).thenApply(result -> result.orElse(null));
-                return;
-            }
-            if (!pending.isDone()) return;
-            var chunk = pending.join();
-            pending = null;
-            work.remove();
+            var chunk = pending.remove().join();
+            if (chunk == null)
+                chunk = probe.level.getChunkSource().getChunk(pos.x,pos.z,ChunkStatus.STRUCTURE_STARTS,true);
             if (chunk == null) throw new IllegalStateException("Missing chunk "+pos);
             for (var entry : chunk.getAllStarts().entrySet()) {
                 var id = Objects.requireNonNull(registry.getKey(entry.getKey())).toString();
@@ -99,8 +106,11 @@ public final class EncounterCensus {
                 if (sites != null && entry.getValue().isValid())
                     sites.add(new Site(pos.getMiddleBlockX(),pos.getMiddleBlockZ()));
             }
-            return;
+            probe.level.getChunkSource().removeRegionTicket(TICKET,pos,RANGE,pos.toLong());
+            int left = work.size() + requested.size();
+            if (left % 50 == 0) System.out.println("CENSUS remaining " + left + " " + probe.row.set);
         }
+        if (!work.isEmpty()) return;
         running = false;
         var entities = new TreeMap<String,String>();
         for (var id : BuiltInRegistries.ENTITY_TYPE.keySet())
