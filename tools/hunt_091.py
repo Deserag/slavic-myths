@@ -9,8 +9,8 @@ ITEMS={
 'uzel_podveya':('Узел Подвея','Podvey Knot','Узел затянут ветром, а не руками.','A knot tied by wind, not hands.'),
 'vihrevaya_nit':('Вихревая нить','Whirlwind Thread','Нить дрожит даже в закрытом сундуке.','The thread trembles even in a closed chest.'),
 'vetrovoy_uzel':('Ветровой узел','Wind Knot','ПКМ: отбрасывает обычных врагов в радиусе 4 блоков; сильные враги сопротивляются. Перезарядка: 25 сек.','Use: pushes ordinary enemies within 4 blocks; powerful enemies resist. Cooldown: 25 seconds.'),
-'sosud_ognennogo_dyhaniya':('Сосуд огненного дыхания','Fire Breath Vessel','Внутри заперт жар летающего змея. Ритуальный компонент; активного действия пока нет.','The heat of a flying serpent is sealed within. Ritual component; no active ability yet.'),
-'sosud_podveya':('Сосуд Подвея','Podvey Vessel','Даже запечатанный ветер ищет выход. Ритуальный компонент; активного действия пока нет.','Even sealed wind seeks an escape. Ritual component; no active ability yet.')}
+'sosud_ognennogo_dyhaniya':('Сосуд огненного дыхания','Fire Breath Vessel','Принесите Яге вместе с сосудом Подвея, чтобы получить путеводный клубок.','Bring this and a Podvey Vessel to Yaga for a Wayfinding thread ball.'),
+'sosud_podveya':('Сосуд Подвея','Podvey Vessel','Принесите Яге вместе с сосудом огненного дыхания, чтобы получить путеводный клубок.','Bring this and a Fire Breath Vessel to Yaga for a Wayfinding thread ball.')}
 SMALL={'pylayuschaya_cheshuya','uzel_podveya','vihrevaya_nit'}
 COLORS={'coal':['#171417','#282323','#3E3331','#50464A'],'fire':['#771D15','#B92716','#F34E13','#FFC33A'],'rope':['#7D7160','#AB9C82','#C5BBAA','#E4D9C6'],'blue':['#263448','#41536A','#658096','#9DAAB4'],'bone':['#897657','#B6A27F','#D8C7A7','#F0DEBA'],'leather':['#332319','#5E3B2A','#8B5E3F','#B07C50'],'iron':['#25272B','#45494D','#72777C','#A1A6AB'],'red':['#48171D','#821D20','#B13C38','#DA6950'],'wind':['#416174','#658096','#B8CFDB','#DCE4E7']}
 def art(name):

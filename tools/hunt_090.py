@@ -13,7 +13,7 @@ ITEMS={
  'obereg_ohotnika':('Оберег охотника','Hunter Charm','Помогает отыскать уже потревоженную крупную нечисть.','Finds nearby great spirits already disturbed.'),
  'ohotnichiy_rog':('Охотничий рог','Hunting Horn','Shift + ПКМ — выбрать цель. ПКМ — начать охоту при подходящих условиях.','Sneak + use: select target. Use: begin a hunt when conditions allow.'),
  'meshochek_trofeev':('Мешочек трофеев','Trophy Pouch','Хранит только трофеи охоты. Вместимость: 9 ячеек.','Stores only hunt trophies. Capacity: 9 slots.'),
- 'pustoy_ritualny_sosud':('Пустой ритуальный сосуд','Empty Ritual Vessel','Сосуд пуст. Его назначение пока неизвестно.','The vessel is empty. Its purpose is still unknown.')}
+ 'pustoy_ritualny_sosud':('Пустой ритуальный сосуд','Empty Ritual Vessel','Для поручения Яги нужны два сосуда. Из одного сделайте сосуд огненного дыхания, из другого — сосуд Подвея.','Keep two for Yaga. Craft a Fire Breath Vessel with one and a Podvey Vessel with the other.')}
 INGREDIENTS=list(ITEMS)[:4]
 COLORS={'bone':('#8A785B','#C8B58E','#E8DAB9'),'coal':('#171719','#302426','#4B4545'),'ash':('#302C29','#403B37','#6A625A'),'leather':('#4D3025','#704734','#916442'),'wood':('#39281D','#765039','#96704B'),'fur':('#343336','#5A5552','#817B76'),'iron':('#202225','#4B4E50','#828383'),'red':('#51141A','#8E2022','#B3352F'),'ember':('#B92616','#F04B13','#FFC23A'),'moss':('#354925','#4D6437','#6D7B43')}
 
