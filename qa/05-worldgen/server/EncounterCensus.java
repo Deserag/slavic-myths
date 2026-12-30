@@ -27,7 +27,7 @@ public final class EncounterCensus {
     private static boolean running;
     private static final TicketType<Long> TICKET=TicketType.create("qa_encounter_start", Long::compare);
     // Region distance zero means FULL. Retain just the structure-start level until inspected.
-    private static final int RANGE=ChunkLevel.FULL_CHUNK_LEVEL-ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS);
+    private static final int RANGE=ChunkLevel.byStatus(ChunkStatus.FULL)-ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS);
     private static final Queue<CompletableFuture<ChunkAccess>> pending = new ArrayDeque<>();
     private static final Queue<Probe> requested = new ArrayDeque<>();
     private record Probe(ServerLevel level, ChunkPos pos, Row row) {}

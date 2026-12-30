@@ -4839,6 +4839,7 @@
   "quest185.speaker.bayun": "Cat Bayun",
   "quest185.speaker.wolf": "Grey Wolf",
   "quest185.ward_hint": "Halves infected-ground damage and harmful effect duration for 20 minutes. Consumed on activation.",
+  "quest185.guardian_ward_hint": "Reusable guardian ward. Halves infected-ground damage and harmful effect duration for 20 minutes. Kept after activation.",
   "quest185.tracker_hint": "Marks blighted creatures within 64 blocks for 3 minutes. Cooldown: 10 minutes.",
   "quest185.wolf_hint": "Calls Grey Wolf for aid. Cooldown: 5 minutes. Requires earned trust.",
   "quest185.powder_hint": "Radius 4, up to 9 connected blocks in 3 s; 90 s land protection.",

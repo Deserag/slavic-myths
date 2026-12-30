@@ -9,6 +9,11 @@ import org.slavicmyths.gorynych.GorynychRewards;
 import org.slavicmyths.gorynych.GorynychRules;
 import org.slavicmyths.gorynych.GorynychContent;
 import org.slavicmyths.quest185.Quest185Events;
+import org.slavicmyths.quest185.Quest185Content;
+import org.slavicmyths.gorynych.GorynychUpgrade;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.resources.ResourceLocation;
 import org.slavicmyths.quest185.Quest185Story;
 import org.slavicmyths.serpenthill.HillEvents;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +64,8 @@ public final class EndProgressionQA {
         }
         var dragon=GorynychLedger.get(w);
         dragon.row(hill).putInt("State",GorynychRules.PURIFIED);
+        var recipe=(GorynychUpgrade)w.getRecipeManager().byKey(
+                ResourceLocation.fromNamespaceAndPath("slavicmyths","mor_ward")).orElseThrow().value();
         var party=java.util.stream.IntStream.range(0,4)
                 .mapToObj(i->progressionPlayer(w,"HillParty"+i)).toList();
         t.assertTrue(!ledger.claim(party.getFirst(),fire),"sealed pedestal paid out");
@@ -70,6 +77,11 @@ public final class EndProgressionQA {
             t.assertTrue(!ledger.claim(p,fire)&&!ledger.claim(p,water),"duplicate claim");
             t.assertTrue(inventory.countItem(GuardianContent.FIRE_FRAGMENT.get())==1
                     &&inventory.countItem(GuardianContent.WATER_FRAGMENT.get())==1,"wrong fragment count");
+            var input=CraftingInput.of(3,1,java.util.List.of(inventory.getItem(0).copy(),
+                    inventory.getItem(1).copy(),new ItemStack(org.slavicmyths.poloz.PolozContent.EYE.get())));
+            t.assertTrue(recipe.matches(input,w),"guardian recipe rejected fragments and eye");
+            var crafted=recipe.assemble(input,w.registryAccess());
+            t.assertTrue(crafted.is(Quest185Content.WARD.get())&&crafted.getCount()==1,"incorrect crafted ward");
             inventory.clearContent();
             t.assertTrue(inventory.add(Quest185Story.reward(0)),"ward quest reward missing");
             t.assertTrue(!HillEvents.protectedPlayer(p),"missing personal Likho victory");
@@ -77,8 +89,18 @@ public final class EndProgressionQA {
             t.assertTrue(likho!=null&&likho.mor.apply(true),"could not create blighted Likho");
             Quest185Events.death(new LivingDeathEvent(likho,w.damageSources().playerAttack(p)));
             t.assertTrue(HillEvents.protectedPlayer(p),"protection lost when fragments spent");
-            inventory.clearContent();
+            Quest185Content.WARD.get().use(w,p,InteractionHand.MAIN_HAND);
+            t.assertTrue(p.getMainHandItem().isEmpty()&&p.hasEffect(Quest185Content.WARD_EFFECT)
+                    &&HillEvents.protectedPlayer(p),"ordinary ward must be consumed and protect");
+            p.removeEffect(Quest185Content.WARD_EFFECT);
             t.assertTrue(!HillEvents.protectedPlayer(p),"protection without ward");
+            p.setItemInHand(InteractionHand.MAIN_HAND,crafted);
+            Quest185Content.WARD.get().use(w,p,InteractionHand.MAIN_HAND);
+            t.assertTrue(p.getMainHandItem().is(Quest185Content.WARD.get())&&p.hasEffect(Quest185Content.WARD_EFFECT),
+                    "crafted ward must survive activation");
+            p.removeEffect(Quest185Content.WARD_EFFECT);
+            t.assertTrue(HillEvents.protectedPlayer(p),"carried crafted ward after expiration");
+            inventory.clearContent();
             t.assertTrue(inventory.add(Quest185Story.reward(7)),"second ward quest reward missing");
             t.assertTrue(!GorynychRewards.claim(p,hill),"bystander claimed scales");
             dragon.participant(hill,p.getUUID());
@@ -91,7 +113,7 @@ public final class EndProgressionQA {
         guest.getInventory().add(new ItemStack(GuardianContent.FIRE_FRAGMENT.get()));
         guest.getInventory().add(new ItemStack(GuardianContent.WATER_FRAGMENT.get()));
         t.assertTrue(!HillEvents.protectedPlayer(guest),"transferred fragments bypassed personal claims");
-        System.out.println("HILL_PARTY_PASS four players, two shared sites, four personal kills, 16 scales");
+        System.out.println("HILL_PARTY_PASS four players, two shared sites, four personal kills, ordinary and reusable wards, 16 scales");
         t.succeed();
     }
 
