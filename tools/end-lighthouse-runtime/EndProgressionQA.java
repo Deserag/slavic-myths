@@ -2,6 +2,16 @@ package org.slavicmyths.hellqa;
 
 import org.slavicmyths.entity.boss.end.academy.*;
 
+import org.slavicmyths.guardians.GuardianLedger;
+import org.slavicmyths.guardians.GuardianContent;
+import org.slavicmyths.gorynych.GorynychLedger;
+import org.slavicmyths.gorynych.GorynychRewards;
+import org.slavicmyths.gorynych.GorynychRules;
+import org.slavicmyths.gorynych.GorynychContent;
+import org.slavicmyths.quest185.Quest185Events;
+import org.slavicmyths.quest185.Quest185Story;
+import org.slavicmyths.serpenthill.HillEvents;
+import net.minecraft.world.item.ItemStack;
 import com.mojang.authlib.GameProfile;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
@@ -34,6 +44,57 @@ public final class EndProgressionQA {
         try{var field=ledger.getClass().getDeclaredField(name);field.setAccessible(true);return (CompoundTag)field.get(ledger);}
         catch(ReflectiveOperationException e){throw new AssertionError(e);}
     }
+    // The hill supplies one of the death needle ingredients. Check the entire
+    // party against the same cleared sites, without spawning four structures.
+    @GameTest(template="empty",timeoutTicks=200)
+    public static void serpentHillParty(GameTestHelper t) {
+        var w=t.getLevel();
+        var ledger=GuardianLedger.get(w);
+        UUID fire=UUID.randomUUID(), water=UUID.randomUUID(), hill=UUID.randomUUID();
+        for (var id : java.util.List.of(fire,water)) {
+            var site=new CompoundTag();
+            site.putLong("Origin",t.absolutePos(BlockPos.ZERO).asLong());
+            site.putBoolean("Spring",id.equals(water));
+            ledger.ensure(id,site);
+        }
+        var dragon=GorynychLedger.get(w);
+        dragon.row(hill).putInt("State",GorynychRules.PURIFIED);
+        var party=java.util.stream.IntStream.range(0,4)
+                .mapToObj(i->progressionPlayer(w,"HillParty"+i)).toList();
+        t.assertTrue(!ledger.claim(party.getFirst(),fire),"sealed pedestal paid out");
+        ledger.stage(fire,"CLEARED");
+        ledger.stage(water,"CLEARED");
+        for (var p : party) {
+            var inventory=p.getInventory();
+            t.assertTrue(ledger.claim(p,fire)&&ledger.claim(p,water),"another member consumed the shared pedestal");
+            t.assertTrue(!ledger.claim(p,fire)&&!ledger.claim(p,water),"duplicate claim");
+            t.assertTrue(inventory.countItem(GuardianContent.FIRE_FRAGMENT.get())==1
+                    &&inventory.countItem(GuardianContent.WATER_FRAGMENT.get())==1,"wrong fragment count");
+            inventory.clearContent();
+            t.assertTrue(inventory.add(Quest185Story.reward(0)),"ward quest reward missing");
+            t.assertTrue(!HillEvents.protectedPlayer(p),"missing personal Likho victory");
+            var likho=org.slavicmyths.registry.ModEntities.LIKHO_ONE_EYED.get().create(w);
+            t.assertTrue(likho!=null&&likho.mor.apply(true),"could not create blighted Likho");
+            Quest185Events.death(new LivingDeathEvent(likho,w.damageSources().playerAttack(p)));
+            t.assertTrue(HillEvents.protectedPlayer(p),"protection lost when fragments spent");
+            inventory.clearContent();
+            t.assertTrue(!HillEvents.protectedPlayer(p),"protection without ward");
+            t.assertTrue(inventory.add(Quest185Story.reward(7)),"second ward quest reward missing");
+            t.assertTrue(!GorynychRewards.claim(p,hill),"bystander claimed scales");
+            dragon.participant(hill,p.getUUID());
+            t.assertTrue(GorynychRewards.claim(p,hill)&&!GorynychRewards.claim(p,hill),"participant reward count");
+            t.assertTrue(inventory.countItem(GorynychContent.item("gorynych_scale"))==4,"incorrect scale count");
+        }
+        var guest=progressionPlayer(w,"HillGuest");
+        Quest185Story.data(guest).putBoolean("Likho",true);
+        guest.getInventory().add(Quest185Story.reward(0));
+        guest.getInventory().add(new ItemStack(GuardianContent.FIRE_FRAGMENT.get()));
+        guest.getInventory().add(new ItemStack(GuardianContent.WATER_FRAGMENT.get()));
+        t.assertTrue(!HillEvents.protectedPlayer(guest),"transferred fragments bypassed personal claims");
+        System.out.println("HILL_PARTY_PASS four players, two shared sites, four personal kills, 16 scales");
+        t.succeed();
+    }
+
     @GameTest(template="empty")
     public static void finalBossSiteIsolation(GameTestHelper t){
         var w=t.getLevel();var a=UUID.randomUUID();var b=UUID.randomUUID();
