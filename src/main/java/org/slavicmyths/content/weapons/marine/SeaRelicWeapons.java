@@ -1,5 +1,8 @@
 package org.slavicmyths.content.weapons.marine;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import java.util.EnumMap;
 import java.util.Map;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -25,6 +28,22 @@ public final class SeaRelicWeapons {
    super(new Properties().durability(spec.durability).rarity(Rarity.EPIC).attributes(MaceItem.attributes(spec.damage,spec.speed)));
    this.spec=spec;
   }
+  private boolean usesMeleeEnchantments() {
+      return !spec.category.equals("staff");
+  }
+
+  @Override public int getEnchantmentValue() {
+      return usesMeleeEnchantments()?18:super.getEnchantmentValue();
+  }
+
+  @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+      return (usesMeleeEnchantments() && MeleeEnchantments.supported(enchantment)) || super.supportsEnchantment(stack, enchantment);
+  }
+
+  @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+      return (usesMeleeEnchantments() && MeleeEnchantments.primary(enchantment)) || super.isPrimaryItemFor(stack, enchantment);
+  }
+
   @Override public boolean intercepts(Action action){return SeaRelicAbility.find(spec,action.spec())!=null;}
   @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action action){SeaRelicSkills.cast(p,held,spec,action);}
   @Override public void appendHoverText(ItemStack s,TooltipContext c,java.util.List<Component> lines,TooltipFlag f){super.appendHoverText(s,c,lines,f);for(var a:SeaRelicAbility.forWeapon(spec))lines.add(Component.literal(a.action.tooltipLabel+" — ").append(Component.translatable(a.translation())).append(": ").append(Component.translatable(a.translation()+".desc")).withStyle(net.minecraft.ChatFormatting.AQUA));}

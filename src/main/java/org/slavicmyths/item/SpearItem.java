@@ -1,5 +1,8 @@
 package org.slavicmyths.item;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.ItemStack;
@@ -14,6 +17,14 @@ public final class SpearItem extends SwordItem {
         .withModifierAdded(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
             new net.minecraft.world.entity.ai.attributes.AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("slavicmyths","spear_reach"),1.25,
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND); }
+    @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return MeleeEnchantments.supported(enchantment) || super.supportsEnchantment(stack, enchantment);
+    }
+
+    @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return MeleeEnchantments.primary(enchantment) || super.isPrimaryItemFor(stack, enchantment);
+    }
+
     @Override public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!attacker.level().isClientSide) {
             Vec3 look = attacker.getLookAngle();

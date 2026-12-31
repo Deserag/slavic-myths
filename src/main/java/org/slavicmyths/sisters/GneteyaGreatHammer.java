@@ -1,5 +1,8 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import java.util.List;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,6 +38,15 @@ import org.slavicmyths.rpg.PathData;
 /** Two-handed Gneteya reward: three independent, server-authoritative skills. */
 @EventBusSubscriber(modid = "slavicmyths")
 public final class GneteyaGreatHammer extends SwordItem {
+
+    @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return MeleeEnchantments.supported(enchantment) || super.supportsEnchantment(stack, enchantment);
+    }
+
+    @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return MeleeEnchantments.primary(enchantment) || super.isPrimaryItemFor(stack, enchantment);
+    }
+
     private static final String SLAM_READY = "GneteyaGreatHammerReady";
     private static final String FRACTURE_READY = "GneteyaGreatHammerFractureReady";
     private static final String SENTENCE_READY = "GneteyaGreatHammerSentenceReady";

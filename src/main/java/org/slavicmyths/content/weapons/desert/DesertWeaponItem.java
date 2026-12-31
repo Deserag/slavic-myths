@@ -1,5 +1,8 @@
 package org.slavicmyths.content.weapons.desert;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import org.slavicmyths.content.weapons.desert.DesertWeaponSkills;
 
 import java.util.*;
@@ -23,6 +26,21 @@ public final class DesertWeaponItem extends TieredItem implements WeaponInputHan
     public static boolean isDesertWeapon(String id){return DesertWeaponSpec.byId(id)!=null;}
     public static String cooldownKey(String id,int slot){return DesertWeaponSpec.cooldownKey(id,slot);}
     private static int slot(Action a){return switch(a){case RIGHT_CLICK->1;case SHIFT_RIGHT_CLICK->2;case SHIFT_LEFT_CLICK->3;default->0;};}
+    private boolean usesMeleeEnchantments() {
+        return switch (spec) {
+            case SCORPION_DOUBLE, STINGER_DAGGER, GLASS_BLADE, DUNE_MACE, QUICKSAND_WHIP, FOUR_WINDS, LAMYA_WEAPON, BURIED_HAMMER -> true;
+            default -> false;
+        };
+    }
+
+    @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return (usesMeleeEnchantments() && MeleeEnchantments.supported(enchantment)) || super.supportsEnchantment(stack, enchantment);
+    }
+
+    @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+        return (usesMeleeEnchantments() && MeleeEnchantments.primary(enchantment)) || super.isPrimaryItemFor(stack, enchantment);
+    }
+
     @Override public boolean intercepts(Action a){int s=slot(a);return s==1||s==2&&spec.rank!=DesertWeaponSpec.Rank.COMMON||s==3&&spec.rank==DesertWeaponSpec.Rank.LEGENDARY||s==0&&(spec==DesertWeaponSpec.SAND_SLING||spec==DesertWeaponSpec.MIRAGE_BOW);}
     @Override public Component getName(ItemStack s){return Component.translatableWithFallback(getDescriptionId(),switch(spec){
         case SCORPION_DOUBLE->"Двужало скорпиона";

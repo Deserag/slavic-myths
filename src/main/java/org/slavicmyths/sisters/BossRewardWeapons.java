@@ -1,5 +1,8 @@
 package org.slavicmyths.sisters;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import java.util.List;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -36,6 +39,15 @@ public final class BossRewardWeapons {
 
     public static final class Weapon extends SwordItem implements WeaponInputHandler {
         private final boolean scythe;
+
+        @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+            return MeleeEnchantments.supported(enchantment) || super.supportsEnchantment(stack, enchantment);
+        }
+
+        @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+            return MeleeEnchantments.primary(enchantment) || super.isPrimaryItemFor(stack, enchantment);
+        }
+
         public Weapon(boolean isScythe){
             super(Tiers.NETHERITE,new Item.Properties().stacksTo(1).durability(isScythe?1900:1650).rarity(Rarity.EPIC)
                 .attributes(SwordItem.createAttributes(Tiers.NETHERITE,isScythe?29:23,isScythe?-2.8F:-2.6F)));

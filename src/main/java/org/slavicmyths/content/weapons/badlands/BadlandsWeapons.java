@@ -1,6 +1,9 @@
 package org.slavicmyths.content.weapons.badlands;
 
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import java.util.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.component.DataComponents;
@@ -78,6 +81,21 @@ public final class BadlandsWeapons {
     static void mode(ItemStack s,int i){var n=s.getOrDefault(DataComponents.CUSTOM_DATA,CustomData.EMPTY).copyTag();n.putInt(BadlandsWeaponState.BOW_MODE,i);s.set(DataComponents.CUSTOM_DATA,CustomData.of(n));}
     public static boolean crownWorn(LivingEntity e){return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(e).map(i->i.findCurios(s->s.is(item(Kind.CROWN))).stream().anyMatch(x->"charm".equals(x.slotContext().identifier()))).orElse(false);}
     public static final class Weapon extends Item implements WeaponInputHandler, top.theillusivec4.curios.api.type.capability.ICurioItem {
+        private boolean usesMeleeEnchantments() {
+            return switch (kind) {
+                case SWORD, AXE, SPEAR, BERDYSH, MACE, SCYTHE -> true;
+                default -> false;
+            };
+        }
+
+        @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+            return (usesMeleeEnchantments() && MeleeEnchantments.supported(enchantment)) || super.supportsEnchantment(stack, enchantment);
+        }
+
+        @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+            return (usesMeleeEnchantments() && MeleeEnchantments.primary(enchantment)) || super.isPrimaryItemFor(stack, enchantment);
+        }
+
         @Override public boolean canEquip(top.theillusivec4.curios.api.SlotContext c,ItemStack s){return kind==Kind.CROWN&&"charm".equals(c.identifier());}
         final Kind kind;
         Weapon(Kind k){super(props(k).attributes(org.slavicmyths.combat.MaceItem.attributes(k.damage,k.speed>0?k.speed:1)));kind=k;}

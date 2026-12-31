@@ -1,5 +1,8 @@
 package org.slavicmyths.content.weapons.end;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import java.util.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -30,6 +33,22 @@ public final class EndWeapons {
     public static final class Relic extends Item implements WeaponInputHandler {
         final EndWeaponSpec spec;
         Relic(EndWeaponSpec spec){super(properties(spec));this.spec=spec;}
+        private boolean usesMeleeEnchantments() {
+            return spec == EndWeaponSpec.KLADENETS;
+        }
+
+        @Override public int getEnchantmentValue() {
+            return usesMeleeEnchantments()?18:super.getEnchantmentValue();
+        }
+
+        @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+            return (usesMeleeEnchantments() && MeleeEnchantments.supported(enchantment)) || super.supportsEnchantment(stack, enchantment);
+        }
+
+        @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+            return (usesMeleeEnchantments() && MeleeEnchantments.primary(enchantment)) || super.isPrimaryItemFor(stack, enchantment);
+        }
+
         @Override public Component getName(ItemStack stack){return Component.translatable(getDescriptionId()).withStyle(ChatFormatting.GOLD);}
         @Override public boolean intercepts(Action action){return spec.intercepts(action);}
         @Override public void onWeaponAction(ServerPlayer p,ItemStack held,Action action){EndWeaponSkills.cast(p,held,spec,action);}

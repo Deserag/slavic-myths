@@ -1,5 +1,8 @@
 package org.slavicmyths.ninemor;
 
+import org.slavicmyths.content.weapons.MeleeEnchantments;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
@@ -17,6 +20,14 @@ import org.slavicmyths.combat.WeaponInputHandler;
 public final class NineMorNamedItems {
     public static final class Spear extends SwordItem implements WeaponInputHandler {
         public Spear(Tier tier, Properties properties) { super(tier, properties); }
+        @Override public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+            return MeleeEnchantments.supported(enchantment) || super.supportsEnchantment(stack, enchantment);
+        }
+
+        @Override public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+            return MeleeEnchantments.primary(enchantment) || super.isPrimaryItemFor(stack, enchantment);
+        }
+
         @Override public Component getName(ItemStack stack) { return Component.translatableWithFallback("item.slavicmyths.nine_mor_spear", "Копьё Девяти Пастей"); }
         @Override public boolean intercepts(Action action) {
             return action == Action.RIGHT_CLICK || action == Action.SHIFT_RIGHT_CLICK;
